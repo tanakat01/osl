@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>storePtypeOPosition.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>storePtypeOPosition.h</h1><a href="storePtypeOPosition_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* storePtypeOPosition.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _STORE_PTYPEO_POSITION_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _STORE_PTYPEO_POSITION_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="ptypeOPositionVector_8h.html">osl/container/ptypeOPositionVector.h</a>"</span>
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>osl
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keyword">namespace </span>effect_action
+<a name="l00009"></a>00009   {
+<a name="l00013"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html">00013</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html" title="PtypeOPositionVector に格納">StorePtypeOPosition</a>
+<a name="l00014"></a>00014     {
+<a name="l00015"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#71463b08cc053fc8904ae6761313315a">00015</a>       <a class="code" href="classosl_1_1container_1_1PtypeOPositionVector.html">container::PtypeOPositionVector</a> *<a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#71463b08cc053fc8904ae6761313315a">out</a>;
+<a name="l00016"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#5c72d4c6696b460c768b15a6bba433aa">00016</a>       <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#5c72d4c6696b460c768b15a6bba433aa">target</a>;
+<a name="l00017"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#9bc4aeff12cb9b39ffb8822fdfc82daa">00017</a>       <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#9bc4aeff12cb9b39ffb8822fdfc82daa">StorePtypeOPosition</a>(<a class="code" href="classosl_1_1container_1_1PtypeOPositionVector.html">container::PtypeOPositionVector</a> *s, <a class="code" href="classosl_1_1Position.html">Position</a> t) 
+<a name="l00018"></a>00018         : <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#71463b08cc053fc8904ae6761313315a">out</a>(s), <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#5c72d4c6696b460c768b15a6bba433aa">target</a>(t)
+<a name="l00019"></a>00019       {
+<a name="l00020"></a>00020       }
+<a name="l00021"></a>00021       <span class="keyword">template</span>&lt;Player P,Ptype Type&gt;
+<a name="l00022"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#fa30a925ac61b8543c502341cd4ce169">00022</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#fa30a925ac61b8543c502341cd4ce169">doActionPtype</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p)
+<a name="l00023"></a>00023       {
+<a name="l00024"></a>00024         <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#266ec6c2600a5927c5db73afcfa8744c">store</a>(p);
+<a name="l00025"></a>00025       }
+<a name="l00026"></a>00026       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00027"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#146f6c6bbc307276ec02b261c1a3d30a">00027</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#146f6c6bbc307276ec02b261c1a3d30a">doAction</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p, <a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00028"></a>00028       {
+<a name="l00029"></a>00029         <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#266ec6c2600a5927c5db73afcfa8744c">store</a>(p);
+<a name="l00030"></a>00030       }
+<a name="l00031"></a>00031     
+<a name="l00032"></a><a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#266ec6c2600a5927c5db73afcfa8744c">00032</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#266ec6c2600a5927c5db73afcfa8744c">store</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p)
+<a name="l00033"></a>00033       {
+<a name="l00034"></a>00034         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeO = p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>();
+<a name="l00035"></a>00035         <a class="code" href="structosl_1_1effect__action_1_1StorePtypeOPosition.html#71463b08cc053fc8904ae6761313315a">out</a>-&gt;push_back(std::make_pair(ptypeO, p.<a class="code" href="classosl_1_1Piece.html">position</a>()));
+<a name="l00036"></a>00036       }
+<a name="l00037"></a>00037     };
+<a name="l00038"></a>00038   } <span class="comment">// namespace effect_action</span>
+<a name="l00039"></a>00039 } <span class="comment">// namespace osl</span>
+<a name="l00040"></a>00040 <span class="preprocessor">#endif // _STORE_PTYPEO_POSITION_H</span>
+<a name="l00041"></a>00041 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00042"></a>00042 <span class="comment">// ;;; mode:c++</span>
+<a name="l00043"></a>00043 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00044"></a>00044 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

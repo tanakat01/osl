@@ -1,0 +1,181 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>defenseSimulation.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>defenseSimulation.tcc</h1><a href="defenseSimulation_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* defenseSimulation.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _DEFENSE_SIMULATION_TCC</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _DEFENSE_SIMULATION_TCC</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="defenseSimulation_8h.html">osl/checkmate/defenseSimulation.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="oracleDisprover_8h.html">osl/checkmate/oracleDisprover.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="checkTableUtil_8h.html">osl/checkmate/checkTableUtil.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="applyMoveWithPath_8h.html">osl/apply_move/applyMoveWithPath.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00012"></a>00012 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="ratio_8h.html">osl/stat/ratio.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#endif</span>
+<a name="l00014"></a>00014 <span class="preprocessor"></span>
+<a name="l00015"></a>00015 <span class="keyword">namespace </span>osl
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017   <span class="keyword">namespace </span>checkmate
+<a name="l00018"></a>00018   {
+<a name="l00019"></a>00019     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Disprover, Player P&gt;
+<a name="l00020"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html">00020</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html">CallDisprover</a>
+<a name="l00021"></a>00021     {
+<a name="l00022"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#bc3c1b6df0906251f94d5d8c54a8079b">00022</a>       <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="ntesukiSimulationSearcher_8h.html#1178f99e851f5ca34579c426c9ad85ab">Disprover::state_t</a> <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#bc3c1b6df0906251f94d5d8c54a8079b">state_t</a>;
+<a name="l00023"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#3bbe0c8b281b908ba54ed39fe7c0951d">00023</a>       <span class="keywordtype">bool</span> *<a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#3bbe0c8b281b908ba54ed39fe7c0951d">result</a>;
+<a name="l00024"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#9fb20a67eff674717f966aa3b73b915f">00024</a>       Disprover *<a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#9fb20a67eff674717f966aa3b73b915f">prover</a>;
+<a name="l00025"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#d9cb30f8d66736ea5e961b331bd68cc8">00025</a>       <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#bc3c1b6df0906251f94d5d8c54a8079b">state_t</a> *<a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#d9cb30f8d66736ea5e961b331bd68cc8">state</a>;
+<a name="l00026"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#5dc12f9a1f0c32bf2ffb847933101669">00026</a>       <span class="keyword">const</span> HashKey&amp; <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#5dc12f9a1f0c32bf2ffb847933101669">new_key</a>;
+<a name="l00027"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#878adef8310cd0d289af233fdc3de83a">00027</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#878adef8310cd0d289af233fdc3de83a">new_path</a>;
+<a name="l00028"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#b8f13aa4243e359760020cc1ea016065">00028</a>       <a class="code" href="structosl_1_1checkmate_1_1DisproofOracleDefense.html" title="詰まない類似局面 (受方).">DisproofOracleDefense&lt;P&gt;</a> <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#b8f13aa4243e359760020cc1ea016065">oracle</a>;
+<a name="l00029"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#e41a44bb82ef8d9c7f456df1f7bdeafc">00029</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#e41a44bb82ef8d9c7f456df1f7bdeafc">last_move</a>;
+<a name="l00030"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#f6ca9bc059f0a198453d8e36fe1f5a1f">00030</a>       <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#f6ca9bc059f0a198453d8e36fe1f5a1f">CallDisprover</a>(<span class="keywordtype">bool</span> *r, Disprover *p, <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#bc3c1b6df0906251f94d5d8c54a8079b">state_t</a> *s, 
+<a name="l00031"></a>00031                     <span class="keyword">const</span> HashKey&amp; k, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; pa,
+<a name="l00032"></a>00032                     <a class="code" href="structosl_1_1checkmate_1_1DisproofOracleDefense.html" title="詰まない類似局面 (受方).">DisproofOracleDefense&lt;P&gt;</a> o, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last)
+<a name="l00033"></a>00033         : <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#3bbe0c8b281b908ba54ed39fe7c0951d">result</a>(r), <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#9fb20a67eff674717f966aa3b73b915f">prover</a>(p), <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#d9cb30f8d66736ea5e961b331bd68cc8">state</a>(s), <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#5dc12f9a1f0c32bf2ffb847933101669">new_key</a>(k), <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#878adef8310cd0d289af233fdc3de83a">new_path</a>(pa), 
+<a name="l00034"></a>00034           <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#b8f13aa4243e359760020cc1ea016065">oracle</a>(o), <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#e41a44bb82ef8d9c7f456df1f7bdeafc">last_move</a>(last)
+<a name="l00035"></a>00035       {
+<a name="l00036"></a>00036       }
+<a name="l00037"></a><a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#a26a965595dc60056995b198376df0f5">00037</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#a26a965595dc60056995b198376df0f5">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00038"></a>00038       {
+<a name="l00039"></a>00039         <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> escape_move; <span class="comment">// 本当は不要 interface 増やす?</span>
+<a name="l00040"></a>00040         *<a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#3bbe0c8b281b908ba54ed39fe7c0951d">result</a> = (*prover).template proofEscape&lt;P&gt;
+<a name="l00041"></a>00041           (*<a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#d9cb30f8d66736ea5e961b331bd68cc8">state</a>, <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#5dc12f9a1f0c32bf2ffb847933101669">new_key</a>, <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#878adef8310cd0d289af233fdc3de83a">new_path</a>, <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#b8f13aa4243e359760020cc1ea016065">oracle</a>, escape_move, <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html#e41a44bb82ef8d9c7f456df1f7bdeafc">last_move</a>);
+<a name="l00042"></a>00042       }
+<a name="l00043"></a>00043     };
+<a name="l00044"></a>00044   } <span class="comment">// namespace checkmate</span>
+<a name="l00045"></a>00045 } <span class="comment">// namespace osl</span>
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00048"></a>00048 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00049"></a>00049 <span class="keyword">inline</span>
+<a name="l00050"></a>00050 <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#e4c279a99e71b7fcbab0d9397a3ebc33" title="target を指した後，guide と同様に反証できるかどうかを確かめる">osl::checkmate::DefenseSimulation&lt;P&gt;::</a>
+<a name="l00051"></a><a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#e4c279a99e71b7fcbab0d9397a3ebc33">00051</a> <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#e4c279a99e71b7fcbab0d9397a3ebc33" title="target を指した後，guide と同様に反証できるかどうかを確かめる">disproof</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00052"></a>00052          <span class="keyword">const</span> HashKey&amp; new_key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; new_path, Table&amp; table, 
+<a name="l00053"></a>00053          <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>, <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *guide, <span class="keywordtype">size_t</span>&amp; node_count)
+<a name="l00054"></a>00054 {
+<a name="l00055"></a>00055   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>);
+<a name="l00056"></a>00056   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(state.getTurn() == P);
+<a name="l00057"></a>00057   <a class="code" href="structosl_1_1checkmate_1_1DisproofOracleDefense.html" title="詰まない類似局面 (受方).">DisproofOracleDefense&lt;P&gt;</a> oracle(guide);
+<a name="l00058"></a>00058   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.isValid());
+<a name="l00059"></a>00059   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1checkmate_1_1OracleDisprover.html" title="Simulationによる不詰の確認.">OracleDisprover&lt;Table&gt;</a> disprover_t;
+<a name="l00060"></a>00060   disprover_t disprover(table);
+<a name="l00061"></a>00061   <span class="keywordtype">bool</span> result;
+<a name="l00062"></a>00062   <a class="code" href="structosl_1_1checkmate_1_1CallDisprover.html">CallDisprover&lt;disprover_t,P&gt;</a> 
+<a name="l00063"></a>00063     helper(&amp;result, &amp;disprover, &amp;state, new_key, new_path, oracle, target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00064"></a>00064   ApplyMove&lt;P&gt;::doUndoMove(state, target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>, helper);
+<a name="l00065"></a>00065   node_count += disprover.nodeCount();
+<a name="l00066"></a>00066   <span class="keywordflow">return</span> result;
+<a name="l00067"></a>00067 }
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00070"></a>00070 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00071"></a>00071 <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#326b7576e95db0711d5b9d55906dd486" title="NoPromote 用: target を指した後，guide と同様に反証できるかどうかを確かめる">osl::checkmate::DefenseSimulation&lt;P&gt;::</a>
+<a name="l00072"></a><a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#326b7576e95db0711d5b9d55906dd486">00072</a> <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#326b7576e95db0711d5b9d55906dd486" title="NoPromote 用: target を指した後，guide と同様に反証できるかどうかを確かめる">disproofNoPromote</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00073"></a>00073                   <span class="keyword">const</span> HashKey&amp; new_key, 
+<a name="l00074"></a>00074                   <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; new_path,
+<a name="l00075"></a>00075                   <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, Table&amp; table, 
+<a name="l00076"></a>00076                   <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; guide,
+<a name="l00077"></a>00077                   <span class="keywordtype">size_t</span>&amp; node_count)
+<a name="l00078"></a>00078 {
+<a name="l00079"></a>00079 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00080"></a>00080 <span class="preprocessor"></span>  <span class="keyword">static</span> <a class="code" href="classosl_1_1stat_1_1Ratio.html">stat::Ratio</a> disproven(<span class="stringliteral">"defense disproof:nopromote"</span>);
+<a name="l00081"></a>00081 <span class="preprocessor">#endif</span>
+<a name="l00082"></a>00082 <span class="preprocessor"></span>  <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(guide.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>.<a class="code" href="classosl_1_1Move.html">noPromote</a>() == target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00083"></a>00083   <span class="keyword">const</span> <span class="keywordtype">bool</span> result = <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#e4c279a99e71b7fcbab0d9397a3ebc33" title="target を指した後，guide と同様に反証できるかどうかを確かめる">disproof</a>(state, new_key, new_path, table, target, 
+<a name="l00084"></a>00084                                guide.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>, node_count);
+<a name="l00085"></a>00085   <span class="keywordflow">if</span> (result)
+<a name="l00086"></a>00086   {
+<a name="l00087"></a>00087     <span class="keywordflow">if</span> (target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>())
+<a name="l00088"></a>00088       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4bd0d119a7bfe6783666da3d77be8a59">addToSolvedInAttack</a>(target, target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>());
+<a name="l00089"></a>00089     <span class="keywordflow">else</span>
+<a name="l00090"></a>00090       <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(target.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(new_path, table.getTwinTable()));
+<a name="l00091"></a>00091   }
+<a name="l00092"></a>00092 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00093"></a>00093 <span class="preprocessor"></span>  disproven.<a class="code" href="classosl_1_1stat_1_1Ratio.html#a1f6629422245e9afcf7088d53639cdf7">add</a>(result);
+<a name="l00094"></a>00094 <span class="preprocessor">#endif</span>
+<a name="l00095"></a>00095 <span class="preprocessor"></span>  <span class="keywordflow">return</span> result;
+<a name="l00096"></a>00096 }
+<a name="l00097"></a>00097 
+<a name="l00098"></a>00098 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00099"></a>00099 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00100"></a>00100 <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#32e278b75806ce738daef4d098cb743e" title="oracle で反証された時に，drop で oracle.move.ptype() が同じ兄弟が 反証できるかどうかをシミュレーショ...">osl::checkmate::DefenseSimulation&lt;P&gt;::</a>
+<a name="l00101"></a><a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#32e278b75806ce738daef4d098cb743e">00101</a> <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#32e278b75806ce738daef4d098cb743e" title="oracle で反証された時に，drop で oracle.move.ptype() が同じ兄弟が 反証できるかどうかをシミュレーショ...">disproofDropSibling</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00102"></a>00102                     <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00103"></a>00103                     <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, 
+<a name="l00104"></a>00104                     Table&amp; table, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; guide, <span class="keywordtype">size_t</span>&amp; node_count)
+<a name="l00105"></a>00105 {
+<a name="l00106"></a>00106 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00107"></a>00107 <span class="preprocessor"></span>  <span class="keyword">static</span> <a class="code" href="classosl_1_1stat_1_1Ratio.html">stat::Ratio</a> disproven(<span class="stringliteral">"defense disproof:drop sibling"</span>);
+<a name="l00108"></a>00108 <span class="preprocessor">#endif</span>
+<a name="l00109"></a>00109 <span class="preprocessor"></span>  <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(guide.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>());
+<a name="l00110"></a>00110   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = guide.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>();
+<a name="l00111"></a>00111   <span class="keywordflow">for</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMoveList::iterator</a> p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#6e1a028dce10344d3ad98928ff5a4326">begin</a>();
+<a name="l00112"></a>00112        p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#31e314b78735b5985956f05640241f44">end</a>(); ++p)
+<a name="l00113"></a>00113   {
+<a name="l00114"></a>00114     <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(p-&gt;flags))
+<a name="l00115"></a>00115       <span class="keywordflow">continue</span>;
+<a name="l00116"></a>00116     <span class="keywordflow">if</span> (! p-&gt;move.isDrop())
+<a name="l00117"></a>00117       <span class="keywordflow">continue</span>;
+<a name="l00118"></a>00118 
+<a name="l00119"></a>00119     <span class="keyword">const</span> HashKey new_key = key.newHashWithMove(p-&gt;move);
+<a name="l00120"></a>00120     <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> new_path(path, p-&gt;move);
+<a name="l00121"></a>00121     <span class="keywordflow">if</span> (p-&gt;move.ptype() == ptype)
+<a name="l00122"></a>00122     {
+<a name="l00123"></a>00123       <span class="keywordflow">if</span> (! p-&gt;record)
+<a name="l00124"></a>00124       {
+<a name="l00125"></a>00125         <a class="code" href="structosl_1_1checkmate_1_1CheckTableUtil.html#d2544e7d6cda3183aa521cd75c5a37eb">CheckTableUtil::allocate</a>
+<a name="l00126"></a>00126           (p-&gt;move, p-&gt;record, table, new_key, new_path, record);
+<a name="l00127"></a>00127       }
+<a name="l00128"></a>00128       <span class="keyword">const</span> <span class="keywordtype">bool</span> result =
+<a name="l00129"></a>00129         <a class="code" href="structosl_1_1checkmate_1_1DefenseSimulation.html#e4c279a99e71b7fcbab0d9397a3ebc33" title="target を指した後，guide と同様に反証できるかどうかを確かめる">disproof</a>(state, new_key, new_path, table, *p, guide.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>, node_count);
+<a name="l00130"></a>00130       <span class="keywordflow">if</span> (result)
+<a name="l00131"></a>00131       {
+<a name="l00132"></a>00132         <span class="keywordflow">if</span> (p-&gt;record-&gt;proofDisproof().isCheckmateFail())
+<a name="l00133"></a>00133           record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4bd0d119a7bfe6783666da3d77be8a59">addToSolvedInAttack</a>(*p, p-&gt;record-&gt;proofDisproof());
+<a name="l00134"></a>00134         <span class="keywordflow">else</span>
+<a name="l00135"></a>00135           <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(p-&gt;findLoop(path, table.getTwinTable()));
+<a name="l00136"></a>00136       }
+<a name="l00137"></a>00137 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00138"></a>00138 <span class="preprocessor"></span>      disproven.<a class="code" href="classosl_1_1stat_1_1Ratio.html#a1f6629422245e9afcf7088d53639cdf7">add</a>(result);
+<a name="l00139"></a>00139 <span class="preprocessor">#endif</span>
+<a name="l00140"></a>00140 <span class="preprocessor"></span>    }
+<a name="l00141"></a>00141   }
+<a name="l00142"></a>00142 }
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144 
+<a name="l00145"></a>00145 <span class="preprocessor">#endif </span><span class="comment">/* _DEFENSE_SIMULATION_TCC */</span>
+<a name="l00146"></a>00146 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; mode:c++</span>
+<a name="l00148"></a>00148 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

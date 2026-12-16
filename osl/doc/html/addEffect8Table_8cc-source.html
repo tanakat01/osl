@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>addEffect8Table.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>addEffect8Table.cc</h1><a href="addEffect8Table_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="addEffect8Table_8h.html">osl/move_generator/addEffect8Table.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="ptypeTable_8h.html">osl/ptypeTable.h</a>"</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a>00004 <span class="keyword">namespace </span>osl
+<a name="l00005"></a>00005 {
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>{
+<a name="l00007"></a><a class="code" href="namespaceosl.html">00007</a>   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html">sameDirection</a>(<span class="keywordtype">int</span> dx0, <span class="keywordtype">int</span> dy0, <span class="keywordtype">int</span> dx1, <span class="keywordtype">int</span> dy1)
+<a name="l00008"></a>00008   {
+<a name="l00009"></a>00009     <span class="keywordflow">return</span> dx0*dy1==dx1*dy0;
+<a name="l00010"></a>00010   }
+<a name="l00014"></a><a class="code" href="namespaceosl.html">00014</a>   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">int</span> dx,<span class="keywordtype">int</span> dy)
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016     <span class="keywordflow">if</span>(std::abs(dx)&gt;8 || std::abs(dy)&gt;8) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00017"></a>00017     <span class="keyword">const</span> <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> effect
+<a name="l00018"></a>00018       =<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,ptype),<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx,dy));
+<a name="l00019"></a>00019     <span class="keywordflow">return</span> effect.<a class="code" href="classosl_1_1EffectContent.html#a2167f9602369cdf64561f98d1a10e707" title="短い利きがある．長い利きの隣も含む">hasUnblockableEffect</a>();
+<a name="l00020"></a>00020   }
+<a name="l00021"></a><a class="code" href="namespaceosl.html">00021</a>   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html">hasShortEffect</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">int</span> dx,<span class="keywordtype">int</span> dy)
+<a name="l00022"></a>00022   {
+<a name="l00023"></a>00023     <span class="keywordflow">if</span>(std::abs(dx)&gt;8 || std::abs(dy)&gt;8) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00024"></a>00024     <span class="keyword">const</span> <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> effect
+<a name="l00025"></a>00025       =<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,ptype),<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx,dy));
+<a name="l00026"></a>00026     <span class="keywordflow">return</span> effect.<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>() &amp;&amp; effect.<a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>().<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>();
+<a name="l00027"></a>00027   }
+<a name="l00028"></a><a class="code" href="namespaceosl.html">00028</a>   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html">hasEffect</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">int</span> dx,<span class="keywordtype">int</span> dy)
+<a name="l00029"></a>00029   {
+<a name="l00030"></a>00030     <span class="keywordflow">if</span>(std::abs(dx)&gt;8 || std::abs(dy)&gt;8) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00031"></a>00031     <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,ptype),<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx,dy)).<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>();
+<a name="l00032"></a>00032   }
+<a name="l00033"></a>00033 }
+<a name="l00034"></a>00034 }
+<a name="l00035"></a>00035 
+<a name="l00036"></a>00036 <span class="keywordtype">void</span>
+<a name="l00037"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#cdb15ce5c23c4383169a6faea10d55c1">00037</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#cdb15ce5c23c4383169a6faea10d55c1">osl::move_generator::AddEffect8Table::initDropPosition</a>()
+<a name="l00038"></a>00038 {
+<a name="l00039"></a>00039   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=<a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>;i&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;i++){
+<a name="l00040"></a>00040     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(i);
+<a name="l00041"></a>00041     <span class="keywordflow">if</span>(ptype==<a class="code" href="namespaceosl.html">KING</a>) <span class="keywordflow">continue</span>;
+<a name="l00042"></a>00042     <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#ab5b0629acb9b9ad4f756a6be70482b78" title="遅くて良い?">hasLongMove</a>(ptype)) <span class="keywordflow">continue</span>;
+<a name="l00043"></a>00043     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x=1;x&lt;=9;x++)
+<a name="l00044"></a>00044       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y=1;y&lt;=9;y++){
+<a name="l00045"></a>00045         <a class="code" href="classosl_1_1Position.html">Position</a> pos(x,y);
+<a name="l00046"></a>00046         <span class="keywordtype">int</span> index=0;
+<a name="l00047"></a>00047         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x1=1;x1&lt;=9;x1++)
+<a name="l00048"></a>00048           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y1=1;y1&lt;=9;y1++){
+<a name="l00049"></a>00049             <a class="code" href="classosl_1_1Position.html">Position</a> pos1(x1,y1);
+<a name="l00050"></a>00050             <span class="keywordflow">if</span>(pos==pos1)<span class="keywordflow">continue</span>;
+<a name="l00051"></a>00051             <span class="comment">// 直接利きがある時は除く</span>
+<a name="l00052"></a>00052             <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,x-x1,y-y1)) <span class="keywordflow">continue</span>;
+<a name="l00053"></a>00053             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dx0=-1;dx0&lt;=1;dx0++)
+<a name="l00054"></a>00054               <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dy0=-1;dy0&lt;=1;dy0++){
+<a name="l00055"></a>00055                 <span class="keywordtype">int</span> x2=x+dx0,y2=y+dy0;
+<a name="l00056"></a>00056                 <a class="code" href="classosl_1_1Position.html">Position</a> pos2(x2,y2);
+<a name="l00057"></a>00057                 <span class="keywordflow">if</span>(!pos2.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>()) <span class="keywordflow">continue</span>;
+<a name="l00058"></a>00058                 <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,x2-x1,y2-y1))
+<a name="l00059"></a>00059                   <span class="keywordflow">goto</span> found;
+<a name="l00060"></a>00060               }
+<a name="l00061"></a>00061             <span class="keywordflow">continue</span>;
+<a name="l00062"></a>00062           found:
+<a name="l00063"></a>00063             <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#edfa270548b83edc9de8fe69fdab2ae3">dropPosition</a>[ptype](pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),index++)=pos1;
+<a name="l00064"></a>00064           }
+<a name="l00065"></a>00065       }
+<a name="l00066"></a>00066   }
+<a name="l00067"></a>00067 }
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="keywordtype">void</span>
+<a name="l00070"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#c6a68f00b17f2e1b6bca927ebc7ec8ea">00070</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#c6a68f00b17f2e1b6bca927ebc7ec8ea">osl::move_generator::AddEffect8Table::initLongDropPosition</a>()
+<a name="l00071"></a>00071 {
+<a name="l00072"></a>00072   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=<a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>;i&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;i++){
+<a name="l00073"></a>00073     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(i);
+<a name="l00074"></a>00074     <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#ab5b0629acb9b9ad4f756a6be70482b78" title="遅くて良い?">hasLongMove</a>(ptype)) <span class="keywordflow">continue</span>;
+<a name="l00075"></a>00075     assert(ptype==<a class="code" href="namespaceosl.html">ROOK</a> || ptype==<a class="code" href="namespaceosl.html">BISHOP</a> || ptype==<a class="code" href="namespaceosl.html">LANCE</a>);
+<a name="l00076"></a>00076     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x=1;x&lt;=9;x++)
+<a name="l00077"></a>00077       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y=1;y&lt;=9;y++){
+<a name="l00078"></a>00078         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos(x,y);
+<a name="l00079"></a>00079         <span class="keywordtype">int</span> sIndex=0,dIndex=0,index1=0,index2=0;
+<a name="l00080"></a>00080         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x1=1;x1&lt;=9;x1++)
+<a name="l00081"></a>00081           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y1=1;y1&lt;=9;y1++){
+<a name="l00082"></a>00082             <a class="code" href="classosl_1_1Position.html">Position</a> pos1(x1,y1);
+<a name="l00083"></a>00083             <span class="keywordflow">if</span>(pos==pos1)<span class="keywordflow">continue</span>;
+<a name="l00084"></a>00084             <span class="comment">// 直接利きがある時はdirectにチャレンジ</span>
+<a name="l00085"></a>00085             <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html">hasEffect</a>(ptype,x-x1,y-y1)){
+<a name="l00086"></a>00086               <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,x-x1,y-y1)) <span class="keywordflow">continue</span>;
+<a name="l00087"></a>00087               <a class="code" href="classosl_1_1Position.html">Position</a> pos2(x+(x1-x)*2,y+(y1-y)*2);
+<a name="l00088"></a>00088               <span class="keywordflow">if</span>(!pos2.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>()) <span class="keywordflow">continue</span>;
+<a name="l00089"></a>00089               <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#91ccd35c4df3d644fc71354fccbe8960">longDropDirect</a>[ptype](pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),dIndex++)=<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(x1-x,y1-y);
+<a name="l00090"></a>00090               <span class="keywordflow">continue</span>;
+<a name="l00091"></a>00091             }
+<a name="l00092"></a>00092             <span class="keywordtype">int</span> count=0;
+<a name="l00093"></a>00093             CArray&lt;int,2&gt; dxs, dys;
+<a name="l00094"></a>00094             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dx0=-1;dx0&lt;=1;dx0++)
+<a name="l00095"></a>00095               <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dy0=-1;dy0&lt;=1;dy0++){
+<a name="l00096"></a>00096                 <span class="keywordtype">int</span> x2=x+dx0,y2=y+dy0;
+<a name="l00097"></a>00097                 <a class="code" href="classosl_1_1Position.html">Position</a> pos2(x2,y2);
+<a name="l00098"></a>00098                 <span class="keywordflow">if</span>(pos2==pos) <span class="keywordflow">continue</span>;
+<a name="l00099"></a>00099                 <span class="keywordflow">if</span>(!pos2.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>()) <span class="keywordflow">continue</span>;
+<a name="l00100"></a>00100                 <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,x2-x1,y2-y1)){
+<a name="l00101"></a>00101                   dxs[count]=x1-x2;
+<a name="l00102"></a>00102                   dys[count++]=y1-y2;
+<a name="l00103"></a>00103                 }
+<a name="l00104"></a>00104               }
+<a name="l00105"></a>00105             <span class="keywordflow">if</span>(count&gt;0){
+<a name="l00106"></a>00106               <span class="keywordflow">if</span>(abs(x-x1)&lt;=1 &amp;&amp; abs(y-y1)&lt;=1)
+<a name="l00107"></a>00107                 <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#edfa270548b83edc9de8fe69fdab2ae3">dropPosition</a>[ptype](pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),sIndex++)=pos1;
+<a name="l00108"></a>00108               <span class="keywordflow">else</span> <span class="keywordflow">if</span>(count==1){
+<a name="l00109"></a>00109                 <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#018e53cba1bf67d27de25952d90ae851">longDropPosition</a>[ptype](pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),index1++)=
+<a name="l00110"></a>00110                   <a class="code" href="namespaceosl_1_1move__generator.html">PO</a>(pos1,<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dxs[0],dys[0]));
+<a name="l00111"></a>00111               }
+<a name="l00112"></a>00112               <span class="keywordflow">else</span> <span class="keywordflow">if</span>(count==2){
+<a name="l00113"></a>00113                 <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#4734e305d512ff628c4b9eac5afff557">longDrop2Position</a>[ptype](pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),index2++)=
+<a name="l00114"></a>00114                   <a class="code" href="namespaceosl_1_1move__generator.html">POO</a>(pos1,<a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dxs[0],dys[0]),
+<a name="l00115"></a>00115                                       <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dxs[1],dys[1])));
+<a name="l00116"></a>00116               }
+<a name="l00117"></a>00117             }
+<a name="l00118"></a>00118           }
+<a name="l00119"></a>00119       }
+<a name="l00120"></a>00120   }
+<a name="l00121"></a>00121 }
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123 <span class="keywordtype">void</span>
+<a name="l00124"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3e039b200c95187227e3c7157a7c42e0">00124</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3e039b200c95187227e3c7157a7c42e0">osl::move_generator::AddEffect8Table::initMoveOffset</a>()
+<a name="l00125"></a>00125 {
+<a name="l00126"></a>00126   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=<a class="code" href="namespaceosl.html">PTYPE_PIECE_MIN</a>;i&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;i++){
+<a name="l00127"></a>00127     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(i);
+<a name="l00128"></a>00128     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dx=-8;dx&lt;=8;dx++)
+<a name="l00129"></a>00129       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dy=-8;dy&lt;=8;dy++){
+<a name="l00130"></a>00130         <span class="keywordflow">if</span>(dx==0 &amp;&amp; dy==0) <span class="keywordflow">continue</span>;
+<a name="l00131"></a>00131         <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32(dx,dy); <span class="comment">// targetから見た駒の位置</span>
+<a name="l00132"></a>00132         <span class="comment">// 最初から王手になっている場合は除く</span>
+<a name="l00133"></a>00133         <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,-dx,-dy)) <span class="keywordflow">continue</span>;
+<a name="l00134"></a>00134         <span class="comment">// 最初から8近傍にあたる長い利きを持つ場合</span>
+<a name="l00135"></a>00135         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dx1=-1;dx1&lt;=1;dx1++){
+<a name="l00136"></a>00136           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dy1=-1;dy1&lt;=1;dy1++){
+<a name="l00137"></a>00137             <span class="keywordflow">if</span>(dx1==0 &amp;&amp; dy1==0) <span class="keywordflow">continue</span>;
+<a name="l00138"></a>00138             <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html">hasEffect</a>(ptype,dx1-dx,dy1-dy) &amp;&amp;
+<a name="l00139"></a>00139                !<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,dx1-dx,dy1-dy)){
+<a name="l00140"></a>00140               <span class="keywordtype">int</span> div=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(std::abs(dx1-dx),std::abs(dy1-dy));
+<a name="l00141"></a>00141               <span class="comment">// 8近傍の端の場合しか興味がない．</span>
+<a name="l00142"></a>00142               <span class="keywordflow">if</span>(abs(dx1+(dx-dx1)/div)&gt;1 ||
+<a name="l00143"></a>00143                  abs(dy1+(dy-dy1)/div)&gt;1){
+<a name="l00144"></a>00144                 <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#7b1885ccef477b3f5f946ae1a405261b">betweenOffset</a>[ptype][o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=
+<a name="l00145"></a>00145                   <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx1,dy1),
+<a name="l00146"></a>00146                              <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>((dx1-dx)/div,(dy1-dy)/div));
+<a name="l00147"></a>00147               }
+<a name="l00148"></a>00148             }
+<a name="l00149"></a>00149           }
+<a name="l00150"></a>00150         }
+<a name="l00151"></a>00151         <span class="keywordtype">int</span> sIndex=0,lIndex=0,spIndex=0;
+<a name="l00152"></a>00152         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dx0=-8;dx0&lt;=8;dx0++)
+<a name="l00153"></a>00153           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dy0=-8;dy0&lt;=8;dy0++){
+<a name="l00154"></a>00154             <span class="keywordflow">if</span>(dx0==0 &amp;&amp; dy0==0) <span class="keywordflow">continue</span>;
+<a name="l00155"></a>00155             <span class="comment">// 移動できない場合は問題外</span>
+<a name="l00156"></a>00156             <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html">hasEffect</a>(ptype,dx0-dx,dy0-dy)) <span class="keywordflow">continue</span>;
+<a name="l00157"></a>00157             <span class="keywordtype">int</span> effectDx=9,effectDy=9;
+<a name="l00158"></a>00158             <span class="keywordtype">bool</span> unblockableEffect=<span class="keyword">false</span>;
+<a name="l00159"></a>00159             <span class="keywordtype">bool</span> effect=<span class="keyword">false</span>;
+<a name="l00160"></a>00160             <span class="keywordtype">bool</span> promotedUnblockableEffect=<span class="keyword">false</span>;
+<a name="l00161"></a>00161             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dx1=-1;dx1&lt;=1;dx1++){
+<a name="l00162"></a>00162               <span class="keywordflow">for</span>(<span class="keywordtype">int</span> dy1=-1;dy1&lt;=1;dy1++){
+<a name="l00163"></a>00163                 <span class="keywordflow">if</span>(dx1==0 &amp;&amp; dy1==0) <span class="keywordflow">continue</span>;
+<a name="l00164"></a>00164                 <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,dx1-dx0,dy1-dy0)){
+<a name="l00165"></a>00165                   <span class="comment">// 元々利きがあったなら数えない</span>
+<a name="l00166"></a>00166                   <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,dx1-dx,dy1-dy) &amp;&amp;
+<a name="l00167"></a>00167                      (!<a class="code" href="namespaceosl.html">hasEffect</a>(ptype,dx1-dx,dy1-dy) ||
+<a name="l00168"></a>00168                       !<a class="code" href="namespaceosl.html">sameDirection</a>(dx1-dx0,dy1-dy0,dx1-dx,dy1-dy) ||
+<a name="l00169"></a>00169                       (abs(dx0)&lt;=1 &amp;&amp; abs(dy0)&lt;=1)
+<a name="l00170"></a>00170                       )){
+<a name="l00171"></a>00171                     unblockableEffect=<span class="keyword">true</span>;
+<a name="l00172"></a>00172                     effect=<span class="keyword">true</span>;
+<a name="l00173"></a>00173                   }
+<a name="l00174"></a>00174                 }
+<a name="l00175"></a>00175                 <span class="keywordflow">else</span> <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html">hasEffect</a>(ptype,dx1-dx0,dy1-dy0) &amp;&amp;
+<a name="l00176"></a>00176                         !<a class="code" href="namespaceosl.html">hasEffect</a>(ptype,dx1-dx,dy1-dy)){
+<a name="l00177"></a>00177                   <span class="keywordflow">if</span>(std::abs(effectDx)&gt;=std::abs(dx1-dx0) &amp;&amp;
+<a name="l00178"></a>00178                      std::abs(effectDy)&gt;=std::abs(dy1-dy0)){
+<a name="l00179"></a>00179                     effectDx=dx1-dx0; effectDy=dy1-dy0;
+<a name="l00180"></a>00180                     effect=<span class="keyword">true</span>;
+<a name="l00181"></a>00181                   }
+<a name="l00182"></a>00182                   <span class="keywordflow">else</span>{
+<a name="l00183"></a>00183                     effect=<span class="keyword">true</span>;
+<a name="l00184"></a>00184                   }
+<a name="l00185"></a>00185                 }
+<a name="l00186"></a>00186                 <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>(ptype) &amp;&amp; 
+<a name="l00187"></a>00187                    <a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(<a class="code" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a" title="promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．...">promote</a>(ptype),dx1-dx0,dy1-dy0) &amp;&amp;
+<a name="l00188"></a>00188                    !<a class="code" href="namespaceosl.html" title="targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.">hasUnblockableEffect</a>(ptype,dx1-dx,dy1-dy)
+<a name="l00189"></a>00189                    ){
+<a name="l00190"></a>00190                   promotedUnblockableEffect=<span class="keyword">true</span>;
+<a name="l00191"></a>00191                 }
+<a name="l00192"></a>00192               }
+<a name="l00193"></a>00193             }
+<a name="l00194"></a>00194             <span class="keywordflow">if</span>(unblockableEffect 
+<a name="l00195"></a>00195                <span class="comment">//              &amp;&amp; !hasUnblockableEffect(ptype,-dx0,-dy0)</span>
+<a name="l00196"></a>00196                ){
+<a name="l00197"></a>00197               <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#2576c63c0bd6d38290853ecdc9537f5f">shortMoveOffset</a>[ptype](o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>(),sIndex++)=<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx0,dy0);
+<a name="l00198"></a>00198             }
+<a name="l00199"></a>00199             <span class="keywordflow">else</span> <span class="keywordflow">if</span>(effect){
+<a name="l00200"></a>00200               <span class="comment">// 同じ方向の時は，betweenにする</span>
+<a name="l00201"></a>00201               <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#84fc6303041d099ed360a0affba52257">longMoveOffset</a>[ptype](o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>(),lIndex++)=
+<a name="l00202"></a>00202                 <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx0,dy0),<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx0+effectDx,dy0+effectDy));
+<a name="l00203"></a>00203             }
+<a name="l00204"></a>00204             <span class="keywordflow">if</span>(promotedUnblockableEffect 
+<a name="l00205"></a>00205                <span class="comment">//              &amp;&amp;!hasUnblockableEffect(promote(ptype),-dx0,-dy0)</span>
+<a name="l00206"></a>00206                ){
+<a name="l00207"></a>00207               <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#e9db0f4584522e767fa735ab7bbeaf34">shortPromoteMoveOffset</a>[ptype](o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>(),spIndex++)=
+<a name="l00208"></a>00208                 <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx0,dy0);
+<a name="l00209"></a>00209             }
+<a name="l00210"></a>00210           }
+<a name="l00211"></a>00211       }
+<a name="l00212"></a>00212   }
+<a name="l00213"></a>00213 }
+<a name="l00214"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#af9f2a17d2ec63f94c845812e22362d3">00214</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#af9f2a17d2ec63f94c845812e22362d3">osl::move_generator::AddEffect8Table::AddEffect8Table</a>()
+<a name="l00215"></a>00215 {
+<a name="l00216"></a>00216   <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#cdb15ce5c23c4383169a6faea10d55c1">initDropPosition</a>();
+<a name="l00217"></a>00217   <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#c6a68f00b17f2e1b6bca927ebc7ec8ea">initLongDropPosition</a>();
+<a name="l00218"></a>00218   <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3e039b200c95187227e3c7157a7c42e0">initMoveOffset</a>();
+<a name="l00219"></a>00219 }
+<a name="l00220"></a>00220 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00221"></a>00221 <span class="comment">// ;;; mode:c++</span>
+<a name="l00222"></a>00222 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00223"></a>00223 <span class="comment">// ;;; End:</span>
+<a name="l00224"></a>00224 
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:04 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

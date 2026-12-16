@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>addEffect_.tcc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>addEffect_.tcc</h1><code>#include &quot;<a class="el" href="addEffect___8h-source.html">osl/move_generator/addEffect_.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="safeFilter_8h-source.html">osl/move_action/safeFilter.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="open_8h-source.html">osl/move_generator/open.h</a>&quot;</code><br>
+<code>#include &lt;boost/type_traits.hpp&gt;</code><br>
+
+<p>
+<div class="dynheader">
+addEffect_.tccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="addEffect___8tcc__incl.gif" border="0" usemap="#addEffect_.tcc_map" alt=""></center>
+<map name="addEffect_.tcc_map">
+<area shape="rect" href="addEffect___8h.html" title="osl/move_generator/addEffect_.h" alt="" coords="552,161,784,188"><area shape="rect" href="safeFilter_8h.html" title="osl/move_action/safeFilter.h" alt="" coords="1567,239,1764,265"><area shape="rect" href="open_8h.html" title="osl/move_generator/open.h" alt="" coords="1824,84,2021,111"><area shape="rect" href="drop_8h.html" title="osl/move_generator/drop.h" alt="" coords="1215,239,1409,265"><area shape="rect" href="addEffectTable_8h.html" title="osl/move_generator/addEffectTable.h" alt="" coords="535,239,791,265"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1048,625,1141,652"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1951,471,2041,497"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2887,471,2991,497"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="2216,548,2325,575"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2085,393,2173,420"><area shape="rect" href="move__action_2concept_8h.html" title="osl/move_action/concept.h" alt="" coords="1827,316,2019,343"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="2920,316,3099,343"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="2355,548,2448,575"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="2953,625,3063,652"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="2829,548,2920,575"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="640,393,768,420"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="2960,393,3067,420"><area shape="rect" href="nearMask_8h.html" title="osl/container/nearMask.h" alt="" coords="992,316,1173,343"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="472,393,616,420"><area shape="rect" href="carray3d_8h.html" title="osl/misc/carray3d.h" alt="" coords="523,316,667,343"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="765,548,888,575"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="2451,393,2573,420"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="2639,471,2761,497"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="2420,471,2564,497"><area shape="rect" href="safeMove_8h.html" title="osl/move_classifier/safeMove.h" alt="" coords="1483,316,1701,343"><area shape="rect" href="kingOpenMove_8h.html" title="osl/move_classifier/kingOpenMove.h" alt="" coords="1400,393,1651,420"><area shape="rect" href="classifierTraits_8h.html" title="osl/move_classifier/classifierTraits.h" alt="" coords="1267,471,1512,497"><area shape="rect" href="pieceOnBoard_8h.html" title="osl/move_generator/pieceOnBoard.h" alt="" coords="2277,161,2533,188"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="2321,239,2489,265"><area shape="rect" href="promoteType_8h.html" title="osl/move_generator/promoteType.h" alt="" coords="2513,239,2761,265"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="2197,316,2320,343"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="2597,393,2784,420"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="3408,393,3549,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="3293,393,3384,420"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="3224,316,3336,343"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="2643,316,2845,343"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="427,548,691,575"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="3360,316,3659,343"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="2344,316,2467,343"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="addEffect___8tcc__dep__incl.gif" border="0" usemap="#addEffect_.tccdep_map" alt=""></center>
+<map name="addEffect_.tccdep_map">
+<area shape="rect" href="addEffect___8cc.html" title="addEffect_.cc" alt="" coords="5,84,112,111"><area shape="rect" href="checkMovePerf_8cc.html" title="checkMovePerf.cc" alt="" coords="136,84,269,111"></map>
+</div>
+
+<p>
+<a href="addEffect___8tcc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator.html">osl::move_generator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html">osl::move_generator::without_effect</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1without__effect_1_1GoldKingAction.html">osl::move_generator::without_effect::GoldKingAction&lt; State, P, T, Action &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promote不可能な足の短い駒による利きの生成用 Functor  <a href="classosl_1_1move__generator_1_1without__effect_1_1GoldKingAction.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1without__effect_1_1ShortPieceAction.html">osl::move_generator::without_effect::ShortPieceAction&lt; State, P, T, Action &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promote可能な足の短い駒による利きの生成用 Functor  <a href="classosl_1_1move__generator_1_1without__effect_1_1ShortPieceAction.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1without__effect_1_1LongPieceAction.html">osl::move_generator::without_effect::LongPieceAction&lt; State, P, T, Action, isAttackToKing &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">足の長い駒による利きの生成用 Functor  <a href="classosl_1_1move__generator_1_1without__effect_1_1LongPieceAction.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action, bool isPromote&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#ec05562b0fc185c863a24fdce799bcbe">osl::move_generator::without_effect::generateMove</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Position from, Position <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#77abaa891f842d2c542dc1c94491a4d2">osl::move_generator::without_effect::generateLongMoveDirectNoPromote</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Position from, Position <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#372781eb169abcee0c7c401ac516ecb6">osl::move_generator::without_effect::generateLongMoveDirectCanPromote</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Position from, Position <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, bool isAttackToKing&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#6b52c5ca1fc82b8e0a870995a2f847f6">osl::move_generator::without_effect::isEmptyOrAdditional</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Position from, Position to, int &amp;count)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action, bool canPromote, bool isAttackToKing&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#0d551d65981ae18a23dee68dad85ece1">osl::move_generator::without_effect::generateLongMove</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Position from, Position <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action, bool isLong, bool isAttackToKing&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#0cf2699b73f4ff16db2530a1695b3c56">osl::move_generator::without_effect::generateDrop</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Position <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

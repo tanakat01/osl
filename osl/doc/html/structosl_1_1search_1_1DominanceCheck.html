@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::search::DominanceCheck</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="structosl_1_1search_1_1DominanceCheck.html">DominanceCheck</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::search::DominanceCheck</h1><!-- doxytag: class="osl::search::DominanceCheck" --><code>#include &lt;<a class="el" href="dominanceCheck_8h-source.html">dominanceCheck.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1search_1_1DominanceCheck-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b">Result</a> { <a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317bc0da9949da25569a0eec04e62e0f0206">NORMAL</a> = 0, 
+<a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b9b5c9ad706771cb020d07bf023658fcb">WIN</a>, 
+<a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317bfccc04080c8c33d7df46f8f1d6908a47">LOSE</a>
+ }</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b">Result</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1DominanceCheck.html#7a9210428f26b6f9b2ab2d435c9150a6">detect</a> (const HashKeyStack &amp;<a class="el" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>, const HashKey &amp;next_state)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">駒損するループの検出.  <a href="#7a9210428f26b6f9b2ab2d435c9150a6"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="dominanceCheck_8h-source.html">dominanceCheck.h</a> の <a class="el" href="dominanceCheck_8h-source.html#l00011">11</a> 行で定義されています。</p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="677e876736c0771c359ae989e214317b"></a><!-- doxytag: member="osl::search::DominanceCheck::Result" ref="677e876736c0771c359ae989e214317b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b">osl::search::DominanceCheck::Result</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="677e876736c0771c359ae989e214317bc0da9949da25569a0eec04e62e0f0206"></a><!-- doxytag: member="NORMAL" ref="677e876736c0771c359ae989e214317bc0da9949da25569a0eec04e62e0f0206" args="" -->NORMAL</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="677e876736c0771c359ae989e214317b9b5c9ad706771cb020d07bf023658fcb"></a><!-- doxytag: member="WIN" ref="677e876736c0771c359ae989e214317b9b5c9ad706771cb020d07bf023658fcb" args="" -->WIN</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="677e876736c0771c359ae989e214317bfccc04080c8c33d7df46f8f1d6908a47"></a><!-- doxytag: member="LOSE" ref="677e876736c0771c359ae989e214317bfccc04080c8c33d7df46f8f1d6908a47" args="" -->LOSE</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="dominanceCheck_8h-source.html">dominanceCheck.h</a> の <a class="el" href="dominanceCheck_8h-source.html#l00013">13</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="7a9210428f26b6f9b2ab2d435c9150a6"></a><!-- doxytag: member="osl::search::DominanceCheck::detect" ref="7a9210428f26b6f9b2ab2d435c9150a6" args="(const HashKeyStack &amp;history, const HashKey &amp;next_state)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b">Result</a> osl::search::DominanceCheck::detect           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKeyStack &amp;&nbsp;</td>
+          <td class="paramname"> <em>history</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>next_state</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+駒損するループの検出. 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>true なら直前の指手は指してはいけない </dd></dl>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>history</em>&nbsp;</td><td>今までの局面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>next_state</em>&nbsp;</td><td>次の局面 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="dominanceCheck_8h-source.html">dominanceCheck.h</a> の <a class="el" href="dominanceCheck_8h-source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="pieceStand_8h-source.html#l00154">osl::PieceStand::hasMoreThan()</a>, <a class="el" href="dominanceCheck_8h-source.html#l00013">LOSE</a>, <a class="el" href="dominanceCheck_8h-source.html#l00013">NORMAL</a>, と <a class="el" href="dominanceCheck_8h-source.html#l00013">WIN</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01200">osl::search::AlphaBeta2Tree::alphaBetaSearch()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00124">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchWithMove()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="dominanceCheck_8h-source.html">dominanceCheck.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

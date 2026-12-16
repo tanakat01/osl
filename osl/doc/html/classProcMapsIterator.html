@@ -1,0 +1,651 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス ProcMapsIterator</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス ProcMapsIterator</h1><!-- doxytag: class="ProcMapsIterator" --><code>#include &lt;<a class="el" href="sysinfo_8h-source.html">sysinfo.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+ProcMapsIteratorのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classProcMapsIterator__coll__graph.gif" border="0" usemap="#ProcMapsIterator__coll__map" alt="Collaboration graph"></center>
+<map name="ProcMapsIterator__coll__map">
+<area shape="rect" href="structProcMapsIterator_1_1Buffer.html" title="ProcMapsIterator::Buffer" alt="" coords="5,7,181,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classProcMapsIterator-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#94596c093e4969b05133d4ce19d789b8">ProcMapsIterator</a> (pid_t pid)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#d9c7f1f69dc6109ed96f9071c47dccbe">ProcMapsIterator</a> (pid_t pid, <a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *buffer)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#866a804838a6a0bc937e80a1584b07ab">ProcMapsIterator</a> (pid_t pid, <a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *buffer, bool use_maps_backing)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#00fbee77c281c71af6269a2470153601">Valid</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#c46243bbf86700d5e411d9d9ee4a48e8">CurrentLine</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#81c78c98ffd7d3102eb6245baeb9817b">Next</a> (<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *start, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *end, char **flags, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *offset, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> *inode, char **filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#26aaffd7694bc45dcb44e30e0666c84e">NextExt</a> (<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *start, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *end, char **flags, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *offset, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> *inode, char **filename, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *file_mapping, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *file_pages, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *anon_mapping, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *anon_pages, dev_t *dev)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#3bd10b98b43fe0d9c0531da7bb485347">~ProcMapsIterator</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#596e326697090ebd5a28422ada7d795b">FormatLine</a> (char *buffer, int bufsize, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> start, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> end, const char *flags, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> offset, <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> inode, const char *filename, dev_t dev)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#ebf73c6ef9cb5742da02fd102af9e9fb">Init</a> (pid_t pid, <a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *buffer, bool use_maps_backing)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#ffa76ba17ed5f3e7c4a078c728cb91ca">ibuf_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#144508372d2686cb14a1955b5eeb7bb5">stext_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#10c517a6d478db9ef1b5c54b6a4e28be">etext_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#072b047feba00434fe86916591a5b341">nextline_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#3c9d330c53e760c26e691cad7e80457d">ebuf_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#e30b0574836686c86e32501b1e8f2f00">fd_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#d4420a499de22e9a2b4090edb15557a7">flags_</a> [10]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#405a5178e854a2d3dcb192432263cf26">dynamic_buffer_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classProcMapsIterator.html#3667e3e7be0d4f9d3d1984bb42ff3275">using_maps_backing_</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00072">72</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="94596c093e4969b05133d4ce19d789b8"></a><!-- doxytag: member="ProcMapsIterator::ProcMapsIterator" ref="94596c093e4969b05133d4ce19d789b8" args="(pid_t pid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ProcMapsIterator::ProcMapsIterator           </td>
+          <td>(</td>
+          <td class="paramtype">pid_t&nbsp;</td>
+          <td class="paramname"> <em>pid</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="d9c7f1f69dc6109ed96f9071c47dccbe"></a><!-- doxytag: member="ProcMapsIterator::ProcMapsIterator" ref="d9c7f1f69dc6109ed96f9071c47dccbe" args="(pid_t pid, Buffer *buffer)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ProcMapsIterator::ProcMapsIterator           </td>
+          <td>(</td>
+          <td class="paramtype">pid_t&nbsp;</td>
+          <td class="paramname"> <em>pid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *&nbsp;</td>
+          <td class="paramname"> <em>buffer</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="866a804838a6a0bc937e80a1584b07ab"></a><!-- doxytag: member="ProcMapsIterator::ProcMapsIterator" ref="866a804838a6a0bc937e80a1584b07ab" args="(pid_t pid, Buffer *buffer, bool use_maps_backing)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ProcMapsIterator::ProcMapsIterator           </td>
+          <td>(</td>
+          <td class="paramtype">pid_t&nbsp;</td>
+          <td class="paramname"> <em>pid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *&nbsp;</td>
+          <td class="paramname"> <em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>use_maps_backing</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="3bd10b98b43fe0d9c0531da7bb485347"></a><!-- doxytag: member="ProcMapsIterator::~ProcMapsIterator" ref="3bd10b98b43fe0d9c0531da7bb485347" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ProcMapsIterator::~ProcMapsIterator           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="00fbee77c281c71af6269a2470153601"></a><!-- doxytag: member="ProcMapsIterator::Valid" ref="00fbee77c281c71af6269a2470153601" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ProcMapsIterator::Valid           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="c46243bbf86700d5e411d9d9ee4a48e8"></a><!-- doxytag: member="ProcMapsIterator::CurrentLine" ref="c46243bbf86700d5e411d9d9ee4a48e8" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* ProcMapsIterator::CurrentLine           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="sysinfo_8h-source.html#l00164">stext_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="596e326697090ebd5a28422ada7d795b"></a><!-- doxytag: member="ProcMapsIterator::FormatLine" ref="596e326697090ebd5a28422ada7d795b" args="(char *buffer, int bufsize, uint64 start, uint64 end, const char *flags, uint64 offset, int64 inode, const char *filename, dev_t dev)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int ProcMapsIterator::FormatLine           </td>
+          <td>(</td>
+          <td class="paramtype">char *&nbsp;</td>
+          <td class="paramname"> <em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>bufsize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>&nbsp;</td>
+          <td class="paramname"> <em>end</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>&nbsp;</td>
+          <td class="paramname"> <em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>&nbsp;</td>
+          <td class="paramname"> <em>inode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dev_t&nbsp;</td>
+          <td class="paramname"> <em>dev</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="81c78c98ffd7d3102eb6245baeb9817b"></a><!-- doxytag: member="ProcMapsIterator::Next" ref="81c78c98ffd7d3102eb6245baeb9817b" args="(uint64 *start, uint64 *end, char **flags, uint64 *offset, int64 *inode, char **filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ProcMapsIterator::Next           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>end</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> *&nbsp;</td>
+          <td class="paramname"> <em>inode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>filename</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="26aaffd7694bc45dcb44e30e0666c84e"></a><!-- doxytag: member="ProcMapsIterator::NextExt" ref="26aaffd7694bc45dcb44e30e0666c84e" args="(uint64 *start, uint64 *end, char **flags, uint64 *offset, int64 *inode, char **filename, uint64 *file_mapping, uint64 *file_pages, uint64 *anon_mapping, uint64 *anon_pages, dev_t *dev)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ProcMapsIterator::NextExt           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>end</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> *&nbsp;</td>
+          <td class="paramname"> <em>inode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>filename</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>file_mapping</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>file_pages</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>anon_mapping</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> *&nbsp;</td>
+          <td class="paramname"> <em>anon_pages</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dev_t *&nbsp;</td>
+          <td class="paramname"> <em>dev</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="ebf73c6ef9cb5742da02fd102af9e9fb"></a><!-- doxytag: member="ProcMapsIterator::Init" ref="ebf73c6ef9cb5742da02fd102af9e9fb" args="(pid_t pid, Buffer *buffer, bool use_maps_backing)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ProcMapsIterator::Init           </td>
+          <td>(</td>
+          <td class="paramtype">pid_t&nbsp;</td>
+          <td class="paramname"> <em>pid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a> *&nbsp;</td>
+          <td class="paramname"> <em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>use_maps_backing</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="ffa76ba17ed5f3e7c4a078c728cb91ca"></a><!-- doxytag: member="ProcMapsIterator::ibuf_" ref="ffa76ba17ed5f3e7c4a078c728cb91ca" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="classProcMapsIterator.html#ffa76ba17ed5f3e7c4a078c728cb91ca">ProcMapsIterator::ibuf_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00163">163</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="144508372d2686cb14a1955b5eeb7bb5"></a><!-- doxytag: member="ProcMapsIterator::stext_" ref="144508372d2686cb14a1955b5eeb7bb5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="classProcMapsIterator.html#144508372d2686cb14a1955b5eeb7bb5">ProcMapsIterator::stext_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00164">164</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="sysinfo_8h-source.html#l00107">CurrentLine()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="10c517a6d478db9ef1b5c54b6a4e28be"></a><!-- doxytag: member="ProcMapsIterator::etext_" ref="10c517a6d478db9ef1b5c54b6a4e28be" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="classProcMapsIterator.html#10c517a6d478db9ef1b5c54b6a4e28be">ProcMapsIterator::etext_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00165">165</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="072b047feba00434fe86916591a5b341"></a><!-- doxytag: member="ProcMapsIterator::nextline_" ref="072b047feba00434fe86916591a5b341" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="classProcMapsIterator.html#072b047feba00434fe86916591a5b341">ProcMapsIterator::nextline_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00166">166</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c9d330c53e760c26e691cad7e80457d"></a><!-- doxytag: member="ProcMapsIterator::ebuf_" ref="3c9d330c53e760c26e691cad7e80457d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* <a class="el" href="classProcMapsIterator.html#3c9d330c53e760c26e691cad7e80457d">ProcMapsIterator::ebuf_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00167">167</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e30b0574836686c86e32501b1e8f2f00"></a><!-- doxytag: member="ProcMapsIterator::fd_" ref="e30b0574836686c86e32501b1e8f2f00" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classProcMapsIterator.html#e30b0574836686c86e32501b1e8f2f00">ProcMapsIterator::fd_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00186">186</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d4420a499de22e9a2b4090edb15557a7"></a><!-- doxytag: member="ProcMapsIterator::flags_" ref="d4420a499de22e9a2b4090edb15557a7" args="[10]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char <a class="el" href="classProcMapsIterator.html#d4420a499de22e9a2b4090edb15557a7">ProcMapsIterator::flags_</a>[10]<code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00188">188</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="405a5178e854a2d3dcb192432263cf26"></a><!-- doxytag: member="ProcMapsIterator::dynamic_buffer_" ref="405a5178e854a2d3dcb192432263cf26" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structProcMapsIterator_1_1Buffer.html">Buffer</a>* <a class="el" href="classProcMapsIterator.html#405a5178e854a2d3dcb192432263cf26">ProcMapsIterator::dynamic_buffer_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00189">189</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3667e3e7be0d4f9d3d1984bb42ff3275"></a><!-- doxytag: member="ProcMapsIterator::using_maps_backing_" ref="3667e3e7be0d4f9d3d1984bb42ff3275" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classProcMapsIterator.html#3667e3e7be0d4f9d3d1984bb42ff3275">ProcMapsIterator::using_maps_backing_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="sysinfo_8h-source.html">sysinfo.h</a> の <a class="el" href="sysinfo_8h-source.html#l00190">190</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="sysinfo_8h-source.html">sysinfo.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

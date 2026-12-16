@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>bookPlayer.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>bookPlayer.cc</h1><a href="bookPlayer_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* bookPlayer.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="bookPlayer_8h.html">osl/game_playing/bookPlayer.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="gameState_8h.html">osl/game_playing/gameState.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="openingBookTracer_8h.html">osl/game_playing/openingBookTracer.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fbc1d54528634968224cfad22a2c52d1" title="所有権移転: new したものを渡すこと">osl::game_playing::</a>
+<a name="l00009"></a>00009 <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fbc1d54528634968224cfad22a2c52d1" title="所有権移転: new したものを渡すこと">BookPlayer::</a>
+<a name="l00010"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fbc1d54528634968224cfad22a2c52d1">00010</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fbc1d54528634968224cfad22a2c52d1" title="所有権移転: new したものを渡すこと">BookPlayer</a>(<a class="code" href="classosl_1_1game__playing_1_1OpeningBookTracer.html" title="定跡の追跡">OpeningBookTracer</a> *b, <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a> *s)
+<a name="l00011"></a>00011   : <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>(b), searcher(s), book_limit(-1), current_moves(0)
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013 }
+<a name="l00014"></a>00014 
+<a name="l00015"></a>00015 <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#55e1c0e4250568526bae5cfb9f637f9a">osl::game_playing::</a>
+<a name="l00016"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#55e1c0e4250568526bae5cfb9f637f9a">00016</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#55e1c0e4250568526bae5cfb9f637f9a">BookPlayer::~BookPlayer</a>()
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018 }
+<a name="l00019"></a>00019 
+<a name="l00020"></a>00020 <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">osl::game_playing::ComputerPlayer</a>* <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#0d75ea142f00a64fa594530b06fd62bf" title="new したものを返す">osl::game_playing::</a>
+<a name="l00021"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#0d75ea142f00a64fa594530b06fd62bf">00021</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#0d75ea142f00a64fa594530b06fd62bf" title="new したものを返す">BookPlayer::clone</a>()<span class="keyword"> const</span>
+<a name="l00022"></a>00022 <span class="keyword"></span>{
+<a name="l00023"></a>00023   <span class="keywordflow">return</span> <span class="keyword">new</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fbc1d54528634968224cfad22a2c52d1" title="所有権移転: new したものを渡すこと">BookPlayer</a>(<a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#683d2e620f03313d7a6014b28295b915">book</a>-&gt;clone(), <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#583d0255294b35c14676e5a47373364e">searcher</a>-&gt;clone());
+<a name="l00024"></a>00024 }
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#5233a5bd5c3700bbb7bb414d437861f1" title="何手まで定跡を使うかを設定.">osl::game_playing::</a>
+<a name="l00027"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#5233a5bd5c3700bbb7bb414d437861f1">00027</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#5233a5bd5c3700bbb7bb414d437861f1" title="何手まで定跡を使うかを設定.">BookPlayer::setBookLimit</a>(<span class="keywordtype">int</span> new_limit)
+<a name="l00028"></a>00028 {
+<a name="l00029"></a>00029   <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#faa6b0deddb52dd1f0ae6cf3d6f66f4f">book_limit</a> = new_limit;
+<a name="l00030"></a>00030 }
+<a name="l00031"></a>00031 
+<a name="l00032"></a>00032 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#e3e02b749b333d9287e69a9cc3efeb49">osl::game_playing::</a>
+<a name="l00033"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#e3e02b749b333d9287e69a9cc3efeb49">00033</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#e3e02b749b333d9287e69a9cc3efeb49">BookPlayer::pushMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m)
+<a name="l00034"></a>00034 {
+<a name="l00035"></a>00035   ++<a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ad5f56c3bd765fc370336f763c3cb545">current_moves</a>;
+<a name="l00036"></a>00036   <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#683d2e620f03313d7a6014b28295b915">book</a>-&gt;update(m);
+<a name="l00037"></a>00037   <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#583d0255294b35c14676e5a47373364e">searcher</a>-&gt;pushMove(m);
+<a name="l00038"></a>00038 }
+<a name="l00039"></a>00039 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#e4651ab7a3c7ff5f94bd6a27b68042cf">osl::game_playing::</a>
+<a name="l00040"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#e4651ab7a3c7ff5f94bd6a27b68042cf">00040</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#e4651ab7a3c7ff5f94bd6a27b68042cf">BookPlayer::popMove</a>()
+<a name="l00041"></a>00041 {
+<a name="l00042"></a>00042   --<a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ad5f56c3bd765fc370336f763c3cb545">current_moves</a>;
+<a name="l00043"></a>00043   <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#683d2e620f03313d7a6014b28295b915">book</a>-&gt;popMove();
+<a name="l00044"></a>00044   <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#583d0255294b35c14676e5a47373364e">searcher</a>-&gt;popMove();
+<a name="l00045"></a>00045 }
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ecd99ac2570dbbdedad919a9fdbce291">osl::game_playing::</a>
+<a name="l00048"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ecd99ac2570dbbdedad919a9fdbce291">00048</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ecd99ac2570dbbdedad919a9fdbce291">BookPlayer::bookAvailable</a>()<span class="keyword"> const</span>
+<a name="l00049"></a>00049 <span class="keyword"></span>{
+<a name="l00050"></a>00050   <span class="keywordflow">return</span> (! <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#683d2e620f03313d7a6014b28295b915">book</a>-&gt;isOutOfBook())
+<a name="l00051"></a>00051     &amp;&amp; (<a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#faa6b0deddb52dd1f0ae6cf3d6f66f4f">book_limit</a> &lt; 0 || <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ad5f56c3bd765fc370336f763c3cb545">current_moves</a> &lt; <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#faa6b0deddb52dd1f0ae6cf3d6f66f4f">book_limit</a>);
+<a name="l00052"></a>00052 }
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054 <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#39f3d208bc87d97372d63ab46b0957af">osl::game_playing::</a>
+<a name="l00055"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#39f3d208bc87d97372d63ab46b0957af">00055</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#39f3d208bc87d97372d63ab46b0957af">BookPlayer::selectBestMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keywordtype">int</span> seconds, <span class="keywordtype">int</span> byoyomi)
+<a name="l00056"></a>00056 {
+<a name="l00057"></a>00057   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#ecd99ac2570dbbdedad919a9fdbce291">bookAvailable</a>())
+<a name="l00058"></a>00058   {
+<a name="l00059"></a>00059     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move = <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#683d2e620f03313d7a6014b28295b915">book</a>-&gt;selectMove();
+<a name="l00060"></a>00060     <span class="keywordflow">if</span> (best_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()
+<a name="l00061"></a>00061         &amp;&amp; (! state.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#6208ad72cd395a623a00c8daa3c40c12">isIllegal</a>(best_move)))
+<a name="l00062"></a>00062     {
+<a name="l00063"></a>00063       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>(best_move);
+<a name="l00064"></a>00064     }
+<a name="l00065"></a>00065   }
+<a name="l00066"></a>00066   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#583d0255294b35c14676e5a47373364e">searcher</a>-&gt;selectBestMove(state, seconds, byoyomi);
+<a name="l00067"></a>00067 }
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fb1f62128bd123d8fe6249749f7795b1" title="相手時間の探索を許可する (GameManager が操作)">osl::game_playing::</a>
+<a name="l00070"></a><a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fb1f62128bd123d8fe6249749f7795b1">00070</a> <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#fb1f62128bd123d8fe6249749f7795b1" title="相手時間の探索を許可する (GameManager が操作)">BookPlayer::allowSpeculativeSearch</a>(<span class="keywordtype">bool</span> value)
+<a name="l00071"></a>00071 {
+<a name="l00072"></a>00072   <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html#c1905c84e38b55627a9d2af924ca1da8" title="相手時間の探索を許可する (GameManager が操作)">ComputerPlayer::allowSpeculativeSearch</a>(value);
+<a name="l00073"></a>00073   <a class="code" href="classosl_1_1game__playing_1_1BookPlayer.html#583d0255294b35c14676e5a47373364e">searcher</a>-&gt;allowSpeculativeSearch(value);
+<a name="l00074"></a>00074 }
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00077"></a>00077 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00078"></a>00078 <span class="comment">// ;;; mode:c++</span>
+<a name="l00079"></a>00079 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00080"></a>00080 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

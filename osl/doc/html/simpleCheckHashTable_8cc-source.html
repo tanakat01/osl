@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>simpleCheckHashTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>simpleCheckHashTable.cc</h1><a href="simpleCheckHashTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="simpleCheckHashTable_8h.html">osl/checkmate/simpleCheckHashTable.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="hash__map_8h.html">osl/stl/hash_map.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>checkmate
+<a name="l00011"></a>00011   {
+<a name="l00012"></a>00012     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1checkmate.html">initial_capacity</a> = 1000000;
+<a name="l00013"></a>00013     <span class="keyword">typedef</span> hash_map&lt;HashKey,CheckHashRecord&gt; <a class="code" href="oraclePoolLastMove_8cc.html#c358b4d65743cb5c3769bd3e970bd172">hash_map_t</a>;
+<a name="l00014"></a><a class="code" href="structosl_1_1checkmate_1_1SimpleCheckHashTable_1_1Table.html">00014</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1SimpleCheckHashTable_1_1Table.html">SimpleCheckHashTable::Table</a> : <span class="keyword">public</span> <a class="code" href="namespaceosl_1_1checkmate.html">hash_map_t</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a><a class="code" href="structosl_1_1checkmate_1_1SimpleCheckHashTable_1_1Table.html#e0370777f7d6252e9a4774f36016ab50">00016</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1checkmate_1_1SimpleCheckHashTable_1_1Table.html#e0370777f7d6252e9a4774f36016ab50">Table</a>(<span class="keywordtype">size_t</span> capacity) : <a class="code" href="namespaceosl_1_1checkmate.html">hash_map_t</a>(capacity)
+<a name="l00017"></a>00017       {
+<a name="l00018"></a>00018       }
+<a name="l00019"></a>00019     };
+<a name="l00020"></a>00020   
+<a name="l00021"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#75fd45c9fd85e87cd1fac12bcc4c50c3">00021</a>     <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#75fd45c9fd85e87cd1fac12bcc4c50c3">SimpleCheckHashTable::SimpleCheckHashTable</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> a)
+<a name="l00022"></a>00022       : table(new <a class="code" href="structosl_1_1checkmate_1_1SimpleCheckHashTable_1_1Table.html">Table</a>(<a class="code" href="namespaceosl_1_1checkmate.html">initial_capacity</a>)), attacker(a)
+<a name="l00023"></a>00023     {
+<a name="l00024"></a>00024     }
+<a name="l00025"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#080050f6dd171ccd70b5fb6579d61ff3">00025</a>     <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#080050f6dd171ccd70b5fb6579d61ff3">SimpleCheckHashTable::~SimpleCheckHashTable</a>()
+<a name="l00026"></a>00026     {
+<a name="l00027"></a>00027 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00028"></a>00028 <span class="preprocessor"></span>      <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#f7fa6a8fa2beeca4a4a96a029732ce8a">confirmNoVisitedRecords</a>();
+<a name="l00029"></a>00029 <span class="preprocessor">#endif</span>
+<a name="l00030"></a>00030 <span class="preprocessor"></span>    }
+<a name="l00031"></a>00031 
+<a name="l00032"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#930292cf7c5ef6c2f3820c20fc987c1e">00032</a>     <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> * <a class="code" href="namespaceosl.html">SimpleCheckHashTable::find</a>(<span class="keyword">const</span> HashKey&amp; key)
+<a name="l00033"></a>00033     {
+<a name="l00034"></a>00034       Table::iterator it=<a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;find(key);
+<a name="l00035"></a>00035       <span class="keywordflow">if</span> (it==<a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;end()) 
+<a name="l00036"></a>00036         <span class="keywordflow">return</span> 0;
+<a name="l00037"></a>00037       <span class="keywordflow">return</span> &amp;it-&gt;second;
+<a name="l00038"></a>00038     }
+<a name="l00039"></a>00039   
+<a name="l00040"></a>00040     <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> * <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#daa2a0a8483f1222533c44518fe85cbf">SimpleCheckHashTable::</a>
+<a name="l00041"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#daa2a0a8483f1222533c44518fe85cbf">00041</a> <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#daa2a0a8483f1222533c44518fe85cbf">    allocate</a>(<span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; white_stand,
+<a name="l00042"></a>00042              <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp;)
+<a name="l00043"></a>00043     {
+<a name="l00044"></a>00044       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *result = &amp;(*table)[key];
+<a name="l00045"></a>00045       <span class="keywordflow">if</span> ((result-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#156dea27e35c235615b3a03dee49f992">stand</a>(<a class="code" href="namespaceosl.html">BLACK</a>) != key.blackStand())
+<a name="l00046"></a>00046           || (result-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#156dea27e35c235615b3a03dee49f992">stand</a>(<a class="code" href="namespaceosl.html">WHITE</a>) != white_stand))
+<a name="l00047"></a>00047         *result = <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>(key.blackStand(), white_stand);
+<a name="l00048"></a>00048       <span class="keywordflow">return</span> result;
+<a name="l00049"></a>00049     }
+<a name="l00050"></a>00050 
+<a name="l00051"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#6aab3ca520307414aa5d4597a93bd62a">00051</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#6aab3ca520307414aa5d4597a93bd62a">SimpleCheckHashTable::clear</a>(){
+<a name="l00052"></a>00052       <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">TwinTableHolder::clear</a>();
+<a name="l00053"></a>00053       <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;clear();
+<a name="l00054"></a>00054     }
+<a name="l00055"></a>00055 
+<a name="l00056"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#c5859c57d84516b16a1cce0b35bb456c">00056</a>     <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> * <a class="code" href="namespaceosl.html">SimpleCheckHashTable::find</a>(<span class="keyword">const</span> HashKey&amp; key)<span class="keyword"> const</span>
+<a name="l00057"></a>00057 <span class="keyword">    </span>{
+<a name="l00058"></a>00058       Table::const_iterator it=<a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;find(key);
+<a name="l00059"></a>00059       <span class="keywordflow">if</span> (it==<a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;end()) 
+<a name="l00060"></a>00060         <span class="keywordflow">return</span> 0;
+<a name="l00061"></a>00061       <span class="keywordflow">return</span> &amp;it-&gt;second;
+<a name="l00062"></a>00062     }
+<a name="l00063"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#caa926b16f08f8c850d2d44628b51e6b">00063</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#caa926b16f08f8c850d2d44628b51e6b">SimpleCheckHashTable::size</a>()<span class="keyword"> const</span>{
+<a name="l00064"></a>00064       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;size();
+<a name="l00065"></a>00065     }
+<a name="l00066"></a><a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#f7fa6a8fa2beeca4a4a96a029732ce8a">00066</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#f7fa6a8fa2beeca4a4a96a029732ce8a">SimpleCheckHashTable::confirmNoVisitedRecords</a>()<span class="keyword"> const</span>
+<a name="l00067"></a>00067 <span class="keyword">    </span>{
+<a name="l00068"></a>00068       <span class="keywordtype">size_t</span> visited = 0;
+<a name="l00069"></a>00069       <span class="keywordflow">for</span> (Table::const_iterator p=<a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;begin(); p!=<a class="code" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html#73f9ed611bb90f964e50d600e8454570">table</a>-&gt;end(); ++p)
+<a name="l00070"></a>00070       {
+<a name="l00071"></a>00071         <span class="keywordflow">if</span> (p-&gt;second.isVisited)
+<a name="l00072"></a>00072         {
+<a name="l00073"></a>00073           ++visited;
+<a name="l00074"></a>00074           std::cerr &lt;&lt; p-&gt;first &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; &amp;p-&gt;second &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00075"></a>00075         }
+<a name="l00076"></a>00076       }
+<a name="l00077"></a>00077       <span class="keywordflow">if</span> (visited)
+<a name="l00078"></a>00078       {
+<a name="l00079"></a>00079         std::cerr &lt;&lt; <span class="stringliteral">"SimpleCheckHashTable::confirmNoVisitedRecords "</span> 
+<a name="l00080"></a>00080                   &lt;&lt; visited &lt;&lt; <span class="stringliteral">" visited nodes found\n"</span>;
+<a name="l00081"></a>00081       }
+<a name="l00082"></a>00082     }
+<a name="l00083"></a>00083   } <span class="comment">// namespace checkmate</span>
+<a name="l00084"></a>00084 } <span class="comment">// namespace osl</span>
+<a name="l00085"></a>00085 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00086"></a>00086 <span class="comment">// ;;; mode:c++</span>
+<a name="l00087"></a>00087 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00088"></a>00088 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

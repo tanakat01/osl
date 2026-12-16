@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>alphaBeta2Parallel.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>alphaBeta2Parallel.h</h1><a href="alphaBeta2Parallel_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* alphaBeta2Parallel.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _ALPHABETA2PARALLEL_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _ALPHABETA2PARALLEL_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00007"></a>00007 <span class="preprocessor"></span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="alphaBeta2_8h.html">osl/search/alphaBeta2.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="atomicCounter_8h.html">osl/misc/atomicCounter.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;boost/thread/thread.hpp&gt;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &lt;boost/thread/mutex.hpp&gt;</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include &lt;boost/ptr_container/ptr_vector.hpp&gt;</span>
+<a name="l00015"></a>00015 
+<a name="l00016"></a>00016 <span class="preprocessor">#define SPLIT_STAT</span>
+<a name="l00017"></a>00017 <span class="preprocessor"></span><span class="comment">// #define OSL_SMP_NO_SPLIT_ROOT</span>
+<a name="l00018"></a>00018 
+<a name="l00019"></a>00019 <span class="keyword">namespace </span>osl
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00022"></a>00022   {
+<a name="l00023"></a>00023     <span class="comment">// block_id: -1 illegal, 0 not used (master tree), 1- parallel search</span>
+<a name="l00024"></a>00024     <span class="keyword">struct </span>AlphaBeta2Parallel : boost::noncopyable
+<a name="l00025"></a>00025     {
+<a name="l00026"></a>00026       <span class="keyword">struct </span>TreeInfoCommon
+<a name="l00027"></a>00027       {
+<a name="l00028"></a>00028         <span class="keywordtype">int</span> thread_id;
+<a name="l00029"></a>00029         <span class="keyword">volatile</span> <span class="keywordtype">int</span> nprocs;
+<a name="l00030"></a>00030         MoveLogProb best_move;
+<a name="l00031"></a>00031         AlphaBeta2::Window window;
+<a name="l00032"></a>00032         <span class="keywordtype">int</span> value;
+<a name="l00033"></a>00033         <span class="keywordtype">size_t</span> nodes_searched;
+<a name="l00034"></a>00034         <span class="keywordtype">bool</span> is_root, in_pv;
+<a name="l00035"></a>00035         <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn;
+<a name="l00036"></a>00036       };
+<a name="l00037"></a>00037       <span class="keyword">struct </span>TreeInfo : <span class="keyword">public</span> TreeInfoCommon
+<a name="l00038"></a>00038       {
+<a name="l00039"></a>00039         CArray&lt;volatile int, OslConfig::MaxThreads&gt; siblings;
+<a name="l00040"></a>00040         <span class="keyword">volatile</span> <span class="keywordtype">int</span> parent;
+<a name="l00041"></a>00041         MoveLogProbVector <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00042"></a>00042         <span class="keyword">volatile</span> <span class="keywordtype">int</span> move_index, search_value;
+<a name="l00043"></a>00043         <span class="keywordtype">int</span> alpha_update, last_alpha_update;
+<a name="l00044"></a>00044         <span class="keyword">volatile</span> <span class="keywordtype">bool</span> used;
+<a name="l00045"></a>00045         LightMutex lock;
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047         TreeInfo() : used(0)
+<a name="l00048"></a>00048         {
+<a name="l00049"></a>00049           siblings.fill(0);
+<a name="l00050"></a>00050         }
+<a name="l00051"></a>00051         <span class="keywordtype">void</span> <span class="keyword">set</span>(<span class="keyword">const</span> TreeInfo&amp; parent, <span class="keywordtype">int</span> max_threads)
+<a name="l00052"></a>00052         {
+<a name="l00053"></a>00053           TreeInfoCommon::operator=(parent);
+<a name="l00054"></a>00054           used = <span class="keyword">true</span>;
+<a name="l00055"></a>00055           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;max_threads; i++)
+<a name="l00056"></a>00056             siblings[i] = 0;
+<a name="l00057"></a>00057           search_value = 0;  
+<a name="l00058"></a>00058         }
+<a name="l00059"></a>00059       };
+<a name="l00060"></a>00060       <span class="keyword">struct </span>Worker
+<a name="l00061"></a>00061       {
+<a name="l00062"></a>00062         AlphaBeta2Parallel *shared;
+<a name="l00063"></a>00063         <span class="keywordtype">int</span> thread_id;
+<a name="l00064"></a>00064         Worker(<span class="keywordtype">int</span> tid, AlphaBeta2Parallel *shared);
+<a name="l00065"></a>00065         <span class="keywordtype">void</span> operator()();
+<a name="l00066"></a>00066       };
+<a name="l00067"></a>00067       <span class="keyword">struct </span>LivingThreadLock;
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1search_1_1SearchState2Core.html#ae40d1fa3bc99dfeee6590ba95c60ed3">SearchState2::checkmate_t</a> <a class="code" href="range-vs-nodes_8cc.html#7a23e4fb8837bf60037b151ed7880d5e">checkmate_t</a>;
+<a name="l00070"></a>00070       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> MaxBlocksPerCpu = 32;
+<a name="l00071"></a>00071       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> MaxBlocks = <a class="code" href="structosl_1_1OslConfig.html#afb3c3a5f7140941dc45a80055e0ae49f">OslConfig::MaxThreads</a>*MaxBlocksPerCpu+1;
+<a name="l00072"></a>00072       CArray&lt;volatile int, OslConfig::MaxThreads&gt; job;
+<a name="l00073"></a>00073       CArray&lt;checkmate_t*, OslConfig::MaxThreads&gt; checkmate;
+<a name="l00074"></a>00074       CArray&lt;AlphaBeta2Tree*,MaxBlocks&gt; tree;
+<a name="l00075"></a>00075       CArray&lt;TreeInfo,MaxBlocks&gt; info;
+<a name="l00077"></a>00077       CArray&lt;volatile int,OslConfig::MaxThreads&gt; waiting;
+<a name="l00078"></a>00078       CArray&lt;boost::thread*,OslConfig::MaxThreads&gt; threads;
+<a name="l00079"></a>00079       boost::mutex lock_smp, lock_io;
+<a name="l00080"></a>00080       boost::condition condition_smp;
+<a name="l00081"></a>00081       <span class="keyword">volatile</span> <span class="keywordtype">int</span> smp_idle;
+<a name="l00082"></a>00082       <span class="keyword">volatile</span> <span class="keywordtype">bool</span> quit;
+<a name="l00083"></a>00083       <span class="keyword">volatile</span> <span class="keywordtype">int</span> stop_by_alarm;
+<a name="l00084"></a>00084       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> parallel_splits;
+<a name="l00085"></a>00085       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> max_split_depth, descendant_reject, descendant_test;
+<a name="l00086"></a>00086 
+<a name="l00087"></a>00087       boost::mutex living_threads_lock;
+<a name="l00088"></a>00088       boost::condition living_threads_condition;
+<a name="l00089"></a>00089       <span class="keywordtype">int</span> living_threads;
+<a name="l00090"></a>00090 
+<a name="l00091"></a>00091       <span class="keywordtype">int</span> max_threads, max_thread_group;
+<a name="l00092"></a>00092       <span class="keywordtype">int</span> split_min_limit;
+<a name="l00093"></a>00093       AlphaBeta2Tree *master;
+<a name="l00094"></a>00094       <span class="keywordtype">int</span> my_id;
+<a name="l00095"></a>00095       AtomicCounter parallel_abort;
+<a name="l00096"></a>00096       AtomicCounter cancelled_splits;
+<a name="l00097"></a>00097       <span class="keywordtype">bool</span> started;
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099       <span class="keyword">explicit</span> AlphaBeta2Parallel(AlphaBeta2Tree *master);
+<a name="l00100"></a>00100       ~AlphaBeta2Parallel();
+<a name="l00101"></a>00101       <span class="keywordtype">void</span> threadStart();
+<a name="l00102"></a>00102 
+<a name="l00103"></a>00103       <span class="keywordtype">void</span> testStop();
+<a name="l00104"></a>00104       <span class="keywordtype">void</span> waitAll();
+<a name="l00105"></a>00105 
+<a name="l00106"></a>00106       <span class="keywordtype">void</span> <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(<span class="keywordtype">int</span> tree_id);
+<a name="l00107"></a>00107       <span class="keywordtype">void</span> threadWait(<span class="keywordtype">int</span> thread_id, <span class="keywordtype">int</span> waiting);
+<a name="l00109"></a>00109       <span class="keywordtype">bool</span> split(AlphaBeta2Tree *tree, <span class="keywordtype">int</span> tree_id, <span class="keywordtype">int</span> thread_id);
+<a name="l00110"></a>00110       <span class="keywordtype">void</span> stopThread(<span class="keywordtype">int</span> tree_id);
+<a name="l00111"></a>00111       <span class="keywordtype">void</span> copyToParent(<span class="keywordtype">int</span> parent, <span class="keywordtype">int</span> child);
+<a name="l00113"></a>00113       <span class="keywordtype">int</span> copyToChild(<span class="keywordtype">int</span> parent, <span class="keywordtype">int</span> thread_id);
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115       <span class="keywordtype">int</span> treeId(AlphaBeta2Tree *tree);
+<a name="l00116"></a>00116       <span class="keywordtype">int</span> parentID(<span class="keywordtype">int</span> tree_id) { <span class="keywordflow">return</span> info[tree_id].parent; }
+<a name="l00117"></a>00117       TreeInfo* parent(<span class="keywordtype">int</span> tree_id) { <span class="keywordflow">return</span> &amp;info[parentID(tree_id)]; }
+<a name="l00118"></a>00118       <span class="keyword">const</span> std::pair&lt;MoveLogProb,size_t&gt; nextMove(<span class="keywordtype">int</span> tree_id);
+<a name="l00119"></a>00119       <span class="keywordtype">size_t</span> checkmateCount() <span class="keyword">const</span>;
+<a name="l00120"></a>00120       <span class="keywordtype">size_t</span> mainCheckmateCount() <span class="keyword">const</span>;
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122       <span class="keywordtype">bool</span> isDescendant(<span class="keywordtype">int</span> elder, <span class="keywordtype">int</span> younger);
+<a name="l00123"></a>00123     };
+<a name="l00124"></a>00124     <span class="keyword">struct </span>SplitFailed {};
+<a name="l00125"></a>00125   }
+<a name="l00126"></a>00126 }
+<a name="l00127"></a>00127 
+<a name="l00128"></a>00128 <span class="preprocessor">#endif </span><span class="comment">/* OSL_SMP */</span>
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130 <span class="preprocessor">#endif </span><span class="comment">/* _ALPHABETA2PARALLEL_H */</span>
+<a name="l00131"></a>00131 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00132"></a>00132 <span class="comment">// ;;; mode:c++</span>
+<a name="l00133"></a>00133 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00134"></a>00134 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

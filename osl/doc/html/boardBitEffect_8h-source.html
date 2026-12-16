@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>boardBitEffect.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>boardBitEffect.h</h1><a href="boardBitEffect_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* boardBitEffect.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _BOARD_BIT_EFFECT_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _BOARD_BIT_EFFECT_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include "osl/applyDoUndoXMove.h"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "osl/boardBitMask.h"</span>
+<a name="l00007"></a>00007 <span class="keyword">namespace </span>osl
+<a name="l00008"></a>00008 {
+<a name="l00009"></a><a class="code" href="namespaceosl_1_1effect.html">00009</a>   <span class="keyword">namespace </span>effect
+<a name="l00010"></a>00010   {
+<a name="l00017"></a>00017     <span class="keyword">template</span>&lt;<span class="keyword">class</span> State&gt;
+<a name="l00018"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html">00018</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect</a> : <span class="keyword">public</span> <a class="code" href="structState.html">State</a>{
+<a name="l00019"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#a0d00b44074ea3c2005070ad6c7a44fc">00019</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect&lt;State&gt;</a> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>;
+<a name="l00020"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#422693aa98a46f9f58110ce2db522644">00020</a>       <span class="keyword">friend</span> <span class="keyword">class </span>ApplyDoUndoSimpleMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>&gt;;
+<a name="l00021"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#817021645eef2e2c920b6b3df705d9c2">00021</a>       <span class="keyword">friend</span> <span class="keyword">class </span>ApplyDoUndoCaptureMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>&gt;;
+<a name="l00022"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#37deb8a51a9cc799eac5af70bac05b4a">00022</a>       <span class="keyword">friend</span> <span class="keyword">class </span>ApplyDoUndoDropMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>&gt;;
+<a name="l00023"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#f7a55cd761de7de0c02d5f1fadceaf06">00023</a>       <span class="keyword">friend</span> <span class="keyword">class </span>ApplyDoUndoSimpleMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>&gt;;
+<a name="l00024"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#b2fe4b33b43a8d67a0962b66c3b7541f">00024</a>       <span class="keyword">friend</span> <span class="keyword">class </span>ApplyDoUndoCaptureMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>&gt;;
+<a name="l00025"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#6b102b569b749601638e65da4662dbff">00025</a>       <span class="keyword">friend</span> <span class="keyword">class </span>ApplyDoUndoDropMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitState</a>&gt;;
+<a name="l00026"></a>00026     <span class="keyword">public</span>:
+<a name="l00027"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">00027</a>       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>;
+<a name="l00028"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#b7f3b9acdbc382dab11662a82322a619">00028</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect</a> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">effect_state_t</a>;
+<a name="l00029"></a>00029       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> OrigState&gt;
+<a name="l00030"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#268ed23e336e92de63b737c02c70d268">00030</a>       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#46fe2dafcef9dd750935824fe0530bd0" title="引数なしのコンストラクタも一応定義しておく">BoardBitEffect</a>(OrigState&amp; st) :<a class="code" href="structState.html">State</a>(st),<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>(st){
+<a name="l00031"></a>00031       }
+<a name="l00035"></a><a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#46fe2dafcef9dd750935824fe0530bd0">00035</a>       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#46fe2dafcef9dd750935824fe0530bd0" title="引数なしのコンストラクタも一応定義しておく">BoardBitEffect</a>() {
+<a name="l00036"></a>00036       }
+<a name="l00037"></a>00037     };
+<a name="l00038"></a>00038 
+<a name="l00039"></a>00039     <span class="keyword">template</span>&lt;Player P,<span class="keyword">typename</span> BaseState&gt;
+<a name="l00040"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoSimpleMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html">00040</a>     <span class="keyword">struct </span>ApplyDoUndoSimpleMove&lt;P,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect</a>&lt;BaseState&gt; &gt;
+<a name="l00041"></a>00041     {
+<a name="l00042"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoSimpleMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html#eec9555fd08288727a6018e04028d46d">00042</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect&lt;BaseState&gt;</a> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">state_t</a>;
+<a name="l00043"></a>00043       <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;
+<a name="l00044"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoSimpleMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html#7cd18dd9ce1c340ce7151025e1360fc3">00044</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> doUndoSimpleMove(<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">state_t</a>&amp; s, 
+<a name="l00045"></a>00045                                    <a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to, <span class="keywordtype">int</span> promoteMask,F&amp; func){
+<a name="l00046"></a>00046         <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> oldMask=s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>;
+<a name="l00047"></a>00047         s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>^=(boardBitMaskTable.getMask(from)^boardBitMaskTable.getMask(to));
+<a name="l00048"></a>00048         ApplyDoUndoSimpleMove&lt;P,BaseState&gt;::doUndoSimpleMove(s,from,to,promoteMask,func);
+<a name="l00049"></a>00049         s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>=oldMask;
+<a name="l00050"></a>00050       }
+<a name="l00051"></a>00051     };
+<a name="l00052"></a>00052   
+<a name="l00053"></a>00053     <span class="keyword">template</span>&lt;Player P,<span class="keyword">typename</span> BaseState&gt;
+<a name="l00054"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoDropMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html">00054</a>     <span class="keyword">struct </span>ApplyDoUndoDropMove&lt;P,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect</a>&lt;BaseState&gt; &gt;
+<a name="l00055"></a>00055     {
+<a name="l00056"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoDropMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html#174724ebdae78c9b9e89249d3268f390">00056</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect&lt;BaseState&gt;</a> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">state_t</a>;
+<a name="l00057"></a>00057       <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;
+<a name="l00058"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoDropMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html#65236f8c847a27c7aaf18beb7ac0d54a">00058</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> doUndoDropMove(<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">state_t</a>&amp; s, 
+<a name="l00059"></a>00059                                  <a class="code" href="classosl_1_1Position.html">Position</a> to, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,F&amp; func){
+<a name="l00060"></a>00060         <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> oldMask=s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>;
+<a name="l00061"></a>00061         s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>^=boardBitMaskTable.getMask(to);
+<a name="l00062"></a>00062         ApplyDoUndoDropMove&lt;P,BaseState&gt;::doUndoDropMove(s,to,ptype,func);
+<a name="l00063"></a>00063         s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>=oldMask;
+<a name="l00064"></a>00064       }
+<a name="l00065"></a>00065     };
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067     <span class="keyword">template</span>&lt;Player P,<span class="keyword">typename</span> BaseState&gt;
+<a name="l00068"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoCaptureMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html">00068</a>     <span class="keyword">struct </span>ApplyDoUndoCaptureMove&lt;P,<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect</a>&lt;BaseState&gt; &gt;
+<a name="l00069"></a>00069     {
+<a name="l00070"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoCaptureMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html#ebf21cf7efe678dfedf90840015ae4c5">00070</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">BoardBitEffect&lt;BaseState&gt;</a> <a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">state_t</a>;
+<a name="l00071"></a>00071       <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;
+<a name="l00072"></a><a class="code" href="structosl_1_1effect_1_1ApplyDoUndoCaptureMove_3_01P_00_01BoardBitEffect_3_01BaseState_01_4_01_4.html#721367456687da6a04a6d6d0e35a68e2">00072</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> doUndoCaptureMove(<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html" title="91マスの盤上の駒の有無を91ビットで表現するState.">state_t</a>&amp; s,
+<a name="l00073"></a>00073                                     <a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1, <span class="keywordtype">int</span> promoteMask,F&amp; func){
+<a name="l00074"></a>00074         <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> oldMask=s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>;
+<a name="l00075"></a>00075         s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>^=boardBitMaskTable.getMask(from);
+<a name="l00076"></a>00076         ApplyDoUndoCaptureMove&lt;P,BaseState&gt;::doUndoCaptureMove(s,from,to,p1,promoteMask,func);
+<a name="l00077"></a>00077         s.<a class="code" href="classosl_1_1effect_1_1BoardBitEffect.html#890a2c96149436374cccfdf4a643a538">emptyMask</a>=oldMask;
+<a name="l00078"></a>00078       }
+<a name="l00079"></a>00079     };
+<a name="l00080"></a>00080   
+<a name="l00081"></a>00081   } <span class="comment">// namespace effect</span>
+<a name="l00082"></a>00082 } <span class="comment">// namespace osl</span>
+<a name="l00083"></a>00083 
+<a name="l00084"></a>00084 <span class="preprocessor">#endif // _BOARD_BIT_EFFECT_H</span>
+<a name="l00085"></a>00085 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00086"></a>00086 <span class="comment">// ;;; mode:c++</span>
+<a name="l00087"></a>00087 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00088"></a>00088 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::ntesuki::NtesukiMoveGenerator</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1ntesuki.html">ntesuki</a>::<a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::ntesuki::NtesukiMoveGenerator</h1><!-- doxytag: class="osl::ntesuki::NtesukiMoveGenerator" --><a class="el" href="namespaceosl_1_1ntesuki.html" title="ntesuki">ntesuki</a> で使う move generator の base class.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="ntesukiMoveGenerator_8h-source.html">ntesukiMoveGenerator.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#3852b6f5c6af777de13ec2241988b5df">NtesukiMoveGenerator</a> (bool <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#0eaf9dd56cae6dfdb5b602cc635fe923">verbose</a>=false)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#c719c751f218f3a387dcd574fe71946f">~NtesukiMoveGenerator</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#ed0fb40b6a0bc9095dece8f34addcfbd">generate</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#237b20ddef6b4a3cc2c0596b3f50fdcc">generateSlow</a> (const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> T, const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#6f61a301b6302f8f07daa1d3b4dd38c9">generateWithRzone</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, int pass_left, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#5e5b027adae6906ffd11f9b2c7e9a67e">generateWithRzoneSlow</a> (const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> T, const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, int pass_left, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#0eaf9dd56cae6dfdb5b602cc635fe923">verbose</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#dcda970400395daaa9c86ae86dcec476">setOrder</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<a class="el" href="namespaceosl_1_1ntesuki.html" title="ntesuki">ntesuki</a> で使う move generator の base class. 
+<p>
+<ul>
+<li>基本的には全ての手を生成.</li><li>王手は CHECKMATE_FLAG をたてる.</li><li>攻撃に関係しそうな手は ATTACK_FLAG をたてる. </li></ul>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8h-source.html">ntesukiMoveGenerator.h</a> の <a class="el" href="ntesukiMoveGenerator_8h-source.html#l00018">18</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="3852b6f5c6af777de13ec2241988b5df"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::NtesukiMoveGenerator" ref="3852b6f5c6af777de13ec2241988b5df" args="(bool verbose=false)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::ntesuki::NtesukiMoveGenerator::NtesukiMoveGenerator           </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em> = <code>false</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8cc-source.html">ntesukiMoveGenerator.cc</a> の <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00106">106</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c719c751f218f3a387dcd574fe71946f"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::~NtesukiMoveGenerator" ref="c719c751f218f3a387dcd574fe71946f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::ntesuki::NtesukiMoveGenerator::~NtesukiMoveGenerator           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8cc-source.html">ntesukiMoveGenerator.cc</a> の <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00108">108</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="ed0fb40b6a0bc9095dece8f34addcfbd"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::generate" ref="ed0fb40b6a0bc9095dece8f34addcfbd" args="(const NumEffectState &amp;state, NtesukiMoveList &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template void osl::ntesuki::NtesukiMoveGenerator::generate&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8cc-source.html">ntesukiMoveGenerator.cc</a> の <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00283">283</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, と <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>.</p>
+
+<p>参照元 <a class="el" href="ntesukiRecord_8tcc-source.html#l00460">osl::ntesuki::NtesukiRecord::calcProofPiecesAnd()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">osl::ntesuki::NtesukiSearcher::handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">osl::ntesuki::NtesukiSearcher::handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">osl::ntesuki::NtesukiSearcher::simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">osl::ntesuki::NtesukiSearcher::simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="237b20ddef6b4a3cc2c0596b3f50fdcc"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::generateSlow" ref="237b20ddef6b4a3cc2c0596b3f50fdcc" args="(const Player T, const NumEffectState &amp;state, NtesukiMoveList &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiMoveGenerator::generateSlow           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>T</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8h-source.html">ntesukiMoveGenerator.h</a> の <a class="el" href="ntesukiMoveGenerator_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+<p>参照元 <a class="el" href="ntesukiTable_8tcc-source.html#l00030">osl::ntesuki::NtesukiTable::Table::forEachRecordFrom()</a>, と <a class="el" href="ntesukiRecord_8tcc-source.html#l00303">osl::ntesuki::NtesukiRecord::generateMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f61a301b6302f8f07daa1d3b4dd38c9"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::generateWithRzone" ref="6f61a301b6302f8f07daa1d3b4dd38c9" args="(const NumEffectState &amp;state, NtesukiRecord *record, int pass_left, NtesukiMoveList &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template void osl::ntesuki::NtesukiMoveGenerator::generateWithRzone&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8cc-source.html">ntesukiMoveGenerator.cc</a> の <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00142">142</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiMoveList_8cc-source.html#l00063">osl::ntesuki::NtesukiMoveList::add()</a>, <a class="el" href="rzone_8h-source.html#l00048">osl::ntesuki::Rzone::any()</a>, <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="structosl_1_1GenerateEscapeKing.html">osl::GenerateEscapeKing::generate()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00707">osl::ntesuki::NtesukiRecord::rzone()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00549">osl::ntesuki::NtesukiRecord::rzone_move_generation</a>, <a class="el" href="rzone_8h-source.html#l00054">osl::ntesuki::Rzone::test()</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00105">osl::ntesuki::NtesukiRecord::turn()</a>, と <a class="el" href="ntesukiRecord_8h-source.html#l00063">osl::ntesuki::NtesukiRecord::use_9rzone</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5e5b027adae6906ffd11f9b2c7e9a67e"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::generateWithRzoneSlow" ref="5e5b027adae6906ffd11f9b2c7e9a67e" args="(const Player T, const NumEffectState &amp;state, NtesukiRecord *record, int pass_left, NtesukiMoveList &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiMoveGenerator::generateWithRzoneSlow           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>T</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8h-source.html">ntesukiMoveGenerator.h</a> の <a class="el" href="ntesukiMoveGenerator_8h-source.html#l00043">43</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+<p>参照元 <a class="el" href="ntesukiRecord_8tcc-source.html#l00303">osl::ntesuki::NtesukiRecord::generateMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dcda970400395daaa9c86ae86dcec476"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::setOrder" ref="dcda970400395daaa9c86ae86dcec476" args="(const NumEffectState &amp;state, NtesukiMoveList &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiMoveGenerator::setOrder           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8cc-source.html">ntesukiMoveGenerator.cc</a> の <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00301">301</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="addEffect8Table_8cc-source.html#l00028">osl::hasEffect()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00046">osl::ntesuki::hasEffectByBigPieces()</a>, <a class="el" href="position_8h-source.html#l00081">osl::Position::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="move_8h-source.html#l00132">osl::Move::ptypeO()</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="0eaf9dd56cae6dfdb5b602cc635fe923"></a><!-- doxytag: member="osl::ntesuki::NtesukiMoveGenerator::verbose" ref="0eaf9dd56cae6dfdb5b602cc635fe923" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html#0eaf9dd56cae6dfdb5b602cc635fe923">osl::ntesuki::NtesukiMoveGenerator::verbose</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiMoveGenerator_8h-source.html">ntesukiMoveGenerator.h</a> の <a class="el" href="ntesukiMoveGenerator_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="ntesukiMoveGenerator_8h-source.html">ntesukiMoveGenerator.h</a><li><a class="el" href="ntesukiMoveGenerator_8cc-source.html">ntesukiMoveGenerator.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

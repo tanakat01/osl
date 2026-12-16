@@ -1,0 +1,755 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::effect_util::Pin</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1effect__util.html">effect_util</a>::<a class="el" href="classosl_1_1effect__util_1_1Pin.html">Pin</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::effect_util::Pin</h1><!-- doxytag: class="osl::effect_util::Pin" -->素抜きがあるため動けない駒を求める.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="pin_8h-source.html">pin.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1effect__util_1_1Pin-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#500f7f75cdbd0fd27bc66634dab6a9c9">makeNaive</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">8方向計算する方法  <a href="#500f7f75cdbd0fd27bc66634dab6a9c9"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#c9e919269bbd55b3e5586675e03c1e0c">makeByPiece</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">飛車角は駒の位置から判断する計算方法.  <a href="#c9e919269bbd55b3e5586675e03c1e0c"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#882a3b94f4ae15872bae901dca0c70f4">makeByPieceKing</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">飛車角は駒の位置から判断, KINGに特化  <a href="#882a3b94f4ae15872bae901dca0c70f4"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#0bd7c6e2ae717be1fcff52d4eb906d74">make</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pin されている駒を計算する  <a href="#0bd7c6e2ae717be1fcff52d4eb906d74"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#e6affe08c7ecb2a54c2ff772af7a180c">make</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">defense の王を守るために pin されている駒を計算する  <a href="#e6affe08c7ecb2a54c2ff772af7a180c"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#82e1fc5c0b5e38028b913e80d73c5782">makeNaive</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#3b495dc9c8436f91da229a12f6565767">makeByPiece</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#52502807ee55d7be1c9bd163189e4a31">count</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">defense の王について pin されている駒を計算する  <a href="#52502807ee55d7be1c9bd163189e4a31"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#f229ae192eb5f5c358f6abfa0f535017">count</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Direction DIR&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#522d09ce261b69d4e3d2730f80ab75f9">findDirection</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, PieceMask &amp;pins)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#6448be548971111d0c414a2db44a83b7">findLance</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, PieceMask &amp;pins)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">targetにはdefenseのKINGがあるという前提 Pはdefense targetにdefenseのlanceがあると働かない．  <a href="#6448be548971111d0c414a2db44a83b7"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#859a9c3d53c6335a663cb8e73b76f3d4">hasEffectWithOffset</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> attack_piece, <a class="el" href="classosl_1_1Piece.html">Piece</a> pin, <a class="el" href="classosl_1_1Offset.html">Offset</a> diff)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#ac67705f09c54cc2054b018c3a3e0742">hasEffectWithOffset</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> attack_piece, <a class="el" href="classosl_1_1Piece.html">Piece</a> pin, <a class="el" href="classosl_1_1Offset.html">Offset</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#cb70603977484c921d27dfe3e888bd19">findOffset</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> attack_piece, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, <a class="el" href="classosl_1_1Offset.html">Offset</a> diff, PieceMask &amp;pins)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect__util_1_1Pin.html#7a3644d2a6f5927992a2e90b77f8bd92">findPtype</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, PieceMask &amp;result)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+素抜きがあるため動けない駒を求める. 
+<p>
+TODO: 差分計算で高速に更新する 
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00018">18</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="522d09ce261b69d4e3d2730f80ab75f9"></a><!-- doxytag: member="osl::effect_util::Pin::findDirection" ref="522d09ce261b69d4e3d2730f80ab75f9" args="(const SimpleState &amp;state, Position target, Player defense, PieceMask &amp;pins)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Direction DIR&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::effect_util::Pin::findDirection           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask &amp;&nbsp;</td>
+          <td class="paramname"> <em>pins</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="ptypeTable_8h-source.html#l00107">osl::PtypeTable::getMoveMask()</a>, <a class="el" href="boardTable_8h-source.html#l00041">osl::BoardTable::getOffset()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="piece_8h-source.html#l00053">osl::Piece::number()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, と <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6448be548971111d0c414a2db44a83b7"></a><!-- doxytag: member="osl::effect_util::Pin::findLance" ref="6448be548971111d0c414a2db44a83b7" args="(const NumEffectState &amp;state, Position target, PieceMask &amp;pins)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::effect_util::Pin::findLance           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask &amp;&nbsp;</td>
+          <td class="paramname"> <em>pins</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+targetにはdefenseのKINGがあるという前提 Pはdefense targetにdefenseのlanceがあると働かない． 
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, と <a class="el" href="piece_8h-source.html#l00053">osl::Piece::number()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="500f7f75cdbd0fd27bc66634dab6a9c9"></a><!-- doxytag: member="osl::effect_util::Pin::makeNaive" ref="500f7f75cdbd0fd27bc66634dab6a9c9" args="(const SimpleState &amp;state, Position target, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::PieceMask osl::effect_util::Pin::makeNaive           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+8方向計算する方法 
+<p>
+<dl class="see" compact><dt><b>参照:</b></dt><dd><a class="el" href="classosl_1_1effect__util_1_1Pin.html#0bd7c6e2ae717be1fcff52d4eb906d74" title="pin されている駒を計算する">make</a>, <a class="el" href="classosl_1_1effect__util_1_1Pin.html#c9e919269bbd55b3e5586675e03c1e0c" title="飛車角は駒の位置から判断する計算方法.">makeByPiece</a> </dd></dl>
+
+<p> <a class="el" href="pin_8cc-source.html">pin.cc</a> の <a class="el" href="pin_8cc-source.html#l00006">6</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="position_8h-source.html#l00081">osl::Position::isOnBoard()</a>.</p>
+
+<p>参照元 <a class="el" href="pin_8h-source.html#l00155">makeNaive()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="859a9c3d53c6335a663cb8e73b76f3d4"></a><!-- doxytag: member="osl::effect_util::Pin::hasEffectWithOffset" ref="859a9c3d53c6335a663cb8e73b76f3d4" args="(const SimpleState &amp;state, Piece attack_piece, Piece pin, Offset diff)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::effect_util::Pin::hasEffectWithOffset           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>attack_piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>pin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>diff</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>.</p>
+
+<p>参照元 <a class="el" href="pin_8h-source.html#l00082">findOffset()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ac67705f09c54cc2054b018c3a3e0742"></a><!-- doxytag: member="osl::effect_util::Pin::hasEffectWithOffset" ref="ac67705f09c54cc2054b018c3a3e0742" args="(const NumEffectState &amp;state, Piece attack_piece, Piece pin, Offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::effect_util::Pin::hasEffectWithOffset           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>attack_piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>pin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00077">77</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cb70603977484c921d27dfe3e888bd19"></a><!-- doxytag: member="osl::effect_util::Pin::findOffset" ref="cb70603977484c921d27dfe3e888bd19" args="(const NumEffectState &amp;state, Piece attack_piece, Position target, Player defense, Offset diff, PieceMask &amp;pins)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::effect_util::Pin::findOffset           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>attack_piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask &amp;&nbsp;</td>
+          <td class="paramname"> <em>pins</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8h-source.html#l00071">hasEffectWithOffset()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="piece_8h-source.html#l00053">osl::Piece::number()</a>, と <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>.</p>
+
+<p>参照元 <a class="el" href="pin_8h-source.html#l00095">findPtype()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a3644d2a6f5927992a2e90b77f8bd92"></a><!-- doxytag: member="osl::effect_util::Pin::findPtype" ref="7a3644d2a6f5927992a2e90b77f8bd92" args="(const NumEffectState &amp;state, Position target, Player attack, Player defense, PieceMask &amp;result)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::effect_util::Pin::findPtype           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask &amp;&nbsp;</td>
+          <td class="paramname"> <em>result</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="pin_8h-source.html#l00082">findOffset()</a>, <a class="el" href="ptypeTable_8h-source.html#l00135">osl::PtypeTable::getEffect()</a>, <a class="el" href="effectContent_8h-source.html#l00048">osl::EffectContent::hasBlockableEffect()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="effectContent_8h-source.html#l00044">osl::EffectContent::offset()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, と <a class="el" href="offset_8h-source.html#l00083">osl::Offset::zero()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c9e919269bbd55b3e5586675e03c1e0c"></a><!-- doxytag: member="osl::effect_util::Pin::makeByPiece" ref="c9e919269bbd55b3e5586675e03c1e0c" args="(const NumEffectState &amp;state, Position target, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::PieceMask osl::effect_util::Pin::makeByPiece           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+飛車角は駒の位置から判断する計算方法. 
+<p>
+<dl class="see" compact><dt><b>参照:</b></dt><dd><a class="el" href="classosl_1_1effect__util_1_1Pin.html#0bd7c6e2ae717be1fcff52d4eb906d74" title="pin されている駒を計算する">make</a>, <a class="el" href="classosl_1_1effect__util_1_1Pin.html#500f7f75cdbd0fd27bc66634dab6a9c9" title="8方向計算する方法">makeNaive</a> </dd></dl>
+
+<p> <a class="el" href="pin_8cc-source.html">pin.cc</a> の <a class="el" href="pin_8cc-source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, と <a class="el" href="position_8h-source.html#l00081">osl::Position::isOnBoard()</a>.</p>
+
+<p>参照元 <a class="el" href="pin_8h-source.html#l00143">make()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="882a3b94f4ae15872bae901dca0c70f4"></a><!-- doxytag: member="osl::effect_util::Pin::makeByPieceKing" ref="882a3b94f4ae15872bae901dca0c70f4" args="(const NumEffectState &amp;state, Position target, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::PieceMask osl::effect_util::Pin::makeByPieceKing           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+飛車角は駒の位置から判断, KINGに特化 
+<p>
+<dl class="see" compact><dt><b>参照:</b></dt><dd><a class="el" href="classosl_1_1effect__util_1_1Pin.html#0bd7c6e2ae717be1fcff52d4eb906d74" title="pin されている駒を計算する">make</a>, <a class="el" href="classosl_1_1effect__util_1_1Pin.html#500f7f75cdbd0fd27bc66634dab6a9c9" title="8方向計算する方法">makeNaive</a> </dd></dl>
+
+<p> <a class="el" href="pin_8cc-source.html">pin.cc</a> の <a class="el" href="pin_8cc-source.html#l00038">38</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, と <a class="el" href="position_8h-source.html#l00081">osl::Position::isOnBoard()</a>.</p>
+
+<p>参照元 <a class="el" href="pin_8h-source.html#l00159">makeByPiece()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0bd7c6e2ae717be1fcff52d4eb906d74"></a><!-- doxytag: member="osl::effect_util::Pin::make" ref="0bd7c6e2ae717be1fcff52d4eb906d74" args="(const NumEffectState &amp;state, Position target, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static PieceMask osl::effect_util::Pin::make           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+pin されている駒を計算する 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>守るマス </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>defense</em>&nbsp;</td><td>pin されている駒の所有者 </td></tr>
+  </table>
+</dl>
+<dl class="see" compact><dt><b>参照:</b></dt><dd><a class="el" href="classosl_1_1effect__util_1_1Pin.html#c9e919269bbd55b3e5586675e03c1e0c" title="飛車角は駒の位置から判断する計算方法.">makeByPiece</a>, <a class="el" href="classosl_1_1effect__util_1_1Pin.html#500f7f75cdbd0fd27bc66634dab6a9c9" title="8方向計算する方法">makeNaive</a> </dd></dl>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00143">143</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8cc-source.html#l00023">makeByPiece()</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, <a class="el" href="pin_8h-source.html#l00166">count()</a>, <a class="el" href="ratingEnv_8cc-source.html#l00033">osl::rating::RatingEnv::make()</a>, <a class="el" href="king8Info_8cc-source.html#l00112">osl::checkmate::King8Info::make()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e6affe08c7ecb2a54c2ff772af7a180c"></a><!-- doxytag: member="osl::effect_util::Pin::make" ref="e6affe08c7ecb2a54c2ff772af7a180c" args="(const NumEffectState &amp;state, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static PieceMask osl::effect_util::Pin::make           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+defense の王を守るために pin されている駒を計算する 
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00151">151</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8cc-source.html#l00023">makeByPiece()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="82e1fc5c0b5e38028b913e80d73c5782"></a><!-- doxytag: member="osl::effect_util::Pin::makeNaive" ref="82e1fc5c0b5e38028b913e80d73c5782" args="(const SimpleState &amp;state, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static PieceMask osl::effect_util::Pin::makeNaive           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00155">155</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8cc-source.html#l00006">makeNaive()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3b495dc9c8436f91da229a12f6565767"></a><!-- doxytag: member="osl::effect_util::Pin::makeByPiece" ref="3b495dc9c8436f91da229a12f6565767" args="(const NumEffectState &amp;state, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static PieceMask osl::effect_util::Pin::makeByPiece           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00159">159</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8cc-source.html#l00038">makeByPieceKing()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="52502807ee55d7be1c9bd163189e4a31"></a><!-- doxytag: member="osl::effect_util::Pin::count" ref="52502807ee55d7be1c9bd163189e4a31" args="(const NumEffectState &amp;state, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::effect_util::Pin::count           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+defense の王について pin されている駒を計算する 
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00166">166</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8h-source.html#l00143">make()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f229ae192eb5f5c358f6abfa0f535017"></a><!-- doxytag: member="osl::effect_util::Pin::count" ref="f229ae192eb5f5c358f6abfa0f535017" args="(const NumEffectState &amp;state, Position target, Player defense)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::effect_util::Pin::count           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pin_8h-source.html">pin.h</a> の <a class="el" href="pin_8h-source.html#l00171">171</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pin_8h-source.html#l00143">make()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="pin_8h-source.html">pin.h</a><li><a class="el" href="pin_8cc-source.html">pin.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>offset.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>offset.cc</h1><a href="offset_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* offset.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="offset_8h.html">osl/offset.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a><a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">00006</a> <span class="preprocessor">#define OFFSET_INDEX(dx,dy) ((dx*BOARD_HEIGHT + dy) - OFFSET_MIN)</span>
+<a name="l00007"></a>00007 <span class="preprocessor"></span>
+<a name="l00012"></a><a class="code" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d">00012</a> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d" title="Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする">osl::Offset::dx</a>()<span class="keyword"> const</span>
+<a name="l00013"></a>00013 <span class="keyword"></span>{
+<a name="l00014"></a>00014   <span class="keywordflow">switch</span> (<a class="code" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">index</a>())
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,-2): <span class="keywordflow">return</span> -1;
+<a name="l00017"></a>00017   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,-2): <span class="keywordflow">return</span> 1;
+<a name="l00018"></a>00018   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,-1): <span class="keywordflow">return</span> -1;
+<a name="l00019"></a>00019   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(0,-1): <span class="keywordflow">return</span> 0;
+<a name="l00020"></a>00020   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,-1): <span class="keywordflow">return</span> 1;
+<a name="l00021"></a>00021   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,0): <span class="keywordflow">return</span> -1;
+<a name="l00022"></a>00022   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,0): <span class="keywordflow">return</span> 1;
+<a name="l00023"></a>00023   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,1): <span class="keywordflow">return</span> -1;
+<a name="l00024"></a>00024   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(0,1): <span class="keywordflow">return</span> 0;
+<a name="l00025"></a>00025   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,1): <span class="keywordflow">return</span> 1;
+<a name="l00026"></a>00026   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,2): <span class="keywordflow">return</span> -1;
+<a name="l00027"></a>00027   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,2): <span class="keywordflow">return</span> 1;
+<a name="l00028"></a>00028   <span class="keywordflow">default</span>: 
+<a name="l00029"></a>00029     std::cerr &lt;&lt; <a class="code" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">index</a>() &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1Offset.html#affd88e8d9c625c1a41275f58979befeb">ZERO</a>().<a class="code" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">index</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00030"></a>00030     assert(0);
+<a name="l00031"></a>00031   }
+<a name="l00032"></a>00032   <span class="keywordflow">return</span> 0;
+<a name="l00033"></a>00033 }
+<a name="l00034"></a>00034 
+<a name="l00039"></a><a class="code" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299">00039</a> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299" title="Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする">osl::Offset::dy</a>()<span class="keyword"> const</span>
+<a name="l00040"></a>00040 <span class="keyword"></span>{
+<a name="l00041"></a>00041   <span class="keywordflow">switch</span> (<a class="code" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">index</a>())
+<a name="l00042"></a>00042   {
+<a name="l00043"></a>00043   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,-2): <span class="keywordflow">return</span> -2;
+<a name="l00044"></a>00044   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,-2): <span class="keywordflow">return</span> -2;
+<a name="l00045"></a>00045   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,-1): <span class="keywordflow">return</span> -1;
+<a name="l00046"></a>00046   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(0,-1): <span class="keywordflow">return</span> -1;
+<a name="l00047"></a>00047   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,-1): <span class="keywordflow">return</span> -1;
+<a name="l00048"></a>00048   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,0): <span class="keywordflow">return</span> 0;
+<a name="l00049"></a>00049   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,0): <span class="keywordflow">return</span> 0;
+<a name="l00050"></a>00050   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,1): <span class="keywordflow">return</span> 1;
+<a name="l00051"></a>00051   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(0,1): <span class="keywordflow">return</span> 1;
+<a name="l00052"></a>00052   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,1): <span class="keywordflow">return</span> 1;
+<a name="l00053"></a>00053   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(-1,2): <span class="keywordflow">return</span> 2;
+<a name="l00054"></a>00054   <span class="keywordflow">case</span> <a class="code" href="offset_8cc.html#8d8aa0d696c50d0b35f8fda2fdf1b701">OFFSET_INDEX</a>(1,2): <span class="keywordflow">return</span> 2;
+<a name="l00055"></a>00055   <span class="keywordflow">default</span>: assert(0);
+<a name="l00056"></a>00056   }
+<a name="l00057"></a>00057   <span class="keywordflow">return</span> 0;
+<a name="l00058"></a>00058 }
+<a name="l00059"></a>00059 
+<a name="l00060"></a><a class="code" href="namespaceosl.html#ab06d9270b44157a328d7122bd09a34ef">00060</a> std::ostream&amp; <a class="code" href="namespaceosl.html#ade332bb9130536a94fe4286a42701626">osl::operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>)
+<a name="l00061"></a>00061 {
+<a name="l00062"></a>00062   <span class="keywordflow">return</span> os &lt;&lt; <span class="stringliteral">"offset("</span> &lt;&lt; offset.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>() &lt;&lt; <span class="charliteral">')'</span>;
+<a name="l00063"></a>00063 }
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00066"></a>00066 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; mode:c++</span>
+<a name="l00068"></a>00068 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00069"></a>00069 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

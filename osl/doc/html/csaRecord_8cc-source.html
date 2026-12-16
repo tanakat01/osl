@@ -1,0 +1,265 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>csaRecord.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>csaRecord.cc</h1><a href="csaRecord_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="csaIOError_8h.html">osl/record/csaIOError.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="pawnMaskState_8h.html">osl/state/pawnMaskState.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;stdexcept&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;sstream&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">namespace </span>osl
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <span class="keyword">namespace </span>record
+<a name="l00017"></a>00017   {
+<a name="l00018"></a>00018     <span class="keyword">namespace</span>
+<a name="l00019"></a>00019     {
+<a name="l00020"></a><a class="code" href="namespaceosl_1_1record.html">00020</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1record_1_1SearchInfo.html">SearchInfo</a> <a class="code" href="namespaceosl_1_1record.html">makeInfo</a>(<span class="keyword">const</span> SimpleState&amp; initial,
+<a name="l00021"></a>00021                                 <span class="keyword">const</span> std::string&amp; line,
+<a name="l00022"></a>00022                                 <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)
+<a name="l00023"></a>00023       {
+<a name="l00024"></a>00024         std::istringstream is(line);
+<a name="l00025"></a>00025         <a class="code" href="structosl_1_1record_1_1SearchInfo.html">SearchInfo</a> info;
+<a name="l00026"></a>00026         is &gt;&gt; info.<a class="code" href="structosl_1_1record_1_1SearchInfo.html#a92eba5d6652883a87a859216d8bafab8">value</a>;
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028         PawnMaskState <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(initial);
+<a name="l00029"></a>00029         std::string s;
+<a name="l00030"></a>00030         <span class="keywordflow">while</span> (is &gt;&gt; s)
+<a name="l00031"></a>00031         {
+<a name="l00032"></a>00032           <span class="keywordflow">if</span> (s == <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">csa::show</a>(last_move)) <span class="comment">// effective only if s is the first move in a comment</span>
+<a name="l00033"></a>00033             <span class="keywordflow">continue</span>;
+<a name="l00034"></a>00034           last_move = <a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>();
+<a name="l00035"></a>00035           <span class="keywordflow">try</span>
+<a name="l00036"></a>00036           {
+<a name="l00037"></a>00037             <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move = (s == <span class="stringliteral">"%PASS"</span> 
+<a name="l00038"></a>00038                                ? <a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">Move::PASS</a>(state.getTurn())
+<a name="l00039"></a>00039                                : <a class="code" href="namespaceosl_1_1record_1_1csa.html#9a1a02d8e4ccfcdefce2132ec2b12334">csa::strToMove</a>(s, state));
+<a name="l00040"></a>00040             <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>() || state.isValidMove(move))
+<a name="l00041"></a>00041             {
+<a name="l00042"></a>00042               info.<a class="code" href="structosl_1_1record_1_1SearchInfo.html">moves</a>.push_back(move);
+<a name="l00043"></a>00043               ApplyMoveOfTurn::doMove(state, move);
+<a name="l00044"></a>00044             }
+<a name="l00045"></a>00045             <span class="keywordflow">continue</span>;
+<a name="l00046"></a>00046           }
+<a name="l00047"></a>00047           <span class="keywordflow">catch</span>(CsaIOError&amp; e)
+<a name="l00048"></a>00048           {
+<a name="l00049"></a>00049             <span class="comment">// fall through</span>
+<a name="l00050"></a>00050           }
+<a name="l00051"></a>00051           std::cerr &lt;&lt; <span class="stringliteral">"drop illegal move in comment "</span> &lt;&lt; s &lt;&lt; std::endl;
+<a name="l00052"></a>00052           <span class="keywordflow">break</span>;
+<a name="l00053"></a>00053         }
+<a name="l00054"></a>00054         <span class="keywordflow">return</span> info;
+<a name="l00055"></a>00055       }
+<a name="l00056"></a><a class="code" href="namespaceosl_1_1record.html">00056</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1record.html">csaParseLine</a>(boost::shared_ptr&lt;RecordVisitor&gt; rv,<span class="keyword">const</span> std::string&amp; s)
+<a name="l00057"></a>00057       {
+<a name="l00058"></a>00058         <a class="code" href="classosl_1_1record_1_1Record.html">Record</a> *rec=rv-&gt;getRecord();
+<a name="l00059"></a>00059         SimpleState* <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>=rv-&gt;getState();
+<a name="l00060"></a>00060         <span class="comment">//  std::cerr &lt;&lt; s &lt;&lt; std::endl;</span>
+<a name="l00061"></a>00061         <span class="keywordflow">if</span> (s.length()==0) 
+<a name="l00062"></a>00062           <span class="keywordflow">return</span>;
+<a name="l00063"></a>00063         <span class="keywordflow">switch</span>(s.at(0)){
+<a name="l00064"></a>00064         <span class="keywordflow">case</span> <span class="charliteral">'\''</span>: <span class="comment">/* コメント行 */</span>
+<a name="l00065"></a>00065           <span class="keywordflow">if</span> (s.substr(1,2) == <span class="stringliteral">"* "</span>)
+<a name="l00066"></a>00066             rv-&gt;getLastMove()-&gt;setComment(s.substr(3));
+<a name="l00067"></a>00067           <span class="keywordflow">else</span> <span class="keywordflow">if</span> (s.substr(1,2) == <span class="stringliteral">"**"</span>) 
+<a name="l00068"></a>00068           {
+<a name="l00069"></a>00069             <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a> *mr = rv-&gt;getLastMove();
+<a name="l00070"></a>00070             rv-&gt;getLastMove()-&gt;info = <a class="code" href="namespaceosl_1_1record.html">makeInfo</a>(*state, s.substr(3), mr ? mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#e20cee8f5e8fe44b4ba9869f5bc27ac4">getMove</a>() : <a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00071"></a>00071           }
+<a name="l00072"></a>00072           <span class="keywordflow">return</span>;
+<a name="l00073"></a>00073         <span class="keywordflow">case</span> <span class="charliteral">'$'</span>: <span class="comment">/* コメント行 */</span>
+<a name="l00074"></a>00074           <span class="keywordflow">return</span>;
+<a name="l00075"></a>00075         <span class="keywordflow">case</span> <span class="charliteral">'V'</span>: <span class="comment">/* バージョン番号 */</span>
+<a name="l00076"></a>00076           rec-&gt;<a class="code" href="classosl_1_1record_1_1Record.html#1e2909f8fbc2e34099dbe5e179561492">setVersion</a>(s.substr(1));
+<a name="l00077"></a>00077           <span class="keywordflow">return</span>;
+<a name="l00078"></a>00078         <span class="keywordflow">case</span> <span class="charliteral">'N'</span>: <span class="comment">/* 対局者名 */</span>
+<a name="l00079"></a>00079           <span class="keywordflow">switch</span>(s.at(1)){
+<a name="l00080"></a>00080           <span class="keywordflow">case</span> <span class="charliteral">'+'</span>:
+<a name="l00081"></a>00081           <span class="keywordflow">case</span> <span class="charliteral">'-'</span>:
+<a name="l00082"></a>00082             rec-&gt;<a class="code" href="classosl_1_1record_1_1Record.html#cbe6982ef0e5cac724335f66c476b118">setPlayer</a>(<a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">csa::charToPlayer</a>(s.at(1)),s.substr(2));
+<a name="l00083"></a>00083             <span class="keywordflow">break</span>;
+<a name="l00084"></a>00084           <span class="keywordflow">default</span>:
+<a name="l00085"></a>00085             std::cerr &lt;&lt; <span class="stringliteral">"Illegal csa line "</span> &lt;&lt; s &lt;&lt; std::endl;
+<a name="l00086"></a>00086             <span class="keywordflow">throw</span> CsaIOError(<span class="stringliteral">"illegal csa line "</span>+s);
+<a name="l00087"></a>00087           }
+<a name="l00088"></a>00088           <span class="keywordflow">break</span>;
+<a name="l00089"></a>00089         <span class="keywordflow">case</span> <span class="charliteral">'P'</span>: <span class="comment">/* 開始盤面 */</span>
+<a name="l00090"></a>00090           <span class="keywordflow">switch</span>(s.at(1)){
+<a name="l00091"></a>00091           <span class="keywordflow">case</span> <span class="charliteral">'I'</span>: <span class="comment">/* 平手初期配置 */</span>
+<a name="l00092"></a>00092             state-&gt;init(<a class="code" href="namespaceosl.html">HIRATE</a>);
+<a name="l00093"></a>00093             <span class="keywordflow">break</span>;
+<a name="l00094"></a>00094           <span class="keywordflow">case</span> <span class="charliteral">'+'</span>: <span class="comment">/* 先手の駒 */</span>
+<a name="l00095"></a>00095           <span class="keywordflow">case</span> <span class="charliteral">'-'</span>:{ <span class="comment">/* 後手の駒 */</span>
+<a name="l00096"></a>00096             <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl=<a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">csa::charToPlayer</a>(s.at(1));
+<a name="l00097"></a>00097             <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=2;i&lt;=s.length()-4;i+=4){
+<a name="l00098"></a>00098               <a class="code" href="classosl_1_1Position.html">Position</a> pos=<a class="code" href="namespaceosl_1_1record_1_1psn.html#c7a65ce36e477e35af4cd506982e289c">csa::strToPos</a>(s.substr(i,2));
+<a name="l00099"></a>00099               <span class="keywordflow">if</span>(s.substr(i+2,2) == <span class="stringliteral">"AL"</span>){
+<a name="l00100"></a>00100                 state-&gt;setPieceAll(pl);
+<a name="l00101"></a>00101               }
+<a name="l00102"></a>00102               <span class="keywordflow">else</span>{
+<a name="l00103"></a>00103                 <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<a class="code" href="namespaceosl_1_1record_1_1csa.html#515449d9b7c8e5a896c845d6644fb71f">csa::strToPtype</a>(s.substr(i+2,2));
+<a name="l00104"></a>00104                 state-&gt;setPiece(pl,pos,ptype);
+<a name="l00105"></a>00105               }
+<a name="l00106"></a>00106             }
+<a name="l00107"></a>00107             <span class="keywordflow">break</span>;
+<a name="l00108"></a>00108           }
+<a name="l00109"></a>00109           <span class="keywordflow">default</span>:
+<a name="l00110"></a>00110             <span class="keywordflow">if</span>(isdigit(s.at(1))){
+<a name="l00111"></a>00111               <span class="keywordtype">int</span> y=s.at(1)-<span class="charliteral">'0'</span>;
+<a name="l00112"></a>00112               <span class="keywordflow">for</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> x=9,i=2;i&lt;s.length();i+=3,x--){
+<a name="l00113"></a>00113                 <span class="keywordflow">if</span>(s.at(i)==<span class="charliteral">' '</span>) <span class="keywordflow">continue</span>;
+<a name="l00114"></a>00114                 <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl=<a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">csa::charToPlayer</a>(s.at(i));
+<a name="l00115"></a>00115                 <a class="code" href="classosl_1_1Position.html">Position</a> pos(x,y);
+<a name="l00116"></a>00116                 <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<a class="code" href="namespaceosl_1_1record_1_1csa.html#515449d9b7c8e5a896c845d6644fb71f">csa::strToPtype</a>(s.substr(i+1,2));
+<a name="l00117"></a>00117                 state-&gt;setPiece(pl,pos,ptype);
+<a name="l00118"></a>00118               }
+<a name="l00119"></a>00119             }
+<a name="l00120"></a>00120           }
+<a name="l00121"></a>00121           <span class="keywordflow">break</span>;
+<a name="l00122"></a>00122         <span class="keywordflow">case</span> <span class="charliteral">'+'</span>:
+<a name="l00123"></a>00123         <span class="keywordflow">case</span> <span class="charliteral">'-'</span>:{
+<a name="l00124"></a>00124           <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl=<a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">csa::charToPlayer</a>(s.at(0));
+<a name="l00125"></a>00125           <span class="keywordflow">if</span>(s.length()==1){
+<a name="l00126"></a>00126             state-&gt;setTurn(pl);
+<a name="l00127"></a>00127             rec-&gt;<a class="code" href="classosl_1_1record_1_1Record.html#6c83c2e7ef4ef30d4c711c2747f5bec8">setInitialState</a>(*state);
+<a name="l00128"></a>00128           }
+<a name="l00129"></a>00129           <span class="keywordflow">else</span>{ <span class="comment">// actual moves</span>
+<a name="l00130"></a>00130             <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m = <a class="code" href="namespaceosl_1_1record_1_1usi.html#4e6aa7392f5a147e7f473b27805aab95">csa::strToMove</a>(s,*state);
+<a name="l00131"></a>00131             <span class="keywordflow">if</span> (! state-&gt;isValidMove(m))
+<a name="l00132"></a>00132             {
+<a name="l00133"></a>00133               std::cerr &lt;&lt; <span class="stringliteral">"Illegal move "</span> &lt;&lt; m &lt;&lt; std::endl;
+<a name="l00134"></a>00134               <span class="keywordflow">throw</span> CsaIOError(<span class="stringliteral">"illegal move "</span>+s);
+<a name="l00135"></a>00135             }
+<a name="l00136"></a>00136             rv-&gt;addMoveAndAdvance(m);
+<a name="l00137"></a>00137             <span class="keywordflow">return</span>;
+<a name="l00138"></a>00138           }
+<a name="l00139"></a>00139           <span class="keywordflow">break</span>;
+<a name="l00140"></a>00140         }
+<a name="l00141"></a>00141         <span class="keywordflow">case</span> <span class="charliteral">'T'</span>:
+<a name="l00142"></a>00142           (rv-&gt;getLastMove())-&gt;setTime(atoi(s.c_str()+1));
+<a name="l00143"></a>00143           <span class="keywordflow">return</span>;
+<a name="l00144"></a>00144         <span class="keywordflow">case</span> <span class="charliteral">'%'</span>:
+<a name="l00145"></a>00145           <span class="keywordflow">return</span>;
+<a name="l00146"></a>00146         <span class="keywordflow">default</span>:
+<a name="l00147"></a>00147           <span class="keywordflow">throw</span> CsaIOError(<span class="stringliteral">"unknown character in csaParseLine "</span>+s);
+<a name="l00148"></a>00148         }
+<a name="l00149"></a>00149       }
+<a name="l00150"></a>00150     } <span class="comment">// anonymous namespace</span>
+<a name="l00151"></a>00151   } <span class="comment">// namespace record</span>
+<a name="l00152"></a>00152 } <span class="comment">// namespace osl</span>
+<a name="l00153"></a>00153 
+<a name="l00154"></a>00154 <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#1d33efb9fbb2df7f0aa4aa79c0719c62">osl::record::csa::</a>
+<a name="l00155"></a><a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#1d33efb9fbb2df7f0aa4aa79c0719c62">00155</a> <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#1d33efb9fbb2df7f0aa4aa79c0719c62">InputStream::InputStream</a>(std::istream&amp; is) 
+<a name="l00156"></a>00156   : is(is), 
+<a name="l00157"></a>00157     rv(boost::shared_ptr&lt;record::<a class="code" href="classosl_1_1record_1_1RecordVisitor.html">RecordVisitor</a>&gt;(new record::<a class="code" href="classosl_1_1record_1_1RecordVisitor.html">RecordVisitor</a>()))
+<a name="l00158"></a>00158 {
+<a name="l00159"></a>00159   <span class="keywordflow">if</span> (! is)
+<a name="l00160"></a>00160   {
+<a name="l00161"></a>00161     std::cerr &lt;&lt; <span class="stringliteral">"InputStream::InputStream cannot read \n"</span>;
+<a name="l00162"></a>00162     abort();
+<a name="l00163"></a>00163   }
+<a name="l00164"></a>00164 }
+<a name="l00165"></a>00165   
+<a name="l00166"></a>00166 <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#1d33efb9fbb2df7f0aa4aa79c0719c62">osl::record::csa::</a>
+<a name="l00167"></a>00167 <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#1d33efb9fbb2df7f0aa4aa79c0719c62">InputStream::InputStream</a>(std::istream&amp; <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#09f6b36bcfb4ba5cfc33417a8063454a">is</a>, boost::shared_ptr&lt;record::RecordVisitor&gt; <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#8e159e5bd0ac2231366f97e1cf592065">rv</a>) 
+<a name="l00168"></a>00168   : is(is), rv(rv)
+<a name="l00169"></a>00169 {
+<a name="l00170"></a>00170   <span class="keywordflow">if</span> (! is)
+<a name="l00171"></a>00171   {
+<a name="l00172"></a>00172     std::cerr &lt;&lt; <span class="stringliteral">"InputStream::InputStream cannot read \n"</span>;
+<a name="l00173"></a>00173     abort();
+<a name="l00174"></a>00174   }
+<a name="l00175"></a>00175 }
+<a name="l00176"></a>00176   
+<a name="l00177"></a>00177 <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#23814bb97cde3f58e6fc62ee5b289bfc">osl::record::csa::</a>
+<a name="l00178"></a><a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#23814bb97cde3f58e6fc62ee5b289bfc">00178</a> <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#23814bb97cde3f58e6fc62ee5b289bfc">InputStream::~InputStream</a>(){}
+<a name="l00179"></a>00179   
+<a name="l00180"></a>00180 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#3fe72e437baa08ecebe97b18a23998f0">osl::record::csa::</a>
+<a name="l00181"></a><a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#3fe72e437baa08ecebe97b18a23998f0">00181</a> <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#3fe72e437baa08ecebe97b18a23998f0">InputStream::load</a>(<a class="code" href="classosl_1_1record_1_1Record.html">Record</a>* rec)
+<a name="l00182"></a>00182 {
+<a name="l00183"></a>00183   <span class="comment">//  rec-&gt;init();</span>
+<a name="l00184"></a>00184   <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#c5ad82854fb18fb43c39e05462621c8b">state</a>.init();
+<a name="l00185"></a>00185   rv-&gt;setState(&amp;<a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#c5ad82854fb18fb43c39e05462621c8b">state</a>);
+<a name="l00186"></a>00186   rv-&gt;setRecord(rec);
+<a name="l00187"></a>00187   std::string line;
+<a name="l00188"></a>00188   <span class="keywordflow">while</span> (std::getline(is, line)) 
+<a name="l00189"></a>00189   {
+<a name="l00190"></a>00190     <span class="comment">// quick hack for \r</span>
+<a name="l00191"></a>00191     <span class="keywordflow">if</span> ((! line.empty())
+<a name="l00192"></a>00192         &amp;&amp; (line[line.size()-1] == 13))
+<a name="l00193"></a>00193       line.erase(line.size()-1);
+<a name="l00194"></a>00194     <a class="code" href="namespaceosl_1_1record.html">csaParseLine</a>(rv, line);
+<a name="l00195"></a>00195   }
+<a name="l00196"></a>00196 }
+<a name="l00197"></a>00197 
+<a name="l00198"></a>00198 <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#4ae5550e2b560aa16938327a9b2bc45b">osl::record::csa::</a>
+<a name="l00199"></a><a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#4ae5550e2b560aa16938327a9b2bc45b">00199</a> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#4ae5550e2b560aa16938327a9b2bc45b">CsaFile::CsaFile</a>(<span class="keyword">const</span> std::string&amp; fileName)
+<a name="l00200"></a>00200 {
+<a name="l00201"></a>00201   std::ifstream ifs(fileName.c_str());
+<a name="l00202"></a>00202   <span class="keywordflow">if</span> (! ifs)
+<a name="l00203"></a>00203   {
+<a name="l00204"></a>00204     <span class="keyword">const</span> std::string msg = <span class="stringliteral">"CsaFile::CsaFile file cannot read "</span>;
+<a name="l00205"></a>00205     std::cerr &lt;&lt; msg &lt;&lt; fileName &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00206"></a>00206     <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1record_1_1csa_1_1CsaIOError.html">CsaIOError</a>(msg + fileName);
+<a name="l00207"></a>00207   }
+<a name="l00208"></a>00208   <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html">InputStream</a> irs(ifs);
+<a name="l00209"></a>00209   irs.<a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#3fe72e437baa08ecebe97b18a23998f0">load</a>(&amp;<a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#d0b34c106c0a6dd5f4b047f3e8e63d94">rec</a>);
+<a name="l00210"></a>00210 }
+<a name="l00211"></a>00211 
+<a name="l00212"></a>00212 <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#79de560a86068d737b4d333196491867">osl::record::csa::</a>
+<a name="l00213"></a><a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#79de560a86068d737b4d333196491867">00213</a> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#79de560a86068d737b4d333196491867">CsaFile::~CsaFile</a>()
+<a name="l00214"></a>00214 {
+<a name="l00215"></a>00215 }
+<a name="l00216"></a>00216 
+<a name="l00217"></a>00217 <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Record.html">osl::record::Record</a>&amp; <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#36785765b822235d0b223b3c5c59fd12">osl::record::csa::</a>
+<a name="l00218"></a><a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#36785765b822235d0b223b3c5c59fd12">00218</a> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#36785765b822235d0b223b3c5c59fd12">CsaFile::getRecord</a>()<span class="keyword"> const</span>
+<a name="l00219"></a>00219 <span class="keyword"></span>{
+<a name="l00220"></a>00220   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#d0b34c106c0a6dd5f4b047f3e8e63d94">rec</a>;
+<a name="l00221"></a>00221 }
+<a name="l00222"></a>00222 
+<a name="l00223"></a>00223 <span class="keyword">const</span> osl::SimpleState&amp; <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#1a1b71e2a79f635c321bd22729417866">osl::record::csa::</a>
+<a name="l00224"></a><a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#1a1b71e2a79f635c321bd22729417866">00224</a> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#1a1b71e2a79f635c321bd22729417866">CsaFile::getInitialState</a>()<span class="keyword"> const</span>
+<a name="l00225"></a>00225 <span class="keyword"></span>{
+<a name="l00226"></a>00226   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#d0b34c106c0a6dd5f4b047f3e8e63d94">rec</a>.<a class="code" href="classosl_1_1record_1_1Record.html#aeeee558dd18071b6b00e9754905a6d7">getInitialState</a>();
+<a name="l00227"></a>00227 }
+<a name="l00228"></a>00228 
+<a name="l00229"></a>00229 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00230"></a>00230 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00231"></a>00231 <span class="comment">// ;;; mode:c++</span>
+<a name="l00232"></a>00232 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00233"></a>00233 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

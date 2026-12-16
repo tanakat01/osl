@@ -1,0 +1,696 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::Offset</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="classosl_1_1Offset.html">osl::Offset</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pub-static-attribs">Static Public 変数</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::Offset</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::Offset" -->
+<p>座標の差分  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="basic__type_8h_source.html">basic_type.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1Offset-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1Offset.html#a6c97d1322cde578923b420a63259c93ba042ee2bc9078b5f01964b1bdd64c3d82">OFFSET_MIN</a> = -0x100, 
+<a class="el" href="classosl_1_1Offset.html#a6c97d1322cde578923b420a63259c93baab1611d725a35572e729f042a759f6ca">ONBOARD_OFFSET_MIN</a> = -0x88, 
+<a class="el" href="classosl_1_1Offset.html#a6c97d1322cde578923b420a63259c93ba01a8cd11008e830f1ea7b346da447526">OFFSET_ZERO</a> = 0, 
+<a class="el" href="classosl_1_1Offset.html#a6c97d1322cde578923b420a63259c93ba6de797f65f466204867860604155a02f">ONBOARD_OFFSET_MAX</a> = 0x88, 
+<br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1Offset.html#a6c97d1322cde578923b420a63259c93ba5d079d7febd157a39eb80d8e4060e3eb">OFFSET_MAX</a> = 0x100, 
+<a class="el" href="classosl_1_1Offset.html#a6c97d1322cde578923b420a63259c93baf410b1f1d536ad2d4a63c96b3f913abe">ONBOARD_OFFSET_SIZE</a> = 0x88*2+1
+<br/>
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a77ec460b7e6e6acfc0b43ceec166e092">Offset</a> (int dx, int dy)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a345e33c9851d80e49fdcbc5f11c1ef0f">Offset</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>, <a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d">dx</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする.  <a href="#a68614c52dc90412c199a84b11da5977d"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299">dy</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする.  <a href="#a7c7d28e739096c75f8914ce04b95b299"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">index</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1Offset.html">Offset</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a0c9b718259b9e8e46031c5b2c12fcb11">operator+=</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> other)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1Offset.html">Offset</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a3d699c76a51524d36645c481c1a38244">operator-=</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> other)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#af06ee28783a0645cfbb070a3d4aa5006">operator+</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> other) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a7bcb63dd065f214a77bafb6fbb4fce9d">operator-</a> (const <a class="el" href="classosl_1_1Offset.html">Offset</a> other) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a6967a73f7ed223c0c1e68d6136429133">operator*</a> (const int mult) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a696daaf85c2e4baece259d9c3f4616bf">operator-</a> () const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#ab829980919bd921ffa7b392a66f32775">blackOffset</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Player P からみた offset を黒番のものに変更する.  <a href="#ab829980919bd921ffa7b392a66f32775"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a> () const </td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#ab68d70d85d39bd7cbce6c5084be20ca9">makeDirect</a> (int value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a04f85cf97cde8e8de3c773e77cc71bcf">makeOffset</a> (int dx, int dy)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player , Direction &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#a0a41249d5897894c508dd2182451b242">make</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#affd88e8d9c625c1a41275f58979befeb">ZERO</a> ()</td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-attribs"></a>
+Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#ad0adc105d5d76bd6f32cae569b897dd9">BOARD_HEIGHT</a> = 16</td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#af5d510d7f8b58455e3676ebbe2ad0455">Offset</a> (int o)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>座標の差分 </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00429">429</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="a6c97d1322cde578923b420a63259c93b"></a><!-- doxytag: member="osl::Offset::@2" ref="a6c97d1322cde578923b420a63259c93b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a6c97d1322cde578923b420a63259c93ba042ee2bc9078b5f01964b1bdd64c3d82"></a><!-- doxytag: member="OFFSET_MIN" ref="a6c97d1322cde578923b420a63259c93ba042ee2bc9078b5f01964b1bdd64c3d82" args="" -->OFFSET_MIN</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a6c97d1322cde578923b420a63259c93baab1611d725a35572e729f042a759f6ca"></a><!-- doxytag: member="ONBOARD_OFFSET_MIN" ref="a6c97d1322cde578923b420a63259c93baab1611d725a35572e729f042a759f6ca" args="" -->ONBOARD_OFFSET_MIN</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a6c97d1322cde578923b420a63259c93ba01a8cd11008e830f1ea7b346da447526"></a><!-- doxytag: member="OFFSET_ZERO" ref="a6c97d1322cde578923b420a63259c93ba01a8cd11008e830f1ea7b346da447526" args="" -->OFFSET_ZERO</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a6c97d1322cde578923b420a63259c93ba6de797f65f466204867860604155a02f"></a><!-- doxytag: member="ONBOARD_OFFSET_MAX" ref="a6c97d1322cde578923b420a63259c93ba6de797f65f466204867860604155a02f" args="" -->ONBOARD_OFFSET_MAX</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a6c97d1322cde578923b420a63259c93ba5d079d7febd157a39eb80d8e4060e3eb"></a><!-- doxytag: member="OFFSET_MAX" ref="a6c97d1322cde578923b420a63259c93ba5d079d7febd157a39eb80d8e4060e3eb" args="" -->OFFSET_MAX</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a6c97d1322cde578923b420a63259c93baf410b1f1d536ad2d4a63c96b3f913abe"></a><!-- doxytag: member="ONBOARD_OFFSET_SIZE" ref="a6c97d1322cde578923b420a63259c93baf410b1f1d536ad2d4a63c96b3f913abe" args="" -->ONBOARD_OFFSET_SIZE</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00432">432</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="af5d510d7f8b58455e3676ebbe2ad0455"></a><!-- doxytag: member="osl::Offset::Offset" ref="af5d510d7f8b58455e3676ebbe2ad0455" args="(int o)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Offset::Offset </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>o</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00443">443</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a77ec460b7e6e6acfc0b43ceec166e092"></a><!-- doxytag: member="osl::Offset::Offset" ref="a77ec460b7e6e6acfc0b43ceec166e092" args="(int dx, int dy)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Offset::Offset </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>dx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>dy</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00451">451</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a345e33c9851d80e49fdcbc5f11c1ef0f"></a><!-- doxytag: member="osl::Offset::Offset" ref="a345e33c9851d80e49fdcbc5f11c1ef0f" args="(Player, Direction)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Offset::Offset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>direction</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00110">110</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, と <a class="el" href="boardTable_8h_source.html#l00047">osl::BoardTable::getOffset()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a70afed5217f9fb70038d72cfeeed55e1"></a><!-- doxytag: member="osl::Offset::Offset" ref="a70afed5217f9fb70038d72cfeeed55e1" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Offset::Offset </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00455">455</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="basic__type_8h_source.html#l00447">makeDirect()</a>, <a class="el" href="basic__type_8h_source.html#l00495">operator-()</a>, と <a class="el" href="basic__type_8h_source.html#l00460">ZERO()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="ab829980919bd921ffa7b392a66f32775"></a><!-- doxytag: member="osl::Offset::blackOffset" ref="ab829980919bd921ffa7b392a66f32775" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::blackOffset </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Player P からみた offset を黒番のものに変更する. </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00500">500</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a68614c52dc90412c199a84b11da5977d"></a><!-- doxytag: member="osl::Offset::dx" ref="a68614c52dc90412c199a84b11da5977d" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Offset::dx </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする. </p>
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00471">index()</a>, <a class="el" href="basic__type_8cc_source.html#l00108">OFFSET_INDEX</a>, と <a class="el" href="basic__type_8h_source.html#l00460">ZERO()</a>.</p>
+
+<p>参照元 <a class="el" href="sendOffSquare_8cc_source.html#l00014">osl::effect_util::SendOffSquare::Table::init()</a>, と <a class="el" href="neighboring8Direct_8cc_source.html#l00017">osl::effect_util::Neighboring8Direct::Table::init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7c7d28e739096c75f8914ce04b95b299"></a><!-- doxytag: member="osl::Offset::dy" ref="a7c7d28e739096c75f8914ce04b95b299" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Offset::dy </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする. </p>
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00146">146</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00471">index()</a>, と <a class="el" href="basic__type_8cc_source.html#l00108">OFFSET_INDEX</a>.</p>
+
+<p>参照元 <a class="el" href="sendOffSquare_8cc_source.html#l00014">osl::effect_util::SendOffSquare::Table::init()</a>, と <a class="el" href="neighboring8Direct_8cc_source.html#l00017">osl::effect_util::Neighboring8Direct::Table::init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a00d87ed4db93c5098e59ddd9886c4750"></a><!-- doxytag: member="osl::Offset::index" ref="a00d87ed4db93c5098e59ddd9886c4750" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::Offset::index </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00471">471</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+<p>参照元 <a class="el" href="basic__type_8cc_source.html#l00119">dx()</a>, <a class="el" href="basic__type_8cc_source.html#l00146">dy()</a>, と <a class="el" href="piecePair_8cc_source.html#l00461">osl::eval::ml::PiecePair::evalWithUpdate()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4441fd6f1ab4ae91e3b64a2144116c85"></a><!-- doxytag: member="osl::Offset::intValue" ref="a4441fd6f1ab4ae91e3b64a2144116c85" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Offset::intValue </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00448">448</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+<p>参照元 <a class="el" href="effectContent_8h_source.html#l00028">osl::EffectContent::DIRECT()</a>, <a class="el" href="numEffectState_8h_source.html#l00830">osl::NumEffectState::forEachEffectOfPieceLongDir()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00022">osl::move_generator::piece_on_board::generateLong()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00102">osl::move_generator::piece_on_board::generateShort()</a>, <a class="el" href="basic__type_8h_source.html#l01260">osl::Move::newAddTo()</a>, <a class="el" href="basic__type_8h_source.html#l00835">osl::Piece::operator+=()</a>, <a class="el" href="basic__type_8h_source.html#l00520">osl::operator&lt;()</a>, <a class="el" href="basic__type_8cc_source.html#l00168">osl::operator&lt;&lt;()</a>, <a class="el" href="basic__type_8h_source.html#l00512">osl::operator==()</a>, と <a class="el" href="boardTable_8cc_source.html#l00007">osl::BoardTable::setDirections()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0a41249d5897894c508dd2182451b242"></a><!-- doxytag: member="osl::Offset::make" ref="a0a41249d5897894c508dd2182451b242" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, Direction D&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::make </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="directionTraits_8h_source.html">directionTraits.h</a> の <a class="el" href="directionTraits_8h_source.html#l00265">265</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab68d70d85d39bd7cbce6c5084be20ca9"></a><!-- doxytag: member="osl::Offset::makeDirect" ref="ab68d70d85d39bd7cbce6c5084be20ca9" args="(int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::makeDirect </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00447">447</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00455">Offset()</a>.</p>
+
+<p>参照元 <a class="el" href="boardTable_8h_source.html#l00155">osl::BoardTable::getShort8()</a>, <a class="el" href="boardTable_8h_source.html#l00126">osl::BoardTable::getShort8OffsetUnsafe()</a>, と <a class="el" href="effectContent_8h_source.html#l00044">osl::EffectContent::offset()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a04f85cf97cde8e8de3c773e77cc71bcf"></a><!-- doxytag: member="osl::Offset::makeOffset" ref="a04f85cf97cde8e8de3c773e77cc71bcf" args="(int dx, int dy)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::Offset::makeOffset </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>dx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>dy</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00450">450</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00440">BOARD_HEIGHT</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6967a73f7ed223c0c1e68d6136429133"></a><!-- doxytag: member="osl::Offset::operator*" ref="a6967a73f7ed223c0c1e68d6136429133" args="(const int mult) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::operator* </td>
+          <td>(</td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>mult</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00492">492</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af06ee28783a0645cfbb070a3d4aa5006"></a><!-- doxytag: member="osl::Offset::operator+" ref="af06ee28783a0645cfbb070a3d4aa5006" args="(Offset other) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::operator+ </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>other</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00482">482</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a0c9b718259b9e8e46031c5b2c12fcb11"></a><!-- doxytag: member="osl::Offset::operator+=" ref="a0c9b718259b9e8e46031c5b2c12fcb11" args="(Offset other)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Offset.html">Offset</a>&amp; osl::Offset::operator+= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>other</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00473">473</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a696daaf85c2e4baece259d9c3f4616bf"></a><!-- doxytag: member="osl::Offset::operator&#45;" ref="a696daaf85c2e4baece259d9c3f4616bf" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::operator- </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00495">495</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>, と <a class="el" href="basic__type_8h_source.html#l00455">Offset()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7bcb63dd065f214a77bafb6fbb4fce9d"></a><!-- doxytag: member="osl::Offset::operator&#45;" ref="a7bcb63dd065f214a77bafb6fbb4fce9d" args="(const Offset other) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::operator- </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>other</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00487">487</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a3d699c76a51524d36645c481c1a38244"></a><!-- doxytag: member="osl::Offset::operator&#45;=" ref="a3d699c76a51524d36645c481c1a38244" args="(Offset other)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Offset.html">Offset</a>&amp; osl::Offset::operator-= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>other</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00478">478</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="affd88e8d9c625c1a41275f58979befeb"></a><!-- doxytag: member="osl::Offset::ZERO" ref="affd88e8d9c625c1a41275f58979befeb" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Offset::ZERO </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00460">460</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00455">Offset()</a>, と <a class="el" href="basic__type_8h_source.html#l00435">OFFSET_ZERO</a>.</p>
+
+<p>参照元 <a class="el" href="basic__type_8cc_source.html#l00119">dx()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3e7da224cf5883746546a3668038bcd8"></a><!-- doxytag: member="osl::Offset::zero" ref="a3e7da224cf5883746546a3668038bcd8" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Offset::zero </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00502">502</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00442">offset</a>.</p>
+
+<p>参照元 <a class="el" href="proofNumberTable_8h_source.html#l00074">osl::checkmate::ProofNumberTable::countLibertyLong()</a>, <a class="el" href="countMobility_8h_source.html#l00020">osl::mobility::countMobilityBoth()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01541">osl::move_probability::CoverFork::defending()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00089">osl::effect::NumSimpleEffectTable::doEffectLong()</a>, <a class="el" href="additionalEffect_8cc_source.html#l00050">osl::effect_util::AdditionalEffect::find()</a>, <a class="el" href="see_8cc_source.html#l00274">osl::eval::See::findAdditionalPieces()</a>, <a class="el" href="neighboring8Direct_8h_source.html#l00085">osl::effect_util::Neighboring8Direct::Table::findNearest()</a>, <a class="el" href="escape___8tcc_source.html#l00132">osl::move_generator::Escape&lt; Action &gt;::generateBlockingKing()</a>, <a class="el" href="promote___8tcc_source.html#l00098">osl::move_generator::promote::MayPromoteDir&lt; P, T, noCapture, Dir &gt;::generateIfValid()</a>, <a class="el" href="promote___8tcc_source.html#l00018">osl::move_generator::promote::AllPromoteDir&lt; P, T, noCapture, Dir &gt;::generateIfValid()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00022">osl::move_generator::piece_on_board::generateLong()</a>, <a class="el" href="neighboring8Direct_8h_source.html#l00031">osl::effect_util::Neighboring8Direct::Table::hasEffect()</a>, <a class="el" href="neighboring8Direct_8h_source.html#l00051">osl::effect_util::Neighboring8Direct::Table::hasEffectOrAdditional()</a>, <a class="el" href="immediateCheckmateTable_8cc_source.html#l00030">osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()</a>, <a class="el" href="neighboring8Direct_8cc_source.html#l00017">osl::effect_util::Neighboring8Direct::Table::init()</a>, <a class="el" href="simpleState_8cc_source.html#l00332">osl::SimpleState::isAlmostValidMove()</a>, <a class="el" href="simpleState_8h_source.html#l00267">osl::SimpleState::isEmptyBetween()</a>, <a class="el" href="kingOpenMove_8cc_source.html#l00007">osl::move_classifier::KingOpenMove&lt; P &gt;::isMemberMain()</a>, <a class="el" href="simpleState_8cc_source.html#l00372">osl::SimpleState::isValidMoveByRule()</a>, <a class="el" href="feature___8cc_source.html#l00147">osl::move_probability::BlockLong::makeLongAttackOne()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01619">osl::move_probability::PromotionBySacrifice::match()</a>, <a class="el" href="simpleState_8h_source.html#l00208">osl::SimpleState::nextPiece()</a>, と <a class="el" href="pattern_8cc_source.html#l00040">osl::rating::PatternLong::nextPieceOrEnd()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="ad0adc105d5d76bd6f32cae569b897dd9"></a><!-- doxytag: member="osl::Offset::BOARD_HEIGHT" ref="ad0adc105d5d76bd6f32cae569b897dd9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1Offset.html#ad0adc105d5d76bd6f32cae569b897dd9">osl::Offset::BOARD_HEIGHT</a> = 16<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00440">440</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="basic__type_8h_source.html#l00450">makeOffset()</a>, と <a class="el" href="basic__type_8h_source.html#l00556">osl::Square::nth()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa5997d1b60493c21a2679f28aa92122b"></a><!-- doxytag: member="osl::Offset::offset" ref="aa5997d1b60493c21a2679f28aa92122b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">osl::Offset::offset</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00442">442</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="basic__type_8h_source.html#l00471">index()</a>, <a class="el" href="basic__type_8h_source.html#l00448">intValue()</a>, <a class="el" href="directionTraits_8h_source.html#l00265">make()</a>, <a class="el" href="basic__type_8h_source.html#l00492">operator*()</a>, <a class="el" href="basic__type_8h_source.html#l00473">operator+=()</a>, <a class="el" href="basic__type_8h_source.html#l00495">operator-()</a>, <a class="el" href="basic__type_8h_source.html#l00478">operator-=()</a>, と <a class="el" href="basic__type_8h_source.html#l00502">zero()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="basic__type_8h_source.html">basic_type.h</a></li>
+<li><a class="el" href="basic__type_8cc_source.html">basic_type.cc</a></li>
+<li><a class="el" href="directionTraits_8h_source.html">directionTraits.h</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:44に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

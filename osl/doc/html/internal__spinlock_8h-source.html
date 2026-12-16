@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>internal_spinlock.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>internal_spinlock.h</h1><a href="internal__spinlock_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// Copyright (c) 2005, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment">// All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment">// </span>
+<a name="l00004"></a>00004 <span class="comment">// Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment">// modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment">// met:</span>
+<a name="l00007"></a>00007 <span class="comment">// </span>
+<a name="l00008"></a>00008 <span class="comment">//     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment">// notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment">//     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment">// copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment">// in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment">// distribution.</span>
+<a name="l00014"></a>00014 <span class="comment">//     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment">// contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment">// this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment">// </span>
+<a name="l00018"></a>00018 <span class="comment">// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment">// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment">// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment">// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment">// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment">// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment">// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment">// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment">// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment">// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment">// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="comment">// ---</span>
+<a name="l00031"></a>00031 <span class="comment">// Author: Sanjay Ghemawat &lt;opensource@google.com&gt;</span>
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <span class="preprocessor">#ifndef TCMALLOC_INTERNAL_SPINLOCK_H__</span>
+<a name="l00034"></a>00034 <span class="preprocessor"></span><span class="preprocessor">#define TCMALLOC_INTERNAL_SPINLOCK_H__</span>
+<a name="l00035"></a>00035 <span class="preprocessor"></span>
+<a name="l00036"></a>00036 <span class="preprocessor">#include "<a class="code" href="lib_2third__party_2tcmalloc-0_88_2config_8h.html">config.h</a>"</span>
+<a name="l00037"></a>00037 <span class="preprocessor">#include &lt;time.h&gt;</span>       <span class="comment">/* For nanosleep() */</span>
+<a name="l00038"></a>00038 <span class="preprocessor">#include &lt;sched.h&gt;</span>      <span class="comment">/* For sched_yield() */</span>
+<a name="l00039"></a>00039 <span class="preprocessor">#if defined HAVE_STDINT_H</span>
+<a name="l00040"></a>00040 <span class="preprocessor"></span><span class="preprocessor">#include &lt;stdint.h&gt;</span>
+<a name="l00041"></a>00041 <span class="preprocessor">#elif defined HAVE_INTTYPES_H</span>
+<a name="l00042"></a>00042 <span class="preprocessor"></span><span class="preprocessor">#include &lt;inttypes.h&gt;</span>
+<a name="l00043"></a>00043 <span class="preprocessor">#else</span>
+<a name="l00044"></a>00044 <span class="preprocessor"></span><span class="preprocessor">#include &lt;sys/types.h&gt;</span>
+<a name="l00045"></a>00045 <span class="preprocessor">#endif</span>
+<a name="l00046"></a>00046 <span class="preprocessor"></span><span class="preprocessor">#include &lt;stdlib.h&gt;</span>     <span class="comment">/* for abort() */</span>
+<a name="l00047"></a>00047 
+<a name="l00048"></a>00048 <span class="preprocessor">#if (defined __i386__ || defined __x86_64__) &amp;&amp; defined __GNUC__</span>
+<a name="l00049"></a>00049 <span class="preprocessor"></span>
+<a name="l00050"></a>00050 <span class="keyword">static</span> <span class="keywordtype">void</span> TCMalloc_SlowLock(<span class="keyword">volatile</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>* lockword);
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052 <span class="comment">// The following is a struct so that it can be initialized at compile time</span>
+<a name="l00053"></a>00053 <span class="keyword">struct </span><a class="code" href="structTCMalloc__SpinLock.html">TCMalloc_SpinLock</a> {
+<a name="l00054"></a>00054   <span class="keyword">volatile</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> private_lockword_;
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#4bc6a037b6fd66254ad606123cb9dba2">Init</a>() { private_lockword_ = 0; }
+<a name="l00057"></a>00057   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#ccbe66bb9eb3d5f78c4187aad9520d5d">Finalize</a>() { }
+<a name="l00058"></a>00058     
+<a name="l00059"></a>00059   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#40926dfab432aa3d777b3f2ec034bb6d">Lock</a>() {
+<a name="l00060"></a>00060     <span class="keywordtype">int</span> r;
+<a name="l00061"></a>00061     __asm__ __volatile__
+<a name="l00062"></a>00062       (<span class="stringliteral">"xchgl %0, %1"</span>
+<a name="l00063"></a>00063        : <span class="stringliteral">"=r"</span>(r), <span class="stringliteral">"=m"</span>(private_lockword_)
+<a name="l00064"></a>00064        : <span class="stringliteral">"0"</span>(1), <span class="stringliteral">"m"</span>(private_lockword_)
+<a name="l00065"></a>00065        : <span class="stringliteral">"memory"</span>);
+<a name="l00066"></a>00066     <span class="keywordflow">if</span> (r) TCMalloc_SlowLock(&amp;private_lockword_);
+<a name="l00067"></a>00067   }
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#d36ba0b496134c617ddaf5f71711aa6f">Unlock</a>() {
+<a name="l00070"></a>00070     __asm__ __volatile__
+<a name="l00071"></a>00071       (<span class="stringliteral">"movl $0, %0"</span>
+<a name="l00072"></a>00072        : <span class="stringliteral">"=m"</span>(private_lockword_)
+<a name="l00073"></a>00073        : <span class="stringliteral">"m"</span> (private_lockword_)
+<a name="l00074"></a>00074        : <span class="stringliteral">"memory"</span>);
+<a name="l00075"></a>00075   }
+<a name="l00076"></a>00076 };
+<a name="l00077"></a>00077 
+<a name="l00078"></a>00078 <span class="preprocessor">#define SPINLOCK_INITIALIZER { 0 }</span>
+<a name="l00079"></a>00079 <span class="preprocessor"></span>
+<a name="l00080"></a>00080 <span class="keyword">static</span> <span class="keywordtype">void</span> TCMalloc_SlowLock(<span class="keyword">volatile</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>* lockword) {
+<a name="l00081"></a>00081   sched_yield();        <span class="comment">// Yield immediately since fast path failed</span>
+<a name="l00082"></a>00082   <span class="keywordflow">while</span> (<span class="keyword">true</span>) {
+<a name="l00083"></a>00083     <span class="keywordtype">int</span> r;
+<a name="l00084"></a>00084     __asm__ __volatile__
+<a name="l00085"></a>00085       (<span class="stringliteral">"xchgl %0, %1"</span>
+<a name="l00086"></a>00086        : <span class="stringliteral">"=r"</span>(r), <span class="stringliteral">"=m"</span>(*lockword)
+<a name="l00087"></a>00087        : <span class="stringliteral">"0"</span>(1), <span class="stringliteral">"m"</span>(*lockword)
+<a name="l00088"></a>00088        : <span class="stringliteral">"memory"</span>);
+<a name="l00089"></a>00089     <span class="keywordflow">if</span> (!r) {
+<a name="l00090"></a>00090       <span class="keywordflow">return</span>;
+<a name="l00091"></a>00091     }
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093     <span class="comment">// This code was adapted from the ptmalloc2 implementation of</span>
+<a name="l00094"></a>00094     <span class="comment">// spinlocks which would sched_yield() upto 50 times before</span>
+<a name="l00095"></a>00095     <span class="comment">// sleeping once for a few milliseconds.  Mike Burrows suggested</span>
+<a name="l00096"></a>00096     <span class="comment">// just doing one sched_yield() outside the loop and always</span>
+<a name="l00097"></a>00097     <span class="comment">// sleeping after that.  This change helped a great deal on the</span>
+<a name="l00098"></a>00098     <span class="comment">// performance of spinlocks under high contention.  A test program</span>
+<a name="l00099"></a>00099     <span class="comment">// with 10 threads on a dual Xeon (four virtual processors) went</span>
+<a name="l00100"></a>00100     <span class="comment">// from taking 30 seconds to 16 seconds.</span>
+<a name="l00101"></a>00101 
+<a name="l00102"></a>00102     <span class="comment">// Sleep for a few milliseconds</span>
+<a name="l00103"></a>00103     <span class="keyword">struct </span>timespec tm;
+<a name="l00104"></a>00104     tm.tv_sec = 0;
+<a name="l00105"></a>00105     tm.tv_nsec = 2000001;
+<a name="l00106"></a>00106     nanosleep(&amp;tm, NULL);
+<a name="l00107"></a>00107   }
+<a name="l00108"></a>00108 }
+<a name="l00109"></a>00109 
+<a name="l00110"></a>00110 <span class="preprocessor">#else</span>
+<a name="l00111"></a>00111 <span class="preprocessor"></span>
+<a name="l00112"></a>00112 <span class="preprocessor">#include &lt;pthread.h&gt;</span>
+<a name="l00113"></a>00113 
+<a name="l00114"></a>00114 <span class="comment">// Portable version</span>
+<a name="l00115"></a><a class="code" href="structTCMalloc__SpinLock.html">00115</a> <span class="keyword">struct </span><a class="code" href="structTCMalloc__SpinLock.html">TCMalloc_SpinLock</a> {
+<a name="l00116"></a><a class="code" href="structTCMalloc__SpinLock.html#08e1a155a7fc8ef0bee6e46aeaa964d4">00116</a>   pthread_mutex_t <a class="code" href="structTCMalloc__SpinLock.html#08e1a155a7fc8ef0bee6e46aeaa964d4">private_lock_</a>;
+<a name="l00117"></a>00117 
+<a name="l00118"></a><a class="code" href="structTCMalloc__SpinLock.html#4bc6a037b6fd66254ad606123cb9dba2">00118</a>   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#4bc6a037b6fd66254ad606123cb9dba2">Init</a>() {
+<a name="l00119"></a>00119     <span class="keywordflow">if</span> (pthread_mutex_init(&amp;<a class="code" href="structTCMalloc__SpinLock.html#08e1a155a7fc8ef0bee6e46aeaa964d4">private_lock_</a>, NULL) != 0) abort();
+<a name="l00120"></a>00120   }
+<a name="l00121"></a><a class="code" href="structTCMalloc__SpinLock.html#ccbe66bb9eb3d5f78c4187aad9520d5d">00121</a>   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#ccbe66bb9eb3d5f78c4187aad9520d5d">Finalize</a>() {
+<a name="l00122"></a>00122     <span class="keywordflow">if</span> (pthread_mutex_destroy(&amp;<a class="code" href="structTCMalloc__SpinLock.html#08e1a155a7fc8ef0bee6e46aeaa964d4">private_lock_</a>) != 0) abort();
+<a name="l00123"></a>00123   }
+<a name="l00124"></a><a class="code" href="structTCMalloc__SpinLock.html#40926dfab432aa3d777b3f2ec034bb6d">00124</a>   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#40926dfab432aa3d777b3f2ec034bb6d">Lock</a>() {
+<a name="l00125"></a>00125     <span class="keywordflow">if</span> (pthread_mutex_lock(&amp;<a class="code" href="structTCMalloc__SpinLock.html#08e1a155a7fc8ef0bee6e46aeaa964d4">private_lock_</a>) != 0) abort();
+<a name="l00126"></a>00126   }
+<a name="l00127"></a><a class="code" href="structTCMalloc__SpinLock.html#d36ba0b496134c617ddaf5f71711aa6f">00127</a>   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="structTCMalloc__SpinLock.html#d36ba0b496134c617ddaf5f71711aa6f">Unlock</a>() {
+<a name="l00128"></a>00128     <span class="keywordflow">if</span> (pthread_mutex_unlock(&amp;<a class="code" href="structTCMalloc__SpinLock.html#08e1a155a7fc8ef0bee6e46aeaa964d4">private_lock_</a>) != 0) abort();
+<a name="l00129"></a>00129   }
+<a name="l00130"></a>00130 };
+<a name="l00131"></a>00131 
+<a name="l00132"></a><a class="code" href="internal__spinlock_8h.html#650d9d834c1c99b71df08ddd1772714d">00132</a> <span class="preprocessor">#define SPINLOCK_INITIALIZER { PTHREAD_MUTEX_INITIALIZER }</span>
+<a name="l00133"></a>00133 <span class="preprocessor"></span>
+<a name="l00134"></a>00134 <span class="preprocessor">#endif</span>
+<a name="l00135"></a>00135 <span class="preprocessor"></span>
+<a name="l00136"></a>00136 <span class="comment">// Corresponding locker object that arranges to acquire a spinlock for</span>
+<a name="l00137"></a>00137 <span class="comment">// the duration of a C++ scope.</span>
+<a name="l00138"></a><a class="code" href="classTCMalloc__SpinLockHolder.html">00138</a> <span class="keyword">class </span><a class="code" href="classTCMalloc__SpinLockHolder.html">TCMalloc_SpinLockHolder</a> {
+<a name="l00139"></a>00139  <span class="keyword">private</span>:
+<a name="l00140"></a><a class="code" href="classTCMalloc__SpinLockHolder.html#c768b6188693be8c4736fcfb76516661">00140</a>   <a class="code" href="structTCMalloc__SpinLock.html">TCMalloc_SpinLock</a>* <a class="code" href="classTCMalloc__SpinLockHolder.html#c768b6188693be8c4736fcfb76516661">lock_</a>;
+<a name="l00141"></a>00141  <span class="keyword">public</span>:
+<a name="l00142"></a><a class="code" href="classTCMalloc__SpinLockHolder.html#b519474ed0a1f92f15d728013d7320a6">00142</a>   <span class="keyword">inline</span> <span class="keyword">explicit</span> <a class="code" href="classTCMalloc__SpinLockHolder.html#b519474ed0a1f92f15d728013d7320a6">TCMalloc_SpinLockHolder</a>(<a class="code" href="structTCMalloc__SpinLock.html">TCMalloc_SpinLock</a>* l)
+<a name="l00143"></a>00143     : <a class="code" href="classTCMalloc__SpinLockHolder.html#c768b6188693be8c4736fcfb76516661">lock_</a>(l) { l-&gt;<a class="code" href="structTCMalloc__SpinLock.html#40926dfab432aa3d777b3f2ec034bb6d">Lock</a>(); }
+<a name="l00144"></a><a class="code" href="classTCMalloc__SpinLockHolder.html#9f6c45959395d8c6c04086c72b224615">00144</a>   <span class="keyword">inline</span> <a class="code" href="classTCMalloc__SpinLockHolder.html#9f6c45959395d8c6c04086c72b224615">~TCMalloc_SpinLockHolder</a>() { <a class="code" href="classTCMalloc__SpinLockHolder.html#c768b6188693be8c4736fcfb76516661">lock_</a>-&gt;<a class="code" href="structTCMalloc__SpinLock.html#d36ba0b496134c617ddaf5f71711aa6f">Unlock</a>(); }
+<a name="l00145"></a>00145 };
+<a name="l00146"></a>00146 
+<a name="l00147"></a>00147 <span class="comment">// Short-hands for convenient use by tcmalloc.cc</span>
+<a name="l00148"></a><a class="code" href="internal__spinlock_8h.html#af820b41b97fa33c18cf6507cad0cb74">00148</a> <span class="keyword">typedef</span> <a class="code" href="structTCMalloc__SpinLock.html">TCMalloc_SpinLock</a> <a class="code" href="classSpinLock.html">SpinLock</a>;
+<a name="l00149"></a><a class="code" href="internal__spinlock_8h.html#6377b3bcd5a5f31f73404a89f5a4a621">00149</a> <span class="keyword">typedef</span> <a class="code" href="classTCMalloc__SpinLockHolder.html">TCMalloc_SpinLockHolder</a> <a class="code" href="classSpinLockHolder.html">SpinLockHolder</a>;
+<a name="l00150"></a>00150 
+<a name="l00151"></a>00151 <span class="preprocessor">#endif  // TCMALLOC_INTERNAL_SPINLOCK_H__</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

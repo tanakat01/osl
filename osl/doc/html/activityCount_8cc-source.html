@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>activityCount.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>activityCount.cc</h1><a href="activityCount_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* activityCount.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="activityCount_8h.html">osl/stat/activityCount.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;cstdio&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#b11bac9e172ce7c1684b24d4e7762b9d">osl::stat::</a>
+<a name="l00008"></a><a class="code" href="classosl_1_1stat_1_1ActivityCount.html#b11bac9e172ce7c1684b24d4e7762b9d">00008</a> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#b11bac9e172ce7c1684b24d4e7762b9d">ActivityCount::ActivityCount</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> l)
+<a name="l00009"></a>00009   : counts(new int[l]), <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>(l)
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   std::fill(&amp;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[0], &amp;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[l], 0);
+<a name="l00012"></a>00012 }
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#8eff391f644fdf0ade3212ebe56634e5">osl::stat::</a>
+<a name="l00015"></a><a class="code" href="classosl_1_1stat_1_1ActivityCount.html#8eff391f644fdf0ade3212ebe56634e5">00015</a> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#8eff391f644fdf0ade3212ebe56634e5">ActivityCount::~ActivityCount</a>()
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017 }
+<a name="l00018"></a>00018 
+<a name="l00019"></a>00019 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#4d062e54e154737cbf02c77c5ca4059f">osl::stat::</a>
+<a name="l00020"></a><a class="code" href="classosl_1_1stat_1_1ActivityCount.html#4d062e54e154737cbf02c77c5ca4059f">00020</a> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#4d062e54e154737cbf02c77c5ca4059f">ActivityCount::clear</a>()
+<a name="l00021"></a>00021 {
+<a name="l00022"></a>00022   std::fill(&amp;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[0], &amp;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dc893f78ec8604f94d8b3945dcc7c957">length</a>], 0);
+<a name="l00023"></a>00023 }
+<a name="l00024"></a>00024 
+<a name="l00025"></a>00025 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#cb34917bac18052c2efc399425cfbc07" title="threshold 以下のエントリは0にする">osl::stat::</a>
+<a name="l00026"></a><a class="code" href="classosl_1_1stat_1_1ActivityCount.html#cb34917bac18052c2efc399425cfbc07">00026</a> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#cb34917bac18052c2efc399425cfbc07" title="threshold 以下のエントリは0にする">ActivityCount::setBinary</a>(<span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>)
+<a name="l00027"></a>00027 {
+<a name="l00028"></a>00028   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> actives = 0;
+<a name="l00029"></a>00029   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dc893f78ec8604f94d8b3945dcc7c957">length</a>; ++i)
+<a name="l00030"></a>00030   {
+<a name="l00031"></a>00031     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[i] &gt;= threshold)
+<a name="l00032"></a>00032     {
+<a name="l00033"></a>00033       ++actives;
+<a name="l00034"></a>00034       <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[i] = 1;
+<a name="l00035"></a>00035     }
+<a name="l00036"></a>00036     <span class="keywordflow">else</span>
+<a name="l00037"></a>00037     {
+<a name="l00038"></a>00038       <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[i] = 0;
+<a name="l00039"></a>00039     }
+<a name="l00040"></a>00040   }
+<a name="l00041"></a>00041   fprintf(stderr, <span class="stringliteral">"active count %d\n"</span>, actives);
+<a name="l00042"></a>00042 }
+<a name="l00043"></a>00043 
+<a name="l00044"></a>00044 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#8a0c261adcbcf12edcbc89a3500b245b">osl::stat::</a>
+<a name="l00045"></a><a class="code" href="classosl_1_1stat_1_1ActivityCount.html#8a0c261adcbcf12edcbc89a3500b245b">00045</a> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#8a0c261adcbcf12edcbc89a3500b245b">ActivityCount::loadBinary</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename, <span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>)
+<a name="l00046"></a>00046 {
+<a name="l00047"></a>00047   <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#4d062e54e154737cbf02c77c5ca4059f">clear</a>();
+<a name="l00048"></a>00048   FILE *fp = fopen(filename, <span class="stringliteral">"r"</span>);
+<a name="l00049"></a>00049   assert(fp);
+<a name="l00050"></a>00050   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dc893f78ec8604f94d8b3945dcc7c957">length</a>; ++i)
+<a name="l00051"></a>00051   {
+<a name="l00052"></a>00052     <span class="keywordtype">int</span> occur;
+<a name="l00053"></a>00053     fscanf(fp, <span class="stringliteral">"%d"</span>, &amp;occur);
+<a name="l00054"></a>00054     <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[i] = (occur &gt;= threshold) ? 1 : 0;
+<a name="l00055"></a>00055   }
+<a name="l00056"></a>00056   fclose(fp);
+<a name="l00057"></a>00057 }
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dad9bfba1ab0decc46bed803a4f790d1">osl::stat::</a>
+<a name="l00060"></a><a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dad9bfba1ab0decc46bed803a4f790d1">00060</a> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dad9bfba1ab0decc46bed803a4f790d1">ActivityCount::show</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)<span class="keyword"> const</span>
+<a name="l00061"></a>00061 <span class="keyword"></span>{
+<a name="l00062"></a>00062   FILE *fp = fopen(filename, <span class="stringliteral">"w"</span>);
+<a name="l00063"></a>00063   assert(fp);
+<a name="l00064"></a>00064   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#dc893f78ec8604f94d8b3945dcc7c957">length</a>; ++i)
+<a name="l00065"></a>00065   {
+<a name="l00066"></a>00066     fprintf(fp, <span class="stringliteral">"%d\n"</span>, <a class="code" href="classosl_1_1stat_1_1ActivityCount.html#da30ae27f6057848bb599b364ed74ff3">counts</a>[i]);
+<a name="l00067"></a>00067   }
+<a name="l00068"></a>00068   fclose(fp);
+<a name="l00069"></a>00069 }
+<a name="l00070"></a>00070 
+<a name="l00071"></a>00071 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00072"></a>00072 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00073"></a>00073 <span class="comment">// ;;; mode:c++</span>
+<a name="l00074"></a>00074 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00075"></a>00075 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:04 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

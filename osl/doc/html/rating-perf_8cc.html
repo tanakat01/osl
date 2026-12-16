@@ -1,0 +1,434 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>rating-perf.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>rating-perf.cc</h1>rating付加の速度を測る <a href="#_details">[詳細]</a>
+<p>
+<code>#include &quot;<a class="el" href="featureSet_8h-source.html">osl/rating/featureSet.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="ratingEnv_8h-source.html">osl/rating/ratingEnv.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="progressEval_8h-source.html">osl/eval/progressEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="sendOffPosition_8h-source.html">osl/effect_util/sendOffPosition.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="effectUtil_8h-source.html">osl/effect_util/effectUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csaRecord_8h-source.html">osl/record/csaRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csaIOError_8h-source.html">osl/record/csaIOError.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMove_8h-source.html">osl/apply_move/applyMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="average_8h-source.html">osl/stat/average.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="perfmon_8h-source.html">osl/misc/perfmon.h</a>&quot;</code><br>
+<code>#include &lt;boost/format.hpp&gt;</code><br>
+<code>#include &lt;string&gt;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+<code>#include &lt;iomanip&gt;</code><br>
+<code>#include &lt;cmath&gt;</code><br>
+
+<p>
+<div class="dynheader">
+rating-perf.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="rating-perf_8cc__incl.gif" border="0" usemap="#rating-perf.cc_map" alt=""></center>
+<map name="rating-perf.cc_map">
+<area shape="rect" href="featureSet_8h.html" title="osl/rating/featureSet.h" alt="" coords="3893,161,4056,188"><area shape="rect" href="ratingEnv_8h.html" title="osl/rating/ratingEnv.h" alt="" coords="2673,84,2828,111"><area shape="rect" href="progressEval_8h.html" title="osl/eval/progressEval.h" alt="" coords="1133,84,1301,111"><area shape="rect" href="sendOffPosition_8h.html" title="osl/effect_util/sendOffPosition.h" alt="" coords="2380,84,2599,111"><area shape="rect" href="effectUtil_8h.html" title="osl/effect_util/effectUtil.h" alt="" coords="2335,161,2513,188"><area shape="rect" href="csaRecord_8h.html" title="osl/record/csaRecord.h" alt="" coords="3807,84,3972,111"><area shape="rect" href="csaIOError_8h.html" title="osl/record/csaIOError.h" alt="" coords="4379,84,4544,111"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="4728,84,4931,111"><area shape="rect" href="average_8h.html" title="osl/stat/average.h" alt="" coords="4568,84,4704,111"><area shape="rect" href="perfmon_8h.html" title="osl/misc/perfmon.h" alt="" coords="4328,161,4472,188"><area shape="rect" href="range_8h.html" title="osl/rating/range.h" alt="" coords="4312,239,4445,265"><area shape="rect" href="ratedMoveVector_8h.html" title="osl/rating/ratedMoveVector.h" alt="" coords="3891,239,4093,265"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1899,239,2091,265"><area shape="rect" href="moveLogProbVector_8h.html" title="osl/container/moveLogProbVector.h" alt="" coords="3568,239,3816,265"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="3213,239,3408,265"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="3432,239,3544,265"><area shape="rect" href="moveStack_8h.html" title="osl/container/moveStack.h" alt="" coords="3304,161,3496,188"><area shape="rect" href="position8_8h.html" title="osl/container/position8.h" alt="" coords="2537,161,2713,188"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="2317,239,2504,265"><area shape="rect" href="progress16_8h.html" title="osl/progress/progress16.h" alt="" coords="1395,316,1581,343"><area shape="rect" href="pin_8h.html" title="osl/effect_util/pin.h" alt="" coords="1969,161,2108,188"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="1011,239,1155,265"><area shape="rect" href="progress32_8h.html" title="osl/progress/progress32.h" alt="" coords="989,316,1176,343"><area shape="rect" href="minorPieceBonus_8h.html" title="osl/eval/minorPieceBonus.h" alt="" coords="985,161,1180,188"><area shape="rect" href="piecePairPieceEval_8h.html" title="osl/eval/ppair/piecePairPieceEval.h" alt="" coords="1460,161,1697,188"><area shape="rect" href="attackDefense_8h.html" title="osl/eval/endgame/attackDefense.h" alt="" coords="719,161,961,188"><area shape="rect" href="mobilityTable_8h.html" title="osl/eval/mobilityTable.h" alt="" coords="1707,239,1875,265"><area shape="rect" href="effect5x3_8h.html" title="osl/progress/effect5x3.h" alt="" coords="1721,161,1895,188"><area shape="rect" href="effect5x3d_8h.html" title="osl/progress/effect5x3d.h" alt="" coords="1255,161,1436,188"><area shape="rect" href="rookMobility_8h.html" title="osl/mobility/rookMobility.h" alt="" coords="25,161,209,188"><area shape="rect" href="bishopMobility_8h.html" title="osl/mobility/bishopMobility.h" alt="" coords="233,161,431,188"><area shape="rect" href="lanceMobility_8h.html" title="osl/mobility/lanceMobility.h" alt="" coords="455,161,644,188"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1605,316,1733,343"><area shape="rect" href="pieceVector_8h.html" title="osl/container/pieceVector.h" alt="" coords="2579,239,2771,265"><area shape="rect" href="record_8h.html" title="osl/record/record.h" alt="" coords="2788,161,2929,188"><area shape="rect" href="csa_8h.html" title="osl/record/csa.h" alt="" coords="4080,161,4203,188"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="4697,161,4961,188"></map>
+</div>
+
+<p>
+<a href="rating-perf_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a> (const char *prog)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#d33353edb2ae63986dad33114e6e50c9">test_file</a> (const <a class="el" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a> &amp;, const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#8084a398ca9f3984599b27bdb09dd9fb">test_position</a> (const <a class="el" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a> &amp;f, <a class="el" href="classosl_1_1Move.html">Move</a> next_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, const <a class="el" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a> &amp;env, const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#5da592809c0dfbe234c28841e91fd34f">first_skip</a> = 0</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#b3f078684998b83967d507d0f453f454">verbose</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#b6dd25e0e3861bdee14143d17844713d">cycles</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#09f5bc9fd41e3ccadac6edebe383d9a9">cycles_per_move</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#45a4cdd06299ce1a32d5dc8fdcf6cdb7">probs</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#309cd7c410a8a7bf611c0d6c33bc4a73">order</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#70e5627f96df42ddd137e37fe5213a67">top_score</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#1296162da7b78a022992a6ff839205fc">selected_score</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#773ce46007093b43c1c6bcef47ac1fe6">min_selected</a> = 1000</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="rating-perf_8cc.html#71c0b2fff7e4762e99d683edecd525ef">num_positions</a> = 0</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+rating付加の速度を測る 
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="rating-perf.cc::main" ref="3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00055">first_skip</a>, <a class="el" href="average_8h-source.html#l00048">osl::stat::Average::getAverage()</a>, <a class="el" href="rating-perf_8cc-source.html#l00037">min_selected</a>, <a class="el" href="category__perf_8cc-source.html#l00169">test_file()</a>, <a class="el" href="generate_8cc-source.html#l00013">usage()</a>, と <a class="el" href="oslConfig_8cc-source.html#l00010">verbose</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d33353edb2ae63986dad33114e6e50c9"></a><!-- doxytag: member="rating-perf.cc::test_file" ref="d33353edb2ae63986dad33114e6e50c9" args="(const FeatureSet &amp;, const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void test_file           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>f</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00122">122</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="generatorstat_8cc-source.html#l00055">first_skip</a>, <a class="el" href="ratingEnv_8cc-source.html#l00033">osl::rating::RatingEnv::make()</a>, <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>, <a class="el" href="category__perf_8cc-source.html#l00139">test_position()</a>, と <a class="el" href="ratingEnv_8cc-source.html#l00010">osl::rating::RatingEnv::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8084a398ca9f3984599b27bdb09dd9fb"></a><!-- doxytag: member="rating-perf.cc::test_position" ref="8084a398ca9f3984599b27bdb09dd9fb" args="(const FeatureSet &amp;f, Move next_move, Move last_move, const RatingEnv &amp;env, const NumEffectState &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void test_position           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>f</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>next_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00090">90</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="average_8h-source.html#l00027">osl::stat::Average::add()</a>, <a class="el" href="ratedMoveVector_8cc-source.html#l00027">osl::rating::RatedMoveVector::find()</a>, <a class="el" href="featureSet_8cc-source.html#l00200">osl::rating::FeatureSet::generateRating()</a>, <a class="el" href="rating-perf_8cc-source.html#l00037">min_selected</a>, <a class="el" href="category__perf_8cc-source.html#l00138">num_positions</a>, <a class="el" href="rating-perf_8cc-source.html#l00036">order</a>, <a class="el" href="ratedMove_8h-source.html#l00029">osl::rating::RatedMove::rating()</a>, と <a class="el" href="perfmon_8h-source.html#l00045">osl::misc::PerfMon::stop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="364112f4dc61f0649eec6b78e586509d"></a><!-- doxytag: member="rating-perf.cc::usage" ref="364112f4dc61f0649eec6b78e586509d" args="(const char *prog)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void usage           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>prog</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00025">25</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="b6dd25e0e3861bdee14143d17844713d"></a><!-- doxytag: member="rating-perf.cc::cycles" ref="b6dd25e0e3861bdee14143d17844713d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="see-perf_8cc.html#b6dd25e0e3861bdee14143d17844713d">cycles</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="09f5bc9fd41e3ccadac6edebe383d9a9"></a><!-- doxytag: member="rating-perf.cc::cycles_per_move" ref="09f5bc9fd41e3ccadac6edebe383d9a9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="see-perf_8cc.html#09f5bc9fd41e3ccadac6edebe383d9a9">cycles_per_move</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5da592809c0dfbe234c28841e91fd34f"></a><!-- doxytag: member="rating-perf.cc::first_skip" ref="5da592809c0dfbe234c28841e91fd34f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="ratingstat_8cc.html#5da592809c0dfbe234c28841e91fd34f">first_skip</a> = 0          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00033">33</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="773ce46007093b43c1c6bcef47ac1fe6"></a><!-- doxytag: member="rating-perf.cc::min_selected" ref="773ce46007093b43c1c6bcef47ac1fe6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="ratingstat_8cc.html#669a0c8d0d1704495b3ef3d2bbf7d983">min_selected</a> = 1000          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00037">37</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="rating-perf_8cc-source.html#l00041">main()</a>, と <a class="el" href="rating-perf_8cc-source.html#l00090">test_position()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c3c4729c328092b6d221db46ffc0a495"></a><!-- doxytag: member="rating-perf.cc::moves" ref="c3c4729c328092b6d221db46ffc0a495" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="71c0b2fff7e4762e99d683edecd525ef"></a><!-- doxytag: member="rating-perf.cc::num_positions" ref="71c0b2fff7e4762e99d683edecd525ef" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="ratingstat_8cc.html#71c0b2fff7e4762e99d683edecd525ef">num_positions</a> = 0          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00089">89</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="309cd7c410a8a7bf611c0d6c33bc4a73"></a><!-- doxytag: member="rating-perf.cc::order" ref="309cd7c410a8a7bf611c0d6c33bc4a73" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="ratingstat_8cc.html#309cd7c410a8a7bf611c0d6c33bc4a73">order</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, <a class="el" href="category__perf_8cc-source.html#l00226">show_table()</a>, と <a class="el" href="rating-perf_8cc-source.html#l00090">test_position()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="45a4cdd06299ce1a32d5dc8fdcf6cdb7"></a><!-- doxytag: member="rating-perf.cc::probs" ref="45a4cdd06299ce1a32d5dc8fdcf6cdb7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="ratingstat_8cc.html#45a4cdd06299ce1a32d5dc8fdcf6cdb7">probs</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1296162da7b78a022992a6ff839205fc"></a><!-- doxytag: member="rating-perf.cc::selected_score" ref="1296162da7b78a022992a6ff839205fc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="ratingstat_8cc.html#1296162da7b78a022992a6ff839205fc">selected_score</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="70e5627f96df42ddd137e37fe5213a67"></a><!-- doxytag: member="rating-perf.cc::top_score" ref="70e5627f96df42ddd137e37fe5213a67" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="ratingstat_8cc.html#70e5627f96df42ddd137e37fe5213a67">top_score</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b3f078684998b83967d507d0f453f454"></a><!-- doxytag: member="rating-perf.cc::verbose" ref="b3f078684998b83967d507d0f453f454" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a> = false          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="rating-perf_8cc-source.html">rating-perf.cc</a> の <a class="el" href="rating-perf_8cc-source.html#l00034">34</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

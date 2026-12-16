@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>carray.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>carray.h</h1><a href="carray_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* carray.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _CARRAY_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _CARRAY_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iterator&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;boost/type_traits.hpp&gt;</span>
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>misc
+<a name="l00013"></a>00013   {
+<a name="l00020"></a>00020   <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;
+<a name="l00021"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html">00021</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a>
+<a name="l00022"></a>00022   {
+<a name="l00023"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#488effb75e12b84a04675eb65855430d">00023</a>     <span class="keyword">typedef</span> std::random_access_iterator_tag <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#488effb75e12b84a04675eb65855430d">iterator_category</a>;
+<a name="l00024"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#78b7a8f70200a538c7a36f7e83c7f287">00024</a>     <span class="keyword">typedef</span> T   <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#78b7a8f70200a538c7a36f7e83c7f287">value_type</a>;
+<a name="l00025"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#cfe65ab856403c6214b9e9d3d531b5fa">00025</a>     <span class="keyword">typedef</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#cfe65ab856403c6214b9e9d3d531b5fa">difference_type</a>;
+<a name="l00026"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#6b697f2cf9524c25aea9d668dc7f5738">00026</a>     <span class="keyword">typedef</span> T*  <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#6b697f2cf9524c25aea9d668dc7f5738">pointer</a>;
+<a name="l00027"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#afa53611cf0300247f047ab30c2e6ca5">00027</a>     <span class="keyword">typedef</span> T&amp;  <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#afa53611cf0300247f047ab30c2e6ca5">reference</a>;
+<a name="l00028"></a>00028 
+<a name="l00029"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">00029</a>     T *<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>;
+<a name="l00030"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#bb3820a5ae497ed012613cf293a45ffb">00030</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#bb3820a5ae497ed012613cf293a45ffb">CArrayIterator</a>(T *p) : <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>(p) {}
+<a name="l00031"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#6e34e030c7906236ce83d280fbf099ca">00031</a>     T&amp; <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#6e34e030c7906236ce83d280fbf099ca">operator*</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>; }
+<a name="l00032"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#8df557b35f89c28e6d3bf495b9287109">00032</a>     T* <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#8df557b35f89c28e6d3bf495b9287109">operator-&gt;</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>; }
+<a name="l00033"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#032eb60bc951bad6cdb51ff9afc4c937">00033</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a>&amp; <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#032eb60bc951bad6cdb51ff9afc4c937">operator+=</a>(<span class="keywordtype">int</span> diff)
+<a name="l00034"></a>00034     {
+<a name="l00035"></a>00035       <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a> += diff;
+<a name="l00036"></a>00036       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00037"></a>00037     }
+<a name="l00038"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#7501fd21d07af924c577df083ac67c6c">00038</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a>&amp; <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#7501fd21d07af924c577df083ac67c6c">operator-=</a>(<span class="keywordtype">int</span> diff) { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#032eb60bc951bad6cdb51ff9afc4c937">operator+=</a>(-diff); }
+<a name="l00039"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#8d7999a8a198d244ba2504a9c6657566">00039</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a>&amp; <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#8d7999a8a198d244ba2504a9c6657566">operator++</a>() { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#032eb60bc951bad6cdb51ff9afc4c937">operator+=</a>(1); }
+<a name="l00040"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#f35e7b6a5300707a9a1e31b7522012ed">00040</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#8d7999a8a198d244ba2504a9c6657566">operator++</a>(<span class="keywordtype">int</span>)
+<a name="l00041"></a>00041     {
+<a name="l00042"></a>00042       <span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a> result = *<span class="keyword">this</span>;
+<a name="l00043"></a>00043       <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#8d7999a8a198d244ba2504a9c6657566">operator++</a>();
+<a name="l00044"></a>00044       <span class="keywordflow">return</span> result;
+<a name="l00045"></a>00045     }
+<a name="l00046"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#b0c8140685d6a477980aa4db510a3b72">00046</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a>&amp; <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#b0c8140685d6a477980aa4db510a3b72">operator--</a>() { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#032eb60bc951bad6cdb51ff9afc4c937">operator+=</a>(-1); }
+<a name="l00047"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#f5532b2a35bf37022f3f8d6b6981e631">00047</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#b0c8140685d6a477980aa4db510a3b72">operator--</a>(<span class="keywordtype">int</span>)
+<a name="l00048"></a>00048     {
+<a name="l00049"></a>00049       <span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator</a> result = *<span class="keyword">this</span>;
+<a name="l00050"></a>00050       <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#b0c8140685d6a477980aa4db510a3b72">operator--</a>();
+<a name="l00051"></a>00051       <span class="keywordflow">return</span> result;
+<a name="l00052"></a>00052     }
+<a name="l00053"></a><a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#6f41542d437d1e8bfa817e92e08203fd">00053</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#6f41542d437d1e8bfa817e92e08203fd">operator CArrayIterator&lt;const T&gt;</a>()<span class="keyword"> const</span>
+<a name="l00054"></a>00054 <span class="keyword">    </span>{
+<a name="l00055"></a>00055       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;const T&gt;</a>(<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>);
+<a name="l00056"></a>00056     }
+<a name="l00057"></a>00057   <span class="keyword">private</span>:
+<a name="l00058"></a>00058     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#cd113d185dd7f31f88b0f9502b7d95f2">operator bool</a>();            <span class="comment">// not implemented</span>
+<a name="l00059"></a>00059   };
+<a name="l00060"></a>00060   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt; <span class="keyword">inline</span>
+<a name="l00061"></a><a class="code" href="namespaceosl_1_1misc.html">00061</a>   <span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> <a class="code" href="namespaceosl_1_1misc.html">operator+</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a>&amp; iter, <span class="keywordtype">int</span> diff) 
+<a name="l00062"></a>00062   {
+<a name="l00063"></a>00063     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> result(iter);
+<a name="l00064"></a>00064     result += diff;
+<a name="l00065"></a>00065     <span class="keywordflow">return</span> result;
+<a name="l00066"></a>00066   }
+<a name="l00067"></a>00067   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt; <span class="keyword">inline</span>
+<a name="l00068"></a><a class="code" href="namespaceosl_1_1misc.html">00068</a>   <span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> <a class="code" href="namespaceosl_1_1misc.html">operator-</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a>&amp; iter, <span class="keywordtype">int</span> diff) { 
+<a name="l00069"></a>00069     <span class="keywordflow">return</span> iter + (-diff); 
+<a name="l00070"></a>00070   }
+<a name="l00071"></a>00071   <span class="comment">// T と const T の違いを吸収，それ以外はcompile error になるはず</span>
+<a name="l00072"></a>00072   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T, <span class="keyword">class</span> T2&gt;
+<a name="l00073"></a><a class="code" href="namespaceosl_1_1misc.html">00073</a>   <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1misc.html">operator-</a>(<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> l, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T2&gt;</a> r)
+<a name="l00074"></a>00074   {
+<a name="l00075"></a>00075     <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a> - r.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>;
+<a name="l00076"></a>00076   };
+<a name="l00077"></a>00077   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T, <span class="keyword">class</span> T2&gt;
+<a name="l00078"></a><a class="code" href="namespaceosl_1_1misc.html">00078</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1misc.html">operator==</a>(<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> l, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T2&gt;</a> r)
+<a name="l00079"></a>00079   {
+<a name="l00080"></a>00080     <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a> == r.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>;
+<a name="l00081"></a>00081   };
+<a name="l00082"></a>00082   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T, <span class="keyword">class</span> T2&gt;
+<a name="l00083"></a><a class="code" href="namespaceosl_1_1misc.html">00083</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1misc.html">operator!=</a>(<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> l, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T2&gt;</a> r)
+<a name="l00084"></a>00084   {
+<a name="l00085"></a>00085     <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a> != r.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>;
+<a name="l00086"></a>00086   };
+<a name="l00087"></a>00087   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T, <span class="keyword">class</span> T2&gt;
+<a name="l00088"></a><a class="code" href="namespaceosl_1_1misc.html">00088</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> operator&lt;(CArrayIterator&lt;T&gt; l, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T2&gt;</a> r)
+<a name="l00089"></a>00089   {
+<a name="l00090"></a>00090     <span class="keywordflow">return</span> l.ptr &lt; r.ptr;
+<a name="l00091"></a>00091   };
+<a name="l00092"></a>00092   <span class="keyword">template</span> &lt;<span class="keyword">class</span> T, <span class="keyword">class</span> T2&gt;
+<a name="l00093"></a><a class="code" href="namespaceosl_1_1misc.html">00093</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1misc.html">operator&gt;</a>(<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> l, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T2&gt;</a> r)
+<a name="l00094"></a>00094   {
+<a name="l00095"></a>00095     <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a> &gt; r.<a class="code" href="structosl_1_1misc_1_1CArrayIterator.html#06f7a6fb3556100eca764a42b50bb812">ptr</a>;
+<a name="l00096"></a>00096   };
+<a name="l00097"></a>00097 
+<a name="l00101"></a>00101   <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> Capacity&gt;
+<a name="l00102"></a><a class="code" href="classosl_1_1misc_1_1CArray.html">00102</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">CArray</a>
+<a name="l00103"></a>00103   {
+<a name="l00104"></a>00104   <span class="keyword">public</span>:
+<a name="l00106"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df">00106</a>     T <a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[Capacity];
+<a name="l00107"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#3eeb5fe8906999ff016a63318d54fbda">00107</a>     <span class="keyword">typedef</span> <span class="keyword">typename</span> boost::remove_cv&lt;T&gt;::type <a class="code" href="classosl_1_1misc_1_1CArray.html#3eeb5fe8906999ff016a63318d54fbda">T_simple</a>;
+<a name="l00108"></a>00108   <span class="keyword">public</span>:
+<a name="l00109"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#1c041418e62fe9d0cef752d106e52847">00109</a>     <span class="keyword">typedef</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;T&gt;</a> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a>;
+<a name="l00110"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#6a1536567f193c72ab74bdfbaf4bbfb4">00110</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> <a class="code" href="classosl_1_1misc_1_1CArray.html#6a1536567f193c72ab74bdfbaf4bbfb4">begin</a>() { <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[0]; }
+<a name="l00111"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#d9b13b425bba404077b14993b4a84758">00111</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> <a class="code" href="classosl_1_1misc_1_1CArray.html#d9b13b425bba404077b14993b4a84758">end</a>() { <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[Capacity]; }
+<a name="l00112"></a>00112 
+<a name="l00113"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#1b032d50b4429cdbe876f623101b7343">00113</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1CArray.html#1b032d50b4429cdbe876f623101b7343">fill</a>(<a class="code" href="classosl_1_1misc_1_1CArray.html#3eeb5fe8906999ff016a63318d54fbda">T_simple</a> value=<a class="code" href="classosl_1_1misc_1_1CArray.html#3eeb5fe8906999ff016a63318d54fbda">T_simple</a>())
+<a name="l00114"></a>00114     {
+<a name="l00115"></a>00115       std::fill(<a class="code" href="classosl_1_1misc_1_1CArray.html#6a1536567f193c72ab74bdfbaf4bbfb4">begin</a>(), <a class="code" href="classosl_1_1misc_1_1CArray.html#d9b13b425bba404077b14993b4a84758">end</a>(), value);
+<a name="l00116"></a>00116     }
+<a name="l00117"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#613ca4f7437fd14ebd37364a4426077d">00117</a>     T&amp; <a class="code" href="classosl_1_1misc_1_1CArray.html#613ca4f7437fd14ebd37364a4426077d">operator[] </a>(<span class="keywordtype">size_t</span> i) 
+<a name="l00118"></a>00118     {
+<a name="l00119"></a>00119       assert(i &lt; Capacity);
+<a name="l00120"></a>00120       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[i];
+<a name="l00121"></a>00121     }
+<a name="l00122"></a>00122 
+<a name="l00123"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#c3d8a1eee84f93cb78dc631433c4ed11">00123</a>     <span class="keyword">static</span> <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1misc_1_1CArray.html#c3d8a1eee84f93cb78dc631433c4ed11">size</a>() { <span class="keywordflow">return</span> Capacity; }
+<a name="l00124"></a>00124     
+<a name="l00125"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#9ff5dfe2b630d159cff2c16204466d65">00125</a>     T <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1misc_1_1CArray.html#613ca4f7437fd14ebd37364a4426077d">operator[] </a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const</span>
+<a name="l00126"></a>00126 <span class="keyword">    </span>{
+<a name="l00127"></a>00127       assert(i &lt; Capacity);
+<a name="l00128"></a>00128       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[i];
+<a name="l00129"></a>00129     }
+<a name="l00130"></a>00130 
+<a name="l00131"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#9f560fed003279236ff32643b4561209">00131</a>     <span class="keyword">typedef</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">CArrayIterator&lt;const T&gt;</a> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a>;
+<a name="l00132"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#ae803569d332ef9de9619ff0d188d253">00132</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a> <a class="code" href="classosl_1_1misc_1_1CArray.html#6a1536567f193c72ab74bdfbaf4bbfb4">begin</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[0]; }
+<a name="l00133"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#40a8f7b9b9dbafd71c2a46f6f8de354d">00133</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a> <a class="code" href="classosl_1_1misc_1_1CArray.html#d9b13b425bba404077b14993b4a84758">end</a>()<span class="keyword">   const </span>{ <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1CArray.html#07bab3f109ebaab61ce8486dfced85df" title="{} による初期化を許すために public にしておく">elements</a>[Capacity]; }
+<a name="l00134"></a>00134 
+<a name="l00135"></a><a class="code" href="classosl_1_1misc_1_1CArray.html#6df44f74013bcebc5a70127f9705f5ba">00135</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1CArray.html#6df44f74013bcebc5a70127f9705f5ba">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">CArray</a>&amp; other)<span class="keyword"> const</span>
+<a name="l00136"></a>00136 <span class="keyword">    </span>{
+<a name="l00137"></a>00137       <span class="keywordflow">return</span> std::equal(<a class="code" href="classosl_1_1misc_1_1CArray.html#6a1536567f193c72ab74bdfbaf4bbfb4">begin</a>(), <a class="code" href="classosl_1_1misc_1_1CArray.html#d9b13b425bba404077b14993b4a84758">end</a>(), other.<a class="code" href="classosl_1_1misc_1_1CArray.html#6a1536567f193c72ab74bdfbaf4bbfb4">begin</a>());
+<a name="l00138"></a>00138     }
+<a name="l00139"></a>00139   };
+<a name="l00140"></a>00140   } <span class="comment">// namespace misc</span>
+<a name="l00141"></a>00141   <span class="keyword">using</span> misc::CArray;
+<a name="l00142"></a>00142 } <span class="comment">// namespace osl</span>
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144 
+<a name="l00145"></a>00145 <span class="preprocessor">#endif </span><span class="comment">/* _FIXED_CAPACITY_VECTOR_H */</span>
+<a name="l00146"></a>00146 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; mode:c++</span>
+<a name="l00148"></a>00148 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

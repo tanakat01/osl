@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oracleDisprover.tcc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>oracleDisprover.tcc</h1><code>#include &quot;<a class="el" href="oracleDisprover_8h-source.html">osl/checkmate/oracleDisprover.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashTable_8h-source.html">osl/checkmate/checkHashTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkMoveGenerator_8h-source.html">osl/checkmate/checkMoveGenerator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkTableUtil_8h-source.html">osl/checkmate/checkTableUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkmateRecorder_8h-source.html">osl/checkmate/checkmateRecorder.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="sameBoardList_8h-source.html">osl/checkmate/sameBoardList.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="proofPieces_8h-source.html">osl/checkmate/proofPieces.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMoveWithPath_8h-source.html">osl/apply_move/applyMoveWithPath.h</a>&quot;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+
+<p>
+<div class="dynheader">
+oracleDisprover.tccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="oracleDisprover_8tcc__incl.gif" border="0" usemap="#oracleDisprover.tcc_map" alt=""></center>
+<map name="oracleDisprover.tcc_map">
+<area shape="rect" href="oracleDisprover_8h.html" title="osl/checkmate/oracleDisprover.h" alt="" coords="533,84,763,111"><area shape="rect" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="1627,316,1829,343"><area shape="rect" href="checkHashTable_8h.html" title="osl/checkmate/checkHashTable.h" alt="" coords="1905,84,2137,111"><area shape="rect" href="checkMoveGenerator_8h.html" title="osl/checkmate/checkMoveGenerator.h" alt="" coords="904,393,1168,420"><area shape="rect" href="checkTableUtil_8h.html" title="osl/checkmate/checkTableUtil.h" alt="" coords="1296,161,1515,188"><area shape="rect" href="checkmateRecorder_8h.html" title="osl/checkmate/checkmateRecorder.h" alt="" coords="2616,625,2872,652"><area shape="rect" href="sameBoardList_8h.html" title="osl/checkmate/sameBoardList.h" alt="" coords="1589,161,1816,188"><area shape="rect" href="applyMoveWithPath_8h.html" title="osl/apply_move/applyMoveWithPath.h" alt="" coords="504,548,763,575"><area shape="rect" href="disproofOracle_8h.html" title="osl/checkmate/disproofOracle.h" alt="" coords="441,161,663,188"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1099,857,1192,884"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="940,471,1132,497"><area shape="rect" href="pathEncoding_8h.html" title="osl/pathEncoding.h" alt="" coords="400,625,541,652"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="1633,471,1775,497"><area shape="rect" href="checkHashRecord_8h.html" title="osl/checkmate/checkHashRecord.h" alt="" coords="1640,239,1883,265"><area shape="rect" href="checkAssert_8h.html" title="osl/checkmate/checkAssert.h" alt="" coords="448,393,656,420"><area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="2325,625,2541,652"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1947,703,2037,729"><area shape="rect" href="checkMoveList_8h.html" title="osl/checkmate/checkMoveList.h" alt="" coords="456,857,680,884"><area shape="rect" href="twinList_8h.html" title="osl/checkmate/twinList.h" alt="" coords="1293,316,1469,343"><area shape="rect" href="twinTable_8h.html" title="osl/checkmate/twinTable.h" alt="" coords="2356,316,2543,343"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="2072,625,2200,652"><area shape="rect" href="disproofPieces_8h.html" title="osl/checkmate/disproofPieces.h" alt="" coords="1880,316,2101,343"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1557,780,1648,807"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1819,780,1923,807"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="1565,857,1659,884"><area shape="rect" href="slist_8h.html" title="osl/stl/slist.h" alt="" coords="781,393,880,420"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="643,471,805,497"><area shape="rect" href="proofPiecesUtil_8h.html" title="osl/checkmate/proofPiecesUtil.h" alt="" coords="1893,548,2117,575"><area shape="rect" href="unblockableCheck_8h.html" title="osl/effect_util/unblockableCheck.h" alt="" coords="1595,393,1829,420"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1197,625,1365,652"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="667,703,795,729"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1733,703,1821,729"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="869,703,1133,729"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1208,703,1507,729"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1064,548,1256,575"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="819,625,1021,652"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="1667,625,1845,652"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="347,703,491,729"><area shape="rect" href="boardKey_8h.html" title="osl/hash/boardKey.h" alt="" coords="837,548,984,575"><area shape="rect" href="dominanceTable_8h.html" title="osl/checkmate/dominanceTable.h" alt="" coords="2464,239,2696,265"><area shape="rect" href="visitedCounter_8h.html" title="osl/checkmate/visitedCounter.h" alt="" coords="2668,316,2889,343"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="1389,625,1592,652"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="oracleDisprover_8tcc__dep__incl.gif" border="0" usemap="#oracleDisprover.tccdep_map" alt=""></center>
+<map name="oracleDisprover.tccdep_map">
+<area shape="rect" href="oracleDisprover_8cc.html" title="oracleDisprover.cc" alt="" coords="5,84,144,111"><area shape="rect" href="checkstat_8cc.html" title="checkstat.cc" alt="" coords="168,84,269,111"></map>
+</div>
+
+<p>
+<a href="oracleDisprover_8tcc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1OracleDisproverDefense.html">osl::checkmate::OracleDisproverDefense&lt; P, Disprover &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1checkmate_1_1OracleDisprover.html#5c5efcfc4ecb6d4060bfee19ac1fed98">OracleDisprover::defense</a> を呼ぶhelper  <a href="structosl_1_1checkmate_1_1OracleDisproverDefense.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1OracleDisproverAttack.html">osl::checkmate::OracleDisproverAttack&lt; P, Disprover &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1checkmate_1_1OracleDisprover.html#4d2d92292ff863b3b773f33c65c7a01e">OracleDisprover::attack</a> を呼ぶhelper  <a href="structosl_1_1checkmate_1_1OracleDisproverAttack.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1ConfirmNoEscape.html">osl::checkmate::ConfirmNoEscape&lt; State, Attacker &gt;</a></td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

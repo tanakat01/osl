@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::move_generator::AttackToPinned&lt; P &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1move__generator.html">move_generator</a>::<a class="el" href="classosl_1_1move__generator_1_1AttackToPinned.html">AttackToPinned</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::move_generator::AttackToPinned&lt; P &gt;</h1><!-- doxytag: class="osl::move_generator::AttackToPinned" -->敵のpinされている駒を攻める.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="attackToPinned_8h-source.html">attackToPinned.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1move__generator_1_1AttackToPinned-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1AttackToPinned.html#1381c70820d7d0f0242a81240e19b86f">generate</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">手を生成する．  <a href="#1381c70820d7d0f0242a81240e19b86f"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P&gt;<br>
+ class osl::move_generator::AttackToPinned&lt; P &gt;</h3>
+
+敵のpinされている駒を攻める. 
+<p>
+pinの長い利きを付けている駒で攻める可能性もあるが稀 pinしている方向からは攻めてしまうこともある． 歩も攻める． 利きの数が勝っているかどうかはとりあえずは問わない． P - 攻撃側のプレイヤ 
+<p> <a class="el" href="attackToPinned_8h-source.html">attackToPinned.h</a> の <a class="el" href="attackToPinned_8h-source.html#l00020">20</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="1381c70820d7d0f0242a81240e19b86f"></a><!-- doxytag: member="osl::move_generator::AttackToPinned::generate" ref="1381c70820d7d0f0242a81240e19b86f" args="(const NumEffectState &amp;state, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+<div class="memtemplate">
+template&lt;class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1move__generator_1_1AttackToPinned.html">osl::move_generator::AttackToPinned</a>&lt; P &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+手を生成する． 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>- 盤面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>action</em>&nbsp;</td><td>- 生成時のcall back </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="attackToPinned_8tcc-source.html">attackToPinned.tcc</a> の <a class="el" href="attackToPinned_8tcc-source.html#l00042">42</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="attackToPinned_8h-source.html">attackToPinned.h</a><li><a class="el" href="attackToPinned_8tcc-source.html">attackToPinned.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

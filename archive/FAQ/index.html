@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | OpenShogiLib</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../"><img src="../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../../wiki/Install/">インストール</a> <a href="../../wiki/ReferenceManual/">リファレンス</a> <a href="../">旧 Wiki</a> <a href="../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><p class="archive"><a href="../">旧 OpenShogiLib Wiki</a></p><div class="wiki"><h1 id="content_1_0">FAQ</h1>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">インストール法について</h3>
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>どうして、Windows用のライブラリは作っていないのですか?</dd>
+<dt>A</dt>
+<dd>開発メンバの手元にWindowsの開発環境がないためです。ただし、今のところライブラリの移植性を高めることよりも、完成度を高めることの方の優先度が高いので、開発環境が整っても、手をつけられるか分かりません。</dd></dl>
+<hr class="full_hr">
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>gcc 2.95 ではコンパイルできませんか？</dd>
+<dt>A</dt>
+<dd>gcc 2.95 でもコンパイルできるかもしれませんが、テンプレート関係のバグが多いため、gcc 3.4以上の使用を推奨しています。</dd></dl>
+<hr class="full_hr">
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>Intel C compiler ではコンパイルできませんか?</dd>
+<dt>A</dt>
+<dd>試していませんができるかもしれません。ただし、以前のバージョンで試した際にはgccと比較すると、インライン化が十分に行われず実行速度は遅めでした。最近のバージョンあるいは、オプションの与え方では逆転するかもしれません。</dd></dl>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">ライセンスについて</h3>
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>商用ソフトに使えるということですが、その場合はライセンス料を払う必要がありますか？</dd>
+<dt>A</dt>
+<dd>商用利用する場合でもライセンス料は不要です。</dd></dl>
+<hr class="full_hr">
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>このライブラリを使ったプログラムで<a href="http://www.computer-shogi.org" rel="nofollow">CSA世界コンピュータ選手権</a>に参加することはできますか？</dd>
+<dt>A</dt>
+<dd>このライブラリが提供するのは、将棋プログラムの基本部分にすぎませんが、CSAの参加資格にある「自作のプログラム」という条件には抵触するかもしれません、気になる方は主催者側に聞いてみてください。</dd></dl>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_3">今後の開発について</h3>
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>現在のライブラリの仕様は今後のバージョンでも互換性は保たれるのでしょうか？</dd>
+<dt>A</dt>
+<dd>現バージョンは試験バージョンなので、今後も大規模な変更が行われる予定です。その際に、以前のバージョンと互換性がなくなる可能性はあります。</dd></dl>
+<hr class="full_hr">
+<dl class="list1 list-indent1"><dt>Q</dt>
+<dd>開発に参加したいのですが</dd>
+<dt>A</dt>
+<dd>今のところは、いわゆるオープンな開発体制は考えていません。ライセンスの範囲内で、ブランチを作って開発することは自由におこなってください。</dd></dl>
+<hr class="full_hr">
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2007-04-07">2007-04-07</time></div></footer>
+</body></html>

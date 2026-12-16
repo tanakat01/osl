@@ -1,0 +1,573 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>kanjiMove.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>kanjiMove.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="kanjiMove_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include &quot;<a class="code" href="kanjiMove_8h.html">osl/record/kanjiMove.h</a>&quot;</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include &quot;<a class="code" href="kanjiCode_8h.html">osl/record/kanjiCode.h</a>&quot;</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="kanjiPrint_8h.html">osl/record/kanjiPrint.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="eucToLang_8h.html">osl/misc/eucToLang.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iterator&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011 <span class="keywordtype">int</span> moveFromX(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; move)
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = move.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00014"></a>00014   <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00015"></a>00015 }
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <span class="keywordtype">int</span> moveFromY(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; move)
+<a name="l00018"></a>00018 {
+<a name="l00019"></a>00019   <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = move.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00020"></a>00020   <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <span class="keyword">struct </span>SortMoveFromX : 
+<a name="l00024"></a>00024   <span class="keyword">public</span> std::binary_function&lt;osl::Move, osl::Move, bool&gt;
+<a name="l00025"></a>00025 {
+<a name="l00026"></a>00026   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; a, <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; b)<span class="keyword"> const</span>
+<a name="l00027"></a>00027 <span class="keyword">  </span>{
+<a name="l00028"></a>00028     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; a_p = a.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00029"></a>00029     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; b_p = b.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00030"></a>00030     <span class="keywordflow">return</span> a_p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt; b_p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00031"></a>00031   }
+<a name="l00032"></a>00032 };
+<a name="l00033"></a>00033 
+<a name="l00034"></a>00034 <span class="keyword">struct </span>SortMoveFromXDesc :
+<a name="l00035"></a>00035   <span class="keyword">public</span> std::binary_function&lt;osl::Move, osl::Move, bool&gt;
+<a name="l00036"></a>00036 {
+<a name="l00037"></a>00037   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; a, <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; b)<span class="keyword"> const</span>
+<a name="l00038"></a>00038 <span class="keyword">  </span>{
+<a name="l00039"></a>00039     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; a_p = a.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00040"></a>00040     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; b_p = b.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00041"></a>00041     <span class="keywordflow">return</span> a_p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt; b_p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00042"></a>00042   }
+<a name="l00043"></a>00043 };
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045 <span class="keyword">struct </span>SortMoveFromY :
+<a name="l00046"></a>00046   <span class="keyword">public</span> std::binary_function&lt;osl::Move, osl::Move, bool&gt;
+<a name="l00047"></a>00047 {
+<a name="l00048"></a>00048   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; a, <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; b)<span class="keyword"> const</span>
+<a name="l00049"></a>00049 <span class="keyword">  </span>{
+<a name="l00050"></a>00050     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; a_p = a.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00051"></a>00051     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; b_p = b.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00052"></a>00052     <span class="keywordflow">return</span> a_p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &lt; b_p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00053"></a>00053   }
+<a name="l00054"></a>00054 };
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056 <span class="keyword">struct </span>SortMoveFromYDesc :
+<a name="l00057"></a>00057   <span class="keyword">public</span> std::binary_function&lt;osl::Move, osl::Move, bool&gt;
+<a name="l00058"></a>00058 {
+<a name="l00059"></a>00059   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; a, <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; b)<span class="keyword"> const</span>
+<a name="l00060"></a>00060 <span class="keyword">  </span>{
+<a name="l00061"></a>00061     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; a_p = a.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00062"></a>00062     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; b_p = b.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00063"></a>00063     <span class="keywordflow">return</span> a_p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &gt; b_p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00064"></a>00064   }
+<a name="l00065"></a>00065 };
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067 <span class="keyword">struct </span>RemoveMoveFromXOver :
+<a name="l00068"></a>00068   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00069"></a>00069 {
+<a name="l00070"></a>00070   <span class="keyword">const</span> <span class="keywordtype">int</span> min_x;
+<a name="l00071"></a>00071   RemoveMoveFromXOver(<span class="keyword">const</span> <span class="keywordtype">int</span> min_x)
+<a name="l00072"></a>00072     : min_x(min_x)
+<a name="l00073"></a>00073   {}
+<a name="l00074"></a>00074 
+<a name="l00075"></a>00075   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00076"></a>00076 <span class="keyword">  </span>{
+<a name="l00077"></a>00077     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00078"></a>00078     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt; min_x;
+<a name="l00079"></a>00079   }
+<a name="l00080"></a>00080 };
+<a name="l00081"></a>00081 
+<a name="l00082"></a>00082 <span class="keyword">struct </span>RemoveMoveFromXGTE :
+<a name="l00083"></a>00083   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00084"></a>00084 {
+<a name="l00085"></a>00085   <span class="keyword">const</span> <span class="keywordtype">int</span> min_x;
+<a name="l00086"></a>00086   RemoveMoveFromXGTE(<span class="keyword">const</span> <span class="keywordtype">int</span> min_x)
+<a name="l00087"></a>00087     : min_x(min_x)
+<a name="l00088"></a>00088   {}
+<a name="l00089"></a>00089 
+<a name="l00090"></a>00090   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00091"></a>00091 <span class="keyword">  </span>{
+<a name="l00092"></a>00092     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00093"></a>00093     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt;= min_x;
+<a name="l00094"></a>00094   }
+<a name="l00095"></a>00095 };
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097 <span class="keyword">struct </span>RemoveMoveFromYOver :
+<a name="l00098"></a>00098   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00099"></a>00099 {
+<a name="l00100"></a>00100   <span class="keyword">const</span> <span class="keywordtype">int</span> min_y;
+<a name="l00101"></a>00101   RemoveMoveFromYOver(<span class="keyword">const</span> <span class="keywordtype">int</span> min_y)
+<a name="l00102"></a>00102     : min_y(min_y)
+<a name="l00103"></a>00103   {}
+<a name="l00104"></a>00104 
+<a name="l00105"></a>00105   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00106"></a>00106 <span class="keyword">  </span>{
+<a name="l00107"></a>00107     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00108"></a>00108     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &gt; min_y;
+<a name="l00109"></a>00109   }
+<a name="l00110"></a>00110 };
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112 <span class="keyword">struct </span>RemoveMoveFromYGTE :
+<a name="l00113"></a>00113   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00114"></a>00114 {
+<a name="l00115"></a>00115   <span class="keyword">const</span> <span class="keywordtype">int</span> min_y;
+<a name="l00116"></a>00116   RemoveMoveFromYGTE(<span class="keyword">const</span> <span class="keywordtype">int</span> min_y)
+<a name="l00117"></a>00117     : min_y(min_y)
+<a name="l00118"></a>00118   {}
+<a name="l00119"></a>00119 
+<a name="l00120"></a>00120   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00121"></a>00121 <span class="keyword">  </span>{
+<a name="l00122"></a>00122     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00123"></a>00123     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &gt;= min_y;
+<a name="l00124"></a>00124   }
+<a name="l00125"></a>00125 };
+<a name="l00126"></a>00126 
+<a name="l00127"></a>00127 <span class="keyword">struct </span>RemoveMoveFromXUnder :
+<a name="l00128"></a>00128   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00129"></a>00129 {
+<a name="l00130"></a>00130   <span class="keyword">const</span> <span class="keywordtype">int</span> max_x;
+<a name="l00131"></a>00131   RemoveMoveFromXUnder(<span class="keyword">const</span> <span class="keywordtype">int</span> max_x)
+<a name="l00132"></a>00132     : max_x(max_x)
+<a name="l00133"></a>00133   {}
+<a name="l00134"></a>00134 
+<a name="l00135"></a>00135   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00136"></a>00136 <span class="keyword">  </span>{
+<a name="l00137"></a>00137     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00138"></a>00138     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt; max_x;
+<a name="l00139"></a>00139   }
+<a name="l00140"></a>00140 };
+<a name="l00141"></a>00141 
+<a name="l00142"></a>00142 <span class="keyword">struct </span>RemoveMoveFromXLTE :
+<a name="l00143"></a>00143   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00144"></a>00144 {
+<a name="l00145"></a>00145   <span class="keyword">const</span> <span class="keywordtype">int</span> max_x;
+<a name="l00146"></a>00146   RemoveMoveFromXLTE(<span class="keyword">const</span> <span class="keywordtype">int</span> max_x)
+<a name="l00147"></a>00147     : max_x(max_x)
+<a name="l00148"></a>00148   {}
+<a name="l00149"></a>00149 
+<a name="l00150"></a>00150   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00151"></a>00151 <span class="keyword">  </span>{
+<a name="l00152"></a>00152     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00153"></a>00153     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt;= max_x;
+<a name="l00154"></a>00154   }
+<a name="l00155"></a>00155 };
+<a name="l00156"></a>00156 
+<a name="l00157"></a>00157 <span class="keyword">struct </span>RemoveMoveFromYUnder :
+<a name="l00158"></a>00158   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00159"></a>00159 {
+<a name="l00160"></a>00160   <span class="keyword">const</span> <span class="keywordtype">int</span> max_y;
+<a name="l00161"></a>00161   RemoveMoveFromYUnder(<span class="keyword">const</span> <span class="keywordtype">int</span> max_y)
+<a name="l00162"></a>00162     : max_y(max_y)
+<a name="l00163"></a>00163   {}
+<a name="l00164"></a>00164 
+<a name="l00165"></a>00165   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00166"></a>00166 <span class="keyword">  </span>{
+<a name="l00167"></a>00167     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00168"></a>00168     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &lt; max_y;
+<a name="l00169"></a>00169   }
+<a name="l00170"></a>00170 };
+<a name="l00171"></a>00171 
+<a name="l00172"></a>00172 <span class="keyword">struct </span>RemoveMoveFromYLTE :
+<a name="l00173"></a>00173   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00174"></a>00174 {
+<a name="l00175"></a>00175   <span class="keyword">const</span> <span class="keywordtype">int</span> max_y;
+<a name="l00176"></a>00176   RemoveMoveFromYLTE(<span class="keyword">const</span> <span class="keywordtype">int</span> max_y)
+<a name="l00177"></a>00177     : max_y(max_y)
+<a name="l00178"></a>00178   {}
+<a name="l00179"></a>00179 
+<a name="l00180"></a>00180   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00181"></a>00181 <span class="keyword">  </span>{
+<a name="l00182"></a>00182     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00183"></a>00183     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &lt;= max_y;
+<a name="l00184"></a>00184   }
+<a name="l00185"></a>00185 };
+<a name="l00186"></a>00186 
+<a name="l00187"></a>00187 <span class="keyword">struct </span>RemoveMoveFromXEqual :
+<a name="l00188"></a>00188   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00189"></a>00189 {
+<a name="l00190"></a>00190   <span class="keyword">const</span> <span class="keywordtype">int</span> x;
+<a name="l00191"></a>00191   RemoveMoveFromXEqual(<span class="keyword">const</span> <span class="keywordtype">int</span> x)
+<a name="l00192"></a>00192     : x(x)
+<a name="l00193"></a>00193   {}
+<a name="l00194"></a>00194 
+<a name="l00195"></a>00195   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00196"></a>00196 <span class="keyword">  </span>{
+<a name="l00197"></a>00197     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00198"></a>00198     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() == x;
+<a name="l00199"></a>00199   }
+<a name="l00200"></a>00200 };
+<a name="l00201"></a>00201 
+<a name="l00202"></a>00202 <span class="keyword">struct </span>RemoveMoveFromYEqual :
+<a name="l00203"></a>00203   <span class="keyword">public</span> std::unary_function&lt;osl::Move, bool&gt;
+<a name="l00204"></a>00204 {
+<a name="l00205"></a>00205   <span class="keyword">const</span> <span class="keywordtype">int</span> y;
+<a name="l00206"></a>00206   RemoveMoveFromYEqual(<span class="keyword">const</span> <span class="keywordtype">int</span> y)
+<a name="l00207"></a>00207     : y(y)
+<a name="l00208"></a>00208   {}
+<a name="l00209"></a>00209 
+<a name="l00210"></a>00210   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; m)<span class="keyword"> const</span>
+<a name="l00211"></a>00211 <span class="keyword">  </span>{
+<a name="l00212"></a>00212     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; p = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00213"></a>00213     <span class="keywordflow">return</span> p.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() == y;
+<a name="l00214"></a>00214   }
+<a name="l00215"></a>00215 };
+<a name="l00216"></a>00216 } <span class="comment">// anonymous namespace</span>
+<a name="l00217"></a>00217 
+<a name="l00218"></a>00218 <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a136860318a3bb4cda69b96a12ae1d6dd">osl::record::</a>
+<a name="l00219"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#a136860318a3bb4cda69b96a12ae1d6dd">00219</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a136860318a3bb4cda69b96a12ae1d6dd">KanjiMove::KanjiMove</a>()
+<a name="l00220"></a>00220   : verbose(false)
+<a name="l00221"></a>00221 {
+<a name="l00222"></a>00222   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> x=1; x&lt;=9; ++x)
+<a name="l00223"></a>00223   {
+<a name="l00224"></a>00224     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> y=1; y&lt;=9; ++y)
+<a name="l00225"></a>00225     {
+<a name="l00226"></a>00226       <span class="keyword">const</span> std::string str = <a class="code" href="structosl_1_1record_1_1StandardCharacters.html#adb2406f47186da3696cbff343a595440" title="筋の文字。駒の文字幅に合わせる必要がある。">StandardCharacters::suji</a>[x] + 
+<a name="l00227"></a>00227                               <a class="code" href="structosl_1_1record_1_1StandardCharacters.html#ad476634758934c2060773e1b38be3f48" title="段数の文字">StandardCharacters::dan</a>[y];
+<a name="l00228"></a>00228       <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a65075befe79795153da5045960ab1eec">str2position</a>[str] = <a class="code" href="classosl_1_1Square.html">Square</a>(x,y);
+<a name="l00229"></a>00229     }
+<a name="l00230"></a>00230   }
+<a name="l00231"></a>00231   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PAWN]      = PAWN;
+<a name="l00232"></a>00232   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PPAWN]     = PPAWN;
+<a name="l00233"></a>00233   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_LANCE]     = LANCE;
+<a name="l00234"></a>00234   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PLANCE_D]  = PLANCE;
+<a name="l00235"></a>00235   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_KNIGHT]    = KNIGHT;
+<a name="l00236"></a>00236   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PKNIGHT_D] = PKNIGHT;
+<a name="l00237"></a>00237   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_SILVER]    = SILVER;
+<a name="l00238"></a>00238   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PSILVER_D] = PSILVER;
+<a name="l00239"></a>00239   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_GOLD]      = GOLD;
+<a name="l00240"></a>00240   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_BISHOP]    = BISHOP;
+<a name="l00241"></a>00241   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PBISHOP]   = PBISHOP;
+<a name="l00242"></a>00242   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_ROOK]      = ROOK;
+<a name="l00243"></a>00243   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PROOK]     = PROOK;
+<a name="l00244"></a>00244   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PROOK2]    = PROOK;
+<a name="l00245"></a>00245   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_KING]      = KING;
+<a name="l00246"></a>00246   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_KING2]     = KING;
+<a name="l00247"></a>00247 
+<a name="l00248"></a>00248   <span class="comment">// pieces in kakinoki-style board specification</span>
+<a name="l00249"></a>00249   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PLANCE]  = PLANCE;
+<a name="l00250"></a>00250   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PKNIGHT] = PKNIGHT;
+<a name="l00251"></a>00251   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>[K_PSILVER] = PSILVER;
+<a name="l00252"></a>00252 }
+<a name="l00253"></a>00253 
+<a name="l00254"></a>00254 <a class="code" href="classosl_1_1record_1_1KanjiMove.html#acf8e6241322085229547381cdfb0b9c4">osl::record::</a>
+<a name="l00255"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#acf8e6241322085229547381cdfb0b9c4">00255</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#acf8e6241322085229547381cdfb0b9c4">KanjiMove::~KanjiMove</a>()
+<a name="l00256"></a>00256 {
+<a name="l00257"></a>00257 }
+<a name="l00258"></a>00258 
+<a name="l00259"></a>00259 <a class="code" href="classosl_1_1Square.html">osl::Square</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a61164b96fc14933555140ec3d68fad69">osl::record::</a>
+<a name="l00260"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#a61164b96fc14933555140ec3d68fad69">00260</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a61164b96fc14933555140ec3d68fad69">KanjiMove::toSquare</a>(<span class="keyword">const</span> std::string&amp; s)<span class="keyword"> const</span>
+<a name="l00261"></a>00261 <span class="keyword"></span>{
+<a name="l00262"></a>00262   str2position_t::const_iterator p=<a class="code" href="classosl_1_1record_1_1KanjiMove.html#a65075befe79795153da5045960ab1eec">str2position</a>.find(s);
+<a name="l00263"></a>00263   <span class="keywordflow">if</span> (p == <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a65075befe79795153da5045960ab1eec">str2position</a>.end())
+<a name="l00264"></a>00264     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Square.html">Square</a>();
+<a name="l00265"></a>00265   <span class="keywordflow">return</span> p-&gt;second;
+<a name="l00266"></a>00266 }
+<a name="l00267"></a>00267 
+<a name="l00268"></a>00268 <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">osl::Ptype</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#aedc533a9b34006034194061a98f0909d">osl::record::</a>
+<a name="l00269"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#aedc533a9b34006034194061a98f0909d">00269</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#aedc533a9b34006034194061a98f0909d">KanjiMove::toPtype</a>(<span class="keyword">const</span> std::string&amp; s)<span class="keyword"> const</span>
+<a name="l00270"></a>00270 <span class="keyword"></span>{
+<a name="l00271"></a>00271   str2piece_t::const_iterator p=<a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>.find(s);
+<a name="l00272"></a>00272   <span class="keywordflow">if</span> (p == <a class="code" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a>.end())
+<a name="l00273"></a>00273     <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a>();
+<a name="l00274"></a>00274   <span class="keywordflow">return</span> p-&gt;second;
+<a name="l00275"></a>00275 }
+<a name="l00276"></a>00276 
+<a name="l00277"></a>00277 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a089c409972bb2179f60a90734e4c74e3">osl::record::</a>
+<a name="l00278"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#a089c409972bb2179f60a90734e4c74e3">00278</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a089c409972bb2179f60a90734e4c74e3">KanjiMove::selectCandidates</a>(<a class="code" href="classosl_1_1record_1_1KanjiMove.html#ac46241febcad2b2848f603481a805b25">found_moves_t</a>&amp; found, 
+<a name="l00279"></a>00279                             std::string&amp; str,
+<a name="l00280"></a>00280                             <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">osl::Square</a>&amp; to_pos,
+<a name="l00281"></a>00281                             <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">osl::Player</a>&amp; player)<span class="keyword"> const</span>
+<a name="l00282"></a>00282 <span class="keyword"></span>{
+<a name="l00283"></a>00283   assert(!str.empty());
+<a name="l00284"></a>00284   assert(found.size() &gt;= 2);
+<a name="l00285"></a>00285 
+<a name="l00286"></a>00286   <span class="keywordflow">if</span> ( (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#aafe9ff91233b339ede3b26c608aed92c">K_MIGI</a> &amp;&amp; player == BLACK) ||
+<a name="l00287"></a>00287        (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af1278d2a9a9d6e11d185aa0b4caefde2">K_HIDARI</a> &amp;&amp; player == WHITE) )
+<a name="l00288"></a>00288   {
+<a name="l00289"></a>00289     found.sort([](<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> l, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> r){ <span class="keywordflow">return</span> moveFromX(l) &lt; moveFromX(r); });
+<a name="l00290"></a>00290     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">min</a> = found.front();
+<a name="l00291"></a>00291     found.remove_if( RemoveMoveFromXOver(min.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>().<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00292"></a>00292   } 
+<a name="l00293"></a>00293   <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af1278d2a9a9d6e11d185aa0b4caefde2">K_HIDARI</a> &amp;&amp; player == BLACK) || 
+<a name="l00294"></a>00294             (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#aafe9ff91233b339ede3b26c608aed92c">K_MIGI</a>   &amp;&amp; player == WHITE) )
+<a name="l00295"></a>00295   {
+<a name="l00296"></a>00296     found.sort([](<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> l, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> r){ <span class="keywordflow">return</span> moveFromX(l) &lt; moveFromX(r); });
+<a name="l00297"></a>00297     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a> = found.back();
+<a name="l00298"></a>00298     found.remove_if( RemoveMoveFromXUnder(max.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>().<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00299"></a>00299   }
+<a name="l00300"></a>00300   <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#a5d4f071dd476da88c2c58e8e32739480">K_SHITA</a> &amp;&amp; player == BLACK) || 
+<a name="l00301"></a>00301             (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af8aac57ecfd0fc8b90715d6f726b2a04">K_UE</a>    &amp;&amp; player == WHITE) )
+<a name="l00302"></a>00302   {
+<a name="l00303"></a>00303     found.sort([](<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> l, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> r){ <span class="keywordflow">return</span> moveFromY(l) &lt; moveFromY(r); });
+<a name="l00304"></a>00304     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">min</a> = found.front();
+<a name="l00305"></a>00305     found.remove_if( RemoveMoveFromYOver(min.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>().<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00306"></a>00306   }
+<a name="l00307"></a>00307   <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af8aac57ecfd0fc8b90715d6f726b2a04">K_UE</a>    &amp;&amp; player == BLACK) || 
+<a name="l00308"></a>00308             (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#a5d4f071dd476da88c2c58e8e32739480">K_SHITA</a> &amp;&amp; player == WHITE) )
+<a name="l00309"></a>00309   {
+<a name="l00310"></a>00310     found.sort([](<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> l, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> r){ <span class="keywordflow">return</span> moveFromY(l) &gt; moveFromY(r); });
+<a name="l00311"></a>00311     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a> = found.front();
+<a name="l00312"></a>00312     found.remove_if( RemoveMoveFromYUnder(max.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>().<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00313"></a>00313   }
+<a name="l00314"></a>00314   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == K_YORU)
+<a name="l00315"></a>00315   {
+<a name="l00316"></a>00316     found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>())) ); <span class="comment">// list really removes</span>
+<a name="l00317"></a>00317   }
+<a name="l00318"></a>00318   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#aed0c7aa81ff96133196727c5618cb260">K_SUGU</a> &amp;&amp; player == WHITE)
+<a name="l00319"></a>00319   {
+<a name="l00320"></a>00320     found.remove_if( std::not1(RemoveMoveFromXEqual(to_pos.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>())) ); <span class="comment">// or</span>
+<a name="l00321"></a>00321     found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-1)) ); <span class="comment">// list really removes</span>
+<a name="l00322"></a>00322   }
+<a name="l00323"></a>00323   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#aed0c7aa81ff96133196727c5618cb260">K_SUGU</a> &amp;&amp; player == BLACK)
+<a name="l00324"></a>00324 
+<a name="l00325"></a>00325   {
+<a name="l00326"></a>00326     found.remove_if( std::not1(RemoveMoveFromXEqual(to_pos.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>())) ); <span class="comment">// or</span>
+<a name="l00327"></a>00327     found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()+1)) ); <span class="comment">// list really removes</span>
+<a name="l00328"></a>00328   }
+<a name="l00329"></a>00329   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#a99490782da15c552e812f0890a32d97a">K_HIKU</a> &amp;&amp; player == BLACK)
+<a name="l00330"></a>00330   {
+<a name="l00331"></a>00331     found.remove_if( RemoveMoveFromYGTE(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00332"></a>00332   }
+<a name="l00333"></a>00333   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#a99490782da15c552e812f0890a32d97a">K_HIKU</a> &amp;&amp; player == WHITE)
+<a name="l00334"></a>00334   {
+<a name="l00335"></a>00335     found.remove_if( RemoveMoveFromYLTE(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00336"></a>00336   }   
+<a name="l00337"></a>00337   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af97792508fa1c054113f02dec770386c">K_YUKU</a> &amp;&amp; player == BLACK)
+<a name="l00338"></a>00338   {
+<a name="l00339"></a>00339     found.remove_if( RemoveMoveFromYLTE(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00340"></a>00340   }
+<a name="l00341"></a>00341   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af97792508fa1c054113f02dec770386c">K_YUKU</a> &amp;&amp; player == WHITE)
+<a name="l00342"></a>00342   {
+<a name="l00343"></a>00343     found.remove_if( RemoveMoveFromYGTE(to_pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ); <span class="comment">// list really removes</span>
+<a name="l00344"></a>00344   }
+<a name="l00345"></a>00345 
+<a name="l00346"></a>00346   str.erase(0,2);
+<a name="l00347"></a>00347   assert(!found.empty());
+<a name="l00348"></a>00348 
+<a name="l00349"></a>00349   <span class="keywordflow">if</span> (found.size() &gt; 1)
+<a name="l00350"></a>00350   {
+<a name="l00351"></a>00351     assert(!str.empty());
+<a name="l00352"></a>00352     <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a089c409972bb2179f60a90734e4c74e3">selectCandidates</a>(found, str, to_pos, player);
+<a name="l00353"></a>00353   }
+<a name="l00354"></a>00354 
+<a name="l00355"></a>00355   assert(found.size() == 1);
+<a name="l00356"></a>00356   <span class="keywordflow">if</span> (!str.empty())
+<a name="l00357"></a>00357     std::cerr &lt;&lt; <span class="stringliteral">&quot;WARNING: A single candidate is selected, but the input string still has some characters: &quot;</span> &lt;&lt; <a class="code" href="namespaceosl_1_1misc.html#ab6069ebbb284102359234f3820f4f228">misc::eucToLang</a>(str) &lt;&lt; std::endl;
+<a name="l00358"></a>00358 }
+<a name="l00359"></a>00359 
+<a name="l00360"></a>00360 <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> <a class="code" href="namespaceosl_1_1csa.html#aa1da5f9474f383f5fb365fe7edd5c386">osl::record::</a>
+<a name="l00361"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#ac926df12d754da8fdd032ada368e2cff">00361</a> <a class="code" href="namespaceosl_1_1csa.html#aa1da5f9474f383f5fb365fe7edd5c386">KanjiMove::strToMove</a>(<span class="keyword">const</span> std::string&amp; orig, 
+<a name="l00362"></a>00362                      <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">osl::NumEffectState</a>&amp; state, 
+<a name="l00363"></a>00363                      <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; last_move)<span class="keyword"> const</span>
+<a name="l00364"></a>00364 <span class="keyword"></span>{
+<a name="l00365"></a>00365   std::string str(orig);
+<a name="l00366"></a>00366   <span class="keywordflow">if</span> (str.find(<a class="code" href="kanjiCode_8h.html#a44f55ab47deaebd9807729aaa9e9bc0f">K_RESIGN</a>) != str.npos)
+<a name="l00367"></a>00367     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>();
+<a name="l00368"></a>00368   assert(str.size() &gt;= 4*2
+<a name="l00369"></a>00369          || (str.size() &gt;= 3*2
+<a name="l00370"></a>00370              &amp;&amp; (str.substr(2,2) == <a class="code" href="kanjiCode_8h.html#a810d848f6424a2b383aafb2bf7af6b18">K_ONAZI</a>
+<a name="l00371"></a>00371                  || (isdigit(str[2]) &amp;&amp; isdigit(str[3])))));
+<a name="l00372"></a>00372   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player = str.substr(0,2) == <a class="code" href="kanjiCode_8h.html#af82e40120fc30053f9ec6dffb2301143" title="Define Kanji characters by using EUC-JP codes.">K_BLACK_SIGN</a> ? <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> : WHITE;
+<a name="l00373"></a>00373   assert(player == state.<a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>());
+<a name="l00374"></a>00374   str.erase(0,2);
+<a name="l00375"></a>00375 
+<a name="l00376"></a>00376   <a class="code" href="classosl_1_1Square.html">Square</a> to_pos;
+<a name="l00377"></a>00377   <span class="keywordflow">if</span> (str.substr(0,2) == K_ONAZI)
+<a name="l00378"></a>00378   {
+<a name="l00379"></a>00379     to_pos = last_move.<a class="code" href="classosl_1_1Move.html#a7e6a1b644c7be009704f8d809f6ade24">to</a>();
+<a name="l00380"></a>00380     str.erase(0,2);
+<a name="l00381"></a>00381     <span class="keywordflow">if</span> (str.substr(0,2) == K_SPACE)
+<a name="l00382"></a>00382       str.erase(0,2);
+<a name="l00383"></a>00383   }
+<a name="l00384"></a>00384   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (isdigit(str[0]) &amp;&amp; isdigit(str[1]))
+<a name="l00385"></a>00385   {
+<a name="l00386"></a>00386     to_pos = <a class="code" href="classosl_1_1Square.html">Square</a>(str[0]-<span class="charliteral">&#39;0&#39;</span>, str[1]-<span class="charliteral">&#39;0&#39;</span>);
+<a name="l00387"></a>00387     str.erase(0,2);
+<a name="l00388"></a>00388   }
+<a name="l00389"></a>00389   <span class="keywordflow">else</span>
+<a name="l00390"></a>00390   {
+<a name="l00391"></a>00391     to_pos = <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a61164b96fc14933555140ec3d68fad69">toSquare</a>(str.substr(0,4));
+<a name="l00392"></a>00392     str.erase(0,4);
+<a name="l00393"></a>00393   }
+<a name="l00394"></a>00394 
+<a name="l00395"></a>00395   <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype;
+<a name="l00396"></a>00396   <span class="keywordflow">if</span> (str.substr(0,2) == K_NARU) <span class="comment">// PLANCE, PKIGHT, PSILVER</span>
+<a name="l00397"></a>00397   {
+<a name="l00398"></a>00398     ptype = <a class="code" href="classosl_1_1record_1_1KanjiMove.html#aedc533a9b34006034194061a98f0909d">toPtype</a>(str.substr(0,4));
+<a name="l00399"></a>00399     str.erase(0,4);
+<a name="l00400"></a>00400   }
+<a name="l00401"></a>00401   <span class="keywordflow">else</span>
+<a name="l00402"></a>00402   {
+<a name="l00403"></a>00403     ptype = <a class="code" href="classosl_1_1record_1_1KanjiMove.html#aedc533a9b34006034194061a98f0909d">toPtype</a>(str.substr(0,2));
+<a name="l00404"></a>00404     str.erase(0,2);
+<a name="l00405"></a>00405   }
+<a name="l00406"></a>00406 
+<a name="l00407"></a>00407   <span class="comment">// promote or not</span>
+<a name="l00408"></a>00408   <span class="keywordtype">bool</span> is_promote = <span class="keyword">false</span>;
+<a name="l00409"></a>00409   <span class="keywordflow">if</span> (str.size() &gt;= 4 &amp;&amp; str.substr(0,4) == K_FUNARI)
+<a name="l00410"></a>00410     str.erase(0,4);
+<a name="l00411"></a>00411   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.size() &gt;= 4 &amp;&amp; str.substr(str.size()-4,4) == <a class="code" href="kanjiCode_8h.html#a98558ada4648ad00864bb9b1c6db213c">K_FUNARI</a>)
+<a name="l00412"></a>00412     str.erase(str.size()-4,4);
+<a name="l00413"></a>00413   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.size() &gt;= 2 &amp;&amp; str.substr(0,2) == K_NARU)
+<a name="l00414"></a>00414   {
+<a name="l00415"></a>00415     is_promote = <span class="keyword">true</span>;
+<a name="l00416"></a>00416     str.erase(0,2);
+<a name="l00417"></a>00417   }
+<a name="l00418"></a>00418   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (str.size() &gt;= 2 &amp;&amp; str.substr(str.size()-2,2) == <a class="code" href="kanjiCode_8h.html#a07bbf0e49ed775684f4352d51f351aae">K_NARU</a>)
+<a name="l00419"></a>00419   {
+<a name="l00420"></a>00420     is_promote = <span class="keyword">true</span>;
+<a name="l00421"></a>00421     str.erase(str.size()-2,2);
+<a name="l00422"></a>00422   }
+<a name="l00423"></a>00423 
+<a name="l00424"></a>00424   <a class="code" href="classosl_1_1MoveVector.html">MoveVector</a> moves;
+<a name="l00425"></a>00425   state.<a class="code" href="classosl_1_1NumEffectState.html#ae956af18c83fa16e881f7ffce5f450b9" title="打歩詰め絡み以外では有利にはならない手も含め, 全ての合法手を生成す る（MoveignoredUnpromoteも生成する）.">generateWithFullUnpromotions</a>(moves);
+<a name="l00426"></a>00426   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#ac46241febcad2b2848f603481a805b25">found_moves_t</a> found;
+<a name="l00427"></a>00427   <span class="keywordflow">for</span> (<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move: moves)
+<a name="l00428"></a>00428   {
+<a name="l00429"></a>00429     <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a1b959873a526d950d48727c2e5bda50e" title="移動前のPtype, i.e., 成る手だった場合成る前">oldPtype</a>()  == ptype  &amp;&amp;
+<a name="l00430"></a>00430         move.<a class="code" href="classosl_1_1Move.html#a7e6a1b644c7be009704f8d809f6ade24">to</a>()        == to_pos &amp;&amp;
+<a name="l00431"></a>00431         move.<a class="code" href="classosl_1_1Move.html#acdc48ea1926991561a0672b5015c9c4d">isPromotion</a>() == is_promote)
+<a name="l00432"></a>00432     {
+<a name="l00434"></a>00434       <span class="keywordflow">if</span> (std::find(found.begin(), found.end(), move) == found.end())
+<a name="l00435"></a>00435         found.push_back(move);
+<a name="l00436"></a>00436     }
+<a name="l00437"></a>00437   }
+<a name="l00438"></a>00438   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1record_1_1KanjiMove.html#a62c0f0503530a81c52899c62c798113e">verbose</a>)
+<a name="l00439"></a>00439   {
+<a name="l00440"></a>00440     std::cerr &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span> &lt;&lt; orig &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span> &lt;&lt; state;
+<a name="l00441"></a>00441     std::cerr &lt;&lt; <span class="stringliteral">&quot;remain: &quot;</span> &lt;&lt; str  &lt;&lt; <span class="stringliteral">&quot; (&quot;</span> &lt;&lt; str.size() &lt;&lt; <span class="stringliteral">&quot; bytes)\n&quot;</span>;
+<a name="l00442"></a>00442     std::cerr &lt;&lt; <span class="stringliteral">&quot;promote: &quot;</span> &lt;&lt; is_promote &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00443"></a>00443     std::cerr &lt;&lt; <span class="stringliteral">&quot;ptype: &quot;</span> &lt;&lt; ptype &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00444"></a>00444     std::cerr &lt;&lt; <span class="stringliteral">&quot;to_position: &quot;</span> &lt;&lt; to_pos &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00445"></a>00445     std::cerr &lt;&lt; <span class="stringliteral">&quot;candidates: &quot;</span> &lt;&lt; found.size() &lt;&lt; std::endl;
+<a name="l00446"></a>00446     <span class="keywordflow">if</span> (found.size() &gt;=2) {
+<a name="l00447"></a>00447       <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move: found) {
+<a name="l00448"></a>00448         std::cerr &lt;&lt; <span class="stringliteral">&quot;            &quot;</span> &lt;&lt; move &lt;&lt; std::endl;
+<a name="l00449"></a>00449       }
+<a name="l00450"></a>00450     }
+<a name="l00451"></a>00451   }
+<a name="l00452"></a>00452   <span class="keywordflow">if</span> (found.empty()) {
+<a name="l00453"></a>00453     <span class="comment">// there is no leagal move</span>
+<a name="l00454"></a>00454     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>();
+<a name="l00455"></a>00455   }
+<a name="l00456"></a>00456   assert(!found.empty());
+<a name="l00457"></a>00457 
+<a name="l00458"></a>00458   <span class="comment">// Single candidate</span>
+<a name="l00459"></a>00459   <span class="keywordflow">if</span> (found.size() == 1)
+<a name="l00460"></a>00460     <span class="keywordflow">return</span> found.front();
+<a name="l00461"></a>00461 
+<a name="l00462"></a>00462   <span class="comment">// Multiple candidates</span>
+<a name="l00463"></a>00463   assert(found.size() &gt;= 2);
+<a name="l00464"></a>00464 
+<a name="l00465"></a>00465   <span class="comment">// drop</span>
+<a name="l00466"></a>00466   <span class="keywordflow">if</span> (str.substr(0,2) == K_UTSU)
+<a name="l00467"></a>00467   {
+<a name="l00468"></a>00468     found_moves_t::iterator it = 
+<a name="l00469"></a>00469       std::find_if(found.begin(), found.end(), [](<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){ <span class="keywordflow">return</span> m.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>(); });
+<a name="l00470"></a>00470     str.erase(0,2);
+<a name="l00471"></a>00471     assert(str.empty());
+<a name="l00472"></a>00472     assert(it != found.end());
+<a name="l00473"></a>00473     <span class="keywordflow">return</span> *it;
+<a name="l00474"></a>00474   }
+<a name="l00475"></a>00475   <span class="keywordflow">else</span>
+<a name="l00476"></a>00476   {
+<a name="l00477"></a>00477     found.remove_if([](<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){ <span class="keywordflow">return</span> m.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>(); }); <span class="comment">// list really removes</span>
+<a name="l00478"></a>00478     <span class="keywordflow">if</span> (found.size() == 1)
+<a name="l00479"></a>00479       <span class="keywordflow">return</span> found.front();
+<a name="l00480"></a>00480   }
+<a name="l00481"></a>00481 
+<a name="l00482"></a>00482   <span class="comment">// Multiple candidates</span>
+<a name="l00483"></a>00483   assert(found.size() &gt;= 2);
+<a name="l00484"></a>00484   <span class="keywordflow">if</span> (str.empty())
+<a name="l00485"></a>00485     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>();
+<a name="l00486"></a>00486   assert(!str.empty());
+<a name="l00487"></a>00487   <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a089c409972bb2179f60a90734e4c74e3">selectCandidates</a>(found, str, to_pos, player);
+<a name="l00488"></a>00488   assert(found.size() == 1);
+<a name="l00489"></a>00489   <span class="keywordflow">return</span> found.front();
+<a name="l00490"></a>00490 }
+<a name="l00491"></a>00491 
+<a name="l00492"></a>00492 <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1KanjiMove.html" title="Parse kanji records such as &amp;quot;７六歩&amp;quot;, the style of which is generally used to write Shogi reco...">osl::record::KanjiMove</a>&amp; <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a809ad7487d01a4fed55a4bb60ac86fd9">osl::record::</a>
+<a name="l00493"></a><a class="code" href="classosl_1_1record_1_1KanjiMove.html#a809ad7487d01a4fed55a4bb60ac86fd9">00493</a> <a class="code" href="classosl_1_1record_1_1KanjiMove.html#a809ad7487d01a4fed55a4bb60ac86fd9">KanjiMove::instance</a>() 
+<a name="l00494"></a>00494 {
+<a name="l00495"></a>00495   <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1KanjiMove.html" title="Parse kanji records such as &amp;quot;７六歩&amp;quot;, the style of which is generally used to write Shogi reco...">KanjiMove</a> Kanji_Move;
+<a name="l00496"></a>00496   <span class="keywordflow">return</span> Kanji_Move;
+<a name="l00497"></a>00497 }
+<a name="l00498"></a>00498 
+<a name="l00499"></a>00499 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00500"></a>00500 <span class="comment">// ;;; mode:c++</span>
+<a name="l00501"></a>00501 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00502"></a>00502 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

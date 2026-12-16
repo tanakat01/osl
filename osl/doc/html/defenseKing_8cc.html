@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>defenseKing.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>defenseKing.cc</h1><code>#include &quot;<a class="el" href="defenseKing_8h-source.html">osl/eval/endgame/defenseKing.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceEval_8h-source.html">osl/eval/pieceEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="carray_8h-source.html">osl/misc/carray.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+defenseKing.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="defenseKing_8cc__incl.gif" border="0" usemap="#defenseKing.cc_map" alt=""></center>
+<map name="defenseKing.cc_map">
+<area shape="rect" href="defenseKing_8h.html" title="osl/eval/endgame/defenseKing.h" alt="" coords="1643,84,1869,111"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2205,316,2333,343"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="2251,84,2395,111"><area shape="rect" href="kingPieceTable_8h.html" title="osl/eval/endgame/kingPieceTable.h" alt="" coords="1635,239,1877,265"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1039,161,1207,188"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1011,316,1099,343"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="2037,316,2181,343"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1489,548,1599,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="992,548,1085,575"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1269,393,1373,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="559,393,649,420"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1375,471,1465,497"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="316,471,409,497"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1736,471,1845,497"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1901,239,2024,265"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1339,316,1461,343"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="44,316,231,343"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1123,316,1264,343"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="559,316,649,343"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="549,239,661,265"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="1160,239,1363,265"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="737,471,1001,497"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="787,239,1085,265"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1437,239,1560,265"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="1536,316,1643,343"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="412,393,535,420"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1397,393,1541,420"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="1076,471,1199,497"><area shape="rect" href="ptypeEvalTraits_8h.html" title="osl/eval/ptypeEvalTraits.h" alt="" coords="503,161,681,188"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="1869,316,2013,343"><area shape="rect" href="progress32_8h.html" title="osl/progress/progress32.h" alt="" coords="2301,161,2488,188"><area shape="rect" href="progress16_8h.html" title="osl/progress/progress16.h" alt="" coords="2512,161,2699,188"></map>
+</div>
+
+<p>
+<a href="defenseKing_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::toEven</a> (int value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::multiply</a> (int value, int bonus)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::adhoc_adjust</a> (int &amp;value, double scale)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const CArray&lt; int, 9 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::yss_king_bonus</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">入玉用  <a href="defenseKing_8cc.html"></a><br></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

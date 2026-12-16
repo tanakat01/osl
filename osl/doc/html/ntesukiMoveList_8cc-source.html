@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ntesukiMoveList.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ntesukiMoveList.cc</h1><a href="ntesukiMoveList_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ntesukiList.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="ntesukiMoveList_8h.html">osl/ntesuki/ntesukiMoveList.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a>00006 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#be835a63cd5b5ca6ceb31bbdfcb8b5b3">osl::ntesuki::NtesukiMoveList::</a>
+<a name="l00007"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#be835a63cd5b5ca6ceb31bbdfcb8b5b3">00007</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#be835a63cd5b5ca6ceb31bbdfcb8b5b3">NtesukiMoveList</a>()
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009 }
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#be835a63cd5b5ca6ceb31bbdfcb8b5b3">osl::ntesuki::NtesukiMoveList::</a>
+<a name="l00012"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#8ebc6ef752a34c1fdf3e8c4b80472bd7">00012</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#be835a63cd5b5ca6ceb31bbdfcb8b5b3">NtesukiMoveList</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00013"></a>00013                 <span class="keyword">const</span> osl::MoveVector&amp; mv)
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015   <a class="code" href="ntesukiExceptions_8h.html#7045161f30a40821171bbdac3898cc90">ntesuki_assert</a>(empty());
+<a name="l00016"></a>00016   <span class="keywordflow">if</span> (!state.getKingPosition(<a class="code" href="namespaceosl.html">alt</a>(state.getTurn())).isOnBoard())
+<a name="l00017"></a>00017   {
+<a name="l00018"></a>00018     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; mv.size(); ++i)
+<a name="l00019"></a>00019     {
+<a name="l00020"></a>00020       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a> move(mv[i]);
+<a name="l00021"></a>00021       push_front(move);
+<a name="l00022"></a>00022     }
+<a name="l00023"></a>00023   }
+<a name="l00024"></a>00024   <span class="keywordflow">else</span>
+<a name="l00025"></a>00025   {
+<a name="l00026"></a>00026     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; mv.size(); ++i)
+<a name="l00027"></a>00027     {
+<a name="l00028"></a>00028       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a> move(mv[i]);
+<a name="l00029"></a>00029       <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1move__classifier_1_1PlayerMoveAdaptor.html">move_classifier::PlayerMoveAdaptor&lt;move_classifier::Check&gt;::isMember</a>(state, mv[i]))
+<a name="l00030"></a>00030       {
+<a name="l00031"></a>00031         move.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#d77a9b6291ec852ebc5822d4e576e8d3">setCheck</a>();
+<a name="l00032"></a>00032       }
+<a name="l00033"></a>00033       push_front(move);
+<a name="l00034"></a>00034     }
+<a name="l00035"></a>00035   }
+<a name="l00036"></a>00036 }
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <span class="comment">/*</span>
+<a name="l00039"></a>00039 <span class="comment"> * 重複をしないように手を追加するメソッド.</span>
+<a name="l00040"></a>00040 <span class="comment"> * @c move があるかどうか捜し，あった場合には</span>
+<a name="l00041"></a>00041 <span class="comment"> * 既にある move への参照を返す.</span>
+<a name="l00042"></a>00042 <span class="comment"> * なかった場合には @c move と同じ osl::Move を持つような</span>
+<a name="l00043"></a>00043 <span class="comment"> * NtesukiMove を追加する.</span>
+<a name="l00044"></a>00044 <span class="comment"> * 勝敗に関係する flags や record 等の情報は保持しないので注意.</span>
+<a name="l00045"></a>00045 <span class="comment"> * 通常の追加の場合には push_front を用いること.</span>
+<a name="l00046"></a>00046 <span class="comment"> */</span>
+<a name="l00047"></a>00047 <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">osl::ntesuki::NtesukiMove</a>&amp; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#b2dfd629f7fe52f14c477a0a9bd7b8d9">osl::ntesuki::NtesukiMoveList::</a>
+<a name="l00048"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#b2dfd629f7fe52f14c477a0a9bd7b8d9">00048</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#b2dfd629f7fe52f14c477a0a9bd7b8d9">find</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; move)<span class="keyword"> const</span>
+<a name="l00049"></a>00049 <span class="keyword"></span>{
+<a name="l00050"></a>00050   const_iterator it;
+<a name="l00051"></a>00051   <span class="keywordflow">for</span> (it = begin(); it != end(); it++)
+<a name="l00052"></a>00052   {
+<a name="l00053"></a>00053     <span class="keywordflow">if</span>(it-&gt;getMove() == move.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1abaa2bef6d3a39eac72c8a1ecc0953c">getMove</a>())
+<a name="l00054"></a>00054     {
+<a name="l00055"></a>00055       <span class="keywordflow">return</span> *it;
+<a name="l00056"></a>00056     }
+<a name="l00057"></a>00057   }
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059   <span class="keywordflow">return</span> *it;
+<a name="l00060"></a>00060 }
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">osl::ntesuki::NtesukiMove</a>* <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#08867cf90c59473fc64e72689ef0d8fa" title="重複をしないように手を追加するメソッド.">osl::ntesuki::NtesukiMoveList::</a>
+<a name="l00063"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#08867cf90c59473fc64e72689ef0d8fa">00063</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html#08867cf90c59473fc64e72689ef0d8fa" title="重複をしないように手を追加するメソッド.">add</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; move)
+<a name="l00064"></a>00064 {
+<a name="l00065"></a>00065   <span class="keywordflow">for</span> (iterator it = begin(); it != end(); it++)
+<a name="l00066"></a>00066   {
+<a name="l00067"></a>00067     <span class="keywordflow">if</span>(it-&gt;getMove() == move.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1abaa2bef6d3a39eac72c8a1ecc0953c">getMove</a>())
+<a name="l00068"></a>00068     {
+<a name="l00069"></a>00069       <span class="keywordflow">return</span> &amp;(*it);
+<a name="l00070"></a>00070     }
+<a name="l00071"></a>00071   }
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073   push_front(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>(move.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1abaa2bef6d3a39eac72c8a1ecc0953c">getMove</a>()));
+<a name="l00074"></a>00074   <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1ecb460d75088f3f1661541a814cb19e">isCheck</a>())
+<a name="l00075"></a>00075   {
+<a name="l00076"></a>00076     front().setCheck();
+<a name="l00077"></a>00077   }
+<a name="l00078"></a>00078   <span class="keywordflow">return</span> &amp;(front());
+<a name="l00079"></a>00079 }
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081 std::ostream&amp; <a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">osl::ntesuki::</a>
+<a name="l00082"></a><a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">00082</a> <a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html" title="ntesuki 探索で使う指手のリスト">NtesukiMoveList</a>&amp; l)
+<a name="l00083"></a>00083 {
+<a name="l00084"></a>00084   <span class="keywordflow">for</span> (NtesukiMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
+<a name="l00085"></a>00085   {
+<a name="l00086"></a>00086     os &lt;&lt; (*p) &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00087"></a>00087   }
+<a name="l00088"></a>00088   <span class="keywordflow">return</span> os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00089"></a>00089 }
+<a name="l00090"></a>00090 
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

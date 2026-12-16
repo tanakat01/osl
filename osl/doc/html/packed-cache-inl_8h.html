@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>packed-cache-inl.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>packed-cache-inl.h</h1><code>#include &quot;<a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">base/basictypes.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="logging_8h-source.html">base/logging.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+packed-cache-inl.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="packed-cache-inl_8h__incl.gif" border="0" usemap="#packed-cache-inl.h_map" alt=""></center>
+<map name="packed-cache-inl.h_map">
+<area shape="rect" href="tcmalloc-0_893_2base_2basictypes_8h.html" title="base/basictypes.h" alt="" coords="53,239,189,265"><area shape="rect" href="logging_8h.html" title="base/logging.h" alt="" coords="588,84,703,111"><area shape="rect" href="lib_2third__party_2tcmalloc-0_893_2config_8h.html" title="config.h" alt="" coords="251,316,323,343"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="201,393,295,420"><area shape="rect" href="tcmalloc-0_893_2base_2commandlineflags_8h.html" title="base/commandlineflags.h" alt="" coords="147,161,331,188"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="packed-cache-inl_8h__dep__incl.gif" border="0" usemap="#packed-cache-inl.hdep_map" alt=""></center>
+<map name="packed-cache-inl.hdep_map">
+<area shape="rect" href="tcmalloc-0_893_2tcmalloc_8cc.html" title="tcmalloc.cc" alt="" coords="29,84,123,111"></map>
+</div>
+
+<p>
+<a href="packed-cache-inl_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPackedCache.html">PackedCache&lt; kKeybits, T &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="packed-cache-inl_8h.html#c0cd8ae35d723b729766bd947d041be4">N_ONES_</a>(IntType, N)</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="c0cd8ae35d723b729766bd947d041be4"></a><!-- doxytag: member="packed-cache-inl.h::N_ONES_" ref="c0cd8ae35d723b729766bd947d041be4" args="(IntType, N)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define N_ONES_          </td>
+          <td>(</td>
+          <td class="paramtype">IntType,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">N&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment">( (N) == 0 ? 0 : ((static_cast&lt;IntType&gt;(1) &lt;&lt; ((N)-1))-1 +    \
+                    (<span class="keyword">static_cast&lt;</span>IntType<span class="keyword">&gt;</span>(1) &lt;&lt; ((N)-1))) )
+</pre></div>
+<p> <a class="el" href="packed-cache-inl_8h-source.html">packed-cache-inl.h</a> の <a class="el" href="packed-cache-inl_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="packed-cache-inl_8h-source.html#l00202">PackedCache&lt; kKeybits, T &gt;::Hash()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>generateCategoryMoves.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>generateCategoryMoves.cc</h1><a href="generateCategoryMoves_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* generateCategoryMoves.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="generateCategoryMoves_8h.html">osl/category/analyzer/generateCategoryMoves.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="probOfEachCategory_8h.html">osl/category/analyzer/probOfEachCategory.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="categoryListUtil_8h.html">osl/category/categoryListUtil.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="standardMoveGenerator_8h.html">osl/category/standardMoveGenerator.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="categoryUtil_8h.html">osl/category/categoryUtil.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>category
+<a name="l00012"></a>00012   {
+<a name="l00013"></a>00013     <span class="keyword">namespace </span><a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>
+<a name="l00014"></a>00014     {
+<a name="l00015"></a>00015       <span class="keyword">template</span> <span class="keywordtype">void</span> GenerateCategoryMoves::
+<a name="l00016"></a>00016       generateAndSet&lt;StandardMoveGenerator&gt;(<span class="keyword">const</span> CategoryEnv&amp;, CategoryMoveVector&amp;);
+<a name="l00017"></a>00017       <span class="keyword">template</span> <span class="keywordtype">void</span> GenerateCategoryMoves::
+<a name="l00018"></a>00018       generateAndSetDetailed&lt;StandardMoveGenerator&gt;(<span class="keyword">const</span> CategoryEnv&amp;, CategoryMoveVector&amp;);
+<a name="l00019"></a>00019     } <span class="comment">// namespace analyzer</span>
+<a name="l00020"></a>00020   } <span class="comment">// namespace category</span>
+<a name="l00021"></a>00021 } <span class="comment">// namespace osl</span>
+<a name="l00022"></a>00022 
+<a name="l00023"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1Helper.html">00023</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1Helper.html">osl::category::analyzer::GenerateCategoryMoves::Helper</a>
+<a name="l00024"></a>00024 {
+<a name="l00025"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1Helper.html#6dcd72b8d5fc0c94cbdaa7b2d9d11d73">00025</a>   <a class="code" href="classosl_1_1category_1_1analyzer_1_1CategoryMoveVector.html">CategoryMoveVector</a> *out;
+<a name="l00026"></a>00026   <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> is_king_escape&gt;
+<a name="l00027"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1Helper.html#aba406e94b25611e99b66b772ba131e7">00027</a>   <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <span class="keywordtype">char</span> *category_name,
+<a name="l00028"></a>00028                   <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)
+<a name="l00029"></a>00029   {
+<a name="l00030"></a>00030     <span class="keywordflow">if</span> (! moves.empty())
+<a name="l00031"></a>00031     {
+<a name="l00032"></a>00032       out-&gt;push_front(<a class="code" href="structosl_1_1category_1_1analyzer_1_1CategoryMoves.html">CategoryMoves</a>(moves, category_name));
+<a name="l00033"></a>00033       <span class="comment">// is_king_escape で指手があればそれ以降のカテゴリは不要</span>
+<a name="l00034"></a>00034       <span class="keywordflow">return</span> ! is_king_escape;  
+<a name="l00035"></a>00035     }
+<a name="l00036"></a>00036     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00037"></a>00037   }
+<a name="l00038"></a>00038 };
+<a name="l00039"></a>00039 
+<a name="l00040"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html">00040</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html">osl::category::analyzer::GenerateCategoryMoves::DetailFinder</a>
+<a name="l00041"></a>00041   : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1analyzer_1_1ProbOfEachCategory_1_1CallBack.html">osl::category::analyzer::ProbOfEachCategory::CallBack</a>
+<a name="l00042"></a>00042 {
+<a name="l00043"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#a933d449a40db0a4eee97bc7d39a89ec">00043</a>   <span class="keyword">const</span> <span class="keywordtype">int</span> expected;
+<a name="l00044"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#922f31845f5f9ba2aacb324e375f729c">00044</a>   std::string match;
+<a name="l00045"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#87d1562e25ffe93170d9c22e711e3d37">00045</a>   <span class="keyword">explicit</span> <a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html">DetailFinder</a>(<span class="keywordtype">int</span> e) : expected(e)
+<a name="l00046"></a>00046   {
+<a name="l00047"></a>00047   }
+<a name="l00048"></a>00048   ~<a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html">DetailFinder</a>();
+<a name="l00049"></a>00049   
+<a name="l00050"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#9a03a7dad67be16934c5b653d35e16c6">00050</a>   <span class="keywordtype">void</span> found(<span class="keyword">const</span> <span class="keywordtype">char</span> *name, <span class="keywordtype">int</span> prob)
+<a name="l00051"></a>00051   {
+<a name="l00052"></a>00052     <span class="keywordflow">if</span> (prob == expected)
+<a name="l00053"></a>00053       match = name;
+<a name="l00054"></a>00054   }
+<a name="l00055"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#3e336845c536af63ec7c4f3b0baf7fa8">00055</a>   <span class="keywordtype">void</span> notFound(<span class="keyword">const</span> <span class="keywordtype">char</span> *)
+<a name="l00056"></a>00056   {
+<a name="l00057"></a>00057   }
+<a name="l00058"></a>00058 };
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060 <a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#79a3816d6af355d64934ead67c64683b">osl::category::analyzer::GenerateCategoryMoves::</a>
+<a name="l00061"></a><a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#79a3816d6af355d64934ead67c64683b">00061</a> <a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html#79a3816d6af355d64934ead67c64683b">DetailFinder::~DetailFinder</a>()
+<a name="l00062"></a>00062 {
+<a name="l00063"></a>00063 }
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Categories&gt;
+<a name="l00066"></a>00066 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves.html#3cf7736e97eccbe50964186d7c8b88c4">osl::category::analyzer::</a>
+<a name="l00067"></a><a class="code" href="classosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves.html#3cf7736e97eccbe50964186d7c8b88c4">00067</a> <a class="code" href="classosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves.html#3cf7736e97eccbe50964186d7c8b88c4">GenerateCategoryMoves::generateAndSetDetailed</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1category_1_1analyzer_1_1CategoryMoveVector.html">CategoryMoveVector</a>&amp; out)
+<a name="l00068"></a>00068 {
+<a name="l00069"></a>00069   <span class="comment">// NOTE: inefficient</span>
+<a name="l00070"></a>00070   <a class="code" href="classosl_1_1category_1_1analyzer_1_1CategoryMoveVector.html">CategoryMoveVector</a> rough;
+<a name="l00071"></a>00071   generateAndSet&lt;Categories&gt;(env, rough);
+<a name="l00072"></a>00072   <span class="keywordflow">for</span> (CategoryMoveVector::const_iterator p=rough.begin(); p!=rough.end(); ++p)
+<a name="l00073"></a>00073   {
+<a name="l00074"></a>00074     <span class="keyword">const</span> std::string category = p-&gt;category;
+<a name="l00075"></a>00075     <span class="keywordflow">if</span> (category == <span class="stringliteral">"Pass"</span>)     <span class="comment">// FIXME</span>
+<a name="l00076"></a>00076     {
+<a name="l00077"></a>00077       out.push_front(<a class="code" href="structosl_1_1category_1_1analyzer_1_1CategoryMoves.html">CategoryMoves</a>(p-&gt;moves, category));
+<a name="l00078"></a>00078       <span class="keywordflow">continue</span>;
+<a name="l00079"></a>00079     }
+<a name="l00080"></a>00080     <span class="keywordflow">for</span> (MoveLogProbVector::const_iterator q=p-&gt;moves.begin();
+<a name="l00081"></a>00081          q!=p-&gt;moves.end(); ++q)
+<a name="l00082"></a>00082     {
+<a name="l00083"></a>00083       <a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1DetailFinder.html">DetailFinder</a> callback(q-&gt;getLogProb());
+<a name="l00084"></a>00084       <a class="code" href="classosl_1_1category_1_1analyzer_1_1ProbOfEachCategory.html" title="指手に対して各カテゴリがどの確率を付けたかを調べる">ProbOfEachCategory</a> <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>(env, q-&gt;getMove(), &amp;callback);
+<a name="l00085"></a>00085       <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.analyze(<a class="code" href="structosl_1_1category_1_1StandardMoveGenerator.html">StandardMoveGenerator</a>());
+<a name="l00086"></a>00086       
+<a name="l00087"></a>00087       <span class="keyword">const</span> std::string <a class="code" href="make__move_8cc.html#008822b22e3da939bf2fea36345e06d6">detailed</a> = (category == callback.match) 
+<a name="l00088"></a>00088         ? category : category + callback.match;
+<a name="l00089"></a>00089       CategoryMoveVector::iterator <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a> = out.end();
+<a name="l00090"></a>00090       <span class="keywordflow">for</span> (CategoryMoveVector::iterator r=out.begin(); r!=out.end(); ++r)
+<a name="l00091"></a>00091       {
+<a name="l00092"></a>00092         <span class="keywordflow">if</span> (r-&gt;category == detailed)
+<a name="l00093"></a>00093         {
+<a name="l00094"></a>00094           <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a> = r;
+<a name="l00095"></a>00095           <span class="keywordflow">break</span>;
+<a name="l00096"></a>00096         }
+<a name="l00097"></a>00097       }
+<a name="l00098"></a>00098       <span class="keywordflow">if</span> (<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a> == out.end())
+<a name="l00099"></a>00099       {
+<a name="l00100"></a>00100         out.push_front(<a class="code" href="structosl_1_1category_1_1analyzer_1_1CategoryMoves.html">CategoryMoves</a>(<a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>(), detailed));
+<a name="l00101"></a>00101         <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a> = out.begin();
+<a name="l00102"></a>00102       }
+<a name="l00103"></a>00103       <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>-&gt;moves.push_back(*q);
+<a name="l00104"></a>00104     }
+<a name="l00105"></a>00105   }
+<a name="l00106"></a>00106   out.reverse();
+<a name="l00107"></a>00107 }
+<a name="l00108"></a>00108 
+<a name="l00109"></a>00109 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Categories&gt;
+<a name="l00110"></a>00110 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves.html#638d8c25f1e1f970b49c0d8f0e5a2346">osl::category::analyzer::</a>
+<a name="l00111"></a><a class="code" href="classosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves.html#638d8c25f1e1f970b49c0d8f0e5a2346">00111</a> <a class="code" href="classosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves.html#638d8c25f1e1f970b49c0d8f0e5a2346">GenerateCategoryMoves::generateAndSet</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1category_1_1analyzer_1_1CategoryMoveVector.html">CategoryMoveVector</a>&amp; vector)
+<a name="l00112"></a>00112 {
+<a name="l00113"></a>00113   vector.clear();
+<a name="l00114"></a>00114   <a class="code" href="structosl_1_1category_1_1analyzer_1_1GenerateCategoryMoves_1_1Helper.html">Helper</a> out = { &amp;vector };
+<a name="l00115"></a>00115   <a class="code" href="structosl_1_1category_1_1CategoryListUtil.html#1b106f9b3795a6690200cf37233eb210" title="複数のカテゴリを順に試す dispatcher">CategoryListUtil::forEachCategory</a>(Categories(), env, out);
+<a name="l00116"></a>00116   vector.reverse();
+<a name="l00117"></a>00117 }
+<a name="l00118"></a>00118 
+<a name="l00119"></a>00119 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00120"></a>00120 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00121"></a>00121 <span class="comment">// ;;; mode:c++</span>
+<a name="l00122"></a>00122 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00123"></a>00123 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

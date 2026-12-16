@@ -1,0 +1,254 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">CheckmateSearcherHolder</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;</h1><!-- doxytag: class="osl::search::CheckmateSearcherHolder" -->スレッドと DualCheckmateSearcher を対応づける.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="checkmateSearcherHolder_8h-source.html">checkmateSearcherHolder.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1search_1_1CheckmateSearcherHolder-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#18a452ea8c8ec67c6fb4aea255d74680">CheckmateSearcherHolder</a> (const Checkmate &amp;seed)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#8107615b4bb51bb4a8639ed0a4c5e080">~CheckmateSearcherHolder</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Checkmate *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#2133f3ad19dc44b2a46cb92426bb3a13">clone</a> (const <a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *key)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr&lt; Checkmate &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#8fc4fcbc9b5ae27a3a6da38a307b8aed">cloneShared</a> (const <a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *key)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#b0476d5167e67384aac94fbee0286156">clear</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#96ecd92b414f43bfc21b824129a4447c">totalNodeCount</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="structosl_1_1search_1_1CheckmateSearcherHolder_1_1Table.html">Table</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#444a4a50f3e381dda8937b209340d211">table</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1CheckmateSearcherHolder_1_1Table.html">Table</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class Checkmate&gt;<br>
+ class osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;</h3>
+
+スレッドと DualCheckmateSearcher を対応づける. 
+<p> <a class="el" href="checkmateSearcherHolder_8h-source.html">checkmateSearcherHolder.h</a> の <a class="el" href="checkmateSearcherHolder_8h-source.html#l00019">19</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="18a452ea8c8ec67c6fb4aea255d74680"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::CheckmateSearcherHolder" ref="18a452ea8c8ec67c6fb4aea255d74680" args="(const Checkmate &amp;seed)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::<a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">CheckmateSearcherHolder</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const Checkmate &amp;&nbsp;</td>
+          <td class="paramname"> <em>seed</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a> の <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00078">78</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8107615b4bb51bb4a8639ed0a4c5e080"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::~CheckmateSearcherHolder" ref="8107615b4bb51bb4a8639ed0a4c5e080" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::~<a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">CheckmateSearcherHolder</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a> の <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00085">85</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="2133f3ad19dc44b2a46cb92426bb3a13"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::clone" ref="2133f3ad19dc44b2a46cb92426bb3a13" args="(const Worker *key)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Checkmate * <a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::clone           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *&nbsp;</td>
+          <td class="paramname"> <em>key</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a> の <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00092">92</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcherHolder_8h-source.html#l00021">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8fc4fcbc9b5ae27a3a6da38a307b8aed"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::cloneShared" ref="8fc4fcbc9b5ae27a3a6da38a307b8aed" args="(const Worker *key)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt; Checkmate &gt; <a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::cloneShared           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *&nbsp;</td>
+          <td class="paramname"> <em>key</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a> の <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00100">100</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcherHolder_8h-source.html#l00021">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b0476d5167e67384aac94fbee0286156"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::clear" ref="b0476d5167e67384aac94fbee0286156" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::clear           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a> の <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcherHolder_8h-source.html#l00021">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96ecd92b414f43bfc21b824129a4447c"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::totalNodeCount" ref="96ecd92b414f43bfc21b824129a4447c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::totalNodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a> の <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcherHolder_8h-source.html#l00021">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="444a4a50f3e381dda8937b209340d211"></a><!-- doxytag: member="osl::search::CheckmateSearcherHolder::table" ref="444a4a50f3e381dda8937b209340d211" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Checkmate&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="structosl_1_1search_1_1CheckmateSearcherHolder_1_1Table.html">Table</a>&gt; <a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html">osl::search::CheckmateSearcherHolder</a>&lt; Checkmate &gt;::<a class="el" href="classosl_1_1search_1_1CheckmateSearcherHolder.html#444a4a50f3e381dda8937b209340d211">table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcherHolder_8h-source.html">checkmateSearcherHolder.h</a> の <a class="el" href="checkmateSearcherHolder_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00107">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::clear()</a>, <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00092">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::clone()</a>, <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00100">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::cloneShared()</a>, と <a class="el" href="checkmateSearcherHolder_8tcc-source.html#l00114">osl::search::CheckmateSearcherHolder&lt; Checkmate &gt;::totalNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="checkmateSearcherHolder_8h-source.html">checkmateSearcherHolder.h</a><li><a class="el" href="checkmateSearcherHolder_8tcc-source.html">checkmateSearcherHolder.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

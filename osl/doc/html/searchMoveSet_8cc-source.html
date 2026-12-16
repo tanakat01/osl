@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchMoveSet.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchMoveSet.cc</h1><a href="searchMoveSet_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* searchMoveSet.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="searchMoveSet_8h.html">osl/search/searchMoveSet.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#2bf13b73c463319a55fdedfe248f2b1b">osl::search::</a>
+<a name="l00009"></a><a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#4ac1ebd7ff0490e6e064cb8043d5383d">00009</a> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#2bf13b73c463319a55fdedfe248f2b1b">SearchMoveSet::SearchMoveSet</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>&amp; src)
+<a name="l00010"></a>00010   : <a class="code" href="classosl_1_1container_1_1LinearMoveMap.html#ecde2264cc0ffe576b8258bac19031fa">base_t</a>(src)
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012 }
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">osl::search::SearchMoveSet</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#5d9cddfd2e8e3b9c4335848c63956efc">osl::search::</a>
+<a name="l00015"></a><a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#5d9cddfd2e8e3b9c4335848c63956efc">00015</a> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#5d9cddfd2e8e3b9c4335848c63956efc">SearchMoveSet::operator=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>&amp; src)
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017   <span class="keywordflow">if</span> (<span class="keyword">this</span> != &amp;src)
+<a name="l00018"></a>00018     base_t::operator=(src);
+<a name="l00019"></a>00019   <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00020"></a>00020 }
+<a name="l00021"></a>00021 
+<a name="l00022"></a>00022 <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#aaa25169226d2ddfa21af451c3448645">osl::search::</a>
+<a name="l00023"></a><a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#aaa25169226d2ddfa21af451c3448645">00023</a> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#aaa25169226d2ddfa21af451c3448645">SearchMoveSet::~SearchMoveSet</a>()
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025   assert(<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1a42e18632842c83028adb8b432bd9fd">isValidAll</a>());
+<a name="l00026"></a>00026 }
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1a42e18632842c83028adb8b432bd9fd">osl::search::</a>
+<a name="l00029"></a><a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1a42e18632842c83028adb8b432bd9fd">00029</a> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1a42e18632842c83028adb8b432bd9fd">SearchMoveSet::isValidAll</a>()<span class="keyword"> const</span>
+<a name="l00030"></a>00030 <span class="keyword"></span>{
+<a name="l00031"></a>00031 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00032"></a>00032 <span class="preprocessor"></span>  Mutex::scoped_lock lk(mutex);
+<a name="l00033"></a>00033 <span class="preprocessor">#endif</span>
+<a name="l00034"></a>00034 <span class="preprocessor"></span>  <span class="keywordflow">for</span> (const_iterator p=begin(); p!=end(); ++p)
+<a name="l00035"></a>00035   {
+<a name="l00036"></a>00036     <span class="keywordflow">if</span> (! p-&gt;getMove().isValidOrPass())
+<a name="l00037"></a>00037       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00038"></a>00038   }
+<a name="l00039"></a>00039   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00040"></a>00040 }
+<a name="l00041"></a>00041 
+<a name="l00042"></a>00042 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#d33a44d260cc4de3054402db8086c349">osl::search::</a>
+<a name="l00043"></a><a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#d33a44d260cc4de3054402db8086c349">00043</a> <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#d33a44d260cc4de3054402db8086c349">SearchMoveSet::dump</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>)<span class="keyword"> const</span>
+<a name="l00044"></a>00044 <span class="keyword"></span>{
+<a name="l00045"></a>00045 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00046"></a>00046 <span class="preprocessor"></span>  Mutex::scoped_lock lk(mutex);
+<a name="l00047"></a>00047 <span class="preprocessor">#endif</span>
+<a name="l00048"></a>00048 <span class="preprocessor"></span>  <span class="keywordtype">size_t</span> i=0;
+<a name="l00049"></a>00049   <span class="keywordflow">for</span> (const_iterator p=begin(); p!=end(); ++p, ++i)
+<a name="l00050"></a>00050   {
+<a name="l00051"></a>00051     os &lt;&lt; <span class="charliteral">'M'</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">"\t"</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(p-&gt;getMove());
+<a name="l00052"></a>00052     os &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; p-&gt;getLogProb();
+<a name="l00053"></a>00053     
+<a name="l00054"></a>00054 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00055"></a>00055 <span class="preprocessor"></span>    os &lt;&lt; <span class="stringliteral">"\t"</span> &lt;&lt; p-&gt;record;
+<a name="l00056"></a>00056 <span class="preprocessor">#  if 0</span>
+<a name="l00057"></a>00057 <span class="preprocessor"></span>    os &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; &amp;*p;
+<a name="l00058"></a>00058 <span class="preprocessor">#  endif</span>
+<a name="l00059"></a>00059 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00060"></a>00060 <span class="preprocessor"></span>    <span class="keywordflow">if</span> (p-&gt;record)
+<a name="l00061"></a>00061     {
+<a name="l00062"></a>00062       os &lt;&lt; <span class="stringliteral">"\t"</span>;
+<a name="l00063"></a>00063       <span class="keywordflow">if</span> (p-&gt;record-&gt;hasLowerBound(0))
+<a name="l00064"></a>00064         os &lt;&lt;  p-&gt;record-&gt;lowerBound();
+<a name="l00065"></a>00065       <span class="keywordflow">else</span> 
+<a name="l00066"></a>00066         os &lt;&lt; <span class="stringliteral">"*"</span>;
+<a name="l00067"></a>00067       os &lt;&lt; <span class="stringliteral">" &lt; "</span>;
+<a name="l00068"></a>00068       <span class="keywordflow">if</span> (p-&gt;record-&gt;hasUpperBound(0))
+<a name="l00069"></a>00069         os &lt;&lt;  p-&gt;record-&gt;upperBound();
+<a name="l00070"></a>00070       <span class="keywordflow">else</span> 
+<a name="l00071"></a>00071         os &lt;&lt; <span class="stringliteral">"*"</span>;
+<a name="l00072"></a>00072     }
+<a name="l00073"></a>00073     os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00074"></a>00074     assert(p-&gt;getMove().isValidOrPass());
+<a name="l00075"></a>00075   }
+<a name="l00076"></a>00076 }
+<a name="l00077"></a>00077 
+<a name="l00078"></a>00078 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00079"></a>00079 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00080"></a>00080 <span class="comment">// ;;; mode:c++</span>
+<a name="l00081"></a>00081 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00082"></a>00082 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

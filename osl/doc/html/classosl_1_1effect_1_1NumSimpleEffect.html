@@ -1,0 +1,2065 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::effect::NumSimpleEffect&lt; State &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1effect.html">effect</a>::<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::effect::NumSimpleEffect&lt; State &gt;</h1><!-- doxytag: class="osl::effect::NumSimpleEffect" --><!-- doxytag: inherits="State" -->利きを持つ局面<ul>
+<li>effects (<a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html" title="局面全体の利きデータ.">NumSimpleEffectTable</a>) 利き</li><li>onBoardMask (PieceMask) 盤上にある駒 </li></ul>
+ 
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::effect::NumSimpleEffect&lt; State &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1effect_1_1NumSimpleEffect__inherit__graph.gif" border="0" usemap="#osl_1_1effect_1_1NumSimpleEffect_3_01State_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1effect_1_1NumSimpleEffect_3_01State_01_4__inherit__map">
+<area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="osl::effect::NumSimpleEffect\&lt; PawnMaskState \&gt;" alt="" coords="5,183,336,209"><area shape="rect" href="structState.html" title="State" alt="" coords="143,7,199,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::effect::NumSimpleEffect&lt; State &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1effect_1_1NumSimpleEffect__coll__graph.gif" border="0" usemap="#osl_1_1effect_1_1NumSimpleEffect_3_01State_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1effect_1_1NumSimpleEffect_3_01State_01_4__coll__map">
+<area shape="rect" href="structState.html" title="State" alt="" coords="65,103,121,129"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1effect_1_1NumSimpleEffect-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#4928ae54c40957503506de7c8ec789d5">effect_state_t</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">継承したクラスから <a class="el" href="namespaceosl_1_1effect.html" title="利きを局面に持たせるためのコード.">effect</a> を実装した先祖を取り出すために使用する  <a href="#4928ae54c40957503506de7c8ec789d5"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const PieceMask &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#159924928987682fc17970ffa6d04dc7">getOnBoardMask</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#1c8e2f32e852c5fb4fc05f628d6f2799">isOnBoardNum</a> (int num) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#85164dd8033ed6e565ec9706046e7e89">getPieceOf</a> (int num) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype T, typename F&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#e9beab77e0381ab42b3466e3468d2136">forEachOnBoard</a> (F &amp;func) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">T は isBasic でなくても動くが unpromote(T) の結果と同じ.  <a href="#e9beab77e0381ab42b3466e3468d2136"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#693cd4a7df051f2fcee00c8fde7b1602">NumSimpleEffect</a> (const <a class="el" href="classosl_1_1state_1_1SimpleState.html">state::SimpleState</a> &amp;st)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#aad3188b496e5db754609273ac509dc0">~NumSimpleEffect</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1effect_1_1NumBitmapEffect.html">NumBitmapEffect</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#01fc53b71381d6fc8a163bc69777fce2">getEffect</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#7a1de7c6387981867eabc1cca1a8389f">isConsistent</a> (bool showError) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#8041ca16dfe7d0d6dc293b2bb65d4aa3">doSimpleMove</a> (<a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, int promoteMask)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#796179f666817815a51c7062fbd5cb49">doDropMove</a> (<a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#04fd32b4b12760f2949c04f8b69f71e7">doCaptureMove</a> (<a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, int promoteMask)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Direction Dir, Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#929ec39b23c6544f9b162ce0f2a3f148">hasEffectDir</a> (<a class="el" href="classosl_1_1Position.html">Position</a> to) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">あるマスにあるDirectionでの長い利きがあるかどうか.  <a href="#929ec39b23c6544f9b162ce0f2a3f148"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#933b950a6f5791144cd090e758ce1a1f">hasEffectLong</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="classosl_1_1Position.html">Position</a> to) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">あるマスにPTYPEの長い利きがあるかどうか.  <a href="#933b950a6f5791144cd090e758ce1a1f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#deba482bfd234183d83421be99583e03">hasEffectBy</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">対象とするマスにあるプレイヤーの利きがあるかどうか.  <a href="#deba482bfd234183d83421be99583e03"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#fa262b2229416af6335183882b8e4c5a">hasEffectNotBy</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1Piece.html">Piece</a> piece, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか.  <a href="#fa262b2229416af6335183882b8e4c5a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#60d7b8e3834852c7ab7f20da891dc11a">hasMultipleEffectBy</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">二つ以上の駒から利きがある.  <a href="#60d7b8e3834852c7ab7f20da891dc11a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#2c13f3adcac7013cc8957bbb2d009ff8">hasEffectByPiece</a> (<a class="el" href="classosl_1_1Piece.html">Piece</a> attack, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">駒attack が target に利きを持つか  <a href="#2c13f3adcac7013cc8957bbb2d009ff8"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#8db066c129dca30e549086ae23b4651e">hasEffectByPtype</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">target に ptype の利きがあるか?  <a href="#8db066c129dca30e549086ae23b4651e"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#25cf352a1cefbb92f05523ea4d4139ac">effectPtype</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">return a piece s.t.  <a href="#25cf352a1cefbb92f05523ea4d4139ac"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#87f61b9ad4cc41693d19bb7760b81b78">countEffect2</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">利きの数を2まで数える  <a href="#87f61b9ad4cc41693d19bb7760b81b78"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#856ee7c64465f501d885717bdc2fa347">countEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">利きの数を数える.  <a href="#856ee7c64465f501d885717bdc2fa347"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#5f2ba80691c04155eaad6417959e8d14">countEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, PieceMask pins) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">利きの数を数える.  <a href="#5f2ba80691c04155eaad6417959e8d14"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#6fca5993e0d17ac7b8461a4470a73e98">countKingEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">玉の利きの有無とそれ以外の駒の利きを2まで数える  <a href="#6fca5993e0d17ac7b8461a4470a73e98"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#f57a49bec409515bb8223afd4ab005de">countKingEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, PieceMask dont_use) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#0775c78cadfc78a3820896e1b0f00c47">hasEffectPiece</a> (<a class="el" href="classosl_1_1Position.html">Position</a> p) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">利きがある時に1つだけpieceを返す． ない時はPieceEMPTY()を返す  <a href="#0775c78cadfc78a3820896e1b0f00c47"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#2366564f7ed3b94adaed09f594615e88">hasEffectPiece</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="el" href="classosl_1_1Position.html">Position</a> pos) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype Type, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#91f60ec40d4ea2528f57e9cbfe16884e">forEachEffectPtype</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#1057ba8dd412d0624044dc7c8ad5ffb8">forEachEffect</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pos にある駒を取る move を生成して action の member を呼び出す.  <a href="#1057ba8dd412d0624044dc7c8ad5ffb8"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#4807e975fea6027fcb02e042a2c57e19">forEachEffect</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, const PieceMask &amp;pin) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pos にある駒を取る move を生成して action の member を呼び出す.  <a href="#4807e975fea6027fcb02e042a2c57e19"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#4513c11745169fc8d3057883bf0765b5">forEachEffectNotBy</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos, <a class="el" href="classosl_1_1Piece.html">Piece</a> piece, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pos にある駒を取る move を生成して action の member を呼び出す  <a href="#4513c11745169fc8d3057883bf0765b5"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#74ba61f6d240ac9e59c0c2835dc840f5">forSortedEffect</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">速度重視ではなく，実装時間重視 pos にある駒を取る move を生成して action の member を呼び出す  <a href="#74ba61f6d240ac9e59c0c2835dc840f5"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#68c63a2683d6473f85701e96fd3846da">hasEffectTo</a> (<a class="el" href="classosl_1_1Piece.html">Piece</a> attackerPiece, <a class="el" href="classosl_1_1Position.html">Position</a> targetPosition) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">attackerPieceがtargetPositionに利きを持つかどうか.  <a href="#68c63a2683d6473f85701e96fd3846da"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#e2ebabe8a67ea924042d10952f5ad7e8">hasEffectBy</a> (<a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">対象とするマスにあるプレイヤーの利きがあるかどうか.  <a href="#e2ebabe8a67ea924042d10952f5ad7e8"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#fb3b39d1558a608be32e6135bd04c98f">hasEffectBy</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;attackerPiece) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#1bd43cfecd0d2b9647a9ea1aba201f23">hasEffectBy</a> (<a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;attackerPiece) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#96d0535df5623e84a6533ab007276ec2">lastMoveIsCheck</a> (<a class="el" href="classosl_1_1Move.html">Move</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;attack_piece) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">一手前の手が王手かどうか 一つの駒による王手の場合はattckPieceにその駒を入れる 複数の駒による王手の場合はPieceEMPTY()を入れる  <a href="#96d0535df5623e84a6533ab007276ec2"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#b402ae66dcdaca7f88961a8d1a31891d">getTurn</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#00cad4d12d747c19dc0a48a8eeac7d51">getPieceAt</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#4e5784aee47447cf1a43dff999517039">hasPieceOnStand</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#66a4f801018ebbeaa7824d03c3c97a53">hasPieceOnStand</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#9da75b09a2750be5f51613abd8c860cd">isValidMoveByRule</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move, bool showError) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;bool show_error&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#8ae1b26f23027cb707ac3b1eaa06f769">isAlmostValidMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">合法手かどうかを簡単に検査する．局面に依存するチェックのみ． ルール上指せない手である可能性がある場合は，isValidMove を用いる．  <a href="#8ae1b26f23027cb707ac3b1eaa06f769"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#58f342c04fee1837fd7a637150f52180">isAlmostValidMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move, bool show_error=true) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#5fe3e5899507fd0eeef1882cac86f633">state_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PieceMask &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#e3a9df0198ce12eefc8021858b0dd073">getOnBoardMask</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#664759d7ef183473317d426f53bf5183">countKingEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, PieceMask pieces) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a>&lt; typename <br>
+State::simple_state_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#2397a9e2726e618c4e3f454b4cff26ce">effects</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">CArray&lt; PieceMask, 2 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#f7318c63b1df91a564bbad93851a3fc6">onBoardMask</a></td></tr>
+
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#69ac2553fbb902b69fa02245e02e72c3">apply_move::ApplyDoUndoSimpleMove&lt; BLACK, NumSimpleEffect &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#a04c6811e756e9fa2f1bedb3d8a69cdc">apply_move::ApplyDoUndoCaptureMove&lt; BLACK, NumSimpleEffect &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#9fabcd9a4f474fb0cccaa6a2e833013b">apply_move::ApplyDoUndoDropMove&lt; BLACK, NumSimpleEffect &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#4bbac1cda2592c1f859da75c46ec4722">apply_move::ApplyDoUndoSimpleMove&lt; WHITE, NumSimpleEffect &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#77644949c3397c1845913b11660c7dca">apply_move::ApplyDoUndoCaptureMove&lt; WHITE, NumSimpleEffect &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#17e48026321277a9754006562cfcebb2">apply_move::ApplyDoUndoDropMove&lt; WHITE, NumSimpleEffect &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#9cbdb08067143f6d1f09b23df008678d">operator==</a> (const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &amp;st1, const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &amp;st2)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class State&gt;<br>
+ class osl::effect::NumSimpleEffect&lt; State &gt;</h3>
+
+利きを持つ局面<ul>
+<li>effects (<a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html" title="局面全体の利きデータ.">NumSimpleEffectTable</a>) 利き</li><li>onBoardMask (PieceMask) 盤上にある駒 </li></ul>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00198">198</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="4928ae54c40957503506de7c8ec789d5"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::effect_state_t" ref="4928ae54c40957503506de7c8ec789d5" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>&lt;<a class="el" href="structState.html">State</a>&gt; <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">effect_state_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+継承したクラスから <a class="el" href="namespaceosl_1_1effect.html" title="利きを局面に持たせるためのコード.">effect</a> を実装した先祖を取り出すために使用する 
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00202">202</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5fe3e5899507fd0eeef1882cac86f633"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::state_t" ref="5fe3e5899507fd0eeef1882cac86f633" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00209">209</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="693cd4a7df051f2fcee00c8fde7b1602"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::NumSimpleEffect" ref="693cd4a7df051f2fcee00c8fde7b1602" args="(const state::SimpleState &amp;st)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1state_1_1SimpleState.html">state::SimpleState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>st</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="aad3188b496e5db754609273ac509dc0"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::~NumSimpleEffect" ref="aad3188b496e5db754609273ac509dc0" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::~<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00186">186</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="e3a9df0198ce12eefc8021858b0dd073"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::getOnBoardMask" ref="e3a9df0198ce12eefc8021858b0dd073" args="(Player p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">PieceMask&amp; <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::getOnBoardMask           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00216">216</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00424">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::countKingEffect()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00370">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::effectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00504">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffect()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00568">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectNotBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00487">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00237">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachOnBoard()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00641">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00360">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectByPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00266">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectDir()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00296">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectLong()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00326">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectNotBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00445">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectPiece()</a>, と <a class="el" href="numSimpleEffect_8h-source.html#l00223">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::isOnBoardNum()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="159924928987682fc17970ffa6d04dc7"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::getOnBoardMask" ref="159924928987682fc17970ffa6d04dc7" args="(Player p) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const PieceMask&amp; <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::getOnBoardMask           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00220">220</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1c8e2f32e852c5fb4fc05f628d6f2799"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::isOnBoardNum" ref="1c8e2f32e852c5fb4fc05f628d6f2799" args="(int num) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::isOnBoardNum           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>num</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00223">223</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="85164dd8033ed6e565ec9706046e7e89"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::getPieceOf" ref="85164dd8033ed6e565ec9706046e7e89" args="(int num) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::getPieceOf           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>num</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00229">229</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00370">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::effectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00504">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffect()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00568">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectNotBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00487">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00237">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachOnBoard()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00641">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00266">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectDir()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00445">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectPiece()</a>, と <a class="el" href="numSimpleEffect_8h-source.html#l00686">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::lastMoveIsCheck()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e9beab77e0381ab42b3466e3468d2136"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::forEachOnBoard" ref="e9beab77e0381ab42b3466e3468d2136" args="(F &amp;func) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, Ptype T, typename F&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::forEachOnBoard           </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&nbsp;</td>
+          <td class="paramname"> <em>func</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+T は isBasic でなくても動くが unpromote(T) の結果と同じ. 
+<p>
+64bit版も問題ないはず 
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00237">237</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="01fc53b71381d6fc8a163bc69777fce2"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::getEffect" ref="01fc53b71381d6fc8a163bc69777fce2" args="(Position pos) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1effect_1_1NumBitmapEffect.html">NumBitmapEffect</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::getEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00252">252</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00394">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::countEffect()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00424">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::countKingEffect()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00370">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::effectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00504">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffect()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00568">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectNotBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00487">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00311">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00350">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectByPiece()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00360">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectByPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00266">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectDir()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00296">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectLong()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00326">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectNotBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00445">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectPiece()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00608">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectTo()</a>, と <a class="el" href="numSimpleEffect_8h-source.html#l00339">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasMultipleEffectBy()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a1de7c6387981867eabc1cca1a8389f"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::isConsistent" ref="7a1de7c6387981867eabc1cca1a8389f" args="(bool showError) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::isConsistent           </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>showError</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00254">254</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="numSimpleEffect_8h-source.html#l00204">osl::effect::NumSimpleEffect&lt; State &gt;::effects</a>, と <a class="el" href="numSimpleEffect_8h-source.html#l00166">osl::effect::NumSimpleEffectTable&lt; State &gt;::getEffect()</a>.</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8tcc-source.html#l00156">osl::effect::operator==()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8041ca16dfe7d0d6dc293b2bb65d4aa3"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::doSimpleMove" ref="8041ca16dfe7d0d6dc293b2bb65d4aa3" args="(Position from, Position to, int promoteMask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::doSimpleMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>promoteMask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00192">192</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="ptypeTraits_8h-source.html#l00069">osl::PtypeTraits&lt; PAWN &gt;::indexLimit</a>, と <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="796179f666817815a51c7062fbd5cb49"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::doDropMove" ref="796179f666817815a51c7062fbd5cb49" args="(Position to, Ptype ptype)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::doDropMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00236">236</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, と <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="04fd32b4b12760f2949c04f8b69f71e7"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::doCaptureMove" ref="04fd32b4b12760f2949c04f8b69f71e7" args="(Position from, Position to, Piece target, int promoteMask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::doCaptureMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>promoteMask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00212">212</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="ptypeTraits_8h-source.html#l00069">osl::PtypeTraits&lt; PAWN &gt;::indexLimit</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, と <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="929ec39b23c6544f9b162ce0f2a3f148"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectDir" ref="929ec39b23c6544f9b162ce0f2a3f148" args="(Position to) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Direction Dir, Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectDir           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+あるマスにあるDirectionでの長い利きがあるかどうか. 
+<p>
+64bit版対応済み 
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00266">266</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="933b950a6f5791144cd090e758ce1a1f"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectLong" ref="933b950a6f5791144cd090e758ce1a1f" args="(Player P, Position to) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectLong           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+あるマスにPTYPEの長い利きがあるかどうか. 
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00296">296</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="deba482bfd234183d83421be99583e03"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectBy" ref="deba482bfd234183d83421be99583e03" args="(Player player, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+対象とするマスにあるプレイヤーの利きがあるかどうか. 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>player</em>&nbsp;</td><td>攻撃側 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>対象のマス </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00311">311</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleDisprover_8tcc-source.html#l00409">osl::checkmate::ConfirmNoEscape&lt; State, Attacker &gt;::operator()()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fa262b2229416af6335183882b8e4c5a"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectNotBy" ref="fa262b2229416af6335183882b8e4c5a" args="(Player player, Piece piece, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectNotBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか. 
+<p>
+指定した駒の利きがあることが前提. <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>player</em>&nbsp;</td><td>攻撃側 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>piece</em>&nbsp;</td><td>攻撃側の駒 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>対象のマス </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00326">326</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="60d7b8e3834852c7ab7f20da891dc11a"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasMultipleEffectBy" ref="60d7b8e3834852c7ab7f20da891dc11a" args="(Player player, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasMultipleEffectBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+二つ以上の駒から利きがある. 
+<p>
+そもそも利きがない場合も呼ばれる <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>player</em>&nbsp;</td><td>攻撃側 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>対象のマス </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00339">339</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2c13f3adcac7013cc8957bbb2d009ff8"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectByPiece" ref="2c13f3adcac7013cc8957bbb2d009ff8" args="(Piece attack, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectByPiece           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+駒attack が target に利きを持つか 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>対象のマス </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00350">350</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8tcc-source.html#l00297">osl::effect::NumSimpleEffect&lt; State &gt;::isAlmostValidMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8db066c129dca30e549086ae23b4651e"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectByPtype" ref="8db066c129dca30e549086ae23b4651e" args="(Player attack, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectByPtype           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+target に ptype の利きがあるか? 
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00360">360</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="25cf352a1cefbb92f05523ea4d4139ac"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::effectPtype" ref="25cf352a1cefbb92f05523ea4d4139ac" args="(Player attack, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::effectPtype           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+return a piece s.t. 
+<p>
+owner == attack, ptype == PTYPE, has <a class="el" href="namespaceosl_1_1effect.html" title="利きを局面に持たせるためのコード.">effect</a> on target. return <a class="el" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY()</a> otherwise 
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00370">370</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="87f61b9ad4cc41693d19bb7760b81b78"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::countEffect2" ref="87f61b9ad4cc41693d19bb7760b81b78" args="(Player player, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::countEffect2           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+利きの数を2まで数える 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>0,1,2 (2の場合は2以上) </dd></dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00385">385</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="856ee7c64465f501d885717bdc2fa347"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::countEffect" ref="856ee7c64465f501d885717bdc2fa347" args="(Player player, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::countEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+利きの数を数える. 
+<p>
+targetが盤をはみ出してはいけない 
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00394">394</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00385">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::countEffect2()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5f2ba80691c04155eaad6417959e8d14"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::countEffect" ref="5f2ba80691c04155eaad6417959e8d14" args="(Player player, Position target, PieceMask pins) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::countEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask&nbsp;</td>
+          <td class="paramname"> <em>pins</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+利きの数を数える. 
+<p>
+targetが盤をはみ出してはいけない <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>pins</em>&nbsp;</td><td>この駒の利きは数えない </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00404">404</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="664759d7ef183473317d426f53bf5183"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::countKingEffect" ref="664759d7ef183473317d426f53bf5183" args="(Player P, PieceMask pieces) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::countKingEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask&nbsp;</td>
+          <td class="paramname"> <em>pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00413">413</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00424">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::countKingEffect()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6fca5993e0d17ac7b8461a4470a73e98"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::countKingEffect" ref="6fca5993e0d17ac7b8461a4470a73e98" args="(Player P, Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::countKingEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+玉の利きの有無とそれ以外の駒の利きを2まで数える 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>0 なにも利きなし, 1 玉の利きのみ, 2 それ以外の利きが1つ以上あり </dd></dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00424">424</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f57a49bec409515bb8223afd4ab005de"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::countKingEffect" ref="f57a49bec409515bb8223afd4ab005de" args="(Player P, Position target, PieceMask dont_use) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::countKingEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceMask&nbsp;</td>
+          <td class="paramname"> <em>dont_use</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00431">431</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0775c78cadfc78a3820896e1b0f00c47"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectPiece" ref="0775c78cadfc78a3820896e1b0f00c47" args="(Position p) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectPiece           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+利きがある時に1つだけpieceを返す． ない時はPieceEMPTY()を返す 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>攻撃側 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>p</em>&nbsp;</td><td>ターゲットの位置 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00445">445</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2366564f7ed3b94adaed09f594615e88"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectPiece" ref="2366564f7ed3b94adaed09f594615e88" args="(Player pl, Position pos) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectPiece           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>pl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00477">477</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="91f60ec40d4ea2528f57e9cbfe16884e"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::forEachEffectPtype" ref="91f60ec40d4ea2528f57e9cbfe16884e" args="(Position pos, Action &amp;action) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, Ptype Type, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::forEachEffectPtype           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P</em>&nbsp;</td><td>攻撃側 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>Type</em>&nbsp;</td><td>攻撃駒 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00487">487</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1057ba8dd412d0624044dc7c8ad5ffb8"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::forEachEffect" ref="1057ba8dd412d0624044dc7c8ad5ffb8" args="(Position pos, Action &amp;action) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::forEachEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+pos にある駒を取る move を生成して action の member を呼び出す. 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>action</em>&nbsp;</td><td>たとえば AlwaysMoveAction </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00504">504</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4807e975fea6027fcb02e042a2c57e19"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::forEachEffect" ref="4807e975fea6027fcb02e042a2c57e19" args="(Position pos, Action &amp;action, const PieceMask &amp;pin) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::forEachEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const PieceMask &amp;&nbsp;</td>
+          <td class="paramname"> <em>pin</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+pos にある駒を取る move を生成して action の member を呼び出す. 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>pin</em>&nbsp;</td><td>無視する駒 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>action</em>&nbsp;</td><td>たとえば AlwaysMoveAction </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00535">535</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4513c11745169fc8d3057883bf0765b5"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::forEachEffectNotBy" ref="4513c11745169fc8d3057883bf0765b5" args="(Position pos, Piece piece, Action &amp;action) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::forEachEffectNotBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+pos にある駒を取る move を生成して action の member を呼び出す 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>action</em>&nbsp;</td><td>たとえば AlwayMoveAction </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>piece</em>&nbsp;</td><td>これ以外の駒を使う </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00568">568</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="74ba61f6d240ac9e59c0c2835dc840f5"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::forSortedEffect" ref="74ba61f6d240ac9e59c0c2835dc840f5" args="(Position pos, Action &amp;action) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::forSortedEffect           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+速度重視ではなく，実装時間重視 pos にある駒を取る move を生成して action の member を呼び出す 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>action</em>&nbsp;</td><td>たとえば AlwayMoveAction </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00722">722</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="68c63a2683d6473f85701e96fd3846da"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectTo" ref="68c63a2683d6473f85701e96fd3846da" args="(Piece attackerPiece, Position targetPosition) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectTo           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>attackerPiece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>targetPosition</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+attackerPieceがtargetPositionに利きを持つかどうか. 
+<p>
+targetPositionは空白でも良い <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>attackerPiece</em>&nbsp;</td><td>攻撃駒 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>targetPosition</em>&nbsp;</td><td></td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00608">608</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e2ebabe8a67ea924042d10952f5ad7e8"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectBy" ref="e2ebabe8a67ea924042d10952f5ad7e8" args="(Position target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+対象とするマスにあるプレイヤーの利きがあるかどうか. 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>player</em>&nbsp;</td><td>攻撃側 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>対象のマス </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00620">620</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fb3b39d1558a608be32e6135bd04c98f"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectBy" ref="fb3b39d1558a608be32e6135bd04c98f" args="(Player P, Position target, Piece &amp;attackerPiece) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>attackerPiece</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00627">627</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1bd43cfecd0d2b9647a9ea1aba201f23"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasEffectBy" ref="1bd43cfecd0d2b9647a9ea1aba201f23" args="(Position target, Piece &amp;attackerPiece) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasEffectBy           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>attackerPiece</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 利きをつけている側のプレイヤ </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>- 利きをつけられた場所 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>attackerPiece</em>&nbsp;</td><td>- multiple attackの場合はPieceEMPTY() そうでないなら利きをつけている駒を返す </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00641">641</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96d0535df5623e84a6533ab007276ec2"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::lastMoveIsCheck" ref="96d0535df5623e84a6533ab007276ec2" args="(Move, Piece &amp;attack_piece) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::lastMoveIsCheck           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>attack_piece</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+一手前の手が王手かどうか 一つの駒による王手の場合はattckPieceにその駒を入れる 複数の駒による王手の場合はPieceEMPTY()を入れる 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 現在の手番(したがって, 前回のmoveはalt(P)) </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00686">686</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b402ae66dcdaca7f88961a8d1a31891d"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::getTurn" ref="b402ae66dcdaca7f88961a8d1a31891d" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::getTurn           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00691">691</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00092">osl::ntesuki::NtesukiSimulationSearcher::attackForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00143">osl::ntesuki::NtesukiSimulationSearcher::attackForProof()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00252">osl::ntesuki::NtesukiSimulationSearcher::defenseForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00304">osl::ntesuki::NtesukiSimulationSearcher::defenseForProof()</a>, <a class="el" href="numSimpleEffect_8tcc-source.html#l00297">osl::effect::NumSimpleEffect&lt; State &gt;::isAlmostValidMove()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00494">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackProof()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00424">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseDisproof()</a>, と <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00573">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseProof()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="00cad4d12d747c19dc0a48a8eeac7d51"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::getPieceAt" ref="00cad4d12d747c19dc0a48a8eeac7d51" args="(Position pos) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::getPieceAt           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00694">694</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8tcc-source.html#l00297">osl::effect::NumSimpleEffect&lt; State &gt;::isAlmostValidMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4e5784aee47447cf1a43dff999517039"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasPieceOnStand" ref="4e5784aee47447cf1a43dff999517039" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;Player P, Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasPieceOnStand           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00698">698</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8tcc-source.html#l00297">osl::effect::NumSimpleEffect&lt; State &gt;::isAlmostValidMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="66a4f801018ebbeaa7824d03c3c97a53"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::hasPieceOnStand" ref="66a4f801018ebbeaa7824d03c3c97a53" args="(Player pl, Ptype ptype) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::hasPieceOnStand           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>pl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00701">701</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9da75b09a2750be5f51613abd8c860cd"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::isValidMoveByRule" ref="9da75b09a2750be5f51613abd8c860cd" args="(Move move, bool showError) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::isValidMoveByRule           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>showError</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00285">285</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8tcc-source.html#l00297">osl::effect::NumSimpleEffect&lt; State &gt;::isAlmostValidMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8ae1b26f23027cb707ac3b1eaa06f769"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::isAlmostValidMove" ref="8ae1b26f23027cb707ac3b1eaa06f769" args="(Move move) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+<div class="memtemplate">
+template&lt;bool show_error&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::isAlmostValidMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+合法手かどうかを簡単に検査する．局面に依存するチェックのみ． ルール上指せない手である可能性がある場合は，isValidMove を用いる． 
+<p>
+Pをtemplate引数にできると少しは速くなりそう 局面に依存する検査でも，玉の素抜きや王手を防いでいるか， 千日手，打歩詰かどうかは検査しない． <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>showError(template)</em>&nbsp;</td><td>- falseを返す時には何か表示する. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>move</em>&nbsp;</td><td>- 手 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00297">297</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00694">osl::effect::NumSimpleEffect&lt; State &gt;::getPieceAt()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00691">osl::effect::NumSimpleEffect&lt; State &gt;::getTurn()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00350">osl::effect::NumSimpleEffect&lt; State &gt;::hasEffectByPiece()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00698">osl::effect::NumSimpleEffect&lt; State &gt;::hasPieceOnStand()</a>, <a class="el" href="piece_8h-source.html#l00222">osl::Piece::isEmpty()</a>, <a class="el" href="drop_8tcc-source.html#l00027">osl::move_generator::isPawnMaskSet()</a>, <a class="el" href="position_8h-source.html#l00074">osl::Position::isPieceStand()</a>, <a class="el" href="move_8h-source.html#l00122">osl::Move::isPromote()</a>, <a class="el" href="piece_8h-source.html#l00143">osl::Piece::isPromotedNotKingGold()</a>, <a class="el" href="move_8cc-source.html#l00011">osl::Move::isValid()</a>, <a class="el" href="numSimpleEffect_8tcc-source.html#l00285">osl::effect::NumSimpleEffect&lt; State &gt;::isValidMoveByRule()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, と <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="58f342c04fee1837fd7a637150f52180"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::isAlmostValidMove" ref="58f342c04fee1837fd7a637150f52180" args="(Move move, bool show_error=true) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::isAlmostValidMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>show_error</em> = <code>true</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a> の <a class="el" href="numSimpleEffect_8tcc-source.html#l00381">381</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="69ac2553fbb902b69fa02245e02e72c3"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::apply_move::ApplyDoUndoSimpleMove&lt; BLACK, NumSimpleEffect &gt;" ref="69ac2553fbb902b69fa02245e02e72c3" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class apply_move::ApplyDoUndoSimpleMove&lt; BLACK, <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00210">210</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a04c6811e756e9fa2f1bedb3d8a69cdc"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::apply_move::ApplyDoUndoCaptureMove&lt; BLACK, NumSimpleEffect &gt;" ref="a04c6811e756e9fa2f1bedb3d8a69cdc" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class apply_move::ApplyDoUndoCaptureMove&lt; BLACK, <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00211">211</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9fabcd9a4f474fb0cccaa6a2e833013b"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::apply_move::ApplyDoUndoDropMove&lt; BLACK, NumSimpleEffect &gt;" ref="9fabcd9a4f474fb0cccaa6a2e833013b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class apply_move::ApplyDoUndoDropMove&lt; BLACK, <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00212">212</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4bbac1cda2592c1f859da75c46ec4722"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::apply_move::ApplyDoUndoSimpleMove&lt; WHITE, NumSimpleEffect &gt;" ref="4bbac1cda2592c1f859da75c46ec4722" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class apply_move::ApplyDoUndoSimpleMove&lt; WHITE, <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00213">213</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="77644949c3397c1845913b11660c7dca"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::apply_move::ApplyDoUndoCaptureMove&lt; WHITE, NumSimpleEffect &gt;" ref="77644949c3397c1845913b11660c7dca" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class apply_move::ApplyDoUndoCaptureMove&lt; WHITE, <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00214">214</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="17e48026321277a9754006562cfcebb2"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::apply_move::ApplyDoUndoDropMove&lt; WHITE, NumSimpleEffect &gt;" ref="17e48026321277a9754006562cfcebb2" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class apply_move::ApplyDoUndoDropMove&lt; WHITE, <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a> &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00215">215</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9cbdb08067143f6d1f09b23df008678d"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::operator==" ref="9cbdb08067143f6d1f09b23df008678d" args="(const NumSimpleEffect &amp;st1, const NumSimpleEffect &amp;st2)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator==           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>st1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>st2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="2397a9e2726e618c4e3f454b4cff26ce"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::effects" ref="2397a9e2726e618c4e3f454b4cff26ce" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a>&lt;typename State::simple_state_t&gt; <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#2397a9e2726e618c4e3f454b4cff26ce">effects</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00204">204</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00252">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::getEffect()</a>, <a class="el" href="numSimpleEffect_8tcc-source.html#l00254">osl::effect::NumSimpleEffect&lt; State &gt;::isConsistent()</a>, と <a class="el" href="numSimpleEffect_8tcc-source.html#l00156">osl::effect::operator==()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f7318c63b1df91a564bbad93851a3fc6"></a><!-- doxytag: member="osl::effect::NumSimpleEffect::onBoardMask" ref="f7318c63b1df91a564bbad93851a3fc6" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray&lt;PieceMask,2&gt; <a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::effect::NumSimpleEffect</a>&lt; <a class="el" href="structState.html">State</a> &gt;::<a class="el" href="classosl_1_1effect_1_1NumSimpleEffect.html#f7318c63b1df91a564bbad93851a3fc6">onBoardMask</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h-source.html#l00205">205</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8h-source.html#l00370">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::effectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00487">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::forEachEffectPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00216">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::getOnBoardMask()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00360">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectByPtype()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00266">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectDir()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00296">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectLong()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00326">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectNotBy()</a>, <a class="el" href="numSimpleEffect_8h-source.html#l00445">osl::effect::NumSimpleEffect&lt; PawnMaskState &gt;::hasEffectPiece()</a>, と <a class="el" href="numSimpleEffect_8tcc-source.html#l00156">osl::effect::operator==()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="numSimpleEffect_8h-source.html">numSimpleEffect.h</a><li><a class="el" href="numSimpleEffect_8tcc-source.html">numSimpleEffect.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

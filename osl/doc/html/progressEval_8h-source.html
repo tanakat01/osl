@@ -1,0 +1,301 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>progressEval.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>progressEval.h</h1><a href="progressEval_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* progressEval.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef EVAL_PROGRESSEVAL_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define EVAL_PROGRESSEVAL_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="comment">// #define EXPERIMENTAL_EVAL</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="pin_8h.html">osl/effect_util/pin.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="pieceEval_8h.html">osl/eval/pieceEval.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="minorPieceBonus_8h.html">osl/eval/minorPieceBonus.h</a>"</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="preprocessor">#ifdef EXPERIMENTAL_EVAL</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span><span class="preprocessor">#  include "osl/eval/experimental/midgameEval.h"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#else</span>
+<a name="l00015"></a>00015 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="piecePairPieceEval_8h.html">osl/eval/ppair/piecePairPieceEval.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#endif</span>
+<a name="l00017"></a>00017 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="attackDefense_8h.html">osl/eval/endgame/attackDefense.h</a>"</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include "<a class="code" href="mobilityTable_8h.html">osl/eval/mobilityTable.h</a>"</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include "<a class="code" href="effect5x3_8h.html">osl/progress/effect5x3.h</a>"</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include "<a class="code" href="effect5x3d_8h.html">osl/progress/effect5x3d.h</a>"</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include "<a class="code" href="progress32_8h.html">osl/progress/progress32.h</a>"</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include "<a class="code" href="rookMobility_8h.html">osl/mobility/rookMobility.h</a>"</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include "<a class="code" href="bishopMobility_8h.html">osl/mobility/bishopMobility.h</a>"</span>
+<a name="l00024"></a>00024 <span class="preprocessor">#include "<a class="code" href="lanceMobility_8h.html">osl/mobility/lanceMobility.h</a>"</span>
+<a name="l00025"></a>00025 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00026"></a>00026 <span class="preprocessor">#include &lt;boost/static_assert.hpp&gt;</span>
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="keyword">namespace </span>osl
+<a name="l00029"></a>00029 {
+<a name="l00030"></a>00030   <span class="keyword">namespace </span>eval
+<a name="l00031"></a>00031   {
+<a name="l00032"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html">00032</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html">ProgressDebugInfo</a>
+<a name="l00033"></a>00033     {
+<a name="l00034"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#27872b08919a6f942bf5e1054e4f0833">00034</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#e22ea80a5b240370938b7bf3ed008148">eval</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#27872b08919a6f942bf5e1054e4f0833">opening</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#2c5bb633cc55321b15d8405ddaabe998">endgame</a>;
+<a name="l00035"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#1a70b66b28d72a8932b428c7c4c3b497">00035</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#f5b120353533106c38be373b0b83778c">progress</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#1a70b66b28d72a8932b428c7c4c3b497">progress_bonus</a>;
+<a name="l00036"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#f2d79e002a142cf1fb7e3b893db74832">00036</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#f2d79e002a142cf1fb7e3b893db74832">progress_independent_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#e579bee688850e8bfe2e7943c5e20dfa">progress_dependent_bonus</a>;
+<a name="l00037"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#b51c211d8b06a6e6fe4238c5122b1769">00037</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#b51c211d8b06a6e6fe4238c5122b1769">minor_piece_bonus</a>;
+<a name="l00038"></a>00038 
+<a name="l00039"></a>00039       <span class="comment">// break down of progress bonus</span>
+<a name="l00040"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#d5f4e97317f56cd7c86ee22373f4c82a">00040</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#aee7f6d45fd22f81a3f149c424a16195">black_danger</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#8e81c3f8ca8908b9143feb18452a6f82">black_defense</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#64e3048ba7420dfd8def1f0cf88551b1">white_danger</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#d5f4e97317f56cd7c86ee22373f4c82a">white_defense</a>;
+<a name="l00041"></a>00041       <span class="comment">// progress independent bonus</span>
+<a name="l00042"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#cc25b73424e1a9866950937ef713e6ad">00042</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#66fb128108327da83d45960f8fc22bde">mobility_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#cc25b73424e1a9866950937ef713e6ad">two_rook_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#12766e07d3848aa0470e14f1a84e72f4">knight_check_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#14868c173d1289166b2c5a9fbcb5357c">rook_rank_bonus</a>,
+<a name="l00043"></a>00043         <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#dd39f42d211db8402d3780e9515b9cee">enter_king_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#228cf705c017767ca525f0ede83eb869">middle_king_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#7e1f8a9abf052feedc01c6ae0bd65fb1">silver_penalty</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#646c2c5462d7aebbeb1a02a06914a3fd">gold_penalty</a>;
+<a name="l00044"></a>00044       <span class="comment">// progress dependent bonus</span>
+<a name="l00045"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#c7274402403593cdfd858b43f1ea8644">00045</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#a915f517f17b9009acab8603777286d6">king8_attack_bonus</a>, <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#c7274402403593cdfd858b43f1ea8644">pin_bonus</a>;
+<a name="l00046"></a>00046 
+<a name="l00047"></a><a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#21430d6b71f57f983c2c63f852d8ad3a">00047</a>       <a class="code" href="structosl_1_1eval_1_1MinorPieceDebugInfo.html">MinorPieceDebugInfo</a> <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html#21430d6b71f57f983c2c63f852d8ad3a">minor_piece_bonus_info</a>;
+<a name="l00048"></a>00048     };
+<a name="l00049"></a>00049 
+<a name="l00053"></a>00053     <span class="keyword">template</span> &lt;<span class="keyword">class</span> OpeningEval&gt;
+<a name="l00054"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">00054</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html" title="序盤と終盤の内分を使う評価関数.">ProgressEvalGeneral</a>
+<a name="l00055"></a>00055     {
+<a name="l00056"></a>00056     <span class="keyword">public</span>:
+<a name="l00057"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">00057</a>       <span class="keyword">typedef</span> OpeningEval <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">opening_eval_t</a>;
+<a name="l00058"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#edb3e3821ef90723606f7619d2289315">00058</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html" title="max(AttackKing, DefenseKing).">endgame::AttackDefense</a> <a class="code" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html" title="max(AttackKing, DefenseKing).">endgame_eval_t</a>;
+<a name="l00059"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#719486ff723a2b716d8b54cae7fc45a1">00059</a>       <span class="keyword">typedef</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度.">progress::Effect5x3</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度.">progress_t</a>;
+<a name="l00060"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#afa1de44645b28631bbc4f43914f9675">00060</a>       <span class="keyword">typedef</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html" title="玉の周囲5x3の領域の利きの数ら計算した自玉のまわりの利きの数。 5x3領域は盤面内になるように補正する．...">progress::Effect5x3d</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html" title="玉の周囲5x3の領域の利きの数ら計算した自玉のまわりの利きの数。 5x3領域は盤面内になるように補正する．...">defense_t</a>;
+<a name="l00061"></a>00061     <span class="keyword">private</span>:
+<a name="l00062"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#0a4d8a4d6a7f3ef5056dfbd7ce6ddf30">00062</a>       <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">opening_eval_t</a> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#0a4d8a4d6a7f3ef5056dfbd7ce6ddf30">opening_eval</a>;
+<a name="l00063"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#68a3af6f478610167fe678d8b86e81b7">00063</a>       <a class="code" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html" title="max(AttackKing, DefenseKing).">endgame_eval_t</a> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#68a3af6f478610167fe678d8b86e81b7">endgame_eval</a>;
+<a name="l00064"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">00064</a>       <a class="code" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度.">progress_t</a> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>;
+<a name="l00065"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">00065</a>       <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html" title="玉の周囲5x3の領域の利きの数ら計算した自玉のまわりの利きの数。 5x3領域は盤面内になるように補正する．...">defense_t</a> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a>;
+<a name="l00066"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">00066</a>       <a class="code" href="classosl_1_1eval_1_1MinorPieceBonus.html" title="歩切れなどの評価">MinorPieceBonus</a> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a>;
+<a name="l00067"></a>00067       <span class="comment">// Records pinned pieces of a player, not the opponent's</span>
+<a name="l00068"></a>00068       <span class="comment">// (owner of pieces == player)</span>
+<a name="l00069"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#56a9dfcb1464e8eaf518cacbf590288c">00069</a>       <span class="keyword">mutable</span> CArray&lt;PieceMask, 2&gt; <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#56a9dfcb1464e8eaf518cacbf590288c">pin_mask</a>;
+<a name="l00070"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7b02f9d64627b628026cdf1d625cc570">00070</a>       CArray2d&lt;int, 2, DR+1&gt; <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7b02f9d64627b628026cdf1d625cc570">can_check_pieces</a>;
+<a name="l00071"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">00071</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">progress_independent_bonus</a>;
+<a name="l00072"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">00072</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">progress_dependent_bonus</a>;
+<a name="l00073"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#06792c5e7faad703a1fab55a83c2d19d">00073</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#06792c5e7faad703a1fab55a83c2d19d">major_pieces</a>;
+<a name="l00074"></a>00074       <span class="keyword">enum</span>{
+<a name="l00075"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754">00075</a>         <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754">INVALID</a>=<a class="code" href="structosl_1_1eval_1_1EvalTraits_3_01BLACK_01_4.html#a538631fde3436cb232f759d9d224e9ee">EvalTraits&lt;BLACK&gt;::MAX_VALUE</a>+1,
+<a name="l00076"></a>00076           };
+<a name="l00077"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">00077</a>       <span class="keyword">mutable</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a>;
+<a name="l00078"></a>00078 
+<a name="l00079"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#dae0aa0a0dff80a8aa49c664d84c5f26">00079</a>       <span class="keyword">static</span> CArray&lt;int, PTYPEO_SIZE&gt; <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#dae0aa0a0dff80a8aa49c664d84c5f26">capture_values</a>;
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081       <span class="keyword">template</span>&lt;Player P, Ptype PTYPE, Direction Dir, Direction LongDir&gt;
+<a name="l00082"></a>00082       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#cfd265ff575d32d491ad9f8c89ecda53">initializeCheckPieceDir</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> &amp;<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keywordtype">int</span> count);
+<a name="l00083"></a>00083       <span class="keyword">template</span> &lt;Player P, Ptype PTYPE&gt;
+<a name="l00084"></a>00084       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8f8db64791041497ed0076bf6ce6baf4">initializeCheckPiece</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> &amp;<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00085"></a>00085       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1fcbc11addd4ae018d31307cd0dc4a8b">setUpInternal</a>();
+<a name="l00086"></a>00086     <span class="keyword">public</span>:
+<a name="l00087"></a>00087       <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#58683e2ccab6340081123eb2134f55b3">ProgressEvalGeneral</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00088"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#428637cb9f17a7bf3f156ec90a36023e">00088</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#428637cb9f17a7bf3f156ec90a36023e">changeTurn</a>() {}
+<a name="l00089"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#5bfd318c6451dc0f0e8291fed3f7a6b0">00089</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#5bfd318c6451dc0f0e8291fed3f7a6b0">initialized</a>() 
+<a name="l00090"></a>00090       { 
+<a name="l00091"></a>00091         <span class="keywordflow">return</span> opening_eval_t::initialized();
+<a name="l00092"></a>00092       } 
+<a name="l00093"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#639d3174e2f350146970da0a687dc7fa">00093</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a39a5dc6ff9126d984d86e22359c3e46">setUp</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00094"></a>00094       {
+<a name="l00095"></a>00095         <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1fcbc11addd4ae018d31307cd0dc4a8b">setUpInternal</a>();
+<a name="l00096"></a>00096         <span class="keywordflow">return</span> opening_eval_t::setUp(filename);
+<a name="l00097"></a>00097       }
+<a name="l00098"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a39a5dc6ff9126d984d86e22359c3e46">00098</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a39a5dc6ff9126d984d86e22359c3e46">setUp</a>()
+<a name="l00099"></a>00099       {
+<a name="l00100"></a>00100         <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1fcbc11addd4ae018d31307cd0dc4a8b">setUpInternal</a>();
+<a name="l00101"></a>00101         <span class="keywordflow">return</span> opening_eval_t::setUp();
+<a name="l00102"></a>00102       }
+<a name="l00103"></a>00103 
+<a name="l00105"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#bf96b361d157f5480048cdbfe905a274">00105</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#bf96b361d157f5480048cdbfe905a274" title="roundup は 2^n であること">ROUND_UP</a> = 64;
+<a name="l00107"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a4330aa87ed967152900dadd6ab5892b">00107</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a4330aa87ed967152900dadd6ab5892b" title="危険度ペナルティの16倍">attackDefenseBonusT16</a>(Progress16 black, Progress16 white,
+<a name="l00108"></a>00108                                        Progress16 black_defense,
+<a name="l00109"></a>00109                                        Progress16 white_defense) 
+<a name="l00110"></a>00110       {
+<a name="l00111"></a>00111         <span class="keywordflow">return</span> 
+<a name="l00112"></a>00112           (white.value() * 2 - white_defense.value()
+<a name="l00113"></a>00113            - black.value() * 2 + black_defense.value())
+<a name="l00114"></a>00114           * 3200 / 2;
+<a name="l00115"></a>00115       }
+<a name="l00116"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e582b15b4d93c27aa6d90aba4a32f93e">00116</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e582b15b4d93c27aa6d90aba4a32f93e">composeValue</a>(<span class="keywordtype">int</span> value_opening, <span class="keywordtype">int</span> value_endgame, 
+<a name="l00117"></a>00117                               Progress16 <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>,
+<a name="l00118"></a>00118                               Progress16 black,
+<a name="l00119"></a>00119                               Progress16 white,
+<a name="l00120"></a>00120                               Progress16 black_defense,
+<a name="l00121"></a>00121                               Progress16 white_defense,
+<a name="l00122"></a>00122                               <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a>,
+<a name="l00123"></a>00123                               <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">progress_independent_bonus</a>,
+<a name="l00124"></a>00124                               <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">progress_dependent_bonus</a>)
+<a name="l00125"></a>00125       {
+<a name="l00126"></a>00126         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>(((<a class="code" href="structosl_1_1eval_1_1PtypeEvalTraits_3_01BISHOP_01_4.html#a5682516ea72bd8dbf35542b53d39b859">PtypeEvalTraits&lt;BISHOP&gt;::val</a> * 2 + <a class="code" href="structosl_1_1eval_1_1PtypeEvalTraits_3_01PAWN_01_4.html#a7ade8d88c24dd2a8c32f8d9f69592c2b">PtypeEvalTraits&lt;PAWN&gt;::val</a>) %  16) == 0);
+<a name="l00127"></a>00127         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>((<a class="code" href="structosl_1_1eval_1_1PtypeEvalTraits_3_01PAWN_01_4.html#a7ade8d88c24dd2a8c32f8d9f69592c2b">PtypeEvalTraits&lt;PAWN&gt;::val</a> % 32) == 0);
+<a name="l00128"></a>00128         assert(progress16.isValid());
+<a name="l00129"></a>00129         assert(black.isValid());
+<a name="l00130"></a>00130         assert(white.isValid());
+<a name="l00131"></a>00131         assert(value_opening % 2 == 0);
+<a name="l00132"></a>00132         assert(value_endgame % 2 == 0);
+<a name="l00133"></a>00133         
+<a name="l00134"></a>00134         <span class="comment">/*</span>
+<a name="l00135"></a>00135 <span class="comment">          value_opening * (16 - progress16) + value_endgame * progress16</span>
+<a name="l00136"></a>00136 <span class="comment">          + bonus * (white_progress - black_progress) * prorgress16 / 16 */</span>
+<a name="l00137"></a>00137         <span class="keywordtype">int</span> result = value_opening*16 + 
+<a name="l00138"></a>00138           progress16.value() * (value_endgame-value_opening +
+<a name="l00139"></a>00139                                 (<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a4330aa87ed967152900dadd6ab5892b" title="危険度ペナルティの16倍">attackDefenseBonusT16</a>(black, white,
+<a name="l00140"></a>00140                                                        black_defense,
+<a name="l00141"></a>00141                                                        white_defense))
+<a name="l00142"></a>00142                                 / 16);
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144         result += progress_independent_bonus;
+<a name="l00145"></a>00145         result += minor_piece_bonus;
+<a name="l00146"></a>00146         result += progress_dependent_bonus;
+<a name="l00147"></a>00147         result &amp;= ~(<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#bf96b361d157f5480048cdbfe905a274" title="roundup は 2^n であること">ROUND_UP</a>-1);
+<a name="l00148"></a>00148         assert(result % 2 == 0);
+<a name="l00149"></a>00149         <span class="keywordflow">return</span> result;
+<a name="l00150"></a>00150       }
+<a name="l00151"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">00151</a>       <span class="keyword">const</span> Progress16 <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac3211cf27de3ab9fa6ea81bc720f532c" title="0-15 の値を返す">progress16</a>(); }
+<a name="l00152"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">00152</a>       <span class="keyword">const</span> Progress16 <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">progress16bonus</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const </span>{
+<a name="l00153"></a>00153         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress16bonus</a>(p);
+<a name="l00154"></a>00154       }
+<a name="l00155"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#322323dea70eb6e0c2d5b39ce949d472">00155</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#322323dea70eb6e0c2d5b39ce949d472">invalidateCache</a>(){ 
+<a name="l00156"></a>00156         <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a>=<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754">INVALID</a>;
+<a name="l00157"></a>00157       }
+<a name="l00158"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#aacea356b915751fc9550bddd5a527b1">00158</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#aacea356b915751fc9550bddd5a527b1">value</a>()<span class="keyword"> const</span>
+<a name="l00159"></a>00159 <span class="keyword">      </span>{
+<a name="l00160"></a>00160         <span class="keywordflow">if</span>(<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a>==<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754">INVALID</a>)
+<a name="l00161"></a>00161           <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a> = <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e582b15b4d93c27aa6d90aba4a32f93e">composeValue</a>(
+<a name="l00162"></a>00162             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f6cd8c362aef1022f56a6a620e40687b">openingValue</a>(), 
+<a name="l00163"></a>00163             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#68a3af6f478610167fe678d8b86e81b7">endgame_eval</a>.<a class="code" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html#1eae8ed445c88dad08923d052a8aa0bd">value</a>(), 
+<a name="l00164"></a>00164             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>(),
+<a name="l00165"></a>00165             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress16bonus</a>(<a class="code" href="namespaceosl.html">BLACK</a>),
+<a name="l00166"></a>00166             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress16bonus</a>(<a class="code" href="namespaceosl.html">WHITE</a>),
+<a name="l00167"></a>00167             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a59e18f0f107cf97e752e3effee76336d" title="0-15 の値を返す">progress16</a>(<a class="code" href="namespaceosl.html">BLACK</a>),
+<a name="l00168"></a>00168             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a59e18f0f107cf97e752e3effee76336d" title="0-15 の値を返す">progress16</a>(<a class="code" href="namespaceosl.html">WHITE</a>),
+<a name="l00169"></a>00169             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a>.<a class="code" href="classosl_1_1eval_1_1MinorPieceBonus.html#f84536f1270362be85583e44cfd07659">value</a>(
+<a name="l00170"></a>00170               <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>(),
+<a name="l00171"></a>00171               <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">progress16bonus</a>(<a class="code" href="namespaceosl.html">BLACK</a>),
+<a name="l00172"></a>00172               <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">progress16bonus</a>(<a class="code" href="namespaceosl.html">WHITE</a>)),
+<a name="l00173"></a>00173             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">progress_independent_bonus</a>,
+<a name="l00174"></a>00174             <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">progress_dependent_bonus</a>);
+<a name="l00175"></a>00175 
+<a name="l00176"></a>00176         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a>;
+<a name="l00177"></a>00177       }
+<a name="l00178"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1a8795979baa96432c6367743dafc324">00178</a>       <span class="keyword">const</span> Progress32 <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1a8795979baa96432c6367743dafc324">progress32</a>()<span class="keyword"> const </span>{ 
+<a name="l00179"></a>00179         <span class="keywordflow">return</span> Progress32(<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac3211cf27de3ab9fa6ea81bc720f532c" title="0-15 の値を返す">progress16</a>(<a class="code" href="namespaceosl.html">BLACK</a>).value()
+<a name="l00180"></a>00180                           + <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac3211cf27de3ab9fa6ea81bc720f532c" title="0-15 の値を返す">progress16</a>(<a class="code" href="namespaceosl.html">WHITE</a>).value()); 
+<a name="l00181"></a>00181       }
+<a name="l00182"></a>00182       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d4f2a23b9c03e2cb80f73d2e15e0d6e6">setValues</a>(<span class="keyword">const</span> SimpleState&amp;, Progress16 <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>,
+<a name="l00183"></a>00183                             <a class="code" href="classosl_1_1container_1_1PieceValues.html" title="駒番号-&amp;gt;intの配列.">container::PieceValues</a>&amp;);
+<a name="l00184"></a>00184       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d4f2a23b9c03e2cb80f73d2e15e0d6e6">setValues</a>(<span class="keyword">const</span> SimpleState&amp; s, <a class="code" href="classosl_1_1container_1_1PieceValues.html" title="駒番号-&amp;gt;intの配列.">container::PieceValues</a>&amp; o);
+<a name="l00185"></a>00185 
+<a name="l00186"></a>00186       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e1063614959ed239e7f2cb291d06ab6f">expect</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00187"></a>00187       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3870f07aa1dc40f6e21891abc2db76f4">update</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; new_state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00188"></a>00188       <span class="keyword">template</span> &lt;Player p&gt;
+<a name="l00189"></a>00189       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3cee28d51c6302e65e46fdca4007c895">calculateAttackBonusEach</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00190"></a>00190       <span class="keyword">template</span> &lt;Player Attack, Direction Dir&gt;
+<a name="l00191"></a>00191       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#91252de5fb3471e4fa74f56ca58fdc01">calculateAttackBonusOne</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00192"></a>00192       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#511108d1246674f286281db4d78ea7ca">calculateKnightCheck</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00193"></a>00193       <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00194"></a>00194       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#38b9935c39327f87457091322dcdfa32">calculateKnightCheckEach</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00195"></a>00195       <span class="keyword">template</span> &lt;Player p&gt;
+<a name="l00196"></a>00196       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f2f85ade3c8b71ce54ba99e152643465">calculateEnterKingBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span> ;
+<a name="l00197"></a>00197       <span class="keyword">template</span> &lt;Player p&gt;
+<a name="l00198"></a>00198       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3eb93ebc375b80853cb413a5d74cbe69">calculateMiddleKingBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00199"></a>00199       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#eafa6d7e5cf640484934a6a2e7c4f99b">calculateRookRankBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00200"></a>00200 
+<a name="l00201"></a>00201     <span class="keyword">public</span>:
+<a name="l00202"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#aa43121fe07d9f0ddc77e381fa5aa78b">00202</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#aa43121fe07d9f0ddc77e381fa5aa78b">infty</a>()
+<a name="l00203"></a>00203       {
+<a name="l00204"></a>00204         assert(<a class="code" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html#7a99e1449b9fe7682410dac2058454ee">endgame_eval_t::infty</a>() &lt;= opening_eval_t::infty());
+<a name="l00205"></a>00205         <span class="comment">// 序盤を使用</span>
+<a name="l00206"></a>00206         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e582b15b4d93c27aa6d90aba4a32f93e">composeValue</a>(opening_eval_t::infty(), 0, Progress16(0),
+<a name="l00207"></a>00207                             Progress16(0), Progress16(0), Progress16(0),
+<a name="l00208"></a>00208                             Progress16(0), 0, 0, 0);
+<a name="l00209"></a>00209       }
+<a name="l00210"></a>00210 
+<a name="l00211"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#90b173ab89a3ba4c2e1a995c993ad6e0">00211</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#90b173ab89a3ba4c2e1a995c993ad6e0">captureValue</a>(<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeO)
+<a name="l00212"></a>00212       {
+<a name="l00213"></a>00213         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#dae0aa0a0dff80a8aa49c664d84c5f26">capture_values</a>[<a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(ptypeO)];
+<a name="l00214"></a>00214       }
+<a name="l00215"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8a2b8e4a0e4b1cc9d088c91071d9ad25">00215</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8a2b8e4a0e4b1cc9d088c91071d9ad25">seeScale</a>()
+<a name="l00216"></a>00216       {
+<a name="l00217"></a>00217         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#90b173ab89a3ba4c2e1a995c993ad6e0">captureValue</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PAWN</a>))
+<a name="l00218"></a>00218           / <a class="code" href="classosl_1_1eval_1_1PieceEval.html#da87ae548208f8c65699117fe7bfea34" title="QuiescenceSearch の枝刈で使用">PieceEval::captureValue</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PAWN</a>));
+<a name="l00219"></a>00219       }
+<a name="l00220"></a>00220 
+<a name="l00221"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c3d0d9a01373aec3db87af6bc84b58b4">00221</a>       <span class="keyword">const</span> PieceMask <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c3d0d9a01373aec3db87af6bc84b58b4">pins</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player)<span class="keyword"> const </span>{ 
+<a name="l00222"></a>00222         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#56a9dfcb1464e8eaf518cacbf590288c">pin_mask</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(player)]; 
+<a name="l00223"></a>00223       }
+<a name="l00224"></a>00224       <span class="comment">// for debug</span>
+<a name="l00225"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a6e482e38ef5a154c81398c37bfcbcaa">00225</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a6e482e38ef5a154c81398c37bfcbcaa">minorPieceValue</a>()<span class="keyword"> const </span>{ 
+<a name="l00226"></a>00226         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a>.<a class="code" href="classosl_1_1eval_1_1MinorPieceBonus.html#f84536f1270362be85583e44cfd07659">value</a>(<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>(),
+<a name="l00227"></a>00227                                        <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">progress16bonus</a>(<a class="code" href="namespaceosl.html">BLACK</a>),
+<a name="l00228"></a>00228                                        <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">progress16bonus</a>(<a class="code" href="namespaceosl.html">WHITE</a>)); 
+<a name="l00229"></a>00229       }
+<a name="l00230"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f6cd8c362aef1022f56a6a620e40687b">00230</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f6cd8c362aef1022f56a6a620e40687b">openingValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#0a4d8a4d6a7f3ef5056dfbd7ce6ddf30">opening_eval</a>.value(); }
+<a name="l00231"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7ac40b3bf753cfd96e50ddf506e1c6d3">00231</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7ac40b3bf753cfd96e50ddf506e1c6d3">endgameValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#68a3af6f478610167fe678d8b86e81b7">endgame_eval</a>.<a class="code" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html#1eae8ed445c88dad08923d052a8aa0bd">value</a>(); }
+<a name="l00232"></a>00232       <a class="code" href="structosl_1_1eval_1_1ProgressDebugInfo.html">ProgressDebugInfo</a> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9d6a9c2b6f89b020a0f699553b0b293e">debugInfo</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00233"></a>00233 
+<a name="l00234"></a>00234       <span class="comment">// public for debugging purpose only</span>
+<a name="l00235"></a>00235       <span class="comment">// also updates pin_mask</span>
+<a name="l00236"></a>00236       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2e513179de356111a82cc74d9b70680b">calculatePinBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00237"></a>00237       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f592497c94814d65c28d5597bf52d232">calculateMobilityBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00238"></a>00238       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8239e673eede1b3f6649f99f589b1fa4">calculateAttackRooks</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00239"></a>00239       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#153df64f537d796642df022dd739629f">calculateAttackBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00240"></a>00240       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f337e4f15251520fbf5deed74515d20d">calculateSilverPenalty</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00241"></a>00241       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f86f96d59330ce391cc47a7f599ea369">calculateGoldPenalty</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) <span class="keyword">const</span>;
+<a name="l00242"></a>00242 
+<a name="l00243"></a><a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#07a6fc03f50ca8c86bc753717d310142">00243</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#07a6fc03f50ca8c86bc753717d310142">attackDefenseBonus</a>()<span class="keyword"> const</span>
+<a name="l00244"></a>00244 <span class="keyword">      </span>{
+<a name="l00245"></a>00245         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a>().value()
+<a name="l00246"></a>00246           * <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a4330aa87ed967152900dadd6ab5892b" title="危険度ペナルティの16倍">attackDefenseBonusT16</a>(<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress16bonus</a>(<a class="code" href="namespaceosl.html">BLACK</a>),
+<a name="l00247"></a>00247                                   <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress16bonus</a>(<a class="code" href="namespaceosl.html">WHITE</a>),
+<a name="l00248"></a>00248                                   <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a59e18f0f107cf97e752e3effee76336d" title="0-15 の値を返す">progress16</a>(<a class="code" href="namespaceosl.html">BLACK</a>),
+<a name="l00249"></a>00249                                   <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a>.<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a59e18f0f107cf97e752e3effee76336d" title="0-15 の値を返す">progress16</a>(<a class="code" href="namespaceosl.html">WHITE</a>))
+<a name="l00250"></a>00250           / 16;
+<a name="l00251"></a>00251       }
+<a name="l00252"></a>00252     };
+<a name="l00253"></a>00253 
+<a name="l00254"></a>00254 <span class="preprocessor">#ifdef EXPERIMENTAL_EVAL</span>
+<a name="l00255"></a>00255 <span class="preprocessor"></span>    <span class="keyword">typedef</span> experimental::MidgameEval <a class="code" href="namespaceosl_1_1eval.html">progress_eval_opening_t</a>;
+<a name="l00256"></a>00256 <span class="preprocessor">#else</span>
+<a name="l00257"></a><a class="code" href="namespaceosl_1_1eval.html">00257</a> <span class="preprocessor"></span>    <span class="keyword">typedef</span> PiecePairPieceEval <a class="code" href="namespaceosl_1_1eval.html">progress_eval_opening_t</a>;
+<a name="l00258"></a>00258 <span class="preprocessor">#endif</span>
+<a name="l00259"></a><a class="code" href="classosl_1_1eval_1_1ProgressEval.html">00259</a> <span class="preprocessor"></span>    <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ProgressEval.html">ProgressEval</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html" title="序盤と終盤の内分を使う評価関数.">ProgressEvalGeneral</a>&lt;progress_eval_opening_t&gt; 
+<a name="l00260"></a>00260     {
+<a name="l00261"></a>00261     <span class="keyword">public</span>:
+<a name="l00262"></a><a class="code" href="classosl_1_1eval_1_1ProgressEval.html#7030be0e9e8cea473ee4a42fbd0de61b">00262</a>       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1eval_1_1ProgressEval.html#7030be0e9e8cea473ee4a42fbd0de61b">ProgressEval</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) 
+<a name="l00263"></a>00263         : <a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html" title="序盤と終盤の内分を使う評価関数.">ProgressEvalGeneral</a>&lt;<a class="code" href="namespaceosl_1_1eval.html">progress_eval_opening_t</a>&gt;(state)
+<a name="l00264"></a>00264       {
+<a name="l00265"></a>00265       }
+<a name="l00266"></a>00266     };
+<a name="l00267"></a>00267   } <span class="comment">// namespace eval</span>
+<a name="l00268"></a>00268 } <span class="comment">// namespace osl</span>
+<a name="l00269"></a>00269 
+<a name="l00270"></a>00270 <span class="preprocessor">#endif </span><span class="comment">/* EVAL_PROGRESSEVAL_H */</span>
+<a name="l00271"></a>00271 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00272"></a>00272 <span class="comment">// ;;; mode:c++</span>
+<a name="l00273"></a>00273 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00274"></a>00274 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

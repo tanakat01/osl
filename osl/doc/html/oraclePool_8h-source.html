@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oraclePool.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oraclePool.h</h1><a href="oraclePool_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oraclePool.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _ORACLEPOOL_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _ORACLEPOOL_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="pieceStand_8h.html">osl/pieceStand.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>checkmate
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016     <span class="keyword">class </span>CheckHashRecord;
+<a name="l00017"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePool.html">00017</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1OraclePool.html">OraclePool</a>
+<a name="l00018"></a>00018     {
+<a name="l00019"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#a9cfc7566b8b5a8cad3c4170403da99a">00019</a>       <span class="keyword">class </span><a class="code" href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html" title="とりあえず8近傍で判定してみる.">Table</a>;
+<a name="l00020"></a>00020       boost::scoped_ptr&lt;Table&gt; <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#a9cfc7566b8b5a8cad3c4170403da99a">proof_oracles</a>;
+<a name="l00021"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#233f66a04eceef75d58440e815db82f0">00021</a>       boost::scoped_ptr&lt;Table&gt; <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#233f66a04eceef75d58440e815db82f0">disproof_oracles</a>;
+<a name="l00022"></a>00022     <span class="keyword">public</span>:
+<a name="l00023"></a>00023       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#c037f6d627ca1959c9e0c84bc4375096">OraclePool</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker);
+<a name="l00024"></a>00024       <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#9d1142bc73615d87921596e692c04db7">~OraclePool</a>();
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#0958546b1475dca46dd6895ecca8fc77">addProofOracle</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp;, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>*,
+<a name="l00027"></a>00027                           <span class="keywordtype">int</span> node_count);
+<a name="l00028"></a>00028       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#9cfe5b5574d6bac2902c3be2d584feff">addDisproofOracle</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp;, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>*,
+<a name="l00029"></a>00029                              <span class="keywordtype">int</span> node_count);
+<a name="l00030"></a>00030       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#1f1e13a9321634940a570e46c7adc7d3">findProofOracle</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp;, 
+<a name="l00031"></a>00031                                              <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> black_stand,
+<a name="l00032"></a>00032                                              <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span>&amp; oracle_age) <span class="keyword">const</span>;
+<a name="l00033"></a>00033       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#1277c13d7a49c0e75f1bcf81b5660508">findDisproofOracle</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp;, 
+<a name="l00034"></a>00034                                                 <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> black_stand,
+<a name="l00035"></a>00035                                                 <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span>&amp; oracle_age) <span class="keyword">const</span>;
+<a name="l00036"></a>00036       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#697203e30771ea974164877615e8c542">totalSize</a>() <span class="keyword">const</span>;
+<a name="l00037"></a>00037       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePool.html#261504160e8e5b41b7ddd4a81d439464">keySize</a>() <span class="keyword">const</span>;
+<a name="l00038"></a>00038     };
+<a name="l00039"></a>00039 
+<a name="l00040"></a>00040   } <span class="comment">// namespace checkmate</span>
+<a name="l00041"></a>00041 } <span class="comment">// namespace osl</span>
+<a name="l00042"></a>00042 
+<a name="l00043"></a>00043 <span class="preprocessor">#endif </span><span class="comment">/* _ORACLEPOOL_H */</span>
+<a name="l00044"></a>00044 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00045"></a>00045 <span class="comment">// ;;; mode:c++</span>
+<a name="l00046"></a>00046 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00047"></a>00047 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

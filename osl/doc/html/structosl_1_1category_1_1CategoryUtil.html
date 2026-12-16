@@ -1,0 +1,707 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::category::CategoryUtil&lt; Category &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1category.html">category</a>::<a class="el" href="structosl_1_1category_1_1CategoryUtil.html">CategoryUtil</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::category::CategoryUtil&lt; Category &gt;</h1><!-- doxytag: class="osl::category::CategoryUtil" --><!-- doxytag: inherits="osl::category::CategoryUtilBase" --><code>#include &lt;<a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::category::CategoryUtil&lt; Category &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1category_1_1CategoryUtil__inherit__graph.gif" border="0" usemap="#osl_1_1category_1_1CategoryUtil_3_01Category_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1category_1_1CategoryUtil_3_01Category_01_4__inherit__map">
+<area shape="rect" href="structosl_1_1category_1_1CategoryUtilBase.html" title="osl::category::CategoryUtilBase" alt="" coords="33,7,255,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::category::CategoryUtil&lt; Category &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1category_1_1CategoryUtil__coll__graph.gif" border="0" usemap="#osl_1_1category_1_1CategoryUtil_3_01Category_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1category_1_1CategoryUtil_3_01Category_01_4__coll__map">
+<area shape="rect" href="structosl_1_1category_1_1CategoryUtilBase.html" title="osl::category::CategoryUtilBase" alt="" coords="33,7,255,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1category_1_1CategoryUtil-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#68ab0a40ad0fd3c652b017dba7bba555">getIndexIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">指手 m が Category に含まれているかどうかと，含まれている場合の 表のインデックスを同時に調べる． 同時に調べるのは一部のカテゴリでの計算を効率化するため  <a href="#68ab0a40ad0fd3c652b017dba7bba555"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, int &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#d5b2c1b1da6188f4f09ed393c498a987">getProbIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">指手 m が Category に含まれているかどうかと，含まれている場合の 確率を同時に調べる． 同時に調べるのは一部のカテゴリでの計算を効率化するため  <a href="#d5b2c1b1da6188f4f09ed393c498a987"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#dd8735887ae883b1983e0f1e235e08ee">generate</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;out)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">カテゴリ Category に指手を生成させる  <a href="#dd8735887ae883b1983e0f1e235e08ee"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#4e53a418dcf27e78e70b5c7921637baa">doNotCompile</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#f317c1c942f5e1ba0eb3567d1f9a3c60">getIndexIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int, Int2Type&lt; FIXED &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#0fece48791be6e31423267b3b54e3a5a">getIndexIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue, Int2Type&lt; STANDARD_TABLE &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#213029fd1f57912fb6dcfba2378f663f">getIndexIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue, Int2Type&lt; TABLE &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#9fb39d0220251bc0a840d159de169c29">getIndexIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue, Int2Type&lt; SPECIAL &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, int &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#56d89a8f989cf29b58a445fc1c09a7f3">getProbIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue, Int2Type&lt; false &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, int &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#6f6db86c5d5f0e72b53f23ca2e8466c8">getProbIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> m, int pieceValue, Int2Type&lt; true &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#2388afc142a9c87637e54f9dc9cd5026">generate</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;out, Int2Type&lt; SPECIAL &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#5a3f37652c851ff9dc48c9cdf99d1482">generate</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;out, Int2Type&lt; TABLE &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#100f25d1b033d995a6bbf8931c716ed4">generate</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;out, Int2Type&lt; STANDARD_TABLE &gt;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1CategoryUtil.html#eb245729d6a08a3ad90b4bcbdb4f27b8">generate</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;out, Int2Type&lt; FIXED &gt;)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class Category&gt;<br>
+ struct osl::category::CategoryUtil&lt; Category &gt;</h3>
+
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00053">53</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="4e53a418dcf27e78e70b5c7921637baa"></a><!-- doxytag: member="osl::category::CategoryUtil::doNotCompile" ref="4e53a418dcf27e78e70b5c7921637baa" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::doNotCompile           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="categoryUtil_8h-source.html#l00080">osl::category::CategoryUtil&lt; Category &gt;::getIndexIf()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f317c1c942f5e1ba0eb3567d1f9a3c60"></a><!-- doxytag: member="osl::category::CategoryUtil::getIndexIf" ref="f317c1c942f5e1ba0eb3567d1f9a3c60" args="(const CategoryEnv &amp;env, Move m, int, Int2Type&lt; FIXED &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,size_t&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getIndexIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; FIXED &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="categoryUtil_8h-source.html#l00095">osl::category::CategoryUtil&lt; Category &gt;::getIndexIf()</a>, と <a class="el" href="categoryUtil_8h-source.html#l00102">osl::category::CategoryUtil&lt; Category &gt;::getProbIf()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0fece48791be6e31423267b3b54e3a5a"></a><!-- doxytag: member="osl::category::CategoryUtil::getIndexIf" ref="0fece48791be6e31423267b3b54e3a5a" args="(const CategoryEnv &amp;env, Move m, int pieceValue, Int2Type&lt; STANDARD_TABLE &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,size_t&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getIndexIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; STANDARD_TABLE &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00066">66</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="213029fd1f57912fb6dcfba2378f663f"></a><!-- doxytag: member="osl::category::CategoryUtil::getIndexIf" ref="213029fd1f57912fb6dcfba2378f663f" args="(const CategoryEnv &amp;env, Move m, int pieceValue, Int2Type&lt; TABLE &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,size_t&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getIndexIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; TABLE &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9fb39d0220251bc0a840d159de169c29"></a><!-- doxytag: member="osl::category::CategoryUtil::getIndexIf" ref="9fb39d0220251bc0a840d159de169c29" args="(const CategoryEnv &amp;env, Move m, int pieceValue, Int2Type&lt; SPECIAL &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,size_t&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getIndexIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; SPECIAL &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00080">80</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="structosl_1_1category_1_1CategoryUtil.html#4e53a418dcf27e78e70b5c7921637baa">osl::category::CategoryUtil&lt; Category &gt;::doNotCompile()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="68ab0a40ad0fd3c652b017dba7bba555"></a><!-- doxytag: member="osl::category::CategoryUtil::getIndexIf" ref="68ab0a40ad0fd3c652b017dba7bba555" args="(const CategoryEnv &amp;env, Move m, int pieceValue)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,size_t&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getIndexIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+指手 m が Category に含まれているかどうかと，含まれている場合の 表のインデックスを同時に調べる． 同時に調べるのは一部のカテゴリでの計算を効率化するため 
+<p>
+分類型カテゴリに使用可能 <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>pieceValue</em>&nbsp;</td><td>取り返し値 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="categoryUtil_8h-source.html#l00059">osl::category::CategoryUtil&lt; Category &gt;::getIndexIf()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="56d89a8f989cf29b58a445fc1c09a7f3"></a><!-- doxytag: member="osl::category::CategoryUtil::getProbIf" ref="56d89a8f989cf29b58a445fc1c09a7f3" args="(const CategoryEnv &amp;env, Move m, int pieceValue, Int2Type&lt; false &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,int&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getProbIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; false &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="categoryUtil_8h-source.html#l00059">osl::category::CategoryUtil&lt; Category &gt;::getIndexIf()</a>.</p>
+
+<p>参照元 <a class="el" href="categoryUtil_8h-source.html#l00127">osl::category::CategoryUtil&lt; Category &gt;::getProbIf()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f6db86c5d5f0e72b53f23ca2e8466c8"></a><!-- doxytag: member="osl::category::CategoryUtil::getProbIf" ref="6f6db86c5d5f0e72b53f23ca2e8466c8" args="(const CategoryEnv &amp;env, Move m, int pieceValue, Int2Type&lt; true &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,int&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getProbIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; true &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d5b2c1b1da6188f4f09ed393c498a987"></a><!-- doxytag: member="osl::category::CategoryUtil::getProbIf" ref="d5b2c1b1da6188f4f09ed393c498a987" args="(const CategoryEnv &amp;env, Move m, int pieceValue)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,int&gt; <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::getProbIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+指手 m が Category に含まれているかどうかと，含まれている場合の 確率を同時に調べる． 同時に調べるのは一部のカテゴリでの計算を効率化するため 
+<p>
+分類型カテゴリに使用可能 <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>pieceValue</em>&nbsp;</td><td>取り返し値 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00127">127</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="categoryUtil_8h-source.html#l00102">osl::category::CategoryUtil&lt; Category &gt;::getProbIf()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2388afc142a9c87637e54f9dc9cd5026"></a><!-- doxytag: member="osl::category::CategoryUtil::generate" ref="2388afc142a9c87637e54f9dc9cd5026" args="(const CategoryEnv &amp;env, MoveLogProbVector &amp;out, Int2Type&lt; SPECIAL &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; SPECIAL &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00135">135</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="moveLogProbVector_8cc-source.html#l00047">osl::container::MoveLogProbVector::sortByProbability()</a>.</p>
+
+<p>参照元 <a class="el" href="categoryUtil_8h-source.html#l00159">osl::category::CategoryUtil&lt; Category &gt;::generate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5a3f37652c851ff9dc48c9cdf99d1482"></a><!-- doxytag: member="osl::category::CategoryUtil::generate" ref="5a3f37652c851ff9dc48c9cdf99d1482" args="(const CategoryEnv &amp;env, MoveLogProbVector &amp;out, Int2Type&lt; TABLE &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; TABLE &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00141">141</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="moveLogProbVector_8cc-source.html#l00047">osl::container::MoveLogProbVector::sortByProbability()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="100f25d1b033d995a6bbf8931c716ed4"></a><!-- doxytag: member="osl::category::CategoryUtil::generate" ref="100f25d1b033d995a6bbf8931c716ed4" args="(const CategoryEnv &amp;env, MoveLogProbVector &amp;out, Int2Type&lt; STANDARD_TABLE &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; STANDARD_TABLE &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00185">185</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="moveEvaluation_8h-source.html#l00020">osl::category::MoveEvaluation::evalLight()</a>, <a class="el" href="categoryUtil_8h-source.html#l00030">osl::category::CategoryUtilBase::findSendOff()</a>, <a class="el" href="position8_8h-source.html#l00022">osl::container::Position8::isMember()</a>, <a class="el" href="categoryEnv_8h-source.html#l00031">osl::category::CategoryEnv::limit</a>, <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="moveLogProbVector_8h-source.html#l00018">osl::container::MoveLogProbVector::push_back()</a>, <a class="el" href="categoryUtil_8h-source.html#l00047">osl::category::CategoryUtilBase::SendOffBonus</a>, <a class="el" href="moveLogProbVector_8cc-source.html#l00047">osl::container::MoveLogProbVector::sortByProbability()</a>, と <a class="el" href="categoryEnv_8h-source.html#l00029">osl::category::CategoryEnv::state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eb245729d6a08a3ad90b4bcbdb4f27b8"></a><!-- doxytag: member="osl::category::CategoryUtil::generate" ref="eb245729d6a08a3ad90b4bcbdb4f27b8" args="(const CategoryEnv &amp;env, MoveLogProbVector &amp;out, Int2Type&lt; FIXED &gt;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Int2Type&lt; FIXED &gt;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00169">169</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="categoryEnv_8h-source.html#l00031">osl::category::CategoryEnv::limit</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, と <a class="el" href="moveLogProbVector_8h-source.html#l00018">osl::container::MoveLogProbVector::push_back()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dd8735887ae883b1983e0f1e235e08ee"></a><!-- doxytag: member="osl::category::CategoryUtil::generate" ref="dd8735887ae883b1983e0f1e235e08ee" args="(const CategoryEnv &amp;env, MoveLogProbVector &amp;out)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Category&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="structosl_1_1category_1_1CategoryUtil.html">osl::category::CategoryUtil</a>&lt; Category &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+カテゴリ Category に指手を生成させる 
+<p>
+生成型カテゴリに使用可能 
+<p> <a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a> の <a class="el" href="categoryUtil_8h-source.html#l00159">159</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="categoryUtil_8h-source.html#l00135">osl::category::CategoryUtil&lt; Category &gt;::generate()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="categoryUtil_8h-source.html">categoryUtil.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

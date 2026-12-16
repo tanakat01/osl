@@ -1,0 +1,1010 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchFramework.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchFramework.tcc</h1><a href="searchFramework_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _SEARCH_FRAMEWORK_TCC</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _SEARCH_FRAMEWORK_TCC</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="searchFramework_8h.html">osl/search/searchFramework.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="searchTable_8h.html">osl/search/searchTable.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="quiescenceSearch_8h.html">osl/search/quiescenceSearch.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="shouldPromoteCut_8h.html">osl/search/shouldPromoteCut.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="searchMoveVector_8h.html">osl/search/searchMoveVector.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="dominanceCheck_8h.html">osl/search/dominanceCheck.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="simpleHashTable_8h.html">osl/search/simpleHashTable.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="quiescenceWindow_8h.html">osl/search/quiescenceWindow.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="quiescenceWindow_8tcc.html">osl/search/quiescenceWindow.tcc</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="immediateCheckmate_8h.html">osl/checkmate/immediateCheckmate.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include "<a class="code" href="pawnDropCheckmate_8h.html">osl/move_classifier/pawnDropCheckmate.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include "<a class="code" href="moveAdaptor_8h.html">osl/move_classifier/moveAdaptor.h</a>"</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#include "<a class="code" href="categoryListUtil_8h.html">osl/category/categoryListUtil.h</a>"</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include "<a class="code" href="moveLogProbSet_8h.html">osl/container/moveLogProbSet.h</a>"</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include "<a class="code" href="moveLogProbVector_8h.html">osl/container/moveLogProbVector.h</a>"</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include "<a class="code" href="effectUtil_8h.html">osl/effect_util/effectUtil.h</a>"</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include "<a class="code" href="additionalEffect_8h.html">osl/effect_util/additionalEffect.h</a>"</span>
+<a name="l00024"></a>00024 
+<a name="l00025"></a>00025 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00026"></a>00026 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="parallelSearch_8h.html">osl/search/parallelSearch.h</a>"</span>
+<a name="l00027"></a>00027 <span class="preprocessor">#endif</span>
+<a name="l00028"></a>00028 <span class="preprocessor"></span><span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a><a class="code" href="searchFramework_8tcc.html#739a63081f659d7201ee53e64609f05e">00030</a> <span class="preprocessor">#define search_assert(x, m) assert((x) || abort(m))</span>
+<a name="l00031"></a>00031 <span class="preprocessor"></span>
+<a name="l00032"></a>00032 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00033"></a>00033 <span class="comment">/*      Constructors                                                         */</span>
+<a name="l00034"></a>00034 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00035"></a>00035 
+<a name="l00036"></a>00036 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00037"></a>00037 <a class="code" href="classosl_1_1search_1_1SearchFramework.html#df8b9899585cb04db6cb7b4a9dcf156b">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00038"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#df8b9899585cb04db6cb7b4a9dcf156b">00038</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#df8b9899585cb04db6cb7b4a9dcf156b">SearchFramework</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#351c5024a0c28f1dfb3e63f1eea93ad2">HashEffectState</a>&amp; s, <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; c, 
+<a name="l00039"></a>00039                 Table *t, Recorder&amp; r)
+<a name="l00040"></a>00040   : <a class="code" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド.">base_t</a>(r, t), <a class="code" href="classosl_1_1search_1_1SearchState.html" title="SearchFramework のうち，template parameter を含まない部分.">SearchState</a>(s, c), eval(s), node_count(0)
+<a name="l00041"></a>00041 {
+<a name="l00042"></a>00042 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00043"></a>00043 <span class="preprocessor"></span>  checkmate_holder.reset(<span class="keyword">new</span> <a class="code" href="classosl_1_1search_1_1CheckmateSearcherHolder.html" title="スレッドと DualCheckmateSearcher を対応づける.">CheckmateSearcherHolder&lt;checkmate_t&gt;</a>
+<a name="l00044"></a>00044                          (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b9ca00a9f824868224a8d9ca8603e4e8">checkmateSearcher</a>()));
+<a name="l00045"></a>00045 <span class="preprocessor">#endif</span>
+<a name="l00046"></a>00046 <span class="preprocessor"></span>}
+<a name="l00047"></a>00047 
+<a name="l00048"></a>00048 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00049"></a>00049 <a class="code" href="classosl_1_1search_1_1SearchFramework.html#df8b9899585cb04db6cb7b4a9dcf156b">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00050"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#01c41005f9b6e5313e21e7a1843b821f">00050</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#df8b9899585cb04db6cb7b4a9dcf156b">SearchFramework</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組.">SearchFramework</a>&amp; src)
+<a name="l00051"></a>00051   : <a class="code" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド.">base_t</a>(src), <a class="code" href="classosl_1_1search_1_1SearchState.html" title="SearchFramework のうち，template parameter を含まない部分.">SearchState</a>(src), <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>(src.<a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>), <a class="code" href="classosl_1_1search_1_1SearchFramework.html#2d5e0d0e94073355804636de5d2aa07c">pass_count</a>(src.<a class="code" href="classosl_1_1search_1_1SearchFramework.html#2d5e0d0e94073355804636de5d2aa07c">pass_count</a>),
+<a name="l00052"></a>00052     <a class="code" href="classosl_1_1search_1_1SearchFramework.html#6ce8e9ed11324ccbe886e83ecf6d4ac9">node_count</a>(0)
+<a name="l00053"></a>00053 {
+<a name="l00054"></a>00054 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00055"></a>00055 <span class="preprocessor"></span>  checkmate_holder = src.checkmate_holder;
+<a name="l00056"></a>00056 <span class="preprocessor">#endif</span>
+<a name="l00057"></a>00057 <span class="preprocessor"></span>}
+<a name="l00058"></a>00058   
+<a name="l00059"></a>00059 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00060"></a>00060 <a class="code" href="classosl_1_1search_1_1SearchFramework.html#52863b3665baff34afc6a0d529dd93ca">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00061"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#52863b3665baff34afc6a0d529dd93ca">00061</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#52863b3665baff34afc6a0d529dd93ca">~SearchFramework</a>()
+<a name="l00062"></a>00062 {
+<a name="l00063"></a>00063 }
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00066"></a>00066 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bb5c984198ccaeb20be3b45e08dcfda6">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00067"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#bb5c984198ccaeb20be3b45e08dcfda6">00067</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bb5c984198ccaeb20be3b45e08dcfda6">abort</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move)<span class="keyword"> const</span>
+<a name="l00068"></a>00068 <span class="keyword"></span>{
+<a name="l00069"></a>00069   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#57bb48f8cadebdfcab929071cba57635">SearchState::abort</a>(best_move);
+<a name="l00070"></a>00070 }
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00073"></a>00073 <span class="preprocessor"></span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00074"></a>00074 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組.">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00075"></a>00075 <a class="code" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組.">shareCheckmateHolder</a>(boost::shared_ptr&lt;holder_t&gt;&amp; share)
+<a name="l00076"></a>00076 {
+<a name="l00077"></a>00077   share = checkmate_holder;
+<a name="l00078"></a>00078 }
+<a name="l00079"></a>00079 <span class="preprocessor">#endif</span>
+<a name="l00080"></a>00080 <span class="preprocessor"></span>
+<a name="l00081"></a>00081 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00082"></a>00082 <span class="comment">/*      Methods                                                              */</span>
+<a name="l00083"></a>00083 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086 <span class="keyword">namespace </span>osl
+<a name="l00087"></a>00087 {
+<a name="l00088"></a>00088   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00089"></a>00089   {
+<a name="l00090"></a><a class="code" href="namespaceosl_1_1search_1_1framework.html">00090</a>     <span class="keyword">namespace </span>framework
+<a name="l00091"></a>00091     {
+<a name="l00097"></a>00097       <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Policy&gt;
+<a name="l00098"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">00098</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html" title="category 毎に手を生成し examineMoves を呼ぶためのhelper">CategoryHelper</a>
+<a name="l00099"></a>00099       {
+<a name="l00100"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#3e4cf88997ab5bb47e4284c0c2a213f3">00100</a>         <span class="keyword">const</span> Policy&amp; policy;
+<a name="l00101"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#52838be527d81c1d6f94ed63b1e94fcf">00101</a>         <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *best_move;
+<a name="l00102"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#a49914776a922db076294cddeeec581d">00102</a>         <span class="keywordtype">int</span> *max_val;
+<a name="l00103"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#8c2462565702efbac4a7ca824a126bf7">00103</a>         <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> *tried;
+<a name="l00104"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#2e597aeb09b86aee5f8bb08c8cd6317e">00104</a>         <a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html" title="category 毎に手を生成し examineMoves を呼ぶためのhelper">CategoryHelper</a>(<span class="keyword">const</span> Policy&amp; h, <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *b, <span class="keywordtype">int</span> *m,
+<a name="l00105"></a>00105                        <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> *t=0)
+<a name="l00106"></a>00106           : policy(h), best_move(b), max_val(m), tried(t)
+<a name="l00107"></a>00107         {
+<a name="l00108"></a>00108         }
+<a name="l00109"></a>00109         <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> isKingEscape&gt;
+<a name="l00110"></a><a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#7b304009994b05005204dac9fa0d839d">00110</a>         <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <span class="keywordtype">char</span> *category_name, <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)
+<a name="l00111"></a>00111         {
+<a name="l00112"></a>00112           assert(tried);
+<a name="l00113"></a>00113           <span class="keywordflow">return</span> (*policy.searcher).template examineMoves&lt;P,Policy,isKingEscape&gt;
+<a name="l00114"></a>00114             (category_name, moves, policy, *best_move, *max_val, *tried);
+<a name="l00115"></a>00115         }
+<a name="l00116"></a>00116       };
+<a name="l00117"></a>00117     } <span class="comment">// namespace framework</span>
+<a name="l00118"></a>00118   } <span class="comment">// namespace search</span>
+<a name="l00119"></a>00119 } <span class="comment">// namespace osl</span>
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00122"></a>00122 <span class="keyword">template</span> &lt;osl::Player P, <span class="keyword">class</span> Helper&gt;
+<a name="l00123"></a>00123 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#fa76c671998482375130e4bbbdf08bf9" title="move を指した後の評価値を求める">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00124"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#fa76c671998482375130e4bbbdf08bf9">00124</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#fa76c671998482375130e4bbbdf08bf9" title="move を指した後の評価値を求める">searchWithMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; search_move, Helper&amp; helper)
+<a name="l00125"></a>00125 {
+<a name="l00126"></a>00126   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move = search_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>();
+<a name="l00127"></a>00127   <span class="keyword">const</span> HashKey new_hash = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>().newHashWithMove(move);
+<a name="l00128"></a>00128   assert(P == move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>());
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130   <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00131"></a>00131     <a class="code" href="classosl_1_1search_1_1SearchFramework.html#2d5e0d0e94073355804636de5d2aa07c">pass_count</a>.<a class="code" href="classosl_1_1search_1_1PassCounter.html#c437d284c4898f64f9c627163a32eb82">inc</a>(P);
+<a name="l00132"></a>00132 
+<a name="l00133"></a>00133   <span class="comment">// 千日手確認</span>
+<a name="l00134"></a>00134   <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1search_1_1SearchFramework.html#2d5e0d0e94073355804636de5d2aa07c">pass_count</a>.<a class="code" href="classosl_1_1search_1_1PassCounter.html#f3cc6c880d4860c7f6019128adf96f12">loopByBothPass</a>())
+<a name="l00135"></a>00135   {
+<a name="l00136"></a>00136     <span class="keyword">const</span> <a class="code" href="classosl_1_1Sennichite.html">Sennichite</a> next_sennichite
+<a name="l00137"></a>00137       = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#a91390b0b5f80e91a49d0305361e5b571" title="このまま同形を繰り返したらどの結果になるかを返す">isAlmostSennichite</a>(new_hash);
+<a name="l00138"></a>00138     <span class="keywordflow">if</span> (next_sennichite.<a class="code" href="classosl_1_1Sennichite.html#a3e201b8cd96b3c10a487a40e228de190">isDraw</a>())
+<a name="l00139"></a>00139       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#c3094f82363fcd285af8d10580f24257">base_t::drawValue</a>();
+<a name="l00140"></a>00140     <span class="keywordflow">if</span> (next_sennichite.<a class="code" href="classosl_1_1Sennichite.html#ad7f24009e291c2a1f78b58f60e50f57c">hasWinner</a>())
+<a name="l00141"></a>00141       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#6de428af266f315aa9f372d38fdbe5e7" title="相手の王手千日手，打歩詰.">base_t::winByFoul</a>(next_sennichite.<a class="code" href="classosl_1_1Sennichite.html#abe50067af0ebf54fb71cd787b203618d">winner</a>());
+<a name="l00142"></a>00142     assert(next_sennichite.<a class="code" href="classosl_1_1Sennichite.html#a283750965e37477ca60cb9c84e97e4f4">isNormal</a>());
+<a name="l00143"></a>00143   }
+<a name="l00144"></a>00144 
+<a name="l00145"></a>00145   <span class="keywordflow">if</span> (! move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00146"></a>00146   {
+<a name="l00147"></a>00147     <span class="comment">// 優越関係確認</span>
+<a name="l00148"></a>00148     <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b">DominanceCheck::Result</a> has_dominance
+<a name="l00149"></a>00149       = <a class="code" href="structosl_1_1search_1_1DominanceCheck.html#7a9210428f26b6f9b2ab2d435c9150a6" title="駒損するループの検出.">DominanceCheck::detect</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#ad48be36b89f08246253935e43863a6f0">history</a>(), new_hash);
+<a name="l00150"></a>00150     <span class="keywordflow">if</span> (has_dominance == <a class="code" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317bfccc04080c8c33d7df46f8f1d6908a47">DominanceCheck::LOSE</a>)
+<a name="l00151"></a>00151       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#7083e6ddf88a5741a529fc9e2e4e1cb9" title="駒得するループ.">base_t::winByLoop</a>(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00152"></a>00152     <span class="keywordflow">if</span> (has_dominance == <a class="code" href="structosl_1_1search_1_1DominanceCheck.html#677e876736c0771c359ae989e214317b9b5c9ad706771cb020d07bf023658fcb">DominanceCheck::WIN</a>)
+<a name="l00153"></a>00153       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#7083e6ddf88a5741a529fc9e2e4e1cb9" title="駒得するループ.">base_t::winByLoop</a>(P);
+<a name="l00154"></a>00154     <span class="comment">// 連続王手駒捨て</span>
+<a name="l00155"></a>00155     <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>() == <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>)
+<a name="l00156"></a>00156     {
+<a name="l00157"></a>00157       <span class="keyword">const</span> <span class="keywordtype">int</span> sacrifice_count = <a class="code" href="classosl_1_1search_1_1SearchState.html#0de7227acf021dc50ea4afc4b8bb3760" title="王手の捨て駒の連続を2ループまで数える">countSacrificeCheck2</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>());
+<a name="l00158"></a>00158       <span class="keywordflow">if</span> (sacrifice_count == 2)
+<a name="l00159"></a>00159       {
+<a name="l00160"></a>00160         <span class="comment">// 3回目は指さない</span>
+<a name="l00161"></a>00161         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> to = move.<a class="code" href="classosl_1_1Move.html">to</a>();
+<a name="l00162"></a>00162         <span class="keywordtype">int</span> offence = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().countEffect(P, to) + (move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>() ? 1 : 0);
+<a name="l00163"></a>00163         <span class="keyword">const</span> <span class="keywordtype">int</span> deffense = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().hasEffectBy(<a class="code" href="namespaceosl.html">alt</a>(P), to); <span class="comment">// max1</span>
+<a name="l00164"></a>00164         <span class="keywordflow">if</span> (offence &lt;= deffense)
+<a name="l00165"></a>00165           offence += AdditionalEffect::count2(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), to, P);
+<a name="l00166"></a>00166         <span class="keywordflow">if</span> (offence &lt;= deffense)
+<a name="l00167"></a>00167         {
+<a name="l00168"></a>00168           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#7083e6ddf88a5741a529fc9e2e4e1cb9" title="駒得するループ.">base_t::winByLoop</a>(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00169"></a>00169         }
+<a name="l00170"></a>00170       }
+<a name="l00171"></a>00171     }
+<a name="l00172"></a>00172   }
+<a name="l00173"></a>00173 
+<a name="l00174"></a>00174   <span class="comment">// 探索</span>
+<a name="l00175"></a>00175   <span class="keywordtype">int</span> result;
+<a name="l00176"></a>00176   helper.setResultAddress(&amp;result);
+<a name="l00177"></a>00177   <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.addNodeCount();
+<a name="l00178"></a>00178 
+<a name="l00179"></a>00179   <span class="keyword">const</span> <span class="keywordtype">size_t</span> previous_node_count = <a class="code" href="classosl_1_1search_1_1SearchFramework.html#3461746f63392d703b4868c8fd4e4004">nodeCount</a>();
+<a name="l00180"></a>00180   ++<a class="code" href="classosl_1_1search_1_1SearchFramework.html#6ce8e9ed11324ccbe886e83ecf6d4ac9">node_count</a>;
+<a name="l00181"></a>00181   
+<a name="l00182"></a>00182   <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#11a57121d3826123d35fbd63b47e544f">eval_t</a> old_eval = <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>;
+<a name="l00183"></a>00183   doUndoMoveOrPass&lt;P,Helper&gt;(new_hash, move, &amp;search_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>, helper, <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>);
+<a name="l00184"></a>00184   <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a> = old_eval;
+<a name="l00185"></a>00185 
+<a name="l00186"></a>00186   <span class="keywordflow">if</span> (search_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>)
+<a name="l00187"></a>00187     search_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#773238093e2a5f77cdd6adc824c96448">addNodeCount</a>(<a class="code" href="classosl_1_1search_1_1SearchFramework.html#3461746f63392d703b4868c8fd4e4004">nodeCount</a>() - previous_node_count);
+<a name="l00188"></a>00188 
+<a name="l00189"></a>00189   <span class="keywordflow">if</span> (move.isPass())
+<a name="l00190"></a>00190     <a class="code" href="classosl_1_1search_1_1SearchFramework.html#2d5e0d0e94073355804636de5d2aa07c">pass_count</a>.<a class="code" href="classosl_1_1search_1_1PassCounter.html#255afd4ebed2cd78555043662c759c3d">dec</a>(P);
+<a name="l00191"></a>00191 
+<a name="l00192"></a>00192   <span class="comment">// 打歩詰確認</span>
+<a name="l00193"></a>00193   <span class="keywordflow">if</span> (<span class="comment">/*base_t::isWinValue(P, result) &amp;&amp; */</span>(! move.isPass())
+<a name="l00194"></a>00194       &amp;&amp; <a class="code" href="structosl_1_1move__classifier_1_1MoveAdaptor.html">move_classifier::MoveAdaptor</a>&lt;<a class="code" href="structosl_1_1move__classifier_1_1PawnDropCheckmate.html" title="打歩詰の判定.">move_classifier::PawnDropCheckmate&lt;P&gt;</a> &gt;
+<a name="l00195"></a>00195       ::isMember(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), move))
+<a name="l00196"></a>00196     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#6de428af266f315aa9f372d38fdbe5e7" title="相手の王手千日手，打歩詰.">base_t::winByFoul</a>(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00197"></a>00197 
+<a name="l00198"></a>00198   <span class="keywordflow">return</span> result;
+<a name="l00199"></a>00199 }
+<a name="l00200"></a>00200 
+<a name="l00201"></a>00201 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00202"></a>00202 <span class="keyword">template</span> &lt;osl::Player Turn, <span class="keyword">class</span> Policy, <span class="keywordtype">bool</span> isKingEscape&gt;
+<a name="l00203"></a>00203 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#f6196298a1eff212669e86e22020f27d" title="(private) moves を全部試して，結果を bestmove と max_value に代入する.">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00204"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#f6196298a1eff212669e86e22020f27d">00204</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#f6196298a1eff212669e86e22020f27d" title="(private) moves を全部試して，結果を bestmove と max_value に代入する.">examineMoves</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *category_name, <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, 
+<a name="l00205"></a>00205              <span class="keyword">const</span> Policy&amp; policy,
+<a name="l00206"></a>00206              <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; best_move, <span class="keywordtype">int</span>&amp; max_val, <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>&amp; triedMoves)
+<a name="l00207"></a>00207 {
+<a name="l00208"></a>00208   assert(Turn == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getTurn());
+<a name="l00209"></a>00209   <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.newCategory(category_name, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>());
+<a name="l00210"></a>00210   <span class="keywordtype">bool</span> try_next = <span class="keyword">true</span>;
+<a name="l00211"></a>00211   <span class="keywordflow">for</span> (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
+<a name="l00212"></a>00212   {
+<a name="l00213"></a>00213     <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *next_move = 0;
+<a name="l00214"></a>00214     <span class="keywordflow">if</span> ((! isKingEscape) &amp;&amp; (! p-&gt;getMove().isPass())
+<a name="l00215"></a>00215         &amp;&amp; ShouldPromoteCut::canIgnoreAndNotDrop&lt;Turn&gt;(p-&gt;getMove()))
+<a name="l00216"></a>00216       <span class="keywordflow">continue</span>;
+<a name="l00217"></a>00217     <span class="keywordflow">if</span> (! isKingEscape)
+<a name="l00218"></a>00218     {
+<a name="l00219"></a>00219       next_move = triedMoves.<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1c5e3be00603f974335ae116f194131f" title="未登録だったり，実現確率がより高かったら登録する">assignIfBetter</a>(*p, <a class="code" href="classosl_1_1search_1_1SearchState.html#d0d9aa61a9b3f01d3ba8f94eb3f5676c" title="再探索や，指手生成でより確率の高い手があったときに無視する範囲">ReSearchLimitMargin</a>);
+<a name="l00220"></a>00220     }
+<a name="l00221"></a>00221     <span class="keywordflow">else</span>
+<a name="l00222"></a>00222     {
+<a name="l00223"></a>00223       <span class="comment">// 王手から逃げる時は全部の手を試さないと勝敗を誤る</span>
+<a name="l00224"></a>00224       next_move = triedMoves.<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1c5e3be00603f974335ae116f194131f" title="未登録だったり，実現確率がより高かったら登録する">assignIfBetter</a>(*p, 0);
+<a name="l00225"></a>00225     }
+<a name="l00226"></a>00226     <span class="keywordflow">if</span> (! next_move)
+<a name="l00227"></a>00227       <span class="keywordflow">continue</span>;
+<a name="l00228"></a>00228     assert(next_move-&gt;<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>().<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>()
+<a name="l00229"></a>00229            || this-&gt;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().isValidMove(next_move-&gt;<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>()));
+<a name="l00230"></a>00230     <span class="keywordflow">if</span> (try_next)
+<a name="l00231"></a>00231     {
+<a name="l00232"></a>00232       try_next = (! policy.searchWithMove(*next_move, max_val, best_move));
+<a name="l00233"></a>00233       assert(try_next || (! <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">base_t::isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(Turn),max_val))
+<a name="l00234"></a>00234              || <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bb5c984198ccaeb20be3b45e08dcfda6">abort</a>(best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>()));
+<a name="l00235"></a>00235       <span class="comment">// cut する場合でも残りの指手を triedMoves に記録しないと次の</span>
+<a name="l00236"></a>00236       <span class="comment">// 訪問ではまるので return しない</span>
+<a name="l00237"></a>00237     }
+<a name="l00238"></a>00238   }
+<a name="l00239"></a>00239   <span class="keywordflow">return</span> try_next;
+<a name="l00240"></a>00240 }
+<a name="l00241"></a>00241 
+<a name="l00242"></a>00242 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00243"></a>00243 <span class="keyword">template</span> &lt;osl::Player Turn, <span class="keyword">class</span> Policy&gt;
+<a name="l00244"></a>00244 <span class="keyword">inline</span> 
+<a name="l00245"></a>00245 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#f6196298a1eff212669e86e22020f27d" title="(private) moves を全部試して，結果を bestmove と max_value に代入する.">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00246"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#3df8193d680c99ad64140b027601f47b">00246</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#f6196298a1eff212669e86e22020f27d" title="(private) moves を全部試して，結果を bestmove と max_value に代入する.">examineMoves</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *category_name, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, 
+<a name="l00247"></a>00247              <span class="keyword">const</span> Policy&amp; policy, <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; best_move, <span class="keywordtype">int</span>&amp; max_val)
+<a name="l00248"></a>00248 {
+<a name="l00249"></a>00249   assert(Turn == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getTurn());
+<a name="l00250"></a>00250   <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.newCategory(category_name, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>());
+<a name="l00251"></a>00251 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00252"></a>00252 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (moves.size() &gt; 1 &amp;&amp; <a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>.<a class="code" href="classosl_1_1search_1_1ParallelSearch.html#7d6bdf2ef153a4d44a367ba195839526">numCpus</a>() &gt; 1)
+<a name="l00253"></a>00253   {
+<a name="l00254"></a>00254     boost::shared_ptr&lt;SearchMoveVector&gt; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a>(moves));
+<a name="l00255"></a>00255     <span class="keywordflow">return</span> examineMovesPar&lt;Turn,Policy&gt;(shared,0,policy,best_move,max_val);
+<a name="l00256"></a>00256   }
+<a name="l00257"></a>00257 <span class="preprocessor">#endif</span>
+<a name="l00258"></a>00258 <span class="preprocessor"></span>  <span class="keywordflow">for</span> (SearchMoveVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
+<a name="l00259"></a>00259   {
+<a name="l00260"></a>00260     <span class="keywordflow">if</span> (! examineOneMove&lt;Turn,Policy&gt;(**p, policy, best_move, max_val))
+<a name="l00261"></a>00261     {
+<a name="l00262"></a>00262       assert(! <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">base_t::isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(Turn),max_val));
+<a name="l00263"></a>00263       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00264"></a>00264     }
+<a name="l00265"></a>00265   }
+<a name="l00266"></a>00266   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00267"></a>00267 }
+<a name="l00268"></a>00268 
+<a name="l00269"></a>00269 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00270"></a>00270 <span class="keyword">template</span> &lt;osl::Player Turn, <span class="keyword">class</span> Policy&gt;
+<a name="l00271"></a>00271 <span class="keyword">inline</span> 
+<a name="l00272"></a>00272 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#a74a936d6c10749939f54abf9d5a18ec">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00273"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#a74a936d6c10749939f54abf9d5a18ec">00273</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#a74a936d6c10749939f54abf9d5a18ec">examineOneMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; move, 
+<a name="l00274"></a>00274                <span class="keyword">const</span> Policy&amp; policy, <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; best_move, <span class="keywordtype">int</span>&amp; max_val)
+<a name="l00275"></a>00275 {
+<a name="l00276"></a>00276   assert(move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>().<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>() || this-&gt;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().isValidMove(move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>()));
+<a name="l00277"></a>00277   <span class="keywordflow">return</span> !policy.searchWithMove(move, max_val, best_move);
+<a name="l00278"></a>00278 }
+<a name="l00279"></a>00279 
+<a name="l00280"></a>00280 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00281"></a>00281 <span class="preprocessor"></span><span class="keyword">namespace </span>osl
+<a name="l00282"></a>00282 {
+<a name="l00283"></a>00283   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00284"></a>00284   {
+<a name="l00285"></a>00285     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities,<span class="keyword">typename</span> Policy,<span class="keyword">typename</span> Framework,osl::Player Turn&gt;
+<a name="l00286"></a>00286     <span class="keyword">class </span>ParHelper : <span class="keyword">public</span> <a class="code" href="classosl_1_1search_1_1JobContent.html">JobContent</a>
+<a name="l00287"></a>00287     {
+<a name="l00288"></a>00288       Framework f; <span class="comment">// copy of framework</span>
+<a name="l00289"></a>00289       <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="range-vs-nodes_8cc.html#7a23e4fb8837bf60037b151ed7880d5e">Framework::checkmate_t</a> <a class="code" href="range-vs-nodes_8cc.html#7a23e4fb8837bf60037b151ed7880d5e">checkmate_t</a>;
+<a name="l00290"></a>00290       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1search_1_1CheckmateSearcherHolder.html" title="スレッドと DualCheckmateSearcher を対応づける.">CheckmateSearcherHolder&lt;checkmate_t&gt;</a> holder_t;
+<a name="l00291"></a>00291       holder_t *checkmate_holder;
+<a name="l00292"></a>00292       boost::shared_ptr&lt;SearchMoveVector&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00293"></a>00293       <span class="keywordtype">int</span> index;
+<a name="l00294"></a>00294       Policy policy;
+<a name="l00295"></a>00295       <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> best_move;
+<a name="l00296"></a>00296       <span class="keywordtype">int</span> max_val;
+<a name="l00297"></a>00297       <span class="keywordtype">bool</span> result;
+<a name="l00298"></a>00298     <span class="keyword">public</span>:
+<a name="l00299"></a>00299       ParHelper(<span class="keywordtype">int</span> priority,Framework <span class="keyword">const</span>&amp; f1, holder_t *holder,
+<a name="l00300"></a>00300                 boost::shared_ptr&lt;osl::search::SearchMoveVector&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>,
+<a name="l00301"></a>00301                 <span class="keywordtype">int</span> index,
+<a name="l00302"></a>00302                 Policy policy1,<span class="keywordtype">int</span> max_val)
+<a name="l00303"></a>00303         : <a class="code" href="classosl_1_1search_1_1JobContent.html">JobContent</a>(priority),f(f1),checkmate_holder(holder),
+<a name="l00304"></a>00304           moves(moves),index(index),policy(policy1),max_val(max_val),result(true) {
+<a name="l00305"></a>00305         policy.setSearcher(&amp;f);
+<a name="l00306"></a>00306       }
+<a name="l00307"></a>00307       <span class="keywordtype">void</span> setIndex(<span class="keywordtype">int</span> newIndex) { index=newIndex;}
+<a name="l00308"></a>00308       <span class="keywordtype">void</span> operator()(<span class="keywordtype">void</span>) {
+<a name="l00309"></a>00309         <a class="code" href="range-vs-nodes_8cc.html#7a23e4fb8837bf60037b151ed7880d5e">checkmate_t</a> *my_checkmate = checkmate_holder-&gt;clone(getWorker());
+<a name="l00310"></a>00310         f.setCheckmateSearcher(my_checkmate, getWorker());
+<a name="l00311"></a>00311         result=f.template examineMovesPar&lt;Turn,Policy&gt;(moves,index,policy,best_move,max_val);
+<a name="l00312"></a>00312         assert(result || best_move.validMove());
+<a name="l00313"></a>00313         setFinished(<span class="keyword">true</span>);
+<a name="l00314"></a>00314       }
+<a name="l00315"></a>00315       <span class="keywordtype">bool</span> getResult()<span class="keyword"> const</span>{ 
+<a name="l00316"></a>00316         assert(isFinished());
+<a name="l00317"></a>00317         <span class="keywordflow">return</span> result; 
+<a name="l00318"></a>00318       }
+<a name="l00319"></a>00319       <span class="keyword">const</span> SearchMove getBestMove()<span class="keyword"> const</span>{
+<a name="l00320"></a>00320         assert(isFinished());
+<a name="l00321"></a>00321         <span class="keywordflow">return</span> best_move;
+<a name="l00322"></a>00322       }
+<a name="l00323"></a>00323       <span class="keywordtype">int</span> getMaxVal()<span class="keyword"> const</span>{
+<a name="l00324"></a>00324         <span class="keywordflow">return</span> max_val;
+<a name="l00325"></a>00325       }
+<a name="l00326"></a>00326       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#3461746f63392d703b4868c8fd4e4004">nodeCount</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> f.nodeCount(); }
+<a name="l00327"></a>00327     };
+<a name="l00328"></a>00328   }
+<a name="l00329"></a>00329 }
+<a name="l00330"></a>00330 
+<a name="l00331"></a>00331 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00332"></a>00332 <span class="keyword">template</span> &lt;osl::Player Turn, <span class="keyword">class</span> Policy&gt;
+<a name="l00333"></a>00333 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組.">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00334"></a>00334 <a class="code" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組.">examineMovesPar</a>(boost::shared_ptr&lt;SearchMoveVector&gt; moves, <span class="keywordtype">size_t</span> index,
+<a name="l00335"></a>00335              <span class="keyword">const</span> Policy&amp; policy, SearchMove&amp; best_move, <span class="keywordtype">int</span>&amp; max_val)
+<a name="l00336"></a>00336 {
+<a name="l00337"></a>00337   <span class="keywordflow">if</span> (moves-&gt;size()-index==0)
+<a name="l00338"></a>00338     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00339"></a>00339   <span class="keywordflow">if</span> (moves-&gt;size()-index==1) {
+<a name="l00340"></a>00340     <span class="keyword">const</span> <span class="keywordtype">bool</span> try_next
+<a name="l00341"></a>00341       =examineOneMove&lt;Turn,Policy&gt;(*((*moves)[index]),policy,best_move,max_val);
+<a name="l00342"></a>00342     assert (try_next || best_move.validMove());
+<a name="l00343"></a>00343     <span class="keywordflow">return</span> try_next;
+<a name="l00344"></a>00344   }
+<a name="l00345"></a>00345   <span class="keyword">typedef</span> <span class="keyword">typename</span> Policy::searcher_t framework_t;
+<a name="l00346"></a>00346   <span class="keyword">typedef</span> ParHelper&lt;Eval,MoveGenerator,Table,Recorder,Probabilities,Policy,framework_t,Turn&gt; helper_t;
+<a name="l00347"></a>00347   <span class="keyword">const</span> <span class="keywordtype">int</span> priority=<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>()*100+index;
+<a name="l00348"></a>00348 
+<a name="l00349"></a>00349   boost::shared_ptr&lt;helper_t&gt; 
+<a name="l00350"></a>00350     helper(<span class="keyword">new</span> helper_t(priority,dynamic_cast&lt;framework_t const&amp;&gt;(*<span class="keyword">this</span>),checkmate_holder.get(), moves,index+1,policy,max_val));
+<a name="l00351"></a>00351   Job job(helper);
+<a name="l00352"></a>00352   Worker *worker=<a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>.<a class="code" href="classosl_1_1search_1_1ParallelSearch.html#dfc58131fac06416613d9133ab7cb003" title="現在のスレッドに相当するWorkerを返す． 対応するものがない場合は，新たにallocateする．...">getWorker</a>();
+<a name="l00353"></a>00353   worker-&gt;checkStop();
+<a name="l00354"></a>00354   {
+<a name="l00355"></a>00355     Job current = worker-&gt;getCurrentJob();
+<a name="l00356"></a>00356     current.addChildJob(helper);
+<a name="l00357"></a>00357   }
+<a name="l00358"></a>00358   <span class="keywordflow">while</span> (moves-&gt;size()-index&gt;1) {
+<a name="l00359"></a>00359     <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#21c94f9fc1e36d59a7851efa0ae89306">testTimeOut</a>();
+<a name="l00360"></a>00360     worker-&gt;push_back(job);
+<a name="l00361"></a>00361     <span class="keywordtype">bool</span> ret=<span class="keyword">false</span>;
+<a name="l00362"></a>00362     <span class="keywordflow">try</span> {
+<a name="l00363"></a>00363       ret=examineOneMove&lt;Turn,Policy&gt;(*((*moves)[index]),policy,best_move,max_val);
+<a name="l00364"></a>00364     }
+<a name="l00365"></a>00365     <span class="keywordflow">catch</span> (StopNow&amp; e){
+<a name="l00366"></a>00366       <span class="keywordflow">if</span> (!worker-&gt;pop_back_job()) { <span class="comment">// stolen</span>
+<a name="l00367"></a>00367         job.stopNow();
+<a name="l00368"></a>00368       }
+<a name="l00369"></a>00369       <span class="keywordflow">throw</span> e;
+<a name="l00370"></a>00370     }
+<a name="l00371"></a>00371     <span class="keywordflow">if</span> (!ret) {
+<a name="l00372"></a>00372       assert(best_move.validMove());
+<a name="l00373"></a>00373       <span class="keywordflow">if</span> (!worker-&gt;pop_back_job()) { <span class="comment">// stolen</span>
+<a name="l00374"></a>00374         <span class="keywordflow">if</span> (helper-&gt;isFinished()) {
+<a name="l00375"></a>00375           <span class="keyword">const</span> <span class="keywordtype">int</span> new_max_val=helper-&gt;getMaxVal();
+<a name="l00376"></a>00376 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00377"></a>00377 <span class="preprocessor"></span>          <span class="keyword">const</span> <span class="keywordtype">bool</span> has_result=helper-&gt;getResult();
+<a name="l00378"></a>00378 <span class="preprocessor">#endif</span>
+<a name="l00379"></a>00379 <span class="preprocessor"></span>          <span class="keywordflow">if</span> (<a class="code" href="namespaceosl_1_1eval.html#a881e3c8d5ff4c3659313db9ac82b2a81">eval::betterThan</a>(Turn, new_max_val, max_val)) {
+<a name="l00380"></a>00380             assert(!has_result);
+<a name="l00381"></a>00381             assert(helper-&gt;getBestMove().validMove());
+<a name="l00382"></a>00382             best_move= helper-&gt;getBestMove();
+<a name="l00383"></a>00383             max_val= new_max_val;
+<a name="l00384"></a>00384           }
+<a name="l00385"></a>00385         }
+<a name="l00386"></a>00386         <a class="code" href="classosl_1_1search_1_1SearchFramework.html#6ce8e9ed11324ccbe886e83ecf6d4ac9">node_count</a> += helper-&gt;nodeCount();
+<a name="l00387"></a>00387         job.stopNow();
+<a name="l00388"></a>00388       }
+<a name="l00389"></a>00389       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00390"></a>00390     }
+<a name="l00391"></a>00391     index++;
+<a name="l00392"></a>00392     <span class="keywordflow">if</span> (worker-&gt;pop_back_job()) { <span class="comment">// not stolen</span>
+<a name="l00393"></a>00393       <a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>.<a class="code" href="classosl_1_1search_1_1ParallelSearch.html#b4b9e2adff73305fab2503a8a48f81f7">checkStop</a>();
+<a name="l00394"></a>00394       helper-&gt;setIndex(index+1);
+<a name="l00395"></a>00395       helper-&gt;setFinished(<span class="keyword">false</span>);
+<a name="l00396"></a>00396       <span class="comment">// indexが変わるのでpriorityではいけない．</span>
+<a name="l00397"></a>00397       helper-&gt;setPriority(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>()*100+index);
+<a name="l00398"></a>00398     }
+<a name="l00399"></a>00399     <span class="keywordflow">else</span>{ <span class="comment">// wait for the result</span>
+<a name="l00400"></a>00400 <span class="preprocessor">#ifdef ONE_THREAD_PER_PROC</span>
+<a name="l00401"></a>00401 <span class="preprocessor"></span>      {
+<a name="l00402"></a>00402         DecActiveHelper dec_lock(<a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>);
+<a name="l00403"></a>00403         <span class="keywordflow">while</span> (!helper-&gt;isFinished()) {
+<a name="l00404"></a>00404           <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#21c94f9fc1e36d59a7851efa0ae89306">testTimeOut</a>();
+<a name="l00405"></a>00405           Job another_job;
+<a name="l00406"></a>00406           <span class="keywordflow">try</span>
+<a name="l00407"></a>00407           {
+<a name="l00408"></a>00408             another_job=<a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>.<a class="code" href="classosl_1_1search_1_1ParallelSearch.html#8d184a061f6199015505359fcf29580d">getJobNonBlock</a>(worker);
+<a name="l00409"></a>00409           }
+<a name="l00410"></a>00410           <span class="keywordflow">catch</span> (StopNow&amp;)
+<a name="l00411"></a>00411           {
+<a name="l00412"></a>00412             helper-&gt;stopNow();
+<a name="l00413"></a>00413             <span class="keywordflow">throw</span>;
+<a name="l00414"></a>00414           }
+<a name="l00415"></a>00415           <span class="keywordflow">if</span> (! another_job.isNull()) {
+<a name="l00416"></a>00416             <span class="keywordflow">try</span>{
+<a name="l00417"></a>00417               SetCurrentJobLock lk(*worker,another_job);
+<a name="l00418"></a>00418               IncActiveHelper inc_lock(<a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>);
+<a name="l00419"></a>00419               another_job();
+<a name="l00420"></a>00420             }
+<a name="l00421"></a>00421             <span class="keywordflow">catch</span> (StopNow&amp; e) {
+<a name="l00422"></a>00422               std::cerr &lt;&lt; <span class="stringliteral">"catch StopNow "</span>
+<a name="l00423"></a>00423                         &lt;&lt; &amp;another_job &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00424"></a>00424             }
+<a name="l00425"></a>00425           }
+<a name="l00426"></a>00426           <span class="keywordflow">else</span> {
+<a name="l00427"></a>00427             boost::thread::yield();
+<a name="l00428"></a>00428           }
+<a name="l00429"></a>00429         }
+<a name="l00430"></a>00430       }
+<a name="l00431"></a>00431 <span class="preprocessor">#else</span>
+<a name="l00432"></a>00432 <span class="preprocessor"></span>      helper-&gt;waitResult();
+<a name="l00433"></a>00433 <span class="preprocessor">#endif</span>
+<a name="l00434"></a>00434 <span class="preprocessor"></span>      <a class="code" href="classosl_1_1search_1_1SearchFramework.html#6ce8e9ed11324ccbe886e83ecf6d4ac9">node_count</a> += helper-&gt;nodeCount();
+<a name="l00435"></a>00435       assert(helper-&gt;isFinished());
+<a name="l00436"></a>00436       <span class="keyword">const</span> <span class="keywordtype">int</span> new_max_val=helper-&gt;getMaxVal();
+<a name="l00437"></a>00437       <span class="keyword">const</span> <span class="keywordtype">bool</span> has_result=helper-&gt;getResult();
+<a name="l00438"></a>00438       <span class="keywordflow">if</span> (<a class="code" href="namespaceosl_1_1eval.html#a881e3c8d5ff4c3659313db9ac82b2a81">EvalTraits&lt;Turn&gt;::betterThan</a>(new_max_val, max_val) || !has_result) {
+<a name="l00439"></a>00439         best_move= helper-&gt;getBestMove();
+<a name="l00440"></a>00440         assert(best_move.validMove());
+<a name="l00441"></a>00441         max_val= new_max_val;
+<a name="l00442"></a>00442       }
+<a name="l00443"></a>00443       <span class="keywordflow">return</span> has_result;
+<a name="l00444"></a>00444     }
+<a name="l00445"></a>00445   }
+<a name="l00446"></a>00446   <span class="keywordtype">bool</span> ret=examineOneMove&lt;Turn,Policy&gt;(*((*moves)[index]),policy,best_move,max_val);
+<a name="l00447"></a>00447   assert(ret || best_move.validMove());
+<a name="l00448"></a>00448   <span class="keywordflow">return</span> ret;
+<a name="l00449"></a>00449 }
+<a name="l00450"></a>00450 <span class="preprocessor">#endif</span>
+<a name="l00451"></a>00451 <span class="preprocessor"></span>
+<a name="l00452"></a>00452 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00453"></a>00453 <span class="keyword">template</span> &lt;osl::Player P, <span class="keyword">class</span> Policy&gt;
+<a name="l00454"></a>00454 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#35438b57a67530eedf75642f674dd90f" title="(private)指手を作って評価する">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00455"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#35438b57a67530eedf75642f674dd90f">00455</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#35438b57a67530eedf75642f674dd90f" title="(private)指手を作って評価する">searchAllMoves</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *&amp; record_memorize,
+<a name="l00456"></a>00456                <span class="keyword">const</span> Policy&amp; policy, <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; best_move)
+<a name="l00457"></a>00457 {
+<a name="l00458"></a>00458 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00459"></a>00459 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1SearchState.html#a45fdb5cd013111eca1e004a00fa3b2f" title="debug 用途">checkPointSearchAllMoves</a>();
+<a name="l00460"></a>00460 <span class="preprocessor">#endif</span>
+<a name="l00461"></a>00461 <span class="preprocessor"></span>  assert(P == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getTurn());
+<a name="l00462"></a>00462   <a class="code" href="searchFramework_8tcc.html#739a63081f659d7201ee53e64609f05e">search_assert</a>(policy.window().isConsistent(P), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00463"></a>00463 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00464"></a>00464 <span class="preprocessor"></span>  <span class="keyword">const</span> <span class="keywordtype">int</span> MaxLimit = 4096;
+<a name="l00465"></a>00465 <span class="preprocessor">#endif</span>
+<a name="l00466"></a>00466 <span class="preprocessor"></span>  assert(<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>() &lt; MaxLimit);
+<a name="l00467"></a>00467   assert(<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>() &gt;= 0);
+<a name="l00468"></a>00468 
+<a name="l00469"></a>00469   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchFramework.html#2d5e0d0e94073355804636de5d2aa07c">pass_count</a>.<a class="code" href="classosl_1_1search_1_1PassCounter.html#f3cc6c880d4860c7f6019128adf96f12">loopByBothPass</a>())
+<a name="l00470"></a>00470     <span class="keywordflow">return</span> quiescenceValue&lt;P,Policy&gt;(policy);
+<a name="l00471"></a>00471 
+<a name="l00472"></a>00472   <span class="keywordtype">int</span> max_val=<a class="code" href="classosl_1_1search_1_1FixedEval.html#be662391a13731791759552713cb2e39" title="探索windowの下限 (負けでも更新される値)">base_t::minusInfty</a>(P);
+<a name="l00473"></a>00473   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> Opponent = PlayerTraits&lt;P&gt;::opponent;
+<a name="l00474"></a>00474   <span class="comment">// 自分の番で相手の王に利きがある =&gt; 直前の相手の手が非合法手 =&gt; 勝ち</span>
+<a name="l00475"></a>00475   <span class="keywordflow">if</span> (EffectUtil::isKingInCheck(Opponent, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>())) {
+<a name="l00476"></a>00476     max_val = <a class="code" href="classosl_1_1search_1_1FixedEval.html#be662391a13731791759552713cb2e39" title="探索windowの下限 (負けでも更新される値)">base_t::minusInfty</a>(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00477"></a>00477     <span class="keywordflow">return</span> max_val;
+<a name="l00478"></a>00478   }
+<a name="l00479"></a>00479   <span class="comment">// 局面表が利用不可能の場合にこの関数内で利用するrecord</span>
+<a name="l00480"></a>00480   boost::scoped_ptr&lt;SimpleHashRecord&gt; record_if_unavailable;
+<a name="l00481"></a>00481   <span class="comment">// この関数内で利用するrecord</span>
+<a name="l00482"></a>00482   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record = record_memorize;
+<a name="l00483"></a>00483   <span class="keywordflow">if</span> (! record)
+<a name="l00484"></a>00484     record = record_memorize
+<a name="l00485"></a>00485       = <a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">base_t::table</a>-&gt;allocate(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>(), <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>());
+<a name="l00486"></a>00486   <span class="keywordflow">if</span> (! record)
+<a name="l00487"></a>00487   {
+<a name="l00488"></a>00488     record_if_unavailable.reset(<span class="keyword">new</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>());
+<a name="l00489"></a>00489     record = record_if_unavailable.get(); <span class="comment">// memorize してはいけない</span>
+<a name="l00490"></a>00490   }
+<a name="l00491"></a>00491   assert(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b52b2f0a41fe1d96adab74808421127f">hasLastRecord</a>(1));
+<a name="l00492"></a>00492   <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *parent = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c82664c97ba490f10bd7956cdab6734b">lastRecord</a>(1);
+<a name="l00493"></a>00493   record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">is_king_in_check</a> = EffectUtil::isKingInCheck(P, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>());
+<a name="l00494"></a>00494   <span class="comment">// テーブルにある値を調べる</span>
+<a name="l00495"></a>00495   <span class="keywordflow">if</span> (record_memorize)
+<a name="l00496"></a>00496   {
+<a name="l00497"></a>00497     <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d">TableHit</a> hit = policy.isOutOfWindow(P, *record, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(),
+<a name="l00498"></a>00498                                               max_val, <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>);
+<a name="l00499"></a>00499     <span class="keywordflow">if</span> (hit == <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d9655e22ad48c4292174a86126401e8e9">LOWER_HIT</a>)
+<a name="l00500"></a>00500       <span class="keywordflow">return</span> max_val;
+<a name="l00501"></a>00501     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> checkmate_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>();
+<a name="l00502"></a>00502     <span class="keywordflow">if</span> ((!record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">is_king_in_check</a>)
+<a name="l00503"></a>00503         &amp;&amp; record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d460f29d6ecdad516d0b753b372c0eb1">checkmateNodesLeft</a>(1)
+<a name="l00504"></a>00504         &amp;&amp; (checkmate::ImmediateCheckmate::hasCheckmateMove&lt;P&gt;
+<a name="l00505"></a>00505             (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), checkmate_move)))
+<a name="l00506"></a>00506     {
+<a name="l00507"></a>00507       max_val= <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">base_t::winByCheckmate</a>(P);
+<a name="l00508"></a>00508       <a class="code" href="structosl_1_1search_1_1SearchBase.html#6eab4470762c8f48bdd3ab732e7f696c" title="詰将棋の見つけた勝">base_t::recordWinByCheckmate</a>(P, record, checkmate_move);
+<a name="l00509"></a>00509       <span class="keywordflow">return</span> max_val;
+<a name="l00510"></a>00510     }    
+<a name="l00511"></a>00511 <span class="preprocessor">#ifndef DONT_USE_CHECKMATE</span>
+<a name="l00512"></a>00512 <span class="preprocessor"></span>    assert(record);
+<a name="l00513"></a>00513     <span class="comment">// try simulation or simple checkmate search</span>
+<a name="l00514"></a>00514     <span class="keywordtype">int</span> additional_limit = 0;           <span class="comment">// simulation only</span>
+<a name="l00515"></a>00515     <span class="keywordflow">if</span> (parent &amp;&amp; parent-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#c8921a1e50b388913ccab3eeb6cceee8">maybeThreatmate</a>(<a class="code" href="namespaceosl.html">alt</a>(P)))
+<a name="l00516"></a>00516     {
+<a name="l00517"></a>00517       additional_limit = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(100, parent-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#0130850f608cb9133d5a9a96973fceac">threatmateNodes</a>()/8);
+<a name="l00518"></a>00518       additional_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d460f29d6ecdad516d0b753b372c0eb1">checkmateNodesLeft</a>(additional_limit);
+<a name="l00519"></a>00519     }
+<a name="l00520"></a>00520     <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.gotoCheckmateSearch(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), additional_limit);
+<a name="l00521"></a>00521     <span class="keyword">const</span> <span class="keywordtype">bool</span> win = isWinningState&lt;P&gt;(additional_limit, checkmate_move, 
+<a name="l00522"></a>00522                                        record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>);
+<a name="l00523"></a>00523     <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.backFromCheckmateSearch();
+<a name="l00524"></a>00524     <span class="keywordflow">if</span> (win)
+<a name="l00525"></a>00525     {      
+<a name="l00526"></a>00526       assert(checkmate_move.isValid());
+<a name="l00527"></a>00527       max_val= <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">base_t::winByCheckmate</a>(P);
+<a name="l00528"></a>00528       <a class="code" href="structosl_1_1search_1_1SearchBase.html#6eab4470762c8f48bdd3ab732e7f696c" title="詰将棋の見つけた勝">base_t::recordWinByCheckmate</a>(P, record, checkmate_move);
+<a name="l00529"></a>00529       <a class="code" href="classosl_1_1search_1_1SearchState.html#2939544e760ea5fcaf88ec8c49442789">setKillerMove</a>(checkmate_move);
+<a name="l00530"></a>00530       <span class="keywordflow">return</span> max_val;
+<a name="l00531"></a>00531     }
+<a name="l00532"></a>00532 <span class="preprocessor">#endif</span>
+<a name="l00533"></a>00533 <span class="preprocessor"></span>    <span class="keywordflow">if</span> (hit == <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8de6b13f51e13433229bfc3c70206d650b">UPPER_HIT</a>) 
+<a name="l00534"></a>00534       <span class="keywordflow">return</span> max_val;
+<a name="l00535"></a>00535     assert(hit == <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8dba2fe930e7ca3b42cbcafb2a6eb042a1">NO_HIT</a>);
+<a name="l00536"></a>00536     assert(max_val == <a class="code" href="classosl_1_1search_1_1FixedEval.html#be662391a13731791759552713cb2e39" title="探索windowの下限 (負けでも更新される値)">base_t::minusInfty</a>(P));
+<a name="l00537"></a>00537   }
+<a name="l00538"></a>00538 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00539"></a>00539 <span class="preprocessor"></span>  <a class="code" href="namespaceosl_1_1search.html#300f21c6214103f5a908fad3a9dba9a9">parallelSearch</a>.<a class="code" href="classosl_1_1search_1_1ParallelSearch.html#b4b9e2adff73305fab2503a8a48f81f7">checkStop</a>();
+<a name="l00540"></a>00540 <span class="preprocessor">#endif</span>
+<a name="l00541"></a>00541 <span class="preprocessor"></span>
+<a name="l00542"></a>00542   <a class="code" href="searchFramework_8tcc.html#739a63081f659d7201ee53e64609f05e">search_assert</a>(policy.window().isConsistent(P), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00543"></a>00543 
+<a name="l00544"></a>00544 <span class="preprocessor">#ifndef DONT_USE_CHECKMATE</span>
+<a name="l00545"></a>00545 <span class="preprocessor"></span>  <span class="comment">// 詰めろを考える</span>
+<a name="l00546"></a>00546   <span class="keywordflow">if</span> ((! record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">is_king_in_check</a>)
+<a name="l00547"></a>00547       &amp;&amp; (! (record &amp;&amp; record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#8a668b3a0fd51a9bed71111ba81530ab">isThreatmate</a>(P)))
+<a name="l00548"></a>00548       &amp;&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d3a07f4c99d51eca017afcd5a5e661fe">tryThreatmate</a>())
+<a name="l00549"></a>00549   {
+<a name="l00550"></a>00550     <span class="keywordtype">int</span> threatmate_limit = 4500-<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>()*1000;
+<a name="l00551"></a>00551     threatmate_limit = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(threatmate_limit, 100);
+<a name="l00552"></a>00552     <span class="keywordflow">if</span> (record_memorize)
+<a name="l00553"></a>00553     {
+<a name="l00554"></a>00554       threatmate_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#9db7e24939704d864b1af759d00ef3cb">threatmateNodesLeft</a>(threatmate_limit);
+<a name="l00555"></a>00555     }
+<a name="l00556"></a>00556     <span class="keywordflow">else</span>
+<a name="l00557"></a>00557     {
+<a name="l00558"></a>00558       threatmate_limit /= 2;            <span class="comment">// for safety against multiple calls</span>
+<a name="l00559"></a>00559     }
+<a name="l00560"></a>00560     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> threatmate_move;
+<a name="l00561"></a>00561     <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.gotoCheckmateSearch(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), threatmate_limit);
+<a name="l00562"></a>00562     <span class="keyword">const</span> <span class="keywordtype">bool</span> threatmate
+<a name="l00563"></a>00563       = isThreatmateState&lt;P&gt;(threatmate_limit, threatmate_move, 
+<a name="l00564"></a>00564                              record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a>);
+<a name="l00565"></a>00565     <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.backFromCheckmateSearch();
+<a name="l00566"></a>00566     <span class="keywordflow">if</span> (threatmate)
+<a name="l00567"></a>00567     {
+<a name="l00568"></a>00568       record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#58a89e01db6c161ebcd45c6286230012">setThreatmate</a>(P, threatmate_move);
+<a name="l00569"></a>00569 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00570"></a>00570 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">base_t::table</a>-&gt;isVerbose() &amp;&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>() &lt; 3)
+<a name="l00571"></a>00571       {
+<a name="l00572"></a>00572         std::cerr &lt;&lt; <span class="stringliteral">"threatmate by "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(threatmate_move)
+<a name="l00573"></a>00573                   &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00574"></a>00574         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>().<a class="code" href="classosl_1_1container_1_1MoveStack.html#a00087c5bad6823a40ca535d958ab0dec">dump</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>());
+<a name="l00575"></a>00575       }
+<a name="l00576"></a>00576 <span class="preprocessor">#endif</span>
+<a name="l00577"></a>00577 <span class="preprocessor"></span>    }
+<a name="l00578"></a>00578   }
+<a name="l00579"></a>00579 <span class="preprocessor">#endif</span>
+<a name="l00580"></a>00580 <span class="preprocessor"></span>
+<a name="l00582"></a>00582   <span class="keywordtype">int</span> checkmate_limit = 1;
+<a name="l00583"></a>00583   best_move = <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>();     <span class="comment">// invalidate</span>
+<a name="l00584"></a>00584   <span class="comment">// 探索前に ThreatmateState を設定</span>
+<a name="l00585"></a>00585   record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#31c302691831b0243825bbef47ae6316">update</a>(P, (parent ? &amp;(parent-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>()) : 0), 
+<a name="l00586"></a>00586                               EffectUtil::isKingInCheck(P, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>()));
+<a name="l00587"></a>00587 
+<a name="l00588"></a>00588   <span class="comment">// テーブルにある手を試す</span>
+<a name="l00589"></a>00589   <span class="keywordflow">if</span> (record_memorize) {
+<a name="l00590"></a>00590     <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *best_move_in_table = 0;
+<a name="l00591"></a>00591     <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> best_move_in_table_content = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#0799b730a198f9f36921f891ef9b787c">bestMove</a>();
+<a name="l00592"></a>00592     <span class="keywordflow">if</span> (best_move_in_table_content.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>()) {
+<a name="l00593"></a>00593 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00594"></a>00594 <span class="preprocessor"></span>      best_move_in_table
+<a name="l00595"></a>00595         = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#5721ce4c7b3f17f23c4337aaefcf4685">find</a>(best_move_in_table_content.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>());
+<a name="l00596"></a>00596       <span class="keywordflow">if</span> (! best_move_in_table) <span class="comment">// another thread recorded checkmate</span>
+<a name="l00597"></a>00597       {
+<a name="l00598"></a>00598         <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d">TableHit</a> hit = policy.isOutOfWindow(P, *record, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(),
+<a name="l00599"></a>00599                                                   max_val, <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>);
+<a name="l00600"></a>00600         assert(hit == <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d9655e22ad48c4292174a86126401e8e9">LOWER_HIT</a>);
+<a name="l00601"></a>00601         <span class="keywordflow">if</span> (hit == <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d9655e22ad48c4292174a86126401e8e9">LOWER_HIT</a>)
+<a name="l00602"></a>00602           <span class="keywordflow">return</span> max_val;
+<a name="l00603"></a>00603       }
+<a name="l00604"></a>00604 <span class="preprocessor">#else</span>
+<a name="l00605"></a>00605 <span class="preprocessor"></span>      best_move_in_table = &amp;best_move_in_table_content;
+<a name="l00606"></a>00606       assert(best_move_in_table);
+<a name="l00607"></a>00607 <span class="preprocessor">#endif</span>
+<a name="l00608"></a>00608 <span class="preprocessor"></span>    }
+<a name="l00609"></a>00609     <span class="keywordflow">if</span> (best_move_in_table &amp;&amp; 
+<a name="l00610"></a>00610         <a class="code" href="structosl_1_1search_1_1SearchBase.html#c8518a2802eaf8feb09c7dd28ecb3fd0" title="テーブルの指手の正しさを確かめる">base_t::validTableMove</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), best_move_in_table-&gt;<a class="code" href="structosl_1_1search_1_1SearchMove.html#c4f9c8019278e2d5704eff40858dc0ad">moveLogProb</a>(), 
+<a name="l00611"></a>00611                                <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>())) {
+<a name="l00612"></a>00612       <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.newCategory(<span class="stringliteral">"table"</span>, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>());
+<a name="l00613"></a>00613 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00614"></a>00614 <span class="preprocessor"></span>      <span class="keyword">const</span> <span class="keywordtype">bool</span> try_next = examineOneMove&lt;P,Policy&gt;
+<a name="l00615"></a>00615         (*best_move_in_table, policy, best_move, max_val);
+<a name="l00616"></a>00616 <span class="preprocessor">#else</span>
+<a name="l00617"></a>00617 <span class="preprocessor"></span>      <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> ml=best_move_in_table-&gt;moveLogProb();
+<a name="l00618"></a>00618       assert(ml.getLogProb() &gt;= <a class="code" href="structosl_1_1search_1_1RealizationProbability.html#790a4cb5a0dbd2d296def0077476dfea00ce7ff22c7782071d8681a6816cee82">Probabilities_t::TableMove</a>);
+<a name="l00619"></a>00619       <span class="keywordflow">if</span> (Policy::isBestMoveExtension)
+<a name="l00620"></a>00620         ml.setLogProbAtMost(<a class="code" href="structosl_1_1search_1_1RealizationProbability.html#790a4cb5a0dbd2d296def0077476dfeacf3f12f02704058fe735f6ee7351c871">Probabilities_t::ReSearch</a>);
+<a name="l00621"></a>00621       <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> trying_move(ml, best_move_in_table-&gt;record);
+<a name="l00622"></a>00622       <span class="keyword">const</span> <span class="keywordtype">bool</span> try_next = examineOneMove&lt;P,Policy&gt;
+<a name="l00623"></a>00623         (trying_move, policy, best_move, max_val);
+<a name="l00624"></a>00624 <span class="preprocessor">#endif</span>
+<a name="l00625"></a>00625 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (! try_next)
+<a name="l00626"></a>00626       {
+<a name="l00627"></a>00627         assert(best_move.validMove());
+<a name="l00628"></a>00628         assert(! <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">base_t::isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P),max_val));
+<a name="l00629"></a>00629         <span class="keywordflow">goto</span> register_table;
+<a name="l00630"></a>00630       }
+<a name="l00631"></a>00631     }
+<a name="l00632"></a>00632   }
+<a name="l00633"></a>00633   <span class="comment">// QuiescenceSearch のbest moveを収集</span>
+<a name="l00634"></a>00634   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>() &lt;= 1)
+<a name="l00635"></a>00635   {
+<a name="l00636"></a>00636     quiescenceValue&lt;P&gt;(<a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">base_t::winThreshold</a>(<a class="code" href="namespaceosl.html">alt</a>(P)), <a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">base_t::winThreshold</a>(P));
+<a name="l00637"></a>00637   }
+<a name="l00638"></a>00638   <span class="keywordflow">else</span>
+<a name="l00639"></a>00639   {
+<a name="l00640"></a>00640 <span class="preprocessor">#if defined(GUIDE_BY_QSEARCH_FULL)</span>
+<a name="l00641"></a>00641 <span class="preprocessor"></span>    <span class="comment">// full window</span>
+<a name="l00642"></a>00642     quiescenceValue&lt;P&gt;(<a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">base_t::winThreshold</a>(<a class="code" href="namespaceosl.html">alt</a>(P)), <a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">base_t::winThreshold</a>(P), 4);
+<a name="l00643"></a>00643 <span class="preprocessor">#elif defined(GUIDE_BY_QSEARCH_LIMITED)</span>
+<a name="l00644"></a>00644 <span class="preprocessor"></span>    <span class="comment">// limited window</span>
+<a name="l00645"></a>00645     <span class="keyword">const</span> <span class="keywordtype">int</span> pawn_value2 = Eval::captureValue(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">alt</a>(P),<a class="code" href="namespaceosl.html">PAWN</a>));
+<a name="l00646"></a>00646     <span class="keyword">const</span> <span class="keywordtype">int</span> current = policy.window().beta();
+<a name="l00647"></a>00647     <span class="keywordtype">int</span> alpha = policy.window().alpha();
+<a name="l00648"></a>00648     <span class="keywordtype">int</span> beta = policy.window().beta();
+<a name="l00649"></a>00649     <span class="keywordflow">if</span> (<a class="code" href="namespaceosl_1_1eval.html#a02076321f4f12470c0f87c134ff20d15">EvalTraits&lt;P&gt;::notLessThan</a>(alpha, beta))
+<a name="l00650"></a>00650     {
+<a name="l00651"></a>00651       <span class="keyword">const</span> std::pair&lt;int,int&gt; alpha_beta
+<a name="l00652"></a>00652         = <a class="code" href="structosl_1_1search_1_1NullWindowToQWindow.html#d1e1458d00b8117e64734bf9a4520b67" title="歩1枚分の幅の窓を作る">NullWindowToQWindow::halfPawn</a>(current, pawn_value2*4);
+<a name="l00653"></a>00653       alpha = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">eval::max</a>(P, <a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">FixedEval::winThreshold</a>(<a class="code" href="namespaceosl.html">alt</a>(P)), 
+<a name="l00654"></a>00654                         alpha_beta.first);
+<a name="l00655"></a>00655       beta = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">eval::min</a>(P, <a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">FixedEval::winThreshold</a>(P), 
+<a name="l00656"></a>00656                        alpha_beta.second);
+<a name="l00657"></a>00657     }
+<a name="l00658"></a>00658     quiescenceValue&lt;P&gt;(alpha, beta);
+<a name="l00659"></a>00659 <span class="preprocessor">#endif</span>
+<a name="l00660"></a>00660 <span class="preprocessor"></span>  }
+<a name="l00661"></a>00661   <span class="comment">// killer move を試す</span>
+<a name="l00662"></a>00662   <span class="keywordflow">if</span> ((! record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">is_king_in_check</a>)      <span class="comment">// TODO: はずす</span>
+<a name="l00663"></a>00663       &amp;&amp; ! record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#c8921a1e50b388913ccab3eeb6cceee8">maybeThreatmate</a>(P)
+<a name="l00664"></a>00664       &amp;&amp; (<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>() &gt;= <a class="code" href="structosl_1_1search_1_1RealizationProbability.html#790a4cb5a0dbd2d296def0077476dfea082c5d80f32d18165d4a47169766b2fe">Probabilities_t::KillerMove</a>))
+<a name="l00665"></a>00665   {
+<a name="l00666"></a>00666     <span class="comment">// killer move</span>
+<a name="l00667"></a>00667     <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> moves;
+<a name="l00668"></a>00668     <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1708180935371535c355258aef72f264">killer_moves</a>;
+<a name="l00669"></a>00669     <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b75294e5024da2dd8ea4a6f0ca462731">getKillerMoves</a>(killer_moves);
+<a name="l00670"></a>00670     <span class="keywordflow">for</span> (MoveVector::const_iterator p=killer_moves.begin(); 
+<a name="l00671"></a>00671          p!=killer_moves.end(); ++p)
+<a name="l00672"></a>00672     {
+<a name="l00673"></a>00673       assert(p-&gt;player() == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getTurn());
+<a name="l00674"></a>00674       assert(p-&gt;player() == P);
+<a name="l00675"></a>00675       moves.<a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">push_back</a>(<a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>(*p, <a class="code" href="structosl_1_1search_1_1RealizationProbability.html#790a4cb5a0dbd2d296def0077476dfea082c5d80f32d18165d4a47169766b2fe">Probabilities_t::KillerMove</a>));
+<a name="l00676"></a>00676     }
+<a name="l00677"></a>00677     <span class="comment">// QuiescenceSearch のbest move</span>
+<a name="l00678"></a>00678     <span class="keywordflow">if</span> (record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c85429c5defb4020f0a6aa7a22e289e1">bestMove</a>().<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>())
+<a name="l00679"></a>00679     {
+<a name="l00680"></a>00680       assert(this-&gt;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().isValidMove(record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c85429c5defb4020f0a6aa7a22e289e1">bestMove</a>()));
+<a name="l00681"></a>00681       <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> quiescence_move(record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c85429c5defb4020f0a6aa7a22e289e1">bestMove</a>(),
+<a name="l00682"></a>00682                                         <a class="code" href="structosl_1_1search_1_1RealizationProbability.html#790a4cb5a0dbd2d296def0077476dfea082c5d80f32d18165d4a47169766b2fe">Probabilities_t::KillerMove</a>);
+<a name="l00683"></a>00683       moves.<a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">push_back</a>(quiescence_move);
+<a name="l00684"></a>00684     }
+<a name="l00685"></a>00685     <span class="keywordflow">if</span> (! moves.empty())
+<a name="l00686"></a>00686     {
+<a name="l00687"></a>00687       <span class="keyword">const</span> <span class="keywordtype">bool</span> try_next 
+<a name="l00688"></a>00688         = examineMoves&lt;P,Policy,false&gt;
+<a name="l00689"></a>00689         (<span class="stringliteral">"killer move"</span>, moves, policy, best_move, max_val,record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>());
+<a name="l00690"></a>00690       <span class="keywordflow">if</span> (! try_next)
+<a name="l00691"></a>00691       {
+<a name="l00692"></a>00692         assert(best_move.validMove());
+<a name="l00693"></a>00693         assert(! <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">base_t::isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P),max_val));
+<a name="l00694"></a>00694         <span class="keywordflow">goto</span> register_table;
+<a name="l00695"></a>00695       }
+<a name="l00696"></a>00696     }
+<a name="l00697"></a>00697   }
+<a name="l00698"></a>00698 
+<a name="l00699"></a>00699   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#21c94f9fc1e36d59a7851efa0ae89306">testTimeOut</a>();
+<a name="l00700"></a>00700 
+<a name="l00701"></a>00701 <span class="preprocessor">#ifndef DONT_USE_CHECKMATE</span>
+<a name="l00702"></a>00702 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a> &gt;= 500)
+<a name="l00703"></a>00703   {
+<a name="l00704"></a>00704     <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a> = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>();
+<a name="l00705"></a>00705     <span class="keywordflow">if</span> (record_memorize &amp;&amp; (depth &lt;= 1))
+<a name="l00706"></a>00706       checkmate_limit = <a class="code" href="namespaceosl_1_1checkmate.html">checkmate::limitToCheckCount</a>(3500);
+<a name="l00707"></a>00707     <span class="keywordflow">else</span> <span class="keywordflow">if</span> (record_memorize &amp;&amp; (depth == 2))
+<a name="l00708"></a>00708       checkmate_limit = 1000;
+<a name="l00709"></a>00709     <span class="keywordflow">else</span> <span class="keywordflow">if</span> (record_memorize &amp;&amp; (depth == 3))
+<a name="l00710"></a>00710       checkmate_limit = 200;
+<a name="l00711"></a>00711     <span class="keywordflow">else</span> <span class="keywordflow">if</span> (((<a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a> - <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>()) &lt;= 600) || (depth &lt;= 5))
+<a name="l00712"></a>00712     {
+<a name="l00713"></a>00713       assert(static_cast&lt;unsigned int&gt;(<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>()) &lt; 4096);
+<a name="l00714"></a>00714       checkmate_limit = <a class="code" href="namespaceosl_1_1checkmate.html">checkmate::limitToCheckCount</a>(<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>());
+<a name="l00715"></a>00715     }
+<a name="l00716"></a>00716     <span class="keywordflow">if</span> (record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#4fcdc0ac3f9912d4779684ba7569dba5">mayHaveCheckmate</a>(<a class="code" href="namespaceosl.html">alt</a>(P))
+<a name="l00717"></a>00717         || (parent &amp;&amp; parent-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#c8921a1e50b388913ccab3eeb6cceee8">maybeThreatmate</a>(<a class="code" href="namespaceosl.html">alt</a>(P))))
+<a name="l00718"></a>00718       checkmate_limit += <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(100, checkmate_limit);
+<a name="l00719"></a>00719     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a> &lt; 600)
+<a name="l00720"></a>00720       checkmate_limit /= 2;
+<a name="l00721"></a>00721   }
+<a name="l00722"></a>00722   <span class="keywordflow">if</span> (record_memorize)
+<a name="l00723"></a>00723   {
+<a name="l00724"></a>00724     <span class="comment">// 詰将棋はある程度深さが増えたときだけ呼ぶ</span>
+<a name="l00725"></a>00725     checkmate_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d460f29d6ecdad516d0b753b372c0eb1">checkmateNodesLeft</a>(checkmate_limit);
+<a name="l00726"></a>00726     <span class="keywordflow">if</span> (checkmate_limit &lt;= 0)
+<a name="l00727"></a>00727       <span class="keywordflow">goto</span> checkmate_done;
+<a name="l00728"></a>00728   }
+<a name="l00729"></a>00729   <span class="keywordflow">else</span>
+<a name="l00730"></a>00730   {
+<a name="l00731"></a>00731     checkmate_limit /= 2;               <span class="comment">// for safety against multiple calls</span>
+<a name="l00732"></a>00732   }
+<a name="l00733"></a>00733   
+<a name="l00734"></a>00734   <span class="comment">// 相手を詰ますことを考える </span>
+<a name="l00735"></a>00735   {
+<a name="l00736"></a>00736     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> checkmate_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>();
+<a name="l00737"></a>00737     <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.gotoCheckmateSearch(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), checkmate_limit);
+<a name="l00738"></a>00738     <span class="keyword">const</span> <span class="keywordtype">bool</span> win = isWinningState&lt;P&gt;
+<a name="l00739"></a>00739       (checkmate_limit, checkmate_move, record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>);
+<a name="l00740"></a>00740     <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.backFromCheckmateSearch();
+<a name="l00741"></a>00741     <span class="keywordflow">if</span> (win)
+<a name="l00742"></a>00742     {
+<a name="l00743"></a>00743       assert(checkmate_move.isValid());
+<a name="l00744"></a>00744       max_val= <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">base_t::winByCheckmate</a>(P);
+<a name="l00745"></a>00745       <a class="code" href="structosl_1_1search_1_1SearchBase.html#6eab4470762c8f48bdd3ab732e7f696c" title="詰将棋の見つけた勝">base_t::recordWinByCheckmate</a>(P, record, checkmate_move);
+<a name="l00746"></a>00746       <a class="code" href="classosl_1_1search_1_1SearchState.html#2939544e760ea5fcaf88ec8c49442789">setKillerMove</a>(checkmate_move);
+<a name="l00747"></a>00747       <span class="keywordflow">return</span> max_val;
+<a name="l00748"></a>00748     }
+<a name="l00749"></a>00749   }
+<a name="l00750"></a>00750 checkmate_done:
+<a name="l00751"></a>00751 <span class="preprocessor">#endif</span>
+<a name="l00752"></a>00752 <span class="preprocessor"></span>  <a class="code" href="searchFramework_8tcc.html#739a63081f659d7201ee53e64609f05e">search_assert</a>(policy.window().isConsistent(P), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00753"></a>00753   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>() &lt; 200)
+<a name="l00754"></a>00754     <span class="keywordflow">goto</span> move_generation_failure;
+<a name="l00755"></a>00755     
+<a name="l00756"></a>00756   <span class="comment">// 既にテーブルに登録された手を試す</span>
+<a name="l00757"></a>00757   <span class="keywordflow">if</span> (record_memorize &amp;&amp; (! record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#ff51a87a23c07f6d6075076708d801c2">hasOnlyPass</a>()))
+<a name="l00758"></a>00758   {
+<a name="l00759"></a>00759     <a class="code" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a> moves;
+<a name="l00760"></a>00760     assert(record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#1a42e18632842c83028adb8b432bd9fd">isValidAll</a>());
+<a name="l00761"></a>00761     {
+<a name="l00762"></a>00762       <a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1range.html">SearchMoveSet::range</a> r(record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>());
+<a name="l00763"></a>00763       <span class="keywordflow">for</span> (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
+<a name="l00764"></a>00764       {
+<a name="l00765"></a>00765         <span class="keywordflow">if</span> (p-&gt;getLogProb() &lt;= <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>())
+<a name="l00766"></a>00766           moves.<a class="code" href="classosl_1_1search_1_1SearchMoveVector.html#12888d4d97af30989a22b8bf31878634">push_back</a>(&amp;*p);
+<a name="l00767"></a>00767       }
+<a name="l00768"></a>00768     }
+<a name="l00769"></a>00769     <span class="comment">// 評価値順に並べる</span>
+<a name="l00770"></a>00770     <span class="comment">//</span>
+<a name="l00771"></a>00771     <span class="keyword">const</span> <span class="keywordtype">int</span> default_value 
+<a name="l00772"></a>00772       = ((policy.window().alpha()+policy.window().beta())/2 
+<a name="l00773"></a>00773          + Eval::captureValue(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(P,<a class="code" href="namespaceosl.html">PAWN</a>)));
+<a name="l00774"></a>00774     moves.<a class="code" href="classosl_1_1search_1_1SearchMoveVector.html#1ebef0723e6e60d9b3366d49d769535f" title="点数の良い順にsort">sortByValue</a>&lt;P&gt;(default_value);
+<a name="l00775"></a>00775     <span class="keyword">const</span> <span class="keywordtype">bool</span> try_next
+<a name="l00776"></a>00776       = examineMoves&lt;P,Policy&gt;(<span class="stringliteral">"recorded"</span>, moves, policy, best_move, max_val);
+<a name="l00777"></a>00777     <span class="keywordflow">if</span> (! try_next)
+<a name="l00778"></a>00778     {
+<a name="l00779"></a>00779       assert(best_move.validMove());
+<a name="l00780"></a>00780       assert((! <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">base_t::isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P),max_val)));
+<a name="l00781"></a>00781       <span class="keywordflow">goto</span> register_table;
+<a name="l00782"></a>00782     }
+<a name="l00783"></a>00783   }
+<a name="l00784"></a>00784   <a class="code" href="searchFramework_8tcc.html#739a63081f659d7201ee53e64609f05e">search_assert</a>(policy.window().isConsistent(P), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00785"></a>00785   <span class="comment">// カテゴリを順に試す</span>
+<a name="l00786"></a>00786   {
+<a name="l00787"></a>00787     <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">category::CategoryEnv</a> env(&amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), &amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>(),
+<a name="l00788"></a>00788                                     <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>.progress32(),
+<a name="l00789"></a>00789                                     record, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>(), &amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8b037a8cd5e539ce4f190b3e60efd9c7">historyTable</a>());
+<a name="l00790"></a>00790     <span class="keywordtype">bool</span> cut_occurred;
+<a name="l00791"></a>00791     <a class="code" href="structosl_1_1category_1_1CategoryFlags.html">category::CategoryFlags</a>&amp; category_cache = 
+<a name="l00792"></a>00792       record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#f5ea194316fb61cd97420966291d3664">prepareGenerate</a>(<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), <a class="code" href="classosl_1_1search_1_1SearchState.html#d0d9aa61a9b3f01d3ba8f94eb3f5676c" title="再探索や，指手生成でより確率の高い手があったときに無視する範囲">ReSearchLimitMargin</a>);
+<a name="l00793"></a>00793     cut_occurred = CategoryListUtil::forEachCategory
+<a name="l00794"></a>00794       (<a class="code" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>(), env,
+<a name="l00795"></a>00795        <a class="code" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html" title="category 毎に手を生成し examineMoves を呼ぶためのhelper">framework::CategoryHelper&lt;P,Policy&gt;</a>
+<a name="l00796"></a>00796        (policy, &amp;best_move, &amp;max_val, &amp;record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>()), category_cache);
+<a name="l00797"></a>00797     <span class="keywordflow">if</span> (! best_move.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>())
+<a name="l00798"></a>00798     {
+<a name="l00799"></a>00799       assert(! cut_occurred);
+<a name="l00800"></a>00800       <a class="code" href="searchFramework_8tcc.html#739a63081f659d7201ee53e64609f05e">search_assert</a>(policy.window().isConsistent(P), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00801"></a>00801       <span class="keywordflow">goto</span> move_generation_failure;
+<a name="l00802"></a>00802     }
+<a name="l00803"></a>00803   }
+<a name="l00804"></a>00804   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#ff51a87a23c07f6d6075076708d801c2">hasOnlyPass</a>())
+<a name="l00805"></a>00805   {
+<a name="l00806"></a>00806     <span class="comment">// goto quiescence search if tried move is only null move</span>
+<a name="l00807"></a>00807     <span class="comment">// ここで !policy.window().isConsistent(P) の場合あり</span>
+<a name="l00808"></a>00808     <span class="keywordflow">goto</span> move_generation_failure;
+<a name="l00809"></a>00809   }
+<a name="l00810"></a>00810 register_table:
+<a name="l00811"></a>00811   assert(best_move.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>());
+<a name="l00812"></a>00812   assert(<a class="code" href="namespaceosl_1_1eval.html#afb201410884aa3e1862afc4938ae8108">eval::isConsistentValue</a>(max_val));
+<a name="l00813"></a>00813 
+<a name="l00814"></a>00814   <span class="keywordflow">if</span> (record &amp;&amp; record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().<a class="code" href="classosl_1_1search_1_1DualThreatmateState.html#c8921a1e50b388913ccab3eeb6cceee8">maybeThreatmate</a>(P))
+<a name="l00815"></a>00815   {
+<a name="l00816"></a>00816     <span class="comment">// もう一度，相手を詰ますことを考える</span>
+<a name="l00817"></a>00817 <span class="preprocessor">#ifndef DONT_USE_CHECKMATE</span>
+<a name="l00818"></a>00818 <span class="preprocessor"></span>    <span class="keywordflow">if</span> (<a class="code" href="namespaceosl_1_1eval.html#a881e3c8d5ff4c3659313db9ac82b2a81">EvalTraits&lt;P&gt;::betterThan</a>(<a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>.captureValue(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(P,<a class="code" href="namespaceosl.html">KING</a>)), max_val))
+<a name="l00819"></a>00819 
+<a name="l00820"></a>00820       checkmate_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">sumOfNodeCountOfChildren</a>() / 2; <span class="comment">// この局面は必死 or 詰将棋以外のalt(P)の勝</span>
+<a name="l00821"></a>00821     <span class="keywordflow">else</span> 
+<a name="l00822"></a>00822       checkmate_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">sumOfNodeCountOfChildren</a>() / 8;
+<a name="l00823"></a>00823     {
+<a name="l00824"></a>00824       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> checkmate_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>();
+<a name="l00825"></a>00825       checkmate_limit += 100;
+<a name="l00826"></a>00826       <span class="keywordflow">if</span> (record_memorize)
+<a name="l00827"></a>00827         checkmate_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d460f29d6ecdad516d0b753b372c0eb1">checkmateNodesLeft</a>(checkmate_limit*2);
+<a name="l00828"></a>00828       <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.gotoCheckmateSearch(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), checkmate_limit);
+<a name="l00829"></a>00829       <span class="keyword">const</span> <span class="keywordtype">bool</span> win = isWinningState&lt;P&gt;
+<a name="l00830"></a>00830         (checkmate_limit, checkmate_move, record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>);
+<a name="l00831"></a>00831       <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.backFromCheckmateSearch();
+<a name="l00832"></a>00832       <span class="keywordflow">if</span> (win)
+<a name="l00833"></a>00833       {
+<a name="l00834"></a>00834         assert(checkmate_move.isValid());
+<a name="l00835"></a>00835         max_val= <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">base_t::winByCheckmate</a>(P);
+<a name="l00836"></a>00836         <a class="code" href="structosl_1_1search_1_1SearchBase.html#6eab4470762c8f48bdd3ab732e7f696c" title="詰将棋の見つけた勝">base_t::recordWinByCheckmate</a>(P, record, checkmate_move);
+<a name="l00837"></a>00837         <a class="code" href="classosl_1_1search_1_1SearchState.html#2939544e760ea5fcaf88ec8c49442789">setKillerMove</a>(checkmate_move);
+<a name="l00838"></a>00838         <span class="keywordflow">return</span> max_val;
+<a name="l00839"></a>00839       }
+<a name="l00840"></a>00840     }
+<a name="l00841"></a>00841   }
+<a name="l00842"></a>00842 <span class="preprocessor">#endif</span>
+<a name="l00843"></a>00843 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">base_t::isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P),max_val)) 
+<a name="l00844"></a>00844   {
+<a name="l00845"></a>00845     <span class="comment">// TODO: 直前の着手が(やけくそ)王手の連続だった場合</span>
+<a name="l00846"></a>00846     <span class="comment">// 必死ではなくて詰扱いの方が良い可能性はある</span>
+<a name="l00847"></a>00847     max_val = <a class="code" href="classosl_1_1search_1_1FixedEval.html#d0257fe6fc19aa0daf2a5421b855c262" title="必死(に見える)局面の評価値 Pが負けそう">brinkmatePenalty</a>(P, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>()) + <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>.value();
+<a name="l00848"></a>00848     <span class="keywordflow">if</span> (record_memorize)
+<a name="l00849"></a>00849     {
+<a name="l00850"></a>00850       <span class="comment">// (この深さでは)上限==下限</span>
+<a name="l00851"></a>00851       record_memorize-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#f3d3157a8dcc2890b269951e0a556848" title="lowerBound の設定.">setLowerBound</a>(P, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), best_move, max_val);
+<a name="l00852"></a>00852       record_memorize-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#63cb6cbd445b113fae26da8a1524f4e4" title="upperBound の設定.">setUpperBound</a>(P, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), best_move, max_val);
+<a name="l00853"></a>00853     }
+<a name="l00854"></a>00854     <span class="keywordflow">return</span> max_val;
+<a name="l00855"></a>00855   }
+<a name="l00856"></a>00856   <span class="keywordflow">else</span>
+<a name="l00857"></a>00857   {
+<a name="l00858"></a>00858     <a class="code" href="classosl_1_1search_1_1SearchState.html#2939544e760ea5fcaf88ec8c49442789">setKillerMove</a>(best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>());
+<a name="l00859"></a>00859   }
+<a name="l00860"></a>00860   <span class="keywordflow">if</span> (record_memorize)
+<a name="l00861"></a>00861     policy.recordToTable(P, record_memorize, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), best_move, max_val);
+<a name="l00862"></a>00862   <span class="keywordflow">return</span> max_val;
+<a name="l00863"></a>00863 move_generation_failure:
+<a name="l00864"></a>00864   <span class="comment">// 手を生成できなかった</span>
+<a name="l00865"></a>00865   <span class="comment">// limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る</span>
+<a name="l00866"></a>00866   max_val = quiescenceValue&lt;P,Policy&gt;(policy);
+<a name="l00867"></a>00867   <span class="keywordflow">if</span> (record_memorize)
+<a name="l00868"></a>00868   {
+<a name="l00869"></a>00869     <span class="comment">// TODO: 取り合いの指手も登録しておくと次のiterationで得?</span>
+<a name="l00870"></a>00870     policy.recordToTable(P, record_memorize, <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>(), max_val);
+<a name="l00871"></a>00871   }
+<a name="l00872"></a>00872   assert(<a class="code" href="namespaceosl_1_1eval.html#afb201410884aa3e1862afc4938ae8108">eval::isConsistentValue</a>(max_val));
+<a name="l00873"></a>00873   <span class="keywordflow">return</span> max_val;
+<a name="l00874"></a>00874 }
+<a name="l00875"></a>00875 
+<a name="l00876"></a>00876 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00877"></a>00877 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00878"></a>00878 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bfb3ceef7cab5ca4e4f15028e8662ff8">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00879"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#76f5fd9c80f919d3bb4b5d14484c4c5a">00879</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bfb3ceef7cab5ca4e4f15028e8662ff8">quiescenceValue</a>(<span class="keywordtype">int</span> alpha, <span class="keywordtype">int</span> beta, <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>)
+<a name="l00880"></a>00880 {
+<a name="l00881"></a>00881   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#21c94f9fc1e36d59a7851efa0ae89306">testTimeOut</a>();
+<a name="l00882"></a>00882   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1search_1_1QuiescenceSearch.html" title="取り合い探索 (静止探索).">QuiescenceSearch&lt;eval_t&gt;</a> qsearcher_t;
+<a name="l00883"></a>00883   qsearcher_t qs(static_cast&lt;SearchStateCore&amp;&gt;(*<span class="keyword">this</span>), *<a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">base_t::table</a>);
+<a name="l00884"></a>00884   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>();
+<a name="l00885"></a>00885   <span class="keywordflow">if</span> (last_move.<a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>())
+<a name="l00886"></a>00886     last_move = <a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">Move::PASS</a>(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00887"></a>00887   <span class="keywordtype">int</span> result;
+<a name="l00888"></a>00888 <span class="preprocessor">#ifdef DONT_USE_QSEARCH_PROBCUT</span>
+<a name="l00889"></a>00889 <span class="preprocessor"></span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> probcut_suitable = <span class="keyword">false</span>;
+<a name="l00890"></a>00890 <span class="preprocessor">#else</span>
+<a name="l00891"></a>00891 <span class="preprocessor"></span>  <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> my_king = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getKingPosition(P);
+<a name="l00892"></a>00892   <span class="keyword">const</span> <span class="keywordtype">bool</span> probcut_suitable 
+<a name="l00893"></a>00893     = (! last_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()) 
+<a name="l00894"></a>00894     || (! <a class="code" href="namespaceosl.html">Neighboring8Direct::hasEffect</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), last_move.<a class="code" href="classosl_1_1Move.html#a06f33c3c016fa5c8d0d5fc5b23f7afcf" title="移動後のPtype, i.e., 成る手だった場合成った後">ptypeO</a>(), 
+<a name="l00895"></a>00895                                         last_move.<a class="code" href="classosl_1_1Move.html">to</a>(), my_king));
+<a name="l00896"></a>00896 <span class="preprocessor">#endif</span>
+<a name="l00897"></a>00897 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (probcut_suitable)
+<a name="l00898"></a>00898   {
+<a name="l00899"></a>00899     <span class="keywordflow">if</span> (depth &gt;= 8)
+<a name="l00900"></a>00900       result = qs.template searchProbCut&lt;P&gt;(alpha, beta, <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>, last_move);
+<a name="l00901"></a>00901     <span class="keywordflow">else</span>
+<a name="l00902"></a>00902       result = qs.template search&lt;P&gt;(alpha, beta, eval, last_move, depth);
+<a name="l00903"></a>00903   }
+<a name="l00904"></a>00904   <span class="keywordflow">else</span>
+<a name="l00905"></a>00905   {
+<a name="l00906"></a>00906     result = qs.template search&lt;P&gt;(alpha, beta, <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>, last_move, depth);
+<a name="l00907"></a>00907   }
+<a name="l00908"></a>00908   <a class="code" href="classosl_1_1search_1_1SearchFramework.html#6ce8e9ed11324ccbe886e83ecf6d4ac9">node_count</a> += qs.nodeCount();
+<a name="l00909"></a>00909   <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">base_t::recorder</a>.addQuiescenceCount(qs.nodeCount());
+<a name="l00910"></a>00910   <span class="keywordflow">return</span> result;
+<a name="l00911"></a>00911 }
+<a name="l00912"></a>00912 
+<a name="l00913"></a>00913 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00914"></a>00914 <span class="keyword">template</span> &lt;osl::Player P, <span class="keyword">class</span> Policy&gt;
+<a name="l00915"></a>00915 <span class="keyword">inline</span>
+<a name="l00916"></a>00916 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bfb3ceef7cab5ca4e4f15028e8662ff8">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00917"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#bfb3ceef7cab5ca4e4f15028e8662ff8">00917</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#bfb3ceef7cab5ca4e4f15028e8662ff8">quiescenceValue</a>(<span class="keyword">const</span> Policy&amp; policy)
+<a name="l00918"></a>00918 {
+<a name="l00919"></a>00919   <span class="keyword">typedef</span> <span class="keyword">typename</span> Policy::window_t window_t;
+<a name="l00920"></a>00920   <span class="keyword">const</span> std::pair&lt;int,int&gt; alpha_beta
+<a name="l00921"></a>00921     = (policy.window().isConsistent(P) 
+<a name="l00922"></a>00922        ? QuiescenceWindow&lt;window_t&gt;::make(P, policy.window(), <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>)
+<a name="l00923"></a>00923        : <a class="code" href="structosl_1_1search_1_1QuiescenceWindow_3_01NullWindow_01_4.html#c02c81c4b8d8a831f85f487f1a408e4a">QuiescenceWindow&lt;NullWindow&gt;::make</a>(P, <a class="code" href="structosl_1_1search_1_1NullWindow.html">NullWindow</a>(policy.window().beta()), <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>));
+<a name="l00924"></a>00924   <span class="keywordflow">return</span> quiescenceValue&lt;P&gt;(alpha_beta.first, alpha_beta.second);
+<a name="l00925"></a>00925 }
+<a name="l00926"></a>00926 
+<a name="l00927"></a>00927 <span class="keyword">namespace </span>osl
+<a name="l00928"></a>00928 {
+<a name="l00929"></a>00929   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00930"></a>00930   {
+<a name="l00931"></a>00931     <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Searcher&gt;
+<a name="l00932"></a><a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html">00932</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html">NextQuiescenceFramework</a>
+<a name="l00933"></a>00933     {
+<a name="l00934"></a><a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html#52540681c91e6f480dc90439c42a0665">00934</a>       <a class="code" href="classSearcher.html">Searcher</a> *searcher;
+<a name="l00935"></a><a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html#73fda2fd7edb41dbcab573b27581c7e1">00935</a>       <span class="keyword">const</span> <span class="keywordtype">int</span> alpha, beta;
+<a name="l00936"></a><a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html#6623d05315a6b1467824f326466f1805">00936</a>       <span class="keywordtype">int</span> result;
+<a name="l00937"></a><a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html#580fa00aed3f5c023a6af74cb475666c">00937</a>       <span class="keywordtype">void</span> operator()(<a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00938"></a>00938       {
+<a name="l00939"></a>00939         result = 
+<a name="l00940"></a>00940           searcher-&gt;template quiescenceValue&lt;P&gt;(alpha, beta);
+<a name="l00941"></a>00941       }
+<a name="l00942"></a>00942     };
+<a name="l00943"></a>00943   }
+<a name="l00944"></a>00944 }
+<a name="l00945"></a>00945 
+<a name="l00946"></a>00946 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Eval,<span class="keyword">typename</span> MoveGenerator, <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00947"></a>00947 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#74dabee236d471f53b5c9ab541d7759f" title="move が静止探索の観点から問題ない指手かどうかを検証.">osl::search::SearchFramework&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;::</a>
+<a name="l00948"></a><a class="code" href="classosl_1_1search_1_1SearchFramework.html#74dabee236d471f53b5c9ab541d7759f">00948</a> <a class="code" href="classosl_1_1search_1_1SearchFramework.html#74dabee236d471f53b5c9ab541d7759f" title="move が静止探索の観点から問題ない指手かどうかを検証.">isReasonableMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pawn_sacrifice)
+<a name="l00949"></a>00949 {
+<a name="l00950"></a>00950   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getTurn();
+<a name="l00951"></a>00951   assert(move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == turn);
+<a name="l00952"></a>00952   <span class="keyword">const</span> <span class="keywordtype">int</span> alpha = <a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">base_t::winThreshold</a>(<a class="code" href="namespaceosl.html">alt</a>(turn));
+<a name="l00953"></a>00953   <span class="keyword">const</span> <span class="keywordtype">int</span> beta  = <a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">base_t::winThreshold</a>(turn);
+<a name="l00954"></a>00954   <span class="keyword">const</span> <span class="keywordtype">int</span> current = (turn == <a class="code" href="namespaceosl.html">BLACK</a>) 
+<a name="l00955"></a>00955     ? quiescenceValue&lt;BLACK&gt;(alpha, beta)
+<a name="l00956"></a>00956     : quiescenceValue&lt;WHITE&gt;(alpha, beta);
+<a name="l00957"></a>00957   <span class="keyword">const</span> <span class="keywordtype">int</span> pawn_value = Eval::captureValue(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(turn, <a class="code" href="namespaceosl.html">PAWN</a>))*pawn_sacrifice;
+<a name="l00958"></a>00958   
+<a name="l00959"></a>00959   <span class="keyword">const</span> HashKey new_hash = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>().newHashWithMove(move);
+<a name="l00960"></a>00960   <span class="keywordtype">int</span> result;
+<a name="l00961"></a>00961   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record = 0;
+<a name="l00962"></a>00962   Eval new_eval = <a class="code" href="classosl_1_1search_1_1SearchFramework.html#e7efe77c2ca0624a7b6f9fdcfd120b24">eval</a>;
+<a name="l00963"></a>00963   <span class="keywordflow">if</span> (turn == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00964"></a>00964   {
+<a name="l00965"></a>00965     <a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html">NextQuiescenceFramework&lt;WHITE,SearchFramework&gt;</a> helper = {<span class="keyword">this</span>, beta, alpha, 0};
+<a name="l00966"></a>00966     doUndoMoveOrPass&lt;BLACK&gt;(new_hash, move, &amp;record, helper, new_eval);
+<a name="l00967"></a>00967     result = helper.result;
+<a name="l00968"></a>00968   }
+<a name="l00969"></a>00969   <span class="keywordflow">else</span>
+<a name="l00970"></a>00970   {
+<a name="l00971"></a>00971     <a class="code" href="structosl_1_1search_1_1NextQuiescenceFramework.html">NextQuiescenceFramework&lt;BLACK,SearchFramework&gt;</a> helper = {<span class="keyword">this</span>, beta, alpha, 0};
+<a name="l00972"></a>00972     doUndoMoveOrPass&lt;WHITE&gt;(new_hash, move, &amp;record, helper, new_eval);
+<a name="l00973"></a>00973     result = helper.result;
+<a name="l00974"></a>00974   }
+<a name="l00975"></a>00975   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1eval.html#a881e3c8d5ff4c3659313db9ac82b2a81">eval::betterThan</a>(turn, result, current + pawn_value);
+<a name="l00976"></a>00976 }
+<a name="l00977"></a>00977 
+<a name="l00978"></a>00978 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00979"></a>00979 
+<a name="l00980"></a>00980 <span class="preprocessor">#endif </span><span class="comment">/* _SEARCH_FRAMEWORK_TCC */</span>
+<a name="l00981"></a>00981 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00982"></a>00982 <span class="comment">// ;;; mode:c++</span>
+<a name="l00983"></a>00983 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00984"></a>00984 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

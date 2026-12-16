@@ -1,0 +1,298 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::checkmate::CheckStackEntry</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html">CheckStackEntry</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::checkmate::CheckStackEntry</h1><!-- doxytag: class="osl::checkmate::CheckStackEntry" --><code>#include &lt;<a class="el" href="checkStack_8h-source.html">checkStack.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::CheckStackEntryのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1checkmate_1_1CheckStackEntry__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1CheckStackEntry__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1CheckStackEntry__coll__map">
+<area shape="rect" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ" alt="" coords="1119,121,1359,148"><area shape="rect" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手" alt="" coords="1451,260,1680,287"><area shape="rect" href="classosl_1_1checkmate_1_1SameBoardList.html" title="同じ盤面(持駒は異なってよい)に関する CheckHashRecord のリスト." alt="" coords="707,5,931,32"><area shape="rect" href="classosl_1_1checkmate_1_1CheckMoveList.html" title="詰将棋で使う指手" alt="" coords="2360,101,2581,128"><area shape="rect" href="classosl_1_1checkmate_1_1CheckMoveListBase.html" title="osl::checkmate::CheckMoveListBase" alt="" coords="2056,273,2309,300"><area shape="rect" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手" alt="" coords="1771,245,1971,272"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="1199,260,1279,287"><area shape="rect" href="classosl_1_1checkmate_1_1MoveFlags.html" title="osl::checkmate::MoveFlags" alt="" coords="1469,209,1661,236"><area shape="rect" href="classosl_1_1checkmate_1_1MoveFilter.html" title="osl::checkmate::MoveFilter" alt="" coords="724,56,913,83"><area shape="rect" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number)." alt="" coords="713,121,924,148"><area shape="rect" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス." alt="" coords="759,203,879,229"><area shape="rect" href="classosl_1_1checkmate_1_1TwinList.html" title="osl::checkmate::TwinList" alt="" coords="732,253,905,280"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="1804,144,1937,171"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1checkmate_1_1CheckStackEntry-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#2b34db795ed9b21a37246d1cc6913126">CheckStackEntry</a> (const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> *nextMove, const char *<a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#c999ddba3bf01b4065e08877374ded68">name</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *<a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#7f4221ae0624797917ababa5aeb835c9">record</a>, const HashKey &amp;, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;, unsigned int <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#79ee68acf7c5e66b1d20551ba8178a8f">proofLimit</a>=0, unsigned int <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#eb2661db7d513a9d9d49567975cfe7cc">disproofLimit</a>=0)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#7f5aed9ba1af7dea0c0caa5df35ec1e5">CheckStackEntry</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#a28c35f927ea9cd56d6fd375515d9718">move</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#c999ddba3bf01b4065e08877374ded68">name</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#7f4221ae0624797917ababa5aeb835c9">record</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">HashKey&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#796749dd6e23322c40f3443dde165ab9">hash</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#e25741997b3fd7c73e99a6aa8b15c5b5">path</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#79ee68acf7c5e66b1d20551ba8178a8f">proofLimit</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#eb2661db7d513a9d9d49567975cfe7cc">disproofLimit</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00017">17</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="2b34db795ed9b21a37246d1cc6913126"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::CheckStackEntry" ref="2b34db795ed9b21a37246d1cc6913126" args="(const CheckMove *nextMove, const char *name, const CheckHashRecord *record, const HashKey &amp;, const PathEncoding &amp;, unsigned int proofLimit=0, unsigned int disproofLimit=0)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::CheckStackEntry::CheckStackEntry           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> *&nbsp;</td>
+          <td class="paramname"> <em>nextMove</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em> = <code>0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8cc-source.html">checkStack.cc</a> の <a class="el" href="checkStack_8cc-source.html#l00009">9</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7f5aed9ba1af7dea0c0caa5df35ec1e5"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::CheckStackEntry" ref="7f5aed9ba1af7dea0c0caa5df35ec1e5" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::CheckStackEntry::CheckStackEntry           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="a28c35f927ea9cd56d6fd375515d9718"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::move" ref="a28c35f927ea9cd56d6fd375515d9718" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#a28c35f927ea9cd56d6fd375515d9718">osl::checkmate::CheckStackEntry::move</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkStack_8cc-source.html#l00062">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c999ddba3bf01b4065e08877374ded68"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::name" ref="c999ddba3bf01b4065e08877374ded68" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#c999ddba3bf01b4065e08877374ded68">osl::checkmate::CheckStackEntry::name</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkStack_8cc-source.html#l00062">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7f4221ae0624797917ababa5aeb835c9"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::record" ref="7f4221ae0624797917ababa5aeb835c9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a>* <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#7f4221ae0624797917ababa5aeb835c9">osl::checkmate::CheckStackEntry::record</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkStack_8cc-source.html#l00062">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="796749dd6e23322c40f3443dde165ab9"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::hash" ref="796749dd6e23322c40f3443dde165ab9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HashKey <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#796749dd6e23322c40f3443dde165ab9">osl::checkmate::CheckStackEntry::hash</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e25741997b3fd7c73e99a6aa8b15c5b5"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::path" ref="e25741997b3fd7c73e99a6aa8b15c5b5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#e25741997b3fd7c73e99a6aa8b15c5b5">osl::checkmate::CheckStackEntry::path</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkStack_8cc-source.html#l00062">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="79ee68acf7c5e66b1d20551ba8178a8f"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::proofLimit" ref="79ee68acf7c5e66b1d20551ba8178a8f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#79ee68acf7c5e66b1d20551ba8178a8f">osl::checkmate::CheckStackEntry::proofLimit</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkStack_8cc-source.html#l00062">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eb2661db7d513a9d9d49567975cfe7cc"></a><!-- doxytag: member="osl::checkmate::CheckStackEntry::disproofLimit" ref="eb2661db7d513a9d9d49567975cfe7cc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="structosl_1_1checkmate_1_1CheckStackEntry.html#eb2661db7d513a9d9d49567975cfe7cc">osl::checkmate::CheckStackEntry::disproofLimit</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkStack_8h-source.html">checkStack.h</a> の <a class="el" href="checkStack_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkStack_8cc-source.html#l00062">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="checkStack_8h-source.html">checkStack.h</a><li><a class="el" href="checkStack_8cc-source.html">checkStack.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

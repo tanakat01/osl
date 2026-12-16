@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptype.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>ptype.h</h1><code>#include &quot;<a class="el" href="include_2osl_2config_8h-source.html">osl/config.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="player_8h-source.html">osl/player.h</a>&quot;</code><br>
+<code>#include &lt;cassert&gt;</code><br>
+<code>#include &lt;iosfwd&gt;</code><br>
+
+<p>
+<div class="dynheader">
+ptype.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="ptype_8h__incl.gif" border="0" usemap="#ptype.h_map" alt=""></center>
+<map name="ptype.h_map">
+<area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="133,84,227,111"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="301,84,395,111"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="ptype_8h__dep__incl.gif" border="0" usemap="#ptype.hdep_map" alt=""></center>
+<map name="ptype.hdep_map">
+<area shape="rect" href="ptypePtypeProbTable_8h.html" title="ptypePtypeProbTable.h" alt="" coords="275,84,440,111"><area shape="rect" href="immediateCheckmateTable_8h.html" title="immediateCheckmateTable.h" alt="" coords="1324,84,1532,111"><area shape="rect" href="tables_8cc.html" title="tables.cc" alt="" coords="1445,393,1523,420"><area shape="rect" href="liberty8Table_8h.html" title="liberty8Table.h" alt="" coords="645,239,757,265"><area shape="rect" href="moveSignature_8h.html" title="moveSignature.h" alt="" coords="580,161,711,188"><area shape="rect" href="numSimpleEffect_8h.html" title="numSimpleEffect.h" alt="" coords="1975,161,2116,188"><area shape="rect" href="alwaysMove_8h.html" title="alwaysMove.h" alt="" coords="1472,239,1581,265"><area shape="rect" href="ptypeEvalTraits_8h.html" title="ptypeEvalTraits.h" alt="" coords="4113,84,4241,111"><area shape="rect" href="hashState_8h.html" title="hashState.h" alt="" coords="2956,161,3055,188"><area shape="rect" href="move_8h.html" title="move.h" alt="" coords="3121,84,3191,111"><area shape="rect" href="moveAdaptor_8h.html" title="moveAdaptor.h" alt="" coords="1577,161,1697,188"><area shape="rect" href="kanjiMove_8h.html" title="kanjiMove.h" alt="" coords="3180,161,3276,188"><area shape="rect" href="quiescenceRecord_8h.html" title="quiescenceRecord.h" alt="" coords="3300,161,3447,188"><area shape="rect" href="pawnMaskState_8h.html" title="pawnMaskState.h" alt="" coords="2853,316,2987,343"><area shape="rect" href="simpleState_8h.html" title="simpleState.h" alt="" coords="1656,239,1765,265"><area shape="rect" href="ptypeProgress_8h.html" title="ptypeProgress.h" alt="" coords="1472,316,1597,343"><area shape="rect" href="kanjiPrint_8cc.html" title="kanjiPrint.cc" alt="" coords="3471,161,3567,188"><area shape="rect" href="captureFrom_8h.html" title="captureFrom.h" alt="" coords="1961,239,2076,265"><area shape="rect" href="checkFilter_8h.html" title="checkFilter.h" alt="" coords="2341,239,2440,265"><area shape="rect" href="move__action_2concept_8h.html" title="concept.h" alt="" coords="2849,161,2932,188"><area shape="rect" href="notKingOpenFilter_8h.html" title="notKingOpenFilter.h" alt="" coords="3524,239,3668,265"><area shape="rect" href="safeFilter_8h.html" title="safeFilter.h" alt="" coords="3743,239,3831,265"><area shape="rect" href="toAroundKing24Filter_8h.html" title="toAroundKing24Filter.h" alt="" coords="4039,239,4201,265"><area shape="rect" href="toAroundKing8Filter_8h.html" title="toAroundKing8Filter.h" alt="" coords="3860,239,4015,265"><area shape="rect" href="allMoves_8h.html" title="allMoves.h" alt="" coords="2585,239,2673,265"><area shape="rect" href="drop_8h.html" title="drop.h" alt="" coords="2860,239,2921,265"><area shape="rect" href="directCheck_8h.html" title="directCheck.h" alt="" coords="4265,84,4372,111"><area shape="rect" href="kingOpenMove_8h.html" title="kingOpenMove.h" alt="" coords="3856,84,3984,111"><area shape="rect" href="safeMove_8h.html" title="safeMove.h" alt="" coords="3793,161,3887,188"><area shape="rect" href="pawnDropCheckmate_8h.html" title="pawnDropCheckmate.h" alt="" coords="2140,161,2311,188"><area shape="rect" href="addEffect8_8h.html" title="addEffect8.h" alt="" coords="4396,84,4497,111"><area shape="rect" href="addEffect8Table_8h.html" title="addEffect8Table.h" alt="" coords="3429,316,3563,343"><area shape="rect" href="addEffectTable_8h.html" title="addEffectTable.h" alt="" coords="1621,316,1747,343"><area shape="rect" href="safeDropMajorPiece_8h.html" title="safeDropMajorPiece.h" alt="" coords="4521,84,4681,111"><area shape="rect" href="piece_8h.html" title="piece.h" alt="" coords="2627,84,2693,111"><area shape="rect" href="effect5x3Table_8h.html" title="effect5x3Table.h" alt="" coords="785,161,908,188"><area shape="rect" href="effect5x3Table_8cc.html" title="effect5x3Table.cc" alt="" coords="781,239,912,265"><area shape="rect" href="ptypeList_8h.html" title="ptypeList.h" alt="" coords="983,161,1073,188"><area shape="rect" href="ptypeTable_8h.html" title="ptypeTable.h" alt="" coords="1097,161,1199,188"><area shape="rect" href="boardBitMask_8cc.html" title="boardBitMask.cc" alt="" coords="936,239,1061,265"><area shape="rect" href="ptype_8cc.html" title="ptype.cc" alt="" coords="1085,239,1160,265"><area shape="rect" href="ptypeTraits_8h.html" title="ptypeTraits.h" alt="" coords="1097,84,1199,111"><area shape="rect" href="printPtypeO_8cc.html" title="printPtypeO.cc" alt="" coords="4705,84,4817,111"><area shape="rect" href="addEffect_8h.html" title="addEffect.h" alt="" coords="200,161,293,188"><area shape="rect" href="defense_8h.html" title="defense.h" alt="" coords="387,239,469,265"><area shape="rect" href="category_2escape_8h.html" title="escape.h" alt="" coords="317,161,397,188"><area shape="rect" href="ptypePtypeProbTable_8cc.html" title="ptypePtypeProbTable.cc" alt="" coords="5,161,176,188"><area shape="rect" href="immediateCheckmate_8tcc.html" title="immediateCheckmate.tcc" alt="" coords="2385,161,2572,188"><area shape="rect" href="immediateCheckmateTable_8cc.html" title="immediateCheckmateTable.cc" alt="" coords="1184,239,1397,265"></map>
+</div>
+
+<p>
+<a href="ptype_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(player, ptype)&nbsp;&nbsp;&nbsp;static_cast&lt;PtypeO&gt;(static_cast&lt;int&gt;(ptype)-(16&amp;static_cast&lt;int&gt;(player)))</td></tr>
+
+<tr><td colspan="2"><br><h2>列挙型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">osl::Ptype</a> { <br>
+&nbsp;&nbsp;<a class="el" href="namespaceosl.html">osl::PTYPE_EMPTY</a> = 0, 
+<a class="el" href="namespaceosl.html">osl::PTYPE_EDGE</a> = 1, 
+<a class="el" href="namespaceosl.html">osl::PPAWN</a> = 2, 
+<a class="el" href="namespaceosl.html">osl::PLANCE</a> = 3, 
+<br>
+&nbsp;&nbsp;<a class="el" href="namespaceosl.html">osl::PKNIGHT</a> = 4, 
+<a class="el" href="namespaceosl.html">osl::PSILVER</a> = 5, 
+<a class="el" href="namespaceosl.html">osl::PBISHOP</a> = 6, 
+<a class="el" href="namespaceosl.html">osl::PROOK</a> = 7, 
+<br>
+&nbsp;&nbsp;<a class="el" href="namespaceosl.html">osl::KING</a> = 8, 
+<a class="el" href="namespaceosl.html">osl::GOLD</a> = 9, 
+<a class="el" href="namespaceosl.html">osl::PAWN</a> = 10, 
+<a class="el" href="namespaceosl.html">osl::LANCE</a> = 11, 
+<br>
+&nbsp;&nbsp;<a class="el" href="namespaceosl.html">osl::KNIGHT</a> = 12, 
+<a class="el" href="namespaceosl.html">osl::SILVER</a> = 13, 
+<a class="el" href="namespaceosl.html">osl::BISHOP</a> = 14, 
+<a class="el" href="namespaceosl.html">osl::ROOK</a> = 15, 
+<br>
+&nbsp;&nbsp;<a class="el" href="namespaceosl.html">osl::PTYPE_MIN</a> = 0, 
+<a class="el" href="namespaceosl.html">osl::PTYPE_BASIC_MIN</a> = KING, 
+<a class="el" href="namespaceosl.html">osl::PTYPE_PIECE_MIN</a> = 2, 
+<a class="el" href="namespaceosl.html">osl::PTYPE_MAX</a> = 15
+<br>
+ }</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">駒の種類を4ビットでコード化する  <a href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">osl::PtypeO</a> { <a class="el" href="namespaceosl.html">osl::PTYPEO_MIN</a> =  PTYPE_EMPTY-16, 
+<a class="el" href="namespaceosl.html">osl::PTYPEO_MAX</a> =  15
+ }</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Player + Ptype [-15, 15] PtypeO の O は Owner の O  <a href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::istream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ae1bc7cf59755fd0a6fb449a1a69602c4">osl::operator&gt;&gt;</a> (std::istream &amp;is, Ptype &amp;ptype)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a7a6649529e5990bdd2c7e1529df1d9ac">osl::operator&lt;&lt;</a> (std::ostream &amp;<a class="el" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, const Ptype ptype)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a3a26207f05fd4bc3d7d9796b022745f9">osl::isValid</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">int等からcastして作ったptypeが，正しい範囲に入っているかどうかのチェック  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::isPiece</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ptypeが空白やEDGEでないかのチェック  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2">osl::isBasic</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ptypeが基本型(promoteしていない)かのチェック  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a8d82f791d88c22f18fd798b969a26c15">osl::isPromoted</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ptypeがpromote後の型かどうかのチェック  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4">osl::canPromote</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Ptype&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613">osl::unpromote</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Ptype&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a">osl::promote</a> (Ptype ptype)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a2ee416d2be272fa3bf72ac6f4859897b">osl::isMajorBasic</a> (Ptype ptype)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#aad0547f535cf220cf87a83d363ff34b1">osl::isMajor</a> (Ptype ptype)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">osl::ptypeOIndex</a> (PtypeO ptypeo)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">osl::newPtypeO</a> (Player player, Ptype ptype)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Ptype&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">osl::getPtype</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ac2d2ef7e2ed3de6bf5e7512d5fdaebe2">osl::promote</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promote不可のptypeを与えてはいけない．  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#acddcf8b92da31a96fe9bb3bf3d7981d8">osl::promoteWithMask</a> (PtypeO ptypeO, int promoteMask)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pieceをpromoteさせるためのもの promoteMaskは0x80000 か0  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ab4ae20d8c2a8d0ec3bb7ff8799a6b020">osl::unpromote</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promoteしていないptypeを与えてもよい  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::unpromoteWithMask</a> (PtypeO ptypeO, int promoteMask)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pieceをpromoteさせるためのもの promoteMaskは0x80000 か0  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a1f691dbe4da734c78117ddda11220f6d">osl::isValidPtypeO</a> (int ptypeO)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ae1c9ab3a67f7d425af2c3a910207c831">osl::isPiece</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">EMPTY, EDGEではない  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Player&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a65d930639ed7ed3281dd224d4d50dca5">osl::getOwner</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#af600ae9ec280a657ee2422fff8c43cf6">osl::captured</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">unpromoteすると共に，ownerを反転する．  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#afc0dbb976e01595e25a1ecbb5fe446f1">osl::canPromote</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a5b06aa8bccf194e1d9604e83882214d8">osl::isPromoted</a> (PtypeO ptypeO)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ptypeOが promote済みかどうか  <a href="ptype_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a1e9869d9bcbf5460e9c51b6d59262238">osl::operator&lt;&lt;</a> (std::ostream &amp;<a class="el" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, const PtypeO ptypeO)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">osl::PTYPE_SIZE</a> = PTYPE_MAX-PTYPE_MIN+1</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a092bb016189221432dbda9ef220eabaa">osl::PTYPEO_EMPTY</a> = newPtypeO(BLACK,PTYPE_EMPTY)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const PtypeO&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ac85d68cf6233de1f203fb7c5468a6396">osl::PTYPEO_EDGE</a> = newPtypeO(WHITE,PTYPE_EDGE)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">osl::PTYPEO_SIZE</a> = PTYPEO_MAX-PTYPEO_MIN+1</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="85c93ced54d11c64b0dc9f0541516d10"></a><!-- doxytag: member="ptype.h::NEW_PTYPEO" ref="85c93ced54d11c64b0dc9f0541516d10" args="(player, ptype)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NEW_PTYPEO          </td>
+          <td>(</td>
+          <td class="paramtype">player,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptype&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;static_cast&lt;PtypeO&gt;(static_cast&lt;int&gt;(ptype)-(16&amp;static_cast&lt;int&gt;(player)))</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptype_8h-source.html">ptype.h</a> の <a class="el" href="ptype_8h-source.html#l00126">126</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="numSimpleEffect_8tcc-source.html#l00049">osl::effect::NumSimpleEffectTable&lt; State &gt;::doEffect()</a>, と <a class="el" href="simpleState_8tcc-source.html#l00027">osl::state::SimpleState::forEachEffectOfPiece()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

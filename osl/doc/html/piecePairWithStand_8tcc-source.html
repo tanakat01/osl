@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>piecePairWithStand.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>piecePairWithStand.tcc</h1><a href="piecePairWithStand_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* piecePairWithStand.tcc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef EVAL_PPAIR_PIECEPAIRWITHSTAND_TCC</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define EVAL_PPAIR_PIECEPAIRWITHSTAND_TCC</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="piecePairWithStand_8h.html">osl/eval/ppair/piecePairWithStand.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="pieceValues_8h.html">osl/container/pieceValues.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00010"></a>00010 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#65803a459bb419632e41a0b8cc212abc" title="関係の値をPiece 毎の価値に変換する.">osl::eval::ppair::PiecePairWithStand&lt;Table&gt;::</a>
+<a name="l00011"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#65803a459bb419632e41a0b8cc212abc">00011</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#65803a459bb419632e41a0b8cc212abc" title="関係の値をPiece 毎の価値に変換する.">setValues</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1container_1_1PieceValues.html" title="駒番号-&amp;gt;intの配列.">container::PieceValues</a>&amp; values)
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#16400fcf47f8660381427832c0a33637" title="関係の値をPiece 毎の価値に変換する.">base_t::setValues</a>(state, values);
+<a name="l00014"></a>00014   <span class="comment">// 速度は無視</span>
+<a name="l00015"></a>00015   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>; i++) 
+<a name="l00016"></a>00016   {
+<a name="l00017"></a>00017     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece = state.getPieceOf(i);
+<a name="l00018"></a>00018     <span class="keywordflow">if</span> (piece.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>())
+<a name="l00019"></a>00019       <span class="keywordflow">continue</span>;
+<a name="l00020"></a>00020     values[i] += <a class="code" href="namespaceosl_1_1eval.html#a7089d57a861eb76252583d69cee57ead">Ptype_Eval_Table</a>.<a class="code" href="classosl_1_1eval_1_1PtypeEvalTable.html#abe7af2940384957202720bebed103d04" title="先手から見たptypeOの駒の価値">value</a>(piece.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>());
+<a name="l00021"></a>00021     assert(<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>(piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()));
+<a name="l00022"></a>00022     <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html#a2ee416d2be272fa3bf72ac6f4859897b">isMajorBasic</a>(piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()))
+<a name="l00023"></a>00023     {
+<a name="l00024"></a>00024       values[i] += <a class="code" href="namespaceosl_1_1eval.html#a7089d57a861eb76252583d69cee57ead">Ptype_Eval_Table</a>.<a class="code" href="classosl_1_1eval_1_1PtypeEvalTable.html#abe7af2940384957202720bebed103d04" title="先手から見たptypeOの駒の価値">value</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(piece.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>(), <a class="code" href="namespaceosl.html">PAWN</a>));
+<a name="l00025"></a>00025     }
+<a name="l00026"></a>00026   }
+<a name="l00027"></a>00027 }
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00030"></a>00030 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#42bbaebc2826ee5e09a02e2891a22227">osl::eval::ppair::PiecePairWithStand&lt;Table&gt;::</a>
+<a name="l00031"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#3b7ab3b848e254b37059267054d066ec">00031</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#42bbaebc2826ee5e09a02e2891a22227">standBonus</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00032"></a>00032 {
+<a name="l00033"></a>00033   <span class="keywordtype">int</span> result = 0;
+<a name="l00034"></a>00034   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>; i++) 
+<a name="l00035"></a>00035   {
+<a name="l00036"></a>00036     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece = state.getPieceOf(i);
+<a name="l00037"></a>00037     <span class="keywordflow">if</span> (piece.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>())
+<a name="l00038"></a>00038       <span class="keywordflow">continue</span>;
+<a name="l00039"></a>00039     result += <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#42bbaebc2826ee5e09a02e2891a22227">standBonus</a>(piece.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>());
+<a name="l00040"></a>00040   }
+<a name="l00041"></a>00041   <span class="keywordflow">return</span> result;
+<a name="l00042"></a>00042 }
+<a name="l00043"></a>00043 
+<a name="l00044"></a>00044 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00045"></a>00045 <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#476b90cf3ca09f7fd02b870237cb0f2e">osl::eval::ppair::PiecePairWithStand&lt;Table&gt;::</a>
+<a name="l00046"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#476b90cf3ca09f7fd02b870237cb0f2e">00046</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#476b90cf3ca09f7fd02b870237cb0f2e">PiecePairWithStand</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) 
+<a name="l00047"></a>00047   : <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">base_t</a>(state)
+<a name="l00048"></a>00048 {
+<a name="l00049"></a>00049   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>; i++) 
+<a name="l00050"></a>00050   {
+<a name="l00051"></a>00051     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece = state.getPieceOf(i);
+<a name="l00052"></a>00052     <span class="keywordflow">if</span> (piece.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>())
+<a name="l00053"></a>00053       <span class="keywordflow">continue</span>;
+<a name="l00054"></a>00054     <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html#c0b26788117d81a12ba2f055f508101b">base_t::val</a> += <a class="code" href="namespaceosl_1_1eval.html#a7089d57a861eb76252583d69cee57ead">Ptype_Eval_Table</a>.<a class="code" href="classosl_1_1eval_1_1PtypeEvalTable.html#abe7af2940384957202720bebed103d04" title="先手から見たptypeOの駒の価値">value</a>(piece.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>());
+<a name="l00055"></a>00055   }
+<a name="l00056"></a>00056   <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html#c0b26788117d81a12ba2f055f508101b">base_t::val</a> += <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#42bbaebc2826ee5e09a02e2891a22227">standBonus</a>(state);
+<a name="l00057"></a>00057 }
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059 <span class="preprocessor">#endif </span><span class="comment">/* EVAL_PPAIR_PIECEPAIRWITHSTAND_TCC */</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00061"></a>00061 <span class="comment">// ;;; mode:c++</span>
+<a name="l00062"></a>00062 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00063"></a>00063 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

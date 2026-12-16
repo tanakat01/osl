@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>generate.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>generate.cc</h1><code>#include &quot;<a class="el" href="standardMoveGenerator_8h-source.html">osl/category/standardMoveGenerator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="categoryListUtil_8h-source.html">osl/category/categoryListUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveLogProbSet_8h-source.html">osl/container/moveLogProbSet.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csaRecord_8h-source.html">osl/record/csaRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMove_8h-source.html">osl/apply_move/applyMove.h</a>&quot;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+<code>#include &lt;cmath&gt;</code><br>
+
+<p>
+<div class="dynheader">
+generate.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="generate_8cc__incl.gif" border="0" usemap="#generate.cc_map" alt=""></center>
+<map name="generate.cc_map">
+<area shape="rect" href="standardMoveGenerator_8h.html" title="osl/category/standardMoveGenerator.h" alt="" coords="2220,84,2489,111"><area shape="rect" href="categoryListUtil_8h.html" title="osl/category/categoryListUtil.h" alt="" coords="4124,161,4337,188"><area shape="rect" href="moveLogProbSet_8h.html" title="osl/container/moveLogProbSet.h" alt="" coords="3400,239,3629,265"><area shape="rect" href="csaRecord_8h.html" title="osl/record/csaRecord.h" alt="" coords="4381,239,4547,265"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="1979,316,2181,343"><area shape="rect" href="categoryList_8h.html" title="osl/category/categoryList.h" alt="" coords="3933,239,4125,265"><area shape="rect" href="takeBack_8h.html" title="osl/category/takeBack.h" alt="" coords="231,161,404,188"><area shape="rect" href="check_8h.html" title="osl/category/check.h" alt="" coords="3095,161,3247,188"><area shape="rect" href="kingEscape_8h.html" title="osl/category/kingEscape.h" alt="" coords="639,161,825,188"><area shape="rect" href="category_2capture_8h.html" title="osl/category/capture.h" alt="" coords="849,161,1012,188"><area shape="rect" href="addEffect_8h.html" title="osl/category/addEffect.h" alt="" coords="3689,161,3865,188"><area shape="rect" href="category_2promote_8h.html" title="osl/category/promote.h" alt="" coords="2900,161,3071,188"><area shape="rect" href="category_2escape_8h.html" title="osl/category/escape.h" alt="" coords="3271,161,3431,188"><area shape="rect" href="defense_8h.html" title="osl/category/defense.h" alt="" coords="2375,161,2540,188"><area shape="rect" href="ptypePosition_8h.html" title="osl/category/ptypePosition.h" alt="" coords="2151,161,2351,188"><area shape="rect" href="pawn_8h.html" title="osl/category/pawn.h" alt="" coords="2729,161,2876,188"><area shape="rect" href="lance_8h.html" title="osl/category/lance.h" alt="" coords="1036,161,1185,188"><area shape="rect" href="silver_8h.html" title="osl/category/silver.h" alt="" coords="1209,161,1356,188"><area shape="rect" href="mate_8h.html" title="寄せ関係のカテゴリ" alt="" coords="1380,161,1529,188"><area shape="rect" href="bigramPosition_8h.html" title="osl/category/bigramPosition.h" alt="" coords="3455,161,3665,188"><area shape="rect" href="classify_8h.html" title="osl/category/classify.h" alt="" coords="3889,161,4049,188"><area shape="rect" href="pass_8h.html" title="osl/category/pass.h" alt="" coords="1553,161,1697,188"><area shape="rect" href="gold_8h.html" title="osl/category/gold.h" alt="" coords="2564,161,2705,188"><area shape="rect" href="majorPiece_8h.html" title="osl/category/majorPiece.h" alt="" coords="428,161,615,188"><area shape="rect" href="knight_8h.html" title="osl/category/knight.h" alt="" coords="1972,161,2127,188"><area shape="rect" href="breakThreatmate_8h.html" title="osl/category/breakThreatmate.h" alt="" coords="1721,161,1948,188"><area shape="rect" href="categoryConcept_8h.html" title="osl/category/categoryConcept.h" alt="" coords="3812,316,4036,343"><area shape="rect" href="categoryEnv_8h.html" title="osl/category/categoryEnv.h" alt="" coords="2047,239,2239,265"><area shape="rect" href="categoryTraits_8h.html" title="osl/category/categoryTraits.h" alt="" coords="2356,239,2559,265"><area shape="rect" href="probTable_8h.html" title="osl/category/probTable.h" alt="" coords="2501,316,2677,343"><area shape="rect" href="capture___8h.html" title="osl/move_generator/capture_.h" alt="" coords="2205,316,2427,343"><area shape="rect" href="store_8h.html" title="osl/move_action/store.h" alt="" coords="645,239,819,265"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="3492,393,3583,420"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2333,471,2437,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2387,393,2475,420"><area shape="rect" href="effectUtil_8h.html" title="osl/effect_util/effectUtil.h" alt="" coords="3197,239,3376,265"><area shape="rect" href="moveLogProbVector_8h.html" title="osl/container/moveLogProbVector.h" alt="" coords="3653,239,3901,265"><area shape="rect" href="moveLogProb_8h.html" title="osl/moveLogProb.h" alt="" coords="3593,316,3737,343"><area shape="rect" href="categoryFlags_8h.html" title="osl/category/categoryFlags.h" alt="" coords="3948,393,4151,420"><area shape="rect" href="linearMoveMap_8h.html" title="osl/container/linearMoveMap.h" alt="" coords="3353,316,3569,343"><area shape="rect" href="record_8h.html" title="osl/record/record.h" alt="" coords="4257,316,4399,343"><area shape="rect" href="csa_8h.html" title="osl/record/csa.h" alt="" coords="4060,316,4183,343"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1788,393,2052,420"></map>
+</div>
+
+<p>
+<a href="generate_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a> (const char *prog)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generate_8cc.html#9a72c1b3392952b9ba42de766a3ab557">testFile</a> (const char *file_name)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generate_8cc.html#96e167ab74ea11cb79d866e3e0b68477">testState</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> = 800</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">move generation limit  <a href="#093d9695bc7f56e2e457d8ccf15652c1"></a><br></td></tr>
+</table>
+<hr><h2>関数</h2>
+<a class="anchor" name="3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="generate.cc::main" ref="3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generate_8cc-source.html">generate.cc</a> の <a class="el" href="generate_8cc-source.html#l00026">26</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="generate_8cc-source.html#l00069">testFile()</a>, と <a class="el" href="generate_8cc-source.html#l00013">usage()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9a72c1b3392952b9ba42de766a3ab557"></a><!-- doxytag: member="generate.cc::testFile" ref="9a72c1b3392952b9ba42de766a3ab557" args="(const char *file_name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void testFile           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>file_name</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+定跡が終ってから 
+<p> <a class="el" href="generate_8cc-source.html">generate.cc</a> の <a class="el" href="generate_8cc-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorPerf_8cc-source.html#l00020">history</a>, <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="moveStack_8h-source.html#l00024">osl::container::MoveStack::push()</a>, <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>, と <a class="el" href="generate_8cc-source.html#l00055">testState()</a>.</p>
+
+<p>参照元 <a class="el" href="generate_8cc-source.html#l00026">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96e167ab74ea11cb79d866e3e0b68477"></a><!-- doxytag: member="generate.cc::testState" ref="96e167ab74ea11cb79d866e3e0b68477" args="(const CategoryEnv &amp;env)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void testState           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generate_8cc-source.html">generate.cc</a> の <a class="el" href="generate_8cc-source.html#l00055">55</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, と <a class="el" href="categoryEnv_8h-source.html#l00029">osl::category::CategoryEnv::state</a>.</p>
+
+<p>参照元 <a class="el" href="generate_8cc-source.html#l00069">testFile()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="364112f4dc61f0649eec6b78e586509d"></a><!-- doxytag: member="generate.cc::usage" ref="364112f4dc61f0649eec6b78e586509d" args="(const char *prog)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void usage           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>prog</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generate_8cc-source.html">generate.cc</a> の <a class="el" href="generate_8cc-source.html#l00013">13</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="category__perf_8cc-source.html#l00063">main()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="093d9695bc7f56e2e457d8ccf15652c1"></a><!-- doxytag: member="generate.cc::limit" ref="093d9695bc7f56e2e457d8ccf15652c1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> = 800          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+move generation limit 
+<p>
+
+<p> <a class="el" href="generate_8cc-source.html">generate.cc</a> の <a class="el" href="generate_8cc-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="categoryUtil_8h-source.html#l00185">osl::category::CategoryUtil&lt; Category &gt;::generate()</a>, <a class="el" href="category__perf_8cc-source.html#l00063">main()</a>, <a class="el" href="generatorPerf_8cc-source.html#l00047">nextMoves()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00316">osl::game_playing::SearchPlayer::pickUpBestMoves()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01514">TCMalloc_Central_FreeList::Populate()</a>, <a class="el" href="searchBase_8h-source.html#l00123">osl::search::SearchBase&lt; osl::eval::ProgressEval, osl::search::SimpleHashTable, osl::search::CountRecorder, osl::search::RealizationProbability &gt;::recordCheckmateResult()</a>, <a class="el" href="checkstat_8cc-source.html#l00400">search()</a>, <a class="el" href="category__perf_8cc-source.html#l00139">test_position()</a>, と <a class="el" href="generate_8cc-source.html#l00069">testFile()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

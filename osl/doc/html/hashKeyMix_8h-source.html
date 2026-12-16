@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>hashKeyMix.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>hashKeyMix.h</h1><a href="hashKeyMix_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* hashKeyMix.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _HASH_KEY_MIX_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _HASH_KEY_MIX_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="pieceStand_8h.html">osl/pieceStand.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00007"></a>00007 <span class="keyword">namespace </span>osl
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009 <span class="keyword">namespace </span><a class="code" href="structhash.html">hash</a>
+<a name="l00010"></a>00010 {
+<a name="l00016"></a>00016   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> hash1_t,<span class="keyword">typename</span> hash2_t&gt;
+<a name="l00017"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html">00017</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>{
+<a name="l00018"></a>00018   <span class="keyword">private</span>:
+<a name="l00019"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">00019</a>     hash1_t <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>;
+<a name="l00020"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">00020</a>     hash2_t <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>;
+<a name="l00021"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">00021</a>     hash1_t <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>; }
+<a name="l00022"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#d88053bddbffde7a553a7d599e006392">00022</a>     hash1_t &amp; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>; }
+<a name="l00023"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">00023</a>     hash2_t <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>; }
+<a name="l00024"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#2a2d3c15ffe74d95085d1ed41c7c53b1">00024</a>     hash2_t &amp; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>; }
+<a name="l00025"></a>00025   <span class="keyword">public</span>:
+<a name="l00026"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3c8e2cff245922ac69d7e2d895ca5203">00026</a>     <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3c8e2cff245922ac69d7e2d895ca5203">HashKeyMix</a>() :<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>(),<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>(){
+<a name="l00027"></a>00027     }
+<a name="l00028"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#fa9300c7aa5254a65de5609862de1b30">00028</a>     <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3c8e2cff245922ac69d7e2d895ca5203">HashKeyMix</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> v0, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> v1, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> v2,
+<a name="l00029"></a>00029             <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> v3, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> v4, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> v5) 
+<a name="l00030"></a>00030       : <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>(v0,v1,v2,v3,v4,v5),<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>(v0,v1,v2,v3,v4,v5){
+<a name="l00031"></a>00031     }
+<a name="l00032"></a>00032   <span class="keyword">public</span>:
+<a name="l00033"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#ec999d7f3b4440b1ec8f0a1089439eff">00033</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#ec999d7f3b4440b1ec8f0a1089439eff">isSameBoard</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; key)<span class="keyword"> const</span>{
+<a name="l00034"></a>00034       <span class="keywordflow">if</span>(<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.isSameBoard(key.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>())){
+<a name="l00035"></a>00035         assert(<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.isSameBoard(key.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()));
+<a name="l00036"></a>00036         <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00037"></a>00037       }
+<a name="l00038"></a>00038       assert(!<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.isSameBoard(key.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()));
+<a name="l00039"></a>00039       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00040"></a>00040     }
+<a name="l00041"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#e6dd8d9611870eeec179d3777a74ccfa">00041</a>     <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#e6dd8d9611870eeec179d3777a74ccfa">operator+=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; r){
+<a name="l00042"></a>00042       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>+=r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>();
+<a name="l00043"></a>00043       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>+=r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>();
+<a name="l00044"></a>00044       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00045"></a>00045     }
+<a name="l00046"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#401d4acb9a16ddbd4e721a20ea3404cc">00046</a>     <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#401d4acb9a16ddbd4e721a20ea3404cc">operator-=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; r){
+<a name="l00047"></a>00047       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>-=r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>();
+<a name="l00048"></a>00048       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>-=r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>();
+<a name="l00049"></a>00049       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00050"></a>00050     }
+<a name="l00051"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9bb2761096a0dda44dbe8608f89887e6">00051</a>     <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9bb2761096a0dda44dbe8608f89887e6">blackStand</a>()<span class="keyword"> const </span>{ 
+<a name="l00052"></a>00052       <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> ret=<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.blackStand();
+<a name="l00053"></a>00053       assert(ret==<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.blackStand());
+<a name="l00054"></a>00054       <span class="keywordflow">return</span> ret;
+<a name="l00055"></a>00055     }
+<a name="l00056"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#0d0bb76e5e64251fed9e42412542be32">00056</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#0d0bb76e5e64251fed9e42412542be32">changeTurn</a>() {
+<a name="l00057"></a>00057       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.changeTurn();
+<a name="l00058"></a>00058       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.changeTurn();
+<a name="l00059"></a>00059     }
+<a name="l00060"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#92607a8adf859e369ae00f369fba2ed5">00060</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#92607a8adf859e369ae00f369fba2ed5">setPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p){
+<a name="l00061"></a>00061       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.setPlayer(p);
+<a name="l00062"></a>00062       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.setPlayer(p);
+<a name="l00063"></a>00063     }
+<a name="l00064"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9175d8d51fd6f1b5e48d191cf2de1fd5">00064</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9175d8d51fd6f1b5e48d191cf2de1fd5">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>{
+<a name="l00065"></a>00065       <span class="keywordtype">bool</span> ret=<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.isPlayerOfTurn(p);
+<a name="l00066"></a>00066       assert(ret==<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.isPlayerOfTurn(p));
+<a name="l00067"></a>00067       <span class="keywordflow">return</span> ret;
+<a name="l00068"></a>00068     }
+<a name="l00069"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#a92ac0e3f550a1bda6ce1a5403d22a9f">00069</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#a92ac0e3f550a1bda6ce1a5403d22a9f">size</a>()<span class="keyword"> const</span>
+<a name="l00070"></a>00070 <span class="keyword">    </span>{
+<a name="l00071"></a>00071       <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.size(),<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.size());
+<a name="l00072"></a>00072     }
+<a name="l00073"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9a7c1dcbf18c49e929a6d2368352bd96">00073</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9a7c1dcbf18c49e929a6d2368352bd96">value</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i)<span class="keyword"> const </span>
+<a name="l00074"></a>00074 <span class="keyword">    </span>{
+<a name="l00075"></a>00075       assert(i&lt;<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#a92ac0e3f550a1bda6ce1a5403d22a9f">size</a>());
+<a name="l00076"></a>00076       <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.size() &gt; <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.size()) ? <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.value(i) : <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.value(i);
+<a name="l00077"></a>00077     }
+<a name="l00078"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#d002e99b2cb77b1c713b35cdac23658b">00078</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#d002e99b2cb77b1c713b35cdac23658b">setRandom</a>(){
+<a name="l00079"></a>00079       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a>.setRandom();
+<a name="l00080"></a>00080       <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a>.setRandom();
+<a name="l00081"></a>00081     }
+<a name="l00082"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#d88497d6e411a7cc600cc9949c2efd5a">00082</a>     <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#d88497d6e411a7cc600cc9949c2efd5a">operator==</a>(<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a> <span class="keyword">const</span>&amp; l, <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a> <span class="keyword">const</span>&amp; r){
+<a name="l00083"></a>00083       <span class="keywordtype">bool</span> ret=(l.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>()==r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>());
+<a name="l00084"></a>00084       assert(ret==(l.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()==r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()));
+<a name="l00085"></a>00085       <span class="keywordflow">return</span> ret;
+<a name="l00086"></a>00086     }
+<a name="l00090"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#dcaff0bf3210375197b46a8f479ee840">00090</a>     <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#dcaff0bf3210375197b46a8f479ee840" title="ここの順序はset等に入れるためだけに使うので，完全に一致する必要はない">operator&lt;</a>(<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a> <span class="keyword">const</span>&amp; l, <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a> <span class="keyword">const</span>&amp; r){
+<a name="l00091"></a>00091       <span class="keywordtype">bool</span> ret=(l.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>()&lt;r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a>());
+<a name="l00092"></a>00092       <span class="keywordflow">if</span>(ret){
+<a name="l00093"></a>00093         assert(l.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()&lt;r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>() ||
+<a name="l00094"></a>00094                r.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>()&lt;l.<a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a>());
+<a name="l00095"></a>00095       }
+<a name="l00096"></a>00096       <span class="keywordflow">return</span> ret;
+<a name="l00097"></a>00097     }
+<a name="l00098"></a><a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#85d33871139a0b5672ece6a9fe902a16">00098</a>     <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html#85d33871139a0b5672ece6a9fe902a16">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; h1,<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKeyMix.html" title="2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないこ...">HashKeyMix</a>&amp; h2){
+<a name="l00099"></a>00099       <span class="keywordflow">return</span> !(h1==h2);
+<a name="l00100"></a>00100     }
+<a name="l00101"></a>00101   };
+<a name="l00102"></a>00102 } <span class="comment">// namespace hash</span>
+<a name="l00103"></a>00103 } <span class="comment">// namespace osl</span>
+<a name="l00104"></a>00104 <span class="preprocessor">#endif </span><span class="comment">/* _HASH_KEY_MIX_H */</span>
+<a name="l00105"></a>00105 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00106"></a>00106 <span class="comment">// ;;; mode:c++</span>
+<a name="l00107"></a>00107 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00108"></a>00108 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

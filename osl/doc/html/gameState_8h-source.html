@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>gameState.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>gameState.h</h1><a href="gameState_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* gameState.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _GAMESTATE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _GAMESTATE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="hashEffectState_8h.html">osl/state/hashEffectState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">class </span>Sennichite;
+<a name="l00012"></a>00012   <span class="keyword">class </span>RepetitionCounter;
+<a name="l00013"></a>00013   <span class="keyword">namespace </span><a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>
+<a name="l00014"></a>00014   {
+<a name="l00015"></a>00015     <span class="keyword">class </span>SimpleState;
+<a name="l00016"></a>00016   }
+<a name="l00017"></a>00017   <span class="keyword">namespace </span>container
+<a name="l00018"></a>00018   {
+<a name="l00019"></a>00019     <span class="keyword">class </span>MoveStack;
+<a name="l00020"></a>00020   }
+<a name="l00021"></a>00021   <span class="keyword">namespace </span><a class="code" href="structhash.html">hash</a>
+<a name="l00022"></a>00022   {
+<a name="l00023"></a>00023     <span class="keyword">class </span>HashKeyStack;
+<a name="l00024"></a>00024   }
+<a name="l00025"></a>00025   <span class="keyword">namespace </span>game_playing
+<a name="l00026"></a>00026   {
+<a name="l00030"></a><a class="code" href="classosl_1_1game__playing_1_1GameState.html">00030</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>
+<a name="l00031"></a>00031     {
+<a name="l00032"></a>00032     <span class="keyword">private</span>:
+<a name="l00033"></a><a class="code" href="classosl_1_1game__playing_1_1GameState.html#9730be57b0fe652edfa0473763871e82">00033</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1game__playing_1_1GameState_1_1State.html">State</a>;
+<a name="l00034"></a>00034       boost::scoped_ptr&lt;State&gt; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#9730be57b0fe652edfa0473763871e82">stack</a>;
+<a name="l00035"></a>00035       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#073893168b4f7c777bc49ed9d6ef4e38">GameState</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1GameState_1_1State.html">State</a>&amp; src);
+<a name="l00036"></a>00036     <span class="keyword">public</span>:
+<a name="l00037"></a>00037       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#073893168b4f7c777bc49ed9d6ef4e38">GameState</a>(<span class="keyword">const</span> SimpleState&amp; initial_state);
+<a name="l00038"></a>00038       <a class="code" href="classosl_1_1game__playing_1_1GameState.html#b8b20e439939e53e6af48a1bdb49c2a8">~GameState</a>();
+<a name="l00039"></a>00039 
+<a name="l00040"></a><a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa574274ffc116b2f651607dd7565a92422c2e4">00040</a>       <span class="keyword">enum</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427">MoveType</a> { <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa574274ffc116b2f651607dd7565a92422c2e4">VALID</a>, <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427776a8fd9678fa3ad2204f081a24544d1">PAWN_DROP_FOUL</a>, <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427085d3f8d00e5f9684a2b3721ad5fd1b2">UNSAFE_KING</a>, <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa574277634b5c9f9fc6adb2ccf95d83461e718">OTHER_INVALID</a> };
+<a name="l00041"></a>00041       <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427">MoveType</a> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#6208ad72cd395a623a00c8daa3c40c12">isIllegal</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m) <span class="keyword">const</span>;
+<a name="l00042"></a>00042       <span class="keyword">const</span> <a class="code" href="classosl_1_1Sennichite.html">Sennichite</a> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#39402a7b0a0a968dd0bc8442d6f3d7a8">pushMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m);
+<a name="l00043"></a>00043       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#d1d1a6f1f1df7f01a65fc9dfa877bcdf">popMove</a>();
+<a name="l00044"></a>00044       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#1f8bca3dd05f56d381a8e5de614dbfa6">canPopMove</a>() <span class="keyword">const</span>;
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046       <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#351c5024a0c28f1dfb3e63f1eea93ad2">HashEffectState</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>() <span class="keyword">const</span>;
+<a name="l00047"></a>00047       <span class="keyword">const</span> <a class="code" href="classosl_1_1RepetitionCounter.html" title="千日手の検出.">RepetitionCounter</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#b02c685b7aba28c92142b24188742bf9">counter</a>() <span class="keyword">const</span>;
+<a name="l00048"></a>00048       <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">container::MoveStack</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#f806379bb3a8d87324b2f8069de25120">moveHistory</a>() <span class="keyword">const</span>;
+<a name="l00049"></a>00049       <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKeyStack.html">hash::HashKeyStack</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#2da3a1ce4454f3dcc0d5a9cf2d92086c">hashHistory</a>() <span class="keyword">const</span>;
+<a name="l00050"></a>00050       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#a36abfa4393c70dc636c508810628a7d">moves</a>() <span class="keyword">const</span>;
+<a name="l00051"></a><a class="code" href="classosl_1_1game__playing_1_1GameState.html#3876dc8b5a02e74e8b8e7cf4d2dcd275">00051</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#3876dc8b5a02e74e8b8e7cf4d2dcd275">ply</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#a36abfa4393c70dc636c508810628a7d">moves</a>() / 2 + 1; }
+<a name="l00052"></a>00052       <span class="keyword">const</span> SimpleState&amp; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#e90a31dd1a38f3f747e71670837685c3">getInitialState</a>() <span class="keyword">const</span>;
+<a name="l00053"></a>00053 
+<a name="l00059"></a>00059       <span class="keyword">const</span> boost::shared_ptr&lt;GameState&gt; <a class="code" href="classosl_1_1game__playing_1_1GameState.html#54e8e696b9d98adad1b8fc48f9c3311a" title="GameState のコピーを作る． 現在の局面を初期局面として扱うため， pushMoveしない限りpopMoveはできない...">clone</a>() <span class="keyword">const</span>;
+<a name="l00060"></a>00060     };
+<a name="l00061"></a>00061   } <span class="comment">// namespace game_playing</span>
+<a name="l00062"></a>00062 } <span class="comment">// namespace osl</span>
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064 <span class="preprocessor">#endif </span><span class="comment">/* _GAMESTATE_H */</span>
+<a name="l00065"></a>00065 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00066"></a>00066 <span class="comment">// ;;; mode:c++</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00068"></a>00068 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>dualDfpn.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>dualDfpn.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="dualDfpn_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* dualDfpn.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_DUALDFPN_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_DUALDFPN_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include &quot;<a class="code" href="numEffectState_8h.html">osl/numEffectState.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="proofDisproof_8h.html">osl/checkmate/proofDisproof.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="hashKey_8h.html">osl/hashKey.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &quot;<a class="code" href="pathEncoding_8h.html">osl/pathEncoding.h</a>&quot;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &quot;<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>&quot;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;memory&gt;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;limits&gt;</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00015"></a>00015 <span class="preprocessor"></span><span class="preprocessor">#  ifndef OSL_DFPN_SMP</span>
+<a name="l00016"></a>00016 <span class="preprocessor"></span><span class="preprocessor">#    define OSL_DFPN_SMP</span>
+<a name="l00017"></a>00017 <span class="preprocessor"></span><span class="preprocessor">#  endif</span>
+<a name="l00018"></a>00018 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00019"></a>00019 <span class="preprocessor"></span>
+<a name="l00020"></a>00020 <span class="keyword">namespace </span>osl
+<a name="l00021"></a>00021 {
+<a name="l00022"></a>00022   <span class="keyword">class </span>RepetitionCounter;
+<a name="l00023"></a>00023   <span class="keyword">namespace </span>checkmate
+<a name="l00024"></a>00024   {
+<a name="l00025"></a>00025     <span class="keyword">class </span>Dfpn;
+<a name="l00026"></a>00026     <span class="keyword">class </span>DfpnTable;
+<a name="l00028"></a><a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html">00028</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html" title="一般用詰み探索: 先手後手の詰みを別々に管理">DualDfpn</a>
+<a name="l00029"></a>00029     {
+<a name="l00030"></a>00030       <span class="keyword">struct </span>Shared;
+<a name="l00031"></a>00031       <span class="keyword">struct </span>Local;
+<a name="l00032"></a><a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#abfef32bf087b9340ce18090f34b4c5d1">00032</a>       <span class="keyword">struct </span>OraclePool;
+<a name="l00033"></a>00033       std::shared_ptr&lt;Shared&gt; <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#abfef32bf087b9340ce18090f34b4c5d1">shared</a>;
+<a name="l00034"></a><a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#afc3cabd5a80913fec8c8f7bbfcc6e742">00034</a>       std::unique_ptr&lt;Local&gt; <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#afc3cabd5a80913fec8c8f7bbfcc6e742">local</a>;
+<a name="l00035"></a>00035     <span class="keyword">public</span>:
+<a name="l00036"></a>00036       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#ae01cbf3962d18db14cc6d0bf61628be0">DualDfpn</a>(uint64_t ignored=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::numeric_limits&lt;uint64_t&gt;::max</a>());
+<a name="l00037"></a>00037       <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#ae01cbf3962d18db14cc6d0bf61628be0">DualDfpn</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html" title="一般用詰み探索: 先手後手の詰みを別々に管理">DualDfpn</a>&amp; src);
+<a name="l00038"></a>00038       <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a25d9bc8c9886a38c058f8be01f9fe3df">~DualDfpn</a>();
+<a name="l00039"></a>00039 
+<a name="l00040"></a>00040       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#ad63022a2c43e6980a02b385be40ca0fb">setRootPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>);
+<a name="l00041"></a>00041       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00042"></a>00042       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#afb920ec05819e54cc9c5796bd3ffdb91">findProof</a>(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00043"></a>00043                               <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00044"></a>00044                               <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00050"></a>00050       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00051"></a><a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a27502def9c510b56b0d0a5f6d3bad39c">00051</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a27502def9c510b56b0d0a5f6d3bad39c" title="詰みを発見.">isWinningState</a>(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00052"></a>00052                           <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00053"></a>00053                           <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>())
+<a name="l00054"></a>00054       {
+<a name="l00055"></a>00055         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#afb920ec05819e54cc9c5796bd3ffdb91">findProof</a>(node_limit, state, key, path, best_move, last_move)
+<a name="l00056"></a>00056           .<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>();
+<a name="l00057"></a>00057       }
+<a name="l00058"></a>00058       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a27502def9c510b56b0d0a5f6d3bad39c" title="詰みを発見.">isWinningState</a>(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00059"></a>00059                           <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00060"></a>00060                           <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00061"></a>00061       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#afb920ec05819e54cc9c5796bd3ffdb91">findProof</a>(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00062"></a>00062                               <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00063"></a>00063                               <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00064"></a>00064 <span class="preprocessor">#ifdef OSL_DFPN_SMP</span>
+<a name="l00065"></a>00065 <span class="preprocessor"></span>
+<a name="l00069"></a>00069       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00070"></a>00070       <span class="keywordtype">bool</span> isWinningStateParallel(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00071"></a>00071                                   <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00072"></a>00072                                   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00073"></a>00073       <span class="keywordtype">bool</span> isWinningStateParallel(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00074"></a>00074                                   <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00075"></a>00075                                   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00076"></a>00076 <span class="preprocessor">#endif</span>
+<a name="l00077"></a>00077 <span class="preprocessor"></span>      <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00078"></a>00078       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#abb70dba8ff3dae641809e86868e4800d">isLosingState</a>(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00079"></a>00079                          <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00080"></a>00080                          <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00081"></a>00081       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#abb70dba8ff3dae641809e86868e4800d">isLosingState</a>(<span class="keywordtype">int</span> node_limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00082"></a>00082                          <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00083"></a>00083                          <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a043b99d398bbd74f3ade655cd77506aa">runGC</a>(<span class="keywordtype">bool</span> verbose=<span class="keyword">false</span>, <span class="keywordtype">size_t</span> memory_use_ratio_1000=0);
+<a name="l00086"></a>00086 
+<a name="l00087"></a>00087       <span class="comment">// debug</span>
+<a name="l00088"></a>00088       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a12090b5be5593bd02b952a7b8b130f25">setVerbose</a>(<span class="keywordtype">int</span> level=1);
+<a name="l00089"></a>00089       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#ab1cb3990f945d4ba630daa9706c0b0f9">distance</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <span class="keyword">const</span> HashKey&amp; key);
+<a name="l00090"></a>00090       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a06a2c097ce718710465bcb39b2965e9a">mainNodeCount</a>() <span class="keyword">const</span>;
+<a name="l00091"></a>00091       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#ad22df8db89f846b882d038a5f2e85d55">totalNodeCount</a>() <span class="keyword">const</span>;
+<a name="l00092"></a>00092       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#abda3cd26f764ad085f2608a3de37b18e">writeRootHistory</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1RepetitionCounter.html" title="千日手の検出.">RepetitionCounter</a>&amp; counter,
+<a name="l00093"></a>00093                             <span class="keyword">const</span> MoveStack&amp; moves,
+<a name="l00094"></a>00094                             <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp; state, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack);
+<a name="l00095"></a>00095       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DfpnTable.html" title="詰探索局面表 -- 並列でも共有する部分">DfpnTable</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#ab0dcc56a91ee09f210fdf89cb11d0579">table</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>) <span class="keyword">const</span>;
+<a name="l00096"></a>00096     <span class="keyword">private</span>:
+<a name="l00097"></a>00097       <a class="code" href="classosl_1_1checkmate_1_1Dfpn.html" title="詰探索">Dfpn</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a11c4fe94a24edbeb0fadb1809aba76c6">prepareDfpn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack);
+<a name="l00098"></a>00098       <a class="code" href="classosl_1_1checkmate_1_1Dfpn.html" title="詰探索">Dfpn</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1DualDfpn.html#a5126b4024c0db86082b2970bce246016">prepareDfpnSmall</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack);
+<a name="l00099"></a>00099     };
+<a name="l00100"></a>00100   }
+<a name="l00101"></a>00101   <span class="keyword">using</span> checkmate::DualDfpn;
+<a name="l00102"></a>00102 }
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104 <span class="preprocessor">#endif </span><span class="comment">/* OSL_DUALDFPN_H */</span>
+<a name="l00105"></a>00105 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00106"></a>00106 <span class="comment">// ;;; mode:c++</span>
+<a name="l00107"></a>00107 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00108"></a>00108 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:39に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

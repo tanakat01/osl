@@ -1,0 +1,424 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>sparseRegressionMultiplier.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>sparseRegressionMultiplier.cc</h1><a href="sparseRegressionMultiplier_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* SparseRegressionMultiplier.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="sparseRegressionMultiplier_8h.html">osl/stat/sparseRegressionMultiplier.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;boost/scoped_array.hpp&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;boost/thread/thread.hpp&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;boost/thread/mutex.hpp&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;boost/ptr_container/ptr_vector.hpp&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;cmath&gt;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <span class="comment">// CREATORS</span>
+<a name="l00014"></a>00014 <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#5c6f4ab67821f4f75263372db7055259">osl::stat::</a>
+<a name="l00015"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#5c6f4ab67821f4f75263372db7055259">00015</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#5c6f4ab67821f4f75263372db7055259">SparseRegressionMultiplier::SparseRegressionMultiplier</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dimA,
+<a name="l00016"></a>00016                                                        <span class="keywordtype">double</span> lambda,
+<a name="l00017"></a>00017                                                        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> lambda_start)
+<a name="l00018"></a>00018   : m_dimA(dimA), m_lambda(lambda), m_lambda_start(lambda_start), split(0)
+<a name="l00019"></a>00019 {
+<a name="l00020"></a>00020 }
+<a name="l00021"></a>00021 
+<a name="l00022"></a>00022 <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#e790217622ff0888f85c42ca1efaf7d0">osl::stat::</a>
+<a name="l00023"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#e790217622ff0888f85c42ca1efaf7d0">00023</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#e790217622ff0888f85c42ca1efaf7d0">SparseRegressionMultiplier::~SparseRegressionMultiplier</a>()
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025 }
+<a name="l00026"></a>00026 
+<a name="l00027"></a>00027 <span class="comment">// MANIPULATORS</span>
+<a name="l00028"></a>00028 <span class="comment">// ACCESSORS</span>
+<a name="l00029"></a>00029 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f9ee6007b380b5907c73dea9fc0a894">osl::stat::</a>
+<a name="l00030"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f9ee6007b380b5907c73dea9fc0a894">00030</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f9ee6007b380b5907c73dea9fc0a894">SparseRegressionMultiplier::newIteration</a>()<span class="keyword"> const</span>
+<a name="l00031"></a>00031 <span class="keyword"></span>{
+<a name="l00032"></a>00032 }
+<a name="l00033"></a>00033 
+<a name="l00034"></a>00034 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#13ce035b432863756876b3f6d4b8ee15" title="return X^tX * p">osl::stat::</a>
+<a name="l00035"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#13ce035b432863756876b3f6d4b8ee15">00035</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#13ce035b432863756876b3f6d4b8ee15" title="return X^tX * p">SparseRegressionMultiplier::prod</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00036"></a>00036 <span class="keyword"></span>{
+<a name="l00037"></a>00037   <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f9ee6007b380b5907c73dea9fc0a894">newIteration</a>();
+<a name="l00038"></a>00038   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a>) {
+<a name="l00039"></a>00039     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c60acefa642b8a83fad3267e38393b5d">m_lambda_start</a>; ++i)
+<a name="l00040"></a>00040       out[i] = 0;
+<a name="l00041"></a>00041     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=m_lambda_start; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>; ++i)
+<a name="l00042"></a>00042       out[i] = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a> * x[i];
+<a name="l00043"></a>00043   }
+<a name="l00044"></a>00044   <span class="keywordflow">else</span> {
+<a name="l00045"></a>00045     std::fill(&amp;out[0], &amp;out[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>], 0.0);
+<a name="l00046"></a>00046   }
+<a name="l00047"></a>00047 
+<a name="l00048"></a>00048   boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>]);
+<a name="l00049"></a>00049   boost::scoped_array&lt;double&gt; values(<span class="keyword">new</span> <span class="keywordtype">double</span>[m_dimA]);
+<a name="l00050"></a>00050   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros, instance_id;
+<a name="l00051"></a>00051   <span class="keywordflow">while</span> (<span class="keyword">true</span>)
+<a name="l00052"></a>00052   {
+<a name="l00053"></a>00053     <span class="keyword">const</span> <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#4473b6f690178e8941219a6e26541d71">getVectorXWithID</a>(instance_id, non_zeros, &amp;indices[0], &amp;values[0]);
+<a name="l00054"></a>00054     <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#7be3cd45f44579005f006020683592bd" title="partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent...">addProduct</a>(non_zeros, &amp;indices[0], &amp;values[0], x, out);
+<a name="l00055"></a>00055     <span class="keywordflow">if</span> (! go_next)
+<a name="l00056"></a>00056       <span class="keywordflow">break</span>;
+<a name="l00057"></a>00057   }
+<a name="l00058"></a>00058 }
+<a name="l00059"></a>00059 
+<a name="l00060"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html">00060</a> <span class="keyword">struct </span><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html" title="incrementaly compute out=Ap where A = X^tX">osl::stat::SparseRegressionMultiplier</a>::
+<a name="l00061"></a>00061 <a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html">ProdDiag</a>
+<a name="l00062"></a>00062 {
+<a name="l00063"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#6638cd695d55e10ba2b982c12521cfb7">00063</a>   <span class="keyword">const</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html" title="incrementaly compute out=Ap where A = X^tX">SparseRegressionMultiplier</a> *multiplier;
+<a name="l00064"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#71f7490b3778b4553ed7d31553a87153">00064</a>   boost::mutex *mutex;
+<a name="l00065"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#691a3514aec43813a1b3eabeccfcb2aa">00065</a>   <span class="keyword">volatile</span> <span class="keywordtype">int</span> *stop;
+<a name="l00066"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#7f9243c3b52c7a0e05d4d22aac6a1aad">00066</a>   <span class="keyword">const</span> <span class="keywordtype">double</span> *d, *x;
+<a name="l00067"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#53f8a70d2acf0f2a9ef35970149df1aa">00067</a>   <span class="keywordtype">double</span> *out;
+<a name="l00068"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#296d3d8bf16b7246c22d9dbdd80a594e">00068</a>   <a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html">ProdDiag</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html" title="incrementaly compute out=Ap where A = X^tX">SparseRegressionMultiplier</a> *mult, boost::mutex *m, <span class="keyword">volatile</span> <span class="keywordtype">int</span> *s, 
+<a name="l00069"></a>00069            <span class="keyword">const</span> <span class="keywordtype">double</span> *<span class="keywordtype">id</span>, <span class="keyword">const</span> <span class="keywordtype">double</span> *ix, <span class="keywordtype">double</span> *o)
+<a name="l00070"></a>00070     : multiplier(mult), mutex(m), stop(s), d(id), x(ix), out(o)
+<a name="l00071"></a>00071   {
+<a name="l00072"></a>00072   }
+<a name="l00073"></a><a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html#31a467e3e8a9ec3b52893d898366e970">00073</a>   <span class="keywordtype">void</span> operator()()
+<a name="l00074"></a>00074   {
+<a name="l00075"></a>00075     boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[multiplier-&gt;dim()]);
+<a name="l00076"></a>00076     boost::scoped_array&lt;double&gt; values(<span class="keyword">new</span> <span class="keywordtype">double</span>[multiplier-&gt;dim()]);
+<a name="l00077"></a>00077     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros, instance_id;
+<a name="l00078"></a>00078     <span class="keywordtype">int</span> processed = 0;
+<a name="l00079"></a>00079     <span class="keywordflow">while</span> (<span class="keyword">true</span>) {
+<a name="l00080"></a>00080       <span class="keywordtype">bool</span> go_next;
+<a name="l00081"></a>00081       {
+<a name="l00082"></a>00082         boost::mutex::scoped_lock lk(*mutex);
+<a name="l00083"></a>00083         <span class="keywordflow">if</span> (*stop)
+<a name="l00084"></a>00084           <span class="keywordflow">break</span>;
+<a name="l00085"></a>00085         go_next = multiplier-&gt;getVectorXWithID(instance_id, non_zeros, &amp;indices[0], &amp;values[0]);
+<a name="l00086"></a>00086         <span class="keywordflow">if</span> (! go_next)
+<a name="l00087"></a>00087           *stop = <span class="keyword">true</span>;
+<a name="l00088"></a>00088       }
+<a name="l00089"></a>00089       ++processed;
+<a name="l00090"></a>00090       multiplier-&gt;addProductDiag(non_zeros, &amp;indices[0], &amp;values[0], d[instance_id], x, out);
+<a name="l00091"></a>00091       <span class="keywordflow">if</span> (! go_next)
+<a name="l00092"></a>00092         <span class="keywordflow">break</span>;
+<a name="l00093"></a>00093     }
+<a name="l00094"></a>00094   }
+<a name="l00095"></a>00095 };
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#55dfe25d3c549f57b112a188e9532dc7" title="return X^t D X * p, where D is a diagonal matrix">osl::stat::</a>
+<a name="l00098"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#55dfe25d3c549f57b112a188e9532dc7">00098</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#55dfe25d3c549f57b112a188e9532dc7" title="return X^t D X * p, where D is a diagonal matrix">SparseRegressionMultiplier::prodDiag</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *d, <span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00099"></a>00099 <span class="keyword"></span>{
+<a name="l00100"></a>00100   <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f9ee6007b380b5907c73dea9fc0a894">newIteration</a>();
+<a name="l00101"></a>00101   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a>) {
+<a name="l00102"></a>00102     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c60acefa642b8a83fad3267e38393b5d">m_lambda_start</a>; ++i)
+<a name="l00103"></a>00103       out[i] = 0;
+<a name="l00104"></a>00104     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=m_lambda_start; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>; ++i)
+<a name="l00105"></a>00105       out[i] = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a> * x[i];
+<a name="l00106"></a>00106   }
+<a name="l00107"></a>00107   <span class="keywordflow">else</span> {
+<a name="l00108"></a>00108     std::fill(&amp;out[0], &amp;out[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>], 0.0);
+<a name="l00109"></a>00109   }
+<a name="l00110"></a>00110 
+<a name="l00111"></a>00111   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#9ca950811241410f828c66537034b4fc">split</a> &gt; 0) 
+<a name="l00112"></a>00112   {
+<a name="l00113"></a>00113     boost::mutex mutex;
+<a name="l00114"></a>00114     <span class="keyword">volatile</span> <span class="keywordtype">int</span> stop = <span class="keyword">false</span>;
+<a name="l00115"></a>00115     boost::ptr_vector&lt;boost::thread&gt; threads;
+<a name="l00116"></a>00116     osl::vector&lt;osl::vector&lt;double&gt; &gt; work(<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#9ca950811241410f828c66537034b4fc">split</a>);
+<a name="l00117"></a>00117     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#9ca950811241410f828c66537034b4fc">split</a>; ++i) {
+<a name="l00118"></a>00118       work[i].resize(<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>, 0);
+<a name="l00119"></a>00119       threads.push_back(<span class="keyword">new</span> boost::thread(<a class="code" href="structosl_1_1stat_1_1SparseRegressionMultiplier_1_1ProdDiag.html">ProdDiag</a>(<span class="keyword">this</span>, &amp;mutex, &amp;stop, d, x, &amp;*work[i].begin())));
+<a name="l00120"></a>00120     }
+<a name="l00121"></a>00121     
+<a name="l00122"></a>00122     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;split; ++i) {
+<a name="l00123"></a>00123       threads[i].join();
+<a name="l00124"></a>00124       assert(stop);
+<a name="l00125"></a>00125       <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>; ++j)
+<a name="l00126"></a>00126         out[j] += work[i][j];
+<a name="l00127"></a>00127     }
+<a name="l00128"></a>00128     
+<a name="l00129"></a>00129     <span class="keywordflow">return</span>;
+<a name="l00130"></a>00130   }
+<a name="l00131"></a>00131   boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>]);
+<a name="l00132"></a>00132   boost::scoped_array&lt;double&gt; values(<span class="keyword">new</span> <span class="keywordtype">double</span>[m_dimA]);
+<a name="l00133"></a>00133   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros, instance_id;
+<a name="l00134"></a>00134   <span class="keywordflow">while</span> (<span class="keyword">true</span>) {
+<a name="l00135"></a>00135     <span class="keyword">const</span> <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#4473b6f690178e8941219a6e26541d71">getVectorXWithID</a>(instance_id, non_zeros, &amp;indices[0], &amp;values[0]);
+<a name="l00136"></a>00136     <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#cc83f3bb69657a44b008d392fa850c4c">addProductDiag</a>(non_zeros, &amp;indices[0], &amp;values[0], d[instance_id], x, out);
+<a name="l00137"></a>00137     <span class="keywordflow">if</span> (! go_next)
+<a name="l00138"></a>00138       <span class="keywordflow">break</span>;
+<a name="l00139"></a>00139   }
+<a name="l00140"></a>00140 }
+<a name="l00141"></a>00141 
+<a name="l00142"></a>00142 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#e94d6d2663ae4bd8681439cf5bdafbb5" title="return X * q">osl::stat::</a>
+<a name="l00143"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#e94d6d2663ae4bd8681439cf5bdafbb5">00143</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#e94d6d2663ae4bd8681439cf5bdafbb5" title="return X * q">SparseRegressionMultiplier::prodRaw</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00144"></a>00144 <span class="keyword"></span>{
+<a name="l00145"></a>00145   <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f9ee6007b380b5907c73dea9fc0a894">newIteration</a>();               <span class="comment">// umm</span>
+<a name="l00146"></a>00146   boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>]);
+<a name="l00147"></a>00147   boost::scoped_array&lt;double&gt; values(<span class="keyword">new</span> <span class="keywordtype">double</span>[m_dimA]);
+<a name="l00148"></a>00148   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros, instance_id;
+<a name="l00149"></a>00149   <span class="keywordflow">while</span> (<span class="keyword">true</span>) {
+<a name="l00150"></a>00150     <span class="keyword">const</span> <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#4473b6f690178e8941219a6e26541d71">getVectorXWithID</a>(instance_id, non_zeros, &amp;indices[0], &amp;values[0]);
+<a name="l00151"></a>00151     out[instance_id] = 0.0;
+<a name="l00152"></a>00152     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ip=0; ip&lt;non_zeros; ++ip) {
+<a name="l00153"></a>00153       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> p = indices[ip];
+<a name="l00154"></a>00154       assert(p &lt; m_dimA);
+<a name="l00155"></a>00155       <span class="keyword">const</span> <span class="keywordtype">double</span> vp = values[ip];
+<a name="l00156"></a>00156       out[instance_id] += x[p]*vp;
+<a name="l00157"></a>00157     }
+<a name="l00158"></a>00158     <span class="keywordflow">if</span> (! go_next)
+<a name="l00159"></a>00159       <span class="keywordflow">break</span>;
+<a name="l00160"></a>00160   }
+<a name="l00161"></a>00161 }
+<a name="l00162"></a>00162 
+<a name="l00163"></a>00163 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#12485e7573e7126c32877ee7a31d8973">osl::stat::SparseRegressionMultiplier::</a>
+<a name="l00164"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#12485e7573e7126c32877ee7a31d8973">00164</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#12485e7573e7126c32877ee7a31d8973">computeXtY</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *y, <span class="keywordtype">double</span> *xty, <span class="keywordtype">double</span> *diag_inv)<span class="keyword"> const</span>
+<a name="l00165"></a>00165 <span class="keyword"></span>{
+<a name="l00166"></a>00166   boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()]);
+<a name="l00167"></a>00167   boost::scoped_array&lt;double&gt; values(<span class="keyword">new</span> <span class="keywordtype">double</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()]);
+<a name="l00168"></a>00168         
+<a name="l00169"></a>00169   std::fill(&amp;xty[0], &amp;xty[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()], 0.0);
+<a name="l00170"></a>00170   std::fill(&amp;diag_inv[0], &amp;diag_inv[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()], <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a>);
+<a name="l00171"></a>00171 
+<a name="l00172"></a>00172   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> instance_id, non_zeros;
+<a name="l00173"></a>00173   <span class="keywordflow">while</span> (<span class="keyword">true</span>)
+<a name="l00174"></a>00174   {
+<a name="l00175"></a>00175     <span class="keyword">const</span> <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#4473b6f690178e8941219a6e26541d71">getVectorXWithID</a>(instance_id, non_zeros, &amp;indices[0], &amp;values[0]);
+<a name="l00176"></a>00176     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ip=0; ip&lt;non_zeros; ++ip)
+<a name="l00177"></a>00177     {
+<a name="l00178"></a>00178       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> p = indices[ip];
+<a name="l00179"></a>00179       <span class="keyword">const</span> <span class="keywordtype">double</span> vp = values[ip];
+<a name="l00180"></a>00180 <span class="preprocessor">#if 0</span>
+<a name="l00181"></a>00181 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (p &gt;= <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>())
+<a name="l00182"></a>00182         std::cerr &lt;&lt; p &lt;&lt; <span class="stringliteral">" &gt;= "</span> &lt;&lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00183"></a>00183 <span class="preprocessor">#endif</span>
+<a name="l00184"></a>00184 <span class="preprocessor"></span>      assert(p &lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>());
+<a name="l00185"></a>00185       xty[p] += vp * y[instance_id];
+<a name="l00186"></a>00186       diag_inv[p] += vp*vp;
+<a name="l00187"></a>00187     }
+<a name="l00188"></a>00188     <span class="keywordflow">if</span> (! go_next)
+<a name="l00189"></a>00189       <span class="keywordflow">break</span>;
+<a name="l00190"></a>00190   }
+<a name="l00191"></a>00191 
+<a name="l00192"></a>00192   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>(); ++i) {
+<a name="l00193"></a>00193     diag_inv[i] = (fabs(diag_inv[i]) &gt; 1e-10) ? 1.0/diag_inv[i] : 1.0;      
+<a name="l00194"></a>00194   }
+<a name="l00195"></a>00195   <span class="keywordflow">return</span> instance_id;
+<a name="l00196"></a>00196 }
+<a name="l00197"></a>00197 
+<a name="l00198"></a>00198 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f986630a2a4f1181c159d4d5334fe2d">osl::stat::SparseRegressionMultiplier::</a>
+<a name="l00199"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f986630a2a4f1181c159d4d5334fe2d">00199</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#1f986630a2a4f1181c159d4d5334fe2d">computeXtYDiag</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *weight, <span class="keyword">const</span> <span class="keywordtype">double</span> *y, <span class="keywordtype">double</span> *xty, <span class="keywordtype">double</span> *diag_inv)<span class="keyword"> const</span>
+<a name="l00200"></a>00200 <span class="keyword"></span>{
+<a name="l00201"></a>00201   boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()]);
+<a name="l00202"></a>00202   boost::scoped_array&lt;double&gt; values(<span class="keyword">new</span> <span class="keywordtype">double</span>[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()]);
+<a name="l00203"></a>00203         
+<a name="l00204"></a>00204   std::fill(&amp;xty[0], &amp;xty[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()], 0.0);
+<a name="l00205"></a>00205   std::fill(&amp;diag_inv[0], &amp;diag_inv[<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>()], <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a>);
+<a name="l00206"></a>00206 
+<a name="l00207"></a>00207   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> instance_id, non_zeros;
+<a name="l00208"></a>00208   <span class="keywordflow">while</span> (<span class="keyword">true</span>) {
+<a name="l00209"></a>00209     <span class="keyword">const</span> <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#4473b6f690178e8941219a6e26541d71">getVectorXWithID</a>(instance_id, non_zeros, &amp;indices[0], &amp;values[0]);
+<a name="l00210"></a>00210     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ip=0; ip&lt;non_zeros; ++ip) {
+<a name="l00211"></a>00211       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> p = indices[ip];
+<a name="l00212"></a>00212       <span class="keyword">const</span> <span class="keywordtype">double</span> vp = values[ip];
+<a name="l00213"></a>00213 <span class="preprocessor">#if 0</span>
+<a name="l00214"></a>00214 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (p &gt;= <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>())
+<a name="l00215"></a>00215         std::cerr &lt;&lt; p &lt;&lt; <span class="stringliteral">" &gt;= "</span> &lt;&lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00216"></a>00216 <span class="preprocessor">#endif</span>
+<a name="l00217"></a>00217 <span class="preprocessor"></span>      assert(p &lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>());
+<a name="l00218"></a>00218       xty[p] += vp * y[instance_id] * weight[instance_id];
+<a name="l00219"></a>00219       diag_inv[p] += vp*vp * weight[instance_id];
+<a name="l00220"></a>00220     }
+<a name="l00221"></a>00221     <span class="keywordflow">if</span> (! go_next)
+<a name="l00222"></a>00222       <span class="keywordflow">break</span>;
+<a name="l00223"></a>00223   }
+<a name="l00224"></a>00224 
+<a name="l00225"></a>00225   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>(); ++i) {
+<a name="l00226"></a>00226     diag_inv[i] = (fabs(diag_inv[i]) &gt; 1e-10) ? 1.0/diag_inv[i] : 1.0;      
+<a name="l00227"></a>00227   }
+<a name="l00228"></a>00228   <span class="keywordflow">return</span> instance_id;
+<a name="l00229"></a>00229 }
+<a name="l00230"></a>00230 
+<a name="l00231"></a>00231 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#7be3cd45f44579005f006020683592bd" title="partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent...">osl::stat::</a>
+<a name="l00232"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#7be3cd45f44579005f006020683592bd">00232</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#7be3cd45f44579005f006020683592bd" title="partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent...">SparseRegressionMultiplier::addProduct</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros,
+<a name="l00233"></a>00233                                        <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *indices, 
+<a name="l00234"></a>00234                                        <span class="keyword">const</span> <span class="keywordtype">double</span> *values,
+<a name="l00235"></a>00235                                        <span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00236"></a>00236 <span class="keyword"></span>{
+<a name="l00237"></a>00237   assert(non_zeros &lt;= <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>);
+<a name="l00238"></a>00238   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ip=0; ip&lt;non_zeros; ++ip)
+<a name="l00239"></a>00239   {
+<a name="l00240"></a>00240     <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> p = indices[ip];
+<a name="l00241"></a>00241     assert(p &lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>);
+<a name="l00242"></a>00242     <span class="keyword">const</span> <span class="keywordtype">double</span> vp = values[ip];
+<a name="l00243"></a>00243     <span class="keyword">const</span> <span class="keywordtype">double</span> xpvp = x[p]*vp;
+<a name="l00244"></a>00244     out[p] += xpvp*vp;
+<a name="l00245"></a>00245     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> iq=ip+1; iq&lt;non_zeros; ++iq)
+<a name="l00246"></a>00246     {
+<a name="l00247"></a>00247       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> q = indices[iq];
+<a name="l00248"></a>00248       <span class="keyword">const</span> <span class="keywordtype">double</span> vq = values[iq];
+<a name="l00249"></a>00249       assert(q &lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>);
+<a name="l00250"></a>00250       out[p] += x[q]*vp*vq;
+<a name="l00251"></a>00251       out[q] += xpvp*vq;
+<a name="l00252"></a>00252     }
+<a name="l00253"></a>00253   }
+<a name="l00254"></a>00254 }
+<a name="l00255"></a>00255 
+<a name="l00256"></a>00256 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#cc83f3bb69657a44b008d392fa850c4c">osl::stat::</a>
+<a name="l00257"></a>00257 <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#cc83f3bb69657a44b008d392fa850c4c">SparseRegressionMultiplier::</a>
+<a name="l00258"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#cc83f3bb69657a44b008d392fa850c4c">00258</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#cc83f3bb69657a44b008d392fa850c4c">addProductDiag</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros, <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *indices, 
+<a name="l00259"></a>00259                <span class="keyword">const</span> <span class="keywordtype">double</span> *values,
+<a name="l00260"></a>00260                <span class="keyword">const</span> <span class="keywordtype">double</span> d, <span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00261"></a>00261 <span class="keyword"></span>{
+<a name="l00262"></a>00262   assert(non_zeros &lt;= <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>);
+<a name="l00263"></a>00263   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ip=0; ip&lt;non_zeros; ++ip)
+<a name="l00264"></a>00264   {
+<a name="l00265"></a>00265     <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> p = indices[ip];
+<a name="l00266"></a>00266     assert(p &lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>);
+<a name="l00267"></a>00267     <span class="keyword">const</span> <span class="keywordtype">double</span> vp = values[ip];
+<a name="l00268"></a>00268     <span class="keyword">const</span> <span class="keywordtype">double</span> xpvp = x[p]*vp;
+<a name="l00269"></a>00269     out[p] += d*xpvp*vp;
+<a name="l00270"></a>00270     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> iq=ip+1; iq&lt;non_zeros; ++iq)
+<a name="l00271"></a>00271     {
+<a name="l00272"></a>00272       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> q = indices[iq];
+<a name="l00273"></a>00273       <span class="keyword">const</span> <span class="keywordtype">double</span> vq = values[iq];
+<a name="l00274"></a>00274       assert(q &lt; <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>);
+<a name="l00275"></a>00275       out[p] += d*x[q]*vp*vq;
+<a name="l00276"></a>00276       out[q] += d*xpvp*vq;
+<a name="l00277"></a>00277     }
+<a name="l00278"></a>00278   }
+<a name="l00279"></a>00279 }
+<a name="l00280"></a>00280 
+<a name="l00281"></a>00281 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">osl::stat::</a>
+<a name="l00282"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">00282</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">SparseRegressionMultiplier::dim</a>()<span class="keyword"> const</span>
+<a name="l00283"></a>00283 <span class="keyword"></span>{
+<a name="l00284"></a>00284   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>;
+<a name="l00285"></a>00285 }
+<a name="l00286"></a>00286 
+<a name="l00287"></a>00287 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00288"></a>00288 <span class="comment">// CREATORS</span>
+<a name="l00289"></a>00289 <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#8c96fb0696de7b6e1898b6066109fd89">osl::stat::</a>
+<a name="l00290"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#8c96fb0696de7b6e1898b6066109fd89">00290</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#8c96fb0696de7b6e1898b6066109fd89">SparseRegressionMultiplierSeq::SparseRegressionMultiplierSeq</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dimA,
+<a name="l00291"></a>00291                                                              <span class="keywordtype">double</span> lambda,
+<a name="l00292"></a>00292                                                              <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> lambda_start)
+<a name="l00293"></a>00293   : <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html" title="incrementaly compute out=Ap where A = X^tX">SparseRegressionMultiplier</a>(dimA, lambda, lambda_start),
+<a name="l00294"></a>00294     current_id(0)
+<a name="l00295"></a>00295 {
+<a name="l00296"></a>00296 }
+<a name="l00297"></a>00297 
+<a name="l00298"></a>00298 <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#4184255287e902151d12106b7c93cead">osl::stat::</a>
+<a name="l00299"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#4184255287e902151d12106b7c93cead">00299</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#4184255287e902151d12106b7c93cead">SparseRegressionMultiplierSeq::~SparseRegressionMultiplierSeq</a>()
+<a name="l00300"></a>00300 {
+<a name="l00301"></a>00301 }
+<a name="l00302"></a>00302 
+<a name="l00303"></a>00303 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#5ffdd271772f40a5db7868a45b5ef0a9">osl::stat::</a>
+<a name="l00304"></a><a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#5ffdd271772f40a5db7868a45b5ef0a9">00304</a> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#5ffdd271772f40a5db7868a45b5ef0a9">SparseRegressionMultiplierSeq::getVectorXWithID</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; instance_id,
+<a name="l00305"></a>00305                                                 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; num_elements,
+<a name="l00306"></a>00306                                                 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *non_zero_indices, 
+<a name="l00307"></a>00307                                                 <span class="keywordtype">double</span> *non_zero_values)<span class="keyword"> const</span>
+<a name="l00308"></a>00308 <span class="keyword"></span>{
+<a name="l00309"></a>00309   instance_id = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#e15685c9e92d9b60ed46feecde7306d0">current_id</a>++;
+<a name="l00310"></a>00310   <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#5121f8459f8195e4141beed8c77a1869">getVectorX</a>(num_elements, non_zero_indices, non_zero_values);
+<a name="l00311"></a>00311   <span class="keywordflow">if</span> (! go_next)
+<a name="l00312"></a>00312     <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplierSeq.html#e15685c9e92d9b60ed46feecde7306d0">current_id</a> = 0;
+<a name="l00313"></a>00313   <span class="keywordflow">return</span> go_next;
+<a name="l00314"></a>00314 }
+<a name="l00315"></a>00315 
+<a name="l00316"></a>00316 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00317"></a>00317 <span class="comment">// CREATORS</span>
+<a name="l00318"></a>00318 <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#3971947be3f9742fe9a009bf2920790d">osl::stat::</a>
+<a name="l00319"></a>00319 <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#3971947be3f9742fe9a009bf2920790d">BinarySparseRegressionMultiplier::</a>
+<a name="l00320"></a><a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#3971947be3f9742fe9a009bf2920790d">00320</a> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#3971947be3f9742fe9a009bf2920790d">BinarySparseRegressionMultiplier</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dimA, <span class="keywordtype">double</span> lambda)
+<a name="l00321"></a>00321   : <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#dd37d89311a87170723d286426a57b32" title="調整する重みの dimension.">m_dimA</a>(dimA), <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#226b515ec3db587e16b67171c6f4651a" title="regularization term">m_lambda</a>(lambda)
+<a name="l00322"></a>00322 {
+<a name="l00323"></a>00323 }
+<a name="l00324"></a>00324 
+<a name="l00325"></a>00325 <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#752c4cf1b622667f1ded8ef23ad8f4b3">osl::stat::</a>
+<a name="l00326"></a><a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#752c4cf1b622667f1ded8ef23ad8f4b3">00326</a> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#752c4cf1b622667f1ded8ef23ad8f4b3">BinarySparseRegressionMultiplier::~BinarySparseRegressionMultiplier</a>()
+<a name="l00327"></a>00327 {
+<a name="l00328"></a>00328 }
+<a name="l00329"></a>00329 
+<a name="l00330"></a>00330 <span class="comment">// MANIPULATORS</span>
+<a name="l00331"></a>00331 <span class="comment">// ACCESSORS</span>
+<a name="l00332"></a>00332 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#ffa94adc4849c0ca9e39ccb7298a553e">osl::stat::</a>
+<a name="l00333"></a><a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#ffa94adc4849c0ca9e39ccb7298a553e">00333</a> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#ffa94adc4849c0ca9e39ccb7298a553e">BinarySparseRegressionMultiplier::newIteration</a>()<span class="keyword"> const</span>
+<a name="l00334"></a>00334 <span class="keyword"></span>{
+<a name="l00335"></a>00335 }
+<a name="l00336"></a>00336 
+<a name="l00337"></a>00337 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#f01eaf8fcbee938d2d2d7f0a455d76b3">osl::stat::</a>
+<a name="l00338"></a><a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#f01eaf8fcbee938d2d2d7f0a455d76b3">00338</a> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#f01eaf8fcbee938d2d2d7f0a455d76b3">BinarySparseRegressionMultiplier::prod</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00339"></a>00339 <span class="keyword"></span>{
+<a name="l00340"></a>00340   <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#ffa94adc4849c0ca9e39ccb7298a553e">newIteration</a>();
+<a name="l00341"></a>00341   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#367d5160e50a497966b70ecceae13170">m_lambda</a>) {
+<a name="l00342"></a>00342     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#d44b5157e1f6e9c2dbc20997f4387138">m_dimA</a>; ++i) {
+<a name="l00343"></a>00343       out[i] = <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#367d5160e50a497966b70ecceae13170">m_lambda</a> * x[i];
+<a name="l00344"></a>00344     }
+<a name="l00345"></a>00345   }
+<a name="l00346"></a>00346   <span class="keywordflow">else</span> {
+<a name="l00347"></a>00347     std::fill(&amp;out[0], &amp;out[<a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#d44b5157e1f6e9c2dbc20997f4387138">m_dimA</a>], 0.0);
+<a name="l00348"></a>00348   }
+<a name="l00349"></a>00349 
+<a name="l00350"></a>00350   boost::scoped_array&lt;unsigned int&gt; indices(<span class="keyword">new</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>[<a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#d44b5157e1f6e9c2dbc20997f4387138">m_dimA</a>]);
+<a name="l00351"></a>00351   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros;
+<a name="l00352"></a>00352   <span class="keywordflow">while</span> (<span class="keyword">true</span>)
+<a name="l00353"></a>00353   {
+<a name="l00354"></a>00354     <span class="keyword">const</span> <span class="keywordtype">bool</span> go_next = <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#9be5259c6c821cdd560990d6f9725fd1">getVectorX</a>(non_zeros, &amp;indices[0]);
+<a name="l00355"></a>00355     <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#52edc7a1649e89c50bdd5244a0abc613" title="partially compute X^tX*p and add to out where non_zero_indices reperesent one row...">addProduct</a>(non_zeros, &amp;indices[0], x, out);
+<a name="l00356"></a>00356     <span class="keywordflow">if</span> (! go_next)
+<a name="l00357"></a>00357       <span class="keywordflow">break</span>;
+<a name="l00358"></a>00358   }
+<a name="l00359"></a>00359 }
+<a name="l00360"></a>00360 
+<a name="l00361"></a>00361 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#52edc7a1649e89c50bdd5244a0abc613" title="partially compute X^tX*p and add to out where non_zero_indices reperesent one row...">osl::stat::</a>
+<a name="l00362"></a><a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#52edc7a1649e89c50bdd5244a0abc613">00362</a> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#52edc7a1649e89c50bdd5244a0abc613" title="partially compute X^tX*p and add to out where non_zero_indices reperesent one row...">BinarySparseRegressionMultiplier::addProduct</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> non_zeros,
+<a name="l00363"></a>00363                                              <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *indices, 
+<a name="l00364"></a>00364                                              <span class="keyword">const</span> <span class="keywordtype">double</span> *x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00365"></a>00365 <span class="keyword"></span>{
+<a name="l00366"></a>00366   assert(non_zeros &lt;= <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#d44b5157e1f6e9c2dbc20997f4387138">m_dimA</a>);
+<a name="l00367"></a>00367   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ip=0; ip&lt;non_zeros; ++ip)
+<a name="l00368"></a>00368   {
+<a name="l00369"></a>00369     <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> p = indices[ip];
+<a name="l00370"></a>00370     <span class="comment">// assert(p &lt; m_dimA);</span>
+<a name="l00371"></a>00371     out[p] += x[p];
+<a name="l00372"></a>00372     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> iq=ip+1; iq&lt;non_zeros; ++iq)
+<a name="l00373"></a>00373     {
+<a name="l00374"></a>00374       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> q = indices[iq];
+<a name="l00375"></a>00375       <span class="comment">// assert(q &lt; m_dimA);</span>
+<a name="l00376"></a>00376       out[p] += x[q];
+<a name="l00377"></a>00377       out[q] += x[p];
+<a name="l00378"></a>00378     }
+<a name="l00379"></a>00379   }
+<a name="l00380"></a>00380 }
+<a name="l00381"></a>00381 
+<a name="l00382"></a>00382 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#050144e902f57fc122ad85a74bb57870">osl::stat::</a>
+<a name="l00383"></a><a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#050144e902f57fc122ad85a74bb57870">00383</a> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#050144e902f57fc122ad85a74bb57870">BinarySparseRegressionMultiplier::dim</a>()<span class="keyword"> const</span>
+<a name="l00384"></a>00384 <span class="keyword"></span>{
+<a name="l00385"></a>00385   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1BinarySparseRegressionMultiplier.html#d44b5157e1f6e9c2dbc20997f4387138">m_dimA</a>;
+<a name="l00386"></a>00386 }
+<a name="l00387"></a>00387 
+<a name="l00388"></a>00388 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00389"></a>00389 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00390"></a>00390 <span class="comment">// ;;; mode:c++</span>
+<a name="l00391"></a>00391 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00392"></a>00392 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

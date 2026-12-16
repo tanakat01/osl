@@ -1,0 +1,195 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchState.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchState.cc</h1><a href="searchState_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* searchState.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="searchState_8h.html">osl/search/searchState.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="sacrificeCheck_8h.html">osl/search/sacrificeCheck.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="realTime_8h.html">osl/misc/realTime.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#be6ac6f5d8e5f2370aaba6cd2e8e1ad2">osl::search::</a>
+<a name="l00011"></a><a class="code" href="structosl_1_1search_1_1SearchStateShared.html#be6ac6f5d8e5f2370aaba6cd2e8e1ad2">00011</a> <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#be6ac6f5d8e5f2370aaba6cd2e8e1ad2">SearchStateShared::SearchStateShared</a>()
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013 <span class="preprocessor">#ifdef OSL_SMP_DEBUG</span>
+<a name="l00014"></a>00014 <span class="preprocessor"></span>  std::cerr &lt;&lt; <span class="stringliteral">"&gt;&gt; SearchStateShared "</span> &lt;&lt; <span class="keyword">this</span> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00015"></a>00015 <span class="preprocessor">#endif</span>
+<a name="l00016"></a>00016 <span class="preprocessor"></span>}
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#23c4445986ae44e189ef725a3338fa86">osl::search::</a>
+<a name="l00019"></a><a class="code" href="structosl_1_1search_1_1SearchStateShared.html#23c4445986ae44e189ef725a3338fa86">00019</a> <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#23c4445986ae44e189ef725a3338fa86">SearchStateShared::~SearchStateShared</a>()
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021 <span class="preprocessor">#ifdef OSL_SMP_DEBUG</span>
+<a name="l00022"></a>00022 <span class="preprocessor"></span>  std::cerr &lt;&lt; <span class="stringliteral">"&lt;&lt; SearchStateShared "</span> &lt;&lt; <span class="keyword">this</span> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00023"></a>00023 <span class="preprocessor">#endif</span>
+<a name="l00024"></a>00024 <span class="preprocessor"></span>}
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 
+<a name="l00027"></a>00027 <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0b479759239c6d3aa644cc1faeec4a67">osl::search::</a>
+<a name="l00028"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0b479759239c6d3aa644cc1faeec4a67">00028</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0b479759239c6d3aa644cc1faeec4a67">SearchStateCore::SearchStateCore</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s, <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; c)
+<a name="l00029"></a>00029   : current_state(s), checkmate_searcher(&amp;c), worker_cache(0),
+<a name="l00030"></a>00030     current_path(s.getTurn()), root_depth(0), 
+<a name="l00031"></a>00031     stop_flag(Alarm::UNAVAILABLE)
+<a name="l00032"></a>00032 {
+<a name="l00033"></a>00033   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2139b5bd97806be6df3c2db26ecdd011" title="state のコピーを行う.">setState</a>(s);                  <span class="comment">// initialize shared</span>
+<a name="l00034"></a>00034   assert(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b52b2f0a41fe1d96adab74808421127f">hasLastRecord</a>());
+<a name="l00035"></a>00035 }
+<a name="l00036"></a>00036 <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2f37c26d61d77074a7cdb6bc23401d13">osl::search::</a>
+<a name="l00037"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2f37c26d61d77074a7cdb6bc23401d13">00037</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2f37c26d61d77074a7cdb6bc23401d13">SearchStateCore::~SearchStateCore</a>()
+<a name="l00038"></a>00038 {
+<a name="l00039"></a>00039 }
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#aec3e0876dd053187a636de10ceb8ac8">osl::search::</a>
+<a name="l00042"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#aec3e0876dd053187a636de10ceb8ac8">00042</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#aec3e0876dd053187a636de10ceb8ac8">SearchStateCore::setTimeOut</a>(<span class="keywordtype">int</span> seconds)
+<a name="l00043"></a>00043 {
+<a name="l00044"></a>00044   <span class="keywordflow">if</span> (seconds &lt;= 0)
+<a name="l00045"></a>00045   {
+<a name="l00046"></a>00046     <span class="keywordflow">if</span> (seconds &lt; 0)
+<a name="l00047"></a>00047       std::cerr &lt;&lt; <span class="stringliteral">"warning: setTimeOut negative "</span> &lt;&lt; seconds &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00048"></a>00048     seconds = 1;
+<a name="l00049"></a>00049   }
+<a name="l00050"></a>00050   <span class="keyword">const</span> <span class="keywordtype">bool</span> success = Alarm::set(seconds, AlarmSwitch(&amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f" title="値によっては探索中止">stop_flag</a>));
+<a name="l00051"></a>00051   <span class="keywordflow">if</span> (! success)
+<a name="l00052"></a>00052   {
+<a name="l00053"></a>00053     std::cerr &lt;&lt; <span class="stringliteral">"warning: search without alarm\n"</span>;
+<a name="l00054"></a>00054   }
+<a name="l00055"></a>00055 }
+<a name="l00056"></a>00056 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#4e4c373285ecbf0aa613cedc893d1c01">osl::search::</a>
+<a name="l00057"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#4e4c373285ecbf0aa613cedc893d1c01">00057</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#4e4c373285ecbf0aa613cedc893d1c01">SearchStateCore::resetTimeOut</a>()
+<a name="l00058"></a>00058 {
+<a name="l00059"></a>00059   Alarm::reset(AlarmSwitch(&amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f" title="値によっては探索中止">stop_flag</a>));
+<a name="l00060"></a>00060 }
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c0479ff47cbdc08322c4fa204e679f06">osl::search::</a>
+<a name="l00063"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c0479ff47cbdc08322c4fa204e679f06">00063</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c0479ff47cbdc08322c4fa204e679f06">SearchStateCore::throwTimeOut</a>()
+<a name="l00064"></a>00064 {
+<a name="l00065"></a>00065   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#4e4c373285ecbf0aa613cedc893d1c01">resetTimeOut</a>();
+<a name="l00066"></a>00066   <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1misc_1_1NoMoreTime.html">misc::NoMoreTime</a>();
+<a name="l00067"></a>00067 }
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2139b5bd97806be6df3c2db26ecdd011" title="state のコピーを行う.">osl::search::</a>
+<a name="l00070"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2139b5bd97806be6df3c2db26ecdd011">00070</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2139b5bd97806be6df3c2db26ecdd011" title="state のコピーを行う.">SearchStateCore::setState</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s)
+<a name="l00071"></a>00071 {
+<a name="l00072"></a>00072   <span class="keywordflow">if</span> (&amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a> != &amp;s)
+<a name="l00073"></a>00073     <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a> = s;
+<a name="l00074"></a>00074   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a> = <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>(s.getTurn(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#ad6bf0056c2074e7a4d3041672bd77a34">size</a>());
+<a name="l00075"></a>00075   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1708180935371535c355258aef72f264">killer_moves</a>.<a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#c875c5c14b318d5b3063d3957127e54d">clear</a>();
+<a name="l00076"></a>00076   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>.reset(<span class="keyword">new</span> <a class="code" href="structosl_1_1search_1_1SearchStateShared.html" title="並列探索をする場合に共有されるもの">SearchStateShared</a>());
+<a name="l00077"></a>00077   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#a229801dce6b9c873fa32520370b0f5a5">clear</a>();
+<a name="l00078"></a>00078   <span class="keyword">const</span> HashKey key = HashKey::calcHash(s);
+<a name="l00079"></a>00079   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#a53384da52f5358f08bb0b62956fd0475">push</a>(key, s);
+<a name="l00080"></a>00080   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a1675319781ca58cfa0fe89bdde4219b8">clear</a>();
+<a name="l00081"></a>00081   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#d4954fd32772578cf60f501c7892421c">clear</a>();
+<a name="l00082"></a>00082   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2a3e2f178f172a3257f1d6030bdd1abf">root_depth</a> = 0;
+<a name="l00083"></a>00083 }
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0db9f2a84cc227a5856296c0a05f1065">osl::search::</a>
+<a name="l00086"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0db9f2a84cc227a5856296c0a05f1065">00086</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0db9f2a84cc227a5856296c0a05f1065">SearchStateCore::setHistory</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a>&amp; h)
+<a name="l00087"></a>00087 {
+<a name="l00088"></a>00088   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a> = h;
+<a name="l00089"></a>00089   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a> = <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>.<a class="code" href="classosl_1_1PathEncoding.html#a653bad15bfa9fc46deeec4b02c03ba6a">turn</a>(), h.<a class="code" href="classosl_1_1container_1_1MoveStack.html#ad6bf0056c2074e7a4d3041672bd77a34">size</a>());
+<a name="l00090"></a>00090   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2a3e2f178f172a3257f1d6030bdd1abf">root_depth</a> = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>().<a class="code" href="classosl_1_1container_1_1MoveStack.html#ad6bf0056c2074e7a4d3041672bd77a34">size</a>();
+<a name="l00091"></a>00091 }
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#890a888d81588e929b430041060d7738">osl::search::</a>
+<a name="l00094"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#890a888d81588e929b430041060d7738">00094</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#890a888d81588e929b430041060d7738">SearchStateCore::setBigramKillerMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move">BigramKillerMove</a>&amp; killers)
+<a name="l00095"></a>00095 {
+<a name="l00096"></a>00096   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>.reset(<span class="keyword">new</span> <a class="code" href="structosl_1_1search_1_1SearchStateShared.html" title="並列探索をする場合に共有されるもの">SearchStateShared</a>());
+<a name="l00097"></a>00097   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;bigram_killers = killers;
+<a name="l00098"></a>00098 }
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#153c5c1208722b239674dafa56d615a3">osl::search::</a>
+<a name="l00101"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#153c5c1208722b239674dafa56d615a3">00101</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#153c5c1208722b239674dafa56d615a3">SearchStateCore::abort</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move)<span class="keyword"> const</span>
+<a name="l00102"></a>00102 <span class="keyword"></span>{
+<a name="l00103"></a>00103   std::cerr &lt;&lt; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>();
+<a name="l00104"></a>00104   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>().<a class="code" href="classosl_1_1container_1_1MoveStack.html#a00087c5bad6823a40ca535d958ab0dec">dump</a>();
+<a name="l00105"></a>00105   <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#be994c5196bfbd718ac34c5f97fcec4b">lastRecord</a>();
+<a name="l00106"></a>00106   std::cerr &lt;&lt; <span class="stringliteral">"best move "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(best_move)
+<a name="l00107"></a>00107             &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00108"></a>00108   std::cerr &lt;&lt; <span class="stringliteral">"record "</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00109"></a>00109   <span class="keywordflow">if</span> (record)
+<a name="l00110"></a>00110   {
+<a name="l00111"></a>00111     record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#4821009b77c923a42ab761b54236f33c">dump</a>(std::cerr);
+<a name="l00112"></a>00112   }
+<a name="l00113"></a>00113   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#6a115bf8e5a595f150c9de47288d847f">dump</a>();
+<a name="l00114"></a>00114   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#ad48be36b89f08246253935e43863a6f0">history</a>().dump();
+<a name="l00115"></a>00115   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00116"></a>00116 }
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00119"></a>00119 
+<a name="l00120"></a>00120 <a class="code" href="classosl_1_1search_1_1SearchState.html#9633c443c5cb6ec3007ef39a640ec59d">osl::search::</a>
+<a name="l00121"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#9633c443c5cb6ec3007ef39a640ec59d">00121</a> <a class="code" href="classosl_1_1search_1_1SearchState.html#9633c443c5cb6ec3007ef39a640ec59d">SearchState::SearchState</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s, <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; c)
+<a name="l00122"></a>00122   : <a class="code" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分">SearchStateCore</a>(s, c), root_limit(0), cur_limit(0)
+<a name="l00123"></a>00123 {
+<a name="l00124"></a>00124 }
+<a name="l00125"></a>00125 
+<a name="l00126"></a>00126 <a class="code" href="classosl_1_1search_1_1SearchState.html#de098337c5d6072fb4da6c07777accc4">osl::search::</a>
+<a name="l00127"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#de098337c5d6072fb4da6c07777accc4">00127</a> <a class="code" href="classosl_1_1search_1_1SearchState.html#de098337c5d6072fb4da6c07777accc4">SearchState::~SearchState</a>()
+<a name="l00128"></a>00128 {
+<a name="l00129"></a>00129 }
+<a name="l00130"></a>00130 
+<a name="l00131"></a>00131 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#a3c45da4cb21c6c21b7fae183a842170" title="state のコピーを行う.">osl::search::</a>
+<a name="l00132"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#a3c45da4cb21c6c21b7fae183a842170">00132</a> <a class="code" href="classosl_1_1search_1_1SearchState.html#a3c45da4cb21c6c21b7fae183a842170" title="state のコピーを行う.">SearchState::setState</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s)
+<a name="l00133"></a>00133 {
+<a name="l00134"></a>00134   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2139b5bd97806be6df3c2db26ecdd011" title="state のコピーを行う.">SearchStateCore::setState</a>(s);
+<a name="l00135"></a>00135   <a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a> = <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a> = 0;
+<a name="l00136"></a>00136 }
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#0de7227acf021dc50ea4afc4b8bb3760" title="王手の捨て駒の連続を2ループまで数える">osl::search::</a>
+<a name="l00139"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#0de7227acf021dc50ea4afc4b8bb3760">00139</a> <a class="code" href="classosl_1_1search_1_1SearchState.html#0de7227acf021dc50ea4afc4b8bb3760" title="王手の捨て駒の連続を2ループまで数える">SearchState::countSacrificeCheck2</a>(<span class="keywordtype">int</span> history_max)<span class="keyword"> const</span>
+<a name="l00140"></a>00140 <span class="keyword"></span>{
+<a name="l00141"></a>00141   <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1SacrificeCheck.html#91729c6079ad9677b1c0d6f2e70c724c">SacrificeCheck::count2</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d0d8fe643302fc6bb3d873c07f3a2afc">recordHistory</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>(), history_max);
+<a name="l00142"></a>00142 }
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#57bb48f8cadebdfcab929071cba57635">osl::search::</a>
+<a name="l00145"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#57bb48f8cadebdfcab929071cba57635">00145</a> <a class="code" href="classosl_1_1search_1_1SearchState.html#57bb48f8cadebdfcab929071cba57635">SearchState::abort</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move)<span class="keyword"> const</span>
+<a name="l00146"></a>00146 <span class="keyword"></span>{
+<a name="l00147"></a>00147   std::cerr &lt;&lt; <span class="stringliteral">"cur limit "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a>
+<a name="l00148"></a>00148             &lt;&lt; <span class="stringliteral">" root limit "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00149"></a>00149   <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#153c5c1208722b239674dafa56d615a3">SearchStateCore::abort</a>(best_move);
+<a name="l00150"></a>00150   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00151"></a>00151 }
+<a name="l00152"></a>00152 
+<a name="l00153"></a>00153 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#a45fdb5cd013111eca1e004a00fa3b2f" title="debug 用途">osl::search::</a>
+<a name="l00154"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#a45fdb5cd013111eca1e004a00fa3b2f">00154</a> <a class="code" href="classosl_1_1search_1_1SearchState.html#a45fdb5cd013111eca1e004a00fa3b2f" title="debug 用途">SearchState::checkPointSearchAllMoves</a>()
+<a name="l00155"></a>00155 {
+<a name="l00156"></a>00156   <span class="comment">// debug code can be written here</span>
+<a name="l00157"></a>00157 }
+<a name="l00158"></a>00158 
+<a name="l00159"></a>00159 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00160"></a>00160 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00161"></a>00161 <span class="comment">// ;;; mode:c++</span>
+<a name="l00162"></a>00162 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00163"></a>00163 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

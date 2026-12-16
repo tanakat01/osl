@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install | OpenShogiLib</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../"><img src="../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="./">インストール</a> <a href="../ReferenceManual/">リファレンス</a> <a href="../../archive/">旧 Wiki</a> <a href="../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><h1>Install</h1><div class="wiki"><h2 id="content_1_0">インストール<a class="anchor_super" id="y15005f4" href="./#y15005f4" title="y15005f4" style="user-select:none;">†</a></h2>
+<p>(バイナリ版をインストールする場合は<a href="../../../gpsshogi/wiki/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89/" class="link_page_passage" data-mtime="2014-04-12T00:55:39+00:00">ダウンロード</a>をご覧ください)</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">開発環境<a class="anchor_super" id="r19be5fe" href="./#r19be5fe" title="r19be5fe" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>g++ : 開発者は主に g++ 4.7.2を使っています
+<ul class="list2 list-indent1"><li>2014年4月頃にC++11に移行しています</li></ul></li>
+<li>boost : 開発者は主に1.49を使っています
+<pre>sudo apt-get install g++ libboost-all.dev (debianの場合)</pre></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">oslのmake<a class="anchor_super" id="gbd34da9" href="./#gbd34da9" title="gbd34da9" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>ソースコードの入手は <a href="../../../gpsshogi/wiki/%E4%BD%BF%E3%81%84%E6%96%B9/" class="link_page_passage" data-mtime="2014-12-16T03:54:32+00:00">使い方</a>のページを参照</li>
+<li>トップディレクトリで make を実行します。</li>
+<li>ディレクトリ毎にmake することもできます
+<ul class="list2 list-indent1"><li>core 局面と指し手生成など基本部分 (gpsfishに必要)</li>
+<li>std 各種棋譜の読み書きやdfpnなど、coreより広い部分</li>
+<li>full 後方互換のためのコードや試験的なコードなどすべて (gpsshogi, gpsusi, viewerには必要)</li></ul></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_3">oslのテスト<a class="anchor_super" id="md1e3fd5" href="./#md1e3fd5" title="md1e3fd5" style="user-select:none;">†</a></h3>
+<pre>make run-test</pre>
+<p>または</p>
+<pre>(cd core/test; make; ./testAll)
+(cd std/test; make; ./testAll)
+(cd full/test; make; ./testAll)</pre>
+<ul class="list1 list-indent1"><li>一部のテストは別配布のデータが必要です
+<ol class="list2 list-indent1"><li>oslとgpsshogiを同じディレクトリで展開して，osl/data が gpsshogi/data を指すようにシンボリックリンクを張って下さい．
+<pre>cd osl
+ln -s ../gpsshogi/data</pre></li>
+<li>osl/data のデータを osl/public-dataとして展開してください
+<pre>http://gps.tanaka.ecc.u-tokyo.ac.jp/cgi-bin/viewvc.cgi/data/?view=tar をダウンロード
+gzip -d &lt; osl-data.tar.gz | tar xvf -
+mv data osl/public-data</pre></li></ol></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_4">サンプルプログラムの実行<a class="anchor_super" id="m84bd72f" href="./#m84bd72f" title="m84bd72f" style="user-select:none;">†</a></h3>
+<pre>cd sample
+make</pre>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2014-04-12">2014-04-12</time></div></footer>
+</body></html>

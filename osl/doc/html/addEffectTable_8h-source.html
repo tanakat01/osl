@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>addEffectTable.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>addEffectTable.h</h1><a href="addEffectTable_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _ADD_EFFECT_TABLE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _ADD_EFFECT_TABLE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="offset32_8h.html">osl/offset32.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="nearMask_8h.html">osl/container/nearMask.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="carray2d_8h.html">osl/misc/carray2d.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="carray3d_8h.html">osl/misc/carray3d.h</a>"</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">namespace </span>move_generator
+<a name="l00014"></a>00014   {
+<a name="l00019"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html">00019</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html" title="利きをつける手を生成するためのテーブル．">AddEffectTable</a>
+<a name="l00020"></a>00020   {
+<a name="l00021"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#68393a90001317ec549288bd7c7af79c">00021</a>     CArray2d&lt;NearMask, PTYPE_SIZE, Offset32::SIZE&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#68393a90001317ec549288bd7c7af79c">nearMask</a>;
+<a name="l00022"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#314bdb981076b793e19ca548e76cf112">00022</a>     CArray2d&lt;NearMask, PTYPE_SIZE, Offset32::SIZE&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#314bdb981076b793e19ca548e76cf112">nearMaskWithPromote</a>;
+<a name="l00023"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#ee36a36b5c5410f248fe0ea64f70e946">00023</a>     CArray2d&lt;NearMask, PTYPE_SIZE, Offset32::SIZE&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#ee36a36b5c5410f248fe0ea64f70e946">nearMaskLong</a>;
+<a name="l00025"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c4311c72aa7e6c57793409b903117c3e">00025</a>     CArray3d&lt;Offset,PTYPE_SIZE,Offset32::SIZE,8&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c4311c72aa7e6c57793409b903117c3e" title="実は 4 bit * 8 のテーブルにするのが自然だった">offsetLong</a>;
+<a name="l00026"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c8410997bb54cec4934caecb52c9a0e2">00026</a>     CArray&lt;NearMask,Offset32::SIZE&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c8410997bb54cec4934caecb52c9a0e2">nearMaskPBISHOP</a>;
+<a name="l00027"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#2823c7667f3275bd26e1f46bfff6549f">00027</a>     CArray2d&lt;Offset,Offset32::SIZE,8&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#2823c7667f3275bd26e1f46bfff6549f">offsetPBISHOP</a>;
+<a name="l00028"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#dbdeae955140ba71af85733c98a9b57f">00028</a>     CArray&lt;NearMask,Offset32::SIZE&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#dbdeae955140ba71af85733c98a9b57f">nearMaskPROOK</a>;
+<a name="l00029"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#bed738225226ec4bb4210151db7d00dd">00029</a>     CArray2d&lt;Offset,Offset32::SIZE,8&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#bed738225226ec4bb4210151db7d00dd">offsetPROOK</a>;
+<a name="l00030"></a>00030     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#8e042b90b72cdb71605eee51a094c19e" title="offsetForBlackは pos - from">setNearMaskLong</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">int</span> dx, <span class="keywordtype">int</span> dy);
+<a name="l00031"></a>00031   <span class="keyword">public</span>:
+<a name="l00032"></a>00032     <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#b142db7f50afe666a7563f58c0414d0d">AddEffectTable</a>();
+<a name="l00039"></a>00039     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00040"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#b13b757c555eac19d951d7162b3e6c84">00040</a>     NearMask <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#b13b757c555eac19d951d7162b3e6c84">getNearMask</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00041"></a>00041       assert(<a class="code" href="namespaceosl.html#a63ab7834f1c22ef9ce63a4ade2584e99">isValid</a>(ptype) &amp;&amp; from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00042"></a>00042       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00043"></a>00043       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#68393a90001317ec549288bd7c7af79c">nearMask</a>[ptype][offset32.index()];
+<a name="l00044"></a>00044     }
+<a name="l00045"></a>00045     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00046"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#4118f813e5f30d189ccfc8e918619b0b">00046</a>     NearMask <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#4118f813e5f30d189ccfc8e918619b0b">getNearMaskWithPromote</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00047"></a>00047       assert(<a class="code" href="namespaceosl.html#a63ab7834f1c22ef9ce63a4ade2584e99">isValid</a>(ptype) &amp;&amp; from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00048"></a>00048       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00049"></a>00049       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#314bdb981076b793e19ca548e76cf112">nearMaskWithPromote</a>[ptype][offset32.index()];
+<a name="l00050"></a>00050     }
+<a name="l00051"></a>00051     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00052"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#af024b6f0fde4f0cbcbf3fe77a82f9ac">00052</a>     NearMask <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#af024b6f0fde4f0cbcbf3fe77a82f9ac">getNearMaskLong</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00053"></a>00053       assert(<a class="code" href="namespaceosl.html#a63ab7834f1c22ef9ce63a4ade2584e99">isValid</a>(ptype) &amp;&amp; from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00054"></a>00054       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00055"></a>00055       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#ee36a36b5c5410f248fe0ea64f70e946">nearMaskLong</a>[ptype][offset32.index()];
+<a name="l00056"></a>00056     }
+<a name="l00057"></a>00057     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00058"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#877f645ef5c729219aeb0ab848eb004c">00058</a>     <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#877f645ef5c729219aeb0ab848eb004c">getOffsetLong</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to,<span class="keywordtype">int</span> n)<span class="keyword"> const </span>
+<a name="l00059"></a>00059 <span class="keyword">    </span>{
+<a name="l00060"></a>00060       assert(<a class="code" href="namespaceosl.html#a63ab7834f1c22ef9ce63a4ade2584e99">isValid</a>(ptype) &amp;&amp; from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; 
+<a name="l00061"></a>00061              0&lt;=n &amp;&amp; n&lt;8);
+<a name="l00062"></a>00062       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00063"></a>00063       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c4311c72aa7e6c57793409b903117c3e" title="実は 4 bit * 8 のテーブルにするのが自然だった">offsetLong</a>[ptype](offset32.index(),n);
+<a name="l00064"></a>00064     }
+<a name="l00065"></a>00065     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00066"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#ad2aea0e900b65bc2c425d757b8c7367">00066</a>     NearMask <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#ad2aea0e900b65bc2c425d757b8c7367">getNearMaskPBISHOP</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00067"></a>00067       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00068"></a>00068       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00069"></a>00069       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c8410997bb54cec4934caecb52c9a0e2">nearMaskPBISHOP</a>[offset32.index()];
+<a name="l00070"></a>00070     }
+<a name="l00071"></a>00071     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00072"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#7a65bdbcbb5aa4bdee1330d901623f39">00072</a>     <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#7a65bdbcbb5aa4bdee1330d901623f39">getOffsetPBISHOP</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to,<span class="keywordtype">int</span> n)<span class="keyword"> const </span>
+<a name="l00073"></a>00073 <span class="keyword">    </span>{
+<a name="l00074"></a>00074       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; 0&lt;=n &amp;&amp; n&lt;8);
+<a name="l00075"></a>00075       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00076"></a>00076       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#2823c7667f3275bd26e1f46bfff6549f">offsetPBISHOP</a>(offset32.index(),n);
+<a name="l00077"></a>00077     }
+<a name="l00078"></a>00078     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00079"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c5a38f1c5f61a47bc5b28d2f9c42e2aa">00079</a>     NearMask <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#c5a38f1c5f61a47bc5b28d2f9c42e2aa">getNearMaskPROOK</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00080"></a>00080       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00081"></a>00081       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00082"></a>00082       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#dbdeae955140ba71af85733c98a9b57f">nearMaskPROOK</a>[offset32.index()];
+<a name="l00083"></a>00083     }
+<a name="l00084"></a>00084     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00085"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#6180b542603b339d2ba6a103d229a3b4">00085</a>     <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#6180b542603b339d2ba6a103d229a3b4">getOffsetPROOK</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to,<span class="keywordtype">int</span> n)<span class="keyword"> const</span>
+<a name="l00086"></a>00086 <span class="keyword">    </span>{
+<a name="l00087"></a>00087       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; 0&lt;=n &amp;&amp; n&lt;8);
+<a name="l00088"></a>00088       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from).blackOffset32&lt;P&gt;();
+<a name="l00089"></a>00089       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffectTable.html#bed738225226ec4bb4210151db7d00dd">offsetPROOK</a>(offset32.index(),n);
+<a name="l00090"></a>00090     }
+<a name="l00091"></a>00091   };
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093   <span class="keyword">extern</span> <span class="keyword">const</span> AddEffectTable <a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect_Table</a>;
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095   } <span class="comment">// namespace move_generator</span>
+<a name="l00096"></a>00096 } <span class="comment">// namespace osl</span>
+<a name="l00097"></a>00097 <span class="preprocessor">#endif </span><span class="comment">/* _ADD_EFFECT_TABLE_H */</span>
+<a name="l00098"></a>00098 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00099"></a>00099 <span class="comment">// ;;; mode:c++</span>
+<a name="l00100"></a>00100 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00101"></a>00101 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:04 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

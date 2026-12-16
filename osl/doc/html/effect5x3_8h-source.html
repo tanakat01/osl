@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>effect5x3.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>effect5x3.h</h1><a href="effect5x3_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* effect5x3.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef PROGRESS_EFFECT5X3_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define PROGRESS_EFFECT5X3_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="progress16_8h.html">osl/progress/progress16.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="centering5x3_8h.html">osl/centering5x3.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a><a class="code" href="namespaceosl_1_1progress.html">00013</a>   <span class="keyword">namespace </span>progress
+<a name="l00014"></a>00014   {
+<a name="l00026"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html">00026</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度.">Effect5x3</a>
+<a name="l00027"></a>00027     {
+<a name="l00028"></a>00028     <span class="keyword">private</span>:
+<a name="l00029"></a>00029       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a622a775185a43a99c5eb9417fcadc302">updateStand</a>(<span class="keywordtype">int</span>&amp; old_stand, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00030"></a>00030       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">makeProgressAll</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00031"></a>00031                                  <a class="code" href="classosl_1_1Position.html">Position</a> king);
+<a name="l00032"></a>00032       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">makeProgressArea</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state,
+<a name="l00033"></a>00033                                   <a class="code" href="classosl_1_1Position.html">Position</a> king);
+<a name="l00034"></a>00034       <span class="keyword">template</span> &lt;Player Attack&gt;
+<a name="l00035"></a>00035       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">makeProgressAreaBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state,
+<a name="l00036"></a>00036                                        <a class="code" href="classosl_1_1Position.html">Position</a> king);
+<a name="l00037"></a>00037       <span class="keyword">template</span> &lt;Player Attack, <span class="keywordtype">bool</span> AlwaysPromotable, <span class="keywordtype">bool</span> AlwaysNotPromotable&gt;
+<a name="l00038"></a>00038       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">makeProgressAreaBonus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state, 
+<a name="l00039"></a>00039                                        <a class="code" href="classosl_1_1Position.html">Position</a> king, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="range-vs-nodes_8cc.html#ae565b55e37f407275a8147ee140625b">center</a>);
+<a name="l00040"></a>00040       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">attackEffect3</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>);
+<a name="l00041"></a>00041     <span class="keyword">public</span>:
+<a name="l00042"></a>00042       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a15d13ea2de93f27a5d44e7160689392e">makeProgressStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state);
+<a name="l00051"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac9ad16a64e5cc6e1c49e0144c891743d">00051</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac9ad16a64e5cc6e1c49e0144c891743d" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state){
+<a name="l00052"></a>00052         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">makeProgressAll</a>(defense,state,state.getKingPosition(defense));
+<a name="l00053"></a>00053       }
+<a name="l00054"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a3283be7398440b5db271ab5910c40cee">00054</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac9ad16a64e5cc6e1c49e0144c891743d" title="王の位置を指定したprogressの計算.">makeProgress</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state)
+<a name="l00055"></a>00055       {
+<a name="l00056"></a>00056         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac9ad16a64e5cc6e1c49e0144c891743d" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html">BLACK</a>, state) + <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac9ad16a64e5cc6e1c49e0144c891743d" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html">WHITE</a>, state);
+<a name="l00057"></a>00057       }
+<a name="l00061"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#ac3211cf27de3ab9fa6ea81bc720f532c">00061</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a72eed351cdab30db85054f8cdb06ece0">progress16</a>(<span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#afeb88f181d9377f4ac563780afc2dae0">progress</a>)
+<a name="l00062"></a>00062       {
+<a name="l00063"></a>00063         assert(progress &gt;= 0);
+<a name="l00064"></a>00064         <span class="keyword">const</span> <span class="keywordtype">int</span> rank = progress / 8; <span class="comment">// 適当</span>
+<a name="l00065"></a>00065         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a>(<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(rank, 15));
+<a name="l00066"></a>00066       }
+<a name="l00071"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a4b0d07c8495ba3a89daa95dc69ff2326">00071</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a4b0d07c8495ba3a89daa95dc69ff2326" title="0-15 の値を返す.">progress16each</a>(<span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#afeb88f181d9377f4ac563780afc2dae0">progress</a>)
+<a name="l00072"></a>00072       {
+<a name="l00073"></a>00073         assert(progress &gt;= 0);
+<a name="l00074"></a>00074         <span class="keyword">const</span> <span class="keywordtype">int</span> rank = progress / 8; <span class="comment">// 調整中</span>
+<a name="l00075"></a>00075         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a>(<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(rank, 15));
+<a name="l00076"></a>00076       }
+<a name="l00077"></a>00077       <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00078"></a>00078       <span class="keyword">static</span> PieceMask <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">makeEffectMask</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state);
+<a name="l00079"></a>00079     <span class="keyword">private</span>:
+<a name="l00080"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a3c3e418cd85b900cee65a5d5c24cde35">00080</a>       CArray&lt;int,2&gt; <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a162518451878a656ee7cc5ecb0d94982">progresses</a>, <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress_bonuses</a>, <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a3c3e418cd85b900cee65a5d5c24cde35">stand_progresses</a>;
+<a name="l00081"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html">00081</a>       CArray&lt;PieceMask, 2&gt; <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">effect_mask</a>;
+<a name="l00082"></a>00082       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">updateProgressBonuses</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state);
+<a name="l00083"></a>00083     <span class="keyword">public</span>:
+<a name="l00084"></a>00084       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a7028131e61bd29cbdb8b3f512c1f7eb7">Effect5x3</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state);
+<a name="l00085"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a704e7418847d08fa35df9bb07b564bd2">00085</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a704e7418847d08fa35df9bb07b564bd2">changeTurn</a>() {}
+<a name="l00086"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#afeb88f181d9377f4ac563780afc2dae0">00086</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#afeb88f181d9377f4ac563780afc2dae0">progress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a162518451878a656ee7cc5ecb0d94982">progresses</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(p)]; }
+<a name="l00087"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a72eed351cdab30db85054f8cdb06ece0">00087</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a72eed351cdab30db85054f8cdb06ece0">progress16</a>()<span class="keyword"> const</span>
+<a name="l00088"></a>00088 <span class="keyword">      </span>{
+<a name="l00089"></a>00089         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a72eed351cdab30db85054f8cdb06ece0">progress16</a>(<a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a162518451878a656ee7cc5ecb0d94982">progresses</a>[0] + <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a162518451878a656ee7cc5ecb0d94982">progresses</a>[1]);
+<a name="l00090"></a>00090       }
+<a name="l00091"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a83cfdbf7d78f653114b0a56902e70a54">00091</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a72eed351cdab30db85054f8cdb06ece0">progress16</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00092"></a>00092 <span class="keyword">      </span>{
+<a name="l00093"></a>00093         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a4b0d07c8495ba3a89daa95dc69ff2326" title="0-15 の値を返す.">progress16each</a>(<a class="code" href="structosl_1_1progress_1_1Effect5x3.html#afeb88f181d9377f4ac563780afc2dae0">progress</a>(p));
+<a name="l00094"></a>00094       }
+<a name="l00095"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html">00095</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1Progress16.html" title="0-15 の進行度を表現">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress16bonus</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00096"></a>00096 <span class="keyword">      </span>{
+<a name="l00097"></a>00097         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a4b0d07c8495ba3a89daa95dc69ff2326" title="0-15 の値を返す.">progress16each</a>(<a class="code" href="structosl_1_1progress_1_1Effect5x3.html">progress_bonuses</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(p)] +
+<a name="l00098"></a>00098                               <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a3c3e418cd85b900cee65a5d5c24cde35">stand_progresses</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(p)]);
+<a name="l00099"></a>00099       }
+<a name="l00100"></a>00100       <span class="comment">// Public for testing</span>
+<a name="l00101"></a>00101       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">countEffectPieces</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> &amp;state, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack) <span class="keyword">const</span>;
+<a name="l00102"></a>00102       <span class="comment">// p is defense player</span>
+<a name="l00103"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3.html">00103</a>       <span class="keyword">const</span> PieceMask <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">effect5x3Mask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const </span>{
+<a name="l00104"></a>00104         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html">effect_mask</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(p)]; }
+<a name="l00105"></a>00105       <span class="comment">// 必要なもの</span>
+<a name="l00106"></a>00106       <a class="code" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度.">Effect5x3</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a19d2b35e43bdf58390f9b7766461886b">expect</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00107"></a>00107       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3.html#a4af204eeda1501ebe95a249eab8efd6a">update</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; new_state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00108"></a>00108     };
+<a name="l00109"></a>00109   } <span class="comment">// namespace progress</span>
+<a name="l00110"></a>00110 } <span class="comment">// namespace osl</span>
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112 <span class="preprocessor">#endif </span><span class="comment">/* PROGRESS_EFFECT5X3_H */</span>
+<a name="l00113"></a>00113 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00114"></a>00114 <span class="comment">// ;;; mode:c++</span>
+<a name="l00115"></a>00115 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00116"></a>00116 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

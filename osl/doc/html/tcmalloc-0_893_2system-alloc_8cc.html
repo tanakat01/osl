@@ -1,0 +1,490 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>system-alloc.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>system-alloc.cc</h1><code>#include &quot;<a class="el" href="lib_2third__party_2tcmalloc-0_893_2config_8h-source.html">config.h</a>&quot;</code><br>
+<code>#include &lt;stdint.h&gt;</code><br>
+<code>#include &lt;unistd.h&gt;</code><br>
+<code>#include &lt;fcntl.h&gt;</code><br>
+<code>#include &lt;sys/mman.h&gt;</code><br>
+<code>#include &lt;sys/resource.h&gt;</code><br>
+<code>#include &lt;errno.h&gt;</code><br>
+<code>#include &quot;<a class="el" href="tcmalloc-0_893_2system-alloc_8h-source.html">system-alloc.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="tcmalloc-0_893_2internal__logging_8h-source.html">internal_logging.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="logging_8h-source.html">base/logging.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="tcmalloc-0_893_2base_2commandlineflags_8h-source.html">base/commandlineflags.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="spinlock_8h-source.html">base/spinlock.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+tcmalloc-0.93/system-alloc.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="tcmalloc-0_893_2system-alloc_8cc__incl.gif" border="0" usemap="#system-alloc.cc_map" alt=""></center>
+<map name="system-alloc.cc_map">
+<area shape="rect" href="lib_2third__party_2tcmalloc-0_893_2config_8h.html" title="config.h" alt="" coords="839,316,911,343"><area shape="rect" href="tcmalloc-0_893_2system-alloc_8h.html" title="system&#45;alloc.h" alt="" coords="49,239,164,265"><area shape="rect" href="tcmalloc-0_893_2internal__logging_8h.html" title="internal_logging.h" alt="" coords="495,84,628,111"><area shape="rect" href="logging_8h.html" title="base/logging.h" alt="" coords="753,84,868,111"><area shape="rect" href="tcmalloc-0_893_2base_2commandlineflags_8h.html" title="base/commandlineflags.h" alt="" coords="516,161,700,188"><area shape="rect" href="spinlock_8h.html" title="base/spinlock.h" alt="" coords="1231,161,1351,188"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="917,393,1011,420"><area shape="rect" href="tcmalloc-0_893_2base_2basictypes_8h.html" title="base/basictypes.h" alt="" coords="1063,239,1199,265"><area shape="rect" href="atomicops_8h.html" title="base/atomicops.h" alt="" coords="1223,239,1359,265"><area shape="rect" href="atomicops-internals-x86_8h.html" title="base/atomicops&#45;internals&#45;x86.h" alt="" coords="1260,316,1484,343"></map>
+</div>
+
+<p>
+<a href="tcmalloc-0_893_2system-alloc_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">union &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="unionMemoryAligner.html">MemoryAligner</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSbrkSysAllocator.html">SbrkSysAllocator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMmapSysAllocator.html">MmapSysAllocator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDevMemSysAllocator.html">DevMemSysAllocator</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#e4f86bff73414c5fc08c058f957212f0">MAP_ANONYMOUS</a>&nbsp;&nbsp;&nbsp;MAP_ANON</td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#696c1c5af9664745a135d5bad1ad4f0a">DEFINE_int32</a> (malloc_devmem_start, 0,&quot;Physical memory starting location in MB for /dev/mem allocation.&quot;&quot;  Setting this to 0 disables /dev/mem allocation&quot;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#7086e321248acd79f423ece5ba5c3f53">DEFINE_int32</a> (malloc_devmem_limit, 0,&quot;Physical memory <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> location in MB for /dev/mem allocation.&quot;&quot;  Setting this to 0 means no limit.&quot;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#a99796ade1ea74faa6e98d22edaf9f5b">RegisterSystemAllocator</a> (<a class="el" href="classSysAllocator.html">SysAllocator</a> *a, int priority)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#38b0cee13adf5ac0ebf8bdfb0f94c1cd">InitSystemAllocators</a> (void)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#38048770525f29aa8fb73e1ac30cc9eb">TCMalloc_SystemAlloc</a> (size_t size, size_t *actual_size, size_t alignment)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#283ca69d017dc7ecec495ee120713a61">TCMalloc_SystemRelease</a> (void *start, size_t <a class="el" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classSpinLock.html">SpinLock</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#710b2ba39aa4a041d8cdeab1a10dd81d">spinlock</a> (SpinLock::LINKER_INITIALIZED)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#cf2100606c2cc3ac23a92214e8018a2d">pagesize</a> = 0</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static char&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#14cf4654c131eff190e1b17dd75f3e11">sbrk_space</a> [sizeof(<a class="el" href="classSbrkSysAllocator.html">SbrkSysAllocator</a>)]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static char&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#1f630cf5c5cdbd423d7bdb25b18ec59e">mmap_space</a> [sizeof(<a class="el" href="classMmapSysAllocator.html">MmapSysAllocator</a>)]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static char&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#743ca86e7e31b3a0c7477cbe9d21a3dc">devmem_space</a> [sizeof(<a class="el" href="classDevMemSysAllocator.html">DevMemSysAllocator</a>)]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#54a2dc8f4fce8eddd936caef8dcedec6">kStaticAllocators</a> = 3</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#2490534cf6fb41304278b20781414806">kMaxAllocators</a> = 5</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classSysAllocator.html">SysAllocator</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#3e4d3ce401b247401bbf44fbb2a85c3d">allocators</a> [<a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#2490534cf6fb41304278b20781414806">kMaxAllocators</a>]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#57b3882f96c66ebf944bcdffa075bade">system_alloc_inited</a> = false</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="e4f86bff73414c5fc08c058f957212f0"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::MAP_ANONYMOUS" ref="e4f86bff73414c5fc08c058f957212f0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAP_ANONYMOUS&nbsp;&nbsp;&nbsp;MAP_ANON          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00183">MmapSysAllocator::Alloc()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="7086e321248acd79f423ece5ba5c3f53"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::DEFINE_int32" ref="7086e321248acd79f423ece5ba5c3f53" args="(malloc_devmem_limit, 0,&quot;Physical memory limit location in MB for /dev/mem allocation.&quot;&quot;  Setting this to 0 means no limit.&quot;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DEFINE_int32           </td>
+          <td>(</td>
+          <td class="paramtype">malloc_devmem_limit&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">0&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&quot;Physical memory <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> location in MB for /dev/mem allocation.&quot;&quot; Setting this to 0 means no limit.&quot;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="696c1c5af9664745a135d5bad1ad4f0a"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::DEFINE_int32" ref="696c1c5af9664745a135d5bad1ad4f0a" args="(malloc_devmem_start, 0,&quot;Physical memory starting location in MB for /dev/mem allocation.&quot;&quot;  Setting this to 0 disables /dev/mem allocation&quot;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DEFINE_int32           </td>
+          <td>(</td>
+          <td class="paramtype">malloc_devmem_start&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">0&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&quot;Physical memory starting location in MB for /dev/mem allocation.&quot;&quot; Setting this to 0 disables /dev/mem allocation&quot;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="38b0cee13adf5ac0ebf8bdfb0f94c1cd"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::InitSystemAllocators" ref="38b0cee13adf5ac0ebf8bdfb0f94c1cd" args="(void)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void InitSystemAllocators           </td>
+          <td>(</td>
+          <td class="paramtype">void&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00327">327</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00118">devmem_space</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00114">DevMemSysAllocator::DevMemSysAllocator()</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8h-source.html#l00101">kMaxDynamicAllocators</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00110">mmap_space</a>, と <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00102">sbrk_space</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00344">TCMalloc_SystemAlloc()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a99796ade1ea74faa6e98d22edaf9f5b"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::RegisterSystemAllocator" ref="a99796ade1ea74faa6e98d22edaf9f5b" args="(SysAllocator *a, int priority)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool RegisterSystemAllocator           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSysAllocator.html">SysAllocator</a> *&nbsp;</td>
+          <td class="paramname"> <em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>priority</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00125">125</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00073">CHECK</a>, と <a class="el" href="tcmalloc-0_88_2system-alloc_8cc-source.html#l00056">spinlock</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="38048770525f29aa8fb73e1ac30cc9eb"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::TCMalloc_SystemAlloc" ref="38048770525f29aa8fb73e1ac30cc9eb" args="(size_t size, size_t *actual_size, size_t alignment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* TCMalloc_SystemAlloc           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t *&nbsp;</td>
+          <td class="paramname"> <em>actual_size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>alignment</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00344">344</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="classSysAllocator.html#cd505f78142e83ebccfa32b8c63cf38e">SysAllocator::Alloc()</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8h-source.html#l00082">SysAllocator::failed_</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00327">InitSystemAllocators()</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00122">kMaxAllocators</a>, <a class="el" href="tcmalloc-0_88_2system-alloc_8cc-source.html#l00056">spinlock</a>, <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00326">system_alloc_inited</a>, と <a class="el" href="tcmalloc-0_893_2system-alloc_8h-source.html#l00079">SysAllocator::usable_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="283ca69d017dc7ecec495ee120713a61"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::TCMalloc_SystemRelease" ref="283ca69d017dc7ecec495ee120713a61" args="(void *start, size_t length)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_SystemRelease           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>length</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00389">389</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00078">ASSERT</a>, と <a class="el" href="tcmalloc-0_88_2system-alloc_8cc-source.html#l00059">pagesize</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l01119">TCMalloc_PageHeap::IncrementalScavenge()</a>, と <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l01333">ReleaseFreeList()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="3e4d3ce401b247401bbf44fbb2a85c3d"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::allocators" ref="3e4d3ce401b247401bbf44fbb2a85c3d" args="[kMaxAllocators]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSysAllocator.html">SysAllocator</a>* <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#3e4d3ce401b247401bbf44fbb2a85c3d">allocators</a>[<a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#2490534cf6fb41304278b20781414806">kMaxAllocators</a>]          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00123">123</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="743ca86e7e31b3a0c7477cbe9d21a3dc"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::devmem_space" ref="743ca86e7e31b3a0c7477cbe9d21a3dc" args="[sizeof(DevMemSysAllocator)]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#743ca86e7e31b3a0c7477cbe9d21a3dc">devmem_space</a>[sizeof(<a class="el" href="classDevMemSysAllocator.html">DevMemSysAllocator</a>)]<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00327">InitSystemAllocators()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2490534cf6fb41304278b20781414806"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::kMaxAllocators" ref="2490534cf6fb41304278b20781414806" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#2490534cf6fb41304278b20781414806">kMaxAllocators</a> = 5<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00122">122</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00344">TCMalloc_SystemAlloc()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="54a2dc8f4fce8eddd936caef8dcedec6"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::kStaticAllocators" ref="54a2dc8f4fce8eddd936caef8dcedec6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#54a2dc8f4fce8eddd936caef8dcedec6">kStaticAllocators</a> = 3<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00120">120</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1f630cf5c5cdbd423d7bdb25b18ec59e"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::mmap_space" ref="1f630cf5c5cdbd423d7bdb25b18ec59e" args="[sizeof(MmapSysAllocator)]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#1f630cf5c5cdbd423d7bdb25b18ec59e">mmap_space</a>[sizeof(<a class="el" href="classMmapSysAllocator.html">MmapSysAllocator</a>)]<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00110">110</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00327">InitSystemAllocators()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cf2100606c2cc3ac23a92214e8018a2d"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::pagesize" ref="cf2100606c2cc3ac23a92214e8018a2d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#cf2100606c2cc3ac23a92214e8018a2d">pagesize</a> = 0<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00079">79</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="14cf4654c131eff190e1b17dd75f3e11"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::sbrk_space" ref="14cf4654c131eff190e1b17dd75f3e11" args="[sizeof(SbrkSysAllocator)]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#14cf4654c131eff190e1b17dd75f3e11">sbrk_space</a>[sizeof(<a class="el" href="classSbrkSysAllocator.html">SbrkSysAllocator</a>)]<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00327">InitSystemAllocators()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="710b2ba39aa4a041d8cdeab1a10dd81d"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::spinlock" ref="710b2ba39aa4a041d8cdeab1a10dd81d" args="(SpinLock::LINKER_INITIALIZED)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSpinLock.html">SpinLock</a> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#710b2ba39aa4a041d8cdeab1a10dd81d">spinlock</a>(SpinLock::LINKER_INITIALIZED)<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="57b3882f96c66ebf944bcdffa075bade"></a><!-- doxytag: member="tcmalloc-0.93/system-alloc.cc::system_alloc_inited" ref="57b3882f96c66ebf944bcdffa075bade" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="tcmalloc-0_893_2system-alloc_8cc.html#57b3882f96c66ebf944bcdffa075bade">system_alloc_inited</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html">tcmalloc-0.93/system-alloc.cc</a> の <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00326">326</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00344">TCMalloc_SystemAlloc()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

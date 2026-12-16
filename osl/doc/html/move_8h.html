@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>move.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>move.h</h1><code>#include &quot;<a class="el" href="player_8h-source.html">osl/player.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="ptype_8h-source.html">osl/ptype.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="position_8h-source.html">osl/position.h</a>&quot;</code><br>
+<code>#include &lt;iosfwd&gt;</code><br>
+
+<p>
+<div class="dynheader">
+move.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="move_8h__incl.gif" border="0" usemap="#move.h_map" alt=""></center>
+<map name="move.h_map">
+<area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="385,239,479,265"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="303,161,393,188"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="469,84,573,111"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="167,239,260,265"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="553,239,663,265"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="473,161,564,188"></map>
+</div>
+
+<p>
+<a href="move_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Move.html">osl::Move</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">圧縮していない moveの表現 .  <a href="classosl_1_1Move.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522">move_assert</a>(x)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">move 関係でつかまえ所のないエラーがでるときに定義する  <a href="#1afb2295c5c17757ecd9760a343ef522"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a0e01ed0240726e7fa2350aa598bb7734">osl::operator&lt;</a> (Move lhs, Move rhs)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#af31845c2700b450343bcab2328966792">osl::operator==</a> (Move lhs, Move rhs)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a918fa8e79327db559da1476f0027642e">osl::operator!=</a> (Move lhs, Move rhs)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a3a8de32d75ead8503353d726f79a0a47">osl::operator&lt;&lt;</a> (std::ostream &amp;<a class="el" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, Move move)</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="1afb2295c5c17757ecd9760a343ef522"></a><!-- doxytag: member="move.h::move_assert" ref="1afb2295c5c17757ecd9760a343ef522" args="(x)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define move_assert          </td>
+          <td>(</td>
+          <td class="paramtype">x&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+move 関係でつかまえ所のないエラーがでるときに定義する 
+<p>
+
+<p> <a class="el" href="move_8h-source.html">move.h</a> の <a class="el" href="move_8h-source.html#l00014">14</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="move_8h-source.html#l00079">osl::Move::Move()</a>, <a class="el" href="move_8h-source.html#l00171">osl::Move::noPromote()</a>, <a class="el" href="move_8h-source.html#l00144">osl::Move::oldPtype()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

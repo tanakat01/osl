@@ -1,0 +1,207 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oracleProverLight.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oracleProverLight.cc</h1><a href="checkmate_2oracleProverLight_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oracleProverLight.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="checkmate_2oracleProverLight_8h.html">osl/checkmate/oracleProverLight.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="immediateCheckmate_8h.html">osl/checkmate/immediateCheckmate.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="oracleAdjust_8h.html">osl/checkmate/oracleAdjust.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="effectUtil_8h.html">osl/effect_util/effectUtil.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="escape___8h.html">osl/move_generator/escape_.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="store_8h.html">osl/move_action/store.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>checkmate
+<a name="l00015"></a>00015   {
+<a name="l00019"></a>00019     <span class="keyword">template</span> &lt;Player Attacker&gt;
+<a name="l00020"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html">00020</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html" title="OracleProverLight::defense を呼ぶhelper">OracleProverLightDefense</a>
+<a name="l00021"></a>00021     {
+<a name="l00022"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#e83e61984055ac7a4684fdeae11d7451">00022</a>       <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html" title="表を使わない OracleProver">OracleProverLight&lt;Attacker&gt;</a> *<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#e83e61984055ac7a4684fdeae11d7451">prover</a>;
+<a name="l00023"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#c8d527599c15126d0851841e180a6a63">00023</a>       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;Attacker&gt;</a> <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#c8d527599c15126d0851841e180a6a63">oracle</a>;
+<a name="l00024"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#a2dad60f7d3e638d1fcef8ee324f7386">00024</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#a2dad60f7d3e638d1fcef8ee324f7386">result</a>;
+<a name="l00025"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#79f1ce0ed0cfab0769b1936d1b859c78">00025</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#79f1ce0ed0cfab0769b1936d1b859c78">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00026"></a>00026       {
+<a name="l00027"></a>00027         <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#a2dad60f7d3e638d1fcef8ee324f7386">result</a> = <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#e83e61984055ac7a4684fdeae11d7451">prover</a>-&gt;defense(<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#c8d527599c15126d0851841e180a6a63">oracle</a>);
+<a name="l00028"></a>00028       }
+<a name="l00029"></a>00029     };
+<a name="l00030"></a>00030 
+<a name="l00034"></a>00034     <span class="keyword">template</span> &lt;Player Attacker&gt;
+<a name="l00035"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html">00035</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html" title="OracleProverLight::attack を呼ぶhelper">OracleProverLightAttack</a>
+<a name="l00036"></a>00036     {
+<a name="l00037"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#9a7c47b6053e9d1dda6f2153225e46df">00037</a>       <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html" title="表を使わない OracleProver">OracleProverLight&lt;Attacker&gt;</a> *<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#9a7c47b6053e9d1dda6f2153225e46df">prover</a>;
+<a name="l00038"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#a51e74140ad49325ab1349f64aa6ef2b">00038</a>       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;Attacker&gt;</a> <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#a51e74140ad49325ab1349f64aa6ef2b">oracle</a>;
+<a name="l00039"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#54d7a1d778a3aa0d2f64e6237b644e88">00039</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#54d7a1d778a3aa0d2f64e6237b644e88">result</a>;
+<a name="l00040"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#a5ea80f183ed7e4ce73981b10901f91e">00040</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#a5ea80f183ed7e4ce73981b10901f91e">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00041"></a>00041       {
+<a name="l00042"></a>00042         <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#54d7a1d778a3aa0d2f64e6237b644e88">result</a> = <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#9a7c47b6053e9d1dda6f2153225e46df">prover</a>-&gt;attack(<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#a51e74140ad49325ab1349f64aa6ef2b">oracle</a>);
+<a name="l00043"></a>00043       }
+<a name="l00044"></a>00044     };
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046   } <span class="comment">// namespace checkmate</span>
+<a name="l00047"></a>00047 } <span class="comment">// namespace osl</span>
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049 <span class="keyword">template</span> &lt;osl::Player Attacker&gt;
+<a name="l00050"></a>00050 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#a25d10a36cead7398f157fc7b469d9f6" title="oracle に基づき詰められるかどうかを判定する">osl::checkmate::OracleProverLight&lt;Attacker&gt;::</a>
+<a name="l00051"></a>00051 <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#a25d10a36cead7398f157fc7b469d9f6" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, ProofOracleAttack&lt;Attacker&gt; oracle, Move&amp; best_move)
+<a name="l00052"></a>00052 {
+<a name="l00053"></a>00053   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.isValid());
+<a name="l00054"></a>00054   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(state.<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html#b402ae66dcdaca7f88961a8d1a31891d">getTurn</a>() == Attacker);
+<a name="l00055"></a>00055   this-&gt;state = &amp;state;
+<a name="l00056"></a>00056   fixed_searcher.setState(state);
+<a name="l00057"></a>00057   <span class="keywordflow">if</span> ((! EffectUtil::isKingInCheck(Attacker, state))
+<a name="l00058"></a>00058       &amp;&amp; ImmediateCheckmate::hasCheckmateMove&lt;Attacker&gt;(state, best_move)) {
+<a name="l00059"></a>00059     assert(state.isValidMove(best_move));
+<a name="l00060"></a>00060     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00061"></a>00061   }
+<a name="l00062"></a>00062   <span class="keywordflow">if</span> (oracle.guide-&gt;getBestMove() 
+<a name="l00063"></a>00063       &amp;&amp; oracle.guide-&gt;getBestMove()-&gt;flags.isSet(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd" title="この手で一手詰.">MoveFlags::ImmediateCheckmate</a>))
+<a name="l00064"></a>00064     <span class="keywordflow">return</span> fixed_searcher.hasCheckmateMove&lt;Attacker&gt;(2, best_move).isCheckmateSuccess();
+<a name="l00065"></a>00065   <span class="keyword">const</span> ProofDisproof <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#54d7a1d778a3aa0d2f64e6237b644e88">result</a> = attack(oracle);
+<a name="l00066"></a>00066   <span class="keywordflow">if</span> (! result.isCheckmateSuccess())
+<a name="l00067"></a>00067     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00068"></a>00068   best_move = this-&gt;best_move;
+<a name="l00069"></a>00069   assert(state.isValidMove(best_move));
+<a name="l00070"></a>00070   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00071"></a>00071 }
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <span class="keyword">template</span> &lt;osl::Player Attacker&gt;
+<a name="l00074"></a>00074 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#23b5959aebe414ceab849f40fb92edb5" title="oracle に基づき詰んでいるかどうかを判定する">osl::checkmate::OracleProverLight&lt;Attacker&gt;::</a>
+<a name="l00075"></a>00075 <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#23b5959aebe414ceab849f40fb92edb5" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; state, ProofOracleDefense&lt;Attacker&gt; oracle, Move last_move)
+<a name="l00076"></a>00076 {
+<a name="l00077"></a>00077   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.isValid());
+<a name="l00078"></a>00078   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(state.<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html#b402ae66dcdaca7f88961a8d1a31891d">getTurn</a>() == <a class="code" href="namespaceosl.html">alt</a>(Attacker));
+<a name="l00079"></a>00079   this-&gt;state = &amp;state;
+<a name="l00080"></a>00080   fixed_searcher.setState(state);
+<a name="l00081"></a>00081 
+<a name="l00082"></a>00082   <span class="keyword">const</span> ProofDisproof result = defense(oracle);
+<a name="l00083"></a>00083   <span class="keywordflow">if</span> (result.isPawnDropFoul(last_move))
+<a name="l00084"></a>00084     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00085"></a>00085   <span class="keywordflow">return</span> result.isCheckmateSuccess();
+<a name="l00086"></a>00086 }
+<a name="l00087"></a>00087 
+<a name="l00088"></a>00088 <span class="keyword">template</span> &lt;osl::Player Attacker&gt;
+<a name="l00089"></a>00089 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::checkmate::ProofDisproof</a>
+<a name="l00090"></a>00090 <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#fc56e6eeca0e4c81f962dad5d8f37eae">osl::checkmate::OracleProverLight&lt;Attacker&gt;::</a>
+<a name="l00091"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#2cb43aa2337886f61e93899c15f8ca17">00091</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#fc56e6eeca0e4c81f962dad5d8f37eae">attack</a>(<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;Attacker&gt;</a> oracle)
+<a name="l00092"></a>00092 {
+<a name="l00093"></a>00093   ++node_count;
+<a name="l00094"></a>00094   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#ec7c7556e486165fe7435cb383ce5db8">isValid</a>());
+<a name="l00095"></a>00095   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(state-&gt;getTurn() == Attacker);
+<a name="l00096"></a>00096 <span class="preprocessor">#if 0</span>
+<a name="l00097"></a>00097 <span class="preprocessor"></span>  <span class="keywordflow">if</span> ((! EffectUtil::isKingInCheck(Attacker, *state))
+<a name="l00098"></a>00098       &amp;&amp; ImmediateCheckmate::hasCheckmateMove&lt;Attacker&gt;(*state, best_move))
+<a name="l00099"></a>00099     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>();
+<a name="l00100"></a>00100   <span class="keywordflow">if</span> (oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#69420390d5820beb061af51e824e5680">guide</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>() 
+<a name="l00101"></a>00101       &amp;&amp; oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#69420390d5820beb061af51e824e5680">guide</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">isSet</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd" title="この手で一手詰.">MoveFlags::ImmediateCheckmate</a>))
+<a name="l00102"></a>00102     <span class="keywordflow">return</span> fixed_searcher.hasCheckmateMove&lt;Attacker&gt;(2, best_move);
+<a name="l00103"></a>00103 <span class="preprocessor">#endif</span>
+<a name="l00104"></a>00104 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (fixed_searcher.hasCheckmateMove&lt;Attacker&gt;(2, best_move).isCheckmateSuccess()) {
+<a name="l00105"></a>00105     state-&gt;isValidMove(best_move);
+<a name="l00106"></a>00106     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>();
+<a name="l00107"></a>00107   }
+<a name="l00108"></a>00108 
+<a name="l00109"></a>00109   <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;Attacker&gt;</a> new_oracle = oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#462b1f463238b30cbfb4c1caccdc21df">expandOracle</a>();
+<a name="l00110"></a>00110   <span class="keywordflow">if</span> (! new_oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#489a43cef702880cc0865208b7c79e03">isValid</a>())
+<a name="l00111"></a>00111     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>();
+<a name="l00112"></a>00112   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#d39078b26939096335d4179ffd470a96">oracle</a>().<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == Attacker);
+<a name="l00113"></a>00113   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> check_move = <a class="code" href="structosl_1_1checkmate_1_1OracleAdjust.html#a3a3b09373d7895bdb263338f2054dcbc">OracleAdjust::attack</a>(*state, oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#d39078b26939096335d4179ffd470a96">oracle</a>());
+<a name="l00114"></a>00114   <span class="keywordflow">if</span> (! check_move.isNormal())
+<a name="l00115"></a>00115     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>();
+<a name="l00116"></a>00116 
+<a name="l00117"></a>00117   <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html" title="OracleProverLight::defense を呼ぶhelper">OracleProverLightDefense&lt;Attacker&gt;</a> oracle_prover = {<span class="keyword">this</span>, new_oracle,
+<a name="l00118"></a>00118                                                       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>()};
+<a name="l00119"></a>00119   ApplyMove&lt;Attacker&gt;::doUndoMove(*state, check_move, oracle_prover);
+<a name="l00120"></a>00120   <span class="keywordflow">if</span> (oracle_prover.<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#a2dad60f7d3e638d1fcef8ee324f7386">result</a>.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae714f896eaa35ce7fb056e80bd45f46e" title="打歩詰めなら真">isPawnDropFoul</a>(check_move))
+<a name="l00121"></a>00121     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>();
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123   best_move = check_move;
+<a name="l00124"></a>00124   <span class="keywordflow">return</span> oracle_prover.<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightDefense.html#a2dad60f7d3e638d1fcef8ee324f7386">result</a>;
+<a name="l00125"></a>00125 }
+<a name="l00126"></a>00126 
+<a name="l00127"></a>00127 <span class="keyword">template</span> &lt;osl::Player Attacker&gt;
+<a name="l00128"></a>00128 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::checkmate::ProofDisproof</a>
+<a name="l00129"></a>00129 <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#d47c01e5b3590a5dccbe38a41d530a76">osl::checkmate::OracleProverLight&lt;Attacker&gt;::</a>
+<a name="l00130"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#a1068a374b0c16cc467bf5014c4c340a">00130</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#d47c01e5b3590a5dccbe38a41d530a76">defense</a>(<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;Attacker&gt;</a> oracle)
+<a name="l00131"></a>00131 {
+<a name="l00132"></a>00132   ++node_count;
+<a name="l00133"></a>00133   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#489a43cef702880cc0865208b7c79e03">isValid</a>());
+<a name="l00134"></a>00134   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> Defense = PlayerTraits&lt;Attacker&gt;::opponent;
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136   <span class="keyword">const</span> <span class="keywordtype">bool</span> illegal = EffectUtil::isKingInCheck(Attacker, *state);
+<a name="l00137"></a>00137   <span class="keywordflow">if</span> (illegal)
+<a name="l00138"></a>00138     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c1ddc209c3fedfc193628ee79ddbdd6">ProofDisproof::NoCheckmate</a>();
+<a name="l00139"></a>00139   <span class="keyword">const</span> <span class="keywordtype">bool</span> check = EffectUtil::isKingInCheck(Defense, *state);
+<a name="l00140"></a>00140   <span class="keywordflow">if</span> (! check)
+<a name="l00141"></a>00141     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c1ddc209c3fedfc193628ee79ddbdd6">ProofDisproof::NoCheckmate</a>();
+<a name="l00142"></a>00142 
+<a name="l00143"></a>00143   MoveVector <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00144"></a>00144   {
+<a name="l00145"></a>00145     <a class="code" href="structosl_1_1move__action_1_1Store.html" title="指手を MoveVector に保管">move_action::Store</a> store(moves);
+<a name="l00146"></a>00146     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> king_piece=state-&gt;getKingPiece&lt;Defense&gt;();
+<a name="l00147"></a>00147     <a class="code" href="classosl_1_1move__generator_1_1Escape.html" title="逃げる手を生成 生成される手はunique 王手に関しては以前は結果的に逃げていない手も生成していたが...">move_generator::Escape&lt;Defense,NumEffectState,move_action::Store&gt;::</a>
+<a name="l00148"></a>00148 <a class="code" href="classosl_1_1move__generator_1_1Escape.html" title="逃げる手を生成 生成される手はunique 王手に関しては以前は結果的に逃げていない手も生成していたが...">      generateMoves</a>(*state,king_piece,store);
+<a name="l00149"></a>00149   }
+<a name="l00150"></a>00150   <span class="keywordflow">if</span> (moves.empty())
+<a name="l00151"></a>00151     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5b129a559b5b1d1b722aa1b7437d8ce5">ProofDisproof::NoEscape</a>();
+<a name="l00152"></a>00152   <span class="keywordflow">for</span> (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+<a name="l00153"></a>00153   {
+<a name="l00154"></a>00154     <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;Attacker&gt;</a> new_oracle = oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#711215e5ff093d0e9ac3c8295c60b811" title="bestMove の後に受方が defense をしたときのoracle">expandOracle</a>(*p);
+<a name="l00155"></a>00155     <span class="keywordflow">if</span> (! new_oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#ec7c7556e486165fe7435cb383ce5db8">isValid</a>()) {
+<a name="l00156"></a>00156       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> pdp = fixed_searcher.hasEscapeMove&lt;Attacker&gt;(*p, 2);
+<a name="l00157"></a>00157       <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00158"></a>00158         <span class="keywordflow">return</span> pdp;
+<a name="l00159"></a>00159       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>();
+<a name="l00160"></a>00160     }
+<a name="l00161"></a>00161     <a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html" title="OracleProverLight::attack を呼ぶhelper">OracleProverLightAttack&lt;Attacker&gt;</a> oracle_prover = {<span class="keyword">this</span>, new_oracle,
+<a name="l00162"></a>00162                                                        <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>()};
+<a name="l00163"></a>00163     ApplyMove&lt;Defense&gt;::doUndoMove(*state, *p, oracle_prover);
+<a name="l00164"></a>00164     
+<a name="l00165"></a>00165     <span class="keywordflow">if</span> (! oracle_prover.<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#54d7a1d778a3aa0d2f64e6237b644e88">result</a>.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00166"></a>00166       <span class="keywordflow">return</span> oracle_prover.<a class="code" href="structosl_1_1checkmate_1_1OracleProverLightAttack.html#54d7a1d778a3aa0d2f64e6237b644e88">result</a>;
+<a name="l00167"></a>00167   }
+<a name="l00168"></a>00168   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>();
+<a name="l00169"></a>00169 }
+<a name="l00170"></a>00170 <span class="keyword">namespace </span>osl
+<a name="l00171"></a>00171 {
+<a name="l00172"></a>00172   <span class="keyword">namespace </span>checkmate
+<a name="l00173"></a>00173   {
+<a name="l00174"></a>00174     <span class="keyword">template</span> <span class="keyword">class </span><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html">OracleProverLight&lt;BLACK&gt;</a>;
+<a name="l00175"></a>00175     <span class="keyword">template</span> <span class="keyword">class </span><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html">OracleProverLight&lt;WHITE&gt;</a>;
+<a name="l00176"></a>00176   }
+<a name="l00177"></a>00177 }
+<a name="l00178"></a>00178 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00179"></a>00179 <span class="comment">// ;;; mode:c++</span>
+<a name="l00180"></a>00180 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00181"></a>00181 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

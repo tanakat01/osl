@@ -1,0 +1,374 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>treeWriter.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>treeWriter.cc</h1><a href="treeWriter_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* treeWriter.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="treeWriter_8h.html">osl/checkmate/analyzer/treeWriter.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="recordSet_8h.html">osl/checkmate/analyzer/recordSet.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="checkMove_8h.html">osl/checkmate/checkMove.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="sameBoardList_8h.html">osl/checkmate/sameBoardList.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="comment">// TreeWriter</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#0c28526c45ed4f155c178e4a2c53b27b">osl::checkmate::analyzer::</a>
+<a name="l00014"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#0c28526c45ed4f155c178e4a2c53b27b">00014</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#0c28526c45ed4f155c178e4a2c53b27b">TreeWriter::TreeWriter</a>()
+<a name="l00015"></a>00015   : <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>(1)
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017 }
+<a name="l00018"></a>00018 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#141c4f99050ca21ee44834fd85d4a1f8">osl::checkmate::analyzer::</a>
+<a name="l00019"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#141c4f99050ca21ee44834fd85d4a1f8">00019</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#141c4f99050ca21ee44834fd85d4a1f8">TreeWriter::~TreeWriter</a>()
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <span class="comment">// DotWriter</span>
+<a name="l00024"></a>00024 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#6b88b559779f43c747063c2e73c41542">osl::checkmate::analyzer::</a>
+<a name="l00025"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#6b88b559779f43c747063c2e73c41542">00025</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#6b88b559779f43c747063c2e73c41542">DotWriter::DotWriter</a>(std::ostream&amp; o, <span class="keywordtype">size_t</span> m, <span class="keyword">const</span> <span class="keywordtype">char</span> *name)
+<a name="l00026"></a>00026   : <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>(o), visited(new <a class="code" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a>()), minimumPdp(m)
+<a name="l00027"></a>00027 {
+<a name="l00028"></a>00028   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"// minimumPdp "</span> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#a82e0455890eec5e23c53dea930afc35" title="小さい証明数/反証数のノードを無視">minimumPdp</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00029"></a>00029   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"digraph "</span> &lt;&lt; (name ? name : <span class="stringliteral">"OSL_DotWriter"</span>) &lt;&lt; <span class="stringliteral">" {\n"</span>;
+<a name="l00030"></a>00030 }
+<a name="l00031"></a>00031 
+<a name="l00032"></a>00032 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#74e1a65a62986c7f1c5a42cc0446e2c6">osl::checkmate::analyzer::</a>
+<a name="l00033"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#74e1a65a62986c7f1c5a42cc0446e2c6">00033</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#74e1a65a62986c7f1c5a42cc0446e2c6">DotWriter::~DotWriter</a>()
+<a name="l00034"></a>00034 {
+<a name="l00035"></a>00035   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"}\n"</span>;
+<a name="l00036"></a>00036 }
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">osl::checkmate::analyzer::</a>
+<a name="l00039"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">00039</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">DotWriter::header</a>()<span class="keyword"> const</span>
+<a name="l00040"></a>00040 <span class="keyword"></span>{
+<a name="l00041"></a>00041   <span class="keywordflow">return</span> <span class="stringliteral">"  "</span>; 
+<a name="l00042"></a>00042 }
+<a name="l00043"></a>00043 
+<a name="l00044"></a>00044 <span class="keyword">namespace </span>osl
+<a name="l00045"></a>00045 {
+<a name="l00046"></a>00046   <span class="keyword">namespace </span>
+<a name="l00047"></a>00047   {
+<a name="l00048"></a><a class="code" href="namespaceosl.html">00048</a>     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html">focus</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record, <span class="keywordtype">size_t</span> <a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>)
+<a name="l00049"></a>00049     {
+<a name="l00050"></a>00050       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; pdp = record.<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>();
+<a name="l00051"></a>00051       <span class="keywordflow">return</span> (! record.<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.empty())
+<a name="l00052"></a>00052         || pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>()
+<a name="l00053"></a>00053         || ((pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>() &gt; threshold) || (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>() &gt; threshold));
+<a name="l00054"></a>00054     }
+<a name="l00055"></a><a class="code" href="namespaceosl.html">00055</a>     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html">primaryFocus</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record)
+<a name="l00056"></a>00056     {
+<a name="l00057"></a>00057       <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a> = 300;
+<a name="l00058"></a>00058       <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html">focus</a>(record, threshold);
+<a name="l00059"></a>00059     }
+<a name="l00060"></a>00060 
+<a name="l00061"></a><a class="code" href="namespaceosl.html">00061</a>     <span class="keywordtype">void</span> <a class="code" href="namespaceosl.html">writeEdge</a>(std::ostream&amp; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a>, <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">header</a>,
+<a name="l00062"></a>00062                    <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *from,
+<a name="l00063"></a>00063                    <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *to,
+<a name="l00064"></a>00064                    <span class="keyword">const</span> <span class="keywordtype">char</span> *color, <span class="keyword">const</span> <span class="keywordtype">char</span> *style)
+<a name="l00065"></a>00065     {
+<a name="l00066"></a>00066       os &lt;&lt; header &lt;&lt; <span class="charliteral">'N'</span> &lt;&lt; from &lt;&lt; <span class="stringliteral">" -&gt; "</span> &lt;&lt; <span class="charliteral">'N'</span> &lt;&lt; to
+<a name="l00067"></a>00067          &lt;&lt; <span class="stringliteral">" [weight=0, color="</span> &lt;&lt; color &lt;&lt; <span class="stringliteral">", style="</span> &lt;&lt; style &lt;&lt; <span class="stringliteral">"]\n"</span>;
+<a name="l00068"></a>00068     }
+<a name="l00069"></a>00069   }
+<a name="l00070"></a>00070 }
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#f3147cc7c2374c0e8b8fd647a66c09b5">osl::checkmate::analyzer::</a>
+<a name="l00073"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#f3147cc7c2374c0e8b8fd647a66c09b5">00073</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#f3147cc7c2374c0e8b8fd647a66c09b5">DotWriter::showRecord</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record)
+<a name="l00074"></a>00074 {
+<a name="l00075"></a>00075   assert(record);
+<a name="l00076"></a>00076   <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#35f44f96e871deff9068c9b9bf53a4fb">visited</a>-&gt;insert(record).second)
+<a name="l00077"></a>00077     <span class="keywordflow">return</span>;
+<a name="l00078"></a>00078   
+<a name="l00079"></a>00079   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">header</a>() &lt;&lt; <span class="charliteral">'N'</span> &lt;&lt; record &lt;&lt; <span class="charliteral">' '</span>;
+<a name="l00080"></a>00080   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"[label=\""</span> &lt;&lt; record-&gt;proofDisproof() 
+<a name="l00081"></a>00081      &lt;&lt; <span class="stringliteral">"\\nd="</span> &lt;&lt; record-&gt;distance
+<a name="l00082"></a>00082      &lt;&lt; (record-&gt;useMaxInsteadOfSum ? <span class="stringliteral">"(max)"</span> : <span class="stringliteral">""</span>)
+<a name="l00083"></a>00083      &lt;&lt; <span class="stringliteral">"\""</span>;
+<a name="l00084"></a>00084   <span class="keywordflow">if</span> (record-&gt;proofDisproof().isFinal())
+<a name="l00085"></a>00085     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">",fontcolor=blue"</span>;
+<a name="l00086"></a>00086   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html">primaryFocus</a>(*record))
+<a name="l00087"></a>00087     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">",fontcolor=red"</span>;
+<a name="l00088"></a>00088   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#b6b6f0823e5789c4a9dd158c6d6c05ec">getDepth</a>() % 2)
+<a name="l00089"></a>00089     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">",shape=box"</span>;
+<a name="l00090"></a>00090   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"]\n"</span>;
+<a name="l00091"></a>00091   <span class="comment">// TODO: bestMove, twins</span>
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093   <span class="comment">// dominance</span>
+<a name="l00094"></a>00094   <span class="keywordflow">if</span> (record-&gt;finalByDominance())
+<a name="l00095"></a>00095   {
+<a name="l00096"></a>00096     <a class="code" href="namespaceosl.html">writeEdge</a>(<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a>, <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">header</a>(), record-&gt;finalByDominance(), record, 
+<a name="l00097"></a>00097               <span class="stringliteral">"green"</span>, <span class="stringliteral">"dashed"</span>);
+<a name="l00098"></a>00098   }
+<a name="l00099"></a>00099   <span class="keywordflow">if</span> (record-&gt;sameBoards)
+<a name="l00100"></a>00100   {
+<a name="l00101"></a>00101     <span class="keywordflow">for</span> (<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7a69cd7e36631f139406197ef37f9376">SameBoardList::const_iterator</a> p=record-&gt;sameBoards-&gt;begin();
+<a name="l00102"></a>00102          p!=record-&gt;sameBoards-&gt;end(); ++p)
+<a name="l00103"></a>00103     {
+<a name="l00104"></a>00104       <span class="keywordflow">if</span> (p-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>) == record-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>))
+<a name="l00105"></a>00105         <span class="keywordflow">continue</span>;
+<a name="l00106"></a>00106       <span class="keywordflow">if</span> (p-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>).hasMoreThan&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(record-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>)))
+<a name="l00107"></a>00107       {
+<a name="l00108"></a>00108         <a class="code" href="namespaceosl.html">writeEdge</a>(<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a>, <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">header</a>(), record, &amp;*p, <span class="stringliteral">"blue"</span>, <span class="stringliteral">"dotted"</span>);
+<a name="l00109"></a>00109         <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#f3147cc7c2374c0e8b8fd647a66c09b5">showRecord</a>(&amp;*p);
+<a name="l00110"></a>00110       }
+<a name="l00111"></a>00111 <span class="preprocessor">#if 0</span>
+<a name="l00112"></a>00112 <span class="preprocessor"></span>      <span class="comment">// 念の為 ShowAllTree::isTerminal との連携がないと，ちゅうぶらりんの</span>
+<a name="l00113"></a>00113       <span class="comment">// ノードができる．</span>
+<a name="l00114"></a>00114       <span class="keywordflow">if</span> (record-&gt;blackStand.hasMoreThan&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(p-&gt;blackStand))
+<a name="l00115"></a>00115       {
+<a name="l00116"></a>00116         <a class="code" href="namespaceosl.html">writeEdge</a>(<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a>, <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">header</a>(), &amp;*p, record, <span class="stringliteral">"blue"</span>, <span class="stringliteral">"dotted"</span>);
+<a name="l00117"></a>00117         <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#f3147cc7c2374c0e8b8fd647a66c09b5">showRecord</a>(&amp;*p);
+<a name="l00118"></a>00118       }
+<a name="l00119"></a>00119 <span class="preprocessor">#endif</span>
+<a name="l00120"></a>00120 <span class="preprocessor"></span>    }
+<a name="l00121"></a>00121   }
+<a name="l00122"></a>00122 }
+<a name="l00123"></a>00123 
+<a name="l00124"></a>00124 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#a5996dcfa51db7bd6079e9c5e61744d9" title="move をたどる前に呼ばれる">osl::checkmate::analyzer::</a>
+<a name="l00125"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#a5996dcfa51db7bd6079e9c5e61744d9">00125</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#a5996dcfa51db7bd6079e9c5e61744d9" title="move をたどる前に呼ばれる">DotWriter::showMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *from, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; move)
+<a name="l00126"></a>00126 {
+<a name="l00127"></a>00127   <span class="keywordflow">if</span> (! <a class="code" href="namespaceosl.html">focus</a>(*from, <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#a82e0455890eec5e23c53dea930afc35" title="小さい証明数/反証数のノードを無視">minimumPdp</a>))
+<a name="l00128"></a>00128   {
+<a name="l00129"></a>00129     <span class="comment">// os &lt;&lt; "skip " &lt;&lt; from &lt;&lt; "\n";</span>
+<a name="l00130"></a>00130     <span class="keywordflow">return</span>;
+<a name="l00131"></a>00131   }
+<a name="l00132"></a>00132   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>;
+<a name="l00133"></a>00133   <span class="keywordflow">if</span> (! record)
+<a name="l00134"></a>00134   {
+<a name="l00135"></a>00135     assert(move.<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">isSet</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd" title="この手で一手詰.">MoveFlags::ImmediateCheckmate</a>));
+<a name="l00136"></a>00136     <span class="keywordflow">return</span>;
+<a name="l00137"></a>00137   }
+<a name="l00138"></a>00138   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#f3147cc7c2374c0e8b8fd647a66c09b5">showRecord</a>(record);
+<a name="l00139"></a>00139   <span class="keywordtype">int</span> weight = 1;
+<a name="l00140"></a>00140   <span class="keywordflow">if</span> (move.<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">isSet</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e590c8d9915e078927b69f30cb6320c9e" title="深さの浅い子供へのリンク.">MoveFlags::Upward</a>))
+<a name="l00141"></a>00141     weight = 0;
+<a name="l00142"></a>00142   <span class="keywordflow">if</span> (from-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> &amp;&amp; (from-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a> == move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>))
+<a name="l00143"></a>00143     weight = 2;
+<a name="l00144"></a>00144   <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html">primaryFocus</a>(*record))
+<a name="l00145"></a>00145     weight += 1;
+<a name="l00146"></a>00146   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m = move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>;
+<a name="l00147"></a>00147   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#5de2cbc8640bf3c79974bd151f0a430a">header</a>() &lt;&lt; <span class="charliteral">'N'</span> &lt;&lt; from &lt;&lt; <span class="stringliteral">" -&gt; "</span> &lt;&lt; <span class="charliteral">'N'</span> &lt;&lt; record
+<a name="l00148"></a>00148      &lt;&lt; <span class="stringliteral">" [label=\""</span>;
+<a name="l00149"></a>00149   <a class="code" href="namespaceosl.html">csaShow</a>(<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a>, m);
+<a name="l00150"></a>00150   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"\", weight="</span> &lt;&lt; weight;
+<a name="l00151"></a>00151   <span class="keywordflow">if</span> (move.<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">isSet</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e590c8d9915e078927b69f30cb6320c9e" title="深さの浅い子供へのリンク.">MoveFlags::Upward</a>))
+<a name="l00152"></a>00152     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">", color=magenta"</span>;
+<a name="l00153"></a>00153   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html">primaryFocus</a>(*record))
+<a name="l00154"></a>00154     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">", color=red"</span>;
+<a name="l00155"></a>00155   <span class="keywordflow">if</span> (from-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> 
+<a name="l00156"></a>00156       &amp;&amp; (from-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a> == move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>))
+<a name="l00157"></a>00157     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">", style=bold"</span>;
+<a name="l00158"></a>00158   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"]\n"</span>;
+<a name="l00159"></a>00159 }
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#8b399508c4f6651a13a12a4082a3191c">osl::checkmate::analyzer::</a>
+<a name="l00162"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#8b399508c4f6651a13a12a4082a3191c">00162</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#8b399508c4f6651a13a12a4082a3191c">DotWriter::showMoves</a>(<span class="keyword">const</span> MoveVector&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)
+<a name="l00163"></a>00163 {
+<a name="l00164"></a>00164   <span class="keywordflow">if</span> (moves.size() == 0)
+<a name="l00165"></a>00165     <span class="keywordflow">return</span>;
+<a name="l00166"></a>00166   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"// T"</span>; <span class="comment">// terminal</span>
+<a name="l00167"></a>00167   <span class="keywordflow">for</span> (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+<a name="l00168"></a>00168   {
+<a name="l00169"></a>00169     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="charliteral">' '</span>;
+<a name="l00170"></a>00170     <a class="code" href="namespaceosl.html">csaShow</a>(<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a>, *p);
+<a name="l00171"></a>00171   }
+<a name="l00172"></a>00172   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00173"></a>00173 }
+<a name="l00174"></a>00174 
+<a name="l00175"></a>00175 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#80d811d4e667a0b45839affc4ce3fe00">osl::checkmate::analyzer::</a>
+<a name="l00176"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#80d811d4e667a0b45839affc4ce3fe00">00176</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#80d811d4e667a0b45839affc4ce3fe00">DotWriter::writeln</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *msg)
+<a name="l00177"></a>00177 {
+<a name="l00178"></a>00178   <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1DotWriter.html#62f8ab74725e542da1aa49a070428986">os</a> &lt;&lt; <span class="stringliteral">"// "</span> &lt;&lt; msg &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00179"></a>00179 }
+<a name="l00180"></a>00180 
+<a name="l00181"></a>00181 <span class="comment">// OutlineWriter</span>
+<a name="l00182"></a>00182 
+<a name="l00183"></a>00183 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#68377b4e80bdbb90dce313db5033eb3a">osl::checkmate::analyzer::</a>
+<a name="l00184"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#68377b4e80bdbb90dce313db5033eb3a">00184</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#68377b4e80bdbb90dce313db5033eb3a">OutlineWriter::OutlineWriter</a>()
+<a name="l00185"></a>00185 {
+<a name="l00186"></a>00186 }
+<a name="l00187"></a>00187 
+<a name="l00188"></a>00188 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#93d00afc41f18d596980d741a8ca08ec">osl::checkmate::analyzer::</a>
+<a name="l00189"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#93d00afc41f18d596980d741a8ca08ec">00189</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#93d00afc41f18d596980d741a8ca08ec">OutlineWriter::~OutlineWriter</a>()
+<a name="l00190"></a>00190 {
+<a name="l00191"></a>00191 }
+<a name="l00192"></a>00192 
+<a name="l00193"></a>00193 <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#16f1e9ff31dac85761c834c2d56103a4">osl::checkmate::analyzer::</a>
+<a name="l00194"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#16f1e9ff31dac85761c834c2d56103a4">00194</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#16f1e9ff31dac85761c834c2d56103a4">OutlineWriter::header</a>()<span class="keyword"> const</span>
+<a name="l00195"></a>00195 <span class="keyword"></span>{
+<a name="l00196"></a>00196   <span class="keywordflow">return</span> std::string(<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html#b6b6f0823e5789c4a9dd158c6d6c05ec">getDepth</a>(), <span class="charliteral">'*'</span>); 
+<a name="l00197"></a>00197 }
+<a name="l00198"></a>00198 
+<a name="l00199"></a>00199 <span class="comment">// TreeStreamWriter</span>
+<a name="l00200"></a>00200 
+<a name="l00201"></a>00201 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#30beb694b5b59ab68380c81a1d649fdc">osl::checkmate::analyzer::</a>
+<a name="l00202"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#30beb694b5b59ab68380c81a1d649fdc">00202</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#30beb694b5b59ab68380c81a1d649fdc">TreeStreamWriter::TreeStreamWriter</a>(std::ostream *o, <span class="keywordtype">bool</span> s)
+<a name="l00203"></a>00203   : <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>(o), simpleMove(s)
+<a name="l00204"></a>00204 {
+<a name="l00205"></a>00205 }
+<a name="l00206"></a>00206 <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#a8deb8bccf2ebcc878b8fc42123b552d">osl::checkmate::analyzer::</a>
+<a name="l00207"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#a8deb8bccf2ebcc878b8fc42123b552d">00207</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#a8deb8bccf2ebcc878b8fc42123b552d">TreeStreamWriter::~TreeStreamWriter</a>()
+<a name="l00208"></a>00208 {
+<a name="l00209"></a>00209 }
+<a name="l00210"></a>00210 
+<a name="l00211"></a>00211 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#7e8a6a264baa149d600faaccb2af1e8d">osl::checkmate::analyzer::</a>
+<a name="l00212"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#7e8a6a264baa149d600faaccb2af1e8d">00212</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#7e8a6a264baa149d600faaccb2af1e8d">TreeStreamWriter::showRecord</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record)
+<a name="l00213"></a>00213 {
+<a name="l00214"></a>00214   assert(record);
+<a name="l00215"></a>00215   (*os) &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#16f1e9ff31dac85761c834c2d56103a4">header</a>() &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>;
+<a name="l00216"></a>00216   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>())
+<a name="l00217"></a>00217   {
+<a name="l00218"></a>00218     (*os) &lt;&lt; <span class="stringliteral">" best move "</span>;
+<a name="l00219"></a>00219     <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00220"></a>00220     (*os) &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00221"></a>00221   }
+<a name="l00222"></a>00222   (*os) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00223"></a>00223 <span class="preprocessor">#if 0</span>
+<a name="l00224"></a>00224 <span class="preprocessor"></span>  (*os) &lt;&lt; <span class="stringliteral">"bestResultInSolved "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b6a17689666049a70470e7d971effd04" title="手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.">bestResultInSolved</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00225"></a>00225 <span class="preprocessor">#endif</span>
+<a name="l00226"></a>00226 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.empty())
+<a name="l00227"></a>00227   {
+<a name="l00228"></a>00228     <span class="keywordflow">for</span> (TwinList::const_iterator p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.begin();
+<a name="l00229"></a>00229          p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.end(); ++p)
+<a name="l00230"></a>00230     {
+<a name="l00231"></a>00231       (*os) &lt;&lt; <span class="stringliteral">" ["</span> &lt;&lt; p-&gt;path &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00232"></a>00232       <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, p-&gt;move.move);
+<a name="l00233"></a>00233       (*os) &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; p-&gt;move.record &lt;&lt; <span class="stringliteral">"]"</span>;
+<a name="l00234"></a>00234     }
+<a name="l00235"></a>00235     (*os) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00236"></a>00236   }
+<a name="l00237"></a>00237 }
+<a name="l00238"></a>00238 
+<a name="l00239"></a>00239 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#758fca02536cbc4b188ac43c6db1b276">osl::checkmate::analyzer::</a>
+<a name="l00240"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#758fca02536cbc4b188ac43c6db1b276">00240</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#758fca02536cbc4b188ac43c6db1b276">TreeStreamWriter::showMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; m)
+<a name="l00241"></a>00241 {
+<a name="l00242"></a>00242   (*os) &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#16f1e9ff31dac85761c834c2d56103a4">header</a>() &lt;&lt; <span class="charliteral">' '</span>;
+<a name="l00243"></a>00243   <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00244"></a>00244   (*os) &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; m.<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>;
+<a name="l00245"></a>00245   <span class="keywordflow">if</span> (m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>)
+<a name="l00246"></a>00246   {
+<a name="l00247"></a>00247     (*os) &lt;&lt; m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>();
+<a name="l00248"></a>00248     <span class="keywordflow">if</span> (! m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.empty())
+<a name="l00249"></a>00249     {
+<a name="l00250"></a>00250       (*os) &lt;&lt; <span class="stringliteral">" twins "</span> &lt;&lt; m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.<a class="code" href="classosl_1_1checkmate_1_1TwinList.html#8bb0528ce640efa8bc3e5038b9fda8d1">size</a>();
+<a name="l00251"></a>00251       <span class="keywordflow">for</span> (TwinList::const_iterator p=m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.begin(); 
+<a name="l00252"></a>00252            p!=m.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.end(); ++p)
+<a name="l00253"></a>00253       {
+<a name="l00254"></a>00254         (*os) &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; p-&gt;path &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00255"></a>00255         <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, p-&gt;move.move);
+<a name="l00256"></a>00256       }
+<a name="l00257"></a>00257     }
+<a name="l00258"></a>00258   }
+<a name="l00259"></a>00259   (*os) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00260"></a>00260 }
+<a name="l00261"></a>00261 
+<a name="l00262"></a>00262 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#758fca02536cbc4b188ac43c6db1b276">osl::checkmate::analyzer::</a>
+<a name="l00263"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#026dd1d60fed843ab5634f3bb59d5a84">00263</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#758fca02536cbc4b188ac43c6db1b276">TreeStreamWriter::showMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<span class="comment">/*from*/</span>,
+<a name="l00264"></a>00264                            <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; move)
+<a name="l00265"></a>00265 {
+<a name="l00266"></a>00266   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#712bd515a8b414ef57e00b58b32dc779">simpleMove</a>)
+<a name="l00267"></a>00267   {
+<a name="l00268"></a>00268     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#758fca02536cbc4b188ac43c6db1b276">showMove</a>(move);
+<a name="l00269"></a>00269     <span class="keywordflow">return</span>;
+<a name="l00270"></a>00270   }
+<a name="l00271"></a>00271   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>;
+<a name="l00272"></a>00272 
+<a name="l00273"></a>00273   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m = move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>;
+<a name="l00274"></a>00274   (*os) &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1OutlineWriter.html#16f1e9ff31dac85761c834c2d56103a4">header</a>() &lt;&lt; <span class="charliteral">' '</span>;
+<a name="l00275"></a>00275   <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, m);
+<a name="l00276"></a>00276   (*os) &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9904e37af4684b09e1a69c0b70fdf38f" title="root からの最短パスの距離">distance</a> &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; move.<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a> &lt;&lt; <span class="charliteral">' '</span>
+<a name="l00277"></a>00277         &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>;
+<a name="l00278"></a>00278   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a>)
+<a name="l00279"></a>00279     (*os) &lt;&lt; <span class="stringliteral">" (v)"</span>;
+<a name="l00280"></a>00280   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9e1bde888d2b86ce122049c5d83f77dc" title="自身で合流の場合真">isConfluence</a>)
+<a name="l00281"></a>00281     (*os) &lt;&lt; <span class="stringliteral">" (c)"</span>;
+<a name="l00282"></a>00282   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#d7c8467be3afb2e4e4632a8a11a6b5ec" title="真なら sum の代わりにmax を取る (loop/dag 対策)">useMaxInsteadOfSum</a>)
+<a name="l00283"></a>00283     (*os) &lt;&lt; <span class="stringliteral">" (sum/max)"</span>;
+<a name="l00284"></a>00284   (*os) &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">" up "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#caed809d524b2899e50cf143821848ae" title="親の一つ，合流の検出に使う">parent</a> &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00285"></a>00285   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.empty())
+<a name="l00286"></a>00286   {
+<a name="l00287"></a>00287     (*os) &lt;&lt; <span class="stringliteral">" twins "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.<a class="code" href="classosl_1_1checkmate_1_1TwinList.html#8bb0528ce640efa8bc3e5038b9fda8d1">size</a>();
+<a name="l00288"></a>00288     <span class="keywordflow">for</span> (TwinList::const_iterator p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.begin();
+<a name="l00289"></a>00289          p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.end(); ++p)
+<a name="l00290"></a>00290     {
+<a name="l00291"></a>00291       (*os) &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; p-&gt;path &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00292"></a>00292       <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, p-&gt;move.move);
+<a name="l00293"></a>00293     }
+<a name="l00294"></a>00294   }
+<a name="l00295"></a>00295   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>() &amp;&amp; (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>()))
+<a name="l00296"></a>00296   {
+<a name="l00297"></a>00297     (*os) &lt;&lt; <span class="stringliteral">" best move "</span>;
+<a name="l00298"></a>00298     <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00299"></a>00299     (*os) &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00300"></a>00300   }
+<a name="l00301"></a>00301   (*os) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00302"></a>00302 <span class="preprocessor">#if 0</span>
+<a name="l00303"></a>00303 <span class="preprocessor"></span>  (*os) &lt;&lt; <span class="stringliteral">"bestResultInSolved "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b6a17689666049a70470e7d971effd04" title="手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.">bestResultInSolved</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00304"></a>00304 <span class="preprocessor">#endif</span>
+<a name="l00305"></a>00305 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.empty())
+<a name="l00306"></a>00306   {
+<a name="l00307"></a>00307     <span class="keywordflow">for</span> (TwinList::const_iterator p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.begin();
+<a name="l00308"></a>00308          p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#4fd29cc800ddd363c27e07a137c1ae25" title="LoopDetection 関係(シミュレーション候補)">twins</a>.end(); ++p)
+<a name="l00309"></a>00309     {
+<a name="l00310"></a>00310       (*os) &lt;&lt; <span class="stringliteral">" ["</span> &lt;&lt; p-&gt;path &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00311"></a>00311       <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, p-&gt;move.move);
+<a name="l00312"></a>00312       (*os) &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; p-&gt;move.record &lt;&lt; <span class="stringliteral">"]"</span>;
+<a name="l00313"></a>00313     }
+<a name="l00314"></a>00314     (*os) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00315"></a>00315   }
+<a name="l00316"></a>00316 }
+<a name="l00317"></a>00317 
+<a name="l00318"></a>00318 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#d2d9ac0067a4d9c429eb46a4b0645ec7">osl::checkmate::analyzer::</a>
+<a name="l00319"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#d2d9ac0067a4d9c429eb46a4b0645ec7">00319</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#d2d9ac0067a4d9c429eb46a4b0645ec7">TreeStreamWriter::showMoves</a>(<span class="keyword">const</span> MoveVector&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)
+<a name="l00320"></a>00320 {
+<a name="l00321"></a>00321   <span class="keywordflow">if</span> (moves.size() == 0)
+<a name="l00322"></a>00322     <span class="keywordflow">return</span>;
+<a name="l00323"></a>00323   (*os) &lt;&lt; <span class="charliteral">'T'</span>; <span class="comment">// terminal</span>
+<a name="l00324"></a>00324   <span class="keywordflow">for</span> (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+<a name="l00325"></a>00325   {
+<a name="l00326"></a>00326     (*os) &lt;&lt; <span class="charliteral">' '</span>;
+<a name="l00327"></a>00327     <a class="code" href="namespaceosl.html">csaShow</a>(*<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#714743ae3a3c7305017f5ca1949fc937">os</a>, *p);
+<a name="l00328"></a>00328   }
+<a name="l00329"></a>00329   (*os) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00330"></a>00330 }
+<a name="l00331"></a>00331 
+<a name="l00332"></a>00332 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#278f6d76568670c3894cb31d2df41ea1">osl::checkmate::analyzer::</a>
+<a name="l00333"></a><a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#278f6d76568670c3894cb31d2df41ea1">00333</a> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1TreeStreamWriter.html#278f6d76568670c3894cb31d2df41ea1">TreeStreamWriter::writeln</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *msg)
+<a name="l00334"></a>00334 {
+<a name="l00335"></a>00335   (*os) &lt;&lt; msg &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00336"></a>00336 }
+<a name="l00337"></a>00337 
+<a name="l00338"></a>00338 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00339"></a>00339 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00340"></a>00340 <span class="comment">// ;;; mode:c++</span>
+<a name="l00341"></a>00341 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00342"></a>00342 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

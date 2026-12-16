@@ -1,0 +1,251 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkmateSearcher.tcc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>checkmateSearcher.tcc</h1><code>#include &quot;<a class="el" href="checkmateSearcher_8h-source.html">osl/checkmate/checkmateSearcher.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkMoveList_8h-source.html">osl/checkmate/checkMoveList.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashRecord_8h-source.html">osl/checkmate/checkHashRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkmateRecorder_8h-source.html">osl/checkmate/checkmateRecorder.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashTable_8h-source.html">osl/checkmate/checkHashTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkMoveGenerator_8h-source.html">osl/checkmate/checkMoveGenerator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkTableUtil_8h-source.html">osl/checkmate/checkTableUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="libertyEstimator_8h-source.html">osl/checkmate/libertyEstimator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceCost_8h-source.html">osl/checkmate/pieceCost.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="oracleProver_8h-source.html">osl/checkmate/oracleProver.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="oracleDisprover_8h-source.html">osl/checkmate/oracleDisprover.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="sameBoardList_8h-source.html">osl/checkmate/sameBoardList.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="blockingSimulation_8h-source.html">osl/checkmate/blockingSimulation.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="blockingSimulation_8tcc-source.html">osl/checkmate/blockingSimulation.tcc</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="defenseSimulation_8h-source.html">osl/checkmate/defenseSimulation.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="defenseSimulation_8tcc-source.html">osl/checkmate/defenseSimulation.tcc</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pawnCheckmateMoves_8h-source.html">osl/checkmate/pawnCheckmateMoves.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="immediateCheckmate_8h-source.html">osl/checkmate/immediateCheckmate.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="fixedDepthSearcher_8tcc-source.html">osl/checkmate/fixedDepthSearcher.tcc</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMoveWithPath_8h-source.html">osl/apply_move/applyMoveWithPath.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="effectUtil_8h-source.html">osl/effect_util/effectUtil.h</a>&quot;</code><br>
+<code>#include &lt;algorithm&gt;</code><br>
+
+<p>
+<div class="dynheader">
+checkmateSearcher.tccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="checkmateSearcher_8tcc__incl.gif" border="0" usemap="#checkmateSearcher.tcc_map" alt=""></center>
+<map name="checkmateSearcher.tcc_map">
+<area shape="rect" href="checkmateSearcher_8h.html" title="osl/checkmate/checkmateSearcher.h" alt="" coords="1643,239,1901,265"><area shape="rect" href="checkHashTable_8h.html" title="osl/checkmate/checkHashTable.h" alt="" coords="648,316,880,343"><area shape="rect" href="checkHashRecord_8h.html" title="osl/checkmate/checkHashRecord.h" alt="" coords="1009,316,1252,343"><area shape="rect" href="checkMoveList_8h.html" title="osl/checkmate/checkMoveList.h" alt="" coords="1707,393,1931,420"><area shape="rect" href="checkmateRecorder_8h.html" title="osl/checkmate/checkmateRecorder.h" alt="" coords="619,548,875,575"><area shape="rect" href="checkMoveGenerator_8h.html" title="osl/checkmate/checkMoveGenerator.h" alt="" coords="3980,471,4244,497"><area shape="rect" href="checkTableUtil_8h.html" title="osl/checkmate/checkTableUtil.h" alt="" coords="1021,239,1240,265"><area shape="rect" href="libertyEstimator_8h.html" title="osl/checkmate/libertyEstimator.h" alt="" coords="3056,316,3285,343"><area shape="rect" href="pieceCost_8h.html" title="osl/checkmate/pieceCost.h" alt="" coords="2688,393,2880,420"><area shape="rect" href="oracleProver_8h.html" title="osl/checkmate/oracleProver.h" alt="" coords="1501,161,1709,188"><area shape="rect" href="oracleDisprover_8h.html" title="osl/checkmate/oracleDisprover.h" alt="" coords="1733,161,1963,188"><area shape="rect" href="sameBoardList_8h.html" title="osl/checkmate/sameBoardList.h" alt="" coords="453,239,680,265"><area shape="rect" href="blockingSimulation_8h.html" title="osl/checkmate/blockingSimulation.h" alt="" coords="1987,161,2237,188"><area shape="rect" href="blockingSimulation_8tcc.html" title="osl/checkmate/blockingSimulation.tcc" alt="" coords="1487,84,1748,111"><area shape="rect" href="applyMoveWithPath_8h.html" title="osl/apply_move/applyMoveWithPath.h" alt="" coords="2261,161,2520,188"><area shape="rect" href="defenseSimulation_8h.html" title="osl/checkmate/defenseSimulation.h" alt="" coords="3107,161,3355,188"><area shape="rect" href="defenseSimulation_8tcc.html" title="osl/checkmate/defenseSimulation.tcc" alt="" coords="1881,84,2140,111"><area shape="rect" href="pawnCheckmateMoves_8h.html" title="osl/checkmate/pawnCheckmateMoves.h" alt="" coords="755,84,1032,111"><area shape="rect" href="immediateCheckmate_8h.html" title="osl/checkmate/immediateCheckmate.h" alt="" coords="3531,393,3803,420"><area shape="rect" href="fixedDepthSearcher_8tcc.html" title="osl/checkmate/fixedDepthSearcher.tcc" alt="" coords="3360,316,3627,343"><area shape="rect" href="effectUtil_8h.html" title="osl/effect_util/effectUtil.h" alt="" coords="3672,471,3851,497"><area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="1097,548,1313,575"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1584,625,1675,652"><area shape="rect" href="pathEncoding_8h.html" title="osl/pathEncoding.h" alt="" coords="2428,548,2569,575"><area shape="rect" href="fixedDepthSearcher_8h.html" title="osl/checkmate/fixedDepthSearcher.h" alt="" coords="1336,471,1592,497"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="3084,548,3276,575"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="1853,316,1995,343"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="451,703,544,729"><area shape="rect" href="dominanceTable_8h.html" title="osl/checkmate/dominanceTable.h" alt="" coords="648,393,880,420"><area shape="rect" href="twinTable_8h.html" title="osl/checkmate/twinTable.h" alt="" coords="728,471,915,497"><area shape="rect" href="checkAssert_8h.html" title="osl/checkmate/checkAssert.h" alt="" coords="205,471,413,497"><area shape="rect" href="twinList_8h.html" title="osl/checkmate/twinList.h" alt="" coords="397,393,573,420"><area shape="rect" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="2208,393,2411,420"><area shape="rect" href="disproofPieces_8h.html" title="osl/checkmate/disproofPieces.h" alt="" coords="1107,393,1328,420"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1667,548,1795,575"><area shape="rect" href="checkMove_8h.html" title="osl/checkmate/checkMove.h" alt="" coords="2107,471,2307,497"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="1717,471,1829,497"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2439,625,2567,652"><area shape="rect" href="slist_8h.html" title="osl/stl/slist.h" alt="" coords="437,471,536,497"><area shape="rect" href="proofNumberTable_8h.html" title="osl/checkmate/proofNumberTable.h" alt="" coords="3208,393,3456,420"><area shape="rect" href="king8Info_8h.html" title="osl/checkmate/king8Info.h" alt="" coords="3360,471,3547,497"><area shape="rect" href="proofOracle_8h.html" title="osl/checkmate/proofOracle.h" alt="" coords="1365,239,1568,265"><area shape="rect" href="disproofOracle_8h.html" title="osl/checkmate/disproofOracle.h" alt="" coords="2077,239,2299,265"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="3799,548,3993,575"><area shape="rect" href="store_8h.html" title="osl/move_action/store.h" alt="" coords="3877,393,4051,420"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="checkmateSearcher_8tcc__dep__incl.gif" border="0" usemap="#checkmateSearcher.tccdep_map" alt=""></center>
+<map name="checkmateSearcher.tccdep_map">
+<area shape="rect" href="checkmateSearcher_8cc.html" title="checkmateSearcher.cc" alt="" coords="5,84,173,111"><area shape="rect" href="checkstat_8cc.html" title="checkstat.cc" alt="" coords="197,84,299,111"></map>
+</div>
+
+<p>
+<a href="checkmateSearcher_8tcc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1ChildDefenseHelper.html">osl::checkmate::ChildDefenseHelper&lt; P, CheckmateSearcher &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1ChildAttackHelper.html">osl::checkmate::ChildAttackHelper&lt; P, CheckmateSearcher &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#1d9c0d929ab25aa37c58926de7e82c5c">CHECKMATE_D2</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#03c0a443e85f54d0c9d8d7fe8ac9966e">PROOF_SIMULATION</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">証明のシミュレーションを有効に  <a href="#03c0a443e85f54d0c9d8d7fe8ac9966e"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#0cdd91ef3c666db0ba48d93223d24714">DISPROOF_SIMULATION</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">反証のシミュレーションを有効に  <a href="#0cdd91ef3c666db0ba48d93223d24714"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#a0325b503ca9812561e597e31d3d2a5f">DISPROOF_TWIN_SIMULATION</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">twin ノードを利用した反証のシミュレーションを有効に  <a href="#a0325b503ca9812561e597e31d3d2a5f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#60bb59375e78ae9a10b19cf227fc972c">ROOT_NOEXPAND_TOL</a>&nbsp;&nbsp;&nbsp;100u</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">root で未展開のままだったら打切る閾値  <a href="#60bb59375e78ae9a10b19cf227fc972c"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#a2c4316f6ef2490f1e3fc6635f3b1410">ROOT_PROOF_TOL</a>&nbsp;&nbsp;&nbsp;65536ul*1024</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">root で打切る証明数の閾値  <a href="#a2c4316f6ef2490f1e3fc6635f3b1410"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8tcc.html#04157f7afb34c8fbeecc0cb4f15780b5">ROOT_DISPROOF_TOL</a>&nbsp;&nbsp;&nbsp;65536ul*1024</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">root で打切る反証数の閾値  <a href="#04157f7afb34c8fbeecc0cb4f15780b5"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate::addWithSaturation</a> (unsigned int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, unsigned int l, unsigned int r)</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="1d9c0d929ab25aa37c58926de7e82c5c"></a><!-- doxytag: member="checkmateSearcher.tcc::CHECKMATE_D2" ref="1d9c0d929ab25aa37c58926de7e82c5c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECKMATE_D2          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00032">32</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0cdd91ef3c666db0ba48d93223d24714"></a><!-- doxytag: member="checkmateSearcher.tcc::DISPROOF_SIMULATION" ref="0cdd91ef3c666db0ba48d93223d24714" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DISPROOF_SIMULATION          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+反証のシミュレーションを有効に 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00038">38</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a0325b503ca9812561e597e31d3d2a5f"></a><!-- doxytag: member="checkmateSearcher.tcc::DISPROOF_TWIN_SIMULATION" ref="a0325b503ca9812561e597e31d3d2a5f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DISPROOF_TWIN_SIMULATION          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+twin ノードを利用した反証のシミュレーションを有効に 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00040">40</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="03c0a443e85f54d0c9d8d7fe8ac9966e"></a><!-- doxytag: member="checkmateSearcher.tcc::PROOF_SIMULATION" ref="03c0a443e85f54d0c9d8d7fe8ac9966e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PROOF_SIMULATION          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+証明のシミュレーションを有効に 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="04157f7afb34c8fbeecc0cb4f15780b5"></a><!-- doxytag: member="checkmateSearcher.tcc::ROOT_DISPROOF_TOL" ref="04157f7afb34c8fbeecc0cb4f15780b5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROOT_DISPROOF_TOL&nbsp;&nbsp;&nbsp;65536ul*1024          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+root で打切る反証数の閾値 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00822">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedRootTolerance()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="60bb59375e78ae9a10b19cf227fc972c"></a><!-- doxytag: member="checkmateSearcher.tcc::ROOT_NOEXPAND_TOL" ref="60bb59375e78ae9a10b19cf227fc972c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROOT_NOEXPAND_TOL&nbsp;&nbsp;&nbsp;100u          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+root で未展開のままだったら打切る閾値 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00043">43</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00822">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedRootTolerance()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a2c4316f6ef2490f1e3fc6635f3b1410"></a><!-- doxytag: member="checkmateSearcher.tcc::ROOT_PROOF_TOL" ref="a2c4316f6ef2490f1e3fc6635f3b1410" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROOT_PROOF_TOL&nbsp;&nbsp;&nbsp;65536ul*1024          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+root で打切る証明数の閾値 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00045">45</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00822">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedRootTolerance()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

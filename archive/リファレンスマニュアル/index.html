@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リファレンスマニュアル | OpenShogiLib</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../"><img src="../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../../wiki/Install/">インストール</a> <a href="../../wiki/ReferenceManual/">リファレンス</a> <a href="../">旧 Wiki</a> <a href="../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><p class="archive"><a href="../">旧 OpenShogiLib Wiki</a></p><h1>リファレンスマニュアル</h1><div class="wiki"><h2 id="content_1_0">OpenShogiLibリファレンスマニュアル<a class="anchor_super" id="kb71de79" href="./#kb71de79" title="kb71de79" style="user-select:none;">†</a></h2>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">マニュアルを読む<a class="anchor_super" id="u97dbad9" href="./#u97dbad9" title="u97dbad9" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li><a href="../../osl/doc/html/" rel="nofollow">マニュアル</a></li>
+<li><a href="http://wdoor.c.u-tokyo.ac.jp/shogi/doc/osl/" rel="nofollow">Daily buildのマニュアル</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">マニュアルの作り方<a class="anchor_super" id="v6883a57" href="./#v6883a57" title="v6883a57" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>Doxygen <a href="http://www.doxygen.org" rel="nofollow">http://www.doxygen.org</a> をインストールする．バージョン1.3.6以降である必要がある．
+<ul class="list2 list-indent1"><li>その前に png, graphviz <a href="http://www.graphviz.org" rel="nofollow">http://www.graphviz.org</a> などをインストールしておくと，クラス図などを書いてくれる</li>
+<li>php が入っていると，検索機能が使える</li></ul></li>
+<li>doxygen を実行する
+<pre>cd osl/doc
+make</pre></li>
+<li>osl/doc/html にできているはず</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_3">マニュアルの書き方<a class="anchor_super" id="p8604530" href="./#p8604530" title="p8604530" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>doxygen の文法
+<ul class="list2 list-indent1"><li>マニュアル <a href="http://www.doxygen.org/manual.html" rel="nofollow">http://www.doxygen.org/manual.html</a></li>
+<li>コマンド一覧 <a href="http://www.doxygen.org/commands.html" rel="nofollow">http://www.doxygen.org/commands.html</a></li></ul></li>
+<li>tips
+<ul class="list2 list-indent1"><li>文は"." (ASCIIのピリオド)で区切る．(日本語の句点は見てくれないので)</li>
+<li>改段落をさせるには空行をいれる．</li>
+<li>サンプルコードを載せる時は，@code, @endcode で囲む</li>
+<li>表紙を作るには @mainpage コマンドを使う</li>
+<li>いざとなればhtmlのタグが使える</li>
+<li><del>マクロの解説を書く時は念のためブロック内に @def macroname で対象を指定しておく．マクロをまるごと//でコメントアウトしてしまった場合に，マクロの次以降の行の説明と解釈されないように</del>． これで解決したと思ったのは偶然らしい．</li>
+<li>マクロをコメントアウトする時は，説明も同時にコメントアウトする．</li></ul></li></ul>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2007-04-09">2007-04-09</time></div></footer>
+</body></html>

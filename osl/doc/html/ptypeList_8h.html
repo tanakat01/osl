@@ -1,0 +1,854 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypeList.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>ptypeList.h</h1><code>#include &quot;<a class="el" href="ptype_8h-source.html">osl/ptype.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="ptypeTraits_8h-source.html">osl/ptypeTraits.h</a>&quot;</code><br>
+<code>#include &lt;iosfwd&gt;</code><br>
+<code>#include &lt;boost/static_assert.hpp&gt;</code><br>
+
+<p>
+<div class="dynheader">
+ptypeList.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="ptypeList_8h__incl.gif" border="0" usemap="#ptypeList.h_map" alt=""></center>
+<map name="ptypeList.h_map">
+<area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="532,239,623,265"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="619,84,741,111"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="121,316,215,343"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="721,316,815,343"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="337,239,460,265"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="940,316,1049,343"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="663,161,807,188"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="831,161,935,188"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="289,316,412,343"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="588,316,697,343"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="816,239,907,265"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="ptypeList_8h__dep__incl.gif" border="0" usemap="#ptypeList.hdep_map" alt=""></center>
+<map name="ptypeList.hdep_map">
+<area shape="rect" href="liberty8_8h.html" title="liberty8.h" alt="" coords="2535,84,2615,111"><area shape="rect" href="ptypeList_8tcc.html" title="ptypeList.tcc" alt="" coords="2639,84,2740,111"><area shape="rect" href="ptypeList_8cc.html" title="ptypeList.cc" alt="" coords="2764,84,2860,111"><area shape="rect" href="fixedDepthSearcher_8tcc.html" title="fixedDepthSearcher.tcc" alt="" coords="611,239,781,265"><area shape="rect" href="escape___8h.html" title="escape_.h" alt="" coords="2532,161,2617,188"><area shape="rect" href="liberty8_8cc.html" title="liberty8.cc" alt="" coords="2641,161,2727,188"><area shape="rect" href="checkmateSearcher_8tcc.html" title="checkmateSearcher.tcc" alt="" coords="69,316,240,343"><area shape="rect" href="checkstat_8cc.html" title="checkstat.cc" alt="" coords="197,393,299,420"><area shape="rect" href="oracleProver_8tcc.html" title="oracleProver.tcc" alt="" coords="315,316,437,343"><area shape="rect" href="ntesukiRecord_8tcc.html" title="ntesukiRecord.tcc" alt="" coords="461,316,595,343"><area shape="rect" href="oracleProverLight_8tcc.html" title="oracleProverLight.tcc" alt="" coords="619,316,773,343"><area shape="rect" href="fixedDepthSearcher_8cc.html" title="fixedDepthSearcher.cc" alt="" coords="797,316,963,343"><area shape="rect" href="fixedDepthSearchPerf_8cc.html" title="fixedDepthSearchPerf.cc" alt="" coords="987,316,1163,343"><area shape="rect" href="checkmateSearcher_8cc.html" title="checkmateSearcher.cc" alt="" coords="5,393,173,420"><area shape="rect" href="oracleProver_8cc.html" title="oracleProver.cc" alt="" coords="323,393,440,420"><area shape="rect" href="ntesukiRecord_8cc.html" title="ntesukiRecord.cc" alt="" coords="464,393,592,420"><area shape="rect" href="ntesuki_2oracleProverLight_8cc.html" title="oracleProverLight.cc" alt="" coords="616,393,765,420"><area shape="rect" href="kingEscape_8h.html" title="kingEscape.h" alt="" coords="1916,239,2020,265"><area shape="rect" href="checkMoveGenerator_8tcc.html" title="checkMoveGenerator.tcc" alt="" coords="2052,239,2231,265"><area shape="rect" href="escape___8tcc.html" title="escape_.tcc" alt="" coords="2320,239,2416,265"><area shape="rect" href="escape___8cc.html" title="escape_.cc" alt="" coords="2245,316,2336,343"><area shape="rect" href="checkMovePerf_8cc.html" title="checkMovePerf.cc" alt="" coords="2360,316,2493,343"><area shape="rect" href="quiescenceGenerator_8h.html" title="quiescenceGenerator.h" alt="" coords="2491,239,2659,265"><area shape="rect" href="category_2escape_8cc.html" title="escape.cc" alt="" coords="2683,239,2768,265"><area shape="rect" href="fullWidth_8cc.html" title="fullWidth.cc" alt="" coords="2792,239,2883,265"><area shape="rect" href="checkmate_2oracleProverLight_8cc.html" title="oracleProverLight.cc" alt="" coords="2907,239,3056,265"><area shape="rect" href="legalMoves_8cc.html" title="legalMoves.cc" alt="" coords="3080,239,3189,265"><area shape="rect" href="ntesukiMoveGenerator_8cc.html" title="ntesukiMoveGenerator.cc" alt="" coords="3213,239,3397,265"><area shape="rect" href="featureSet_8cc.html" title="featureSet.cc" alt="" coords="3421,239,3528,265"><area shape="rect" href="moveGenerator_8cc.html" title="moveGenerator.cc" alt="" coords="3552,239,3691,265"><area shape="rect" href="standardMoveGenerator_8h.html" title="standardMoveGenerator.h" alt="" coords="1701,316,1888,343"><area shape="rect" href="kingEscape_8cc.html" title="kingEscape.cc" alt="" coords="1912,316,2024,343"><area shape="rect" href="generateCategoryMoves_8cc.html" title="generateCategoryMoves.cc" alt="" coords="789,393,984,420"><area shape="rect" href="standardMoveGenerator_8cc.html" title="standardMoveGenerator.cc" alt="" coords="1008,393,1203,420"><area shape="rect" href="alphaBetaPlayer_8cc.html" title="alphaBetaPlayer.cc" alt="" coords="1227,393,1368,420"><area shape="rect" href="mtdfPlayer_8cc.html" title="mtdfPlayer.cc" alt="" coords="1392,393,1499,420"><area shape="rect" href="speculativeAllMoves_8cc.html" title="speculativeAllMoves.cc" alt="" coords="1523,393,1691,420"><area shape="rect" href="mtdf_8cc.html" title="mtdf.cc" alt="" coords="1715,393,1781,420"><area shape="rect" href="nullWindowSearch_8cc.html" title="nullWindowSearch.cc" alt="" coords="1805,393,1957,420"><area shape="rect" href="generate_8cc.html" title="generate.cc" alt="" coords="1981,393,2077,420"><area shape="rect" href="generatorstat_8cc.html" title="カテゴリの成績を測る" alt="" coords="2101,393,2229,420"><area shape="rect" href="make__move_8cc.html" title="make_move.cc" alt="" coords="2253,393,2371,420"><area shape="rect" href="category__perf_8cc.html" title="カテゴリの成績を測る" alt="" coords="2395,393,2520,420"><area shape="rect" href="generatorPerf_8cc.html" title="generatorPerf.cc" alt="" coords="2544,393,2669,420"><area shape="rect" href="checkMoveGenerator_8cc.html" title="checkMoveGenerator.cc" alt="" coords="2048,316,2221,343"><area shape="rect" href="quiescenceGenerator_8tcc.html" title="quiescenceGenerator.tcc" alt="" coords="2517,316,2696,343"><area shape="rect" href="quiescenceGenerator_8cc.html" title="quiescenceGenerator.cc" alt="" coords="2693,393,2869,420"><area shape="rect" href="quiescenceSearch_8tcc.html" title="quiescenceSearch.tcc" alt="" coords="2771,316,2931,343"><area shape="rect" href="quiescenceSearch2_8tcc.html" title="quiescenceSearch2.tcc" alt="" coords="2955,316,3123,343"></map>
+</div>
+
+<p>
+<a href="ptypeList_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ptl.html">osl::ptl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ptl_1_1NullPtype.html">osl::ptl::NullPtype</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1IsPtypeList.html">osl::ptl::IsPtypeList&lt; T &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1IsPtypeList_3_01NullPtype_01_4.html">osl::ptl::IsPtypeList&lt; NullPtype &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1IsPtypeList_3_01PtypeList_3_01T_00_01U_01_4_01_4.html">osl::ptl::IsPtypeList&lt; PtypeList&lt; T, U &gt; &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1PtypeList.html">osl::ptl::PtypeList&lt; T, U &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1IsMember_3_01NullPtype_00_01T_01_4.html">osl::ptl::IsMember&lt; NullPtype, T &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1IsMember_3_01PtypeList_3_01T2_00_01U_01_4_00_01T1_01_4.html">osl::ptl::IsMember&lt; PtypeList&lt; T2, U &gt;, T1 &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1IsMember_3_01PtypeList_3_01T_00_01U_01_4_00_01T_01_4.html">osl::ptl::IsMember&lt; PtypeList&lt; T, U &gt;, T &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1Filter_3_01NullPtype_00_01CheckPtype_01_4.html">osl::ptl::Filter&lt; NullPtype, CheckPtype &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1FilterDispatch_3_01T_00_01U_00_01true_00_01CheckPtype_01_4.html">osl::ptl::FilterDispatch&lt; T, U, true, CheckPtype &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1FilterDispatch_3_01T_00_01U_00_01false_00_01CheckPtype_01_4.html">osl::ptl::FilterDispatch&lt; T, U, false, CheckPtype &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1Filter_3_01PtypeList_3_01T_00_01U_01_4_00_01CheckPtype_01_4.html">osl::ptl::Filter&lt; PtypeList&lt; T, U &gt;, CheckPtype &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1CheckIsBasic.html">osl::ptl::CheckIsBasic</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">basicなものだけ  <a href="structosl_1_1ptl_1_1CheckIsBasic.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1CheckIsBasic_1_1PtypeToBool.html">osl::ptl::CheckIsBasic::PtypeToBool&lt; T &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1CheckHasMoveMask.html">osl::ptl::CheckHasMoveMask&lt; moveMask &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">moveMaskを持つ  <a href="structosl_1_1ptl_1_1CheckHasMoveMask.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ptl_1_1CheckHasMoveMask_1_1PtypeToBool.html">osl::ptl::CheckHasMoveMask&lt; moveMask &gt;::PtypeToBool&lt; T &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#a4196353971fd3e03255353957e495df">PTYPELIST_1</a>(T1)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,NullPtype&gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#339239f7f8fed276ee01867902812ce4">PTYPELIST_2</a>(T1, T2)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_1(T2) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#617daf2c1bd83d1bc02f50943bb9cf33">PTYPELIST_3</a>(T1, T2, T3)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_2(T2,T3) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#7b5e7ec1b3b83f14fd409fff79ae5638">PTYPELIST_4</a>(T1, T2, T3, T4)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_3(T2,T3,T4) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#5dada930c796bb9c54f9779d7868e280">PTYPELIST_5</a>(T1, T2, T3, T4, T5)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_4(T2,T3,T4,T5) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#653cbd82882f9550aa85d9ef57bb0410">PTYPELIST_6</a>(T1, T2, T3, T4, T5, T6)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_5(T2,T3,T4,T5,T6) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#ee868a7b1be99d8798fe2d24a53edffb">PTYPELIST_7</a>(T1, T2, T3, T4, T5, T6, T7)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_6(T2,T3,T4,T5,T6,T7) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#4f383f72dc1d23e9ebeb13c2202b557d">PTYPELIST_8</a>(T1, T2, T3, T4, T5, T6, T7, T8)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_7(T2,T3,T4,T5,T6,T7,T8) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#db3d12fa138ca26a05c2bcb5700cf221">PTYPELIST_9</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_8(T2,T3,T4,T5,T6,T7,T8,T9) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#de5383d98609ca10f8e7287330e150ba">PTYPELIST_10</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_9(T2,T3,T4,T5,T6,T7,T8,T9,T10) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#1265f56708118c6560eda460fa10ec7a">PTYPELIST_11</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_10(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#10b868873b81c5d5348b273b2420519d">PTYPELIST_12</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_11(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#ed9d2a56f72e637020bdccd595f8685c">PTYPELIST_13</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_12(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#9e899668de8e0e0a4782a74f6de7a194">PTYPELIST_14</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_13(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#7d7fa0c0e5959c375adf1dbe2ab3a389">PTYPELIST_15</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_14(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15) &gt;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ptypeList_8h.html#46ad5717479d8376fbb4e557d871792f">PTYPELIST_16</a>(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16)&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_15(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16) &gt;</td></tr>
+
+<tr><td colspan="2"><br><h2>型定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef Filter&lt; PtypeListAll, <br>
+CheckIsBasic &gt;::Result&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ptl.html#6ee6e796573f9c10a31e63f713aaa596">osl::ptl::PtypeListIsBasic</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ptl.html#fe57d347617ea71918453184e62f51c6">osl::ptl::PTYPELIST_16</a> (PTYPE_EMPTY, PTYPE_EDGE, PPAWN, PLANCE, PKNIGHT, PSILVER, PBISHOP, PROOK, GOLD, KING, PAWN, LANCE, KNIGHT, SILVER, BISHOP, ROOK) PtypeListAll</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="a4196353971fd3e03255353957e495df"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_1" ref="a4196353971fd3e03255353957e495df" args="(T1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_1          </td>
+          <td>(</td>
+          <td class="paramtype">T1&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,NullPtype&gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00047">47</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="de5383d98609ca10f8e7287330e150ba"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_10" ref="de5383d98609ca10f8e7287330e150ba" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_10          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_9(T2,T3,T4,T5,T6,T7,T8,T9,T10) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1265f56708118c6560eda460fa10ec7a"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_11" ref="1265f56708118c6560eda460fa10ec7a" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_11          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T11&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_10(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00062">62</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="10b868873b81c5d5348b273b2420519d"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_12" ref="10b868873b81c5d5348b273b2420519d" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_12          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T11,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T12&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_11(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ed9d2a56f72e637020bdccd595f8685c"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_13" ref="ed9d2a56f72e637020bdccd595f8685c" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_13          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T11,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T12,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T13&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_12(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00066">66</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9e899668de8e0e0a4782a74f6de7a194"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_14" ref="9e899668de8e0e0a4782a74f6de7a194" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_14          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T11,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T12,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T13,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T14&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_13(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00068">68</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7d7fa0c0e5959c375adf1dbe2ab3a389"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_15" ref="7d7fa0c0e5959c375adf1dbe2ab3a389" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_15          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T11,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T12,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T13,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T14,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T15&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_14(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="46ad5717479d8376fbb4e557d871792f"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_16" ref="46ad5717479d8376fbb4e557d871792f" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_16          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T10,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T11,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T12,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T13,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T14,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T15,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T16&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_15(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00072">72</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="339239f7f8fed276ee01867902812ce4"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_2" ref="339239f7f8fed276ee01867902812ce4" args="(T1, T2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_2          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_1(T2) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00048">48</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="617daf2c1bd83d1bc02f50943bb9cf33"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_3" ref="617daf2c1bd83d1bc02f50943bb9cf33" args="(T1, T2, T3)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_3          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_2(T2,T3) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00049">49</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7b5e7ec1b3b83f14fd409fff79ae5638"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_4" ref="7b5e7ec1b3b83f14fd409fff79ae5638" args="(T1, T2, T3, T4)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_4          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_3(T2,T3,T4) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5dada930c796bb9c54f9779d7868e280"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_5" ref="5dada930c796bb9c54f9779d7868e280" args="(T1, T2, T3, T4, T5)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_5          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_4(T2,T3,T4,T5) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00051">51</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="653cbd82882f9550aa85d9ef57bb0410"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_6" ref="653cbd82882f9550aa85d9ef57bb0410" args="(T1, T2, T3, T4, T5, T6)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_6          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_5(T2,T3,T4,T5,T6) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00052">52</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ee868a7b1be99d8798fe2d24a53edffb"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_7" ref="ee868a7b1be99d8798fe2d24a53edffb" args="(T1, T2, T3, T4, T5, T6, T7)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_7          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_6(T2,T3,T4,T5,T6,T7) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00054">54</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4f383f72dc1d23e9ebeb13c2202b557d"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_8" ref="4f383f72dc1d23e9ebeb13c2202b557d" args="(T1, T2, T3, T4, T5, T6, T7, T8)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_8          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_7(T2,T3,T4,T5,T6,T7,T8) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="db3d12fa138ca26a05c2bcb5700cf221"></a><!-- doxytag: member="ptypeList.h::PTYPELIST_9" ref="db3d12fa138ca26a05c2bcb5700cf221" args="(T1, T2, T3, T4, T5, T6, T7, T8, T9)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PTYPELIST_9          </td>
+          <td>(</td>
+          <td class="paramtype">T1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T2,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T3,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T4,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T5,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T6,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T7,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T8,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T9&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PtypeList&lt;T1,PTYPELIST_8(T2,T3,T4,T5,T6,T7,T8,T9) &gt;</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ptypeList_8h-source.html">ptypeList.h</a> の <a class="el" href="ptypeList_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

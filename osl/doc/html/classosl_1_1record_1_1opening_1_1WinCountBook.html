@@ -1,0 +1,297 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::record::opening::WinCountBook</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1record.html">record</a>::<a class="el" href="namespaceosl_1_1record_1_1opening.html">opening</a>::<a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html">WinCountBook</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::record::opening::WinCountBook</h1><!-- doxytag: class="osl::record::opening::WinCountBook" -->StateとOBMoveを保持する.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="openingBook_8h-source.html">openingBook.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1record_1_1opening_1_1WinCountBook-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#d9beb58300ff24c61596159c4fecc08d">WinCountBook</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#e5c90155085929b26aa745f6848356dd">~WinCountBook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#da5d6e2cec216bc0a1cdb724fac3d56c">getWinCount</a> (int stateIndex)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#3ce9de47d050c11c125b3a1f1df8ec99">getLoseCount</a> (int stateIndex)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">vector&lt; <a class="el" href="classosl_1_1record_1_1opening_1_1OBMove.html">OBMove</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#cc2d44c6e6eb94e896f9f7f89b5f5c7a">getMoves</a> (int stateIndex)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#0cb2e968df189ec486571e9507e80cb7">readInt</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#4bfd0f952b09fdb2da4f28127423e9aa">seek</a> (int offset)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#bad8100d21d5746549f31265f3a8002c">nStates</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ifstream&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#448d76267b28a1a6bcd278e9112429e1">ifs</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+StateとOBMoveを保持する. 
+<p>
+Stateはvector&lt;OBMove&gt;と黒から見たwinCount, loseCountを保持する OBMoveはMoveとそのMoveを採用した時のStateのindex ファイル形式 state数 - 4byte <a class="el" href="structState.html">State</a> - 16byte * state数 + 黒のwinCount + 白のwinCount + OBMoveの数 + OBMoveの開始index <a class="el" href="classosl_1_1record_1_1opening_1_1OBMove.html">OBMove</a> - 8byte * OBMove数 + <a class="el" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> (4byte) + Stateのindex 
+<p> <a class="el" href="openingBook_8h-source.html">openingBook.h</a> の <a class="el" href="openingBook_8h-source.html#l00096">96</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="d9beb58300ff24c61596159c4fecc08d"></a><!-- doxytag: member="osl::record::opening::WinCountBook::WinCountBook" ref="d9beb58300ff24c61596159c4fecc08d" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::record::opening::WinCountBook::WinCountBook           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00012">12</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h-source.html#l00099">ifs</a>, <a class="el" href="openingBook_8h-source.html#l00098">nStates</a>, と <a class="el" href="openingBook_8cc-source.html#l00030">readInt()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e5c90155085929b26aa745f6848356dd"></a><!-- doxytag: member="osl::record::opening::WinCountBook::~WinCountBook" ref="e5c90155085929b26aa745f6848356dd" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::record::opening::WinCountBook::~WinCountBook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00025">25</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="da5d6e2cec216bc0a1cdb724fac3d56c"></a><!-- doxytag: member="osl::record::opening::WinCountBook::getWinCount" ref="da5d6e2cec216bc0a1cdb724fac3d56c" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::record::opening::WinCountBook::getWinCount           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00067">67</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8cc-source.html#l00030">readInt()</a>, と <a class="el" href="openingBook_8cc-source.html#l00042">seek()</a>.</p>
+
+<p>参照元 <a class="el" href="showOpening_8cc-source.html#l00014">printStats()</a>, と <a class="el" href="winCountTracer_8cc-source.html#l00074">osl::game_playing::WinCountTracer::selectMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3ce9de47d050c11c125b3a1f1df8ec99"></a><!-- doxytag: member="osl::record::opening::WinCountBook::getLoseCount" ref="3ce9de47d050c11c125b3a1f1df8ec99" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::record::opening::WinCountBook::getLoseCount           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8cc-source.html#l00030">readInt()</a>, と <a class="el" href="openingBook_8cc-source.html#l00042">seek()</a>.</p>
+
+<p>参照元 <a class="el" href="showOpening_8cc-source.html#l00014">printStats()</a>, と <a class="el" href="winCountTracer_8cc-source.html#l00074">osl::game_playing::WinCountTracer::selectMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cc2d44c6e6eb94e896f9f7f89b5f5c7a"></a><!-- doxytag: member="osl::record::opening::WinCountBook::getMoves" ref="cc2d44c6e6eb94e896f9f7f89b5f5c7a" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::vector&lt; <a class="el" href="classosl_1_1record_1_1opening_1_1OBMove.html">osl::record::opening::OBMove</a> &gt; osl::record::opening::WinCountBook::getMoves           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00048">48</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00072">osl::Move::makeDirect()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="openingBook_8h-source.html#l00098">nStates</a>, <a class="el" href="openingBook_8cc-source.html#l00030">readInt()</a>, と <a class="el" href="openingBook_8cc-source.html#l00042">seek()</a>.</p>
+
+<p>参照元 <a class="el" href="showOpening_8cc-source.html#l00022">printNextMoves()</a>, <a class="el" href="winCountTracer_8cc-source.html#l00074">osl::game_playing::WinCountTracer::selectMove()</a>, と <a class="el" href="winCountTracer_8cc-source.html#l00034">osl::game_playing::WinCountTracer::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0cb2e968df189ec486571e9507e80cb7"></a><!-- doxytag: member="osl::record::opening::WinCountBook::readInt" ref="0cb2e968df189ec486571e9507e80cb7" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::record::opening::WinCountBook::readInt           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00030">30</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h-source.html#l00099">ifs</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc-source.html#l00074">getLoseCount()</a>, <a class="el" href="openingBook_8cc-source.html#l00048">getMoves()</a>, <a class="el" href="openingBook_8cc-source.html#l00067">getWinCount()</a>, と <a class="el" href="openingBook_8cc-source.html#l00012">WinCountBook()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4bfd0f952b09fdb2da4f28127423e9aa"></a><!-- doxytag: member="osl::record::opening::WinCountBook::seek" ref="4bfd0f952b09fdb2da4f28127423e9aa" args="(int offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::record::opening::WinCountBook::seek           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>offset</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8cc-source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc-source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h-source.html#l00099">ifs</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc-source.html#l00074">getLoseCount()</a>, <a class="el" href="openingBook_8cc-source.html#l00048">getMoves()</a>, と <a class="el" href="openingBook_8cc-source.html#l00067">getWinCount()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="bad8100d21d5746549f31265f3a8002c"></a><!-- doxytag: member="osl::record::opening::WinCountBook::nStates" ref="bad8100d21d5746549f31265f3a8002c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#bad8100d21d5746549f31265f3a8002c">osl::record::opening::WinCountBook::nStates</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8h-source.html">openingBook.h</a> の <a class="el" href="openingBook_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc-source.html#l00048">getMoves()</a>, と <a class="el" href="openingBook_8cc-source.html#l00012">WinCountBook()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="448d76267b28a1a6bcd278e9112429e1"></a><!-- doxytag: member="osl::record::opening::WinCountBook::ifs" ref="448d76267b28a1a6bcd278e9112429e1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ifstream <a class="el" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#448d76267b28a1a6bcd278e9112429e1">osl::record::opening::WinCountBook::ifs</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBook_8h-source.html">openingBook.h</a> の <a class="el" href="openingBook_8h-source.html#l00099">99</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc-source.html#l00030">readInt()</a>, <a class="el" href="openingBook_8cc-source.html#l00042">seek()</a>, と <a class="el" href="openingBook_8cc-source.html#l00012">WinCountBook()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="openingBook_8h-source.html">openingBook.h</a><li><a class="el" href="openingBook_8cc-source.html">openingBook.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

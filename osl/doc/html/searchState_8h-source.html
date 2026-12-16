@@ -1,0 +1,394 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchState.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchState.h</h1><a href="searchState_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* searchState.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef SEARCHSTATE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define SEARCHSTATE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="killerMoveTable_8h.html">osl/search/killerMoveTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="bigramKillerMove_8h.html">osl/search/bigramKillerMove.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="historyTable_8h.html">osl/search/historyTable.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="recordStack_8h.html">osl/search/recordStack.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="firstMoveThreatmate_8h.html">osl/search/firstMoveThreatmate.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="dualCheckmateSearcher_8h.html">osl/checkmate/dualCheckmateSearcher.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="fixedDepthSearcher_8h.html">osl/checkmate/fixedDepthSearcher.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="neighboring8Direct_8h.html">osl/effect_util/neighboring8Direct.h</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include "<a class="code" href="repetitionCounter_8h.html">osl/repetitionCounter.h</a>"</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include "<a class="code" href="applyMoveWithPath_8h.html">osl/apply_move/applyMoveWithPath.h</a>"</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include "<a class="code" href="alarm_8h.html">osl/misc/alarm.h</a>"</span>
+<a name="l00020"></a>00020 
+<a name="l00021"></a>00021 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00022"></a>00022 <span class="preprocessor"></span><span class="preprocessor"># include "<a class="code" href="parallelSearch_8h.html">osl/search/parallelSearch.h</a>"</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#endif</span>
+<a name="l00024"></a>00024 <span class="preprocessor"></span>
+<a name="l00025"></a>00025 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00026"></a>00026 <span class="preprocessor">#include &lt;boost/utility.hpp&gt;</span>
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="keyword">namespace </span>osl
+<a name="l00029"></a>00029 {
+<a name="l00030"></a>00030   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00031"></a>00031   {
+<a name="l00032"></a>00032     <span class="keyword">class </span>Worker;
+<a name="l00036"></a><a class="code" href="structosl_1_1search_1_1SearchStateShared.html">00036</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1SearchStateShared.html" title="並列探索をする場合に共有されるもの">SearchStateShared</a> : boost::noncopyable
+<a name="l00037"></a>00037     {
+<a name="l00038"></a><a class="code" href="structosl_1_1search_1_1SearchStateShared.html#84b430a1d098f84e57c223286b5a1e29">00038</a>       <a class="code" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move">BigramKillerMove</a> <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#84b430a1d098f84e57c223286b5a1e29">bigram_killers</a>;
+<a name="l00039"></a><a class="code" href="structosl_1_1search_1_1SearchStateShared.html#3be8413a473af91eb0e78a2156a19070">00039</a>       <a class="code" href="classosl_1_1search_1_1HistoryTable.html">HistoryTable</a> <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#3be8413a473af91eb0e78a2156a19070">history_table</a>;
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041       <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#be6ac6f5d8e5f2370aaba6cd2e8e1ad2">SearchStateShared</a>();
+<a name="l00042"></a>00042       <a class="code" href="structosl_1_1search_1_1SearchStateShared.html#23c4445986ae44e189ef725a3338fa86">~SearchStateShared</a>();
+<a name="l00043"></a>00043     };
+<a name="l00047"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html">00047</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分">SearchStateCore</a>
+<a name="l00048"></a>00048     {
+<a name="l00049"></a>00049     <span class="keyword">public</span>:
+<a name="l00050"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#cbc68d2fa1793d5ebb6233d9baaa45b1">00050</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">DualCheckmateSearcher&lt;&gt;</a> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>;
+<a name="l00051"></a>00051     <span class="keyword">private</span>:
+<a name="l00052"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">00052</a>       <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>;
+<a name="l00053"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">00053</a>       <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>* <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">checkmate_searcher</a>;
+<a name="l00054"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#55063f6901fb286e615cbebf268b5f15">00054</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1Worker.html">Worker</a> *<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#55063f6901fb286e615cbebf268b5f15">worker_cache</a>;
+<a name="l00055"></a>00055 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00056"></a>00056 <span class="preprocessor"></span>    <span class="keyword">public</span>:
+<a name="l00057"></a>00057       <span class="keywordtype">void</span> setCheckmateSearcher(<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a> *new_checkmate,
+<a name="l00058"></a>00058                                 <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1Worker.html">Worker</a> *new_worker) {
+<a name="l00059"></a>00059         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">checkmate_searcher</a> = new_checkmate;
+<a name="l00060"></a>00060         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#55063f6901fb286e615cbebf268b5f15">worker_cache</a> = new_worker;
+<a name="l00061"></a>00061       }
+<a name="l00062"></a>00062     <span class="keyword">private</span>:
+<a name="l00063"></a>00063 <span class="preprocessor">#endif</span>
+<a name="l00064"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">00064</a> <span class="preprocessor"></span>      <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>;
+<a name="l00065"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">00065</a>       <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>;
+<a name="l00066"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1708180935371535c355258aef72f264">00066</a>       <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html" title="単純なkiller move">KillerMoveTable</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1708180935371535c355258aef72f264">killer_moves</a>;
+<a name="l00067"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2a3e2f178f172a3257f1d6030bdd1abf">00067</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2a3e2f178f172a3257f1d6030bdd1abf">root_depth</a>;
+<a name="l00068"></a>00068     <span class="keyword">protected</span>:
+<a name="l00069"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">00069</a>       <a class="code" href="classosl_1_1search_1_1RecordStack.html" title="SimpleHashRecord** のstack.">RecordStack</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>;
+<a name="l00070"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">00070</a>       <a class="code" href="classosl_1_1RepetitionCounter.html" title="千日手の検出.">RepetitionCounter</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>;
+<a name="l00071"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">00071</a>       boost::shared_ptr&lt;SearchStateShared&gt; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>;
+<a name="l00075"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f">00075</a>       <span class="keyword">volatile</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f" title="値によっては探索中止">stop_flag</a>;
+<a name="l00076"></a>00076     <span class="keyword">public</span>:
+<a name="l00077"></a>00077       <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0b479759239c6d3aa644cc1faeec4a67">SearchStateCore</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s, <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; checker);
+<a name="l00078"></a>00078       <span class="keyword">virtual</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2f37c26d61d77074a7cdb6bc23401d13">~SearchStateCore</a>();
+<a name="l00079"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">00079</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>().<a class="code" href="classosl_1_1container_1_1MoveStack.html#ad6bf0056c2074e7a4d3041672bd77a34">size</a>() - <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2a3e2f178f172a3257f1d6030bdd1abf">root_depth</a>; }
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081       <span class="comment">// timer 関係</span>
+<a name="l00082"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#657fb9235700088bccade7032c60010c">00082</a>       <span class="keyword">const</span> AlarmSwitch <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#657fb9235700088bccade7032c60010c">alarmSwitch</a>() { <span class="keywordflow">return</span> AlarmSwitch(&amp;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f" title="値によっては探索中止">stop_flag</a>); }
+<a name="l00083"></a>00083       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#aec3e0876dd053187a636de10ceb8ac8">setTimeOut</a>(<span class="keywordtype">int</span> seconds);
+<a name="l00084"></a>00084       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#4e4c373285ecbf0aa613cedc893d1c01">resetTimeOut</a>();
+<a name="l00085"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#9cd62f55099dbf35b7d59a457c49a3a5">00085</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#9cd62f55099dbf35b7d59a457c49a3a5">timerAvailable</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f" title="値によっては探索中止">stop_flag</a> == Alarm::WATCHING; }
+<a name="l00086"></a>00086     <span class="keyword">private</span>:
+<a name="l00087"></a>00087       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c0479ff47cbdc08322c4fa204e679f06">throwTimeOut</a>();
+<a name="l00088"></a>00088     <span class="keyword">public</span>:
+<a name="l00089"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#21c94f9fc1e36d59a7851efa0ae89306">00089</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#21c94f9fc1e36d59a7851efa0ae89306">testTimeOut</a>() { 
+<a name="l00090"></a>00090         <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#3d13d6a09154d9e761618c23ab4e761f" title="値によっては探索中止">stop_flag</a> == Alarm::TIMEOUT)
+<a name="l00091"></a>00091           <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c0479ff47cbdc08322c4fa204e679f06">throwTimeOut</a>();
+<a name="l00092"></a>00092 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00093"></a>00093 <span class="preprocessor"></span>        <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#55063f6901fb286e615cbebf268b5f15">worker_cache</a>)
+<a name="l00094"></a>00094           <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#55063f6901fb286e615cbebf268b5f15">worker_cache</a>-&gt;<a class="code" href="classosl_1_1search_1_1Worker.html#1dfcc7b4882a792fc53e276e3a1b9ef5">checkStop</a>();
+<a name="l00095"></a>00095 <span class="preprocessor">#endif</span>
+<a name="l00096"></a>00096 <span class="preprocessor"></span>      }
+<a name="l00103"></a>00103       <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2139b5bd97806be6df3c2db26ecdd011" title="state のコピーを行う.">setState</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s);
+<a name="l00104"></a>00104       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0db9f2a84cc227a5856296c0a05f1065">setHistory</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a>&amp; h);
+<a name="l00105"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b52b2f0a41fe1d96adab74808421127f">00105</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b52b2f0a41fe1d96adab74808421127f">hasLastRecord</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n=0)<span class="keyword"> const</span>
+<a name="l00106"></a>00106 <span class="keyword">      </span>{
+<a name="l00107"></a>00107         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#fed7598cecd80a63b28c104fdcc04aeb">hasLastRecord</a>(n);
+<a name="l00108"></a>00108       }
+<a name="l00109"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d9ed5ba0376701d1ad2df4051c76221c">00109</a>       <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>** <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d9ed5ba0376701d1ad2df4051c76221c">lastRecordPtr</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n=0) 
+<a name="l00110"></a>00110       {
+<a name="l00111"></a>00111         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#c3850bc602bb62df8f4184205df7a7c4">lastRecordPtr</a>(n); 
+<a name="l00112"></a>00112       }
+<a name="l00113"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c82664c97ba490f10bd7956cdab6734b">00113</a>       <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>* <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c82664c97ba490f10bd7956cdab6734b">lastRecord</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> n=0) 
+<a name="l00114"></a>00114       {
+<a name="l00115"></a>00115         <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d9ed5ba0376701d1ad2df4051c76221c">lastRecordPtr</a>(n); 
+<a name="l00116"></a>00116       }
+<a name="l00117"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#da4683b50b0f0c2a5effe73e4fab59ba">00117</a>       <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#da4683b50b0f0c2a5effe73e4fab59ba">rootRecord</a>()
+<a name="l00118"></a>00118       {
+<a name="l00119"></a>00119         assert(! <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#b3110bf596e8c7f35e1b82a184a030de">empty</a>());
+<a name="l00120"></a>00120         <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#c3850bc602bb62df8f4184205df7a7c4">lastRecordPtr</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#1b21281ae0390ad95c74d5c04d207c23">size</a>()-1);
+<a name="l00121"></a>00121       }
+<a name="l00122"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#f79a3ff4e3c12b1cc5f479e8fb274bdb">00122</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#f79a3ff4e3c12b1cc5f479e8fb274bdb">setRootRecord</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *root)
+<a name="l00123"></a>00123       {
+<a name="l00124"></a>00124         assert(! <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#b3110bf596e8c7f35e1b82a184a030de">empty</a>());
+<a name="l00125"></a>00125         *<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#c3850bc602bb62df8f4184205df7a7c4">lastRecordPtr</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#1b21281ae0390ad95c74d5c04d207c23">size</a>()-1) = root; 
+<a name="l00126"></a>00126       }
+<a name="l00127"></a>00127 
+<a name="l00128"></a>00128       <span class="comment">// killer move</span>
+<a name="l00129"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#5c4a3abb0aaa12299c547a83b193b875">00129</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#5c4a3abb0aaa12299c547a83b193b875">setKillerMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move)
+<a name="l00130"></a>00130       {
+<a name="l00131"></a>00131         <span class="keywordflow">if</span> (best_move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00132"></a>00132           <span class="keywordflow">return</span>;
+<a name="l00133"></a>00133         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1708180935371535c355258aef72f264">killer_moves</a>.<a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#b3a49d980a9a03f7056abfe70733b8a4">setMove</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>(), best_move);
+<a name="l00134"></a>00134         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>();
+<a name="l00135"></a>00135         <span class="keywordflow">if</span> (! last_move.<a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>())
+<a name="l00136"></a>00136         {
+<a name="l00137"></a>00137           <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;bigram_killers.setMove(last_move, best_move);
+<a name="l00138"></a>00138         }
+<a name="l00139"></a>00139       }
+<a name="l00140"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#670ffa8a854a5e0f544dd65a73e71f7c">00140</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#670ffa8a854a5e0f544dd65a73e71f7c">getBigramKillerMoves</a>(<a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)<span class="keyword"> const</span>
+<a name="l00141"></a>00141 <span class="keyword">      </span>{
+<a name="l00142"></a>00142         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;bigram_killers.getMove(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>(), moves);
+<a name="l00143"></a>00143 <span class="preprocessor">#ifdef TRI_PLY_BIGRAM_KILLERS</span>
+<a name="l00144"></a>00144 <span class="preprocessor"></span>        <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a4146be96ebcb520c281af983f762c1c5">hasLastMove</a>(3))
+<a name="l00145"></a>00145           <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;bigram_killers.getMove(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>(3), moves);
+<a name="l00146"></a>00146 <span class="preprocessor">#endif</span>
+<a name="l00147"></a>00147 <span class="preprocessor"></span>      }
+<a name="l00148"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b75294e5024da2dd8ea4a6f0ca462731">00148</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b75294e5024da2dd8ea4a6f0ca462731">getKillerMoves</a>(<a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)<span class="keyword"> const</span>
+<a name="l00149"></a>00149 <span class="keyword">      </span>{
+<a name="l00150"></a>00150         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#670ffa8a854a5e0f544dd65a73e71f7c">getBigramKillerMoves</a>(moves);    
+<a name="l00151"></a>00151         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1708180935371535c355258aef72f264">killer_moves</a>.<a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#8c714218ad20d90aedf4c229e0fa1960">getMove</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>(), moves);
+<a name="l00152"></a>00152       }
+<a name="l00153"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#96a9685c858263e0e56ea1603e651272">00153</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move">BigramKillerMove</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#96a9685c858263e0e56ea1603e651272">bigramKillerMove</a>()<span class="keyword"> const </span>{ 
+<a name="l00154"></a>00154         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;bigram_killers;
+<a name="l00155"></a>00155       }
+<a name="l00156"></a>00156       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#890a888d81588e929b430041060d7738">setBigramKillerMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move">BigramKillerMove</a>&amp; killers);
+<a name="l00157"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8b037a8cd5e539ce4f190b3e60efd9c7">00157</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1HistoryTable.html">HistoryTable</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8b037a8cd5e539ce4f190b3e60efd9c7">historyTable</a>()<span class="keyword"> const</span>
+<a name="l00158"></a>00158 <span class="keyword">      </span>{
+<a name="l00159"></a>00159         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;history_table;
+<a name="l00160"></a>00160       }
+<a name="l00161"></a>00161       
+<a name="l00162"></a>00162       <span class="comment">// doUndo</span>
+<a name="l00163"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d493a6f1faf15a22bb25e2eb2232394c">00163</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d493a6f1faf15a22bb25e2eb2232394c">pushPass</a>()
+<a name="l00164"></a>00164       {
+<a name="l00165"></a>00165         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> pass = <a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">Move::PASS</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.getTurn());
+<a name="l00166"></a>00166         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.changeTurn();
+<a name="l00167"></a>00167         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>.<a class="code" href="classosl_1_1PathEncoding.html#aa56cfcfcd337607eead6193e6e09a57d">pushMove</a>(pass);
+<a name="l00168"></a>00168         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a791f388f71dcc024a97de81a4ba62741">push</a>(pass);
+<a name="l00169"></a>00169       }
+<a name="l00170"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#9fbb95a42da9c5979c079d16339d0237">00170</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#9fbb95a42da9c5979c079d16339d0237">popPass</a>()
+<a name="l00171"></a>00171       {
+<a name="l00172"></a>00172         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> pass = <a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">Move::PASS</a>(<a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.getTurn()));
+<a name="l00173"></a>00173         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.changeTurn();
+<a name="l00174"></a>00174         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>.<a class="code" href="classosl_1_1PathEncoding.html#a1df85954b2862f677d3c71040b746797">popMove</a>(pass);
+<a name="l00175"></a>00175         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a97b6a037b609bee81a78d63d6da361e6">pop</a>();
+<a name="l00176"></a>00176       }
+<a name="l00177"></a>00177     <span class="keyword">private</span>:
+<a name="l00181"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#e3218ab929bbb053012d7344a4c4739d">00181</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#e3218ab929bbb053012d7344a4c4739d" title="ApplyMoveの前に行うこと">pushBeforeApply</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>**record)
+<a name="l00182"></a>00182       {
+<a name="l00183"></a>00183         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a791f388f71dcc024a97de81a4ba62741">push</a>(move);
+<a name="l00184"></a>00184         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#f0b353da111f193fec56d936da1004c2">push</a>(record);
+<a name="l00185"></a>00185       }
+<a name="l00186"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html">00186</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html">Updator</a>
+<a name="l00187"></a>00187       {
+<a name="l00188"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#1b44aefd9a82e3274a25754cf5f1858b">00188</a>         <span class="keyword">const</span> HashKey&amp; <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#1b44aefd9a82e3274a25754cf5f1858b">new_hash</a>;
+<a name="l00189"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#cc05e997b910ab64ac15a05eba508149">00189</a>         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分">SearchStateCore</a> *<a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#cc05e997b910ab64ac15a05eba508149">state</a>;
+<a name="l00190"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#de8452df3ce1ea41f73dda7944555725">00190</a>         <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#de8452df3ce1ea41f73dda7944555725">Updator</a>(<span class="keyword">const</span> HashKey&amp; h, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分">SearchStateCore</a> *s)
+<a name="l00191"></a>00191           : <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#1b44aefd9a82e3274a25754cf5f1858b">new_hash</a>(h), <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#cc05e997b910ab64ac15a05eba508149">state</a>(s)
+<a name="l00192"></a>00192         {
+<a name="l00193"></a>00193         }
+<a name="l00194"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#0e8a5c67d447e4ac5cd07d524d7dc05b">00194</a>         <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#0e8a5c67d447e4ac5cd07d524d7dc05b">update</a>()
+<a name="l00195"></a>00195         {
+<a name="l00196"></a>00196           <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#cc05e997b910ab64ac15a05eba508149">state</a>-&gt;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#27dceaa8753529e4602a960c936edda6" title="pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる">updateRepetitionCounterAfterMove</a>(<a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#1b44aefd9a82e3274a25754cf5f1858b">new_hash</a>);
+<a name="l00197"></a>00197         }
+<a name="l00198"></a>00198       };
+<a name="l00199"></a>00199       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Function, <span class="keyword">class</span> Eval&gt;
+<a name="l00200"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html">00200</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html">UpdateWrapper</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html">Updator</a>
+<a name="l00201"></a>00201       {
+<a name="l00202"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#bf2e3da94ba131d0faf0955f00ce60ed">00202</a>         Function&amp; <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#bf2e3da94ba131d0faf0955f00ce60ed">function</a>;
+<a name="l00203"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#6b6238802ca77efc2ffea1a5ae399b93">00203</a>         Eval&amp; <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#6b6238802ca77efc2ffea1a5ae399b93">eval</a>;
+<a name="l00204"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#8ae0e1447467cd294bf23e8d53ac4904">00204</a>         <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#8ae0e1447467cd294bf23e8d53ac4904">last_move</a>;
+<a name="l00205"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#e714009d839fd06cb725a11b2bd95fdb">00205</a>         <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#e714009d839fd06cb725a11b2bd95fdb">UpdateWrapper</a>(<span class="keyword">const</span> HashKey&amp; h, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分">SearchStateCore</a> *s, Function&amp; f, Eval&amp; e, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> l)
+<a name="l00206"></a>00206           : <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html">Updator</a>(h, s), <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#bf2e3da94ba131d0faf0955f00ce60ed">function</a>(f), <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#6b6238802ca77efc2ffea1a5ae399b93">eval</a>(e), <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#8ae0e1447467cd294bf23e8d53ac4904">last_move</a>(l)
+<a name="l00207"></a>00207         {
+<a name="l00208"></a>00208         }
+<a name="l00209"></a><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#d8c62bcb5949aff689168fb59fbb5b44">00209</a>         <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#d8c62bcb5949aff689168fb59fbb5b44">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a> to)
+<a name="l00210"></a>00210         {
+<a name="l00211"></a>00211           <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#0e8a5c67d447e4ac5cd07d524d7dc05b">update</a>();
+<a name="l00212"></a>00212           <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#6b6238802ca77efc2ffea1a5ae399b93">eval</a>.update(<a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html#cc05e997b910ab64ac15a05eba508149">state</a>-&gt;<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#8ae0e1447467cd294bf23e8d53ac4904">last_move</a>);
+<a name="l00213"></a>00213           <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html#bf2e3da94ba131d0faf0955f00ce60ed">function</a>(to);
+<a name="l00214"></a>00214         }
+<a name="l00215"></a>00215       };
+<a name="l00216"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b55818275eba300d5ef960f251977ea4">00216</a>       <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1Updator.html">Updator</a>;
+<a name="l00220"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#27dceaa8753529e4602a960c936edda6">00220</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#27dceaa8753529e4602a960c936edda6" title="pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる">updateRepetitionCounterAfterMove</a>(<span class="keyword">const</span> HashKey&amp; new_hash)
+<a name="l00221"></a>00221       {
+<a name="l00222"></a>00222         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#a53384da52f5358f08bb0b62956fd0475">push</a>(new_hash, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>);
+<a name="l00223"></a>00223       }
+<a name="l00227"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#147a5ac667d4e1cc10ddb33201a0807d">00227</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#147a5ac667d4e1cc10ddb33201a0807d" title="ApplyMoveの後に行うこと">popAfterApply</a>()
+<a name="l00228"></a>00228       {
+<a name="l00229"></a>00229         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>.<a class="code" href="classosl_1_1search_1_1RecordStack.html#89bb1b185e8645d07e961840f99a25f2">pop</a>();
+<a name="l00230"></a>00230         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#afb7562b96abb86cf2360cd84173aefd8">pop</a>();
+<a name="l00231"></a>00231         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a97b6a037b609bee81a78d63d6da361e6">pop</a>();
+<a name="l00232"></a>00232       }
+<a name="l00233"></a>00233     <span class="keyword">public</span>:
+<a name="l00237"></a>00237       <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Function, <span class="keyword">class</span> Eval&gt;
+<a name="l00238"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#380b36544cc71c4caa3c930f854fc55a">00238</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#380b36544cc71c4caa3c930f854fc55a" title="まともなdoUndo">doUndoMoveOrPass</a>(<span class="keyword">const</span> HashKey&amp; new_hash,
+<a name="l00239"></a>00239                             <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> **move_record, 
+<a name="l00240"></a>00240                             Function&amp; f, Eval&amp; e)
+<a name="l00241"></a>00241       {
+<a name="l00242"></a>00242         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#e3218ab929bbb053012d7344a4c4739d" title="ApplyMoveの前に行うこと">pushBeforeApply</a>(move, move_record);
+<a name="l00243"></a>00243         <a class="code" href="structosl_1_1search_1_1SearchStateCore_1_1UpdateWrapper.html">UpdateWrapper&lt;Function, Eval&gt;</a> wrapper(new_hash, <span class="keyword">this</span>, f, e, move);
+<a name="l00244"></a>00244         ApplyMoveWithPath&lt;P&gt;::doUndoMoveOrPass(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>, 
+<a name="l00245"></a>00245                                                move, wrapper);
+<a name="l00246"></a>00246         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#147a5ac667d4e1cc10ddb33201a0807d" title="ApplyMoveの後に行うこと">popAfterApply</a>();
+<a name="l00247"></a>00247       }
+<a name="l00248"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">00248</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>(<span class="keywordtype">int</span> i=1)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>.<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>(i); }
+<a name="l00249"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">00249</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#780998997ecbaaf45c66130fa79c4fdc">history</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#decac1ac38b82823b59ea39bf951fe97">move_history</a>; }
+<a name="l00250"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d0d8fe643302fc6bb3d873c07f3a2afc">00250</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1RecordStack.html" title="SimpleHashRecord** のstack.">RecordStack</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d0d8fe643302fc6bb3d873c07f3a2afc">recordHistory</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#c8689d16ee383fb39c19478b313ba1a4">record_stack</a>; }
+<a name="l00251"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">00251</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>; }
+<a name="l00252"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">00252</a>       <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>; }
+<a name="l00253"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b9ca00a9f824868224a8d9ca8603e4e8">00253</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b9ca00a9f824868224a8d9ca8603e4e8">checkmateSearcher</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">checkmate_searcher</a>; }
+<a name="l00254"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#fc1a824b0f3f920523d3b60a05ec551a">00254</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1RepetitionCounter.html" title="千日手の検出.">RepetitionCounter</a>&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#fc1a824b0f3f920523d3b60a05ec551a">repetitionCounter</a>()<span class="keyword"> const </span>{ 
+<a name="l00255"></a>00255         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>;
+<a name="l00256"></a>00256       }
+<a name="l00257"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">00257</a>       <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>()<span class="keyword"> const</span>
+<a name="l00258"></a>00258 <span class="keyword">      </span>{
+<a name="l00259"></a>00259         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1a76c58355628df72d32f7d8bab07a7d">repetition_counter</a>.<a class="code" href="classosl_1_1RepetitionCounter.html#ad48be36b89f08246253935e43863a6f0">history</a>().top();
+<a name="l00260"></a>00260       }
+<a name="l00261"></a>00261 
+<a name="l00265"></a>00265       <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Function&gt;
+<a name="l00266"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#cf705c1a390b2b588e2a9718119f543b">00266</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#cf705c1a390b2b588e2a9718119f543b" title="軽量化版 doUndo 千日手情報や, hash を更新しない">doUndoMoveLight</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, Function&amp; f)
+<a name="l00267"></a>00267       {
+<a name="l00268"></a>00268         ApplyMoveWithPath&lt;P&gt;::doUndoMoveOrPass
+<a name="l00269"></a>00269           (static_cast&lt;NumEffectState&amp;&gt;(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8cf3bc9ef72ca9a38a32f5bb37771202">current_path</a>, 
+<a name="l00270"></a>00270            move, f);
+<a name="l00271"></a>00271       }
+<a name="l00272"></a>00272 
+<a name="l00273"></a>00273       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00274"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d6b8ca0a2230acfd4b43d1f8f9638d51">00274</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d6b8ca0a2230acfd4b43d1f8f9638d51">isLosingState</a>(<span class="keywordtype">int</span> node_limit)
+<a name="l00275"></a>00275       {
+<a name="l00276"></a>00276         assert(P == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>().turn());
+<a name="l00277"></a>00277         <span class="keyword">const</span> <span class="keywordtype">bool</span> lose = 
+<a name="l00278"></a>00278           <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">checkmate_searcher</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#fcab49547022b1b235671005409d1212">isLosingState</a>&lt;P&gt;
+<a name="l00279"></a>00279           (node_limit, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00280"></a>00280         <span class="keywordflow">return</span> lose;
+<a name="l00281"></a>00281       }
+<a name="l00282"></a>00282     <span class="keyword">public</span>:
+<a name="l00283"></a>00283       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00284"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#7ce019fabdac05a121d6030dc4704da3">00284</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#7ce019fabdac05a121d6030dc4704da3">isWinningState</a>(<span class="keywordtype">int</span> node_limit, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; checkmate_move, 
+<a name="l00285"></a>00285                           <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a>&amp; age)
+<a name="l00286"></a>00286       {
+<a name="l00287"></a>00287         assert(P == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>().turn());
+<a name="l00288"></a>00288         <span class="keyword">const</span> <span class="keywordtype">bool</span> win = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">checkmate_searcher</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a>&lt;P&gt;
+<a name="l00289"></a>00289           (node_limit, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>(), <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>(), checkmate_move, age,
+<a name="l00290"></a>00290            <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>());
+<a name="l00291"></a>00291         <span class="keywordflow">return</span> win;
+<a name="l00292"></a>00292       }
+<a name="l00294"></a>00294       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00295"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b768174ddaa3a33e97f7b1c15c06c23f">00295</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#b768174ddaa3a33e97f7b1c15c06c23f" title="FixedDepthSearcher を呼ぶ">isWinningStateShort</a>(<span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; checkmate_move)
+<a name="l00296"></a>00296       {
+<a name="l00297"></a>00297         <a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋.">checkmate::FixedDepthSearcher</a> searcher(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>);
+<a name="l00298"></a>00298         <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> pdp=searcher.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="stateがPから詰む局面かを返す.">hasCheckmateMove</a>&lt;P&gt;(depth, checkmate_move);
+<a name="l00299"></a>00299         <span class="keywordflow">return</span> pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>();
+<a name="l00300"></a>00300       }
+<a name="l00304"></a>00304       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00305"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1b3ac94bfae8069080af90ebcb144d0c">00305</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#1b3ac94bfae8069080af90ebcb144d0c" title="P の手番でPの玉に詰めろがかかっているかどうか">isThreatmateState</a>(<span class="keywordtype">int</span> node_limit, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; threatmate_move, 
+<a name="l00306"></a>00306                              <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a>&amp; age)
+<a name="l00307"></a>00307       {
+<a name="l00308"></a>00308         assert(P == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>().turn());
+<a name="l00309"></a>00309         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.changeTurn();
+<a name="l00310"></a>00310         HashKey threatmate_hash = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#667f03e652c9f47b8e48d0ca286d49e3">currentHash</a>();
+<a name="l00311"></a>00311         threatmate_hash.changeTurn();
+<a name="l00312"></a>00312         <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> threatmate_path(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.getTurn());
+<a name="l00313"></a>00313         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> Opponent = PlayerTraits&lt;P&gt;::opponent;
+<a name="l00314"></a>00314         <span class="keyword">const</span> <span class="keywordtype">bool</span> threatmate 
+<a name="l00315"></a>00315           = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#2ac1587aa28e7021b93cc2011cdf7dc4">checkmate_searcher</a>-&gt;template isWinningState&lt;Opponent&gt;
+<a name="l00316"></a>00316           (node_limit, <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>, 
+<a name="l00317"></a>00317            threatmate_hash, threatmate_path, threatmate_move, age);
+<a name="l00318"></a>00318         current_state.changeTurn();
+<a name="l00319"></a>00319         <span class="keywordflow">return</span> threatmate;
+<a name="l00320"></a>00320       }
+<a name="l00321"></a>00321       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00322"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0450eee52248ba9e66db370e7b064728">00322</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0450eee52248ba9e66db370e7b064728">isThreatmateStateShort</a>(<span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; threatmate_move)
+<a name="l00323"></a>00323       {
+<a name="l00324"></a>00324         assert(P == <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14a3bc390f7bfc0db260c083d114ace4">path</a>().turn());
+<a name="l00325"></a>00325         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.changeTurn();
+<a name="l00326"></a>00326 
+<a name="l00327"></a>00327         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> Opponent = PlayerTraits&lt;P&gt;::opponent;
+<a name="l00328"></a>00328 
+<a name="l00329"></a>00329         <a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋.">checkmate::FixedDepthSearcher</a> searcher(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>);
+<a name="l00330"></a>00330         <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> pdp
+<a name="l00331"></a>00331           = searcher.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="stateがPから詰む局面かを返す.">hasCheckmateMove</a>&lt;Opponent&gt;(depth, threatmate_move);
+<a name="l00332"></a>00332 
+<a name="l00333"></a>00333         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d947f0a361550a86ec08fd2c85c3c4c7">current_state</a>.changeTurn();
+<a name="l00334"></a>00334         <span class="keywordflow">return</span> pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>();
+<a name="l00335"></a>00335       }
+<a name="l00336"></a>00336       <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#153c5c1208722b239674dafa56d615a3">abort</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00337"></a>00337 
+<a name="l00338"></a><a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d3a07f4c99d51eca017afcd5a5e661fe">00338</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#d3a07f4c99d51eca017afcd5a5e661fe">tryThreatmate</a>()<span class="keyword"> const </span>
+<a name="l00339"></a>00339 <span class="keyword">      </span>{
+<a name="l00340"></a>00340         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#864106bccd23b3f2cb0eff55bf140c35">lastMove</a>();
+<a name="l00341"></a>00341         <span class="keywordflow">if</span> (! last_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>())
+<a name="l00342"></a>00342           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00343"></a>00343         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king = <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getKingPosition(<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>().getTurn());
+<a name="l00344"></a>00344         <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#14c22ed267f495528a623b5d87c12e2a">curDepth</a>() == 1)
+<a name="l00345"></a>00345           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1FirstMoveThreatmate.html#33c6fabb94bd0c273e41105b7161faa9">FirstMoveThreatmate::isMember</a>(last_move, king);
+<a name="l00346"></a>00346         <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html">Neighboring8Direct::hasEffect</a>
+<a name="l00347"></a>00347           (<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#bddc32637b2877f2033c45642c0a0d07">state</a>(), last_move.<a class="code" href="classosl_1_1Move.html#a06f33c3c016fa5c8d0d5fc5b23f7afcf" title="移動後のPtype, i.e., 成る手だった場合成った後">ptypeO</a>(), last_move.<a class="code" href="classosl_1_1Move.html">to</a>(), king);
+<a name="l00348"></a>00348 
+<a name="l00349"></a>00349       }
+<a name="l00350"></a>00350 
+<a name="l00351"></a>00351     };
+<a name="l00352"></a>00352     
+<a name="l00356"></a><a class="code" href="classosl_1_1search_1_1SearchState.html">00356</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1search_1_1SearchState.html" title="SearchFramework のうち，template parameter を含まない部分.">SearchState</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分">SearchStateCore</a>
+<a name="l00357"></a>00357     {
+<a name="l00358"></a>00358     <span class="keyword">public</span>:
+<a name="l00360"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#d0d9aa61a9b3f01d3ba8f94eb3f5676c">00360</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#d0d9aa61a9b3f01d3ba8f94eb3f5676c" title="再探索や，指手生成でより確率の高い手があったときに無視する範囲">ReSearchLimitMargin</a> = 80;
+<a name="l00361"></a>00361     <span class="keyword">protected</span>:
+<a name="l00362"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">00362</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a>;
+<a name="l00363"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">00363</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a>;
+<a name="l00364"></a>00364     <span class="keyword">public</span>:
+<a name="l00365"></a>00365       <a class="code" href="classosl_1_1search_1_1SearchState.html#9633c443c5cb6ec3007ef39a640ec59d">SearchState</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s, <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; checker);
+<a name="l00366"></a>00366       <span class="keyword">virtual</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#de098337c5d6072fb4da6c07777accc4">~SearchState</a>();
+<a name="l00367"></a>00367 
+<a name="l00368"></a>00368       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#a3c45da4cb21c6c21b7fae183a842170" title="state のコピーを行う.">setState</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; s);
+<a name="l00369"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#2939544e760ea5fcaf88ec8c49442789">00369</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#2939544e760ea5fcaf88ec8c49442789">setKillerMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move)
+<a name="l00370"></a>00370       {
+<a name="l00371"></a>00371         <span class="keywordflow">if</span> (best_move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00372"></a>00372           <span class="keywordflow">return</span>;
+<a name="l00373"></a>00373         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#08b8ca1b3f93d37d381a65a76c5d2da1">shared</a>-&gt;history_table.setMove(<a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>(), best_move);
+<a name="l00374"></a>00374         <a class="code" href="classosl_1_1search_1_1SearchStateCore.html#5c4a3abb0aaa12299c547a83b193b875">SearchStateCore::setKillerMove</a>(best_move);
+<a name="l00375"></a>00375       }
+<a name="l00376"></a>00376       
+<a name="l00377"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">00377</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#d85d72e803d7d50b8fac24955854997d">curLimit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a>; }
+<a name="l00378"></a>00378 
+<a name="l00379"></a>00379       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#57bb48f8cadebdfcab929071cba57635">abort</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00380"></a>00380 
+<a name="l00381"></a>00381     <span class="keyword">protected</span>:
+<a name="l00385"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#2192e888c0ff6ab57720ef3df20521b3">00385</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#2192e888c0ff6ab57720ef3df20521b3" title="root で limitを閾値に探索を始めることを設定">setRoot</a>(<span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>)
+<a name="l00386"></a>00386       {
+<a name="l00387"></a>00387         <a class="code" href="classosl_1_1search_1_1SearchState.html#3349ead266bbae580fc905f595447c92">root_limit</a> = limit;
+<a name="l00388"></a>00388         <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a> = limit;
+<a name="l00389"></a>00389       }
+<a name="l00390"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#7e3388697b558225f55bdb7ef7531d17">00390</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#7e3388697b558225f55bdb7ef7531d17">addLimit</a>(<span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>) { <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a> += limit; assert(<a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a> &gt;= 0); }
+<a name="l00391"></a><a class="code" href="classosl_1_1search_1_1SearchState.html#4d570dd6dfd18de8a620bace679a9fd4">00391</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#4d570dd6dfd18de8a620bace679a9fd4">subLimit</a>(<span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>) { <a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a> -= limit; assert(<a class="code" href="classosl_1_1search_1_1SearchState.html#ad2c8c0b1ee9a763352ef01341b05007">cur_limit</a> &gt;= 0); }
+<a name="l00392"></a>00392 
+<a name="l00396"></a>00396       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#0de7227acf021dc50ea4afc4b8bb3760" title="王手の捨て駒の連続を2ループまで数える">countSacrificeCheck2</a>(<span class="keywordtype">int</span> history_max) <span class="keyword">const</span>;
+<a name="l00398"></a>00398       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SearchState.html#a45fdb5cd013111eca1e004a00fa3b2f" title="debug 用途">checkPointSearchAllMoves</a>();
+<a name="l00399"></a>00399     };
+<a name="l00400"></a>00400   } <span class="comment">// namespace search</span>
+<a name="l00401"></a>00401 } <span class="comment">// namespace osl</span>
+<a name="l00402"></a>00402 
+<a name="l00403"></a>00403 <span class="preprocessor">#endif </span><span class="comment">/* SEARCHSTATE_H */</span>
+<a name="l00404"></a>00404 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00405"></a>00405 <span class="comment">// ;;; mode:c++</span>
+<a name="l00406"></a>00406 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00407"></a>00407 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

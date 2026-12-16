@@ -1,0 +1,667 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::ntesuki::OracleProverLight</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1ntesuki.html">ntesuki</a>::<a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html">OracleProverLight</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::ntesuki::OracleProverLight</h1><!-- doxytag: class="osl::ntesuki::OracleProverLight" --><code>#include &lt;<a class="el" href="ntesuki_2oracleProverLight_8h-source.html">oracleProverLight.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::ntesuki::OracleProverLightのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1ntesuki_1_1OracleProverLight__coll__graph.gif" border="0" usemap="#osl_1_1ntesuki_1_1OracleProverLight__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1ntesuki_1_1OracleProverLight__coll__map">
+<area shape="rect" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord." alt="" coords="39,56,220,83"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="63,107,196,133"><area shape="rect" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class." alt="" coords="5,157,253,184"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1ntesuki_1_1OracleProverLight-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">NtesukiTable</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#ece3d527f1304b2511b0d3cdc339354c">table_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef NumEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#0c75b0faad112c6e59518ae5d77f3603">gen_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#8c6ecb7dd744f8ca22f2a0cd981a3b32">OracleProverLight</a> (<a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a> &amp;s, <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">gen_t</a> *g, <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> p, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">table_t</a> &amp;t, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">isscheme</a>=NtesukiRecord::no_is)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#6bac2ffffdbb32ae5e1c220b4d0f7d8d">startFromAttack</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_orig, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e5b43480463ee61218a429720354c661">startFromDefense</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_orig, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#62c99998d5048a116a2c104d3d313d6a">attack</a> (const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_orig, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#9726d452713d9a54eb81fdb00c958fd3">defense</a> (const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_orig, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#a10628c5b0ccc6b5e71c1a2ba04c3c92">startFromAttack</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_orig, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#31e39f239126ae34698c48a2365b6463">startFromDefense</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_orig, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;osl::Player Attacker&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#2cb43aa2337886f61e93899c15f8ca17">attack</a> (<a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; Attacker &gt; oracle)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;osl::Player Attacker&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#a1068a374b0c16cc467bf5014c4c340a">defense</a> (<a class="el" href="structosl_1_1checkmate_1_1ProofOracleDefense.html">ProofOracleDefense</a>&lt; Attacker &gt; oracle)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#a776b1b5a707be65c6e511db4e433cf8">attack</a> (const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle, const unsigned int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#6d46f158bd69e08fb57ff70a04de75a0">defense</a> (const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle, const unsigned int pass_left)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#d03315200da99076fd25589b41940b5d">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">gen_t</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#30a5affbe8cd82e19fc25b4098a46df0">mg</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e0e76feb7b2322b0e3b458733fab5515">path</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">table_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#59f774ede5d0a1d3eb87f6d1c720a6b4">table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">isscheme</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#19512506d024d1eb303df50cfd32c3af">fixed_search_depth</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00016">16</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="ece3d527f1304b2511b0d3cdc339354c"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::table_t" ref="ece3d527f1304b2511b0d3cdc339354c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">NtesukiTable</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">osl::ntesuki::OracleProverLight::table_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00019">19</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="214228588806be5b1e06963b99ef2d72"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::state_t" ref="214228588806be5b1e06963b99ef2d72" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef NumEffectState <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">osl::ntesuki::OracleProverLight::state_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00020">20</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0c75b0faad112c6e59518ae5d77f3603"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::gen_t" ref="0c75b0faad112c6e59518ae5d77f3603" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a> <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">osl::ntesuki::OracleProverLight::gen_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="8c6ecb7dd744f8ca22f2a0cd981a3b32"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::OracleProverLight" ref="8c6ecb7dd744f8ca22f2a0cd981a3b32" args="(state_t &amp;s, gen_t *g, PathEncoding p, table_t &amp;t, NtesukiRecord::ISScheme isscheme=NtesukiRecord::no_is)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::ntesuki::OracleProverLight::OracleProverLight           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">gen_t</a> *&nbsp;</td>
+          <td class="paramname"> <em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">table_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a>&nbsp;</td>
+          <td class="paramname"> <em>isscheme</em> = <code>NtesukiRecord::no_is</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00034">34</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="6bac2ffffdbb32ae5e1c220b4d0f7d8d"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::startFromAttack" ref="6bac2ffffdbb32ae5e1c220b4d0f7d8d" args="(NtesukiRecord *record, const NtesukiRecord *record_orig, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template bool osl::ntesuki::OracleProverLight::startFromAttack&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00494">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackProof()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e5b43480463ee61218a429720354c661"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::startFromDefense" ref="e5b43480463ee61218a429720354c661" args="(NtesukiRecord *record, const NtesukiRecord *record_orig, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template bool osl::ntesuki::OracleProverLight::startFromDefense&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00573">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseProof()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a776b1b5a707be65c6e511db4e433cf8"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::attack" ref="a776b1b5a707be65c6e511db4e433cf8" args="(const NtesukiRecord *oracle, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::OracleProverLight::attack           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="6d46f158bd69e08fb57ff70a04de75a0"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::defense" ref="6d46f158bd69e08fb57ff70a04de75a0" args="(const NtesukiRecord *oracle, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::OracleProverLight::defense           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="62c99998d5048a116a2c104d3d313d6a"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::attack" ref="62c99998d5048a116a2c104d3d313d6a" args="(const NtesukiRecord *record_orig, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::OracleProverLight::attack           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProverLight_8tcc-source.html">oracleProverLight.tcc</a> の <a class="el" href="oracleProverLight_8tcc-source.html#l00109">109</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="checkmate_2oracleProverLight_8h-source.html#l00024">osl::checkmate::OracleProverLight&lt; Attacker &gt;::fixed_searcher</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00081">osl::checkmate::FixedDepthSearcher::hasCheckmateMove()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00070">osl::ntesuki::NtesukiMove::isCheck()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00144">osl::ntesuki::NtesukiMove::isImmediateCheckmate()</a>, <a class="el" href="direction_8cc-source.html#l00004">osl::isValid()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="checkmate_2oracleProverLight_8h-source.html#l00023">osl::checkmate::OracleProverLight&lt; Attacker &gt;::state</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9726d452713d9a54eb81fdb00c958fd3"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::defense" ref="9726d452713d9a54eb81fdb00c958fd3" args="(const NtesukiRecord *record_orig, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::OracleProverLight::defense           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProverLight_8tcc-source.html">oracleProverLight.tcc</a> の <a class="el" href="oracleProverLight_8tcc-source.html#l00192">192</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00070">osl::ntesuki::NtesukiMove::isCheck()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00209">osl::ntesuki::NtesukiMove::isNormal()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00211">osl::ntesuki::NtesukiMove::isPass()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="checkmate_2oracleProverLight_8h-source.html#l00023">osl::checkmate::OracleProverLight&lt; Attacker &gt;::state</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a10628c5b0ccc6b5e71c1a2ba04c3c92"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::startFromAttack" ref="a10628c5b0ccc6b5e71c1a2ba04c3c92" args="(NtesukiRecord *record, const NtesukiRecord *record_orig, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::OracleProverLight::startFromAttack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProverLight_8tcc-source.html">oracleProverLight.tcc</a> の <a class="el" href="oracleProverLight_8tcc-source.html#l00265">265</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01075">osl::ntesuki::NtesukiRecord::getPDPieces()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00121">osl::ntesuki::NtesukiRecord::getPieceStand()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00144">osl::ntesuki::NtesukiMove::isImmediateCheckmate()</a>, <a class="el" href="pieceStand_8h-source.html#l00141">osl::PieceStand::isSuperiorOrEqualTo()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00205">osl::ntesuki::NtesukiMove::isValid()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="31e39f239126ae34698c48a2365b6463"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::startFromDefense" ref="31e39f239126ae34698c48a2365b6463" args="(NtesukiRecord *record, const NtesukiRecord *record_orig, const unsigned int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::OracleProverLight::startFromDefense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProverLight_8tcc-source.html">oracleProverLight.tcc</a> の <a class="el" href="oracleProverLight_8tcc-source.html#l00302">302</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01075">osl::ntesuki::NtesukiRecord::getPDPieces()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00121">osl::ntesuki::NtesukiRecord::getPieceStand()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="pieceStand_8h-source.html#l00141">osl::PieceStand::isSuperiorOrEqualTo()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2cb43aa2337886f61e93899c15f8ca17"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::attack" ref="2cb43aa2337886f61e93899c15f8ca17" args="(ProofOracleAttack&lt; Attacker &gt; oracle)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player Attacker&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> osl::ntesuki::OracleProverLight::attack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; Attacker &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmate_2oracleProverLight_8cc-source.html">checkmate/oracleProverLight.cc</a> の <a class="el" href="checkmate_2oracleProverLight_8cc-source.html#l00091">91</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oracleAdjust_8h-source.html#l00014">osl::checkmate::OracleAdjust::attack()</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="proofOracle_8h-source.html#l00099">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::expandOracle()</a>, <a class="el" href="checkMove_8h-source.html#l00100">osl::checkmate::CheckMove::flags</a>, <a class="el" href="checkHashRecord_8h-source.html#l00243">osl::checkmate::CheckHashRecord::getBestMove()</a>, <a class="el" href="proofOracle_8h-source.html#l00023">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::guide</a>, <a class="el" href="checkMove_8h-source.html#l00034">osl::checkmate::MoveFlags::ImmediateCheckmate</a>, <a class="el" href="proofDisproof_8h-source.html#l00090">osl::checkmate::ProofDisproof::isPawnDropFoul()</a>, <a class="el" href="checkMove_8h-source.html#l00052">osl::checkmate::MoveFlags::isSet()</a>, <a class="el" href="proofOracle_8h-source.html#l00095">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="proofOracle_8h-source.html#l00039">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="proofOracle_8h-source.html#l00033">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::oracle()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="checkmate_2oracleProverLight_8cc-source.html#l00024">osl::checkmate::OracleProverLightDefense&lt; Attacker &gt;::result</a>, と <a class="el" href="proofDisproof_8h-source.html#l00078">osl::checkmate::ProofDisproof::Unknown()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a1068a374b0c16cc467bf5014c4c340a"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::defense" ref="a1068a374b0c16cc467bf5014c4c340a" args="(ProofOracleDefense&lt; Attacker &gt; oracle)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player Attacker&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> osl::ntesuki::OracleProverLight::defense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleDefense.html">ProofOracleDefense</a>&lt; Attacker &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmate_2oracleProverLight_8cc-source.html">checkmate/oracleProverLight.cc</a> の <a class="el" href="checkmate_2oracleProverLight_8cc-source.html#l00130">130</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="proofOracle_8h-source.html#l00058">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::expandOracle()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofOracle_8h-source.html#l00039">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="proofOracle_8h-source.html#l00095">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="proofDisproof_8h-source.html#l00074">osl::checkmate::ProofDisproof::NoCheckmate()</a>, <a class="el" href="proofDisproof_8h-source.html#l00072">osl::checkmate::ProofDisproof::NoEscape()</a>, <a class="el" href="checkmate_2oracleProverLight_8cc-source.html#l00039">osl::checkmate::OracleProverLightAttack&lt; Attacker &gt;::result</a>, と <a class="el" href="proofDisproof_8h-source.html#l00078">osl::checkmate::ProofDisproof::Unknown()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="d03315200da99076fd25589b41940b5d"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::state" ref="d03315200da99076fd25589b41940b5d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a>&amp; <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#d03315200da99076fd25589b41940b5d">osl::ntesuki::OracleProverLight::state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00023">23</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="30a5affbe8cd82e19fc25b4098a46df0"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::mg" ref="30a5affbe8cd82e19fc25b4098a46df0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">gen_t</a>* <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#30a5affbe8cd82e19fc25b4098a46df0">osl::ntesuki::OracleProverLight::mg</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e0e76feb7b2322b0e3b458733fab5515"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::path" ref="e0e76feb7b2322b0e3b458733fab5515" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e0e76feb7b2322b0e3b458733fab5515">osl::ntesuki::OracleProverLight::path</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00025">25</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="59f774ede5d0a1d3eb87f6d1c720a6b4"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::table" ref="59f774ede5d0a1d3eb87f6d1c720a6b4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">table_t</a>&amp; <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#59f774ede5d0a1d3eb87f6d1c720a6b4">osl::ntesuki::OracleProverLight::table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c23616ce3da5bdc2f4413b5494780c1a"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::isscheme" ref="c23616ce3da5bdc2f4413b5494780c1a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">osl::ntesuki::OracleProverLight::isscheme</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="19512506d024d1eb303df50cfd32c3af"></a><!-- doxytag: member="osl::ntesuki::OracleProverLight::fixed_search_depth" ref="19512506d024d1eb303df50cfd32c3af" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1ntesuki_1_1OracleProverLight.html#19512506d024d1eb303df50cfd32c3af">osl::ntesuki::OracleProverLight::fixed_search_depth</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a> の <a class="el" href="ntesuki_2oracleProverLight_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="ntesuki_2oracleProverLight_8h-source.html">ntesuki/oracleProverLight.h</a><li><a class="el" href="oracleProverLight_8tcc-source.html">oracleProverLight.tcc</a><li><a class="el" href="checkmate_2oracleProverLight_8cc-source.html">checkmate/oracleProverLight.cc</a><li><a class="el" href="ntesuki_2oracleProverLight_8cc-source.html">ntesuki/oracleProverLight.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

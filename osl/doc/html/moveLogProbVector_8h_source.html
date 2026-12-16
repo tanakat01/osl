@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>moveLogProbVector.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>moveLogProbVector.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="moveLogProbVector_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef OSL_MOVE_LOG_PROB_VECTOR_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define OSL_MOVE_LOG_PROB_VECTOR_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include &quot;<a class="code" href="moveLogProb_8h.html">osl/moveLogProb.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="container_8h.html">osl/container.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="keyword">namespace </span>osl
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009   <span class="keyword">namespace </span>container
+<a name="l00010"></a>00010   {
+<a name="l00011"></a><a class="code" href="namespaceosl_1_1container.html#a6a1bf47b76078deafe4cb994fe2c0d89">00011</a>   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1FixedCapacityVector.html">FixedCapacityVector&lt;MoveLogProb,Move::MaxUniqMoves&gt;</a> <a class="code" href="classosl_1_1FixedCapacityVector.html">MoveLogProbVectorBase</a>;
+<a name="l00012"></a>00012 
+<a name="l00013"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">00013</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1FixedCapacityVector.html">MoveLogProbVectorBase</a>
+<a name="l00014"></a>00014   {
+<a name="l00015"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a2769668eea7e612b040df68ef6cfe48e">00015</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1FixedCapacityVector.html">MoveLogProbVectorBase</a> <a class="code" href="classosl_1_1FixedCapacityVector.html">base_t</a>;
+<a name="l00016"></a>00016   <span class="keyword">public</span>:
+<a name="l00017"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#afce090cdcaa784bdb1fdd0cd538d7604">00017</a>     <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#afce090cdcaa784bdb1fdd0cd538d7604">MoveLogProbVector</a>() {}
+<a name="l00018"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#ad5d4ab725f544f08616ef90d242534bc">00018</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#afce090cdcaa784bdb1fdd0cd538d7604">MoveLogProbVector</a>(<span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1FixedCapacityVector.html#af34df9aa510e666cfb300cae8186ecee">size</a>) : <a class="code" href="classosl_1_1FixedCapacityVector.html">MoveLogProbVectorBase</a>(size)
+<a name="l00019"></a>00019     {
+<a name="l00020"></a>00020     }
+<a name="l00021"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a66b829147a7376db2588582fc1f59a14">00021</a>     <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#afce090cdcaa784bdb1fdd0cd538d7604">MoveLogProbVector</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; src) : <a class="code" href="classosl_1_1FixedCapacityVector.html">MoveLogProbVectorBase</a>(src)
+<a name="l00022"></a>00022     {
+<a name="l00023"></a>00023     }
+<a name="l00024"></a>00024     <span class="keyword">template</span> &lt;<span class="keyword">class</span> RangeIterator&gt;
+<a name="l00025"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a5438c3f04a62c24720b68818ad0a2714">00025</a>     <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#afce090cdcaa784bdb1fdd0cd538d7604">MoveLogProbVector</a>(<span class="keyword">const</span> RangeIterator&amp; first, <span class="keyword">const</span> RangeIterator&amp; last)
+<a name="l00026"></a>00026       : <a class="code" href="classosl_1_1FixedCapacityVector.html">MoveLogProbVectorBase</a>(first, last)
+<a name="l00027"></a>00027     {
+<a name="l00028"></a>00028     }
+<a name="l00029"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">00029</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">push_back</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move,<span class="keywordtype">int</span> prob) {
+<a name="l00030"></a>00030       <a class="code" href="classosl_1_1FixedCapacityVector.html#a54ee70980116c32a8256124e9bf60356">base_t::push_back</a>(<a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>(move,prob));
+<a name="l00031"></a>00031     }
+<a name="l00032"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a1e73e6d07fe3744a74396ff27820feb8">00032</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a1e73e6d07fe3744a74396ff27820feb8">push_back</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&amp; move) {
+<a name="l00033"></a>00033       <a class="code" href="classosl_1_1FixedCapacityVector.html#a54ee70980116c32a8256124e9bf60356">base_t::push_back</a>(move);
+<a name="l00034"></a>00034     }
+<a name="l00035"></a>00035     <span class="keyword">template</span> &lt;<span class="keyword">class</span> RangeIterator&gt;
+<a name="l00036"></a><a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#ae78d720fb3a6ef22640caec2d8c83f9f">00036</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">push_back</a>(<span class="keyword">const</span> RangeIterator&amp; first, <span class="keyword">const</span> RangeIterator&amp; last)
+<a name="l00037"></a>00037     {
+<a name="l00038"></a>00038       <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">MoveLogProbVectorBase::push_back</a>(first, last);
+<a name="l00039"></a>00039     }
+<a name="l00041"></a>00041     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#ac14a4ee467e2c34177b8ac65ba44db31" title="確率が高い順にsort">sortByProbability</a>();
+<a name="l00043"></a>00043     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a68663bdb6260eed73c62afa8968efccd" title="確率が低い順にsort">sortByProbabilityReverse</a>();
+<a name="l00044"></a>00044     <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>* <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#a2967dfa7c1a31a05c33580595132e750">find</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00045"></a>00045   };
+<a name="l00046"></a>00046   std::ostream&amp; <a class="code" href="namespaceosl_1_1container.html#aefa871c382fe80a81aa93876d13f5fa5">operator&lt;&lt;</a>(std::ostream&amp; os,MoveLogProbVector <span class="keyword">const</span>&amp; mv);
+<a name="l00047"></a>00047   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1container.html#a8650d12d32e528cb87052b4b50006a5f">operator==</a>(<span class="keyword">const</span> MoveLogProbVector&amp; l, <span class="keyword">const</span> MoveLogProbVector&amp; r);
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049   } <span class="comment">// namespace container</span>
+<a name="l00050"></a>00050   <span class="keyword">using</span> container::MoveLogProbVector;
+<a name="l00051"></a>00051 } <span class="comment">// namespace osl</span>
+<a name="l00052"></a>00052 <span class="preprocessor">#endif // OSL_MOVE_LOG_PROB_VECTOR_H</span>
+<a name="l00053"></a>00053 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00054"></a>00054 <span class="comment">// ;;; mode:c++</span>
+<a name="l00055"></a>00055 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00056"></a>00056 <span class="comment">// ;;; coding:utf-8</span>
+<a name="l00057"></a>00057 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

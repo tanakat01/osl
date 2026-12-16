@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解説/TestCase | OpenShogiLib</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../../"><img src="../../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../../Install/">インストール</a> <a href="../../ReferenceManual/">リファレンス</a> <a href="../../../archive/">旧 Wiki</a> <a href="../../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><h1>解説/TestCase</h1><div class="wiki"><p><a href="../" class="link_page_passage" data-mtime="2008-02-02T10:06:00+00:00">osl/解説</a></p>
+<h2 id="content_1_0">テストケースの書き方<a class="anchor_super" id="h3038cfc" href="./#h3038cfc" title="h3038cfc" style="user-select:none;">†</a></h2>
+<p>OSLの開発はテストを書きながら行う。テストをきちんと書くことには、以下のようなメリットがある:</p>
+<ul class="list1 list-indent1"><li>デバッグの時間が減る (瑣末なミスはコンピュータが発見してくれるため)</li>
+<li>他人が理解しやすいコードになる (関数の呼び出し方や振舞が明示されているため)</li>
+<li>やんごとなき事情で途中で中断することになってしまっても、自分が何をしていたか思いだしやすい (コードを少しずつ書くから)</li>
+<li>リファクタリング(大改造)をする場合の労力が減る (今までと挙動が同じかどうかを自動で確認できるため)</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">手順<a class="anchor_super" id="y56845d0" href="./#y56845d0" title="y56845d0" style="user-select:none;">†</a></h3>
+<ol class="list1 list-indent1"><li>何か関数(メソッド)を<del>作ったら</del>作る前に、テストを書く</li>
+<li>最初は空の関数を作って、テストに失敗することを確認する (テストが動いていないだけのことを確認するため)</li>
+<li>テストに通るように関数を作る</li>
+<li>機能を<del>増やしたら</del>増やす前にテストを増やす</li>
+<li>定期的にテストする</li></ol>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">実例<a class="anchor_super" id="z95e0183" href="./#z95e0183" title="z95e0183" style="user-select:none;">†</a></h3>
+<p>「空成り」を判定する</p>
+<pre> bool isKaranari(Move); </pre>
+<p>という関数を作りたくなったとする。空成りとは将棋用語で</p>
+<ul class="list1 list-indent1"><li>駒を取らず</li>
+<li>成る
+指手のことである。</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_3">まずテストファイルを作る<a class="anchor_super" id="d83e9781" href="./#d83e9781" title="d83e9781" style="user-select:none;">†</a></h4>
+<p>osl/test/test-template.t.cc をコピーして karanari.t.cc を作る</p>
+<pre>cd osl/test
+cp test-template.t.cc karanari.t.cc</pre>
+<p>template を karanari に置換する。</p>
+<pre>ESC % Template RET Karanari</pre>
+<ul class="list1 list-indent1"><li>クラス名は通常大文字で始める。</li>
+<li>ファイル名はクラス名の先頭を小文字にしたものにする。</li>
+<li>テスト用のファイル名は Test.cc または .t.cc で終わらせる。簡潔なので後者を推奨</li>
+<li>忘れずに cvs add する</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_4">テストを書く<a class="anchor_super" id="o2f29d27" href="./#o2f29d27" title="o2f29d27" style="user-select:none;">†</a></h4>
+<p>まずは駒を取るかどうかに注目したテストを書いてみる。
+簡単なテストから始めるのがミソ。いきなり全ての場合を尽くしたテストを書くのは大抵は無謀。</p>
+<pre>void testKaranari() {
+  const Move m2823RY = newMove(newMove(newPosition(2,8),newPosition(2,3),PROOK,PTYPE_EMPTY,true,BLACK);
+  // 23飛車成 (駒をとらない)
+  CPPUNIT_ASSERT(isKaranari(m2823RY));
+}
+void testNotKaranari() {
+  const Move m2823RY_PAWN = newMove(newMove(newPosition(2,8),newPosition(2,3),PROOK,PAWN,true,BLACK);
+  // 23飛車成 (歩を取る)
+  CPPUNIT_ASSERT(! isKaranari(m2823RY_PAWN));
+}</pre>
+<p>以上の二つのメソッドをpublic:以下の部分に挿入する。</p>
+<ul class="list1 list-indent1"><li>CPPUNIT_ASSERT は引数が真であることをテストするためのマクロ</li></ul>
+<p>また、クラスの先頭の部分に、メソッド名を記述する。</p>
+<pre> CPPUNIT_TEST_SUITE(TemplateTest);
+ CPPUNIT_TEST(testKaranari);
+ CPPUNIT_TEST(testNotKaranari);
+ CPPUNIT_TEST_SUITE_END();</pre>
+<p>ここに書かないと、テストは実行されないので注意。</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_5">コンパイルする<a class="anchor_super" id="n4010821" href="./#n4010821" title="n4010821" style="user-select:none;">†</a></h4>
+<pre>make karanari.t</pre>
+<p>この時点では、isKaranari() 関数ができていないので、当然コンパイルエラーになるはずである。</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_6">ダミー関数を書いてコンパイルを通す<a class="anchor_super" id="o339f9bd" href="./#o339f9bd" title="o339f9bd" style="user-select:none;">†</a></h4>
+<p>いよいよ関数を書き始めるがまだ本物を作らない。
+まずは必ず真を返す関数を作る。
+karanari.h に</p>
+<pre>/** 空成りを判定する */
+inline bool isKaranari(Move) { /* fake version */ return true; }</pre>
+<p>と定義して、</p>
+<pre>make karanari.t</pre>
+<p>とする。今度はめでたくコンパイルが通るはずである。</p>
+<ul class="list1 list-indent1"><li>/** */  で関数に関するコメントを書く (Doxygenが抽出する)</li>
+<li>未完成(嘘実装)の間は fake version というコメントを目印にいれておく</li></ul>
+<p>続いてテストを通すことに目を向ける。
+testKaranari()はパスするが、testNotKaranari() は失敗する。
+実は失敗しないと問題である。なぜならテストが間違っていたことになるから。
+初めから正しい関数を書かなかった理由はテストをテストするためでもある。</p>
+<p>続いて、これを改良してゆく。</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_7">関数の改良<a class="anchor_super" id="p5572d42" href="./#p5572d42" title="p5572d42" style="user-select:none;">†</a></h4>
+<p>空成りの条件の一部の「駒を取らない」部分を書いてみる。</p>
+<pre>inline bool isKaranari(Move m) { /* fake version */ return getCapturePtype(m) != PTYPE_EMPTY; }</pre>
+<p>今度はめでたくテストが通る。</p>
+<p>しかし、まだ「成る」部分の判定が入っていないため、テストは通ったものの完成したわけではない。そこで...</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_8">テストの改良<a class="anchor_super" id="o12be83c" href="./#o12be83c" title="o12be83c" style="user-select:none;">†</a></h4>
+<p>「駒を取るが成らない」指手に付いてのテストを testNotKaranari() に追加する。</p>
+<pre>   const Move m2823HI_PAWN = newMove(newMove(newPosition(2,8),newPosition(2,3),ROOK,PAWN,false,BLACK);
+  // 23飛車不成 (歩を取る)
+  CPPUNIT_ASSERT(! isKaranari(m2823HI_PAWN));</pre>
+<p>コンパイルしてテストに失敗することを確認する。
+失敗したということは「テストが正しく書けた」ということである。</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_9">関数の改良<a class="anchor_super" id="od4ff298" href="./#od4ff298" title="od4ff298" style="user-select:none;">†</a></h4>
+<pre> 「成る」部分の条件を追加する。
+ inline bool isKaranari(Move m) { 
+   return (getCapturePtype(m) != PTYPE_EMPTY) 
+        &amp;&amp; getPromoteMask(m); 
+ }</pre>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_10">テスト<a class="anchor_super" id="s16cee50" href="./#s16cee50" title="s16cee50" style="user-select:none;">†</a></h4>
+<p>新しく書いたテストをパスできることを確認する。このように</p>
+<ol class="list1 list-indent1"><li>新たに機能を書く前にテストを作る</li>
+<li>テストを実行して、テストに失敗することでテスト自体が正しく書けていることを確認する</li>
+<li>テストに対応する機能を書く</li>
+<li>テストを実行して、機能が正しく書けたかどうかを確認する
+というステップを繰り返す。</li></ol>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_11">テストの自動化<a class="anchor_super" id="cc698539" href="./#cc698539" title="cc698539" style="user-select:none;">†</a></h4>
+<p>Makefile に登録することで testAll を実行した時に、このテストも実行されるようにする。</p>
+<pre>BOARD_OBJS = ... karanari.t.o</pre>
+<p>登録する場所は4種類あるが、この場合は BOARD_OBJS の末尾に追加しておく。</p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h2 id="content_1_12">参考文献<a class="anchor_super" id="c630fe1c" href="./#c630fe1c" title="c630fe1c" style="user-select:none;">†</a></h2>
+<ul class="list1 list-indent1"><li>テスティング <a href="http://www.objectclub.jp/technicaldoc/testing/" rel="nofollow">http://www.objectclub.jp/technicaldoc/testing/</a></li>
+<li>エクストリームプログラミング <a href="http://www.objectclub.jp/community/XP-jp/xp_relate/xp-intro" rel="nofollow">http://www.objectclub.jp/community/XP-jp/xp_relate/xp-intro</a></li>
+<li>(小道具を参考にしたい) <a href="http://www.mamezou.com/tec/Tips/xpExperienceOnSqueak/xpExperience.html" rel="nofollow">http://www.mamezou.com/tec/Tips/xpExperienceOnSqueak/xpExperience.html</a></li></ul>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2008-02-02">2008-02-02</time></div></footer>
+</body></html>

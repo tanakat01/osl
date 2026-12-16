@@ -1,0 +1,311 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス OpeningBookConverter</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス OpeningBookConverter</h1><!-- doxytag: class="OpeningBookConverter" --><code>#include &lt;<a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classOpeningBookConverter-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#43d3d430303cb134383d411567e95901">OpeningBookConverter</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#8d1965419b4b084fe2e83a38bfcae6cd">~OpeningBookConverter</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#554dd75bcc35affe6a5aaaa74adcd53f">write</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">writeInNewFormat</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#5616d5e8c120d27c0d32f6f56d397ab9">writeInNewEditFormat</a> (const char *filename)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#991e447fb3d2308bc052f2ce16a5814d">readInt</a> (std::ifstream &amp;ifs)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#1e8fd25eef843041b123980a7380fd85">writeInt</a> (std::ofstream &amp;ofs, int n)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#af34a6be154a29120823ee50b5e7f2ce">writeInNewFormat</a> (std::ofstream &amp;ofs)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">osl::vector&lt; <a class="el" href="classOBState.html">OBState</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">osl::vector<br>
+&lt; <a class="el" href="classosl_1_1record_1_1opening_1_1OBMove.html">osl::record::opening::OBMove</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a> の <a class="el" href="openingBookConverter_8h-source.html#l00023">23</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="43d3d430303cb134383d411567e95901"></a><!-- doxytag: member="OpeningBookConverter::OpeningBookConverter" ref="43d3d430303cb134383d411567e95901" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OpeningBookConverter::OpeningBookConverter           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8cc-source.html">openingBookConverter.cc</a> の <a class="el" href="openingBookConverter_8cc-source.html#l00010">10</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00072">osl::Move::makeDirect()</a>, <a class="el" href="openingBookConverter_8h-source.html#l00026">moves</a>, <a class="el" href="record_8cc-source.html#l00171">osl::record::readInt()</a>, と <a class="el" href="openingBookConverter_8h-source.html#l00025">states</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8d1965419b4b084fe2e83a38bfcae6cd"></a><!-- doxytag: member="OpeningBookConverter::~OpeningBookConverter" ref="8d1965419b4b084fe2e83a38bfcae6cd" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OpeningBookConverter::~OpeningBookConverter           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a> の <a class="el" href="openingBookConverter_8h-source.html#l00029">29</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="554dd75bcc35affe6a5aaaa74adcd53f"></a><!-- doxytag: member="OpeningBookConverter::write" ref="554dd75bcc35affe6a5aaaa74adcd53f" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OpeningBookConverter::write           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8cc-source.html">openingBookConverter.cc</a> の <a class="el" href="openingBookConverter_8cc-source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBookConverter_8h-source.html#l00026">moves</a>, <a class="el" href="openingBookConverter_8h-source.html#l00025">states</a>, と <a class="el" href="record_8cc-source.html#l00183">osl::record::writeInt()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d361ed2b1ef489f80cde0a894bb1358c"></a><!-- doxytag: member="OpeningBookConverter::writeInNewFormat" ref="d361ed2b1ef489f80cde0a894bb1358c" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OpeningBookConverter::writeInNewFormat           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8cc-source.html">openingBookConverter.cc</a> の <a class="el" href="openingBookConverter_8cc-source.html#l00105">105</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBookConverter_8cc-source.html#l00112">writeInNewEditFormat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5616d5e8c120d27c0d32f6f56d397ab9"></a><!-- doxytag: member="OpeningBookConverter::writeInNewEditFormat" ref="5616d5e8c120d27c0d32f6f56d397ab9" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OpeningBookConverter::writeInNewEditFormat           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8cc-source.html">openingBookConverter.cc</a> の <a class="el" href="openingBookConverter_8cc-source.html#l00112">112</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h-source.html#l00077">osl::record::opening::OBMove::getMove()</a>, <a class="el" href="openingBookConverter_8h-source.html#l00018">OBState::getNOBMove()</a>, <a class="el" href="openingBookConverter_8h-source.html#l00017">OBState::getOBMoveIndex()</a>, <a class="el" href="openingBook_8h-source.html#l00078">osl::record::opening::OBMove::getStateIndex()</a>, <a class="el" href="handicap_8h-source.html#l00005">osl::HIRATE</a>, <a class="el" href="openingBookConverter_8h-source.html#l00026">moves</a>, <a class="el" href="openingBookConverter_8h-source.html#l00025">states</a>, と <a class="el" href="openingBookConverter_8cc-source.html#l00105">writeInNewFormat()</a>.</p>
+
+<p>参照元 <a class="el" href="convert_8cc-source.html#l00003">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="991e447fb3d2308bc052f2ce16a5814d"></a><!-- doxytag: member="OpeningBookConverter::readInt" ref="991e447fb3d2308bc052f2ce16a5814d" args="(std::ifstream &amp;ifs)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OpeningBookConverter::readInt           </td>
+          <td>(</td>
+          <td class="paramtype">std::ifstream &amp;&nbsp;</td>
+          <td class="paramname"> <em>ifs</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="1e8fd25eef843041b123980a7380fd85"></a><!-- doxytag: member="OpeningBookConverter::writeInt" ref="1e8fd25eef843041b123980a7380fd85" args="(std::ofstream &amp;ofs, int n)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OpeningBookConverter::writeInt           </td>
+          <td>(</td>
+          <td class="paramtype">std::ofstream &amp;&nbsp;</td>
+          <td class="paramname"> <em>ofs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>n</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="af34a6be154a29120823ee50b5e7f2ce"></a><!-- doxytag: member="OpeningBookConverter::writeInNewFormat" ref="af34a6be154a29120823ee50b5e7f2ce" args="(std::ofstream &amp;ofs)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OpeningBookConverter::writeInNewFormat           </td>
+          <td>(</td>
+          <td class="paramtype">std::ofstream &amp;&nbsp;</td>
+          <td class="paramname"> <em>ofs</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8cc-source.html">openingBookConverter.cc</a> の <a class="el" href="openingBookConverter_8cc-source.html#l00055">55</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="openingBookConverter_8h-source.html#l00019">OBState::getBlackWinCount()</a>, <a class="el" href="openingBook_8h-source.html#l00077">osl::record::opening::OBMove::getMove()</a>, <a class="el" href="openingBook_8h-source.html#l00078">osl::record::opening::OBMove::getStateIndex()</a>, <a class="el" href="openingBookConverter_8h-source.html#l00020">OBState::getWhiteWinCount()</a>, <a class="el" href="openingBookConverter_8h-source.html#l00026">moves</a>, <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>, <a class="el" href="openingBookConverter_8h-source.html#l00025">states</a>, と <a class="el" href="record_8cc-source.html#l00183">osl::record::writeInt()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="3b0f8803bd1c956c181100fff9d79cbf"></a><!-- doxytag: member="OpeningBookConverter::states" ref="3b0f8803bd1c956c181100fff9d79cbf" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::vector&lt;<a class="el" href="classOBState.html">OBState</a>&gt; <a class="el" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">OpeningBookConverter::states</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a> の <a class="el" href="openingBookConverter_8h-source.html#l00025">25</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBookConverter_8cc-source.html#l00010">OpeningBookConverter()</a>, <a class="el" href="openingBookConverter_8cc-source.html#l00034">write()</a>, <a class="el" href="openingBookConverter_8cc-source.html#l00112">writeInNewEditFormat()</a>, と <a class="el" href="openingBookConverter_8cc-source.html#l00055">writeInNewFormat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0a4f3498d8b3bf95517b305beba3d8a4"></a><!-- doxytag: member="OpeningBookConverter::moves" ref="0a4f3498d8b3bf95517b305beba3d8a4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::vector&lt;<a class="el" href="classosl_1_1record_1_1opening_1_1OBMove.html">osl::record::opening::OBMove</a>&gt; <a class="el" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">OpeningBookConverter::moves</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a> の <a class="el" href="openingBookConverter_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBookConverter_8cc-source.html#l00010">OpeningBookConverter()</a>, <a class="el" href="openingBookConverter_8cc-source.html#l00034">write()</a>, <a class="el" href="openingBookConverter_8cc-source.html#l00112">writeInNewEditFormat()</a>, と <a class="el" href="openingBookConverter_8cc-source.html#l00055">writeInNewFormat()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a><li><a class="el" href="openingBookConverter_8cc-source.html">openingBookConverter.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

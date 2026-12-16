@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>alphaBetaPlayer.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>alphaBetaPlayer.cc</h1><a href="alphaBetaPlayer_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* alphaBetaPlayer.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="alphaBetaPlayer_8h.html">osl/game_playing/alphaBetaPlayer.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="searchPlayer_8tcc.html">osl/game_playing/searchPlayer.tcc</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="alphaBeta2_8h.html">osl/search/alphaBeta2.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleHashTable_8h.html">osl/search/simpleHashTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="progressEval_8h.html">osl/eval/progressEval.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="pieceEval_8h.html">osl/eval/pieceEval.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="standardMoveGenerator_8h.html">osl/category/standardMoveGenerator.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#20ce9abb74df62a2cd3e31c5f1dbe3cb">osl::game_playing::</a>
+<a name="l00013"></a><a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#20ce9abb74df62a2cd3e31c5f1dbe3cb">00013</a> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#20ce9abb74df62a2cd3e31c5f1dbe3cb">AlphaBeta2Player::AlphaBeta2Player</a>()
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015 }
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#a608dd0d42fc8d5643491872a7d12d96">osl::game_playing::</a>
+<a name="l00018"></a><a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#a608dd0d42fc8d5643491872a7d12d96">00018</a> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#a608dd0d42fc8d5643491872a7d12d96">AlphaBeta2Player::~AlphaBeta2Player</a>()
+<a name="l00019"></a>00019 {
+<a name="l00020"></a>00020 }
+<a name="l00021"></a>00021 
+<a name="l00022"></a>00022 <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">osl::game_playing::ComputerPlayer</a>* <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#d349f85d3c17038d509310f3e5fc8010" title="new したものを返す">osl::game_playing::</a>
+<a name="l00023"></a><a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#d349f85d3c17038d509310f3e5fc8010">00023</a> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#d349f85d3c17038d509310f3e5fc8010" title="new したものを返す">AlphaBeta2Player::clone</a>()<span class="keyword"> const </span>
+<a name="l00024"></a>00024 <span class="keyword"></span>{
+<a name="l00025"></a>00025   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#aff0c709763a10ed652ca58f610ecbaa">cloneIt</a>(*<span class="keyword">this</span>);
+<a name="l00026"></a>00026 }
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#5e3c0f08820697cccdb80cd8f0cc1994">osl::game_playing::</a>
+<a name="l00029"></a><a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#5e3c0f08820697cccdb80cd8f0cc1994">00029</a> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#5e3c0f08820697cccdb80cd8f0cc1994">AlphaBeta2Player::searchWithSecondsForThisMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; gs, <span class="keywordtype">int</span> seconds)
+<a name="l00030"></a>00030 {
+<a name="l00031"></a>00031   <span class="keyword">const</span> <span class="keywordtype">int</span> consumed = <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(gs, pawnValueOfTurn&lt;AlphaBeta2&gt;(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getTurn()));
+<a name="l00032"></a>00032   <span class="keywordflow">if</span> (seconds &gt; 0)
+<a name="l00033"></a>00033     seconds = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(1, seconds-consumed);
+<a name="l00034"></a>00034   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>.reset();
+<a name="l00035"></a>00035   <span class="keywordflow">try</span> 
+<a name="l00036"></a>00036   {
+<a name="l00037"></a>00037     <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>.reset(<span class="keyword">new</span> AlphaBeta2(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>(), *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>, <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>.get(),
+<a name="l00038"></a>00038                                   *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>));
+<a name="l00039"></a>00039   }
+<a name="l00040"></a>00040   <span class="keywordflow">catch</span> (std::bad_alloc&amp;)
+<a name="l00041"></a>00041   {
+<a name="l00042"></a>00042     std::cerr &lt;&lt; <span class="stringliteral">"panic. allocation of AlphaBeta2 failed\n"</span>;
+<a name="l00043"></a>00043   }
+<a name="l00044"></a>00044   <span class="keywordflow">return</span> SearchPlayer::search&lt;AlphaBeta2&gt;(gs, seconds);
+<a name="l00045"></a>00045 }
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#2783cec3d1ddf28d7acf6b81a5de121f">osl::game_playing::</a>
+<a name="l00048"></a><a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#2783cec3d1ddf28d7acf6b81a5de121f">00048</a> <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#2783cec3d1ddf28d7acf6b81a5de121f">AlphaBeta2Player::isReasonableMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; gs,
+<a name="l00049"></a>00049                                    <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pawn_sacrifice)
+<a name="l00050"></a>00050 {
+<a name="l00051"></a>00051   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(gs, pawnValueOfTurn&lt;AlphaBeta2&gt;(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getTurn()));
+<a name="l00052"></a>00052   AlphaBeta2 <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>(), *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>, <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>.get(),
+<a name="l00053"></a>00053                       *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>);  
+<a name="l00054"></a>00054   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#77eb80677c50333094c64c1be5254ddd">SearchPlayer::isReasonableMoveBySearch</a>(<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>, move, pawn_sacrifice);
+<a name="l00055"></a>00055 }
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00058"></a>00058 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; mode:c++</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00061"></a>00061 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

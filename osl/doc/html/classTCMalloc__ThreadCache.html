@@ -1,0 +1,1349 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス TCMalloc_ThreadCache</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス TCMalloc_ThreadCache</h1><!-- doxytag: class="TCMalloc_ThreadCache" --><div class="dynheader">
+TCMalloc_ThreadCacheのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classTCMalloc__ThreadCache__coll__graph.gif" border="0" usemap="#TCMalloc__ThreadCache__coll__map" alt="Collaboration graph"></center>
+<map name="TCMalloc__ThreadCache__coll__map">
+<area shape="rect" href="classTCMalloc__ThreadCache__FreeList.html" title="TCMalloc_ThreadCache_FreeList" alt="" coords="5,119,229,145"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classTCMalloc__ThreadCache-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#39e909a8060b59baabe94ed279ca090d">Init</a> (pthread_t tid)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#33d5e601368030ba4b77d5807a75ad21">Cleanup</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#6df3bf0e599524b1f39e502bc03c8c9c">freelist_length</a> (size_t cl) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#d5b4d7a79f096127b9e9159ac363d274">Size</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#3312d15b01894c7e0b4849f85e3bc54e">Allocate</a> (size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#90e0818d74f0786295e15b3942642c9b">Deallocate</a> (void *ptr, size_t size_class)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#02d1ceff1010da7a4d98145237f8f949">FetchFromCentralCache</a> (size_t cl)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#67bf48507032666b99b76f625de5ea5f">ReleaseToCentralCache</a> (size_t cl, int N)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#eb940009d384d6c11117843e62fdba9e">Scavenge</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#815fef208928a6b98ddad7d578f7ecb4">Print</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#295c7fa31a88238ceecd5354b06b59ae">SampleAllocation</a> (size_t k)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#9c82f2b47d728dd0c0331886fdf9142c">PickNextSample</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#39e909a8060b59baabe94ed279ca090d">Init</a> (pthread_t tid)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#33d5e601368030ba4b77d5807a75ad21">Cleanup</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#6df3bf0e599524b1f39e502bc03c8c9c">freelist_length</a> (size_t cl) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#d5b4d7a79f096127b9e9159ac363d274">Size</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#f81459b3bc8fd87c705d741cc5d8d13e">Allocate</a> (size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#90e0818d74f0786295e15b3942642c9b">Deallocate</a> (void *ptr, size_t size_class)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#02d1ceff1010da7a4d98145237f8f949">FetchFromCentralCache</a> (size_t cl)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#67bf48507032666b99b76f625de5ea5f">ReleaseToCentralCache</a> (size_t cl, int N)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#eb940009d384d6c11117843e62fdba9e">Scavenge</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#815fef208928a6b98ddad7d578f7ecb4">Print</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#295c7fa31a88238ceecd5354b06b59ae">SampleAllocation</a> (size_t k)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#e4647e26b4aa2fb513d60b57dffcd8a9">PickNextSample</a> (size_t k)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#b60a8e039a098ca907557c216447f3ae">InitModule</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#2b355d197db6afe3ea71b9269d213ae8">InitTSD</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#b7bec1d5785bee6f1fc1703f0d16204d">GetCache</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#a175d235cb2eb97593467627e6862a5c">GetCacheIfPresent</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#0fb768e2fe5de98bd1757882e42d2116">CreateCacheIfNecessary</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#ddc2707be064aefbdf1b935006a6b54c">DeleteCache</a> (void *ptr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#3c14f9225efad816882768d8e115030f">RecomputeThreadCacheSize</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#6e2f2efa88a736bd4b14064086f07157">InitModule</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#d1694fb72a0215fcab2f155495d063de">InitTSD</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#3fd81b8ad0e41e998fd3046b450d41b5">GetThreadHeap</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#1172d82f71517cfbdab3ac79bf884431">GetCache</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#19bf3aaf42e93ddb1c8fb3f97a8251e1">GetCacheIfPresent</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#408fa2bc25fee5fac3716b5a56ee2e3e">CreateCacheIfNecessary</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#6703b00ce5d6623f0dc1b6bd8d3a3dc4">DeleteCache</a> (<a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *heap)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#17da5ae7bea7f8876a54794e10bd051e">BecomeIdle</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#439178e044e325e49c79977954b544f6">RecomputeThreadCacheSize</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#ec9815ecb40b9c555280305eeb4b5fcb">next_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#a57f8f303648cad8b77b41aee2399543">prev_</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <br>
+<a class="el" href="classTCMalloc__ThreadCache__FreeList.html">TCMalloc_ThreadCache_FreeList</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#45dab326f43706306932c0562de163ba">FreeList</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <br>
+<a class="el" href="classTCMalloc__ThreadCache__FreeList.html">TCMalloc_ThreadCache_FreeList</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#45dab326f43706306932c0562de163ba">FreeList</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#8d80abfde2b1b53305a5ae2c008583e4">NewHeap</a> (pthread_t tid)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#236c5de6bcf685740bcb26ad67152a1e">DestroyThreadCache</a> (void *ptr)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#e756dcd3c482f20a3e753d3cf4f63608">size_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">pthread_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#f70b391dd37ae6b3d39e29f6f8f0e032">tid_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#0b9fd64b98371195a53e30df6efb9ada">in_setspecific_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classTCMalloc__ThreadCache__FreeList.html">FreeList</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#bb04e53f78eda43cb15523934d68b8c1">list_</a> [<a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#c7f2aea18e38bdc11fcbd47e19f2f88e">kNumClasses</a>]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">uint32_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#e2e71066102d212b4cc057ff94ddfa79">rnd_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTCMalloc__ThreadCache.html#a2a35e47e13be3af5656dc033881483e">bytes_until_sample_</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01094">1094</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="45dab326f43706306932c0562de163ba"></a><!-- doxytag: member="TCMalloc_ThreadCache::FreeList" ref="45dab326f43706306932c0562de163ba" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classTCMalloc__ThreadCache__FreeList.html">TCMalloc_ThreadCache_FreeList</a> <a class="el" href="classTCMalloc__ThreadCache__FreeList.html">TCMalloc_ThreadCache::FreeList</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01096">1096</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="45dab326f43706306932c0562de163ba"></a><!-- doxytag: member="TCMalloc_ThreadCache::FreeList" ref="45dab326f43706306932c0562de163ba" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classTCMalloc__ThreadCache__FreeList.html">TCMalloc_ThreadCache_FreeList</a> <a class="el" href="classTCMalloc__ThreadCache__FreeList.html">TCMalloc_ThreadCache::FreeList</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l01415">1415</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="39e909a8060b59baabe94ed279ca090d"></a><!-- doxytag: member="TCMalloc_ThreadCache::Init" ref="39e909a8060b59baabe94ed279ca090d" args="(pthread_t tid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Init           </td>
+          <td>(</td>
+          <td class="paramtype">pthread_t&nbsp;</td>
+          <td class="paramname"> <em>tid</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">1568</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01100">in_setspecific_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01045">TCMalloc_ThreadCache_FreeList::Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00111">kNumClasses</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01109">next_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01692">PickNextSample()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01110">prev_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01104">rnd_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01098">size_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01099">tid_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">CreateCacheIfNecessary()</a>, と <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02085">NewHeap()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="33d5e601368030ba4b77d5807a75ad21"></a><!-- doxytag: member="TCMalloc_ThreadCache::Cleanup" ref="33d5e601368030ba4b77d5807a75ad21" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Cleanup           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01585">1585</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00111">kNumClasses</a>, <a class="el" href="ratingstat_8cc-source.html#l00082">length</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01627">ReleaseToCentralCache()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6df3bf0e599524b1f39e502bc03c8c9c"></a><!-- doxytag: member="TCMalloc_ThreadCache::freelist_length" ref="6df3bf0e599524b1f39e502bc03c8c9c" args="(size_t cl) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TCMalloc_ThreadCache::freelist_length           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>cl</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01116">1116</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d5b4d7a79f096127b9e9159ac363d274"></a><!-- doxytag: member="TCMalloc_ThreadCache::Size" ref="d5b4d7a79f096127b9e9159ac363d274" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t TCMalloc_ThreadCache::Size           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01119">1119</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3312d15b01894c7e0b4849f85e3bc54e"></a><!-- doxytag: member="TCMalloc_ThreadCache::Allocate" ref="3312d15b01894c7e0b4849f85e3bc54e" args="(size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * TCMalloc_ThreadCache::Allocate           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01594">1594</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00078">ASSERT</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00307">ByteSizeForClass()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01057">TCMalloc_ThreadCache_FreeList::empty()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01618">FetchFromCentralCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00108">kMaxSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01070">TCMalloc_ThreadCache_FreeList::Pop()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01098">size_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00299">SizeClass()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02154">do_malloc()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02222">do_memalign()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="90e0818d74f0786295e15b3942642c9b"></a><!-- doxytag: member="TCMalloc_ThreadCache::Deallocate" ref="90e0818d74f0786295e15b3942642c9b" args="(void *ptr, size_t size_class)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Deallocate           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size_class</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01606">1606</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00307">ByteSizeForClass()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00137">kMaxFreeListLength</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01052">TCMalloc_ThreadCache_FreeList::length()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00130">num_objects_to_move</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01292">per_thread_cache_size</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01065">TCMalloc_ThreadCache_FreeList::Push()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01627">ReleaseToCentralCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01648">Scavenge()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01098">size_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02181">do_free()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="02d1ceff1010da7a4d98145237f8f949"></a><!-- doxytag: member="TCMalloc_ThreadCache::FetchFromCentralCache" ref="02d1ceff1010da7a4d98145237f8f949" args="(size_t cl)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::FetchFromCentralCache           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>cl</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01618">1618</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00307">ByteSizeForClass()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00130">num_objects_to_move</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01077">TCMalloc_ThreadCache_FreeList::PushRange()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01448">TCMalloc_Central_FreeList::RemoveRange()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01098">size_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01594">Allocate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="67bf48507032666b99b76f625de5ea5f"></a><!-- doxytag: member="TCMalloc_ThreadCache::ReleaseToCentralCache" ref="67bf48507032666b99b76f625de5ea5f" args="(size_t cl, int N)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::ReleaseToCentralCache           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>cl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>N</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01627">1627</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00078">ASSERT</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00307">ByteSizeForClass()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01433">TCMalloc_Central_FreeList::InsertRange()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01052">TCMalloc_ThreadCache_FreeList::length()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00130">num_objects_to_move</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01082">TCMalloc_ThreadCache_FreeList::PopRange()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01098">size_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01585">Cleanup()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01606">Deallocate()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01648">Scavenge()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eb940009d384d6c11117843e62fdba9e"></a><!-- doxytag: member="TCMalloc_ThreadCache::Scavenge" ref="eb940009d384d6c11117843e62fdba9e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Scavenge           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01648">1648</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01063">TCMalloc_ThreadCache_FreeList::clear_lowwatermark()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00111">kNumClasses</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01062">TCMalloc_ThreadCache_FreeList::lowwatermark()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01627">ReleaseToCentralCache()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01606">Deallocate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="815fef208928a6b98ddad7d578f7ecb4"></a><!-- doxytag: member="TCMalloc_ThreadCache::Print" ref="815fef208928a6b98ddad7d578f7ecb4" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Print           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01836">1836</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00307">ByteSizeForClass()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00111">kNumClasses</a>, <a class="el" href="ratingstat_8cc-source.html#l00082">length</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">list_</a>, <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00063">MESSAGE</a>, と <a class="el" href="lib_2third__party_2tcmalloc-0_88_2config_8h-source.html#l00143">PRIuS</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="295c7fa31a88238ceecd5354b06b59ae"></a><!-- doxytag: member="TCMalloc_ThreadCache::SampleAllocation" ref="295c7fa31a88238ceecd5354b06b59ae" args="(size_t k)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TCMalloc_ThreadCache::SampleAllocation           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>k</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01558">1558</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01105">bytes_until_sample_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01692">PickNextSample()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02154">do_malloc()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9c82f2b47d728dd0c0331886fdf9142c"></a><!-- doxytag: member="TCMalloc_ThreadCache::PickNextSample" ref="9c82f2b47d728dd0c0331886fdf9142c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::PickNextSample           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01692">1692</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01105">bytes_until_sample_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00151">primes_list</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01104">rnd_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00168">sample_period</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01558">SampleAllocation()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b60a8e039a098ca907557c216447f3ae"></a><!-- doxytag: member="TCMalloc_ThreadCache::InitModule" ref="b60a8e039a098ca907557c216447f3ae" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::InitModule           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01718">1718</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00579">DLL_Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01298">TCMalloc_Central_FreeList::Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00336">InitSizeClasses()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00111">kNumClasses</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01263">pageheap_memory</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01264">phinited</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00648">sampled_objects</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00647">stacktrace_allocator</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02222">do_memalign()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01672">GetCache()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2b355d197db6afe3ea71b9269d213ae8"></a><!-- doxytag: member="TCMalloc_ThreadCache::InitTSD" ref="2b355d197db6afe3ea71b9269d213ae8" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::InitTSD           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01742">1742</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00078">ASSERT</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01276">heap_key</a>, <a class="el" href="tcmalloc-0_88_2maybe__threads_8cc-source.html#l00055">perftools_pthread_key_create()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01275">tsd_inited</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02305">TCMallocGuard::TCMallocGuard()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b7bec1d5785bee6f1fc1703f0d16204d"></a><!-- doxytag: member="TCMalloc_ThreadCache::GetCache" ref="b7bec1d5785bee6f1fc1703f0d16204d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * TCMalloc_ThreadCache::GetCache           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01672">1672</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">CreateCacheIfNecessary()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01276">heap_key</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01718">InitModule()</a>, <a class="el" href="tcmalloc-0_88_2maybe__threads_8cc-source.html#l00066">perftools_pthread_getspecific()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01275">tsd_inited</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02154">do_malloc()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02222">do_memalign()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a175d235cb2eb97593467627e6862a5c"></a><!-- doxytag: member="TCMalloc_ThreadCache::GetCacheIfPresent" ref="a175d235cb2eb97593467627e6862a5c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * TCMalloc_ThreadCache::GetCacheIfPresent           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01686">1686</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01276">heap_key</a>, <a class="el" href="tcmalloc-0_88_2maybe__threads_8cc-source.html#l00066">perftools_pthread_getspecific()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01275">tsd_inited</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02181">do_free()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0fb768e2fe5de98bd1757882e42d2116"></a><!-- doxytag: member="TCMalloc_ThreadCache::CreateCacheIfNecessary" ref="0fb768e2fe5de98bd1757882e42d2116" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * TCMalloc_ThreadCache::CreateCacheIfNecessary           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">1758</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01276">heap_key</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01100">in_setspecific_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01109">next_</a>, <a class="el" href="tcmalloc-0_88_2maybe__threads_8cc-source.html#l00074">perftools_pthread_setspecific()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01110">prev_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01824">RecomputeThreadCacheSize()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01283">thread_heap_count</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01275">tsd_inited</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01672">GetCache()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ddc2707be064aefbdf1b935006a6b54c"></a><!-- doxytag: member="TCMalloc_ThreadCache::DeleteCache" ref="ddc2707be064aefbdf1b935006a6b54c" args="(void *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::DeleteCache           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">1807</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01585">Cleanup()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">PageHeapAllocator&lt; T &gt;::Delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01109">next_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01110">prev_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01824">RecomputeThreadCacheSize()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01283">thread_heap_count</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02187">BecomeIdle()</a>, <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02210">DestroyThreadCache()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01742">InitTSD()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c14f9225efad816882768d8e115030f"></a><!-- doxytag: member="TCMalloc_ThreadCache::RecomputeThreadCacheSize" ref="3c14f9225efad816882768d8e115030f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::RecomputeThreadCacheSize           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01824">1824</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00141">kMaxThreadCacheSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00140">kMinThreadCacheSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01286">overall_thread_cache_size</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01292">per_thread_cache_size</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01283">thread_heap_count</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">CreateCacheIfNecessary()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>, <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02085">NewHeap()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02106">TCMallocImplementation::SetNumericProperty()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8d80abfde2b1b53305a5ae2c008583e4"></a><!-- doxytag: member="TCMalloc_ThreadCache::NewHeap" ref="8d80abfde2b1b53305a5ae2c008583e4" args="(pthread_t tid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * TCMalloc_ThreadCache::NewHeap           </td>
+          <td>(</td>
+          <td class="paramtype">pthread_t&nbsp;</td>
+          <td class="paramname"> <em>tid</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02085">2085</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01109">next_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01110">prev_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01824">RecomputeThreadCacheSize()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="236c5de6bcf685740bcb26ad67152a1e"></a><!-- doxytag: member="TCMalloc_ThreadCache::DestroyThreadCache" ref="236c5de6bcf685740bcb26ad67152a1e" args="(void *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::DestroyThreadCache           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02210">2210</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="39e909a8060b59baabe94ed279ca090d"></a><!-- doxytag: member="TCMalloc_ThreadCache::Init" ref="39e909a8060b59baabe94ed279ca090d" args="(pthread_t tid)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Init           </td>
+          <td>(</td>
+          <td class="paramtype">pthread_t&nbsp;</td>
+          <td class="paramname"> <em>tid</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="33d5e601368030ba4b77d5807a75ad21"></a><!-- doxytag: member="TCMalloc_ThreadCache::Cleanup" ref="33d5e601368030ba4b77d5807a75ad21" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Cleanup           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="6df3bf0e599524b1f39e502bc03c8c9c"></a><!-- doxytag: member="TCMalloc_ThreadCache::freelist_length" ref="6df3bf0e599524b1f39e502bc03c8c9c" args="(size_t cl) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TCMalloc_ThreadCache::freelist_length           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>cl</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l01440">1440</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d5b4d7a79f096127b9e9159ac363d274"></a><!-- doxytag: member="TCMalloc_ThreadCache::Size" ref="d5b4d7a79f096127b9e9159ac363d274" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t TCMalloc_ThreadCache::Size           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l01443">1443</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f81459b3bc8fd87c705d741cc5d8d13e"></a><!-- doxytag: member="TCMalloc_ThreadCache::Allocate" ref="f81459b3bc8fd87c705d741cc5d8d13e" args="(size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* TCMalloc_ThreadCache::Allocate           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="90e0818d74f0786295e15b3942642c9b"></a><!-- doxytag: member="TCMalloc_ThreadCache::Deallocate" ref="90e0818d74f0786295e15b3942642c9b" args="(void *ptr, size_t size_class)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Deallocate           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size_class</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="02d1ceff1010da7a4d98145237f8f949"></a><!-- doxytag: member="TCMalloc_ThreadCache::FetchFromCentralCache" ref="02d1ceff1010da7a4d98145237f8f949" args="(size_t cl)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::FetchFromCentralCache           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>cl</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="67bf48507032666b99b76f625de5ea5f"></a><!-- doxytag: member="TCMalloc_ThreadCache::ReleaseToCentralCache" ref="67bf48507032666b99b76f625de5ea5f" args="(size_t cl, int N)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::ReleaseToCentralCache           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>cl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>N</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="eb940009d384d6c11117843e62fdba9e"></a><!-- doxytag: member="TCMalloc_ThreadCache::Scavenge" ref="eb940009d384d6c11117843e62fdba9e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Scavenge           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="815fef208928a6b98ddad7d578f7ecb4"></a><!-- doxytag: member="TCMalloc_ThreadCache::Print" ref="815fef208928a6b98ddad7d578f7ecb4" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::Print           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="295c7fa31a88238ceecd5354b06b59ae"></a><!-- doxytag: member="TCMalloc_ThreadCache::SampleAllocation" ref="295c7fa31a88238ceecd5354b06b59ae" args="(size_t k)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TCMalloc_ThreadCache::SampleAllocation           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>k</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4647e26b4aa2fb513d60b57dffcd8a9"></a><!-- doxytag: member="TCMalloc_ThreadCache::PickNextSample" ref="e4647e26b4aa2fb513d60b57dffcd8a9" args="(size_t k)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::PickNextSample           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>k</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02015">2015</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01105">bytes_until_sample_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01104">rnd_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00170">sample_period_lock</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6e2f2efa88a736bd4b14064086f07157"></a><!-- doxytag: member="TCMalloc_ThreadCache::InitModule" ref="6e2f2efa88a736bd4b14064086f07157" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void TCMalloc_ThreadCache::InitModule           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="d1694fb72a0215fcab2f155495d063de"></a><!-- doxytag: member="TCMalloc_ThreadCache::InitTSD" ref="d1694fb72a0215fcab2f155495d063de" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void TCMalloc_ThreadCache::InitTSD           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="3fd81b8ad0e41e998fd3046b450d41b5"></a><!-- doxytag: member="TCMalloc_ThreadCache::GetThreadHeap" ref="3fd81b8ad0e41e998fd3046b450d41b5" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * TCMalloc_ThreadCache::GetThreadHeap           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02098">2098</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2maybe__threads_8cc-source.html#l00066">perftools_pthread_getspecific()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02187">BecomeIdle()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1172d82f71517cfbdab3ac79bf884431"></a><!-- doxytag: member="TCMalloc_ThreadCache::GetCache" ref="1172d82f71517cfbdab3ac79bf884431" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a>* TCMalloc_ThreadCache::GetCache           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="19bf3aaf42e93ddb1c8fb3f97a8251e1"></a><!-- doxytag: member="TCMalloc_ThreadCache::GetCacheIfPresent" ref="19bf3aaf42e93ddb1c8fb3f97a8251e1" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a>* TCMalloc_ThreadCache::GetCacheIfPresent           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="408fa2bc25fee5fac3716b5a56ee2e3e"></a><!-- doxytag: member="TCMalloc_ThreadCache::CreateCacheIfNecessary" ref="408fa2bc25fee5fac3716b5a56ee2e3e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a>* TCMalloc_ThreadCache::CreateCacheIfNecessary           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="6703b00ce5d6623f0dc1b6bd8d3a3dc4"></a><!-- doxytag: member="TCMalloc_ThreadCache::DeleteCache" ref="6703b00ce5d6623f0dc1b6bd8d3a3dc4" args="(TCMalloc_ThreadCache *heap)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::DeleteCache           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> *&nbsp;</td>
+          <td class="paramname"> <em>heap</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02222">2222</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01585">Cleanup()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">PageHeapAllocator&lt; T &gt;::Delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01109">next_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01262">pageheap_lock</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01110">prev_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01824">RecomputeThreadCacheSize()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="17da5ae7bea7f8876a54794e10bd051e"></a><!-- doxytag: member="TCMalloc_ThreadCache::BecomeIdle" ref="17da5ae7bea7f8876a54794e10bd051e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TCMalloc_ThreadCache::BecomeIdle           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02187">2187</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>, <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02098">GetThreadHeap()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01100">in_setspecific_</a>, と <a class="el" href="tcmalloc-0_88_2maybe__threads_8cc-source.html#l00074">perftools_pthread_setspecific()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02537">TCMallocImplementation::MarkThreadIdle()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="439178e044e325e49c79977954b544f6"></a><!-- doxytag: member="TCMalloc_ThreadCache::RecomputeThreadCacheSize" ref="439178e044e325e49c79977954b544f6" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void TCMalloc_ThreadCache::RecomputeThreadCacheSize           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="e756dcd3c482f20a3e753d3cf4f63608"></a><!-- doxytag: member="TCMalloc_ThreadCache::size_" ref="e756dcd3c482f20a3e753d3cf4f63608" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classTCMalloc__ThreadCache.html#e756dcd3c482f20a3e753d3cf4f63608">TCMalloc_ThreadCache::size_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01098">1098</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01594">Allocate()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01606">Deallocate()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01618">FetchFromCentralCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01627">ReleaseToCentralCache()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f70b391dd37ae6b3d39e29f6f8f0e032"></a><!-- doxytag: member="TCMalloc_ThreadCache::tid_" ref="f70b391dd37ae6b3d39e29f6f8f0e032" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_t <a class="el" href="classTCMalloc__ThreadCache.html#f70b391dd37ae6b3d39e29f6f8f0e032">TCMalloc_ThreadCache::tid_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01099">1099</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0b9fd64b98371195a53e30df6efb9ada"></a><!-- doxytag: member="TCMalloc_ThreadCache::in_setspecific_" ref="0b9fd64b98371195a53e30df6efb9ada" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classTCMalloc__ThreadCache.html#0b9fd64b98371195a53e30df6efb9ada">TCMalloc_ThreadCache::in_setspecific_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01100">1100</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02187">BecomeIdle()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">CreateCacheIfNecessary()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bb04e53f78eda43cb15523934d68b8c1"></a><!-- doxytag: member="TCMalloc_ThreadCache::list_" ref="bb04e53f78eda43cb15523934d68b8c1" args="[kNumClasses]" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache__FreeList.html">FreeList</a> <a class="el" href="classTCMalloc__ThreadCache.html#bb04e53f78eda43cb15523934d68b8c1">TCMalloc_ThreadCache::list_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01101">1101</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01594">Allocate()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01585">Cleanup()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01606">Deallocate()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01618">FetchFromCentralCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01836">Print()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01627">ReleaseToCentralCache()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01648">Scavenge()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e2e71066102d212b4cc057ff94ddfa79"></a><!-- doxytag: member="TCMalloc_ThreadCache::rnd_" ref="e2e71066102d212b4cc057ff94ddfa79" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t <a class="el" href="classTCMalloc__ThreadCache.html#e2e71066102d212b4cc057ff94ddfa79">TCMalloc_ThreadCache::rnd_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01104">1104</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01692">PickNextSample()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a2a35e47e13be3af5656dc033881483e"></a><!-- doxytag: member="TCMalloc_ThreadCache::bytes_until_sample_" ref="a2a35e47e13be3af5656dc033881483e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classTCMalloc__ThreadCache.html#a2a35e47e13be3af5656dc033881483e">TCMalloc_ThreadCache::bytes_until_sample_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01105">1105</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01692">PickNextSample()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01558">SampleAllocation()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ec9815ecb40b9c555280305eeb4b5fcb"></a><!-- doxytag: member="TCMalloc_ThreadCache::next_" ref="ec9815ecb40b9c555280305eeb4b5fcb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * <a class="el" href="classTCMalloc__ThreadCache.html#ec9815ecb40b9c555280305eeb4b5fcb">TCMalloc_ThreadCache::next_</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01109">1109</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">CreateCacheIfNecessary()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, と <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02085">NewHeap()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a57f8f303648cad8b77b41aee2399543"></a><!-- doxytag: member="TCMalloc_ThreadCache::prev_" ref="a57f8f303648cad8b77b41aee2399543" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classTCMalloc__ThreadCache.html">TCMalloc_ThreadCache</a> * <a class="el" href="classTCMalloc__ThreadCache.html#a57f8f303648cad8b77b41aee2399543">TCMalloc_ThreadCache::prev_</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01110">1110</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">CreateCacheIfNecessary()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">DeleteCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01568">Init()</a>, と <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02085">NewHeap()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a><li><a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

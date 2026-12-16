@@ -1,0 +1,1371 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::search::SimpleHashRecord</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::search::SimpleHashRecord</h1><!-- doxytag: class="osl::search::SimpleHashRecord" --><!-- doxytag: inherits="osl::search::SimpleHashRecordBase" --><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">SimpleHashTable</a> の中に記録するエントリ  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::SimpleHashRecordに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SimpleHashRecord__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1SimpleHashRecord__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1SimpleHashRecord__inherit__map">
+<area shape="rect" href="structosl_1_1search_1_1SimpleHashRecordBase.html" title="SimpleHashRecord のデータのうちlock, public なデータ以外" alt="" coords="5,7,256,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::SimpleHashRecordのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SimpleHashRecord__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1SimpleHashRecord__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1SimpleHashRecord__coll__map">
+<area shape="rect" href="structosl_1_1search_1_1SearchMove.html" title="osl::search::SearchMove" alt="" coords="2000,107,2176,133"><area shape="rect" href="structosl_1_1search_1_1SimpleHashRecordBase.html" title="SimpleHashRecord のデータのうちlock, public なデータ以外" alt="" coords="2344,81,2595,108"><area shape="rect" href="classosl_1_1search_1_1SearchMoveSet.html" title="osl::search::SearchMoveSet" alt="" coords="1988,5,2188,32"><area shape="rect" href="classosl_1_1container_1_1LinearMoveMap.html" title="Move と T のmap をvectorに詰めたもの．" alt="" coords="1495,5,1895,32"><area shape="rect" href="classosl_1_1MoveLogProb.html" title="osl::MoveLogProb" alt="" coords="605,23,739,49"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="104,67,184,93"><area shape="rect" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外" alt="" coords="763,155,1011,181"><area shape="rect" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手" alt="" coords="368,128,581,155"><area shape="rect" href="structosl_1_1category_1_1CategoryFlags.html" title="osl::category::CategoryFlags" alt="" coords="1988,56,2188,83"><area shape="rect" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ" alt="" coords="1179,195,1395,221"><area shape="rect" href="structosl_1_1container_1_1Position8.html" title="osl::container::Position8" alt="" coords="388,179,561,205"><area shape="rect" href="structosl_1_1search_1_1QuiescenceFlags.html" title="osl::search::QuiescenceFlags" alt="" coords="372,229,577,256"><area shape="rect" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す." alt="" coords="383,280,567,307"><area shape="rect" href="structosl_1_1checkmate_1_1AttackOracleAges.html" title="osl::checkmate::AttackOracleAges" alt="" coords="767,207,1007,233"><area shape="rect" href="classosl_1_1search_1_1DualThreatmateState.html" title="osl::search::DualThreatmateState" alt="" coords="768,257,1005,284"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1SimpleHashRecord-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#018ab5d5ce061be871b8d75375e41a92">SimpleHashRecord</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#ebbcc4c09b3be0102c3aa1987d72792f">SimpleHashRecord</a> (const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;src)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">copy constructor: copy everything except for mutex  <a href="#ebbcc4c09b3be0102c3aa1987d72792f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#4ec112eaa18946560af3433be2b97277">operator=</a> (const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;src)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#773238093e2a5f77cdd6adc824c96448">addNodeCount</a> (size_t diff)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#eff120bffcf006baea90f7d3edc5b430">setSumNodeCountOfChildren</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">sumOfNodeCountOfChildren</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1category_1_1CategoryFlags.html">category::CategoryFlags</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#f5ea194316fb61cd97420966291d3664">prepareGenerate</a> (int new_limit, int margin)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#deffeccaac6f483b109e3eadce0d69d3">setAbsoluteValue</a> (<a class="el" href="classosl_1_1Move.html">Move</a> <a class="el" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>, int value, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">値を書き込む.  <a href="#deffeccaac6f483b109e3eadce0d69d3"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#f37ccc5597d2fb8309c368301d9858c4">setBestMove</a> (<a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> m)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#ac1eede4f687d528311217960a64ab12">setAbsoluteValue</a> (<a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> <a class="el" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>, int value, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#f3d3157a8dcc2890b269951e0a556848">setLowerBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;<a class="el" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>, int value)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">lowerBound の設定.  <a href="#f3d3157a8dcc2890b269951e0a556848"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#63cb6cbd445b113fae26da8a1524f4e4">setUpperBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;<a class="el" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>, int value)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">upperBound の設定.  <a href="#63cb6cbd445b113fae26da8a1524f4e4"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#abbc2c90d54bcdfd7069ec53195d41c1">upperLimit</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">upperBound を記録したときのlimit  <a href="#abbc2c90d54bcdfd7069ec53195d41c1"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#53414c7b46e1218a19cd50d69bbb80e3">upperBound</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">手番のプレイヤからみた評価値の上限  <a href="#53414c7b46e1218a19cd50d69bbb80e3"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#cc21b7ac354e201de7ee226aa59d8f06">lowerLimit</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">lowerBound を記録したときのlimit  <a href="#cc21b7ac354e201de7ee226aa59d8f06"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#de1efd5c5f637c1ce5edc687f98127a8">lowerBound</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">手番のプレイヤからみた評価値の下限  <a href="#de1efd5c5f637c1ce5edc687f98127a8"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#0c12ea168d06d6fdd3e8e6c5461fecc1">checkmateNodes</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">今までに詰将棋で探したノード数  <a href="#0c12ea168d06d6fdd3e8e6c5461fecc1"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#f57aef90f78474cf7a233d8d6e76b63a">threatmateNodes</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#0799b730a198f9f36921f891ef9b787c">bestMove</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#d11be903a1eba063619f4cff8c6ce753">moves</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#e46c90a2b4ed8f3149b7d740689c5a92">hasUpperBound</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#8cc2bf1b92b9151cdd707a89ae810ee5">hasLowerBound</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#b35a5ec7e71e3e2ba65174ef0123699a">hasAbsoluteUpperBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#3fd1f6fb9e32be3289c2ad8d4e35c4fc">hasAbsoluteLowerBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#196476fcf3542d1a9dca3c3ce61be772">absoluteUpperBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#17f5baf23ae520a0062394d9ca4afb6e">absoluteLowerBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#9b731b0cdadf9afbded2155b2a7ca6fd">resetValue</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#730dcc9b90007805b0b6e86561a90225">hasGreaterLowerBound</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, int <a class="el" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>, int &amp;val) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">high fail するか  <a href="#730dcc9b90007805b0b6e86561a90225"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#9bffd5fb96169e48215ed1065975e425">hasLesserUpperBound</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, int <a class="el" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>, int &amp;val) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">low fail するか  <a href="#9bffd5fb96169e48215ed1065975e425"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#6a3765a40a0880d16c02c641d7d000f8">threatmate</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#4821009b77c923a42ab761b54236f33c">dump</a> (std::ostream &amp;) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#727c5480bc27054ddb0cdf19920c0a6b">copyFrom</a> (const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html#06bd42a038ba769ff8f377b78908c72e" title="root から depth 以内の指手を outに保存する">SimpleHashTable::migrate</a> で利用  <a href="#727c5480bc27054ddb0cdf19920c0a6b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#60ac4e0f34ec4088df801b60c361ed2b">fixBestMove</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html#06bd42a038ba769ff8f377b78908c72e" title="root から depth 以内の指手を outに保存する">SimpleHashTable::migrate</a> で利用  <a href="#60ac4e0f34ec4088df801b60c361ed2b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#0ff8712e3d2c516cd2185b001e7a9e5c">nodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">double&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#d9244f44975211c399e8f1f22f747688">nodeRatio</a> (<a class="el" href="classosl_1_1Move.html">Move</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#558c699e52fa70091d12635e19ac7e1e">dumpNodeCount</a> (std::ostream &amp;<a class="el" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, size_t) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3">qrecord</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">取り合いで使うデータ  <a href="#d8b4850dd372a1d98e927e1060d605c3"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">is_king_in_check</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;bool PreferLowerBound&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#4a9ca5f05ebcba86bb7fb1806bece0d9">makeConsistent</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">上限と下限に矛盾があったら調整する.  <a href="#4a9ca5f05ebcba86bb7fb1806bece0d9"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<a class="el" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">SimpleHashTable</a> の中に記録するエントリ 
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00048">48</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="018ab5d5ce061be871b8d75375e41a92"></a><!-- doxytag: member="osl::search::SimpleHashRecord::SimpleHashRecord" ref="018ab5d5ce061be871b8d75375e41a92" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::SimpleHashRecord::SimpleHashRecord           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ebbcc4c09b3be0102c3aa1987d72792f"></a><!-- doxytag: member="osl::search::SimpleHashRecord::SimpleHashRecord" ref="ebbcc4c09b3be0102c3aa1987d72792f" args="(const SimpleHashRecord &amp;src)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::SimpleHashRecord::SimpleHashRecord           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+copy constructor: copy everything except for mutex 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="4ec112eaa18946560af3433be2b97277"></a><!-- doxytag: member="osl::search::SimpleHashRecord::operator=" ref="4ec112eaa18946560af3433be2b97277" args="(const SimpleHashRecord &amp;src)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a>&amp; osl::search::SimpleHashRecord::operator=           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00057">is_king_in_check</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="773238093e2a5f77cdd6adc824c96448"></a><!-- doxytag: member="osl::search::SimpleHashRecord::addNodeCount" ref="773238093e2a5f77cdd6adc824c96448" args="(size_t diff)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::addNodeCount           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>diff</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00080">80</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00035">osl::search::SimpleHashRecordBase::search_nodes</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00124">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchWithMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eff120bffcf006baea90f7d3edc5b430"></a><!-- doxytag: member="osl::search::SimpleHashRecord::setSumNodeCountOfChildren" ref="eff120bffcf006baea90f7d3edc5b430" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::setSumNodeCountOfChildren           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00035">osl::search::SimpleHashRecordBase::search_nodes</a>, と <a class="el" href="simpleHashRecord_8cc-source.html#l00071">sumOfNodeCountOfChildren()</a>.</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00145">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6ae4f460e8577916dfe1a392a6b0b20d"></a><!-- doxytag: member="osl::search::SimpleHashRecord::sumOfNodeCountOfChildren" ref="6ae4f460e8577916dfe1a392a6b0b20d" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::search::SimpleHashRecord::sumOfNodeCountOfChildren           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchMoveSet_8h-source.html#l00096">osl::search::SearchMoveSet::const_range::first</a>, <a class="el" href="searchMoveSet_8h-source.html#l00096">osl::search::SearchMoveSet::const_range::last</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00233">moves()</a>.</p>
+
+<p>参照元 <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, と <a class="el" href="simpleHashRecord_8cc-source.html#l00084">setSumNodeCountOfChildren()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f5ea194316fb61cd97420966291d3664"></a><!-- doxytag: member="osl::search::SimpleHashRecord::prepareGenerate" ref="f5ea194316fb61cd97420966291d3664" args="(int new_limit, int margin)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1category_1_1CategoryFlags.html">category::CategoryFlags</a>&amp; osl::search::SimpleHashRecord::prepareGenerate           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>new_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>margin</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00086">86</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="categoryFlags_8h-source.html#l00024">osl::category::CategoryFlags::clear()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00039">osl::search::SimpleHashRecordBase::limit_of_moves</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00037">osl::search::SimpleHashRecordBase::used_categories</a>.</p>
+
+<p>参照元 <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="deffeccaac6f483b109e3eadce0d69d3"></a><!-- doxytag: member="osl::search::SimpleHashRecord::setAbsoluteValue" ref="deffeccaac6f483b109e3eadce0d69d3" args="(Move best_move, int value, int limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::setAbsoluteValue           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+値を書き込む. 
+<p>
+詰将棋や千日手対策を想定． 
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00030">osl::search::SimpleHashRecordBase::lower_bound</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00029">osl::search::SimpleHashRecordBase::upper_bound</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>.</p>
+
+<p>参照元 <a class="el" href="searchBase_8h-source.html#l00123">osl::search::SearchBase&lt; osl::eval::ProgressEval, osl::search::SimpleHashTable, osl::search::CountRecorder, osl::search::RealizationProbability &gt;::recordCheckmateResult()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f37ccc5597d2fb8309c368301d9858c4"></a><!-- doxytag: member="osl::search::SimpleHashRecord::setBestMove" ref="f37ccc5597d2fb8309c368301d9858c4" args="(SearchMove m)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::setBestMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00031">osl::search::SimpleHashRecordBase::best_move</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="searchMove_8h-source.html#l00015">osl::search::SearchMove::record</a>, と <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ac1eede4f687d528311217960a64ab12"></a><!-- doxytag: member="osl::search::SimpleHashRecord::setAbsoluteValue" ref="ac1eede4f687d528311217960a64ab12" args="(MoveLogProb best_move, int value, int limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::setAbsoluteValue           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00125">125</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00030">osl::search::SimpleHashRecordBase::lower_bound</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00029">osl::search::SimpleHashRecordBase::upper_bound</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f3d3157a8dcc2890b269951e0a556848"></a><!-- doxytag: member="osl::search::SimpleHashRecord::setLowerBound" ref="f3d3157a8dcc2890b269951e0a556848" args="(Player P, int limit, const SearchMove &amp;best_move, int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::setLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+lowerBound の設定. 
+<p>
+<ul>
+<li>深さ優先</li><li>同じ深さなら良い値優先 </li></ul>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00142">142</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00236">hasUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00030">osl::search::SimpleHashRecordBase::lower_bound</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>, <a class="el" href="searchMove_8h-source.html#l00029">osl::search::SearchMove::moveLogProb()</a>, と <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="searchBase_8h-source.html#l00074">osl::search::SearchBase&lt; osl::eval::ProgressEval, osl::search::SimpleHashTable, osl::search::CountRecorder, osl::search::RealizationProbability &gt;::recordLowerBound()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="63cb6cbd445b113fae26da8a1524f4e4"></a><!-- doxytag: member="osl::search::SimpleHashRecord::setUpperBound" ref="63cb6cbd445b113fae26da8a1524f4e4" args="(Player P, int limit, const SearchMove &amp;best_move, int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::setUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+upperBound の設定. 
+<p>
+<ul>
+<li>深さ優先</li><li>同じ深さなら悪い値優先 </li></ul>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00170">170</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00240">hasLowerBound()</a>, <a class="el" href="searchMove_8h-source.html#l00029">osl::search::SearchMove::moveLogProb()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00029">osl::search::SimpleHashRecordBase::upper_bound</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>, と <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>.</p>
+
+<p>参照元 <a class="el" href="searchBase_8h-source.html#l00099">osl::search::SearchBase&lt; osl::eval::ProgressEval, osl::search::SimpleHashTable, osl::search::CountRecorder, osl::search::RealizationProbability &gt;::recordUpperBound()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4a9ca5f05ebcba86bb7fb1806bece0d9"></a><!-- doxytag: member="osl::search::SimpleHashRecord::makeConsistent" ref="4a9ca5f05ebcba86bb7fb1806bece0d9" args="(Player P)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bool PreferLowerBound&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::makeConsistent           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+上限と下限に矛盾があったら調整する. 
+<p>
+同じ深さだったら後から来た方を優先しないと，再々探索の結果を記録できない <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>PreferLowerBound</em>&nbsp;</td><td>同じ深さだったら lower bound を優先する </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00198">198</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00240">hasLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00236">hasUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00030">osl::search::SimpleHashRecordBase::lower_bound</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00029">osl::search::SimpleHashRecordBase::upper_bound</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="abbc2c90d54bcdfd7069ec53195d41c1"></a><!-- doxytag: member="osl::search::SimpleHashRecord::upperLimit" ref="abbc2c90d54bcdfd7069ec53195d41c1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::upperLimit           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+upperBound を記録したときのlimit 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00217">217</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashRecord_8h-source.html#l00283">hasLesserUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00236">hasUpperBound()</a>, <a class="el" href="simpleHashTable_8cc-source.html#l00066">osl::search::SimpleHashTable::migrate()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00029">osl::search::analyzer::MoveEntry::MoveEntry()</a>, <a class="el" href="mtdf_8tcc-source.html#l00877">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF()</a>, と <a class="el" href="dotWriter_8cc-source.html#l00034">osl::search::analyzer::DotWriter::showNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="53414c7b46e1218a19cd50d69bbb80e3"></a><!-- doxytag: member="osl::search::SimpleHashRecord::upperBound" ref="53414c7b46e1218a19cd50d69bbb80e3" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::upperBound           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+手番のプレイヤからみた評価値の上限 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00219">219</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00029">osl::search::SimpleHashRecordBase::upper_bound</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashRecord_8h-source.html#l00256">absoluteLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00252">absoluteUpperBound()</a>, <a class="el" href="dotAnalyzerProof_8cc-source.html#l00127">osl::search::analyzer::DotAnalyzerProof::analyze()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00136">osl::search::analyzer::TopLevelAnalyzer::examineAll()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00283">hasLesserUpperBound()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00029">osl::search::analyzer::MoveEntry::MoveEntry()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="dotWriter_8cc-source.html#l00034">osl::search::analyzer::DotWriter::showNode()</a>, と <a class="el" href="searchMoveVector_8cc-source.html#l00042">osl::search::SearchValueCompare&lt; P &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cc21b7ac354e201de7ee226aa59d8f06"></a><!-- doxytag: member="osl::search::SimpleHashRecord::lowerLimit" ref="cc21b7ac354e201de7ee226aa59d8f06" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::lowerLimit           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+lowerBound を記録したときのlimit 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00221">221</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00178">osl::search::analyzer::TableAnalyzer::examineTopLevel()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00270">hasGreaterLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00240">hasLowerBound()</a>, <a class="el" href="simpleHashTable_8cc-source.html#l00066">osl::search::SimpleHashTable::migrate()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00029">osl::search::analyzer::MoveEntry::MoveEntry()</a>, <a class="el" href="mtdf_8tcc-source.html#l00877">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF()</a>, と <a class="el" href="dotWriter_8cc-source.html#l00034">osl::search::analyzer::DotWriter::showNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="de1efd5c5f637c1ce5edc687f98127a8"></a><!-- doxytag: member="osl::search::SimpleHashRecord::lowerBound" ref="de1efd5c5f637c1ce5edc687f98127a8" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::lowerBound           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+手番のプレイヤからみた評価値の下限 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00223">223</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00030">osl::search::SimpleHashRecordBase::lower_bound</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashRecord_8h-source.html#l00256">absoluteLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00252">absoluteUpperBound()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="dotAnalyzerProof_8cc-source.html#l00127">osl::search::analyzer::DotAnalyzerProof::analyze()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00136">osl::search::analyzer::TopLevelAnalyzer::examineAll()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00270">hasGreaterLowerBound()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00029">osl::search::analyzer::MoveEntry::MoveEntry()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="mtdf_8tcc-source.html#l00877">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF()</a>, <a class="el" href="dotWriter_8cc-source.html#l00034">osl::search::analyzer::DotWriter::showNode()</a>, と <a class="el" href="searchMoveVector_8cc-source.html#l00042">osl::search::SearchValueCompare&lt; P &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0c12ea168d06d6fdd3e8e6c5461fecc1"></a><!-- doxytag: member="osl::search::SimpleHashRecord::checkmateNodes" ref="0c12ea168d06d6fdd3e8e6c5461fecc1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::checkmateNodes           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+今までに詰将棋で探したノード数 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00225">225</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceRecord_8h-source.html#l00116">osl::search::QuiescenceRecordBase::checkmate_nodes</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f57aef90f78474cf7a233d8d6e76b63a"></a><!-- doxytag: member="osl::search::SimpleHashRecord::threatmateNodes" ref="f57aef90f78474cf7a233d8d6e76b63a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::threatmateNodes           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00226">226</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>, と <a class="el" href="quiescenceRecord_8h-source.html#l00117">osl::search::QuiescenceRecordBase::threatmate_nodes</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0799b730a198f9f36921f891ef9b787c"></a><!-- doxytag: member="osl::search::SimpleHashRecord::bestMove" ref="0799b730a198f9f36921f891ef9b787c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> osl::search::SimpleHashRecord::bestMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00227">227</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00031">osl::search::SimpleHashRecordBase::best_move</a>.</p>
+
+<p>参照元 <a class="el" href="dotAnalyzerProof_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerProof::absoluteBound()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00136">osl::search::analyzer::TopLevelAnalyzer::examineAll()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00178">osl::search::analyzer::TableAnalyzer::examineTopLevel()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00109">fixBestMove()</a>, <a class="el" href="simpleHashTable_8cc-source.html#l00126">osl::search::SimpleHashTable::getPV()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00216">osl::search::analyzer::TableAnalyzer::makeBestMoveList()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, <a class="el" href="mtdf_8tcc-source.html#l00877">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF()</a>, <a class="el" href="dotWriter_8cc-source.html#l00034">osl::search::analyzer::DotWriter::showNode()</a>, と <a class="el" href="dotAnalyzerAll_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerAll::visit()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="69520e60d50a25757c566b77e6214e3c"></a><!-- doxytag: member="osl::search::SimpleHashRecord::moves" ref="69520e60d50a25757c566b77e6214e3c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>&amp; osl::search::SimpleHashRecord::moves           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00233">233</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00033">osl::search::SimpleHashRecordBase::move_cache</a>.</p>
+
+<p>参照元 <a class="el" href="dotAnalyzerProof_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerProof::absoluteBound()</a>, <a class="el" href="dotAnalyzer_8cc-source.html#l00027">osl::search::analyzer::DotAnalyzer::analyzeSequence()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00090">copyFrom()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00038">dumpNodeCount()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00136">osl::search::analyzer::TopLevelAnalyzer::examineAll()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00109">fixBestMove()</a>, <a class="el" href="simpleHashTable_8cc-source.html#l00097">osl::search::SimpleHashTable::isConsistent()</a>, <a class="el" href="simpleHashTable_8cc-source.html#l00066">osl::search::SimpleHashTable::migrate()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00062">nodeRatio()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00071">sumOfNodeCountOfChildren()</a>, と <a class="el" href="dotAnalyzerAll_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerAll::visit()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d11be903a1eba063619f4cff8c6ce753"></a><!-- doxytag: member="osl::search::SimpleHashRecord::moves" ref="d11be903a1eba063619f4cff8c6ce753" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>&amp; osl::search::SimpleHashRecord::moves           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00234">234</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00033">osl::search::SimpleHashRecordBase::move_cache</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e46c90a2b4ed8f3149b7d740689c5a92"></a><!-- doxytag: member="osl::search::SimpleHashRecord::hasUpperBound" ref="e46c90a2b4ed8f3149b7d740689c5a92" args="(int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SimpleHashRecord::hasUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00236">236</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00217">upperLimit()</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00136">osl::search::analyzer::TopLevelAnalyzer::examineAll()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00248">hasAbsoluteLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00244">hasAbsoluteUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00198">makeConsistent()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00142">setLowerBound()</a>, と <a class="el" href="searchMoveVector_8cc-source.html#l00042">osl::search::SearchValueCompare&lt; P &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8cc2bf1b92b9151cdd707a89ae810ee5"></a><!-- doxytag: member="osl::search::SimpleHashRecord::hasLowerBound" ref="8cc2bf1b92b9151cdd707a89ae810ee5" args="(int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SimpleHashRecord::hasLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00240">240</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00221">lowerLimit()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00136">osl::search::analyzer::TopLevelAnalyzer::examineAll()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00248">hasAbsoluteLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00244">hasAbsoluteUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00198">makeConsistent()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00170">setUpperBound()</a>, と <a class="el" href="searchMoveVector_8cc-source.html#l00042">osl::search::SearchValueCompare&lt; P &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b35a5ec7e71e3e2ba65174ef0123699a"></a><!-- doxytag: member="osl::search::SimpleHashRecord::hasAbsoluteUpperBound" ref="b35a5ec7e71e3e2ba65174ef0123699a" args="(Player p, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SimpleHashRecord::hasAbsoluteUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00244">244</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00240">hasLowerBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00236">hasUpperBound()</a>.</p>
+
+<p>参照元 <a class="el" href="dotAnalyzerProof_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerProof::absoluteBound()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3fd1f6fb9e32be3289c2ad8d4e35c4fc"></a><!-- doxytag: member="osl::search::SimpleHashRecord::hasAbsoluteLowerBound" ref="3fd1f6fb9e32be3289c2ad8d4e35c4fc" args="(Player p, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SimpleHashRecord::hasAbsoluteLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00248">248</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00240">hasLowerBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00236">hasUpperBound()</a>.</p>
+
+<p>参照元 <a class="el" href="dotAnalyzerProof_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerProof::absoluteBound()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="196476fcf3542d1a9dca3c3ce61be772"></a><!-- doxytag: member="osl::search::SimpleHashRecord::absoluteUpperBound" ref="196476fcf3542d1a9dca3c3ce61be772" args="(Player p) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::absoluteUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00252">252</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00223">lowerBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00219">upperBound()</a>.</p>
+
+<p>参照元 <a class="el" href="dotAnalyzerProof_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerProof::absoluteBound()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="17f5baf23ae520a0062394d9ca4afb6e"></a><!-- doxytag: member="osl::search::SimpleHashRecord::absoluteLowerBound" ref="17f5baf23ae520a0062394d9ca4afb6e" args="(Player p) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SimpleHashRecord::absoluteLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00256">256</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00223">lowerBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00219">upperBound()</a>.</p>
+
+<p>参照元 <a class="el" href="dotAnalyzerProof_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerProof::absoluteBound()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9b731b0cdadf9afbded2155b2a7ca6fd"></a><!-- doxytag: member="osl::search::SimpleHashRecord::resetValue" ref="9b731b0cdadf9afbded2155b2a7ca6fd" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::resetValue           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00260">260</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="730dcc9b90007805b0b6e86561a90225"></a><!-- doxytag: member="osl::search::SimpleHashRecord::hasGreaterLowerBound" ref="730dcc9b90007805b0b6e86561a90225" args="(int limit, int threshold, int &amp;val) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SimpleHashRecord::hasGreaterLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>threshold</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>val</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+high fail するか 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00270">270</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00223">lowerBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00221">lowerLimit()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9bffd5fb96169e48215ed1065975e425"></a><!-- doxytag: member="osl::search::SimpleHashRecord::hasLesserUpperBound" ref="9bffd5fb96169e48215ed1065975e425" args="(int limit, int threshold, int &amp;val) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SimpleHashRecord::hasLesserUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>threshold</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>val</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+low fail するか 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00283">283</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00219">upperBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00217">upperLimit()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3866c88c3ac1f6a884b9d11b0dbc02a2"></a><!-- doxytag: member="osl::search::SimpleHashRecord::threatmate" ref="3866c88c3ac1f6a884b9d11b0dbc02a2" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a>&amp; osl::search::SimpleHashRecord::threatmate           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00295">295</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>, と <a class="el" href="quiescenceRecord_8h-source.html#l00158">osl::search::QuiescenceRecord::threatmate</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="searchState2_8h-source.html#l00393">osl::search::SearchState2Core::countCheckAfterThreatmate()</a>, <a class="el" href="searchState2_8h-source.html#l00408">osl::search::SearchState2Core::countCheckAfterThreatmateSacrifice()</a>, <a class="el" href="pass_8h-source.html#l00022">osl::category::Pass::generate()</a>, <a class="el" href="classify_8tcc-source.html#l00016">osl::category::Classify&lt; SubCategories &gt;::generate()</a>, <a class="el" href="breakThreatmate_8h-source.html#l00033">osl::category::BreakThreatmate::generate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00876">osl::search::AlphaBeta2Tree::quiesceExp()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00446">osl::search::AlphaBeta2Tree::tryPass()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6a3765a40a0880d16c02c641d7d000f8"></a><!-- doxytag: member="osl::search::SimpleHashRecord::threatmate" ref="6a3765a40a0880d16c02c641d7d000f8" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a>&amp; osl::search::SimpleHashRecord::threatmate           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00296">296</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>, と <a class="el" href="quiescenceRecord_8h-source.html#l00158">osl::search::QuiescenceRecord::threatmate</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4821009b77c923a42ab761b54236f33c"></a><!-- doxytag: member="osl::search::SimpleHashRecord::dump" ref="4821009b77c923a42ab761b54236f33c" args="(std::ostream &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::dump           </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00010">10</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00031">osl::search::SimpleHashRecordBase::best_move</a>, <a class="el" href="oracleAges_8h-source.html#l00014">osl::checkmate::AttackOracleAges::disproof</a>, <a class="el" href="quiescenceRecord_8cc-source.html#l00053">osl::search::QuiescenceRecord::dump()</a>, <a class="el" href="searchMoveSet_8cc-source.html#l00043">osl::search::SearchMoveSet::dump()</a>, <a class="el" href="moveLogProb_8h-source.html#l00041">osl::MoveLogProb::getLogProb()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00240">hasLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00236">hasUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">is_king_in_check</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00039">osl::search::SimpleHashRecordBase::limit_of_moves</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00028">osl::search::SimpleHashRecordBase::lower_limit</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00223">lowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00233">moves()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00305">nodeCount()</a>, <a class="el" href="oracleAges_8h-source.html#l00012">osl::checkmate::AttackOracleAges::proof</a>, <a class="el" href="oracleAges_8h-source.html#l00013">osl::checkmate::AttackOracleAges::proof_last_move</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>, <a class="el" href="searchMove_8h-source.html#l00015">osl::search::SearchMove::record</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00027">osl::search::SimpleHashRecordBase::upper_limit</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00219">upperBound()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00037">osl::search::SimpleHashRecordBase::used_categories</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00117">osl::search::SearchState2Core::abort()</a>, と <a class="el" href="searchState_8cc-source.html#l00101">osl::search::SearchStateCore::abort()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="727c5480bc27054ddb0cdf19920c0a6b"></a><!-- doxytag: member="osl::search::SimpleHashRecord::copyFrom" ref="727c5480bc27054ddb0cdf19920c0a6b" args="(const SimpleHashRecord &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::copyFrom           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<a class="el" href="classosl_1_1search_1_1SimpleHashTable.html#06bd42a038ba769ff8f377b78908c72e" title="root から depth 以内の指手を outに保存する">SimpleHashTable::migrate</a> で利用 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00090">90</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00116">osl::search::QuiescenceRecordBase::checkmate_nodes</a>, <a class="el" href="searchMoveSet_8h-source.html#l00111">osl::search::SearchMoveSet::range::first</a>, <a class="el" href="searchMoveSet_8h-source.html#l00111">osl::search::SearchMoveSet::range::last</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00233">moves()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">qrecord</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00035">osl::search::SimpleHashRecordBase::search_nodes</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00117">osl::search::QuiescenceRecordBase::threatmate_nodes</a>, と <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::threatmate_oracle</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashTable_8cc-source.html#l00066">osl::search::SimpleHashTable::migrate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="60ac4e0f34ec4088df801b60c361ed2b"></a><!-- doxytag: member="osl::search::SimpleHashRecord::fixBestMove" ref="60ac4e0f34ec4088df801b60c361ed2b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::fixBestMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<a class="el" href="classosl_1_1search_1_1SimpleHashTable.html#06bd42a038ba769ff8f377b78908c72e" title="root から depth 以内の指手を outに保存する">SimpleHashTable::migrate</a> で利用 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00109">109</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00031">osl::search::SimpleHashRecordBase::best_move</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00227">bestMove()</a>, <a class="el" href="searchMoveSet_8h-source.html#l00032">osl::search::SearchMoveSet::find()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00233">moves()</a>, と <a class="el" href="searchMove_8h-source.html#l00015">osl::search::SearchMove::record</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashTable_8cc-source.html#l00066">osl::search::SimpleHashTable::migrate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0ff8712e3d2c516cd2185b001e7a9e5c"></a><!-- doxytag: member="osl::search::SimpleHashRecord::nodeCount" ref="0ff8712e3d2c516cd2185b001e7a9e5c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::search::SimpleHashRecord::nodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00305">305</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00035">osl::search::SimpleHashRecordBase::search_nodes</a>.</p>
+
+<p>参照元 <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, と <a class="el" href="simpleHashRecord_8cc-source.html#l00062">nodeRatio()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d9244f44975211c399e8f1f22f747688"></a><!-- doxytag: member="osl::search::SimpleHashRecord::nodeRatio" ref="d9244f44975211c399e8f1f22f747688" args="(Move) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double osl::search::SimpleHashRecord::nodeRatio           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00062">62</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchMoveSet_8h-source.html#l00032">osl::search::SearchMoveSet::find()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00233">moves()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00305">nodeCount()</a>, <a class="el" href="searchMove_8h-source.html#l00015">osl::search::SearchMove::record</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00035">osl::search::SimpleHashRecordBase::search_nodes</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="558c699e52fa70091d12635e19ac7e1e"></a><!-- doxytag: member="osl::search::SimpleHashRecord::dumpNodeCount" ref="558c699e52fa70091d12635e19ac7e1e" args="(std::ostream &amp;os, size_t) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SimpleHashRecord::dumpNodeCount           </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>max</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a> の <a class="el" href="simpleHashRecord_8cc-source.html#l00038">38</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchMoveSet_8h-source.html#l00096">osl::search::SearchMoveSet::const_range::first</a>, <a class="el" href="searchMoveSet_8h-source.html#l00096">osl::search::SearchMoveSet::const_range::last</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00233">moves()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00035">osl::search::SimpleHashRecordBase::search_nodes</a>, と <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>.</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00145">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="d8b4850dd372a1d98e927e1060d605c3"></a><!-- doxytag: member="osl::search::SimpleHashRecord::qrecord" ref="d8b4850dd372a1d98e927e1060d605c3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3">osl::search::SimpleHashRecord::qrecord</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+取り合いで使うデータ 
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00225">checkmateNodes()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00090">copyFrom()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="categoryUtil_8h-source.html#l00030">osl::category::CategoryUtilBase::findSendOff()</a>, <a class="el" href="simpleHashTable_8cc-source.html#l00126">osl::search::SimpleHashTable::getPV()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00070">operator=()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00388">osl::search::qallocate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00876">osl::search::AlphaBeta2Tree::quiesceExp()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="dotWriter_8cc-source.html#l00099">osl::search::analyzer::DotWriter::showNodeQuiescence()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">threatmate()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00226">threatmateNodes()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>, <a class="el" href="dotAnalyzerAll_8cc-source.html#l00023">osl::search::analyzer::DotAnalyzerAll::visit()</a>, と <a class="el" href="dotAnalyzerAll_8cc-source.html#l00077">osl::search::analyzer::DotAnalyzerAll::visitQuiescence()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b20eb9cf009470cdafd660fa5a2bfabe"></a><!-- doxytag: member="osl::search::SimpleHashRecord::is_king_in_check" ref="b20eb9cf009470cdafd660fa5a2bfabe" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">osl::search::SimpleHashRecord::is_king_in_check</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a> の <a class="el" href="simpleHashRecord_8h-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">dump()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00223">osl::search::MoveGenerator::generateKingEscape()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00179">osl::search::MoveGenerator::nextTacticalMoveWithGeneration()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00070">operator=()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00446">osl::search::AlphaBeta2Tree::tryPass()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="simpleHashRecord_8h-source.html">simpleHashRecord.h</a><li><a class="el" href="simpleHashRecord_8cc-source.html">simpleHashRecord.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:19 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

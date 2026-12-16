@@ -1,0 +1,221 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>move.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>move.h</h1><a href="move_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _MOVE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _MOVE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00009"></a>00009 <span class="comment">// #define MOVE_DEBUG</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#ifdef MOVE_DEBUG</span>
+<a name="l00011"></a>00011 <span class="preprocessor"></span><span class="preprocessor">#  include &lt;cassert&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#  define move_assert(x) assert(x)</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span><span class="preprocessor">#else</span>
+<a name="l00014"></a><a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522">00014</a> <span class="preprocessor"></span><span class="preprocessor">#  define move_assert(x) </span>
+<a name="l00015"></a>00015 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00016"></a>00016 <span class="preprocessor"></span>
+<a name="l00017"></a>00017 <span class="keyword">namespace </span>osl
+<a name="l00018"></a>00018 {
+<a name="l00035"></a><a class="code" href="classosl_1_1Move.html">00035</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>
+<a name="l00036"></a>00036   {
+<a name="l00037"></a><a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">00037</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>;
+<a name="l00038"></a><a class="code" href="classosl_1_1Move.html#a958278b4688bf16d979d54bb26099148">00038</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(<span class="keywordtype">int</span> value) : <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>(value)
+<a name="l00039"></a>00039     {
+<a name="l00040"></a>00040     }
+<a name="l00041"></a>00041     <span class="keyword">enum</span> { 
+<a name="l00042"></a><a class="code" href="classosl_1_1Move.html">00042</a>       <a class="code" href="classosl_1_1Move.html">INVALID_VALUE</a> = 1, <a class="code" href="classosl_1_1Move.html">DECLARE_WIN</a> = 2,
+<a name="l00043"></a><a class="code" href="classosl_1_1Move.html">00043</a>       <a class="code" href="classosl_1_1Move.html">BLACK_PASS</a> = 0, <a class="code" href="classosl_1_1Move.html">WHITE_PASS</a> = (-1)&lt;&lt;28, 
+<a name="l00044"></a>00044     };
+<a name="l00045"></a>00045   <span class="keyword">public</span>:
+<a name="l00046"></a><a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">00046</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>; }
+<a name="l00050"></a><a class="code" href="classosl_1_1Move.html#ac4b44432196adea6fa43744d2407e202">00050</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Move.html#ac4b44432196adea6fa43744d2407e202" title="一局面辺りの合法手の最大値 重複して手を生成することがある場合は，600では不足かもしれない...">MaxUniqMoves</a>=600;
+<a name="l00051"></a>00051   <span class="keyword">private</span>:
+<a name="l00052"></a><a class="code" href="classosl_1_1Move.html">00052</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1Move.html">init</a>(<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">from</a>, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">to</a>, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>,
+<a name="l00053"></a>00053               <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> capture_ptype, <span class="keywordtype">bool</span> is_promote, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>)
+<a name="l00054"></a>00054     {
+<a name="l00055"></a>00055       <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> = (from.<a class="code" href="classosl_1_1Position.html#52d0b7a3a6b06a20ee7c9c302d536e3a">uintValue</a>()
+<a name="l00056"></a>00056               | (to.<a class="code" href="classosl_1_1Position.html#52d0b7a3a6b06a20ee7c9c302d536e3a">uintValue</a>() &lt;&lt;8)
+<a name="l00057"></a>00057               | (static_cast&lt;unsigned int&gt;(is_promote)&lt;&lt;19)
+<a name="l00058"></a>00058               | (static_cast&lt;unsigned int&gt;(capture_ptype)&lt;&lt;20)
+<a name="l00059"></a>00059               | (static_cast&lt;unsigned int&gt;(ptype)&lt;&lt;24)
+<a name="l00060"></a>00060               | (static_cast&lt;int&gt;(player)&lt;&lt;28));
+<a name="l00061"></a>00061     }
+<a name="l00062"></a>00062   <span class="keyword">public</span>:
+<a name="l00063"></a><a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">00063</a>     <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>() : <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>(<a class="code" href="classosl_1_1Move.html">INVALID_VALUE</a>)
+<a name="l00064"></a>00064     {
+<a name="l00065"></a>00065     }
+<a name="l00067"></a><a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475">00067</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()<span class="keyword"> const </span>{ 
+<a name="l00068"></a>00068       <span class="comment">// PASS や INVALID は to() が 00</span>
+<a name="l00069"></a>00069       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &amp; 0xff00; 
+<a name="l00070"></a>00070     }
+<a name="l00071"></a><a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">00071</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &amp; 0xffff) == 0; }
+<a name="l00072"></a><a class="code" href="classosl_1_1Move.html#a094b2870c046afc8d6db6e5fe494ad77">00072</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1Move.html#a094b2870c046afc8d6db6e5fe494ad77">makeDirect</a>(<span class="keywordtype">int</span> value) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(value); }
+<a name="l00073"></a><a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">00073</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">PASS</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(P&lt;&lt;28); }
+<a name="l00074"></a><a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">00074</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">INVALID</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(<a class="code" href="classosl_1_1Move.html">INVALID_VALUE</a>); }
+<a name="l00075"></a><a class="code" href="classosl_1_1Move.html#a4e22441a4dd4051c43e47345aa3a8299">00075</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1Move.html#a4e22441a4dd4051c43e47345aa3a8299">DeclareWin</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(<a class="code" href="classosl_1_1Move.html">DECLARE_WIN</a>); }
+<a name="l00079"></a><a class="code" href="classosl_1_1Move.html">00079</a>     <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">from</a>, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">to</a>, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>,
+<a name="l00080"></a>00080          <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> capture_ptype, <span class="keywordtype">bool</span> is_promote, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>)
+<a name="l00081"></a>00081     {
+<a name="l00082"></a>00082       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(from.<a class="code" href="classosl_1_1Position.html#ce115051908e7614d95c509f4d67b3a9">isValid</a>());
+<a name="l00083"></a>00083       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00084"></a>00084       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>(ptype));
+<a name="l00085"></a>00085       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>(capture_ptype));
+<a name="l00086"></a>00086       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>(player));
+<a name="l00087"></a>00087       <a class="code" href="classosl_1_1Move.html">init</a>(from, to, ptype, capture_ptype, is_promote, player);
+<a name="l00088"></a>00088       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>());
+<a name="l00089"></a>00089     }
+<a name="l00093"></a><a class="code" href="classosl_1_1Move.html">00093</a>     <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">to</a>, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>)
+<a name="l00094"></a>00094     {
+<a name="l00095"></a>00095       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00096"></a>00096       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>(ptype));
+<a name="l00097"></a>00097       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>(player));
+<a name="l00098"></a>00098       <a class="code" href="classosl_1_1Move.html">init</a>(<a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>(), to, ptype, <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>, <span class="keyword">false</span>, player);
+<a name="l00099"></a>00099       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>());
+<a name="l00100"></a>00100     }
+<a name="l00101"></a>00101 
+<a name="l00102"></a><a class="code" href="classosl_1_1Move.html">00102</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">from</a>()<span class="keyword"> const </span>
+<a name="l00103"></a>00103 <span class="keyword">    </span>{
+<a name="l00104"></a>00104       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00105"></a>00105       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#ab2581922dbfdbc734e332699d1e32af1">isValidOrPass</a>());
+<a name="l00106"></a>00106       <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> result = <a class="code" href="classosl_1_1Position.html#dc20de0fed58977f69b2035df5b0f429">Position::makeDirect</a>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &amp; 0xff);
+<a name="l00107"></a>00107       <span class="keywordflow">return</span> result;
+<a name="l00108"></a>00108     }
+<a name="l00109"></a><a class="code" href="classosl_1_1Move.html">00109</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Move.html">to</a>()<span class="keyword"> const </span>{
+<a name="l00110"></a>00110       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00111"></a>00111       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#ab2581922dbfdbc734e332699d1e32af1">isValidOrPass</a>());
+<a name="l00112"></a>00112       <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> result = <a class="code" href="classosl_1_1Position.html#dc20de0fed58977f69b2035df5b0f429">Position::makeDirect</a>((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &gt;&gt; 8) &amp; 0xff);
+<a name="l00113"></a>00113       <span class="keywordflow">return</span> result;
+<a name="l00114"></a>00114     }
+<a name="l00115"></a><a class="code" href="classosl_1_1Move.html#a958276308b62adeb631defc9776f141a">00115</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Move.html#a958276308b62adeb631defc9776f141a">promoteMask</a>()<span class="keyword"> const </span>{
+<a name="l00116"></a>00116       assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00117"></a>00117       <span class="keywordflow">return</span> (static_cast&lt;int&gt;(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>)&amp;(1&lt;&lt;19));
+<a name="l00118"></a>00118     }
+<a name="l00119"></a><a class="code" href="classosl_1_1Move.html">00119</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Move.html#a958276308b62adeb631defc9776f141a">promoteMask</a>(<span class="keywordtype">bool</span> is_promote) {
+<a name="l00120"></a>00120       <span class="keywordflow">return</span> is_promote&lt;&lt;19;
+<a name="l00121"></a>00121     }
+<a name="l00122"></a><a class="code" href="classosl_1_1Move.html">00122</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html">isPromote</a>()<span class="keyword"> const </span>{ assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()); <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &amp; (1&lt;&lt;19)); }
+<a name="l00123"></a><a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">00123</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>()<span class="keyword"> const </span>{ assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()); <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html">from</a>().<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>(); }
+<a name="l00124"></a>00124       
+<a name="l00125"></a><a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">00125</a>     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>()<span class="keyword"> const </span>{
+<a name="l00126"></a>00126       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00127"></a>00127       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#ab2581922dbfdbc734e332699d1e32af1">isValidOrPass</a>());
+<a name="l00128"></a>00128       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> result = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &gt;&gt; 24) &amp; 0xf);
+<a name="l00129"></a>00129       <span class="keywordflow">return</span> result;
+<a name="l00130"></a>00130     }
+<a name="l00132"></a><a class="code" href="classosl_1_1Move.html#a06f33c3c016fa5c8d0d5fc5b23f7afcf">00132</a>     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="classosl_1_1Move.html#a06f33c3c016fa5c8d0d5fc5b23f7afcf" title="移動後のPtype, i.e., 成る手だった場合成った後">ptypeO</a>()<span class="keyword"> const </span>{
+<a name="l00133"></a>00133       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00134"></a>00134       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> result = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &gt;&gt; 24);
+<a name="l00135"></a>00135       <span class="keywordflow">return</span> result;
+<a name="l00136"></a>00136     }
+<a name="l00138"></a><a class="code" href="classosl_1_1Move.html#a536867ab9164bb730ef3a15fb009718b">00138</a>     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="classosl_1_1Move.html#a536867ab9164bb730ef3a15fb009718b" title="移動前のPtypeO, i.e., 成る手だった場合成る前">oldPtypeO</a>()<span class="keyword"> const </span>{
+<a name="l00139"></a>00139       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00140"></a>00140       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> result = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>&gt;&gt;24)+((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &gt;&gt; (19-3))&amp;8));
+<a name="l00141"></a>00141       <span class="keywordflow">return</span> result;
+<a name="l00142"></a>00142     }
+<a name="l00144"></a><a class="code" href="classosl_1_1Move.html#a1b959873a526d950d48727c2e5bda50e">00144</a>     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Move.html#a1b959873a526d950d48727c2e5bda50e" title="移動前のPtype, i.e., 成る手だった場合成る前">oldPtype</a>()<span class="keyword"> const </span>{ 
+<a name="l00145"></a>00145       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00146"></a>00146       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#ab2581922dbfdbc734e332699d1e32af1">isValidOrPass</a>());
+<a name="l00147"></a>00147       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> old_ptypeo = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>&gt;&gt;24)+((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> &gt;&gt; (19-3))&amp;8));
+<a name="l00148"></a>00148       <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(old_ptypeo); 
+<a name="l00149"></a>00149     }
+<a name="l00150"></a><a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">00150</a>     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>()<span class="keyword"> const </span>{
+<a name="l00151"></a>00151       assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00152"></a>00152       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> result = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>&gt;&gt;20)&amp;0xf);
+<a name="l00153"></a>00153       <span class="keywordflow">return</span> result;
+<a name="l00154"></a>00154     }
+<a name="l00155"></a><a class="code" href="classosl_1_1Move.html#a69f799d7c3fcf824c3630f7ee2a242a4">00155</a>     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="classosl_1_1Move.html#a69f799d7c3fcf824c3630f7ee2a242a4">capturePtypeO</a>()<span class="keyword"> const </span>{
+<a name="l00156"></a>00156       assert(<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>() != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>);
+<a name="l00157"></a>00157       <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>()), <a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>());
+<a name="l00158"></a>00158     }
+<a name="l00159"></a><a class="code" href="classosl_1_1Move.html#ae92e106735eda1e0656fca74eec67949">00159</a>     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="classosl_1_1Move.html#ae92e106735eda1e0656fca74eec67949">capturePtypeOSafe</a>()<span class="keyword"> const </span>{
+<a name="l00160"></a>00160       <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>() == <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>)
+<a name="l00161"></a>00161         <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a092bb016189221432dbda9ef220eabaa">PTYPEO_EMPTY</a>;
+<a name="l00162"></a>00162       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#a69f799d7c3fcf824c3630f7ee2a242a4">capturePtypeO</a>();
+<a name="l00163"></a>00163     }
+<a name="l00164"></a>00164 
+<a name="l00165"></a><a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">00165</a>     <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>()<span class="keyword"> const </span>{
+<a name="l00166"></a>00166       assert(! <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>());
+<a name="l00167"></a>00167       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> result = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>&gt;&gt;28);
+<a name="l00168"></a>00168       <span class="keywordflow">return</span> result;
+<a name="l00169"></a>00169     }
+<a name="l00170"></a>00170 
+<a name="l00171"></a><a class="code" href="classosl_1_1Move.html">00171</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1Move.html">noPromote</a>()<span class="keyword"> const </span>{
+<a name="l00172"></a>00172       assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00173"></a>00173       <a class="code" href="move_8h.html#1afb2295c5c17757ecd9760a343ef522" title="move 関係でつかまえ所のないエラーがでるときに定義する">move_assert</a>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>.isPromote() &amp;&amp; <a class="code" href="namespaceosl.html#a8d82f791d88c22f18fd798b969a26c15" title="ptypeがpromote後の型かどうかのチェック">isPromoted</a>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>.ptype()));
+<a name="l00174"></a>00174       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>^((1&lt;&lt;19)|(1&lt;&lt;27)));
+<a name="l00175"></a>00175     }
+<a name="l00176"></a><a class="code" href="classosl_1_1Move.html">00176</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1Move.html">setCapturePtype</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> capture_ptype)
+<a name="l00177"></a>00177     {
+<a name="l00178"></a>00178       assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00179"></a>00179       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> result = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>);
+<a name="l00180"></a>00180       result &amp;= ~(15 &lt;&lt; 20);
+<a name="l00181"></a>00181       result += <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(capture_ptype) &lt;&lt; 20;
+<a name="l00182"></a>00182       <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> = result;
+<a name="l00183"></a>00183     }
+<a name="l00184"></a><a class="code" href="classosl_1_1Move.html">00184</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1Move.html">setFrom</a>(<a class="code" href="classosl_1_1Position.html">Position</a> new_from)
+<a name="l00185"></a>00185     {
+<a name="l00186"></a>00186       assert(<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00187"></a>00187       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> result = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>);
+<a name="l00188"></a>00188       result &amp;= ~(0xff);
+<a name="l00189"></a>00189       result += new_from.<a class="code" href="classosl_1_1Position.html#52d0b7a3a6b06a20ee7c9c302d536e3a">uintValue</a>();
+<a name="l00190"></a>00190       <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a> = result;
+<a name="l00191"></a>00191     }
+<a name="l00192"></a>00192 
+<a name="l00193"></a>00193     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>() <span class="keyword">const</span>;
+<a name="l00195"></a><a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835">00195</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>()<span class="keyword"> const </span>{ 
+<a name="l00196"></a>00196       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>-1) &lt; <a class="code" href="classosl_1_1Move.html">DECLARE_WIN</a>; 
+<a name="l00197"></a>00197     }
+<a name="l00198"></a><a class="code" href="classosl_1_1Move.html#ab2581922dbfdbc734e332699d1e32af1">00198</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Move.html#ab2581922dbfdbc734e332699d1e32af1">isValidOrPass</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>() || <a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>(); }
+<a name="l00199"></a>00199   };
+<a name="l00200"></a>00200 
+<a name="l00201"></a><a class="code" href="namespaceosl.html#a0e01ed0240726e7fa2350aa598bb7734">00201</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a51efc781e222e1b769630d1eaf6a40e3">operator&lt;</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> lhs, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> rhs)
+<a name="l00202"></a>00202   {
+<a name="l00203"></a>00203     <span class="keywordflow">return</span> lhs.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>() &lt; rhs.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>();
+<a name="l00204"></a>00204   }
+<a name="l00205"></a><a class="code" href="namespaceosl.html#af31845c2700b450343bcab2328966792">00205</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a70422d432ea203293983c215f392ca94">operator==</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> lhs, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> rhs)
+<a name="l00206"></a>00206   {
+<a name="l00207"></a>00207     <span class="keywordflow">return</span> lhs.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>() == rhs.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>();
+<a name="l00208"></a>00208   }
+<a name="l00209"></a><a class="code" href="namespaceosl.html#a918fa8e79327db559da1476f0027642e">00209</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a6c9d63268b3baf0225f14dcbc1ff1daa">operator!=</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> lhs, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> rhs)
+<a name="l00210"></a>00210   {
+<a name="l00211"></a>00211     <span class="keywordflow">return</span> ! (lhs == rhs);
+<a name="l00212"></a>00212   }
+<a name="l00213"></a>00213 
+<a name="l00214"></a>00214   std::ostream&amp; <a class="code" href="namespaceosl.html#ade332bb9130536a94fe4286a42701626">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <a class="code" href="classosl_1_1Move.html#ad8e5836194df2afb8537b3068baa2ab1">Move</a> <a class="code" href="classosl_1_1Move.html#ad842d2044f02db63d70b8f79a98c6618">move</a>);
+<a name="l00215"></a>00215 }
+<a name="l00216"></a>00216 <span class="preprocessor">#endif </span><span class="comment">/* _MOVE_H */</span>
+<a name="l00217"></a>00217 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00218"></a>00218 <span class="comment">// ;;; mode:c++</span>
+<a name="l00219"></a>00219 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00220"></a>00220 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

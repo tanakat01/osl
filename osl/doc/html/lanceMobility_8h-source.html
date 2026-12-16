@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>lanceMobility.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>lanceMobility.h</h1><a href="lanceMobility_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* lanceMobility.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef MOBILITY_LANCE_MOBILITY_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define MOBILITY_LANCE_MOBILITY_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="countMobility_8h.html">osl/mobility/countMobility.h</a>"</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="keyword">namespace </span>osl
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009   <span class="keyword">namespace </span>mobility
+<a name="l00010"></a>00010   {
+<a name="l00014"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html">00014</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html" title="盤上の香車の動けるマス">LanceMobility</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a>00016     <span class="keyword">public</span>:
+<a name="l00024"></a>00024       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00025"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae5ef8c5a0cc6974afbb013455932c9ef">00025</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae5ef8c5a0cc6974afbb013455932c9ef" title="縦方向， P : 駒pの持ち主 countAll : 利きに関係なく動けるマス countSafe : 相手の利きがない動けるマス...">countBoth</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,<span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae70ab06619de0566578a6e38177caa74" title="縦方向，利きに関係なく動けるマスの数">countAll</a>,<span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ad9d4b107d43e8d5903fb5a8778410834" title="縦方向，相手の利きがない動けるマスを求める">countSafe</a>){
+<a name="l00026"></a>00026         assert(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()==<a class="code" href="namespaceosl.html">LANCE</a>);
+<a name="l00027"></a>00027         assert(p.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>());
+<a name="l00028"></a>00028         assert(p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()==P);
+<a name="l00029"></a>00029         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00030"></a>00030         <a class="code" href="namespaceosl_1_1mobility.html" title="P : 駒pの持ち主 All : countAllを求めるかどうか? Safe : countAllを求めるかどうか?...">countMobilityBoth</a>(P,state,pos,DirectionPlayerTraits&lt;U,P&gt;::offset(),countAll,countSafe);
+<a name="l00031"></a>00031       }
+<a name="l00032"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#aba263d863f8ae9835b4a363a7f9c405b">00032</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae5ef8c5a0cc6974afbb013455932c9ef" title="縦方向， P : 駒pの持ち主 countAll : 利きに関係なく動けるマス countSafe : 相手の利きがない動けるマス...">countBoth</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,<span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae70ab06619de0566578a6e38177caa74" title="縦方向，利きに関係なく動けるマスの数">countAll</a>,<span class="keywordtype">int</span> &amp;<a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ad9d4b107d43e8d5903fb5a8778410834" title="縦方向，相手の利きがない動けるマスを求める">countSafe</a>){
+<a name="l00033"></a>00033         <span class="keywordflow">if</span>(pl==<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00034"></a>00034           countBoth&lt;BLACK&gt;(state,p,countAll,countSafe);
+<a name="l00035"></a>00035         <span class="keywordflow">else</span>
+<a name="l00036"></a>00036           countBoth&lt;WHITE&gt;(state,p,countAll,countSafe);
+<a name="l00037"></a>00037       }
+<a name="l00041"></a>00041       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00042"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae70ab06619de0566578a6e38177caa74">00042</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae70ab06619de0566578a6e38177caa74" title="縦方向，利きに関係なく動けるマスの数">countAll</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p){
+<a name="l00043"></a>00043         assert(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()==<a class="code" href="namespaceosl.html">LANCE</a>);
+<a name="l00044"></a>00044         assert(p.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>());
+<a name="l00045"></a>00045         assert(p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()==P);
+<a name="l00046"></a>00046         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00047"></a>00047         <span class="keywordflow">return</span> 
+<a name="l00048"></a>00048           <a class="code" href="namespaceosl_1_1mobility.html" title="利きに関係なく動けるマスの数">countMobilityAll</a>(P,state,pos,DirectionPlayerTraits&lt;U,P&gt;::offset());
+<a name="l00049"></a>00049       }
+<a name="l00050"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#a0c987bf5ab49bd6765a59a89efa7db57">00050</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ae70ab06619de0566578a6e38177caa74" title="縦方向，利きに関係なく動けるマスの数">countAll</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p){
+<a name="l00051"></a>00051         <span class="keywordflow">if</span>(pl==<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00052"></a>00052           <span class="keywordflow">return</span> countAll&lt;BLACK&gt;(state,p);
+<a name="l00053"></a>00053         <span class="keywordflow">else</span>
+<a name="l00054"></a>00054           <span class="keywordflow">return</span> countAll&lt;WHITE&gt;(state,p);
+<a name="l00055"></a>00055       }
+<a name="l00059"></a>00059       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00060"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ad9d4b107d43e8d5903fb5a8778410834">00060</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ad9d4b107d43e8d5903fb5a8778410834" title="縦方向，相手の利きがない動けるマスを求める">countSafe</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p){
+<a name="l00061"></a>00061         assert(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()==<a class="code" href="namespaceosl.html">LANCE</a>);
+<a name="l00062"></a>00062         assert(p.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>());
+<a name="l00063"></a>00063         assert(p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()==P);
+<a name="l00064"></a>00064         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00065"></a>00065         <span class="keywordflow">return</span> 
+<a name="l00066"></a>00066           <a class="code" href="namespaceosl_1_1mobility.html" title="相手の利きがない動けるマスを求める">countMobilitySafe</a>(P,state,pos,DirectionPlayerTraits&lt;U,P&gt;::offset());
+<a name="l00067"></a>00067       }
+<a name="l00068"></a><a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#aa2a407abe7be821c05ade1b30d8f53c6">00068</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1mobility_1_1LanceMobility.html#ad9d4b107d43e8d5903fb5a8778410834" title="縦方向，相手の利きがない動けるマスを求める">countSafe</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p){
+<a name="l00069"></a>00069         <span class="keywordflow">if</span>(pl==<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00070"></a>00070           <span class="keywordflow">return</span> countSafe&lt;BLACK&gt;(state,p);
+<a name="l00071"></a>00071         <span class="keywordflow">else</span>
+<a name="l00072"></a>00072           <span class="keywordflow">return</span> countSafe&lt;WHITE&gt;(state,p);
+<a name="l00073"></a>00073       }
+<a name="l00074"></a>00074     };
+<a name="l00075"></a>00075   }
+<a name="l00076"></a>00076 }
+<a name="l00077"></a>00077 <span class="preprocessor">#endif </span><span class="comment">/* MOBILITY_LANCE_MOBILITY_H */</span>
+<a name="l00078"></a>00078 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00079"></a>00079 <span class="comment">// ;;; mode:c++</span>
+<a name="l00080"></a>00080 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00081"></a>00081 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

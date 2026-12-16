@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>cuiClient.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>cuiClient.cc</h1><code>#include &quot;<a class="el" href="cuiClient_8h-source.html">osl/game_playing/cuiClient.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="gameState_8h-source.html">osl/game_playing/gameState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csaLogger_8h-source.html">osl/game_playing/csaLogger.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveWithComment_8h-source.html">osl/game_playing/moveWithComment.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+cuiClient.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="cuiClient_8cc__incl.gif" border="0" usemap="#cuiClient.cc_map" alt=""></center>
+<map name="cuiClient.cc_map">
+<area shape="rect" href="cuiClient_8h.html" title="osl/game_playing/cuiClient.h" alt="" coords="3143,84,3345,111"><area shape="rect" href="gameState_8h.html" title="osl/game_playing/gameState.h" alt="" coords="2551,84,2769,111"><area shape="rect" href="csaLogger_8h.html" title="osl/game_playing/csaLogger.h" alt="" coords="2205,703,2419,729"><area shape="rect" href="moveWithComment_8h.html" title="osl/game_playing/moveWithComment.h" alt="" coords="2844,84,3119,111"><area shape="rect" href="gameManager_8h.html" title="osl/game_playing/gameManager.h" alt="" coords="2936,471,3176,497"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2603,625,2731,652"><area shape="rect" href="timeKeeper_8h.html" title="osl/game_playing/timeKeeper.h" alt="" coords="2957,548,3176,575"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2437,548,2528,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1691,780,1784,807"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1584,625,1675,652"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1163,625,1267,652"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="772,703,865,729"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1096,780,1205,807"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1315,703,1405,729"><area shape="rect" href="hashEffectState_8h.html" title="osl/state/hashEffectState.h" alt="" coords="2004,161,2199,188"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1043,316,1235,343"><area shape="rect" href="hashState_8h.html" title="osl/hash/hashState.h" alt="" coords="2024,239,2179,265"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1408,393,1600,420"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="787,471,989,497"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="424,548,603,575"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="739,548,1037,575"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1800,548,2064,575"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1541,471,1709,497"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1920,625,2029,652"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="627,548,715,575"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1461,548,1573,575"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="2240,548,2363,575"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1163,548,1285,575"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="763,625,949,652"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1419,625,1560,652"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="195,548,400,575"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="2180,316,2321,343"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="3192,625,3336,652"><area shape="rect" href="boardKey_8h.html" title="osl/hash/boardKey.h" alt="" coords="2615,393,2761,420"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="2552,471,2680,497"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="3251,161,3363,188"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="3348,239,3511,265"></map>
+</div>
+
+<p>
+<a href="cuiClient_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>mtdf.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>mtdf.h</h1><a href="mtdf_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _MTDF_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _MTDF_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="searchTable_8h.html">osl/search/searchTable.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="searchBase_8h.html">osl/search/searchBase.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="searchFramework_8h.html">osl/search/searchFramework.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="nullWindowSearch_8h.html">osl/search/nullWindowSearch.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="searchMoveSorter_8h.html">osl/search/searchMoveSorter.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="hasTimer_8h.html">osl/search/hasTimer.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="dualCheckmateSearcher_8h.html">osl/checkmate/dualCheckmateSearcher.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="eval_2concept_8h.html">osl/eval/concept.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="realTime_8h.html">osl/misc/realTime.h</a>"</span>
+<a name="l00014"></a>00014 
+<a name="l00015"></a>00015 <span class="keyword">namespace </span>osl
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00018"></a>00018   {
+<a name="l00019"></a>00019     <span class="keyword">class </span>SimpleHashTable;
+<a name="l00020"></a>00020     <span class="keyword">class </span>SearchMove;
+<a name="l00021"></a>00021     <span class="keyword">class </span>BigramKillerMove;
+<a name="l00022"></a>00022     <span class="keyword">class </span>MtdfParShared;
+<a name="l00036"></a>00036     <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Eval, <span class="keyword">typename</span> MoveGenerator,
+<a name="l00037"></a>00037              <span class="keyword">typename</span> Table=SimpleHashTable,
+<a name="l00038"></a>00038              <span class="keyword">typename</span> Recorder=CountRecorder, 
+<a name="l00039"></a>00039              <span class="keyword">typename</span> Probabilities=RealizationProbability&gt;
+<a name="l00040"></a><a class="code" href="classosl_1_1search_1_1MTDF.html">00040</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1search_1_1MTDF.html" title="MTDF">MTDF</a> 
+<a name="l00041"></a>00041       : <span class="keyword">public</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド.">SearchBase</a>&lt;Eval,Table,Recorder,Probabilities&gt;,
+<a name="l00042"></a>00042         <span class="keyword">public</span> <a class="code" href="classosl_1_1search_1_1HasTimer.html">HasTimer</a>
+<a name="l00043"></a>00043     {
+<a name="l00044"></a>00044       <a class="code" href="classosl_1_1search_1_1MTDF.html#515731c8d05143503d9921705f950087">BOOST_CLASS_REQUIRE</a>(Eval, osl::eval, Concept);
+<a name="l00045"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#f5000d44556f31f9a01d26244e1e10f4">00045</a>       <span class="keyword">typedef</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド.">SearchBase&lt;Eval,Table,Recorder,Probabilities&gt;</a> <a class="code" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド.">base_t</a>;
+<a name="l00046"></a>00046     <span class="keyword">public</span>:
+<a name="l00047"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#0782cb1b739475127419d853624edce7">00047</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1search_1_1MTDF.html" title="MTDF">MTDF&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;</a> <a class="code" href="classosl_1_1search_1_1MTDF.html" title="MTDF">mtdf_t</a>;
+<a name="l00048"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#edcd81ade390f3321295f58726ea7c11">00048</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1search_1_1NullWindowSearch.html" title="null window search.">NullWindowSearch&lt;Eval,MoveGenerator,Table,Recorder,Probabilities&gt;</a> <a class="code" href="classosl_1_1search_1_1NullWindowSearch.html" title="null window search.">tester_t</a>;
+<a name="l00049"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#0a7c51d4f80be5d446d40316a4698406">00049</a>       <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#8738a8eaa910a6c089796757c3bfbb00">base_t::eval_t</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#0a7c51d4f80be5d446d40316a4698406">eval_t</a>;
+<a name="l00050"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#78e8a54c20a46ff73068b9d17a76ff10">00050</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> <a class="code" href="classosl_1_1misc_1_1RealTime.html">RealTime</a>;
+<a name="l00051"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#03a9a03e017c79159e9609ce94860b99">00051</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">DualCheckmateSearcher&lt;&gt;</a> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>;
+<a name="l00052"></a>00052 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00053"></a>00053 <span class="preprocessor"></span>      boost::shared_ptr&lt;CheckmateSearcherHolder&lt;checkmate_t&gt; &gt; checkmate_holder;
+<a name="l00054"></a>00054 <span class="preprocessor">#endif</span>
+<a name="l00055"></a>00055 <span class="preprocessor"></span>    <span class="keyword">private</span>:
+<a name="l00056"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#4a00276eb6179e068edad9e352878cb3">00056</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#4a00276eb6179e068edad9e352878cb3">threshold</a>;
+<a name="l00057"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#cc4c1faadfcf29440c48fd5d8fec7ad2">00057</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#a4e10e2b1189490942b88966446e7098">lower_bound</a>, <a class="code" href="classosl_1_1search_1_1MTDF.html#cc4c1faadfcf29440c48fd5d8fec7ad2">upper_bound</a>;
+<a name="l00058"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#4b4d108f346a3233319269c72f813c49">00058</a>       <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a> *<a class="code" href="classosl_1_1search_1_1MTDF.html#4b4d108f346a3233319269c72f813c49">checkmate_searcher</a>;
+<a name="l00059"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#acb59a5a88a1ed81ca0579160cedbeec">00059</a>       <a class="code" href="classosl_1_1search_1_1NullWindowSearch.html" title="null window search.">tester_t</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#acb59a5a88a1ed81ca0579160cedbeec">memory_tester</a>;
+<a name="l00060"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">00060</a>       <a class="code" href="classosl_1_1misc_1_1RealTime.html">RealTime</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a>;
+<a name="l00061"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#c8b5aff9c18c65b7981e219b42dbbe51">00061</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> *<a class="code" href="classosl_1_1search_1_1MTDF.html#c8b5aff9c18c65b7981e219b42dbbe51">root_ignore_moves</a>;
+<a name="l00062"></a>00062     <span class="keyword">public</span>:
+<a name="l00063"></a>00063       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#42c45e8aaeefc12cef670dd1c093e212">MTDF</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#351c5024a0c28f1dfb3e63f1eea93ad2">HashEffectState</a>&amp; s, 
+<a name="l00064"></a>00064                     <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">DualCheckmateSearcher&lt;&gt;</a>&amp; c,
+<a name="l00065"></a>00065                     Table&amp; t, Recorder&amp; r);
+<a name="l00066"></a>00066       <a class="code" href="classosl_1_1search_1_1MTDF.html#ba0a58ba84253a609887fc14b5b15776">~MTDF</a>();
+<a name="l00067"></a>00067 
+<a name="l00071"></a>00071       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#858abad451d17fcde17e38c59ed9102e" title="threshold の初期値を推定">setInitialGuess</a>(<span class="keywordtype">int</span> guess);
+<a name="l00073"></a>00073       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#858abad451d17fcde17e38c59ed9102e" title="threshold の初期値を推定">setInitialGuess</a>();
+<a name="l00074"></a>00074 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00075"></a>00075 <span class="preprocessor"></span>      <span class="keywordtype">void</span> setCheckmateSearcher(<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a> *c, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1Worker.html">Worker</a> *w);
+<a name="l00076"></a>00076 <span class="preprocessor">#endif</span>
+<a name="l00077"></a>00077 <span class="preprocessor"></span>      <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#5aaa72d70d60d7a742015b710048dff8">isReasonableMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pawn_sacrifice=1);
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079       <span class="comment">// 探索の入り口</span>
+<a name="l00081"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#0e57c8589ec480b0157698243c52523a">00081</a> <span class="comment"></span>      <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#0e57c8589ec480b0157698243c52523a" title="last_move を活用したい時はあらかじめ history にいれておく">setHistory</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a>&amp; <a class="code" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>)
+<a name="l00082"></a>00082       {
+<a name="l00083"></a>00083         <a class="code" href="classosl_1_1search_1_1MTDF.html#acb59a5a88a1ed81ca0579160cedbeec">memory_tester</a>.<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#0db9f2a84cc227a5856296c0a05f1065">setHistory</a>(history);
+<a name="l00084"></a>00084       }
+<a name="l00085"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#410cbca706b29b485819d20713cdee34">00085</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#410cbca706b29b485819d20713cdee34">setRootIgnoreMoves</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> *rim) { <a class="code" href="classosl_1_1search_1_1MTDF.html#c8b5aff9c18c65b7981e219b42dbbe51">root_ignore_moves</a> = rim; }
+<a name="l00090"></a>00090       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#651d0780a160a79d6b4f684078276831" title="通常呼ばれるメソッド">computeBestMove</a>(<span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#78e8a54c20a46ff73068b9d17a76ff10">RealTime</a>&amp; <a class="code" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a>=<a class="code" href="classosl_1_1search_1_1MTDF.html#78e8a54c20a46ff73068b9d17a76ff10">RealTime</a>(60));
+<a name="l00097"></a>00097       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#88149c1399a13a458452b88a98c6b17d" title="computeBestMove の iterative deepening version">computeBestMoveIteratively</a>(<span class="keywordtype">int</span> limit,
+<a name="l00098"></a>00098                                             <span class="keyword">const</span> <span class="keywordtype">int</span> step=100, 
+<a name="l00099"></a>00099                                             <span class="keyword">const</span> <span class="keywordtype">int</span> initialLimit=400,
+<a name="l00100"></a>00100                                             <span class="keywordtype">int</span> nodeLimit=1600000,
+<a name="l00101"></a>00101                                             <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>&amp; <a class="code" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a>
+<a name="l00102"></a>00102                                             =<a class="code" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>(60));
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104       <span class="keyword">const</span> AlarmSwitch <a class="code" href="classosl_1_1search_1_1MTDF.html#1044091f8a111d3134ef0dc247843fc0">alarmSwitch</a>();
+<a name="l00105"></a>00105       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move">BigramKillerMove</a>&amp; <a class="code" href="classosl_1_1search_1_1MTDF.html#8462bd7c858316bfc88ff46a0ea0be90">bigramKillerMove</a>();
+<a name="l00106"></a>00106       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#d5519ca01d919b50d85e64bdd16fce59">setBigramKillerMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move">BigramKillerMove</a>&amp; killers);
+<a name="l00107"></a>00107     <span class="keyword">private</span>:
+<a name="l00108"></a>00108       <span class="comment">// トップレベルの大きな関数</span>
+<a name="l00110"></a>00110 <span class="comment"></span>      <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00111"></a>00111       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#542478eb59b57c4c6c07d09a8b17688d" title="メインの探索">computeBestMoveOfPlayer</a>(<span class="keywordtype">int</span> limit);
+<a name="l00113"></a>00113       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00114"></a>00114       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#d7e2ebd153b2b5516b3bfb72b3661151" title="一度すべての手を眺めた後">retryByLowerF</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record, <span class="keywordtype">int</span> limit, 
+<a name="l00115"></a>00115                                <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; lower_moves, <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; higher_moves);
+<a name="l00126"></a>00126       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00127"></a>00127       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1MTDF.html#e7d18781aab7e961da47e18740375cf8" title="F を越える複数の手の中で最善手を選ぶ">selectBestMoveByHigherF</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record, <span class="keywordtype">int</span> limit, 
+<a name="l00128"></a>00128                                          <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; lower_moves, <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; higher_moves);
+<a name="l00129"></a>00129       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00130"></a>00130       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#05f2f748e68bf1c693cffbe1e8d1d476" title="新たな閾値を与えて higher_moves を絞る.">triageMovesSpeculatively</a>(<a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; higher_moves, <span class="keywordtype">int</span> limit,
+<a name="l00131"></a>00131                                     <span class="keywordtype">int</span> jump);
+<a name="l00132"></a>00132     <span class="keyword">public</span>:
+<a name="l00142"></a>00142       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00143"></a>00143       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#505365b167fc20b39778f976763dc230" title="トップレベル で moves の手を全部調べて lower_moves や higher_moves をメンテナンスする...">examineMoves</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *category_name, <span class="keywordtype">int</span>&amp; current_value, 
+<a name="l00144"></a>00144                         <span class="keywordtype">int</span> limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, 
+<a name="l00145"></a>00145                         <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; lower_moves, 
+<a name="l00146"></a>00146                         <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; higher_moves);
+<a name="l00147"></a>00147 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00148"></a>00148 <span class="preprocessor"></span>      <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00149"></a>00149       <span class="keywordtype">void</span> examineMovesParBlock(<span class="keyword">const</span> boost::shared_ptr&lt;MtdfParShared&gt;&amp;,
+<a name="l00150"></a>00150                                 <span class="keywordtype">int</span> limit, <span class="keywordtype">size_t</span> first, <span class="keywordtype">size_t</span> last);
+<a name="l00151"></a>00151       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00152"></a>00152       <span class="keywordtype">void</span> examineMovesPar(<span class="keywordtype">int</span>&amp; current_value, 
+<a name="l00153"></a>00153                            <span class="keywordtype">int</span> limit, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, 
+<a name="l00154"></a>00154                            <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; lower_moves, 
+<a name="l00155"></a>00155                            <a class="code" href="structosl_1_1search_1_1SearchMoveSorter.html" title="MTDF::computeBestMoveLower で評価値(上限)が高い順に手を並べる使用.">SearchMoveSorter&lt;P&gt;</a>&amp; higher_moves);
+<a name="l00156"></a>00156 <span class="preprocessor">#endif</span>
+<a name="l00157"></a>00157 <span class="preprocessor"></span>
+<a name="l00160"></a>00160       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#367f5f322f10d84fd95a2e7c9d85e24e" title="生成された moves を out に集める">gatherMoves</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>,
+<a name="l00161"></a>00161                        <a class="code" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>&amp; out);
+<a name="l00162"></a>00162     <span class="keyword">private</span>:
+<a name="l00169"></a>00169       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00170"></a>00170       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#deab16a4aabb7b3dc0a6d386aa3da606" title="move を探索し，max_value を(可能なら)更新する">testMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; move, <span class="keywordtype">int</span>&amp; val, <span class="keywordtype">int</span>&amp; max_value, <span class="keywordtype">int</span> limit);
+<a name="l00171"></a>00171     <span class="keyword">public</span>:
+<a name="l00172"></a>00172       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">DualCheckmateSearcher&lt;&gt;</a> *
+<a name="l00173"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#2ae0e47b08c06d07f1d67d9249f6e160">00173</a>       <a class="code" href="classosl_1_1search_1_1MTDF.html#2ae0e47b08c06d07f1d67d9249f6e160">checkmateSearcher</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#4b4d108f346a3233319269c72f813c49">checkmate_searcher</a>; }
+<a name="l00174"></a><a class="code" href="classosl_1_1search_1_1MTDF.html#7ab3e37056ff7d5ac9a8779196048511">00174</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1HistoryTable.html">HistoryTable</a>&amp; <a class="code" href="classosl_1_1search_1_1MTDF.html#7ab3e37056ff7d5ac9a8779196048511">historyTable</a>()<span class="keyword"> const </span>{ 
+<a name="l00175"></a>00175         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1MTDF.html#acb59a5a88a1ed81ca0579160cedbeec">memory_tester</a>.<a class="code" href="classosl_1_1search_1_1SearchStateCore.html#8b037a8cd5e539ce4f190b3e60efd9c7">historyTable</a>();
+<a name="l00176"></a>00176       }
+<a name="l00177"></a>00177     }; <span class="comment">// class MTDF</span>
+<a name="l00178"></a>00178   } <span class="comment">// namespace search</span>
+<a name="l00179"></a>00179   <span class="keyword">using</span> search::MTDF;
+<a name="l00180"></a>00180 } <span class="comment">// namespace osl</span>
+<a name="l00181"></a>00181 
+<a name="l00182"></a>00182 <span class="preprocessor">#endif </span><span class="comment">/* _MTDF_H */</span>
+<a name="l00183"></a>00183 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00184"></a>00184 <span class="comment">// ;;; mode:c++</span>
+<a name="l00185"></a>00185 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00186"></a>00186 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

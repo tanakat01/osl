@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>malloc_hook.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>malloc_hook.cc</h1><a href="tcmalloc-0_88_2malloc__hook_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// Copyright (c) 2005, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment">// All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment">// </span>
+<a name="l00004"></a>00004 <span class="comment">// Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment">// modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment">// met:</span>
+<a name="l00007"></a>00007 <span class="comment">// </span>
+<a name="l00008"></a>00008 <span class="comment">//     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment">// notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment">//     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment">// copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment">// in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment">// distribution.</span>
+<a name="l00014"></a>00014 <span class="comment">//     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment">// contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment">// this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment">// </span>
+<a name="l00018"></a>00018 <span class="comment">// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment">// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment">// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment">// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment">// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment">// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment">// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment">// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment">// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment">// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment">// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="comment">// ---</span>
+<a name="l00031"></a>00031 <span class="comment">// Author: Sanjay Ghemawat &lt;opensource@google.com&gt;</span>
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <span class="preprocessor">#include &lt;google/malloc_hook.h&gt;</span>
+<a name="l00034"></a>00034 <span class="preprocessor">#include "base/basictypes.h"</span>
+<a name="l00035"></a>00035 
+<a name="l00036"></a>00036 <a class="code" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">MallocHook::NewHook</a>    <a class="code" href="classMallocHook.html#318589c4d2acd2232b2a5fb0480e92f7">MallocHook::new_hook_</a> = NULL;
+<a name="l00037"></a>00037 <a class="code" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">MallocHook::DeleteHook</a> <a class="code" href="classMallocHook.html#a732c541d8572cc7a21dd52db4405db5">MallocHook::delete_hook_</a> = NULL;
+<a name="l00038"></a>00038 <a class="code" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MallocHook::MmapHook</a>   <a class="code" href="classMallocHook.html#02197a414eaa6588f3594b7f92b2e029">MallocHook::mmap_hook_</a> = NULL;
+<a name="l00039"></a>00039 <a class="code" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MallocHook::MunmapHook</a> <a class="code" href="classMallocHook.html#ed27db7de63fb1d3107b9f2b0a2491bc">MallocHook::munmap_hook_</a> = NULL;
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041 <span class="preprocessor">#if 0</span>
+<a name="l00042"></a>00042 <span class="preprocessor"></span><span class="comment">// On Linux/x86, we override mmap/munmap and provide support for</span>
+<a name="l00043"></a>00043 <span class="comment">// calling the related hooks.  </span>
+<a name="l00044"></a>00044 <span class="comment">//</span>
+<a name="l00045"></a>00045 <span class="comment">// We define mmap() and mmap64(), which somewhat reimplements libc's mmap </span>
+<a name="l00046"></a>00046 <span class="comment">// syscall stubs.  Unfortunately libc only exports the stubs via weak symbols </span>
+<a name="l00047"></a>00047 <span class="comment">// (which we're overriding with our mmap64() and mmap() wrappers) so we can't </span>
+<a name="l00048"></a>00048 <span class="comment">// just call through to them.</span>
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050 
+<a name="l00051"></a>00051 <span class="preprocessor">#if defined(__linux) &amp;&amp; (defined(__i386__) || defined(__x86_64__))</span>
+<a name="l00052"></a>00052 <span class="preprocessor"></span><span class="preprocessor">#include &lt;unistd.h&gt;</span>
+<a name="l00053"></a>00053 <span class="preprocessor">#include &lt;syscall.h&gt;</span>
+<a name="l00054"></a>00054 <span class="preprocessor">#include &lt;sys/mman.h&gt;</span>
+<a name="l00055"></a>00055 <span class="preprocessor">#include &lt;errno.h&gt;</span>
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 <span class="comment">// The x86-32 case and the x86-64 case differ:</span>
+<a name="l00058"></a>00058 <span class="comment">// 32b has a mmap2() syscall, 64b does not.</span>
+<a name="l00059"></a>00059 <span class="comment">// 64b and 32b have different calling conventions for mmap().</span>
+<a name="l00060"></a>00060 <span class="preprocessor"># if defined(__i386__) </span>
+<a name="l00061"></a>00061 <span class="preprocessor"></span>
+<a name="l00062"></a>00062 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* mmap64(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>,
+<a name="l00063"></a>00063                         <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags, 
+<a name="l00064"></a>00064                         <span class="keywordtype">int</span> fd, __off64_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00065"></a>00065 
+<a name="l00066"></a>00066   <span class="keywordtype">void</span> *result;
+<a name="l00067"></a>00067 
+<a name="l00068"></a>00068   <span class="comment">// Try mmap2() unless it's not supported</span>
+<a name="l00069"></a>00069   <span class="keyword">static</span> <span class="keywordtype">bool</span> have_mmap2 = <span class="keyword">true</span>;
+<a name="l00070"></a>00070   <span class="keywordflow">if</span> (have_mmap2) {
+<a name="l00071"></a>00071     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="tcmalloc-0_88_2system-alloc_8cc.html#cf2100606c2cc3ac23a92214e8018a2d">pagesize</a> = 0;
+<a name="l00072"></a>00072     <span class="keywordflow">if</span> (!pagesize) pagesize = getpagesize();
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074     <span class="comment">// Check that the offset is page aligned</span>
+<a name="l00075"></a>00075     <span class="keywordflow">if</span> (offset &amp; (pagesize - 1)) {
+<a name="l00076"></a>00076       result = MAP_FAILED;
+<a name="l00077"></a>00077       errno = EINVAL;
+<a name="l00078"></a>00078       <span class="keywordflow">goto</span> out;
+<a name="l00079"></a>00079     }
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081     result = (<span class="keywordtype">void</span> *)syscall(SYS_mmap2, 
+<a name="l00082"></a>00082                              start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset / pagesize);
+<a name="l00083"></a>00083     <span class="keywordflow">if</span> (result != MAP_FAILED || errno != ENOSYS)  <span class="keywordflow">goto</span> out;
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085     <span class="comment">// We don't have mmap2() after all - don't bother trying it in future</span>
+<a name="l00086"></a>00086     have_mmap2 = <span class="keyword">false</span>;
+<a name="l00087"></a>00087   }
+<a name="l00088"></a>00088 
+<a name="l00089"></a>00089   <span class="keywordflow">if</span> (((off_t)offset) != offset) {
+<a name="l00090"></a>00090     <span class="comment">// If we're trying to map a 64-bit offset, fail now since we don't</span>
+<a name="l00091"></a>00091     <span class="comment">// have 64-bit mmap() support.</span>
+<a name="l00092"></a>00092     result = MAP_FAILED;
+<a name="l00093"></a>00093     errno = EINVAL;
+<a name="l00094"></a>00094     <span class="keywordflow">goto</span> out;
+<a name="l00095"></a>00095   }
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097   {
+<a name="l00098"></a>00098     <span class="comment">// Fall back to old 32-bit offset mmap() call</span>
+<a name="l00099"></a>00099     <span class="comment">// Old syscall interface cannot handle six args, so pass in an array</span>
+<a name="l00100"></a>00100     <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a> args[6] = { (<a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, (off_t) offset };
+<a name="l00101"></a>00101     result = (<span class="keywordtype">void</span> *)syscall(SYS_mmap, args);
+<a name="l00102"></a>00102   }
+<a name="l00103"></a>00103  out:
+<a name="l00104"></a>00104   <a class="code" href="classMallocHook.html#5830dd13ecb8ec1d387dad280564eae3">MallocHook::InvokeMmapHook</a>(result, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset);
+<a name="l00105"></a>00105   <span class="keywordflow">return</span> result;
+<a name="l00106"></a>00106 
+<a name="l00107"></a>00107 }
+<a name="l00108"></a>00108 
+<a name="l00109"></a>00109 <span class="comment">//--------------------------------------------------------------------------//</span>
+<a name="l00110"></a>00110 
+<a name="l00111"></a>00111 <span class="preprocessor"># elif defined(__x86_64__)</span>
+<a name="l00112"></a>00112 <span class="preprocessor"></span>
+<a name="l00113"></a>00113 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* mmap64(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>,
+<a name="l00114"></a>00114                         <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags, 
+<a name="l00115"></a>00115                         <span class="keywordtype">int</span> fd, __off64_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00116"></a>00116 
+<a name="l00117"></a>00117   <span class="keywordtype">void</span> *result;
+<a name="l00118"></a>00118   result = (<span class="keywordtype">void</span> *)syscall(SYS_mmap, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset);
+<a name="l00119"></a>00119   <a class="code" href="classMallocHook.html#5830dd13ecb8ec1d387dad280564eae3">MallocHook::InvokeMmapHook</a>(result, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset);
+<a name="l00120"></a>00120   <span class="keywordflow">return</span> result;
+<a name="l00121"></a>00121 }
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123 <span class="preprocessor"># endif</span>
+<a name="l00124"></a>00124 <span class="preprocessor"></span>
+<a name="l00125"></a>00125 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* mmap(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>,
+<a name="l00126"></a>00126                       <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags, 
+<a name="l00127"></a>00127                       <span class="keywordtype">int</span> fd, off_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00128"></a>00128   <span class="keywordflow">return</span> mmap64(start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, 
+<a name="l00129"></a>00129                 static_cast&lt;size_t&gt;(offset)); <span class="comment">// avoid sign extension</span>
+<a name="l00130"></a>00130 }
+<a name="l00131"></a>00131 
+<a name="l00132"></a>00132 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">int</span> munmap(<span class="keywordtype">void</span>* start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00133"></a>00133   <a class="code" href="classMallocHook.html#cce2b6e9003d9c4f35224164596319ab">MallocHook::InvokeMunmapHook</a>(start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>);
+<a name="l00134"></a>00134   <span class="keywordflow">return</span> syscall(SYS_munmap, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>);
+<a name="l00135"></a>00135 }
+<a name="l00136"></a>00136 
+<a name="l00137"></a>00137 <span class="preprocessor">#endif</span>
+<a name="l00138"></a>00138 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::category::AddSupport</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1category.html">category</a>::<a class="el" href="structosl_1_1category_1_1AddSupport.html">AddSupport</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::category::AddSupport</h1><!-- doxytag: class="osl::category::AddSupport" --><!-- doxytag: inherits="osl::category::TableProbabilityCategory" -->利きを付けて守る手  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="defense_8h-source.html">defense.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::category::AddSupportに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1category_1_1AddSupport__inherit__graph.gif" border="0" usemap="#osl_1_1category_1_1AddSupport__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1category_1_1AddSupport__inherit__map">
+<area shape="rect" href="structosl_1_1category_1_1TableProbabilityCategory.html" title="osl::category::TableProbabilityCategory" alt="" coords="5,84,272,111"><area shape="rect" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計" alt="" coords="41,7,236,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::category::AddSupportのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1category_1_1AddSupport__coll__graph.gif" border="0" usemap="#osl_1_1category_1_1AddSupport__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1category_1_1AddSupport__coll__map">
+<area shape="rect" href="structosl_1_1category_1_1TableProbabilityCategory.html" title="osl::category::TableProbabilityCategory" alt="" coords="5,84,272,111"><area shape="rect" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計" alt="" coords="41,7,236,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1category_1_1AddSupport-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1AddSupport.html#1bcffacb21d3bff85ed434854354f127">getName</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1AddSupport.html#bf6e08cc43bee1e0c938db92c65fe4b6">getIndexIf</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> move, int pieceValue)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">move が，敵の利きのある味方の駒に利きをつける fixme: open attack による守りもなんとかしないと  <a href="#bf6e08cc43bee1e0c938db92c65fe4b6"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static std::pair&lt; bool, size_t &gt;&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1AddSupport.html#cd30ed43a61f87ec8fe7c618c7c4c0fc">getIndexIfByPlayer</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, <a class="el" href="classosl_1_1Move.html">Move</a> move, int pieceValue)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="structosl_1_1category_1_1Interpolator.html">Interpolator</a><br>
+&lt; <a class="el" href="classosl_1_1category_1_1PtypePtypeProbTable.html">PtypePtypeProbTable</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1AddSupport.html#0d74ef156afc4205705ee757cb58f5d4">probTable</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1category_1_1AddSupport_1_1Test.html">Test</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+利きを付けて守る手 
+<p> <a class="el" href="defense_8h-source.html">defense.h</a> の <a class="el" href="defense_8h-source.html#l00019">19</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="1bcffacb21d3bff85ed434854354f127"></a><!-- doxytag: member="osl::category::AddSupport::getName" ref="1bcffacb21d3bff85ed434854354f127" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char* osl::category::AddSupport::getName           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="defense_8h-source.html">defense.h</a> の <a class="el" href="defense_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bf6e08cc43bee1e0c938db92c65fe4b6"></a><!-- doxytag: member="osl::category::AddSupport::getIndexIf" ref="bf6e08cc43bee1e0c938db92c65fe4b6" args="(const CategoryEnv &amp;env, Move move, int pieceValue)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; bool, size_t &gt; osl::category::AddSupport::getIndexIf           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+move が，敵の利きのある味方の駒に利きをつける fixme: open attack による守りもなんとかしないと 
+<p>
+
+<p> <a class="el" href="defense_8cc-source.html">defense.cc</a> の <a class="el" href="defense_8cc-source.html#l00075">75</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="defense_8h-source.html#l00021">probTable</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, と <a class="el" href="categoryEnv_8h-source.html#l00029">osl::category::CategoryEnv::state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cd30ed43a61f87ec8fe7c618c7c4c0fc"></a><!-- doxytag: member="osl::category::AddSupport::getIndexIfByPlayer" ref="cd30ed43a61f87ec8fe7c618c7c4c0fc" args="(const CategoryEnv &amp;env, Move move, int pieceValue)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::pair&lt;bool,size_t&gt; osl::category::AddSupport::getIndexIfByPlayer           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pieceValue</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="0d74ef156afc4205705ee757cb58f5d4"></a><!-- doxytag: member="osl::category::AddSupport::probTable" ref="0d74ef156afc4205705ee757cb58f5d4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1category_1_1Interpolator.html">Interpolator</a>&lt;<a class="el" href="classosl_1_1category_1_1PtypePtypeProbTable.html">PtypePtypeProbTable</a>&gt; <a class="el" href="structosl_1_1category_1_1AddSupport.html#0d74ef156afc4205705ee757cb58f5d4">osl::category::AddSupport::probTable</a><code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="defense_8h-source.html">defense.h</a> の <a class="el" href="defense_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="defense_8cc-source.html#l00075">getIndexIf()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="defense_8h-source.html">defense.h</a><li><a class="el" href="defense_8cc-source.html">defense.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

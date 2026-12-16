@@ -1,0 +1,1643 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>構造体 osl::OslConfig</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="structosl_1_1OslConfig.html">osl::OslConfig</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pub-static-attribs">Static Public 変数</a> &#124;
+<a href="#pri-static-methods">Static Private メソッド</a> &#124;
+<a href="#pri-static-attribs">Static Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>構造体 osl::OslConfig</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::OslConfig" -->
+<p>osl の実行環境に関する指定  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="oslConfig_8h_source.html">oslConfig.h</a>&gt;</code></p>
+
+<p><a href="structosl_1_1OslConfig-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">UsiMode</a> { <a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697ad8bef3e2ad6da7de436c8bcfb369fdd5">NoUSI</a>, 
+<a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697aabd309615721cbaef2635bc0d9d83144">PortableUSI</a>, 
+<a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697ab56ff60b40cdc8eba1c02f19d657ce30">ExtendedUSI</a>
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#af6c33efbc7c640a60cc1a07b7c189b1b">home</a> (const std::string &amp;initialize_if_first_invocation=&quot;&quot;)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">compile時に指定されたディレクトリを返す.  <a href="#af6c33efbc7c640a60cc1a07b7c189b1b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a60543488069c0735356ca86a61983a7d">home_c_str</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a4c915ace6588f62f3e0419c64bfbd610">gpsusiConf</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#abfcdd9563f6e1a4c006dbedfee404f32">testPrivate</a> ()</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">テストケースのデータ  <a href="#abfcdd9563f6e1a4c006dbedfee404f32"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a476df0ff9a42273ea60b99076404cd88">testPublic</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#af59095c53850c4df69f6b239c2a8cfac">testPrivateFile</a> (const std::string &amp;filename)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ade3eb7470153d4c1fae5d0241476766b">testPublicFile</a> (const std::string &amp;filename)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#adcf7a952d325c3e6028f2e585e4b22bf">testCsaFile</a> (const std::string &amp;filename)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a9dc82d07ba002e1559d7214c28639bec">openingBook</a> (const std::string &amp;filenamme=&quot;&quot;)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">標準の定跡ファイルを返す  <a href="#a9dc82d07ba002e1559d7214c28639bec"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ae09f05ea2bced07191da9f84128aa4b2">setVerbose</a> (bool verbose)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">verbose</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a22034f4cdb32d00030dd8eb7a3e90f6f">showOslHome</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aa33a8af1098a5f8125f13d085b7dea9e">setNumCPUs</a> (int ncpu)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a25ea1eb0e6636885174c6e6f2c16ea2d">concurrency</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a8053eebd091428a5e8c15a7942ce79d4">dfpnMaxDepth</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#adc6b98e679ef8fdaa4f7d5961de74ad6">setDfpnMaxDepth</a> (int)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">UsiMode</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ae22f86b20aa8850fcfb3bbe2cf1f2238">usiMode</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a8563f7c308c056537d56c9a9396f8769">setUsiMode</a> (<a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">UsiMode</a> new_mode=PortableUSI)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ab9b8c9245e31b2b91cbfda7eccc3b170">usiModeInSilent</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a49f14f0aece4641bb765342b4843f710">setUsiSilent</a> (bool silent=true)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a67c60bc385fe429fdee817c3019f417a">searchExactValueInOneReply</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ace37ef913deb05a8021d36932bdc5f74">setSearchExactValueInOneReply</a> (bool new_value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ae556f38425c530b0b67ebe19cde3696f">residentMemoryUse</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a754d1a3b98628465ff2d87459da98f79">memoryUseLimit</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a678075ce3a6759688ffa156b135871ca">setMemoryUseLimit</a> (size_t limit)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static double&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#af43dc62927cfc2da997c9ceba9387c6c">memoryUseRatio</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ac1cb02e8bce5f5ad1226d4926cdace8d">isMemoryLimitEffective</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a8afa22e24e2f28b07dfddbcca8183a4b">setMemoryUsePercent</a> (double limit)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#adacc7e26df0eab9432f5c6f7f8d18cd7">evalRandom</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a6e0b2e0fc0ee08fd15ec539ca8402eb3">setEvalRandom</a> (unsigned int sigma)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a5b64d7c55f6882db971d936fb13de13a">setUsiOutputPawnValue</a> (int new_value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ab3a7c8ae1527ea52e6619f71e723386b">usiOutputPawnValue</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a2bd7dd89e4301b0bc04dee8bfdec68e6">inUnitTest</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#af66db3721f76163f118f06e8db35e340">inUnitTestShort</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ae621b524ce054aab50040ab6886012ac">inUnitTestLong</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aa41a863b6bbc15312772e79c91bf0ae7">setInUnitTest</a> (int new_value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a94b78d5c6ef488163f18fea444380769">setUp</a> ()</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">評価関数等を初期化.  <a href="#a94b78d5c6ef488163f18fea444380769"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aa51b7f7d13d4d41f3c87d17f64137dc2">hasByoyomi</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#abc73aba63bc9cc408b15d280e7ec6b84">setHasByoyomi</a> (bool)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a633ffdb00e76003e4f8a7b65205ca98c">healthCheck</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a398478a6ad8e5c5ae463b3845fcea8be">resignThreshold</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aaf12875bdc76e78f25f40ccdf4f019d3">configuration</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a1b5814cb7df3062fef78062b439bb391">registerInitializer</a> (std::function&lt; void()&gt;)</td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-attribs"></a>
+Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#afb3c3a5f7140941dc45a80055e0ae49f">MaxThreads</a> = 64</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static std::mutex&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a02c16ce896272e9b5496efa34e19a950">lock_io</a></td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-methods"></a>
+Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a877bed99e16c7a3b46dcdd3267ca2361">makeHome</a> (const std::string &amp;first_try=&quot;&quot;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ab45d2204c89dadfdd3533e0d257b7b7d">makeTest</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ad1db3522964843ba2d10c3a8c57f77df">makeTestPublic</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a8e89acb45e46d74fc4e455c12a3e72fe">isGoodDir</a> (const std::string &amp;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">trySetDir</a> (std::string &amp;, const std::string &amp;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ac526cd358dcc96ce18d2f5668bf90ebf">showOslHome</a> (const std::string &amp;)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-attribs"></a>
+Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aa4288fe2b8e9689217541c80747efffc">memory_use_limit</a> = system_memory_use_limit()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static double&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a5b94fc2368c33a53575e275d178c6b8a">memory_use_percent</a> = 100.0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a8cc7445dc43e2801f488d8869d55fc8a">memory_use_limit_system_max</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a6703ffa7b1afc6532e07644a4e584b2d">eval_random</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a02fb418965d3901aa6355cc1c8c1ad93">is_verbose</a> = false</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aaed326e7518d3962a5103ae5061dfef9">default_ncpus</a> = std::thread::hardware_concurrency()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ac60b20ba156448de65cbc9b06b541d9d">num_cpu</a> = <a class="el" href="structosl_1_1OslConfig.html#aaed326e7518d3962a5103ae5061dfef9">default_ncpus</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static volatile <a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">UsiMode</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aa4e634b3b8127a51fc44887cef015d4b">usi_mode</a> = osl::OslConfig::NoUSI</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static volatile bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aec6b2b002ca448a91616c5566677cf6a">usi_mode_silent</a> = false</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a2af42845f7a1a3abe3646654441b40d3">usi_output_pawn_value</a> = 100</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a5e9715c9f21088dec0b01251ceb4f6d2">search_exact_value_in_one_reply</a> = false</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#aa61dbbb14f9816d2277cd97d21eae0cd">has_byoyomi</a> = false</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static volatile bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a5a7d61fab28cf62cc1f1494755feda71">force_root_window</a> = false</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static volatile int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a393a6a8d28b3d4a76b1479aebf9c7343">root_window_alpha</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static volatile int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#ad8492cbf4fad481043312b34fa23a2f4">root_window_beta</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static volatile int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a27dcc8b47691aaf0bd5c0d18b0a1d856">in_unit_test</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1OslConfig.html#a5abff8be0ed6fd710862018f40ae48e7">dfpn_max_depth</a> = 256</td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>osl の実行環境に関する指定 </p>
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00018">18</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="a776da540ac1c3ec8641a2f67ed12a697"></a><!-- doxytag: member="osl::OslConfig::UsiMode" ref="a776da540ac1c3ec8641a2f67ed12a697" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">osl::OslConfig::UsiMode</a></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a776da540ac1c3ec8641a2f67ed12a697ad8bef3e2ad6da7de436c8bcfb369fdd5"></a><!-- doxytag: member="NoUSI" ref="a776da540ac1c3ec8641a2f67ed12a697ad8bef3e2ad6da7de436c8bcfb369fdd5" args="" -->NoUSI</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a776da540ac1c3ec8641a2f67ed12a697aabd309615721cbaef2635bc0d9d83144"></a><!-- doxytag: member="PortableUSI" ref="a776da540ac1c3ec8641a2f67ed12a697aabd309615721cbaef2635bc0d9d83144" args="" -->PortableUSI</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a776da540ac1c3ec8641a2f67ed12a697ab56ff60b40cdc8eba1c02f19d657ce30"></a><!-- doxytag: member="ExtendedUSI" ref="a776da540ac1c3ec8641a2f67ed12a697ab56ff60b40cdc8eba1c02f19d657ce30" args="" -->ExtendedUSI</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00049">49</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a25ea1eb0e6636885174c6e6f2c16ea2d"></a><!-- doxytag: member="osl::OslConfig::concurrency" ref="a25ea1eb0e6636885174c6e6f2c16ea2d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::OslConfig::concurrency </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00133">133</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00020">MaxThreads</a>, <a class="el" href="evalTraits_8h_source.html#l00092">osl::eval::min()</a>, と <a class="el" href="oslConfig_8h_source.html#l00113">num_cpu</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aaf12875bdc76e78f25f40ccdf4f019d3"></a><!-- doxytag: member="osl::OslConfig::configuration" ref="aaf12875bdc76e78f25f40ccdf4f019d3" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string osl::OslConfig::configuration </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00500">500</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="config_8h_source.html#l00006">OSL_WORDSIZE</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8053eebd091428a5e8c15a7942ce79d4"></a><!-- doxytag: member="osl::OslConfig::dfpnMaxDepth" ref="a8053eebd091428a5e8c15a7942ce79d4" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::OslConfig::dfpnMaxDepth </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00491">491</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00121">dfpn_max_depth</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adacc7e26df0eab9432f5c6f7f8d18cd7"></a><!-- doxytag: member="osl::OslConfig::evalRandom" ref="adacc7e26df0eab9432f5c6f7f8d18cd7" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static unsigned int osl::OslConfig::evalRandom </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl class="return"><dt><b>戻り値:</b></dt><dd>standard deviation of normal distribution </dd></dl>
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00081">81</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00110">eval_random</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4c915ace6588f62f3e0419c64bfbd610"></a><!-- doxytag: member="osl::OslConfig::gpsusiConf" ref="a4c915ace6588f62f3e0419c64bfbd610" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string osl::OslConfig::gpsusiConf </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00250">250</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00213">makeHome()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa51b7f7d13d4d41f3c87d17f64137dc2"></a><!-- doxytag: member="osl::OslConfig::hasByoyomi" ref="aa51b7f7d13d4d41f3c87d17f64137dc2" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::OslConfig::hasByoyomi </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00175">175</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00117">has_byoyomi</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a633ffdb00e76003e4f8a7b65205ca98c"></a><!-- doxytag: member="osl::OslConfig::healthCheck" ref="a633ffdb00e76003e4f8a7b65205ca98c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::OslConfig::healthCheck </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00453">453</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="progress_8cc_source.html#l00288">osl::progress::ml::NewProgress::defaultFilename()</a>, <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>, <a class="el" href="oslConfig_8cc_source.html#l00438">setUp()</a>, <a class="el" href="oslConfig_8cc_source.html#l00140">setVerbose()</a>, <a class="el" href="oslConfig_8cc_source.html#l00191">showOslHome()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00145">verbose()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af6c33efbc7c640a60cc1a07b7c189b1b"></a><!-- doxytag: member="osl::OslConfig::home" ref="af6c33efbc7c640a60cc1a07b7c189b1b" args="(const std::string &amp;initialize_if_first_invocation=&quot;&quot;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; osl::OslConfig::home </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>initialize_if_first_invocation</em> = <code>&quot;&quot;</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>compile時に指定されたディレクトリを返す. </p>
+<p>実行時の指定は環境変数が基本 </p>
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00239">239</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00213">makeHome()</a>.</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00672">osl::rating::FeatureSet::defaultDirectory()</a>, <a class="el" href="progress_8cc_source.html#l00288">osl::progress::ml::NewProgress::defaultFilename()</a>, <a class="el" href="openMidEndingEval_8cc_source.html#l00486">osl::eval::ml::OpenMidEndingEval::defaultFilename()</a>, <a class="el" href="oslConfig_8cc_source.html#l00453">healthCheck()</a>, <a class="el" href="oslConfig_8cc_source.html#l00245">home_c_str()</a>, <a class="el" href="oslConfig_8cc_source.html#l00274">makeTest()</a>, <a class="el" href="oslConfig_8cc_source.html#l00287">makeTestPublic()</a>, <a class="el" href="oslConfig_8cc_source.html#l00369">openingBook()</a>, <a class="el" href="featureSet___8cc_source.html#l00299">osl::move_probability::StandardFeatureSet::setUp()</a>, <a class="el" href="oslConfig_8cc_source.html#l00191">showOslHome()</a>, と <a class="el" href="featureSet_8cc_source.html#l00680">osl::rating::StandardFeatureSet::StandardFeatureSet()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a60543488069c0735356ca86a61983a7d"></a><!-- doxytag: member="osl::OslConfig::home_c_str" ref="a60543488069c0735356ca86a61983a7d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * osl::OslConfig::home_c_str </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00245">245</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2bd7dd89e4301b0bc04dee8bfdec68e6"></a><!-- doxytag: member="osl::OslConfig::inUnitTest" ref="a2bd7dd89e4301b0bc04dee8bfdec68e6" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::OslConfig::inUnitTest </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl class="return"><dt><b>戻り値:</b></dt><dd>0 not testing, 1 short test, 2 long test </dd></dl>
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00087">87</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00120">in_unit_test</a>.</p>
+
+<p>参照元 <a class="el" href="csa_8cc_source.html#l00247">osl::csa::CsaFileMinimal::parseLine()</a>, と <a class="el" href="csaRecord_8cc_source.html#l00153">osl::record::CsaFile::read()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae621b524ce054aab50040ab6886012ac"></a><!-- doxytag: member="osl::OslConfig::inUnitTestLong" ref="ae621b524ce054aab50040ab6886012ac" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::OslConfig::inUnitTestLong </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00089">89</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00120">in_unit_test</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af66db3721f76163f118f06e8db35e340"></a><!-- doxytag: member="osl::OslConfig::inUnitTestShort" ref="af66db3721f76163f118f06e8db35e340" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::OslConfig::inUnitTestShort </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00120">in_unit_test</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8e89acb45e46d74fc4e455c12a3e72fe"></a><!-- doxytag: member="osl::OslConfig::isGoodDir" ref="a8e89acb45e46d74fc4e455c12a3e72fe" args="(const std::string &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::OslConfig::isGoodDir </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>dir</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00196">196</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00202">trySetDir()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac1cb02e8bce5f5ad1226d4926cdace8d"></a><!-- doxytag: member="osl::OslConfig::isMemoryLimitEffective" ref="ac1cb02e8bce5f5ad1226d4926cdace8d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::OslConfig::isMemoryLimitEffective </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00068">68</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00107">memory_use_limit</a>, <a class="el" href="oslConfig_8h_source.html#l00109">memory_use_limit_system_max</a>, と <a class="el" href="oslConfig_8cc_source.html#l00388">residentMemoryUse()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a877bed99e16c7a3b46dcdd3267ca2361"></a><!-- doxytag: member="osl::OslConfig::makeHome" ref="a877bed99e16c7a3b46dcdd3267ca2361" args="(const std::string &amp;first_try=&quot;&quot;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string osl::OslConfig::makeHome </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>first_try</em> = <code>&quot;&quot;</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00213">213</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00191">showOslHome()</a>, <a class="el" href="oslConfig_8cc_source.html#l00202">trySetDir()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00145">verbose()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00250">gpsusiConf()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab45d2204c89dadfdd3533e0d257b7b7d"></a><!-- doxytag: member="osl::OslConfig::makeTest" ref="ab45d2204c89dadfdd3533e0d257b7b7d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string osl::OslConfig::makeTest </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00274">274</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00202">trySetDir()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00300">testPrivate()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad1db3522964843ba2d10c3a8c57f77df"></a><!-- doxytag: member="osl::OslConfig::makeTestPublic" ref="ad1db3522964843ba2d10c3a8c57f77df" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string osl::OslConfig::makeTestPublic </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00287">287</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00202">trySetDir()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00306">testPublic()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a754d1a3b98628465ff2d87459da98f79"></a><!-- doxytag: member="osl::OslConfig::memoryUseLimit" ref="a754d1a3b98628465ff2d87459da98f79" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static size_t osl::OslConfig::memoryUseLimit </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00107">memory_use_limit</a>, と <a class="el" href="oslConfig_8h_source.html#l00108">memory_use_percent</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00064">memoryUseRatio()</a>, と <a class="el" href="dualDfpn_8cc_source.html#l00301">osl::checkmate::DualDfpn::runGC()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af43dc62927cfc2da997c9ceba9387c6c"></a><!-- doxytag: member="osl::OslConfig::memoryUseRatio" ref="af43dc62927cfc2da997c9ceba9387c6c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static double osl::OslConfig::memoryUseRatio </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00059">memoryUseLimit()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00388">residentMemoryUse()</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01217">osl::checkmate::DfpnTable::runGC()</a>, と <a class="el" href="dfpn_8cc_source.html#l00294">osl::checkmate::DfpnPathTable::runGC()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9dc82d07ba002e1559d7214c28639bec"></a><!-- doxytag: member="osl::OslConfig::openingBook" ref="a9dc82d07ba002e1559d7214c28639bec" args="(const std::string &amp;filenamme=&quot;&quot;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * osl::OslConfig::openingBook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>filenamme</em> = <code>&quot;&quot;</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>標準の定跡ファイルを返す </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>filename</em>&nbsp;</td><td>specify to use non-standard file (absolute path, or <a class="el" href="structosl_1_1OslConfig.html#af6c33efbc7c640a60cc1a07b7c189b1b" title="compile時に指定されたディレクトリを返す.">home()</a>/data/filename otherwise) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00369">369</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>.</p>
+
+<p>参照元 <a class="el" href="bookInMemory_8cc_source.html#l00056">osl::book::BookInMemory::readAll()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1b5814cb7df3062fef78062b439bb391"></a><!-- doxytag: member="osl::OslConfig::registerInitializer" ref="a1b5814cb7df3062fef78062b439bb391" args="(std::function&lt; void()&gt;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::registerInitializer </td>
+          <td>(</td>
+          <td class="paramtype">std::function&lt; void()&gt;&nbsp;</td>
+          <td class="paramname"> <em>f</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00449">449</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00432">function_vector()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00129">osl::SetUpRegister::SetUpRegister()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae556f38425c530b0b67ebe19cde3696f"></a><!-- doxytag: member="osl::OslConfig::residentMemoryUse" ref="ae556f38425c530b0b67ebe19cde3696f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::OslConfig::residentMemoryUse </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00388">388</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00068">isMemoryLimitEffective()</a>, と <a class="el" href="oslConfig_8h_source.html#l00064">memoryUseRatio()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a398478a6ad8e5c5ae463b3845fcea8be"></a><!-- doxytag: member="osl::OslConfig::resignThreshold" ref="a398478a6ad8e5c5ae463b3845fcea8be" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::OslConfig::resignThreshold </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00267">267</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a67c60bc385fe429fdee817c3019f417a"></a><!-- doxytag: member="osl::OslConfig::searchExactValueInOneReply" ref="a67c60bc385fe429fdee817c3019f417a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::OslConfig::searchExactValueInOneReply </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00166">166</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00117">search_exact_value_in_one_reply</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adc6b98e679ef8fdaa4f7d5961de74ad6"></a><!-- doxytag: member="osl::OslConfig::setDfpnMaxDepth" ref="adc6b98e679ef8fdaa4f7d5961de74ad6" args="(int)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setDfpnMaxDepth </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>new_depth</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00495">495</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00121">dfpn_max_depth</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6e0b2e0fc0ee08fd15ec539ca8402eb3"></a><!-- doxytag: member="osl::OslConfig::setEvalRandom" ref="a6e0b2e0fc0ee08fd15ec539ca8402eb3" args="(unsigned int sigma)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::OslConfig::setEvalRandom </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>sigma</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00110">eval_random</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abc73aba63bc9cc408b15d280e7ec6b84"></a><!-- doxytag: member="osl::OslConfig::setHasByoyomi" ref="abc73aba63bc9cc408b15d280e7ec6b84" args="(bool)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setHasByoyomi </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00180">180</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00117">has_byoyomi</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa41a863b6bbc15312772e79c91bf0ae7"></a><!-- doxytag: member="osl::OslConfig::setInUnitTest" ref="aa41a863b6bbc15312772e79c91bf0ae7" args="(int new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::OslConfig::setInUnitTest </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00090">90</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00120">in_unit_test</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a678075ce3a6759688ffa156b135871ca"></a><!-- doxytag: member="osl::OslConfig::setMemoryUseLimit" ref="a678075ce3a6759688ffa156b135871ca" args="(size_t limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::OslConfig::setMemoryUseLimit </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00063">63</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00107">memory_use_limit</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8afa22e24e2f28b07dfddbcca8183a4b"></a><!-- doxytag: member="osl::OslConfig::setMemoryUsePercent" ref="a8afa22e24e2f28b07dfddbcca8183a4b" args="(double limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::OslConfig::setMemoryUsePercent </td>
+          <td>(</td>
+          <td class="paramtype">double&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h_source.html#l00084">osl::eval::max()</a>, <a class="el" href="oslConfig_8h_source.html#l00108">memory_use_percent</a>, と <a class="el" href="evalTraits_8h_source.html#l00092">osl::eval::min()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa33a8af1098a5f8125f13d085b7dea9e"></a><!-- doxytag: member="osl::OslConfig::setNumCPUs" ref="aa33a8af1098a5f8125f13d085b7dea9e" args="(int ncpu)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setNumCPUs </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>ncpu</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00020">MaxThreads</a>, と <a class="el" href="oslConfig_8h_source.html#l00113">num_cpu</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ace37ef913deb05a8021d36932bdc5f74"></a><!-- doxytag: member="osl::OslConfig::setSearchExactValueInOneReply" ref="ace37ef913deb05a8021d36932bdc5f74" args="(bool new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setSearchExactValueInOneReply </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00170">170</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00117">search_exact_value_in_one_reply</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a94b78d5c6ef488163f18fea444380769"></a><!-- doxytag: member="osl::OslConfig::setUp" ref="a94b78d5c6ef488163f18fea444380769" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setUp </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>評価関数等を初期化. </p>
+<p>mainの中で一度呼ぶ必要がある </p>
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00438">438</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00432">function_vector()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00453">healthCheck()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8563f7c308c056537d56c9a9396f8769"></a><!-- doxytag: member="osl::OslConfig::setUsiMode" ref="a8563f7c308c056537d56c9a9396f8769" args="(UsiMode new_mode=PortableUSI)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setUsiMode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">UsiMode</a>&nbsp;</td>
+          <td class="paramname"> <em>new_mode</em> = <code>PortableUSI</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00154">154</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00114">usi_mode</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5b64d7c55f6882db971d936fb13de13a"></a><!-- doxytag: member="osl::OslConfig::setUsiOutputPawnValue" ref="a5b64d7c55f6882db971d936fb13de13a" args="(int new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::OslConfig::setUsiOutputPawnValue </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00116">usi_output_pawn_value</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a49f14f0aece4641bb765342b4843f710"></a><!-- doxytag: member="osl::OslConfig::setUsiSilent" ref="a49f14f0aece4641bb765342b4843f710" args="(bool silent=true)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setUsiSilent </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>silent</em> = <code>true</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00162">162</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00115">usi_mode_silent</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae09f05ea2bced07191da9f84128aa4b2"></a><!-- doxytag: member="osl::OslConfig::setVerbose" ref="ae09f05ea2bced07191da9f84128aa4b2" args="(bool verbose)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::setVerbose </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00140">140</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00111">is_verbose</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00453">healthCheck()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a22034f4cdb32d00030dd8eb7a3e90f6f"></a><!-- doxytag: member="osl::OslConfig::showOslHome" ref="a22034f4cdb32d00030dd8eb7a3e90f6f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::showOslHome </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00191">191</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00239">home()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00453">healthCheck()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00213">makeHome()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac526cd358dcc96ce18d2f5668bf90ebf"></a><!-- doxytag: member="osl::OslConfig::showOslHome" ref="ac526cd358dcc96ce18d2f5668bf90ebf" args="(const std::string &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::showOslHome </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>home</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00185">185</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="config_8h_source.html#l00006">OSL_WORDSIZE</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="adcf7a952d325c3e6028f2e585e4b22bf"></a><!-- doxytag: member="osl::OslConfig::testCsaFile" ref="adcf7a952d325c3e6028f2e585e4b22bf" args="(const std::string &amp;filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * osl::OslConfig::testCsaFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>filename</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00359">359</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00306">testPublic()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abfcdd9563f6e1a4c006dbedfee404f32"></a><!-- doxytag: member="osl::OslConfig::testPrivate" ref="abfcdd9563f6e1a4c006dbedfee404f32" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string osl::OslConfig::testPrivate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>テストケースのデータ </p>
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00300">300</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00274">makeTest()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00339">testPrivateFile()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af59095c53850c4df69f6b239c2a8cfac"></a><!-- doxytag: member="osl::OslConfig::testPrivateFile" ref="af59095c53850c4df69f6b239c2a8cfac" args="(const std::string &amp;filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * osl::OslConfig::testPrivateFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>filename</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00339">339</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00300">testPrivate()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a476df0ff9a42273ea60b99076404cd88"></a><!-- doxytag: member="osl::OslConfig::testPublic" ref="a476df0ff9a42273ea60b99076404cd88" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string osl::OslConfig::testPublic </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00306">306</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00287">makeTestPublic()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00359">testCsaFile()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00349">testPublicFile()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ade3eb7470153d4c1fae5d0241476766b"></a><!-- doxytag: member="osl::OslConfig::testPublicFile" ref="ade3eb7470153d4c1fae5d0241476766b" args="(const std::string &amp;filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * osl::OslConfig::testPublicFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>filename</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00349">349</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00306">testPublic()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2fb02acae5e766079cf502992cca67c4"></a><!-- doxytag: member="osl::OslConfig::trySetDir" ref="a2fb02acae5e766079cf502992cca67c4" args="(std::string &amp;, const std::string &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::OslConfig::trySetDir </td>
+          <td>(</td>
+          <td class="paramtype">std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>dir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>candidate</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00202">202</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc_source.html#l00196">isGoodDir()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00145">verbose()</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00213">makeHome()</a>, <a class="el" href="oslConfig_8cc_source.html#l00274">makeTest()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00287">makeTestPublic()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae22f86b20aa8850fcfb3bbe2cf1f2238"></a><!-- doxytag: member="osl::OslConfig::usiMode" ref="ae22f86b20aa8850fcfb3bbe2cf1f2238" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">osl::OslConfig::UsiMode</a> osl::OslConfig::usiMode </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00150">150</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00114">usi_mode</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab9b8c9245e31b2b91cbfda7eccc3b170"></a><!-- doxytag: member="osl::OslConfig::usiModeInSilent" ref="ab9b8c9245e31b2b91cbfda7eccc3b170" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::OslConfig::usiModeInSilent </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00158">158</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00115">usi_mode_silent</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab3a7c8ae1527ea52e6619f71e723386b"></a><!-- doxytag: member="osl::OslConfig::usiOutputPawnValue" ref="ab3a7c8ae1527ea52e6619f71e723386b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::OslConfig::usiOutputPawnValue </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00116">usi_output_pawn_value</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a40dc7ea7ceee9c433d77726ab4379b9d"></a><!-- doxytag: member="osl::OslConfig::verbose" ref="a40dc7ea7ceee9c433d77726ab4379b9d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::OslConfig::verbose </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a> の <a class="el" href="oslConfig_8cc_source.html#l00145">145</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8h_source.html#l00111">is_verbose</a>.</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00453">healthCheck()</a>, <a class="el" href="oslConfig_8cc_source.html#l00213">makeHome()</a>, <a class="el" href="binaryIO_8cc_source.html#l00123">osl::misc::BinaryElementReader&lt; T &gt;::State&lt; T &gt;::tryRead()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00202">trySetDir()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="aaed326e7518d3962a5103ae5061dfef9"></a><!-- doxytag: member="osl::OslConfig::default_ncpus" ref="aaed326e7518d3962a5103ae5061dfef9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="structosl_1_1OslConfig.html#aaed326e7518d3962a5103ae5061dfef9">osl::OslConfig::default_ncpus</a> = std::thread::hardware_concurrency()<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00112">112</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a5abff8be0ed6fd710862018f40ae48e7"></a><!-- doxytag: member="osl::OslConfig::dfpn_max_depth" ref="a5abff8be0ed6fd710862018f40ae48e7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structosl_1_1OslConfig.html#a5abff8be0ed6fd710862018f40ae48e7">osl::OslConfig::dfpn_max_depth</a> = 256<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00121">121</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00491">dfpnMaxDepth()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00495">setDfpnMaxDepth()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6703ffa7b1afc6532e07644a4e584b2d"></a><!-- doxytag: member="osl::OslConfig::eval_random" ref="a6703ffa7b1afc6532e07644a4e584b2d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="structosl_1_1OslConfig.html#a6703ffa7b1afc6532e07644a4e584b2d">osl::OslConfig::eval_random</a> = 0<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00110">110</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00081">evalRandom()</a>, と <a class="el" href="oslConfig_8h_source.html#l00082">setEvalRandom()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5a7d61fab28cf62cc1f1494755feda71"></a><!-- doxytag: member="osl::OslConfig::force_root_window" ref="a5a7d61fab28cf62cc1f1494755feda71" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool <a class="el" href="structosl_1_1OslConfig.html#a5a7d61fab28cf62cc1f1494755feda71">osl::OslConfig::force_root_window</a> = false<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00118">118</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="aa61dbbb14f9816d2277cd97d21eae0cd"></a><!-- doxytag: member="osl::OslConfig::has_byoyomi" ref="aa61dbbb14f9816d2277cd97d21eae0cd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1OslConfig.html#aa61dbbb14f9816d2277cd97d21eae0cd">osl::OslConfig::has_byoyomi</a> = false<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00175">hasByoyomi()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00180">setHasByoyomi()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a27dcc8b47691aaf0bd5c0d18b0a1d856"></a><!-- doxytag: member="osl::OslConfig::in_unit_test" ref="a27dcc8b47691aaf0bd5c0d18b0a1d856" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int <a class="el" href="structosl_1_1OslConfig.html#a27dcc8b47691aaf0bd5c0d18b0a1d856">osl::OslConfig::in_unit_test</a> = 0<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00120">120</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00087">inUnitTest()</a>, <a class="el" href="oslConfig_8h_source.html#l00089">inUnitTestLong()</a>, <a class="el" href="oslConfig_8h_source.html#l00088">inUnitTestShort()</a>, と <a class="el" href="oslConfig_8h_source.html#l00090">setInUnitTest()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a02fb418965d3901aa6355cc1c8c1ad93"></a><!-- doxytag: member="osl::OslConfig::is_verbose" ref="a02fb418965d3901aa6355cc1c8c1ad93" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1OslConfig.html#a02fb418965d3901aa6355cc1c8c1ad93">osl::OslConfig::is_verbose</a> = false<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00140">setVerbose()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00145">verbose()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a02c16ce896272e9b5496efa34e19a950"></a><!-- doxytag: member="osl::OslConfig::lock_io" ref="a02c16ce896272e9b5496efa34e19a950" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::mutex <a class="el" href="structosl_1_1OslConfig.html#a02c16ce896272e9b5496efa34e19a950">osl::OslConfig::lock_io</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00123">123</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="afb3c3a5f7140941dc45a80055e0ae49f"></a><!-- doxytag: member="osl::OslConfig::MaxThreads" ref="afb3c3a5f7140941dc45a80055e0ae49f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="structosl_1_1OslConfig.html#afb3c3a5f7140941dc45a80055e0ae49f">osl::OslConfig::MaxThreads</a> = 64<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00133">concurrency()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00124">setNumCPUs()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa4288fe2b8e9689217541c80747efffc"></a><!-- doxytag: member="osl::OslConfig::memory_use_limit" ref="aa4288fe2b8e9689217541c80747efffc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="structosl_1_1OslConfig.html#aa4288fe2b8e9689217541c80747efffc">osl::OslConfig::memory_use_limit</a> = system_memory_use_limit()<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00068">isMemoryLimitEffective()</a>, <a class="el" href="oslConfig_8h_source.html#l00059">memoryUseLimit()</a>, と <a class="el" href="oslConfig_8h_source.html#l00063">setMemoryUseLimit()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8cc7445dc43e2801f488d8869d55fc8a"></a><!-- doxytag: member="osl::OslConfig::memory_use_limit_system_max" ref="a8cc7445dc43e2801f488d8869d55fc8a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="structosl_1_1OslConfig.html#a8cc7445dc43e2801f488d8869d55fc8a">osl::OslConfig::memory_use_limit_system_max</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> 
+
+
+
+  <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::numeric_limits&lt;rlim_t&gt;::max</a>()
+</pre></div>
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00109">109</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00068">isMemoryLimitEffective()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5b94fc2368c33a53575e275d178c6b8a"></a><!-- doxytag: member="osl::OslConfig::memory_use_percent" ref="a5b94fc2368c33a53575e275d178c6b8a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structosl_1_1OslConfig.html#a5b94fc2368c33a53575e275d178c6b8a">osl::OslConfig::memory_use_percent</a> = 100.0<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00108">108</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00059">memoryUseLimit()</a>, と <a class="el" href="oslConfig_8h_source.html#l00073">setMemoryUsePercent()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac60b20ba156448de65cbc9b06b541d9d"></a><!-- doxytag: member="osl::OslConfig::num_cpu" ref="ac60b20ba156448de65cbc9b06b541d9d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structosl_1_1OslConfig.html#ac60b20ba156448de65cbc9b06b541d9d">osl::OslConfig::num_cpu</a> = <a class="el" href="structosl_1_1OslConfig.html#aaed326e7518d3962a5103ae5061dfef9">default_ncpus</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00133">concurrency()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00124">setNumCPUs()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a393a6a8d28b3d4a76b1479aebf9c7343"></a><!-- doxytag: member="osl::OslConfig::root_window_alpha" ref="a393a6a8d28b3d4a76b1479aebf9c7343" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int <a class="el" href="structosl_1_1OslConfig.html#a393a6a8d28b3d4a76b1479aebf9c7343">osl::OslConfig::root_window_alpha</a> = 0<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00119">119</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ad8492cbf4fad481043312b34fa23a2f4"></a><!-- doxytag: member="osl::OslConfig::root_window_beta" ref="ad8492cbf4fad481043312b34fa23a2f4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int <a class="el" href="structosl_1_1OslConfig.html#ad8492cbf4fad481043312b34fa23a2f4">osl::OslConfig::root_window_beta</a> = 0<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00119">119</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a5e9715c9f21088dec0b01251ceb4f6d2"></a><!-- doxytag: member="osl::OslConfig::search_exact_value_in_one_reply" ref="a5e9715c9f21088dec0b01251ceb4f6d2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1OslConfig.html#a5e9715c9f21088dec0b01251ceb4f6d2">osl::OslConfig::search_exact_value_in_one_reply</a> = false<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00166">searchExactValueInOneReply()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00170">setSearchExactValueInOneReply()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa4e634b3b8127a51fc44887cef015d4b"></a><!-- doxytag: member="osl::OslConfig::usi_mode" ref="aa4e634b3b8127a51fc44887cef015d4b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="structosl_1_1OslConfig.html#a776da540ac1c3ec8641a2f67ed12a697">osl::OslConfig::UsiMode</a> <a class="el" href="structosl_1_1OslConfig.html#aa4e634b3b8127a51fc44887cef015d4b">osl::OslConfig::usi_mode</a> = osl::OslConfig::NoUSI<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00154">setUsiMode()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00150">usiMode()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aec6b2b002ca448a91616c5566677cf6a"></a><!-- doxytag: member="osl::OslConfig::usi_mode_silent" ref="aec6b2b002ca448a91616c5566677cf6a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool <a class="el" href="structosl_1_1OslConfig.html#aec6b2b002ca448a91616c5566677cf6a">osl::OslConfig::usi_mode_silent</a> = false<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00115">115</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8cc_source.html#l00162">setUsiSilent()</a>, と <a class="el" href="oslConfig_8cc_source.html#l00158">usiModeInSilent()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2af42845f7a1a3abe3646654441b40d3"></a><!-- doxytag: member="osl::OslConfig::usi_output_pawn_value" ref="a2af42845f7a1a3abe3646654441b40d3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structosl_1_1OslConfig.html#a2af42845f7a1a3abe3646654441b40d3">osl::OslConfig::usi_output_pawn_value</a> = 100<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="oslConfig_8h_source.html">oslConfig.h</a> の <a class="el" href="oslConfig_8h_source.html#l00116">116</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oslConfig_8h_source.html#l00084">setUsiOutputPawnValue()</a>, と <a class="el" href="oslConfig_8h_source.html#l00085">usiOutputPawnValue()</a>.</p>
+
+</div>
+</div>
+<hr/>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="oslConfig_8h_source.html">oslConfig.h</a></li>
+<li><a class="el" href="oslConfig_8cc_source.html">oslConfig.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>diagonalPreconditioner.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>diagonalPreconditioner.cc</h1><a href="diagonalPreconditioner_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* DiagonalPreconditioner.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="diagonalPreconditioner_8h.html">osl/stat/diagonalPreconditioner.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;stdexcept&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="comment">// CREATORS</span>
+<a name="l00008"></a>00008 <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#57cf828a71f3ad9ef2b778b59ed77a9a">osl::stat::</a>
+<a name="l00009"></a><a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#57cf828a71f3ad9ef2b778b59ed77a9a">00009</a> <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#57cf828a71f3ad9ef2b778b59ed77a9a">DiagonalPreconditioner::DiagonalPreconditioner</a>(<span class="keywordtype">size_t</span> dim)
+<a name="l00010"></a>00010   : m_diagonals(new double[dim]), m_dim(dim)
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   std::fill(&amp;<a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#b42d48dd8d21192608af85b6ee46bbc7">m_diagonals</a>[0], &amp;<a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#b42d48dd8d21192608af85b6ee46bbc7">m_diagonals</a>[dim], 0.0);
+<a name="l00013"></a>00013 }
+<a name="l00014"></a>00014 
+<a name="l00015"></a>00015 <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#03cd6e44ec4ea8b85c902ad6224d5e54">osl::stat::</a>
+<a name="l00016"></a><a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#03cd6e44ec4ea8b85c902ad6224d5e54">00016</a> <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#03cd6e44ec4ea8b85c902ad6224d5e54">DiagonalPreconditioner::~DiagonalPreconditioner</a>()
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018 }
+<a name="l00019"></a>00019 
+<a name="l00020"></a>00020 <span class="comment">// MANIPULATORS</span>
+<a name="l00021"></a>00021 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#79feb20be96e3241555a0808b2aeb15c">osl::stat::</a>
+<a name="l00022"></a><a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#79feb20be96e3241555a0808b2aeb15c">00022</a> <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#79feb20be96e3241555a0808b2aeb15c">DiagonalPreconditioner::setInverseDiagonals</a>(<span class="keyword">const</span> <span class="keywordtype">double</span> *inverse_diagonals)
+<a name="l00023"></a>00023 {
+<a name="l00024"></a>00024   std::copy(inverse_diagonals, inverse_diagonals+<a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#9ab55d14a176bf96035ee5e16682b716">m_dim</a>, &amp;<a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#b42d48dd8d21192608af85b6ee46bbc7">m_diagonals</a>[0]);
+<a name="l00025"></a>00025 }
+<a name="l00026"></a>00026 
+<a name="l00027"></a>00027 <span class="comment">// ACCESSORS</span>
+<a name="l00028"></a>00028 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#d1c9afb20aa7985b4d0b53e8b69f9ba6">osl::stat::</a>
+<a name="l00029"></a><a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#d1c9afb20aa7985b4d0b53e8b69f9ba6">00029</a> <a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#d1c9afb20aa7985b4d0b53e8b69f9ba6">DiagonalPreconditioner::solve</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>*x, <span class="keywordtype">double</span> *out)<span class="keyword"> const</span>
+<a name="l00030"></a>00030 <span class="keyword"></span>{
+<a name="l00031"></a>00031   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#9ab55d14a176bf96035ee5e16682b716">m_dim</a>; ++i)
+<a name="l00032"></a>00032   {
+<a name="l00033"></a>00033     out[i] = x[i]*<a class="code" href="classosl_1_1stat_1_1DiagonalPreconditioner.html#b42d48dd8d21192608af85b6ee46bbc7">m_diagonals</a>[i];
+<a name="l00034"></a>00034   }
+<a name="l00035"></a>00035 }
+<a name="l00036"></a>00036 
+<a name="l00037"></a>00037 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00038"></a>00038 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00039"></a>00039 <span class="comment">// ;;; mode:c++</span>
+<a name="l00040"></a>00040 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00041"></a>00041 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

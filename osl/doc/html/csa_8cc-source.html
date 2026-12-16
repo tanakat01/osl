@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>csa.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>csa.cc</h1><a href="csa_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="csaIOError_8h.html">osl/record/csaIOError.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="pieceTable_8h.html">osl/pieceTable.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;stdexcept&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">osl::Player</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">osl::record::csa::</a>
+<a name="l00013"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">00013</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">charToPlayer</a>(<span class="keywordtype">char</span> c)
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015   <span class="keywordflow">if</span>(c==<span class="charliteral">'+'</span>) 
+<a name="l00016"></a>00016     <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html">BLACK</a>;
+<a name="l00017"></a>00017   <span class="keywordflow">if</span>(c==<span class="charliteral">'-'</span>) 
+<a name="l00018"></a>00018     <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html">WHITE</a>;
+<a name="l00019"></a>00019   std::cerr &lt;&lt; <span class="stringliteral">"oops "</span> &lt;&lt; (int)c &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00020"></a>00020   <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1record_1_1csa_1_1CsaIOError.html">CsaIOError</a>(<span class="stringliteral">"not a csa PlayerCharacter "</span>+std::string(1,c));
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">osl::Position</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#3f857777e938fb8ca555d25b8d391bdf">osl::record::csa::</a>
+<a name="l00024"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#3f857777e938fb8ca555d25b8d391bdf">00024</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#3f857777e938fb8ca555d25b8d391bdf">strToPos</a>(<span class="keyword">const</span> std::string&amp; s)
+<a name="l00025"></a>00025 {
+<a name="l00026"></a>00026   <span class="keywordtype">int</span> x=s.at(0)-<span class="charliteral">'0'</span>;
+<a name="l00027"></a>00027   <span class="keywordtype">int</span> y=s.at(1)-<span class="charliteral">'0'</span>;
+<a name="l00028"></a>00028   <span class="keywordflow">if</span>(x==0 &amp;&amp; y==0) 
+<a name="l00029"></a>00029     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>();
+<a name="l00030"></a>00030   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Position.html">Position</a>(x,y);
+<a name="l00031"></a>00031 }
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">osl::Ptype</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#515449d9b7c8e5a896c845d6644fb71f">osl::record::csa::</a>
+<a name="l00034"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#515449d9b7c8e5a896c845d6644fb71f">00034</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#515449d9b7c8e5a896c845d6644fb71f">strToPtype</a>(<span class="keyword">const</span> std::string&amp; s)
+<a name="l00035"></a>00035 {
+<a name="l00036"></a>00036   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;16;i++){
+<a name="l00037"></a>00037     <span class="keywordflow">if</span>(s == <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a6452dfc73998529a06a73cc0de69aabd">getCsaName</a>(static_cast&lt;Ptype&gt;(i))) 
+<a name="l00038"></a>00038       <span class="keywordflow">return</span> static_cast&lt;Ptype&gt;(i);
+<a name="l00039"></a>00039   }
+<a name="l00040"></a>00040   <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1record_1_1csa_1_1CsaIOError.html">CsaIOError</a>(<span class="stringliteral">"unknown std::string in csa::strToPtype "</span>+s);
+<a name="l00041"></a>00041 }
+<a name="l00042"></a>00042 
+<a name="l00043"></a>00043 <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9a1a02d8e4ccfcdefce2132ec2b12334">osl::record::csa::</a>
+<a name="l00044"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#3f7cc4fce9358a8a6a60875caa5064f2">00044</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9a1a02d8e4ccfcdefce2132ec2b12334">strToMove</a>(<span class="keyword">const</span> std::string&amp; s,<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00045"></a>00045 {
+<a name="l00046"></a>00046   <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl=<a class="code" href="namespaceosl_1_1record_1_1csa.html#88eada1f06861a831ca9156fa6110412">csa::charToPlayer</a>(s.at(0));
+<a name="l00047"></a>00047   <a class="code" href="classosl_1_1Position.html">Position</a> fromPos=<a class="code" href="namespaceosl_1_1record_1_1psn.html#c7a65ce36e477e35af4cd506982e289c">csa::strToPos</a>(s.substr(1,2));
+<a name="l00048"></a>00048   <a class="code" href="classosl_1_1Position.html">Position</a> toPos=<a class="code" href="namespaceosl_1_1record_1_1psn.html#c7a65ce36e477e35af4cd506982e289c">csa::strToPos</a>(s.substr(3,2));
+<a name="l00049"></a>00049   <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<a class="code" href="namespaceosl_1_1record_1_1csa.html#515449d9b7c8e5a896c845d6644fb71f">csa::strToPtype</a>(s.substr(5,2));
+<a name="l00050"></a>00050   <span class="keywordflow">if</span>(fromPos==<a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>()){
+<a name="l00051"></a>00051     <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html#a8d82f791d88c22f18fd798b969a26c15" title="ptypeがpromote後の型かどうかのチェック">isPromoted</a>(ptype))
+<a name="l00052"></a>00052       <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1record_1_1csa_1_1CsaIOError.html">CsaIOError</a>(<span class="stringliteral">"drop with promote ?! in csa::strToMove "</span>+s);
+<a name="l00053"></a>00053     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(toPos,ptype,pl);
+<a name="l00054"></a>00054   }
+<a name="l00055"></a>00055   <span class="keywordflow">else</span>{
+<a name="l00056"></a>00056     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p0=state.getPieceAt(fromPos);
+<a name="l00057"></a>00057     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.getPieceAt(toPos);
+<a name="l00058"></a>00058     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> capturePtype=p1.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>();
+<a name="l00059"></a>00059     <span class="keywordtype">bool</span> isPromote=(p0.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()!=ptype);
+<a name="l00060"></a>00060     <span class="keywordflow">if</span> (! ((p0.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()==ptype)||(p0.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()==<a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(ptype))))
+<a name="l00061"></a>00061       <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1record_1_1csa_1_1CsaIOError.html">CsaIOError</a>(<span class="stringliteral">"bad promotion in csa::strToMove "</span>+s);
+<a name="l00062"></a>00062     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(fromPos,toPos,ptype,
+<a name="l00063"></a>00063                 capturePtype,isPromote,pl);
+<a name="l00064"></a>00064   }
+<a name="l00065"></a>00065 }
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00068"></a>00068 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00069"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#54d5cd32a938e85d421b7b75ccf6c42b">00069</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, std::string&amp; buf, <span class="keywordtype">size_t</span> offset)
+<a name="l00070"></a>00070 {
+<a name="l00071"></a>00071   assert(buf.size() &gt;= offset+1);
+<a name="l00072"></a>00072   buf[offset] = (player==<a class="code" href="namespaceosl.html">BLACK</a>) ? <span class="charliteral">'+'</span> : <span class="charliteral">'-'</span>;
+<a name="l00073"></a>00073   <span class="keywordflow">return</span> buf;
+<a name="l00074"></a>00074 }
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00077"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#b7da9310e50b644bdb771c0178e9b76b">00077</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, std::string&amp; buf)
+<a name="l00078"></a>00078 {
+<a name="l00079"></a>00079   assert(buf.capacity() &gt;= 7);
+<a name="l00080"></a>00080   buf.resize(7);
+<a name="l00081"></a>00081   <span class="keywordflow">if</span> (move == <a class="code" href="classosl_1_1Move.html#a4e22441a4dd4051c43e47345aa3a8299">Move::DeclareWin</a>())
+<a name="l00082"></a>00082     <span class="keywordflow">return</span> buf = <span class="stringliteral">"%KACHI"</span>;
+<a name="l00083"></a>00083   <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a8b46ca6c1c7cc10a53d68426ca6bf835" title="state に apply 可能でない場合にtrue">isInvalid</a>())
+<a name="l00084"></a>00084     <span class="keywordflow">return</span> buf = <span class="stringliteral">"%TORYO"</span>;
+<a name="l00085"></a>00085   <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00086"></a>00086     <span class="keywordflow">return</span> buf = <span class="stringliteral">"%PASS"</span>;               <span class="comment">// FIXME: not in CSA protocol</span>
+<a name="l00087"></a>00087   <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>(), buf);
+<a name="l00088"></a>00088   <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(move.<a class="code" href="classosl_1_1Move.html">from</a>(), buf, 1);
+<a name="l00089"></a>00089   <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(move.<a class="code" href="classosl_1_1Move.html">to</a>(), buf, 3);
+<a name="l00090"></a>00090   <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>(), buf, 5);
+<a name="l00091"></a>00091   <span class="keywordflow">return</span> buf;
+<a name="l00092"></a>00092 }
+<a name="l00093"></a>00093 
+<a name="l00094"></a>00094 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00095"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#af4132966306e9cfdee5cc21a01d7d52">00095</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos, std::string&amp; buf, <span class="keywordtype">size_t</span> offset)
+<a name="l00096"></a>00096 {
+<a name="l00097"></a>00097   assert(buf.size() &gt;= offset+2);
+<a name="l00098"></a>00098   <span class="keywordflow">if</span> (pos.<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>()) 
+<a name="l00099"></a>00099   {
+<a name="l00100"></a>00100     buf[0+offset] = <span class="charliteral">'0'</span>;
+<a name="l00101"></a>00101     buf[1+offset] = <span class="charliteral">'0'</span>;
+<a name="l00102"></a>00102     <span class="keywordflow">return</span> buf;
+<a name="l00103"></a>00103   }
+<a name="l00104"></a>00104   <span class="keyword">const</span> <span class="keywordtype">int</span> x = pos.<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00105"></a>00105   <span class="keyword">const</span> <span class="keywordtype">int</span> y = pos.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00106"></a>00106   buf[offset+0] = x + <span class="charliteral">'0'</span>;
+<a name="l00107"></a>00107   buf[offset+1] = y + <span class="charliteral">'0'</span>;
+<a name="l00108"></a>00108   <span class="keywordflow">return</span> buf;
+<a name="l00109"></a>00109 }
+<a name="l00110"></a>00110 
+<a name="l00111"></a>00111 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00112"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#9fb0865f836f9de89f2b15d7e69ea7d2">00112</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, std::string&amp; buf, <span class="keywordtype">size_t</span> offset)
+<a name="l00113"></a>00113 {
+<a name="l00114"></a>00114   assert(buf.size() &gt;= offset+2);
+<a name="l00115"></a>00115   <span class="keyword">const</span> <span class="keywordtype">char</span> *name = <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a6452dfc73998529a06a73cc0de69aabd">getCsaName</a>(ptype);
+<a name="l00116"></a>00116   buf[0+offset] = name[0];
+<a name="l00117"></a>00117   buf[1+offset] = name[1];
+<a name="l00118"></a>00118   <span class="keywordflow">return</span> buf;
+<a name="l00119"></a>00119 }
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00122"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">00122</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00123"></a>00123 {
+<a name="l00124"></a>00124   <span class="comment">// NOTE: copy コピーを返すので dangling pointer ではない</span>
+<a name="l00125"></a>00125   std::string buf(<span class="stringliteral">"+7776FU"</span>);
+<a name="l00126"></a>00126   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(move, buf);
+<a name="l00127"></a>00127 }
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00130"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#51942476127d0e3507c6a51d32d474bd">00130</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player)
+<a name="l00131"></a>00131 {
+<a name="l00132"></a>00132   std::string buf(<span class="stringliteral">"+"</span>);
+<a name="l00133"></a>00133   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(player, buf);
+<a name="l00134"></a>00134 }
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00137"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#9fae2faf8cfab9f6bfb04c38e6303925">00137</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="classosl_1_1Position.html">Position</a> position)
+<a name="l00138"></a>00138 {
+<a name="l00139"></a>00139   std::string buf(<span class="stringliteral">"00"</span>);
+<a name="l00140"></a>00140   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(position, buf);
+<a name="l00141"></a>00141 }
+<a name="l00142"></a>00142 
+<a name="l00143"></a>00143 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00144"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#3094c7447b2ccee89a8aa4695d836051">00144</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)
+<a name="l00145"></a>00145 {
+<a name="l00146"></a>00146   std::string buf(<span class="stringliteral">"OU"</span>);
+<a name="l00147"></a>00147   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(ptype, buf);
+<a name="l00148"></a>00148 }
+<a name="l00149"></a>00149 
+<a name="l00150"></a>00150 <span class="keyword">const</span> std::string <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::</a>
+<a name="l00151"></a><a class="code" href="namespaceosl_1_1record_1_1csa.html#15a4f4c561ce6dc81e7f8cf772045d45">00151</a> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece)
+<a name="l00152"></a>00152 {
+<a name="l00153"></a>00153   <span class="keywordflow">if</span> (piece.<a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">isEdge</a>())
+<a name="l00154"></a>00154     <span class="keywordflow">return</span> <span class="stringliteral">"   "</span>;
+<a name="l00155"></a>00155   <span class="keywordflow">if</span> (piece.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00156"></a>00156     <span class="keywordflow">return</span> <span class="stringliteral">" * "</span>;
+<a name="l00157"></a>00157 
+<a name="l00158"></a>00158   assert(piece.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>() &amp;&amp; <a class="code" href="namespaceosl.html" title="ptypeが空白やEDGEでないかのチェック">isPiece</a>(piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()));
+<a name="l00159"></a>00159   assert(<a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()) == <a class="code" href="namespaceosl.html#a3590424d58e7d57bf817060fce7628b2">Piece_Table</a>.<a class="code" href="classosl_1_1PieceTable.html#a058fd5c5564ec49883af5aa203010c78">getPtypeOf</a>(piece.<a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">number</a>()));
+<a name="l00160"></a>00160   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(piece.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()) 
+<a name="l00161"></a>00161     + <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">show</a>(piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>());
+<a name="l00162"></a>00162 }
+<a name="l00163"></a>00163 
+<a name="l00164"></a>00164 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00165"></a>00165 
+<a name="l00166"></a><a class="code" href="namespaceosl.html">00166</a> std::ostream&amp; <a class="code" href="namespaceosl.html">osl::csaShow</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos)
+<a name="l00167"></a>00167 {
+<a name="l00168"></a>00168   <span class="keywordflow">return</span> os &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(pos);
+<a name="l00169"></a>00169 }
+<a name="l00170"></a>00170 
+<a name="l00171"></a><a class="code" href="namespaceosl.html">00171</a> std::ostream&amp; <a class="code" href="namespaceosl.html">osl::csaShow</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece)
+<a name="l00172"></a>00172 {
+<a name="l00173"></a>00173   <span class="keywordflow">return</span> os &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(piece);
+<a name="l00174"></a>00174 }
+<a name="l00175"></a>00175 
+<a name="l00176"></a><a class="code" href="namespaceosl.html">00176</a> std::ostream&amp; <a class="code" href="namespaceosl.html">osl::csaShow</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">osl::Ptype</a> ptype)
+<a name="l00177"></a>00177 {
+<a name="l00178"></a>00178   <span class="keywordflow">return</span> os &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(ptype);
+<a name="l00179"></a>00179 }
+<a name="l00180"></a>00180 
+<a name="l00181"></a><a class="code" href="namespaceosl.html">00181</a> std::ostream&amp; <a class="code" href="namespaceosl.html">osl::csaShow</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00182"></a>00182 {
+<a name="l00183"></a>00183   <span class="keywordflow">return</span> os &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(move);
+<a name="l00184"></a>00184 }
+<a name="l00185"></a>00185 
+<a name="l00186"></a>00186 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00187"></a>00187 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00188"></a>00188 <span class="comment">// ;;; mode:c++</span>
+<a name="l00189"></a>00189 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00190"></a>00190 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

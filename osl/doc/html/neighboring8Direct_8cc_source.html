@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>neighboring8Direct.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>neighboring8Direct.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="neighboring8Direct_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* neighboring8Direct.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="neighboring8Direct_8h.html">osl/effect_util/neighboring8Direct.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="oslConfig_8h.html">osl/oslConfig.h</a>&quot;</span>
+<a name="l00005"></a>00005 <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html">osl::effect_util::Neighboring8Direct::Table</a> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a09ac8eed2139121ca1da2c329b4a67b0">osl::effect_util::Neighboring8Direct::table</a>;
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="keyword">static</span> <a class="code" href="structosl_1_1SetUpRegister.html">osl::SetUpRegister</a> <a class="code" href="neighboring8Direct_8cc.html#a218da933de9ef7c2d9f672a0b8de3df3">_initializer</a>([](){ <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a1c53b9659378ffc174ef425980c17432">osl::effect_util::Neighboring8Direct::init</a>(); });
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a1c53b9659378ffc174ef425980c17432">osl::effect_util::Neighboring8Direct::</a>
+<a name="l00010"></a><a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a1c53b9659378ffc174ef425980c17432">00010</a> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a1c53b9659378ffc174ef425980c17432">init</a>()
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a09ac8eed2139121ca1da2c329b4a67b0">table</a>.<a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a18d81e3be0815a90efe44ea6ccb8a6d1">init</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>); 
+<a name="l00013"></a>00013   <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a09ac8eed2139121ca1da2c329b4a67b0">table</a>.<a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a18d81e3be0815a90efe44ea6ccb8a6d1">init</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>);
+<a name="l00014"></a>00014 }
+<a name="l00015"></a>00015 
+<a name="l00016"></a>00016 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a18d81e3be0815a90efe44ea6ccb8a6d1">osl::effect_util::Neighboring8Direct::</a>
+<a name="l00017"></a><a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a18d81e3be0815a90efe44ea6ccb8a6d1">00017</a> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a18d81e3be0815a90efe44ea6ccb8a6d1">Table::init</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player)
+<a name="l00018"></a>00018 {
+<a name="l00019"></a>00019   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> p=<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a0e20efb443f3cbe576e21ae50e5a55c9">PTYPE_PIECE_MIN</a>; p&lt;=PTYPE_MAX; ++p)
+<a name="l00020"></a>00020   {
+<a name="l00021"></a>00021     <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(p);
+<a name="l00022"></a>00022     assert(<a class="code" href="namespaceosl.html#aa68cf9fbd4efad0c2f302362e1faf875" title="ptypeが空白やEDGEでないかのチェック">isPiece</a>(ptype));
+<a name="l00023"></a>00023     <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeo = <a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(player, ptype);
+<a name="l00024"></a>00024     <span class="keyword">const</span> <span class="keywordtype">int</span> mask = <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(ptype);
+<a name="l00025"></a>00025     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> d=<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2aaa06475ed8473b5eb9397d35e10489f2">DIRECTION_MIN</a>; d&lt;=DIRECTION_MAX; ++d)
+<a name="l00026"></a>00026     {
+<a name="l00027"></a>00027       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> direction = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(d);
+<a name="l00028"></a>00028       <span class="keywordflow">if</span> (! (mask &amp; (1&lt;&lt;direction)))
+<a name="l00029"></a>00029         <span class="keywordflow">continue</span>;
+<a name="l00030"></a>00030       <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset = <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#aab6db5ff1dc405f6b42bbe6bb77419ee">getOffset</a>(player, direction);
+<a name="l00031"></a>00031       assert(! offset.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>());
+<a name="l00032"></a>00032       <span class="keyword">const</span> <span class="keywordtype">int</span> x = offset.<a class="code" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d" title="Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする.">dx</a>();
+<a name="l00033"></a>00033       <span class="keyword">const</span> <span class="keywordtype">int</span> y = offset.<a class="code" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299" title="Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする.">dy</a>();
+<a name="l00034"></a>00034       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> dy=-1; dy&lt;=1; ++dy)
+<a name="l00035"></a>00035       {
+<a name="l00036"></a>00036         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> dx=-1; dx&lt;=1; ++dx)
+<a name="l00037"></a>00037         {
+<a name="l00038"></a>00038           <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32 = <a class="code" href="namespaceosl.html#a9670df7eb78edd8476793a9e38b141f1">Offset32</a>(x+dx, y+dy);
+<a name="l00039"></a>00039           <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a9d82cc976954a83884cbe86e2e90b0af">table</a>[<a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(ptypeo)][offset32.<a class="code" href="classosl_1_1Offset32Base.html#a168f8baacc9de363849545e81b45438e">index</a>()].
+<a name="l00040"></a>00040             has_unblockable_effect = <span class="keyword">true</span>;
+<a name="l00041"></a>00041         }
+<a name="l00042"></a>00042       }
+<a name="l00043"></a>00043       <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html#ad64c2c101f22da16a6640946f578752d">isLong</a>(direction))
+<a name="l00044"></a>00044       {
+<a name="l00045"></a>00045         assert(abs(x)&lt;=1);
+<a name="l00046"></a>00046         assert(abs(y)&lt;=1);
+<a name="l00047"></a>00047         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=1; i&lt;8; ++i)
+<a name="l00048"></a>00048         {
+<a name="l00049"></a>00049           <span class="keyword">const</span> <span class="keywordtype">int</span> long_x = x*i;
+<a name="l00050"></a>00050           <span class="keyword">const</span> <span class="keywordtype">int</span> long_y = y*i;
+<a name="l00051"></a>00051           <span class="keyword">const</span> <span class="keywordtype">int</span> target_x = x*(i+1);
+<a name="l00052"></a>00052           <span class="keyword">const</span> <span class="keywordtype">int</span> target_y = y*(i+1);
+<a name="l00053"></a>00053           <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32 = <a class="code" href="namespaceosl.html#a9670df7eb78edd8476793a9e38b141f1">Offset32</a>(target_x, target_y);
+<a name="l00054"></a>00054           <a class="code" href="structosl_1_1effect__util_1_1Neighboring8Direct_1_1Table_1_1Entry.html">Entry</a>&amp; e = <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a9d82cc976954a83884cbe86e2e90b0af">table</a>[<a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(ptypeo)][offset32.index()];
+<a name="l00055"></a>00055           e.<a class="code" href="structosl_1_1effect__util_1_1Neighboring8Direct_1_1Table_1_1Entry.html#a133b13fa10bc0e854666446962ce8f1a">nearest</a> = <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(long_x, long_y);
+<a name="l00056"></a>00056         }
+<a name="l00057"></a>00057         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=1; i&lt;9; ++i)
+<a name="l00058"></a>00058         {
+<a name="l00059"></a>00059           <span class="keyword">const</span> <span class="keywordtype">int</span> long_x = x*i;
+<a name="l00060"></a>00060           <span class="keyword">const</span> <span class="keywordtype">int</span> long_y = y*i;
+<a name="l00061"></a>00061           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> dy=-1; dy&lt;=1; ++dy)
+<a name="l00062"></a>00062           {
+<a name="l00063"></a>00063             <span class="keyword">const</span> <span class="keywordtype">int</span> target_y = long_y+dy;
+<a name="l00064"></a>00064             <span class="keywordflow">if</span> ((target_y &lt; -8) || (8 &lt; target_y))
+<a name="l00065"></a>00065               <span class="keywordflow">continue</span>;
+<a name="l00066"></a>00066             <span class="keywordflow">for</span> (<span class="keywordtype">int</span> dx=-1; dx&lt;=1; ++dx)
+<a name="l00067"></a>00067             {
+<a name="l00068"></a>00068               <span class="keyword">const</span> <span class="keywordtype">int</span> target_x = long_x+dx;
+<a name="l00069"></a>00069               <span class="keywordflow">if</span> ((target_x &lt; -8) || (8 &lt; target_x))
+<a name="l00070"></a>00070                 <span class="keywordflow">continue</span>;
+<a name="l00071"></a>00071               <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32 = <a class="code" href="namespaceosl.html#a9670df7eb78edd8476793a9e38b141f1">Offset32</a>(target_x, target_y);
+<a name="l00072"></a>00072               <a class="code" href="structosl_1_1effect__util_1_1Neighboring8Direct_1_1Table_1_1Entry.html">Entry</a>&amp; e = <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct_1_1Table.html#a9d82cc976954a83884cbe86e2e90b0af">table</a>[<a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(ptypeo)][offset32.<a class="code" href="classosl_1_1Offset32Base.html#a168f8baacc9de363849545e81b45438e">index</a>()];
+<a name="l00073"></a>00073               <span class="comment">// 近いところ優先</span>
+<a name="l00074"></a>00074               <span class="keywordflow">if</span> (e.<a class="code" href="structosl_1_1effect__util_1_1Neighboring8Direct_1_1Table_1_1Entry.html#a133b13fa10bc0e854666446962ce8f1a">nearest</a>.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>())
+<a name="l00075"></a>00075               {         
+<a name="l00076"></a>00076                 e.<a class="code" href="structosl_1_1effect__util_1_1Neighboring8Direct_1_1Table_1_1Entry.html#a133b13fa10bc0e854666446962ce8f1a">nearest</a> = <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(long_x, long_y);
+<a name="l00077"></a>00077               }
+<a name="l00078"></a>00078             }
+<a name="l00079"></a>00079           }
+<a name="l00080"></a>00080         }
+<a name="l00081"></a>00081       }
+<a name="l00082"></a>00082     }
+<a name="l00083"></a>00083   }
+<a name="l00084"></a>00084 }
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">osl::effect_util::Neighboring8Direct::</a>
+<a name="l00087"></a><a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">00087</a> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeo, <a class="code" href="classosl_1_1Square.html">Square</a> from, 
+<a name="l00088"></a>00088                 <a class="code" href="classosl_1_1Square.html">Square</a> target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d)
+<a name="l00089"></a>00089 {
+<a name="l00090"></a>00090   target += <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#aa0c6981462c454080bc134e4db0756ae" title="黒にとってのoffsetを返す">getOffsetForBlack</a>(d); <span class="comment">// 8 近傍全て試すなら手番による符合変換は不要</span>
+<a name="l00091"></a>00091   <span class="keywordflow">return</span> target.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()
+<a name="l00092"></a>00092     &amp;&amp; state.<a class="code" href="classosl_1_1NumEffectState.html#abd214048b644407521770aa3d66a3e44" title="attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか を stateをupdateしないで確かめる.">hasEffectIf</a>(ptypeo, from, target);
+<a name="l00093"></a>00093 }
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#aae20aad2ff349673b43fe93fbf616464">osl::effect_util::Neighboring8Direct::</a>
+<a name="l00096"></a><a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#aae20aad2ff349673b43fe93fbf616464">00096</a> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#aae20aad2ff349673b43fe93fbf616464">hasEffectNaive</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeo, <a class="code" href="classosl_1_1Square.html">Square</a> from, 
+<a name="l00097"></a>00097                <a class="code" href="classosl_1_1Square.html">Square</a> target)
+<a name="l00098"></a>00098 {
+<a name="l00099"></a>00099   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = <a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo);
+<a name="l00100"></a>00100   <span class="keywordflow">if</span> (! <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#ab5b0629acb9b9ad4f756a6be70482b78" title="遅くて良い?">hasLongMove</a>(ptype))
+<a name="l00101"></a>00101   {
+<a name="l00102"></a>00102     <span class="keywordflow">if</span> (abs(from.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() - target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) &gt; 3) <span class="comment">// knight だけ3</span>
+<a name="l00103"></a>00103       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00104"></a>00104     <span class="keywordflow">if</span> (abs(from.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() - target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) &gt; 2)
+<a name="l00105"></a>00105       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00106"></a>00106   }
+<a name="l00107"></a>00107   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (ptype == <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>)
+<a name="l00108"></a>00108   {
+<a name="l00109"></a>00109     <span class="keywordflow">if</span> (abs(from.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() - target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) &gt; 1)
+<a name="l00110"></a>00110       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00111"></a>00111   }
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113   <span class="comment">// naive な実装</span>
+<a name="l00114"></a>00114   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>)
+<a name="l00115"></a>00115     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>)
+<a name="l00116"></a>00116     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>)
+<a name="l00117"></a>00117     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>)
+<a name="l00118"></a>00118     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>)
+<a name="l00119"></a>00119     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>)
+<a name="l00120"></a>00120     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>)
+<a name="l00121"></a>00121     || <a class="code" href="classosl_1_1effect__util_1_1Neighboring8Direct.html#a2a4afe92ca6e63c8ec7e019043ec4ad2">hasEffectFromTo</a>(state, ptypeo, from, target, <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>);
+<a name="l00122"></a>00122 }
+<a name="l00123"></a>00123 
+<a name="l00124"></a>00124 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; mode:c++</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00127"></a>00127 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

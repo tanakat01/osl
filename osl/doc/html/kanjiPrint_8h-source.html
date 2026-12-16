@@ -1,0 +1,217 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>kanjiPrint.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>kanjiPrint.h</h1><a href="kanjiPrint_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* kanjiPrint.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef RECORD_KANJIPRINT_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define RECORD_KANJIPRINT_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "boost/shared_ptr.hpp"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">class </span>Move;
+<a name="l00015"></a>00015 
+<a name="l00016"></a>00016   <span class="keyword">namespace </span>record
+<a name="l00017"></a>00017   {
+<a name="l00018"></a>00018     <span class="keyword">class </span>Color;
+<a name="l00019"></a>00019     std::ostream&amp; <a class="code" href="namespaceosl_1_1record.html#af8fb5d817a4db166bf410cb24eac1e01">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> Color&amp; c);
+<a name="l00023"></a><a class="code" href="classosl_1_1record_1_1Color.html">00023</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>
+<a name="l00024"></a>00024     {
+<a name="l00025"></a>00025     <span class="keyword">public</span>:
+<a name="l00026"></a><a class="code" href="classosl_1_1record_1_1Color.html#a65a9aeb61514a97a4cb3202826d3f795">00026</a>       <a class="code" href="classosl_1_1record_1_1Color.html#a65a9aeb61514a97a4cb3202826d3f795">Color</a>() : <a class="code" href="classosl_1_1record_1_1Color.html#a2afd7d6408916b440af6c558ef5a5cc9">name</a>(<span class="stringliteral">""</span>), <a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">valid</a>(false) {}
+<a name="l00027"></a>00027       <a class="code" href="classosl_1_1record_1_1Color.html#a65a9aeb61514a97a4cb3202826d3f795">Color</a>(<span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Color.html#a0e9e262fa6129138237b0284db6245c7">value</a>, <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Color.html#a2afd7d6408916b440af6c558ef5a5cc9">name</a>, <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">valid</a>=<span class="keyword">true</span>);
+<a name="l00028"></a>00028       <a class="code" href="classosl_1_1record_1_1Color.html#a6e30c258e2bea7726006161d3cdf85c8">~Color</a>();
+<a name="l00029"></a>00029     <span class="keyword">private</span>:
+<a name="l00030"></a><a class="code" href="classosl_1_1record_1_1Color.html#a0e9e262fa6129138237b0284db6245c7">00030</a>       std::string <a class="code" href="classosl_1_1record_1_1Color.html#a0e9e262fa6129138237b0284db6245c7">value</a>;    
+<a name="l00031"></a><a class="code" href="classosl_1_1record_1_1Color.html#a2afd7d6408916b440af6c558ef5a5cc9">00031</a>       std::string <a class="code" href="classosl_1_1record_1_1Color.html#a2afd7d6408916b440af6c558ef5a5cc9">name</a>;
+<a name="l00032"></a><a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">00032</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">valid</a>;
+<a name="l00033"></a>00033     <span class="keyword">public</span>:
+<a name="l00034"></a><a class="code" href="classosl_1_1record_1_1Color.html#a12d55d2285e673ea923423f8e2f7c324">00034</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1record_1_1Color.html#a12d55d2285e673ea923423f8e2f7c324">isValid</a>()<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">valid</a>;}
+<a name="l00035"></a><a class="code" href="classosl_1_1record_1_1Color.html#adc1865685e3e0d416be9a757ffea6601">00035</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Color.html#adc1865685e3e0d416be9a757ffea6601">getName</a>()<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Color.html#a2afd7d6408916b440af6c558ef5a5cc9">name</a>;}
+<a name="l00036"></a><a class="code" href="classosl_1_1record_1_1Color.html#a78f56f245b7d96d820e8274f94183575">00036</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1record_1_1Color.html#a78f56f245b7d96d820e8274f94183575">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; rhs)<span class="keyword"> const</span>
+<a name="l00037"></a>00037 <span class="keyword">      </span>{
+<a name="l00038"></a>00038         <span class="keywordflow">return</span> (this-&gt;<a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">valid</a> == rhs.<a class="code" href="classosl_1_1record_1_1Color.html#a3731b31c96861696e2951ec7a93a026b">valid</a>) &amp;&amp;
+<a name="l00039"></a>00039                (this-&gt;<a class="code" href="classosl_1_1record_1_1Color.html#a0e9e262fa6129138237b0284db6245c7">value</a> == rhs.<a class="code" href="classosl_1_1record_1_1Color.html#a0e9e262fa6129138237b0284db6245c7">value</a>); 
+<a name="l00040"></a>00040       }
+<a name="l00041"></a><a class="code" href="classosl_1_1record_1_1Color.html#a9d771681a17f87c50ffaf09603f49b7b">00041</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1record_1_1Color.html#a9d771681a17f87c50ffaf09603f49b7b">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; rhs)<span class="keyword"> const</span>
+<a name="l00042"></a>00042 <span class="keyword">      </span>{
+<a name="l00043"></a>00043         <span class="keywordflow">return</span> !(*<span class="keyword">this</span> == rhs);
+<a name="l00044"></a>00044                
+<a name="l00045"></a>00045       }
+<a name="l00046"></a>00046 
+<a name="l00050"></a>00050       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a8010468be14a5d061c136858d60082db" title="文字列に対応するColor objectを返す">colorFor</a>(<span class="keyword">const</span> std::string&amp; str);
+<a name="l00051"></a>00051 
+<a name="l00053"></a><a class="code" href="classosl_1_1record_1_1Color.html#af5eb9957a5099263c4131ff0842ae0fb">00053</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#af5eb9957a5099263c4131ff0842ae0fb" title="色指定しない（デフォルトのまま）ことを示す特別なオブジェクト">NONE</a>;
+<a name="l00054"></a><a class="code" href="classosl_1_1record_1_1Color.html#a9af95880c7732f4ca48ed04cfadc8d89">00054</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a9af95880c7732f4ca48ed04cfadc8d89">Black</a>;      
+<a name="l00055"></a><a class="code" href="classosl_1_1record_1_1Color.html#a16e5191648caa2012ce85112c55c7f1b">00055</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a16e5191648caa2012ce85112c55c7f1b">Red</a>;        
+<a name="l00056"></a><a class="code" href="classosl_1_1record_1_1Color.html#abbda628facf91700dfa16af30ed4dc3b">00056</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#abbda628facf91700dfa16af30ed4dc3b">Green</a>;      
+<a name="l00057"></a><a class="code" href="classosl_1_1record_1_1Color.html#a53645f277839dd31856c9ea6a0abd3c0">00057</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a53645f277839dd31856c9ea6a0abd3c0">Brown</a>;      
+<a name="l00058"></a><a class="code" href="classosl_1_1record_1_1Color.html#aa746d395f62a0d153060f4158ac2f2d3">00058</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#aa746d395f62a0d153060f4158ac2f2d3">Blue</a>;       
+<a name="l00059"></a><a class="code" href="classosl_1_1record_1_1Color.html#a65eeebc459544dfc06be8d3a60404590">00059</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a65eeebc459544dfc06be8d3a60404590">Purple</a>;     
+<a name="l00060"></a><a class="code" href="classosl_1_1record_1_1Color.html#a2dec79c2cffef9ca59793a44968fbcb4">00060</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a2dec79c2cffef9ca59793a44968fbcb4">Cyan</a>;       
+<a name="l00061"></a><a class="code" href="classosl_1_1record_1_1Color.html#aa27fde7d1632df1b58bf88636ad3da62">00061</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#aa27fde7d1632df1b58bf88636ad3da62">LightGray</a>;  
+<a name="l00062"></a><a class="code" href="classosl_1_1record_1_1Color.html#ab1776dd2b530fdf3a7a3e535f362a773">00062</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#ab1776dd2b530fdf3a7a3e535f362a773">DarkGray</a>;   
+<a name="l00063"></a><a class="code" href="classosl_1_1record_1_1Color.html#af39d48a4ed872432b0313241c237ec36">00063</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#af39d48a4ed872432b0313241c237ec36">LightRed</a>;   
+<a name="l00064"></a><a class="code" href="classosl_1_1record_1_1Color.html#a9655b79d4c11fe572391e84d39795af3">00064</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a9655b79d4c11fe572391e84d39795af3">LightGreen</a>; 
+<a name="l00065"></a><a class="code" href="classosl_1_1record_1_1Color.html#a42fc86b8477f98a46d9933680e56c464">00065</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a42fc86b8477f98a46d9933680e56c464">Yellow</a>;     
+<a name="l00066"></a><a class="code" href="classosl_1_1record_1_1Color.html#aac14cf16750978343a0308983d0b74d8">00066</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#aac14cf16750978343a0308983d0b74d8">LightBlue</a>;  
+<a name="l00067"></a><a class="code" href="classosl_1_1record_1_1Color.html#afc4c6855c408d6c474cffeb566647961">00067</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#afc4c6855c408d6c474cffeb566647961">LightPurple</a>;
+<a name="l00068"></a><a class="code" href="classosl_1_1record_1_1Color.html#a96b7a2402b8ad0cdb55a91440f38dede">00068</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a96b7a2402b8ad0cdb55a91440f38dede">LightCyan</a>;  
+<a name="l00069"></a><a class="code" href="classosl_1_1record_1_1Color.html#a72f5a5c976ff4f7ae95f79d969432635">00069</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1Color.html#a72f5a5c976ff4f7ae95f79d969432635">White</a>;      
+<a name="l00070"></a>00070    
+<a name="l00071"></a>00071       <span class="keyword">friend</span> std::ostream&amp; <a class="code" href="classosl_1_1record_1_1Color.html#afdfe1a75bd9930a51707d642a7a4afcd">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; c);
+<a name="l00072"></a>00072     };
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074 
+<a name="l00078"></a><a class="code" href="classosl_1_1record_1_1ChangeShellColor.html">00078</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1ChangeShellColor.html" title="shellの文字出力にて、色を変える。">ChangeShellColor</a>
+<a name="l00079"></a>00079     {
+<a name="l00080"></a>00080     <span class="keyword">private</span>:
+<a name="l00081"></a><a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#ae601d0bd8eae06425bba4e9c8ffd3d6c">00081</a>       std::ostream&amp; <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#ae601d0bd8eae06425bba4e9c8ffd3d6c">os</a>;
+<a name="l00082"></a><a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a4eaf8a9898189386018a9fa7c949b9b7">00082</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a4eaf8a9898189386018a9fa7c949b9b7">color</a>;
+<a name="l00083"></a>00083 
+<a name="l00084"></a>00084       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#aaaded78f94f30ea770497586fe06e3c1">escColSet</a>() <span class="keyword">const</span>;
+<a name="l00085"></a>00085       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a895254a82369c84238ce31c38ccd2fb2">escColReSet</a>() <span class="keyword">const</span>;
+<a name="l00086"></a>00086     <span class="keyword">public</span>:
+<a name="l00087"></a><a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a9dfe11bd2f436f17211b8dd6b21b9fbe">00087</a>       <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a9dfe11bd2f436f17211b8dd6b21b9fbe">ChangeShellColor</a>(std::ostream&amp; <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#ae601d0bd8eae06425bba4e9c8ffd3d6c">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a4eaf8a9898189386018a9fa7c949b9b7">color</a>)
+<a name="l00088"></a>00088         : os(os), color(color) {<a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#aaaded78f94f30ea770497586fe06e3c1">escColSet</a>();}
+<a name="l00089"></a><a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#aff99b231606c9ee605e7ff0f7b504216">00089</a>       <a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#aff99b231606c9ee605e7ff0f7b504216">~ChangeShellColor</a>() {<a class="code" href="classosl_1_1record_1_1ChangeShellColor.html#a895254a82369c84238ce31c38ccd2fb2">escColReSet</a>();}
+<a name="l00090"></a>00090     };
+<a name="l00091"></a>00091 
+<a name="l00095"></a><a class="code" href="classosl_1_1record_1_1Characters.html">00095</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1Characters.html" title="駒の文字を管理するAbstract class。">Characters</a>
+<a name="l00096"></a>00096     {
+<a name="l00097"></a>00097     <span class="keyword">public</span>:
+<a name="l00098"></a><a class="code" href="classosl_1_1record_1_1Characters.html">00098</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string, 32&gt;</a> <a class="code" href="classosl_1_1record_1_1Characters.html">stand</a>; 
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100       <span class="keyword">virtual</span> <a class="code" href="classosl_1_1record_1_1Characters.html#a60e85fa971b7c09a49fd086deb8bd0b1">~Characters</a>();
+<a name="l00101"></a>00101 
+<a name="l00103"></a>00103       <span class="keyword">virtual</span> <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Characters.html#a76297d68401d8565041f7d48acf38dfc" title="段数の文字を返す">getDan</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index) <span class="keyword">const</span> = 0; 
+<a name="l00105"></a>00105       <span class="keyword">virtual</span> <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Characters.html#acf585f884b8bea2acb9a3699d0b850d5" title="筋の文字を返す。駒の文字幅に合わせる必要がある。">getSuji</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index) <span class="keyword">const</span> = 0; 
+<a name="l00107"></a>00107       <span class="keyword">virtual</span> <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Characters.html#a80ef95e682cbac31761110cc107705ba" title="盤面上の駒を返す">getPiece</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index) <span class="keyword">const</span> = 0; 
+<a name="l00108"></a>00108 
+<a name="l00110"></a><a class="code" href="classosl_1_1record_1_1Characters.html#adaf783d0672d22c42276747c666cb1e1">00110</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Characters.html#adaf783d0672d22c42276747c666cb1e1" title="持ち駒の漢字文字を返す。1文字を期待する">getStand</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>
+<a name="l00111"></a>00111 <span class="keyword">      </span>{
+<a name="l00112"></a>00112         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Characters.html">stand</a>[index];
+<a name="l00113"></a>00113       }
+<a name="l00114"></a>00114 
+<a name="l00115"></a><a class="code" href="classosl_1_1record_1_1Characters.html#a6f6847c3bcdeca7dbe5c7ddfbac634be">00115</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Characters.html#a6f6847c3bcdeca7dbe5c7ddfbac634be">stand_kanji</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a>&amp; ptypeo)<span class="keyword"> const</span>
+<a name="l00116"></a>00116 <span class="keyword">      </span>{
+<a name="l00117"></a>00117         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Characters.html#adaf783d0672d22c42276747c666cb1e1" title="持ち駒の漢字文字を返す。1文字を期待する">getStand</a>(<a class="code" href="classosl_1_1record_1_1Characters.html#af42b19c2d2b460a112dc34bc1508e5c2">piece_index</a>(ptypeo));
+<a name="l00118"></a>00118       }
+<a name="l00119"></a>00119 
+<a name="l00120"></a><a class="code" href="classosl_1_1record_1_1Characters.html#add66e0e5c5a7b3a1b99847fdceaf5fcf">00120</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Characters.html#add66e0e5c5a7b3a1b99847fdceaf5fcf">kanji</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a>&amp; ptypeo)<span class="keyword"> const</span>
+<a name="l00121"></a>00121 <span class="keyword">      </span>{
+<a name="l00122"></a>00122         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Characters.html#a80ef95e682cbac31761110cc107705ba" title="盤面上の駒を返す">getPiece</a>(<a class="code" href="classosl_1_1record_1_1Characters.html#af42b19c2d2b460a112dc34bc1508e5c2">piece_index</a>(ptypeo));
+<a name="l00123"></a>00123       }
+<a name="l00124"></a>00124 
+<a name="l00125"></a>00125     <span class="keyword">private</span>:
+<a name="l00126"></a><a class="code" href="classosl_1_1record_1_1Characters.html#af42b19c2d2b460a112dc34bc1508e5c2">00126</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1Characters.html#af42b19c2d2b460a112dc34bc1508e5c2">piece_index</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a>&amp; ptypeo)<span class="keyword"> const</span>
+<a name="l00127"></a>00127 <span class="keyword">      </span>{
+<a name="l00128"></a>00128 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00129"></a>00129 <span class="preprocessor"></span>        <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">size_t</span> NPieces = <a class="code" href="namespaceosl.html">PTYPEO_MAX</a> - <a class="code" href="namespaceosl.html">PTYPEO_MIN</a>+2;
+<a name="l00130"></a>00130 <span class="preprocessor">#endif</span>
+<a name="l00131"></a>00131 <span class="preprocessor"></span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> index = ptypeo - PTYPEO_MIN;
+<a name="l00132"></a>00132         assert(index &lt; NPieces);
+<a name="l00133"></a>00133         <span class="keywordflow">return</span> index;
+<a name="l00134"></a>00134       }
+<a name="l00135"></a>00135     };
+<a name="l00136"></a>00136 
+<a name="l00138"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html">00138</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="持ち駒用（標準文字）">StandardCharacters</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1record_1_1Characters.html" title="駒の文字を管理するAbstract class。">Characters</a>
+<a name="l00139"></a>00139     {
+<a name="l00141"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html">00141</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,10&gt;</a> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="段数の文字">dan</a>;
+<a name="l00143"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html">00143</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,10&gt;</a> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="筋の文字。駒の文字幅に合わせる必要がある。">suji</a>;
+<a name="l00145"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html">00145</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,32&gt;</a> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="盤面上の駒の漢字文字">pieces</a>;
+<a name="l00146"></a>00146 
+<a name="l00147"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html#a36ff0678dbbad22af28bcf72f4a8ff3e">00147</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1StandardCharacters.html#a36ff0678dbbad22af28bcf72f4a8ff3e" title="段数の文字を返す">getDan</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="段数の文字">dan</a>[index];} 
+<a name="l00148"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html#a9b9791244d05bbd50b22f384b6cc0d93">00148</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1StandardCharacters.html#a9b9791244d05bbd50b22f384b6cc0d93" title="筋の文字を返す。駒の文字幅に合わせる必要がある。">getSuji</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="筋の文字。駒の文字幅に合わせる必要がある。">suji</a>[index];} 
+<a name="l00149"></a><a class="code" href="structosl_1_1record_1_1StandardCharacters.html#ab05e74180135000e9224ac85947a2f9a">00149</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1StandardCharacters.html#ab05e74180135000e9224ac85947a2f9a" title="盤面上の駒を返す">getPiece</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="盤面上の駒の漢字文字">pieces</a>[index];} 
+<a name="l00150"></a>00150     };
+<a name="l00151"></a>00151 
+<a name="l00153"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html">00153</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1record_1_1RussianCharacters.html" title="ロシア文字（激指フォント用）">RussianCharacters</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1record_1_1Characters.html" title="駒の文字を管理するAbstract class。">Characters</a>
+<a name="l00154"></a>00154     {
+<a name="l00155"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html">00155</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,10&gt;</a> <a class="code" href="structosl_1_1record_1_1RussianCharacters.html">dan</a>;
+<a name="l00156"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html">00156</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,10&gt;</a> <a class="code" href="structosl_1_1record_1_1RussianCharacters.html">suji</a>;
+<a name="l00157"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html">00157</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,32&gt;</a> <a class="code" href="structosl_1_1record_1_1RussianCharacters.html">pieces</a>;
+<a name="l00158"></a>00158 
+<a name="l00159"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html#a8f4eaac51836425ebb1952e192fb88d2">00159</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1RussianCharacters.html#a8f4eaac51836425ebb1952e192fb88d2" title="段数の文字を返す">getDan</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1RussianCharacters.html">dan</a>[index];} 
+<a name="l00160"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html#af62841cbbb2b6bcddc67fba5f2888924">00160</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1RussianCharacters.html#af62841cbbb2b6bcddc67fba5f2888924" title="筋の文字を返す。駒の文字幅に合わせる必要がある。">getSuji</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1RussianCharacters.html">suji</a>[index];} 
+<a name="l00161"></a><a class="code" href="structosl_1_1record_1_1RussianCharacters.html#a88bb3d6c9287d6ac0bc690d9950d9b40">00161</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1RussianCharacters.html#a88bb3d6c9287d6ac0bc690d9950d9b40" title="盤面上の駒を返す">getPiece</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1RussianCharacters.html">pieces</a>[index];} 
+<a name="l00162"></a>00162     };
+<a name="l00163"></a>00163 
+<a name="l00165"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html">00165</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1record_1_1KIFCharacters.html" title="柿木形式（KIF）。頭にv">KIFCharacters</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1record_1_1Characters.html" title="駒の文字を管理するAbstract class。">Characters</a>
+<a name="l00166"></a>00166     {
+<a name="l00167"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html">00167</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,10&gt;</a> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html">dan</a>;
+<a name="l00168"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html">00168</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,10&gt;</a> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html">suji</a>;
+<a name="l00169"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html">00169</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">osl::misc::CArray&lt;std::string,32&gt;</a> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html">pieces</a>;
+<a name="l00170"></a>00170 
+<a name="l00171"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html#af6a67da2f4fdc0495b93643ec1fe55d5">00171</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1KIFCharacters.html#af6a67da2f4fdc0495b93643ec1fe55d5" title="段数の文字を返す">getDan</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html">dan</a>[index];} 
+<a name="l00172"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html#a7fb14f197039c5736ed20d36389261fc">00172</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1KIFCharacters.html#a7fb14f197039c5736ed20d36389261fc" title="筋の文字を返す。駒の文字幅に合わせる必要がある。">getSuji</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html">suji</a>[index];} 
+<a name="l00173"></a><a class="code" href="structosl_1_1record_1_1KIFCharacters.html#a11d36616bee3ffa60b6987bd97e0e0d0">00173</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1record_1_1KIFCharacters.html#a11d36616bee3ffa60b6987bd97e0e0d0" title="盤面上の駒を返す">getPiece</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> index)<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html">pieces</a>[index];} 
+<a name="l00174"></a>00174     };
+<a name="l00175"></a>00175 
+<a name="l00179"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html">00179</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1KanjiPrint.html" title="局面を漢字でカラーで表示する.">KanjiPrint</a>
+<a name="l00180"></a>00180     {
+<a name="l00181"></a>00181     <span class="keyword">private</span>:
+<a name="l00182"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a047b5fa6957e8e26cd4f2159f8b7e470">00182</a>       std::ostream&amp; <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a047b5fa6957e8e26cd4f2159f8b7e470">os</a>;
+<a name="l00183"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html">00183</a>       <span class="keyword">const</span> boost::shared_ptr&lt;Characters&gt; <a class="code" href="classosl_1_1record_1_1KanjiPrint.html">pieces</a>;
+<a name="l00184"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a44e3f7ee549538eb33f742c776850ee6">00184</a>       <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a44e3f7ee549538eb33f742c776850ee6">black_color</a>;
+<a name="l00185"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a472999d98d511c7735cbae5e421e4b53">00185</a>       <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a472999d98d511c7735cbae5e421e4b53">white_color</a>;
+<a name="l00186"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#aee3c9f2c43cc522362f6be915f0169ae">00186</a>       <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#aee3c9f2c43cc522362f6be915f0169ae">last_move_color</a>;
+<a name="l00187"></a>00187 
+<a name="l00188"></a>00188     <span class="keyword">public</span>:
+<a name="l00189"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html">00189</a>       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html">KanjiPrint</a>(std::ostream&amp; <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a047b5fa6957e8e26cd4f2159f8b7e470">os</a>, 
+<a name="l00190"></a>00190                           <span class="keyword">const</span> boost::shared_ptr&lt;Characters&gt; <a class="code" href="classosl_1_1record_1_1KanjiPrint.html">pieces</a>=boost::shared_ptr&lt;Characters&gt;(<span class="keyword">new</span> <a class="code" href="structosl_1_1record_1_1StandardCharacters.html" title="持ち駒用（標準文字）">StandardCharacters</a>()))
+<a name="l00191"></a>00191         : os(os), <a class="code" href="classosl_1_1record_1_1KanjiPrint.html">pieces</a>(<a class="code" href="classosl_1_1record_1_1KanjiPrint.html">pieces</a>), 
+<a name="l00192"></a>00192           <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a44e3f7ee549538eb33f742c776850ee6">black_color</a>(<a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>::NONE), 
+<a name="l00193"></a>00193           <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a472999d98d511c7735cbae5e421e4b53">white_color</a>(<a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>::NONE),
+<a name="l00194"></a>00194           <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#aee3c9f2c43cc522362f6be915f0169ae">last_move_color</a>(<a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>::NONE) {}
+<a name="l00195"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#ae8b0e5f9af5cd965364831f8f35bdff2">00195</a>       <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#ae8b0e5f9af5cd965364831f8f35bdff2">~KanjiPrint</a>() {}
+<a name="l00196"></a>00196     
+<a name="l00202"></a>00202       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html" title="出力">print</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1state_1_1SimpleState.html">osl::state::SimpleState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00203"></a>00203                  <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> *last_move=NULL) <span class="keyword">const</span>;
+<a name="l00204"></a>00204      
+<a name="l00205"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#ae9559055f0785a10ea8f5e24132a7ac0">00205</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#ae9559055f0785a10ea8f5e24132a7ac0">setBlackColor</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; c) {<a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a44e3f7ee549538eb33f742c776850ee6">black_color</a> = c;}
+<a name="l00206"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a96c252d4e7d30797d684d1190391b0f3">00206</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a96c252d4e7d30797d684d1190391b0f3">setWhiteColor</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; c) {<a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a472999d98d511c7735cbae5e421e4b53">white_color</a> = c;}
+<a name="l00207"></a><a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a8e2add12a17c7fde8448dc7e5a490261">00207</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1KanjiPrint.html#a8e2add12a17c7fde8448dc7e5a490261">setLastMoveColor</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Color.html" title="カラーコードを保持するクラス。">Color</a>&amp; c) {<a class="code" href="classosl_1_1record_1_1KanjiPrint.html#aee3c9f2c43cc522362f6be915f0169ae">last_move_color</a> = c;}
+<a name="l00208"></a>00208     };
+<a name="l00209"></a>00209   } <span class="comment">// namespace record</span>
+<a name="l00210"></a>00210 } <span class="comment">// NAMESPACE OSL</span>
+<a name="l00211"></a>00211 
+<a name="l00212"></a>00212 <span class="preprocessor">#endif </span><span class="comment">/* RECORD_KANJIPRINT_H */</span>
+<a name="l00213"></a>00213 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00214"></a>00214 <span class="comment">// ;;; mode:c++</span>
+<a name="l00215"></a>00215 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00216"></a>00216 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

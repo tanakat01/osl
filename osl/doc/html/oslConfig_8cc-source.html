@@ -1,0 +1,219 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oslConfig.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oslConfig.cc</h1><a href="oslConfig_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oslConfig.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="oslConfig_8h.html">osl/oslConfig.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="ncores_8h.html">osl/misc/ncores.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;map&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;boost/filesystem/operations.hpp&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;cstdlib&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a><a class="code" href="oslConfig_8cc.html">00010</a> <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">false</span>;
+<a name="l00011"></a>00011 <span class="preprocessor">#ifndef OSL_NCPUS</span>
+<a name="l00012"></a><a class="code" href="oslConfig_8cc.html">00012</a> <span class="preprocessor"></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="oslConfig_8cc.html">default_ncpus</a> = <a class="code" href="namespaceosl_1_1misc.html" title="Returns number of logical processors (i.e.">osl::misc::ncores</a>();
+<a name="l00013"></a>00013 <span class="preprocessor">#else</span>
+<a name="l00014"></a>00014 <span class="preprocessor"></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="oslConfig_8cc.html">default_ncpus</a> = OSL_NCPUS;
+<a name="l00015"></a>00015 <span class="preprocessor">#endif</span>
+<a name="l00016"></a><a class="code" href="oslConfig_8cc.html">00016</a> <span class="preprocessor"></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="oslConfig_8cc.html">num_cpu</a> = <a class="code" href="oslConfig_8cc.html">default_ncpus</a>;
+<a name="l00017"></a>00017 
+<a name="l00018"></a><a class="code" href="structosl_1_1OslConfig.html#aa33a8af1098a5f8125f13d085b7dea9e">00018</a> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1OslConfig.html#aa33a8af1098a5f8125f13d085b7dea9e">osl::OslConfig::setNumCPUs</a>(<span class="keywordtype">int</span> ncpu)
+<a name="l00019"></a>00019 {
+<a name="l00020"></a>00020   <a class="code" href="oslConfig_8cc.html">num_cpu</a> = ncpu;
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a><a class="code" href="structosl_1_1OslConfig.html">00023</a> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1OslConfig.html">osl::OslConfig::numCPUs</a>()
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025   <span class="keywordflow">return</span> <a class="code" href="oslConfig_8cc.html">num_cpu</a>;
+<a name="l00026"></a>00026 }
+<a name="l00027"></a>00027 
+<a name="l00028"></a><a class="code" href="structosl_1_1OslConfig.html#ae09f05ea2bced07191da9f84128aa4b2">00028</a> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1OslConfig.html#ae09f05ea2bced07191da9f84128aa4b2">osl::OslConfig::setVerbose</a>(<span class="keywordtype">bool</span> v)
+<a name="l00029"></a>00029 {<a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d"></a>
+<a name="l00030"></a>00030 <a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">  ::verbose</a> = v;
+<a name="l00031"></a>00031 }
+<a name="l00032"></a>00032 
+<a name="l00033"></a><a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">00033</a> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">osl::OslConfig::verbose</a>()
+<a name="l00034"></a>00034 {
+<a name="l00035"></a>00035   <a class="code" href="oslConfig_8cc.html">return ::verbose</a>;
+<a name="l00036"></a>00036 }
+<a name="l00037"></a>00037 
+<a name="l00038"></a><a class="code" href="structosl_1_1OslConfig.html#ac526cd358dcc96ce18d2f5668bf90ebf">00038</a> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1OslConfig.html#a22034f4cdb32d00030dd8eb7a3e90f6f">osl::OslConfig::showOslHome</a>(<span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1OslConfig.html" title="compile時に指定されたディレクトリを返す.">home</a>)
+<a name="l00039"></a>00039 {
+<a name="l00040"></a>00040   std::cerr &lt;&lt; <span class="stringliteral">"using "</span> &lt;&lt; home &lt;&lt; <span class="stringliteral">" as OSL_HOME"</span> &lt;&lt; std::endl;
+<a name="l00041"></a>00041 }
+<a name="l00042"></a>00042 
+<a name="l00043"></a><a class="code" href="structosl_1_1OslConfig.html#a22034f4cdb32d00030dd8eb7a3e90f6f">00043</a> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1OslConfig.html#a22034f4cdb32d00030dd8eb7a3e90f6f">osl::OslConfig::showOslHome</a>()
+<a name="l00044"></a>00044 {
+<a name="l00045"></a>00045   <a class="code" href="structosl_1_1OslConfig.html#a22034f4cdb32d00030dd8eb7a3e90f6f">showOslHome</a>(<a class="code" href="structosl_1_1OslConfig.html" title="compile時に指定されたディレクトリを返す.">home</a>());
+<a name="l00046"></a>00046 }
+<a name="l00047"></a>00047 
+<a name="l00048"></a><a class="code" href="structosl_1_1OslConfig.html#a8e89acb45e46d74fc4e455c12a3e72fe">00048</a> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1OslConfig.html#a8e89acb45e46d74fc4e455c12a3e72fe">osl::OslConfig::isGoodDir</a>(<span class="keyword">const</span> std::string&amp; dir)
+<a name="l00049"></a>00049 {
+<a name="l00050"></a>00050   <span class="keywordflow">return</span> boost::filesystem::exists(dir)
+<a name="l00051"></a>00051     &amp;&amp; boost::filesystem::is_directory(dir);
+<a name="l00052"></a>00052 }
+<a name="l00053"></a>00053 
+<a name="l00054"></a><a class="code" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">00054</a> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">osl::OslConfig::trySetDir</a>(std::string&amp; dir, <span class="keyword">const</span> std::string&amp; candidate)
+<a name="l00055"></a>00055 {
+<a name="l00056"></a>00056   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1OslConfig.html#a8e89acb45e46d74fc4e455c12a3e72fe">isGoodDir</a>(candidate))
+<a name="l00057"></a>00057   {
+<a name="l00058"></a>00058     dir = candidate;
+<a name="l00059"></a>00059     <span class="keywordflow">return</span>;
+<a name="l00060"></a>00060   }
+<a name="l00061"></a>00061   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">verbose</a>())
+<a name="l00062"></a>00062     std::cerr &lt;&lt; <span class="stringliteral">"skipping "</span> &lt;&lt; candidate &lt;&lt; std::endl;
+<a name="l00063"></a>00063 }
+<a name="l00064"></a>00064 
+<a name="l00065"></a><a class="code" href="structosl_1_1OslConfig.html">00065</a> <span class="keyword">const</span> std::string <a class="code" href="structosl_1_1OslConfig.html">osl::OslConfig::makeHome</a>()
+<a name="l00066"></a>00066 {
+<a name="l00067"></a>00067   std::string result;
+<a name="l00068"></a>00068   <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keywordtype">char</span> *env = getenv(<span class="stringliteral">"GPSSHOGI_HOME"</span>))
+<a name="l00069"></a>00069     <a class="code" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">trySetDir</a>(result, env);
+<a name="l00070"></a>00070   
+<a name="l00071"></a>00071 <span class="preprocessor">#if defined GPSSHOGI_HOME</span>
+<a name="l00072"></a>00072 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (result.empty())
+<a name="l00073"></a>00073     <a class="code" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">trySetDir</a>(result, GPSSHOGI_HOME);
+<a name="l00074"></a>00074 <span class="preprocessor">#endif</span>
+<a name="l00075"></a>00075 <span class="preprocessor"></span>
+<a name="l00076"></a>00076   <span class="keywordflow">if</span> (result.empty())
+<a name="l00077"></a>00077     <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keywordtype">char</span> *env = getenv(<span class="stringliteral">"OSL_HOME"</span>))
+<a name="l00078"></a>00078       <a class="code" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">trySetDir</a>(result, env);
+<a name="l00079"></a>00079 
+<a name="l00080"></a>00080   <span class="keywordflow">if</span> (result.empty())
+<a name="l00081"></a>00081     result = OSL_HOME;
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">verbose</a>())
+<a name="l00084"></a>00084     <a class="code" href="structosl_1_1OslConfig.html#a22034f4cdb32d00030dd8eb7a3e90f6f">showOslHome</a>(result);
+<a name="l00085"></a>00085   <span class="keywordflow">return</span> result;
+<a name="l00086"></a>00086 }
+<a name="l00087"></a>00087 
+<a name="l00088"></a><a class="code" href="structosl_1_1OslConfig.html">00088</a> <span class="keyword">const</span> std::string&amp; <a class="code" href="structosl_1_1OslConfig.html" title="compile時に指定されたディレクトリを返す.">osl::OslConfig::home</a>()
+<a name="l00089"></a>00089 {
+<a name="l00090"></a>00090   <span class="keyword">static</span> <span class="keyword">const</span> std::string home_directory = <a class="code" href="structosl_1_1OslConfig.html">makeHome</a>();
+<a name="l00091"></a>00091   <span class="keywordflow">return</span> home_directory;
+<a name="l00092"></a>00092 }
+<a name="l00093"></a>00093 
+<a name="l00094"></a><a class="code" href="structosl_1_1OslConfig.html#a60543488069c0735356ca86a61983a7d">00094</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="structosl_1_1OslConfig.html#a60543488069c0735356ca86a61983a7d">osl::OslConfig::home_c_str</a>()
+<a name="l00095"></a>00095 {
+<a name="l00096"></a>00096   <span class="keywordflow">return</span> <a class="code" href="structosl_1_1OslConfig.html" title="compile時に指定されたディレクトリを返す.">home</a>().c_str();
+<a name="l00097"></a>00097 }
+<a name="l00098"></a>00098 
+<a name="l00099"></a><a class="code" href="structosl_1_1OslConfig.html#ab45d2204c89dadfdd3533e0d257b7b7d">00099</a> <span class="keyword">const</span> std::string <a class="code" href="structosl_1_1OslConfig.html#ab45d2204c89dadfdd3533e0d257b7b7d">osl::OslConfig::makeTest</a>()
+<a name="l00100"></a>00100 {
+<a name="l00101"></a>00101   std::string result;
+<a name="l00102"></a>00102   <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keywordtype">char</span> *env = getenv(<span class="stringliteral">"OSL_TEST"</span>))
+<a name="l00103"></a>00103     <a class="code" href="structosl_1_1OslConfig.html#a2fb02acae5e766079cf502992cca67c4">trySetDir</a>(result, env);
+<a name="l00104"></a>00104 
+<a name="l00105"></a>00105   <span class="keywordflow">if</span> (result.empty())
+<a name="l00106"></a>00106     result = <a class="code" href="structosl_1_1OslConfig.html" title="compile時に指定されたディレクトリを返す.">home</a>() + <span class="stringliteral">"/data"</span>;  <span class="comment">// 今はdata内に混在</span>
+<a name="l00107"></a>00107 
+<a name="l00108"></a>00108   std::cerr &lt;&lt; <span class="stringliteral">"using "</span> &lt;&lt; result &lt;&lt; <span class="stringliteral">" as OSL_TEST"</span> &lt;&lt; std::endl;
+<a name="l00109"></a>00109   <span class="keywordflow">return</span> result;
+<a name="l00110"></a>00110 }
+<a name="l00111"></a>00111 
+<a name="l00112"></a><a class="code" href="structosl_1_1OslConfig.html">00112</a> <span class="keyword">const</span> std::string <a class="code" href="structosl_1_1OslConfig.html" title="テストケースのデータ">osl::OslConfig::test</a>()
+<a name="l00113"></a>00113 {
+<a name="l00114"></a>00114   <span class="keyword">static</span> <span class="keyword">const</span> std::string test_directory = <a class="code" href="structosl_1_1OslConfig.html#ab45d2204c89dadfdd3533e0d257b7b7d">makeTest</a>();
+<a name="l00115"></a>00115   <span class="keywordflow">return</span> test_directory;
+<a name="l00116"></a>00116 }
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118 <span class="keyword">namespace </span>
+<a name="l00119"></a>00119 {
+<a name="l00120"></a>00120   <span class="keyword">struct </span>NameHolder : std::map&lt;std::string,std::string&gt;
+<a name="l00121"></a>00121   {
+<a name="l00122"></a><a class="code" href="oslConfig_8cc.html">00122</a>     std::string <a class="code" href="oslConfig_8cc.html">directory</a>;
+<a name="l00123"></a>00123 
+<a name="l00124"></a>00124     NameHolder(<span class="keyword">const</span> std::string&amp; d) : <a class="code" href="oslConfig_8cc.html">directory</a>(d)
+<a name="l00125"></a>00125     {
+<a name="l00126"></a>00126       <a class="code" href="oslConfig_8cc.html">directory</a> += <span class="stringliteral">"/"</span>;
+<a name="l00127"></a>00127     }
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129     iterator <span class="keyword">add</span>(<span class="keyword">const</span> std::string&amp; key, <span class="keyword">const</span> std::string&amp; value)
+<a name="l00130"></a>00130     {
+<a name="l00131"></a>00131       <span class="keywordflow">return</span> insert(std::make_pair(key, value)).first;
+<a name="l00132"></a>00132     }
+<a name="l00133"></a>00133     iterator addRelative(<span class="keyword">const</span> std::string&amp; key, <span class="keyword">const</span> std::string&amp; filename)
+<a name="l00134"></a>00134     {
+<a name="l00135"></a>00135       std::string value = <a class="code" href="oslConfig_8cc.html">directory</a> + filename;
+<a name="l00136"></a>00136       <span class="keywordflow">return</span> <span class="keyword">add</span>(key, value);
+<a name="l00137"></a>00137     }
+<a name="l00138"></a>00138     iterator addRelative(<span class="keyword">const</span> std::string&amp; filename)
+<a name="l00139"></a>00139     {
+<a name="l00140"></a>00140       <span class="keywordflow">return</span> addRelative(filename, filename);
+<a name="l00141"></a>00141     }
+<a name="l00142"></a>00142   };
+<a name="l00143"></a>00143 }
+<a name="l00144"></a>00144 
+<a name="l00145"></a><a class="code" href="structosl_1_1OslConfig.html">00145</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="structosl_1_1OslConfig.html">osl::OslConfig::testFile</a>(<span class="keyword">const</span> std::string&amp; filename)
+<a name="l00146"></a>00146 {
+<a name="l00147"></a>00147   <span class="keyword">static</span> NameHolder table(<a class="code" href="structosl_1_1OslConfig.html" title="テストケースのデータ">test</a>());
+<a name="l00148"></a>00148   NameHolder::iterator p=table.find(filename);
+<a name="l00149"></a>00149   <span class="keywordflow">if</span> (p == table.end()) {
+<a name="l00150"></a>00150     p = table.addRelative(filename);
+<a name="l00151"></a>00151   }
+<a name="l00152"></a>00152   <span class="keywordflow">return</span> p-&gt;second.c_str();
+<a name="l00153"></a>00153 }
+<a name="l00154"></a>00154 
+<a name="l00155"></a><a class="code" href="structosl_1_1OslConfig.html#adcf7a952d325c3e6028f2e585e4b22bf">00155</a> <span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="structosl_1_1OslConfig.html#adcf7a952d325c3e6028f2e585e4b22bf">osl::OslConfig::testCsaFile</a>(<span class="keyword">const</span> std::string&amp; filename)
+<a name="l00156"></a>00156 {
+<a name="l00157"></a>00157   <span class="keyword">static</span> NameHolder table(<a class="code" href="structosl_1_1OslConfig.html" title="テストケースのデータ">test</a>()+<span class="stringliteral">"/kifdat"</span>);
+<a name="l00158"></a>00158   NameHolder::iterator p=table.find(filename);
+<a name="l00159"></a>00159   <span class="keywordflow">if</span> (p == table.end()) {
+<a name="l00160"></a>00160     p = table.addRelative(filename);
+<a name="l00161"></a>00161   }
+<a name="l00162"></a>00162   <span class="keywordflow">return</span> p-&gt;second.c_str();
+<a name="l00163"></a>00163 }
+<a name="l00164"></a>00164 
+<a name="l00165"></a><a class="code" href="structosl_1_1OslConfig.html#a9dc82d07ba002e1559d7214c28639bec">00165</a> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1OslConfig.html#a9dc82d07ba002e1559d7214c28639bec" title="標準の定跡ファイルを返す">osl::OslConfig::openingBook</a>(<span class="keyword">const</span> std::string&amp; filename)
+<a name="l00166"></a>00166 {
+<a name="l00167"></a>00167   <span class="keyword">static</span> NameHolder table(<a class="code" href="structosl_1_1OslConfig.html" title="compile時に指定されたディレクトリを返す.">home</a>()+<span class="stringliteral">"/data"</span>);
+<a name="l00168"></a>00168   NameHolder::iterator p=table.find(filename);
+<a name="l00169"></a>00169   <span class="keywordflow">if</span> (p == table.end()) {
+<a name="l00170"></a>00170     <span class="keywordflow">if</span> (! filename.empty() &amp;&amp; filename[0] == <span class="charliteral">'/'</span>) {
+<a name="l00171"></a>00171       <span class="comment">// absolute path</span>
+<a name="l00172"></a>00172       p = table.add(filename, filename);
+<a name="l00173"></a>00173     }
+<a name="l00174"></a>00174     <span class="keywordflow">else</span> {
+<a name="l00175"></a>00175       <span class="comment">// relative path</span>
+<a name="l00176"></a>00176       p = table.addRelative(filename, 
+<a name="l00177"></a>00177                             (filename == <span class="stringliteral">""</span> ? <span class="stringliteral">"joseki.dat"</span> : filename));
+<a name="l00178"></a>00178     }
+<a name="l00179"></a>00179   }
+<a name="l00180"></a>00180   <span class="keywordflow">return</span> p-&gt;second.c_str();
+<a name="l00181"></a>00181 }
+<a name="l00182"></a>00182 
+<a name="l00183"></a>00183 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00184"></a>00184 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00185"></a>00185 <span class="comment">// ;;; mode:c++</span>
+<a name="l00186"></a>00186 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00187"></a>00187 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

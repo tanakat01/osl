@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>atomicops-internals-x86-msvc.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>atomicops-internals-x86-msvc.h</h1><a href="atomicops-internals-x86-msvc_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* Copyright (c) 2006, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment"> * All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment"> * </span>
+<a name="l00004"></a>00004 <span class="comment"> * Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment"> * modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment"> * met:</span>
+<a name="l00007"></a>00007 <span class="comment"> * </span>
+<a name="l00008"></a>00008 <span class="comment"> *     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment"> * notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment"> *     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment"> * copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment"> * in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment"> * distribution.</span>
+<a name="l00014"></a>00014 <span class="comment"> *     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment"> * contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment"> * this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment"> * </span>
+<a name="l00018"></a>00018 <span class="comment"> * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment"> * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment"> * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment"> * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment"> * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment"> * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment"> * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment"> * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment"> * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment"> * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment"> * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 <span class="comment"> *</span>
+<a name="l00030"></a>00030 <span class="comment"> * ---</span>
+<a name="l00031"></a>00031 <span class="comment"> * Author: Sanjay Ghemawat</span>
+<a name="l00032"></a>00032 <span class="comment"> */</span>
+<a name="l00033"></a>00033 
+<a name="l00034"></a>00034 <span class="comment">// Implementation of atomic operations for x86.  This file should not</span>
+<a name="l00035"></a>00035 <span class="comment">// be included directly.  Clients should instead include</span>
+<a name="l00036"></a>00036 <span class="comment">// "base/atomicops.h".</span>
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <span class="preprocessor">#ifndef BASE_ATOMICOPS_INTERNALS_X86_MSVC_H__</span>
+<a name="l00039"></a>00039 <span class="preprocessor"></span><span class="preprocessor">#define BASE_ATOMICOPS_INTERNALS_X86_MSVC_H__</span>
+<a name="l00040"></a>00040 <span class="preprocessor"></span><span class="preprocessor">#include "base/basictypes.h"</span>  <span class="comment">// For COMPILE_ASSERT</span>
+<a name="l00041"></a>00041 
+<a name="l00042"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#e5c6c8ee8720723c5370ed15f33cc531">00042</a> <span class="keyword">typedef</span> intptr_t <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>;
+<a name="l00043"></a>00043 <span class="preprocessor">#ifdef _WIN64</span>
+<a name="l00044"></a>00044 <span class="preprocessor"></span><span class="keyword">typedef</span> LONG <a class="code" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>;
+<a name="l00045"></a>00045 <span class="preprocessor">#else</span>
+<a name="l00046"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#47996b52d427ce9bcafd250a4d071b8c">00046</a> <span class="preprocessor"></span><span class="keyword">typedef</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>;
+<a name="l00047"></a>00047 <span class="preprocessor">#endif</span>
+<a name="l00048"></a>00048 <span class="preprocessor"></span>
+<a name="l00049"></a>00049 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#52d78863c5180209f6587dc8bd02de12">COMPILE_ASSERT</a>(<span class="keyword">sizeof</span>(<a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>) == <span class="keyword">sizeof</span>(PVOID), atomic_word_is_atomic);
+<a name="l00050"></a>00050 
+<a name="l00051"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#c106d16893abc0c65849a4bdedc86176">00051</a> <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#c106d16893abc0c65849a4bdedc86176">CompareAndSwap</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr,
+<a name="l00052"></a>00052                                  <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> old_value,
+<a name="l00053"></a>00053                                  <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value) {
+<a name="l00054"></a>00054   PVOID result = InterlockedCompareExchangePointer(
+<a name="l00055"></a>00055     reinterpret_cast&lt;volatile PVOID*&gt;(ptr),
+<a name="l00056"></a>00056     reinterpret_cast&lt;PVOID&gt;(new_value), reinterpret_cast&lt;PVOID&gt;(old_value));
+<a name="l00057"></a>00057   <span class="keywordflow">return</span> <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a><span class="keyword">&gt;</span>(result);
+<a name="l00058"></a>00058 }
+<a name="l00059"></a>00059 
+<a name="l00060"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#61861a32300ea5ed80a7ebff9c9439fb">00060</a> <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#61861a32300ea5ed80a7ebff9c9439fb">AtomicExchange</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr,
+<a name="l00061"></a>00061                                  <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value) {
+<a name="l00062"></a>00062   PVOID result = InterlockedExchangePointer(
+<a name="l00063"></a>00063     const_cast&lt;PVOID*&gt;(reinterpret_cast&lt;volatile PVOID*&gt;(ptr)),
+<a name="l00064"></a>00064     reinterpret_cast&lt;PVOID&gt;(new_value));
+<a name="l00065"></a>00065   <span class="keywordflow">return</span> <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a><span class="keyword">&gt;</span>(result);
+<a name="l00066"></a>00066 }
+<a name="l00067"></a>00067 
+<a name="l00068"></a>00068 <span class="preprocessor">#ifdef _WIN64</span>
+<a name="l00069"></a>00069 <span class="preprocessor"></span><span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> <a class="code" href="atomicops-internals-macosx_8h.html#533cde151a234cea07d8193f1c798499">AtomicIncrement</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>* ptr, <a class="code" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> increment) {
+<a name="l00070"></a>00070   <span class="comment">// InterlockedExchangeAdd returns *ptr before being incremented</span>
+<a name="l00071"></a>00071   <span class="comment">// and we must return nonzero iff *ptr is nonzero after being</span>
+<a name="l00072"></a>00072   <span class="comment">// incremented.</span>
+<a name="l00073"></a>00073   <span class="keywordflow">return</span> InterlockedExchangeAdd(ptr, increment) + increment;
+<a name="l00074"></a>00074 }
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076 <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#533cde151a234cea07d8193f1c798499">AtomicIncrement</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr, <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> increment) {
+<a name="l00077"></a>00077     <span class="keywordflow">return</span> InterlockedExchangeAdd64(
+<a name="l00078"></a>00078       reinterpret_cast&lt;volatile LONGLONG*&gt;(ptr),
+<a name="l00079"></a>00079       static_cast&lt;LONGLONG&gt;(increment)) + increment;
+<a name="l00080"></a>00080 }
+<a name="l00081"></a>00081 <span class="preprocessor">#else</span>
+<a name="l00082"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#533cde151a234cea07d8193f1c798499">00082</a> <span class="preprocessor"></span><span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#533cde151a234cea07d8193f1c798499">AtomicIncrement</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr, <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> increment) {
+<a name="l00083"></a>00083     <span class="keywordflow">return</span> InterlockedExchangeAdd(
+<a name="l00084"></a>00084       reinterpret_cast&lt;volatile LONG*&gt;(ptr),
+<a name="l00085"></a>00085       static_cast&lt;LONG&gt;(increment)) + increment;
+<a name="l00086"></a>00086 }
+<a name="l00087"></a>00087 <span class="preprocessor">#endif</span>
+<a name="l00088"></a>00088 <span class="preprocessor"></span>
+<a name="l00089"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#53acdf47a5b5a046416cd1d4ea82f3f3">00089</a> <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#53acdf47a5b5a046416cd1d4ea82f3f3">Acquire_CompareAndSwap</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr,
+<a name="l00090"></a>00090                                          <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> old_value,
+<a name="l00091"></a>00091                                          <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value) {
+<a name="l00092"></a>00092   <span class="keywordflow">return</span> <a class="code" href="atomicops-internals-macosx_8h.html#c106d16893abc0c65849a4bdedc86176">CompareAndSwap</a>(ptr, old_value, new_value);
+<a name="l00093"></a>00093 }
+<a name="l00094"></a>00094 
+<a name="l00095"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#75340878ac3a8e602cdda4e378b8927f">00095</a> <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#75340878ac3a8e602cdda4e378b8927f">Release_CompareAndSwap</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr,
+<a name="l00096"></a>00096                                          <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> old_value,
+<a name="l00097"></a>00097                                          <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value) {
+<a name="l00098"></a>00098   <span class="keywordflow">return</span> <a class="code" href="atomicops-internals-macosx_8h.html#c106d16893abc0c65849a4bdedc86176">CompareAndSwap</a>(ptr, old_value, new_value);
+<a name="l00099"></a>00099 }
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101 <span class="comment">// In msvc8/vs2005, winnt.h already contains a definition for MemoryBarrier.</span>
+<a name="l00102"></a>00102 <span class="preprocessor">#if !(COMPILER_MSVC &amp;&amp; _MSC_VER &gt;= 1400)</span>
+<a name="l00103"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#8227003ebda7d9b733c44e106e7ab607">00103</a> <span class="preprocessor"></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="atomicops-internals-macosx_8h.html#8227003ebda7d9b733c44e106e7ab607">MemoryBarrier</a>() {
+<a name="l00104"></a>00104   <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> value = 0;
+<a name="l00105"></a>00105   <a class="code" href="atomicops-internals-macosx_8h.html#61861a32300ea5ed80a7ebff9c9439fb">AtomicExchange</a>(&amp;value, 0); <span class="comment">// acts as a barrier</span>
+<a name="l00106"></a>00106 }
+<a name="l00107"></a>00107 <span class="preprocessor">#endif</span>
+<a name="l00108"></a>00108 <span class="preprocessor"></span>
+<a name="l00109"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#e6771ec6db21979936d9b38ed32daff2">00109</a> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="atomicops-internals-macosx_8h.html#e6771ec6db21979936d9b38ed32daff2">Acquire_Store</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr, <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> value) {
+<a name="l00110"></a>00110   <a class="code" href="atomicops-internals-macosx_8h.html#61861a32300ea5ed80a7ebff9c9439fb">AtomicExchange</a>(ptr, value);
+<a name="l00111"></a>00111 }
+<a name="l00112"></a>00112 
+<a name="l00113"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#653b80f45162c4c500e761431a65ee31">00113</a> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="atomicops-internals-macosx_8h.html#653b80f45162c4c500e761431a65ee31">Release_Store</a>(<span class="keyword">volatile</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr, <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> value) {
+<a name="l00114"></a>00114   *ptr = value; <span class="comment">// works w/o barrier for current Intel chips as of June 2005</span>
+<a name="l00115"></a>00115 
+<a name="l00116"></a>00116   <span class="comment">// When new chips come out, check:</span>
+<a name="l00117"></a>00117   <span class="comment">//  IA-32 Intel Architecture Software Developer's Manual, Volume 3:</span>
+<a name="l00118"></a>00118   <span class="comment">//  System Programming Guide, Chatper 7: Multiple-processor management,</span>
+<a name="l00119"></a>00119   <span class="comment">//  Section 7.2, Memory Ordering.</span>
+<a name="l00120"></a>00120   <span class="comment">// Last seen at:</span>
+<a name="l00121"></a>00121   <span class="comment">//   http://developer.intel.com/design/pentium4/manuals/index_new.htm</span>
+<a name="l00122"></a>00122 }
+<a name="l00123"></a>00123 
+<a name="l00124"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#db0bc1cd9923394b8ba4fa1eccd6ead2">00124</a> <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#db0bc1cd9923394b8ba4fa1eccd6ead2">Acquire_Load</a>(<span class="keyword">volatile</span> <span class="keyword">const</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr) {
+<a name="l00125"></a>00125   <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> value = *ptr;
+<a name="l00126"></a>00126   <a class="code" href="atomicops-internals-macosx_8h.html#8227003ebda7d9b733c44e106e7ab607">MemoryBarrier</a>();
+<a name="l00127"></a>00127   <span class="keywordflow">return</span> value;
+<a name="l00128"></a>00128 }
+<a name="l00129"></a>00129 
+<a name="l00130"></a><a class="code" href="atomicops-internals-x86-msvc_8h.html#a48370d40c214686da23c2ad4d620931">00130</a> <span class="keyword">inline</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="code" href="atomicops-internals-macosx_8h.html#a48370d40c214686da23c2ad4d620931">Release_Load</a>(<span class="keyword">volatile</span> <span class="keyword">const</span> <a class="code" href="atomicops-internals-macosx_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>* ptr) {
+<a name="l00131"></a>00131   <a class="code" href="atomicops-internals-macosx_8h.html#8227003ebda7d9b733c44e106e7ab607">MemoryBarrier</a>();
+<a name="l00132"></a>00132   <span class="keywordflow">return</span> *ptr;
+<a name="l00133"></a>00133 }
+<a name="l00134"></a>00134 
+<a name="l00135"></a>00135 <span class="preprocessor">#endif  // BASE_ATOMICOPS_INTERNALS_X86_MSVC_H__</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

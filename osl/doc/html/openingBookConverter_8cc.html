@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>openingBookConverter.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>openingBookConverter.cc</h1><code>#include &quot;<a class="el" href="openingBookConverter_8h-source.html">openingBookConverter.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="simpleState_8h-source.html">osl/state/simpleState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMove_8h-source.html">osl/apply_move/applyMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="vector_8h-source.html">osl/stl/vector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="compactBoard_8h-source.html">osl/record/compactBoard.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="record_8h-source.html">osl/record/record.h</a>&quot;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+
+<p>
+<div class="dynheader">
+openingBookConverter.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="openingBookConverter_8cc__incl.gif" border="0" usemap="#openingBookConverter.cc_map" alt=""></center>
+<map name="openingBookConverter.cc_map">
+<area shape="rect" href="openingBookConverter_8h.html" title="openingBookConverter.h" alt="" coords="1137,84,1316,111"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="153,316,265,343"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1128,239,1296,265"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="1927,316,2129,343"><area shape="rect" href="compactBoard_8h.html" title="osl/record/compactBoard.h" alt="" coords="875,161,1069,188"><area shape="rect" href="record_8h.html" title="osl/record/record.h" alt="" coords="1724,161,1865,188"><area shape="rect" href="openingBook_8h.html" title="osl/record/opening/openingBook.h" alt="" coords="1093,161,1331,188"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1721,393,1812,420"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1528,625,1621,652"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1496,471,1587,497"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="608,471,712,497"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="2043,548,2136,575"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="651,625,760,652"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1056,548,1147,575"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="5,393,168,420"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="424,548,533,575"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="391,316,513,343"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1089,393,1217,420"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="775,393,897,420"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1407,393,1495,420"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="2175,393,2361,420"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1241,393,1383,420"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="815,316,927,343"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="588,316,791,343"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1887,393,2151,420"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1300,316,1599,343"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="951,316,1073,343"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="441,393,548,420"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="1944,471,2067,497"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="787,471,931,497"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="1845,548,1968,575"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="921,393,1065,420"><area shape="rect" href="searchInfo_8h.html" title="osl/record/searchInfo.h" alt="" coords="1940,239,2105,265"></map>
+</div>
+
+<p>
+<a href="openingBookConverter_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

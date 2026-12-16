@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>gameManager.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>gameManager.cc</h1><a href="gameManager_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* gameManager.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="gameManager_8h.html">osl/game_playing/gameManager.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="gameState_8h.html">osl/game_playing/gameState.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="computerPlayer_8h.html">osl/game_playing/computerPlayer.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="csaLogger_8h.html">osl/game_playing/csaLogger.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="csaStopwatch_8h.html">osl/game_playing/csaStopwatch.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="sennichite_8h.html">osl/sennichite.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#75160e5bd56d9fd0bb60c9df5f338210">osl::game_playing::</a>
+<a name="l00013"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#75160e5bd56d9fd0bb60c9df5f338210">00013</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#75160e5bd56d9fd0bb60c9df5f338210">GameManager::GameManager</a>(<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a> *black, <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a> *white,
+<a name="l00014"></a>00014                          <a class="code" href="classosl_1_1game__playing_1_1CsaLogger.html" title="棋譜の記録">CsaLogger</a> *l)
+<a name="l00015"></a>00015   : <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(new <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>(SimpleState(<a class="code" href="namespaceosl.html">HIRATE</a>))), logger(l),
+<a name="l00016"></a>00016     byoyomi(0)
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#18021915fad9443d04fb0af225dee858">players</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(<a class="code" href="namespaceosl.html">BLACK</a>)] = black;
+<a name="l00019"></a>00019   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#18021915fad9443d04fb0af225dee858">players</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(<a class="code" href="namespaceosl.html">WHITE</a>)] = white;
+<a name="l00020"></a>00020   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#451341bf628c12160cd55e1eb77444e1">computers</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(<a class="code" href="namespaceosl.html">BLACK</a>)] = <span class="keyword">false</span>;
+<a name="l00021"></a>00021   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#451341bf628c12160cd55e1eb77444e1">computers</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(<a class="code" href="namespaceosl.html">WHITE</a>)] = <span class="keyword">false</span>;
+<a name="l00022"></a>00022 }
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#dccdc329c3024f0cbe72fe5265973a90">osl::game_playing::</a>
+<a name="l00025"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#dccdc329c3024f0cbe72fe5265973a90">00025</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#dccdc329c3024f0cbe72fe5265973a90">GameManager::~GameManager</a>()
+<a name="l00026"></a>00026 {
+<a name="l00027"></a>00027 }
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a7ab7ffc983321a4b064f68d9819c5f3">osl::game_playing::</a>
+<a name="l00030"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a7ab7ffc983321a4b064f68d9819c5f3">00030</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a7ab7ffc983321a4b064f68d9819c5f3">GameManager::setComputerPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn, <span class="keywordtype">bool</span> is_computer)
+<a name="l00031"></a>00031 {
+<a name="l00032"></a>00032   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#451341bf628c12160cd55e1eb77444e1">computers</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(turn)] = is_computer;
+<a name="l00033"></a>00033   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#18021915fad9443d04fb0af225dee858">players</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(turn)])
+<a name="l00034"></a>00034     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#18021915fad9443d04fb0af225dee858">players</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(turn)]-&gt;allowSpeculativeSearch(is_computer);
+<a name="l00035"></a>00035 }
+<a name="l00036"></a>00036 
+<a name="l00037"></a>00037 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#d3d533b6d57fa2d7fc94ce2e1757ad8d">osl::game_playing::</a>
+<a name="l00038"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#d3d533b6d57fa2d7fc94ce2e1757ad8d">00038</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#d3d533b6d57fa2d7fc94ce2e1757ad8d">GameManager::resetLogger</a>(<a class="code" href="classosl_1_1game__playing_1_1CsaLogger.html" title="棋譜の記録">CsaLogger</a> *l)
+<a name="l00039"></a>00039 {
+<a name="l00040"></a>00040   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>.reset(l);
+<a name="l00041"></a>00041 }
+<a name="l00042"></a>00042 
+<a name="l00043"></a>00043 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#067d073184cfa5d058085be35970c181">osl::game_playing::</a>
+<a name="l00044"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#067d073184cfa5d058085be35970c181">00044</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#067d073184cfa5d058085be35970c181">GameManager::setTimeLeft</a>(<span class="keywordtype">int</span> black_time, <span class="keywordtype">int</span> white_time)
+<a name="l00045"></a>00045 {
+<a name="l00046"></a>00046   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#cbd8f8b41b419d334643d88aefc3efc6">time_keeper</a>.<a class="code" href="classosl_1_1game__playing_1_1TimeKeeper.html#0f5cb81b238bb93f1bd4679d0bf756a2">reset</a>(black_time, white_time);
+<a name="l00047"></a>00047 }
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a8bb464d2e77b1f675d6428e2b1da857">osl::game_playing::</a>
+<a name="l00050"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a8bb464d2e77b1f675d6428e2b1da857">00050</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a8bb464d2e77b1f675d6428e2b1da857">GameManager::load</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *csa_filename, <span class="keywordtype">bool</span> <a class="code" href="oslConfig_8cc.html">verbose</a>)
+<a name="l00051"></a>00051 {
+<a name="l00052"></a>00052   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;moves())
+<a name="l00053"></a>00053   {
+<a name="l00054"></a>00054     std::cerr &lt;&lt; <span class="stringliteral">"GameManager: game already started, load failure\n"</span>;
+<a name="l00055"></a>00055     <span class="keywordflow">return</span>;
+<a name="l00056"></a>00056   }
+<a name="l00057"></a>00057   <span class="keywordflow">if</span> (verbose)
+<a name="l00058"></a>00058     std::cerr &lt;&lt; <span class="stringliteral">"loading "</span> &lt;&lt; csa_filename &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00059"></a>00059   CsaFile csa_file(csa_filename);
+<a name="l00060"></a>00060   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>.reset(<span class="keyword">new</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>(csa_file.getInitialState()));
+<a name="l00061"></a>00061   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;init(csa_file.getRecord().getPlayer(<a class="code" href="namespaceosl.html">BLACK</a>).c_str(), 
+<a name="l00062"></a>00062                csa_file.getRecord().getPlayer(<a class="code" href="namespaceosl.html">WHITE</a>).c_str(), <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state());
+<a name="l00063"></a>00063   vector&lt;Move&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00064"></a>00064   vector&lt;int&gt; times;
+<a name="l00065"></a>00065   csa_file.getRecord().getMoves(moves, times);
+<a name="l00066"></a>00066   assert(moves.size() == times.size());
+<a name="l00067"></a>00067   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.size(); ++i)
+<a name="l00068"></a>00068   {
+<a name="l00069"></a>00069     <span class="keywordflow">if</span> (verbose)
+<a name="l00070"></a>00070       std::cerr &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(moves[i]) &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00071"></a>00071                 &lt;&lt; <span class="stringliteral">"T"</span> &lt;&lt; times[i] &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00072"></a>00072     <span class="keywordflow">if</span> ((! <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().isValidMove(moves[i]))
+<a name="l00073"></a>00073         || (! <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#14339f9872c19187ec8969128274e993">pushMove</a>(<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>(moves[i]), times[i]).<a class="code" href="classosl_1_1Sennichite.html#a283750965e37477ca60cb9c84e97e4f4">isNormal</a>()))
+<a name="l00074"></a>00074     {
+<a name="l00075"></a>00075       std::cerr &lt;&lt; <span class="stringliteral">"invalid move "</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; moves[i] &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00076"></a>00076       <span class="keywordflow">break</span>;
+<a name="l00077"></a>00077     }
+<a name="l00078"></a>00078   }
+<a name="l00079"></a>00079 }
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081 <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#e2ba9a44a2dedea05119fe1fb91fcd33">osl::game_playing::</a>
+<a name="l00082"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#e2ba9a44a2dedea05119fe1fb91fcd33">00082</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#e2ba9a44a2dedea05119fe1fb91fcd33">GameManager::computeMove</a>(<span class="keywordtype">int</span>&amp; consumed)
+<a name="l00083"></a>00083 {
+<a name="l00084"></a>00084   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().getTurn();
+<a name="l00085"></a>00085   <span class="keyword">const</span> <span class="keywordtype">int</span> time_left = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#cbd8f8b41b419d334643d88aefc3efc6">time_keeper</a>.<a class="code" href="classosl_1_1game__playing_1_1TimeKeeper.html#3fbaad0d30cc88cb2bf2406954db8ee4">timeLeft</a>(turn);
+<a name="l00086"></a>00086   <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html">CsaStopwatch</a> timer;
+<a name="l00087"></a>00087   <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> best_move
+<a name="l00088"></a>00088     = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(turn)-&gt;<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html#9294ed57bf8d19080efdfb3b38fed036">selectBestMove</a>(*<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>, time_left, <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#f665a8433757576804417ac380f558ff">byoyomi</a>);
+<a name="l00089"></a>00089   consumed = timer.<a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#58a68dbbb3468f3421e1e446421ce045">read</a>();
+<a name="l00090"></a>00090   <span class="keywordflow">return</span> best_move;
+<a name="l00091"></a>00091 }
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093 <span class="keyword">const</span> <a class="code" href="classosl_1_1Sennichite.html">osl::Sennichite</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#14339f9872c19187ec8969128274e993">osl::game_playing::</a>
+<a name="l00094"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#14339f9872c19187ec8969128274e993">00094</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#14339f9872c19187ec8969128274e993">GameManager::pushMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&amp; move, <span class="keywordtype">int</span> seconds)
+<a name="l00095"></a>00095 {
+<a name="l00096"></a>00096   assert(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().isValidMove(move.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#9423c7e83d734388bbdf4cb4dd5504e7">move</a>));
+<a name="l00097"></a>00097   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#cbd8f8b41b419d334643d88aefc3efc6">time_keeper</a>.<a class="code" href="classosl_1_1game__playing_1_1TimeKeeper.html#ae50272b425261e1fb793f7f695cfb5c">pushMove</a>(move.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#9423c7e83d734388bbdf4cb4dd5504e7">move</a>.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>(), seconds);
+<a name="l00098"></a>00098   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;pushMove(move, seconds);
+<a name="l00099"></a>00099   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;showTimeLeft(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#cbd8f8b41b419d334643d88aefc3efc6">time_keeper</a>);
+<a name="l00100"></a>00100   <span class="keyword">const</span> <a class="code" href="classosl_1_1Sennichite.html">Sennichite</a> result = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;pushMove(move.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#9423c7e83d734388bbdf4cb4dd5504e7">move</a>);
+<a name="l00101"></a>00101   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">BLACK</a>))
+<a name="l00102"></a>00102     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">BLACK</a>)-&gt;<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html#af1ef92a4568690d570442e8f5682406">pushMove</a>(move.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#9423c7e83d734388bbdf4cb4dd5504e7">move</a>);
+<a name="l00103"></a>00103   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">WHITE</a>))
+<a name="l00104"></a>00104     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">WHITE</a>)-&gt;<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html#af1ef92a4568690d570442e8f5682406">pushMove</a>(move.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#9423c7e83d734388bbdf4cb4dd5504e7">move</a>);
+<a name="l00105"></a>00105   <span class="keywordflow">return</span> result;
+<a name="l00106"></a>00106 }
+<a name="l00107"></a>00107 
+<a name="l00108"></a>00108 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#6e09e5bdf80ca300ef927e513fe51b54">osl::game_playing::</a>
+<a name="l00109"></a><a class="code" href="classosl_1_1game__playing_1_1GameManager.html#6e09e5bdf80ca300ef927e513fe51b54">00109</a> <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#6e09e5bdf80ca300ef927e513fe51b54">GameManager::popMove</a>()
+<a name="l00110"></a>00110 {
+<a name="l00111"></a>00111   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#cbd8f8b41b419d334643d88aefc3efc6">time_keeper</a>.<a class="code" href="classosl_1_1game__playing_1_1TimeKeeper.html#204e59bb3ae1b32358bce7679c85e615">popMove</a>();
+<a name="l00112"></a>00112   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;popMove();
+<a name="l00113"></a>00113   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;showTimeLeft(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#cbd8f8b41b419d334643d88aefc3efc6">time_keeper</a>);
+<a name="l00114"></a>00114   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;popMove();
+<a name="l00115"></a>00115   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">BLACK</a>))
+<a name="l00116"></a>00116     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">BLACK</a>)-&gt;<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html#1bf2cc6d09a26fb2c687daec17a3f882">popMove</a>();
+<a name="l00117"></a>00117   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">WHITE</a>))
+<a name="l00118"></a>00118     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#bf66ba063234f81a5c183e8fb8f4f60f">player</a>(<a class="code" href="namespaceosl.html">WHITE</a>)-&gt;<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html#1bf2cc6d09a26fb2c687daec17a3f882">popMove</a>();
+<a name="l00119"></a>00119 }
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00122"></a>00122 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00123"></a>00123 <span class="comment">// ;;; mode:c++</span>
+<a name="l00124"></a>00124 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

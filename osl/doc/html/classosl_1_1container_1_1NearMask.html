@@ -1,0 +1,437 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::container::NearMask</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1container.html">container</a>::<a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::container::NearMask</h1><!-- doxytag: class="osl::container::NearMask" -->あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="nearMask_8h-source.html">nearMask.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1container_1_1NearMask-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#57772cfb9528a983d2f2c323a30bb9ee">operator|=</a> (<a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#2fc7e106e8234e214d8b2c6800f44f43">operator &amp;=</a> (<a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#618da85a8840ce82ec56a8cc66b6cd80">spaceMask</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#81d72d8710df257e55e36c10a116eac2">isSet</a> (int n) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#50364edae0dc08c91cbd476e05761250">takeOneBit</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">on の bit を一つoffにし，そのindexを返す  <a href="#50364edae0dc08c91cbd476e05761250"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#725a854b2311efdfece158407e50b156">any</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">uintValue</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const <a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#772b3080cc7508ac95477f6357f344b0">makeDirect</a> (unsigned int value)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;typename State, Player P, Direction Dir&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static const <a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#c337c2ff6a7dd06d6ba46869a6521254">make</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">あるマスに,利きをつけようとする場合に, 10近傍の状態を返す  <a href="#c337c2ff6a7dd06d6ba46869a6521254"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;typename State, Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static const <a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#c337c2ff6a7dd06d6ba46869a6521254">make</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#6f71edf881d6e8e8228b6aeb497198c8">NearMask</a> (unsigned int value)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset. 
+<p>
+手番の側からの固定視点 0-9 bit - Direction(UL=0, .., UUR=9)に対応するマスが空白または敵駒の時に1 16-25 bit - Direction+16(UL=16, .., UUR=25)に対応するマスが空白の時に1 先手番で，マス(3,3)に注目している時に，ULに対応するマスは，(4,2)ではなく (2,4)を指す．(2,4)にULの利きを持つ味方の駒を置くと(3,3)を攻撃できるから 
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00021">21</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="6f71edf881d6e8e8228b6aeb497198c8"></a><!-- doxytag: member="osl::container::NearMask::NearMask" ref="6f71edf881d6e8e8228b6aeb497198c8" args="(unsigned int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::container::NearMask::NearMask           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b880bed028d11b2c5070e2e8d13a38cf"></a><!-- doxytag: member="osl::container::NearMask::NearMask" ref="b880bed028d11b2c5070e2e8d13a38cf" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::container::NearMask::NearMask           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nearMask_8h-source.html#l00041">make()</a>, と <a class="el" href="nearMask_8h-source.html#l00027">makeDirect()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="772b3080cc7508ac95477f6357f344b0"></a><!-- doxytag: member="osl::container::NearMask::makeDirect" ref="772b3080cc7508ac95477f6357f344b0" args="(unsigned int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> osl::container::NearMask::makeDirect           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00026">NearMask()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c337c2ff6a7dd06d6ba46869a6521254"></a><!-- doxytag: member="osl::container::NearMask::make" ref="c337c2ff6a7dd06d6ba46869a6521254" args="(State const &amp;state, Position target)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename State, Player P, Direction Dir&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> osl::container::NearMask::make           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+あるマスに,利きをつけようとする場合に, 10近傍の状態を返す 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 攻撃側のプレイヤー </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>Dir(template)</em>&nbsp;</td><td>- この向きの利きをつける場合のマス </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>- 盤面を表す </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>- 利きをつけられるマス </td></tr>
+  </table>
+</dl>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>下位16ビット(中の10ビット)は空白または敵駒の時に1,それ以外で0 上位16ビット(中の10ビット) は空白の時に1, それ以外で0 </dd></dl>
+
+<p>
+攻撃する側のマス 
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00164">osl::Piece::canMoveOn()</a>, <a class="el" href="piece_8h-source.html#l00222">osl::Piece::isEmpty()</a>, と <a class="el" href="nearMask_8h-source.html#l00026">NearMask()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c337c2ff6a7dd06d6ba46869a6521254"></a><!-- doxytag: member="osl::container::NearMask::make" ref="c337c2ff6a7dd06d6ba46869a6521254" args="(State const &amp;state, Position target)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename State, Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a> osl::container::NearMask::make           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+10近傍の駒の状態をチェック NOTE: Stateがsignature effectの時には特殊化した高速バージョンを 作成すべし 
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00053">53</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="57772cfb9528a983d2f2c323a30bb9ee"></a><!-- doxytag: member="osl::container::NearMask::operator|=" ref="57772cfb9528a983d2f2c323a30bb9ee" args="(NearMask r)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&amp; osl::container::NearMask::operator|=           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&nbsp;</td>
+          <td class="paramname"> <em>r</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2fc7e106e8234e214d8b2c6800f44f43"></a><!-- doxytag: member="osl::container::NearMask::operator &amp;=" ref="2fc7e106e8234e214d8b2c6800f44f43" args="(NearMask r)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&amp; osl::container::NearMask::operator &amp;=           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1NearMask.html">NearMask</a>&nbsp;</td>
+          <td class="paramname"> <em>r</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="618da85a8840ce82ec56a8cc66b6cd80"></a><!-- doxytag: member="osl::container::NearMask::spaceMask" ref="618da85a8840ce82ec56a8cc66b6cd80" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::container::NearMask::spaceMask           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00076">76</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="81d72d8710df257e55e36c10a116eac2"></a><!-- doxytag: member="osl::container::NearMask::isSet" ref="81d72d8710df257e55e36c10a116eac2" args="(int n) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::container::NearMask::isSet           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>n</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00077">77</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="50364edae0dc08c91cbd476e05761250"></a><!-- doxytag: member="osl::container::NearMask::takeOneBit" ref="50364edae0dc08c91cbd476e05761250" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::container::NearMask::takeOneBit           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+on の bit を一つoffにし，そのindexを返す 
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>, と <a class="el" href="bitOp_8h-source.html#l00064">osl::misc::BitOp::takeOneBit()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="725a854b2311efdfece158407e50b156"></a><!-- doxytag: member="osl::container::NearMask::any" ref="725a854b2311efdfece158407e50b156" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::container::NearMask::any           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a894b391b9fa1cb6a34ff3cf2727ae4f"></a><!-- doxytag: member="osl::container::NearMask::uintValue" ref="a894b391b9fa1cb6a34ff3cf2727ae4f" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::container::NearMask::uintValue           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00089">89</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nearMask_8h-source.html#l00023">mask</a>.</p>
+
+<p>参照元 <a class="el" href="nearMask_8h-source.html#l00108">osl::container::operator&lt;()</a>, <a class="el" href="nearMask_8cc-source.html#l00006">osl::container::operator&lt;&lt;()</a>, と <a class="el" href="nearMask_8h-source.html#l00100">osl::container::operator==()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="952e743cfb93cd150d694bb7fe421264"></a><!-- doxytag: member="osl::container::NearMask::mask" ref="952e743cfb93cd150d694bb7fe421264" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">osl::container::NearMask::mask</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nearMask_8h-source.html">nearMask.h</a> の <a class="el" href="nearMask_8h-source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nearMask_8h-source.html#l00088">any()</a>, <a class="el" href="nearMask_8h-source.html#l00077">isSet()</a>, <a class="el" href="nearMask_8h-source.html#l00074">operator &amp;=()</a>, <a class="el" href="nearMask_8h-source.html#l00073">operator|=()</a>, <a class="el" href="nearMask_8h-source.html#l00076">spaceMask()</a>, <a class="el" href="nearMask_8h-source.html#l00084">takeOneBit()</a>, と <a class="el" href="nearMask_8h-source.html#l00089">uintValue()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="nearMask_8h-source.html">nearMask.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

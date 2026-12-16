@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>recordTracer.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>recordTracer.h</h1><a href="recordTracer_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* recordTracer.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef GAME_PLAYING_RECORDTRACER_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define GAME_PLAYING_RECORDTRACER_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="openingBookTracer_8h.html">osl/game_playing/openingBookTracer.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="stack_8h.html">osl/stl/stack.h</a>"</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>game_playing
+<a name="l00013"></a>00013   {
+<a name="l00017"></a><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html">00017</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html" title="vector&amp;lt;Moves&amp;gt;の追跡">RecordTracer</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1game__playing_1_1OpeningBookTracer.html" title="定跡の追跡">OpeningBookTracer</a>
+<a name="l00018"></a>00018     {
+<a name="l00019"></a>00019     <span class="keyword">public</span>:
+<a name="l00020"></a><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1add9a97066dc91d6ca195ac51968d1d">00020</a>       <span class="keyword">typedef</span> vector&lt;Move&gt; <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1add9a97066dc91d6ca195ac51968d1d">moves_t</a>;
+<a name="l00021"></a>00021     <span class="keyword">private</span>:
+<a name="l00022"></a><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#6afde2a3302c57e60b002053032a0f93">00022</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1add9a97066dc91d6ca195ac51968d1d">moves_t</a> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#6afde2a3302c57e60b002053032a0f93">moves</a>;
+<a name="l00023"></a><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#fa2dbd70485a74e2d13055be3b2c63ba">00023</a>       stack&lt;int&gt; <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#fa2dbd70485a74e2d13055be3b2c63ba">state_index</a>;
+<a name="l00024"></a><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1fdb03adf24b4caafd5fc7cb3b34e170">00024</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1fdb03adf24b4caafd5fc7cb3b34e170">verbose</a>;
+<a name="l00025"></a>00025     <span class="keyword">public</span>:
+<a name="l00026"></a>00026       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#f56f66f12f50e3f6c393716671fadfcd">RecordTracer</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1add9a97066dc91d6ca195ac51968d1d">moves_t</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#6afde2a3302c57e60b002053032a0f93">moves</a>, <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1fdb03adf24b4caafd5fc7cb3b34e170">verbose</a>=<span class="keyword">false</span>);
+<a name="l00027"></a>00027       <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#f56f66f12f50e3f6c393716671fadfcd">RecordTracer</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html" title="vector&amp;lt;Moves&amp;gt;の追跡">RecordTracer</a>&amp;);
+<a name="l00028"></a>00028       <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#8ba90719a5bc3c3d5f0a29d548d9d1fe">~RecordTracer</a>();
+<a name="l00029"></a>00029       <a class="code" href="classosl_1_1game__playing_1_1OpeningBookTracer.html" title="定跡の追跡">OpeningBookTracer</a>* <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#fdfc8032feb7c394564fb58e4b7ee5ec" title="new したものを返す">clone</a>() <span class="keyword">const</span>;
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#0b99f4183f3e49c8e0f160da07bf17d9" title="指した手に対応して状態を更新する．">update</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>);
+<a name="l00032"></a>00032       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#8cf1ac92a18e332144cde575932a7ffa" title="良い手を探す．状態は更新しない．">selectMove</a>() <span class="keyword">const</span>;
+<a name="l00033"></a>00033 
+<a name="l00034"></a><a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#c3e7ea9e1a08cedd2a4d9fbc9961eb4f">00034</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#c3e7ea9e1a08cedd2a4d9fbc9961eb4f">stateIndex</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#fa2dbd70485a74e2d13055be3b2c63ba">state_index</a>.top(); }
+<a name="l00035"></a>00035       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#e3dcffa118b9d9e54e9a6b302308eb87">isOutOfBook</a>() <span class="keyword">const</span>;
+<a name="l00036"></a>00036       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#da60c70d91db9dca0e2d1c2321b8b9da" title="一手前の状態に戻す">popMove</a>();
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html" title="vector&amp;lt;Moves&amp;gt;の追跡">RecordTracer</a> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#0c3df6d7f38b4a4d28d5086e8ea73f1a">kisenRecord</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename, <span class="keywordtype">int</span> <span class="keywordtype">id</span>,
+<a name="l00039"></a>00039                                             <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> num_moves,
+<a name="l00040"></a>00040                                             <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1RecordTracer.html#1fdb03adf24b4caafd5fc7cb3b34e170">verbose</a>);
+<a name="l00041"></a>00041     };
+<a name="l00042"></a>00042   } <span class="comment">// namespace game_playing</span>
+<a name="l00043"></a>00043 } <span class="comment">// namespace osl</span>
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045 <span class="preprocessor">#endif </span><span class="comment">/* _RECORDTRACER_H */</span>
+<a name="l00046"></a>00046 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00047"></a>00047 <span class="comment">// ;;; mode:c++</span>
+<a name="l00048"></a>00048 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00049"></a>00049 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

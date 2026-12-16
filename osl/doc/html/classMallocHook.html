@@ -1,0 +1,1299 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス MallocHook</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス MallocHook</h1><!-- doxytag: class="MallocHook" --><code>#include &lt;<a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">malloc_hook.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classMallocHook-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> )(void *ptr, size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> )(void *ptr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> )(void *result, void *start, size_t size, int protection, int flags, int fd, off_t offset)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> )(void *ptr, size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#7c8a0a081ca1e0b56ced02f554f77f65">NewHook</a> )(const void *ptr, size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#f1318a67ef3553119320361678672cce">DeleteHook</a> )(const void *ptr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#40c776b4206352fb7ea6fcb9032dad0e">MmapHook</a> )(const void *result, const void *start, size_t size, int protection, int flags, int fd, off_t offset)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#7e03e0eba05e60b9fde3aef09d4d55ca">MunmapHook</a> )(const void *ptr, size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a> )(const void *result, const void *old_addr, size_t old_size, size_t new_size, int flags, const void *new_addr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef void(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a> )(const void *result, ptrdiff_t increment)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#b9260667f7108677e5a7d28c8dcb39ea">GetNewHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#5dc124d055525e829abf977b12a29001">SetNewHook</a> (<a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#2670f9e4bfc8b974554069026b9bc355">InvokeNewHook</a> (void *p, size_t s)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#d8ae47ae2a0d7a659cc35ca0d1c93488">GetDeleteHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#b9116a7fea98012a28a2fcb4f8128eb5">SetDeleteHook</a> (<a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#bbc57101285e97c3c750ccce61d6395a">InvokeDeleteHook</a> (void *p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#636f7448228ea6ae108068e82ddd4056">GetMmapHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#383731cad7249934c714b2c4e88bc106">SetMmapHook</a> (<a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#5830dd13ecb8ec1d387dad280564eae3">InvokeMmapHook</a> (void *result, void *start, size_t size, int protection, int flags, int fd, off_t offset)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#16ed96da5fa6f703111b713286474dec">GetMunmapHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#4d0184bb89e5864c3dbe7009d8f63acb">SetMunmapHook</a> (<a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#cce2b6e9003d9c4f35224164596319ab">InvokeMunmapHook</a> (void *p, size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#b9260667f7108677e5a7d28c8dcb39ea">GetNewHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#5dc124d055525e829abf977b12a29001">SetNewHook</a> (<a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#d8993a163d012e41c45308b47bc21fe1">InvokeNewHook</a> (const void *p, size_t s)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#d8ae47ae2a0d7a659cc35ca0d1c93488">GetDeleteHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#b9116a7fea98012a28a2fcb4f8128eb5">SetDeleteHook</a> (<a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#9b7db805ca65a70fcda4bd2333db29e6">InvokeDeleteHook</a> (const void *p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#636f7448228ea6ae108068e82ddd4056">GetMmapHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#383731cad7249934c714b2c4e88bc106">SetMmapHook</a> (<a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#15ab5060d19c7fce244bec8ba3ab5070">InvokeMmapHook</a> (const void *result, const void *start, size_t size, int protection, int flags, int fd, off_t offset)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#16ed96da5fa6f703111b713286474dec">GetMunmapHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#4d0184bb89e5864c3dbe7009d8f63acb">SetMunmapHook</a> (<a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#016acf6739751d13a72681a77f534410">InvokeMunmapHook</a> (const void *p, size_t size)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#ab9a80b6c787b8dde93a938d7e833dce">GetMremapHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#0b4fc42ac7404e92f5695b06e398b9f4">SetMremapHook</a> (<a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#01f3e2d9827f89bd4da4871bc9f27611">InvokeMremapHook</a> (const void *result, const void *old_addr, size_t old_size, size_t new_size, int flags, const void *new_addr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#3b6bf8ea1a8326e4a268ec90a454c7c9">GetSbrkHook</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#a9c0c04b3c130c01999f41b46af5d7f0">SetSbrkHook</a> (<a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a> hook)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#d8e500e7b3acfc9dc5956500bb23b719">InvokeSbrkHook</a> (const void *result, ptrdiff_t increment)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#cc260ba451f5d4c5379f8ada0632302d">GetCallerStackTrace</a> (void **result, int <a class="el" href="openingStatistics_8cc.html#c1c5908eb40cf50e444c52cac89b6856">max_depth</a>, int skip_count)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#318589c4d2acd2232b2a5fb0480e92f7">new_hook_</a> = NULL</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#a732c541d8572cc7a21dd52db4405db5">delete_hook_</a> = NULL</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#02197a414eaa6588f3594b7f92b2e029">mmap_hook_</a> = NULL</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#ed27db7de63fb1d3107b9f2b0a2491bc">munmap_hook_</a> = NULL</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#0ed9f5246adb4a1187387f9b36935ef7">mremap_hook_</a> = NULL</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMallocHook.html#c079a79d0d49e5d63b46aea62c76a2de">sbrk_hook_</a> = InitialMallocHook_Sbrk</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00045">45</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="c3fb591fab5cf3f3dad78dc523ff655d"></a><!-- doxytag: member="MallocHook::NewHook" ref="c3fb591fab5cf3f3dad78dc523ff655d" args=")(void *ptr, size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">MallocHook::NewHook</a>)(void *ptr, size_t size)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="0b888d3f087488ec5ce0add0a864f312"></a><!-- doxytag: member="MallocHook::DeleteHook" ref="0b888d3f087488ec5ce0add0a864f312" args=")(void *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">MallocHook::DeleteHook</a>)(void *ptr)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="f008dd583cd9df5f458c0e805a7d1bea"></a><!-- doxytag: member="MallocHook::MmapHook" ref="f008dd583cd9df5f458c0e805a7d1bea" args=")(void *result, void *start, size_t size, int protection, int flags, int fd, off_t offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MallocHook::MmapHook</a>)(void *result, void *start, size_t size, int protection, int flags, int fd, off_t offset)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="19ab4b65ebefb07bc4d618964d10b867"></a><!-- doxytag: member="MallocHook::MunmapHook" ref="19ab4b65ebefb07bc4d618964d10b867" args=")(void *ptr, size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MallocHook::MunmapHook</a>)(void *ptr, size_t size)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="7c8a0a081ca1e0b56ced02f554f77f65"></a><!-- doxytag: member="MallocHook::NewHook" ref="7c8a0a081ca1e0b56ced02f554f77f65" args=")(const void *ptr, size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">MallocHook::NewHook</a>)(const void *ptr, size_t size)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="f1318a67ef3553119320361678672cce"></a><!-- doxytag: member="MallocHook::DeleteHook" ref="f1318a67ef3553119320361678672cce" args=")(const void *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">MallocHook::DeleteHook</a>)(const void *ptr)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="40c776b4206352fb7ea6fcb9032dad0e"></a><!-- doxytag: member="MallocHook::MmapHook" ref="40c776b4206352fb7ea6fcb9032dad0e" args=")(const void *result, const void *start, size_t size, int protection, int flags, int fd, off_t offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MallocHook::MmapHook</a>)(const void *result, const void *start, size_t size, int protection, int flags, int fd, off_t offset)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="7e03e0eba05e60b9fde3aef09d4d55ca"></a><!-- doxytag: member="MallocHook::MunmapHook" ref="7e03e0eba05e60b9fde3aef09d4d55ca" args=")(const void *ptr, size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MallocHook::MunmapHook</a>)(const void *ptr, size_t size)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="8b9d4a246a60067ace9ce807c729f413"></a><!-- doxytag: member="MallocHook::MremapHook" ref="8b9d4a246a60067ace9ce807c729f413" args=")(const void *result, const void *old_addr, size_t old_size, size_t new_size, int flags, const void *new_addr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MallocHook::MremapHook</a>)(const void *result, const void *old_addr, size_t old_size, size_t new_size, int flags, const void *new_addr)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="ea207f5d733aaf819a3e8a7ba464d524"></a><!-- doxytag: member="MallocHook::SbrkHook" ref="ea207f5d733aaf819a3e8a7ba464d524" args=")(const void *result, ptrdiff_t increment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* <a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">MallocHook::SbrkHook</a>)(const void *result, ptrdiff_t increment)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="b9260667f7108677e5a7d28c8dcb39ea"></a><!-- doxytag: member="MallocHook::GetNewHook" ref="b9260667f7108677e5a7d28c8dcb39ea" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> MallocHook::GetNewHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00114">new_hook_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00114">InitialMallocHook_New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5dc124d055525e829abf977b12a29001"></a><!-- doxytag: member="MallocHook::SetNewHook" ref="5dc124d055525e829abf977b12a29001" args="(NewHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> MallocHook::SetNewHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00114">new_hook_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00114">InitialMallocHook_New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2670f9e4bfc8b974554069026b9bc355"></a><!-- doxytag: member="MallocHook::InvokeNewHook" ref="2670f9e4bfc8b974554069026b9bc355" args="(void *p, size_t s)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeNewHook           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>s</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00114">new_hook_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02350">calloc()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02418">cpp_alloc()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02339">malloc()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02495">memalign()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02615">MemalignOverride()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02501">posix_memalign()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02528">pvalloc()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02368">realloc()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02520">valloc()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d8ae47ae2a0d7a659cc35ca0d1c93488"></a><!-- doxytag: member="MallocHook::GetDeleteHook" ref="d8ae47ae2a0d7a659cc35ca0d1c93488" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> MallocHook::GetDeleteHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00063">63</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00115">delete_hook_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b9116a7fea98012a28a2fcb4f8128eb5"></a><!-- doxytag: member="MallocHook::SetDeleteHook" ref="b9116a7fea98012a28a2fcb4f8128eb5" args="(DeleteHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> MallocHook::SetDeleteHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00115">delete_hook_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bbc57101285e97c3c750ccce61d6395a"></a><!-- doxytag: member="MallocHook::InvokeDeleteHook" ref="bbc57101285e97c3c750ccce61d6395a" args="(void *p)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeDeleteHook           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00115">delete_hook_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02363">cfree()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02345">free()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02467">operator delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02485">operator delete[]()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l02368">realloc()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="636f7448228ea6ae108068e82ddd4056"></a><!-- doxytag: member="MallocHook::GetMmapHook" ref="636f7448228ea6ae108068e82ddd4056" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> MallocHook::GetMmapHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00116">mmap_hook_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00119">InitialMallocHook_MMap()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="383731cad7249934c714b2c4e88bc106"></a><!-- doxytag: member="MallocHook::SetMmapHook" ref="383731cad7249934c714b2c4e88bc106" args="(MmapHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> MallocHook::SetMmapHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00083">83</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00116">mmap_hook_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00119">InitialMallocHook_MMap()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5830dd13ecb8ec1d387dad280564eae3"></a><!-- doxytag: member="MallocHook::InvokeMmapHook" ref="5830dd13ecb8ec1d387dad280564eae3" args="(void *result, void *start, size_t size, int protection, int flags, int fd, off_t offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeMmapHook           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>protection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>fd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">off_t&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00116">mmap_hook_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="16ed96da5fa6f703111b713286474dec"></a><!-- doxytag: member="MallocHook::GetMunmapHook" ref="16ed96da5fa6f703111b713286474dec" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> MallocHook::GetMunmapHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00117">munmap_hook_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4d0184bb89e5864c3dbe7009d8f63acb"></a><!-- doxytag: member="MallocHook::SetMunmapHook" ref="4d0184bb89e5864c3dbe7009d8f63acb" args="(MunmapHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> MallocHook::SetMunmapHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00104">104</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00117">munmap_hook_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cce2b6e9003d9c4f35224164596319ab"></a><!-- doxytag: member="MallocHook::InvokeMunmapHook" ref="cce2b6e9003d9c4f35224164596319ab" args="(void *p, size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeMunmapHook           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00109">109</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00117">munmap_hook_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b9260667f7108677e5a7d28c8dcb39ea"></a><!-- doxytag: member="MallocHook::GetNewHook" ref="b9260667f7108677e5a7d28c8dcb39ea" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> MallocHook::GetNewHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5dc124d055525e829abf977b12a29001"></a><!-- doxytag: member="MallocHook::SetNewHook" ref="5dc124d055525e829abf977b12a29001" args="(NewHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a> MallocHook::SetNewHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">NewHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00066">66</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d8993a163d012e41c45308b47bc21fe1"></a><!-- doxytag: member="MallocHook::InvokeNewHook" ref="d8993a163d012e41c45308b47bc21fe1" args="(const void *p, size_t s)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeNewHook           </td>
+          <td>(</td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>s</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00071">71</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d8ae47ae2a0d7a659cc35ca0d1c93488"></a><!-- doxytag: member="MallocHook::GetDeleteHook" ref="d8ae47ae2a0d7a659cc35ca0d1c93488" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> MallocHook::GetDeleteHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00078">78</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b9116a7fea98012a28a2fcb4f8128eb5"></a><!-- doxytag: member="MallocHook::SetDeleteHook" ref="b9116a7fea98012a28a2fcb4f8128eb5" args="(DeleteHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a> MallocHook::SetDeleteHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">DeleteHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00079">79</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9b7db805ca65a70fcda4bd2333db29e6"></a><!-- doxytag: member="MallocHook::InvokeDeleteHook" ref="9b7db805ca65a70fcda4bd2333db29e6" args="(const void *p)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeDeleteHook           </td>
+          <td>(</td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00084">84</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="636f7448228ea6ae108068e82ddd4056"></a><!-- doxytag: member="MallocHook::GetMmapHook" ref="636f7448228ea6ae108068e82ddd4056" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> MallocHook::GetMmapHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="383731cad7249934c714b2c4e88bc106"></a><!-- doxytag: member="MallocHook::SetMmapHook" ref="383731cad7249934c714b2c4e88bc106" args="(MmapHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a> MallocHook::SetMmapHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MmapHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="15ab5060d19c7fce244bec8ba3ab5070"></a><!-- doxytag: member="MallocHook::InvokeMmapHook" ref="15ab5060d19c7fce244bec8ba3ab5070" args="(const void *result, const void *start, size_t size, int protection, int flags, int fd, off_t offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeMmapHook           </td>
+          <td>(</td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>protection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>fd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">off_t&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00103">103</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="16ed96da5fa6f703111b713286474dec"></a><!-- doxytag: member="MallocHook::GetMunmapHook" ref="16ed96da5fa6f703111b713286474dec" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> MallocHook::GetMunmapHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00118">118</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4d0184bb89e5864c3dbe7009d8f63acb"></a><!-- doxytag: member="MallocHook::SetMunmapHook" ref="4d0184bb89e5864c3dbe7009d8f63acb" args="(MunmapHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a> MallocHook::SetMunmapHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MunmapHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="016acf6739751d13a72681a77f534410"></a><!-- doxytag: member="MallocHook::InvokeMunmapHook" ref="016acf6739751d13a72681a77f534410" args="(const void *p, size_t size)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeMunmapHook           </td>
+          <td>(</td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>size</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00124">124</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ab9a80b6c787b8dde93a938d7e833dce"></a><!-- doxytag: member="MallocHook::GetMremapHook" ref="ab9a80b6c787b8dde93a938d7e833dce" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a> MallocHook::GetMremapHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00135">135</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0b4fc42ac7404e92f5695b06e398b9f4"></a><!-- doxytag: member="MallocHook::SetMremapHook" ref="0b4fc42ac7404e92f5695b06e398b9f4" args="(MremapHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a> MallocHook::SetMremapHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MremapHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00136">136</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="01f3e2d9827f89bd4da4871bc9f27611"></a><!-- doxytag: member="MallocHook::InvokeMremapHook" ref="01f3e2d9827f89bd4da4871bc9f27611" args="(const void *result, const void *old_addr, size_t old_size, size_t new_size, int flags, const void *new_addr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeMremapHook           </td>
+          <td>(</td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>old_addr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>old_size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>new_size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>new_addr</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00141">141</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3b6bf8ea1a8326e4a268ec90a454c7c9"></a><!-- doxytag: member="MallocHook::GetSbrkHook" ref="3b6bf8ea1a8326e4a268ec90a454c7c9" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a> MallocHook::GetSbrkHook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00157">157</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00130">InitialMallocHook_Sbrk()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a9c0c04b3c130c01999f41b46af5d7f0"></a><!-- doxytag: member="MallocHook::SetSbrkHook" ref="a9c0c04b3c130c01999f41b46af5d7f0" args="(SbrkHook hook)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a> MallocHook::SetSbrkHook           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">SbrkHook</a>&nbsp;</td>
+          <td class="paramname"> <em>hook</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00158">158</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00130">InitialMallocHook_Sbrk()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d8e500e7b3acfc9dc5956500bb23b719"></a><!-- doxytag: member="MallocHook::InvokeSbrkHook" ref="d8e500e7b3acfc9dc5956500bb23b719" args="(const void *result, ptrdiff_t increment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void MallocHook::InvokeSbrkHook           </td>
+          <td>(</td>
+          <td class="paramtype">const void *&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ptrdiff_t&nbsp;</td>
+          <td class="paramname"> <em>increment</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00163">163</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cc260ba451f5d4c5379f8ada0632302d"></a><!-- doxytag: member="MallocHook::GetCallerStackTrace" ref="cc260ba451f5d4c5379f8ada0632302d" args="(void **result, int max_depth, int skip_count)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MallocHook::GetCallerStackTrace           </td>
+          <td>(</td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>max_depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>skip_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html">tcmalloc-0.93/malloc_hook.cc</a> の <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00183">183</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00162">CheckInHookCaller()</a>, <a class="el" href="logging_8h-source.html#l00097">DEBUG_MODE</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00027">depth</a>, <a class="el" href="stacktrace__generic-inl_8h-source.html#l00041">GetStackTrace()</a>, <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00151">InHookCaller()</a>, <a class="el" href="logging_8h-source.html#l00196">RAW_LOG()</a>, <a class="el" href="logging_8h-source.html#l00197">RAW_VLOG()</a>, と <a class="el" href="logging_8h-source.html#l00163">WARNING</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="318589c4d2acd2232b2a5fb0480e92f7"></a><!-- doxytag: member="MallocHook::new_hook_" ref="318589c4d2acd2232b2a5fb0480e92f7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">MallocHook::NewHook</a> <a class="el" href="classMallocHook.html#318589c4d2acd2232b2a5fb0480e92f7">MallocHook::new_hook_</a> = NULL<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00050">GetNewHook()</a>, <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00056">InvokeNewHook()</a>, と <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00051">SetNewHook()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a732c541d8572cc7a21dd52db4405db5"></a><!-- doxytag: member="MallocHook::delete_hook_" ref="a732c541d8572cc7a21dd52db4405db5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">MallocHook::DeleteHook</a> <a class="el" href="classMallocHook.html#a732c541d8572cc7a21dd52db4405db5">MallocHook::delete_hook_</a> = NULL<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00115">115</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00063">GetDeleteHook()</a>, <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00069">InvokeDeleteHook()</a>, と <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00064">SetDeleteHook()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="02197a414eaa6588f3594b7f92b2e029"></a><!-- doxytag: member="MallocHook::mmap_hook_" ref="02197a414eaa6588f3594b7f92b2e029" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MallocHook::MmapHook</a> <a class="el" href="classMallocHook.html#02197a414eaa6588f3594b7f92b2e029">MallocHook::mmap_hook_</a> = NULL<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00116">116</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00082">GetMmapHook()</a>, <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00088">InvokeMmapHook()</a>, と <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00083">SetMmapHook()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ed27db7de63fb1d3107b9f2b0a2491bc"></a><!-- doxytag: member="MallocHook::munmap_hook_" ref="ed27db7de63fb1d3107b9f2b0a2491bc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MallocHook::MunmapHook</a> <a class="el" href="classMallocHook.html#ed27db7de63fb1d3107b9f2b0a2491bc">MallocHook::munmap_hook_</a> = NULL<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00103">GetMunmapHook()</a>, <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00109">InvokeMunmapHook()</a>, と <a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html#l00104">SetMunmapHook()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0ed9f5246adb4a1187387f9b36935ef7"></a><!-- doxytag: member="MallocHook::mremap_hook_" ref="0ed9f5246adb4a1187387f9b36935ef7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MallocHook::MremapHook</a> <a class="el" href="classMallocHook.html#0ed9f5246adb4a1187387f9b36935ef7">MallocHook::mremap_hook_</a> = NULL<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00180">180</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c079a79d0d49e5d63b46aea62c76a2de"></a><!-- doxytag: member="MallocHook::sbrk_hook_" ref="c079a79d0d49e5d63b46aea62c76a2de" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">MallocHook::SbrkHook</a> <a class="el" href="classMallocHook.html#c079a79d0d49e5d63b46aea62c76a2de">MallocHook::sbrk_hook_</a> = InitialMallocHook_Sbrk<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a> の <a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html#l00181">181</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="tcmalloc-0_88_2google_2malloc__hook_8h-source.html">tcmalloc-0.8/google/malloc_hook.h</a><li><a class="el" href="tcmalloc-0_893_2google_2malloc__hook_8h-source.html">tcmalloc-0.93/google/malloc_hook.h</a><li><a class="el" href="tcmalloc-0_88_2malloc__hook_8cc-source.html">tcmalloc-0.8/malloc_hook.cc</a><li><a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html">tcmalloc-0.93/malloc_hook.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

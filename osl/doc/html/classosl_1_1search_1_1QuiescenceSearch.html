@@ -1,0 +1,1816 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::search::QuiescenceSearch&lt; EvalT &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">QuiescenceSearch</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::search::QuiescenceSearch&lt; EvalT &gt;</h1><!-- doxytag: class="osl::search::QuiescenceSearch" --><!-- doxytag: inherits="osl::search::FixedEval,osl::search::QSearchTraits" -->取り合い探索 (静止探索).  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::QuiescenceSearch&lt; EvalT &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1QuiescenceSearch__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1QuiescenceSearch_3_01EvalT_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1QuiescenceSearch_3_01EvalT_01_4__inherit__map">
+<area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="5,7,160,33"><area shape="rect" href="structosl_1_1search_1_1QSearchTraits.html" title="osl::search::QSearchTraits" alt="" coords="184,7,371,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::QuiescenceSearch&lt; EvalT &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1QuiescenceSearch__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1QuiescenceSearch_3_01EvalT_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1QuiescenceSearch_3_01EvalT_01_4__coll__map">
+<area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="3181,284,3336,311"><area shape="rect" href="structosl_1_1search_1_1QSearchTraits.html" title="osl::search::QSearchTraits" alt="" coords="3165,335,3352,361"><area shape="rect" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分" alt="" coords="3155,385,3363,412"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="osl::effect::NumSimpleEffect\&lt; PawnMaskState \&gt;" alt="" coords="2520,284,2851,311"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きonBoardMask (PieceMask) 盤上にある駒..." alt="" coords="1768,271,2035,297"><area shape="rect" href="structState.html" title="State" alt="" coords="1259,244,1315,271"><area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="2421,436,2949,463"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="1561,440,2241,467"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="2619,537,2752,564"><area shape="rect" href="classosl_1_1search_1_1Worker.html" title="osl::search::Worker" alt="" coords="2615,133,2756,160"><area shape="rect" href="classosl_1_1search_1_1Job.html" title="osl::search::Job" alt="" coords="1843,169,1960,196"><area shape="rect" href="classosl_1_1search_1_1ParallelSearch.html" title="osl::search::ParallelSearch" alt="" coords="1808,55,1995,81"><area shape="rect" href="classosl_1_1search_1_1RecordStack.html" title="SimpleHashRecord** のstack." alt="" coords="2597,487,2773,513"><area shape="rect" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ" alt="" coords="1792,664,2011,691"><area shape="rect" href="structosl_1_1search_1_1SearchMove.html" title="osl::search::SearchMove" alt="" coords="2597,740,2773,767"><area shape="rect" href="structosl_1_1search_1_1SimpleHashRecordBase.html" title="SimpleHashRecord のデータのうちlock, public なデータ以外" alt="" coords="3133,712,3384,739"><area shape="rect" href="classosl_1_1search_1_1SearchMoveSet.html" title="osl::search::SearchMoveSet" alt="" coords="2585,807,2785,833"><area shape="rect" href="classosl_1_1container_1_1LinearMoveMap.html" title="Move と T のmap をvectorに詰めたもの．" alt="" coords="1701,821,2101,848"><area shape="rect" href="classosl_1_1MoveLogProb.html" title="osl::MoveLogProb" alt="" coords="605,783,739,809"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="104,623,184,649"><area shape="rect" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外" alt="" coords="763,653,1011,680"><area shape="rect" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手" alt="" coords="368,568,581,595"><area shape="rect" href="structosl_1_1category_1_1CategoryFlags.html" title="osl::category::CategoryFlags" alt="" coords="2585,639,2785,665"><area shape="rect" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ" alt="" coords="1179,608,1395,635"><area shape="rect" href="structosl_1_1container_1_1Position8.html" title="osl::container::Position8" alt="" coords="388,513,561,540"><area shape="rect" href="structosl_1_1search_1_1QuiescenceFlags.html" title="osl::search::QuiescenceFlags" alt="" coords="372,684,577,711"><area shape="rect" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す." alt="" coords="383,735,567,761"><area shape="rect" href="structosl_1_1checkmate_1_1AttackOracleAges.html" title="osl::checkmate::AttackOracleAges" alt="" coords="767,552,1007,579"><area shape="rect" href="classosl_1_1search_1_1DualThreatmateState.html" title="osl::search::DualThreatmateState" alt="" coords="768,603,1005,629"><area shape="rect" href="classosl_1_1RepetitionCounter.html" title="千日手の検出." alt="" coords="2605,220,2765,247"><area shape="rect" href="classosl_1_1search_1_1KillerMoveTable.html" title="単純なkiller move" alt="" coords="2588,335,2783,361"><area shape="rect" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack." alt="" coords="2593,385,2777,412"><area shape="rect" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table." alt="" coords="3155,512,3363,539"><area shape="rect" href="classosl_1_1container_1_1GeneralSimpleHashTable.html" title="基本的な hash table とりあえず g++ (SGI STL) の hash_map を使って実装" alt="" coords="2435,588,2936,615"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1QuiescenceSearch-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef EvalT&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef NumEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#271184e6825d85268eec901088501276">effect_state_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1container_1_1MoveVector.html">container::MoveVector</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#4feea340d43d8b1318bc5110635b9a20">MoveVector</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#0aeb729cfcaf961ee0d2178e03885419">QuiescenceSearch</a> (<a class="el" href="classosl_1_1search_1_1SearchStateCore.html">SearchStateCore</a> &amp;s, <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a> &amp;t)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#7ff9e23f261c3a6a6df1acfb1e0438ad">search</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth=QSearchTraits::MaxDepth)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#80e65ac8c2d8b3cf9651375a2b67fa76">search</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth=QSearchTraits::MaxDepth)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#b899662c9d4a749f8cbe1adaeb3e7ae0">searchIteratively</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth=QSearchTraits::MaxDepth)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#05e20530a577ec66f27327497365927b">searchIteratively</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth=QSearchTraits::MaxDepth)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#71c45f128596450f52a5db0fece0a8ec">searchIteratively</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#cef7966d1037177ff90631f8b7bbde7a">search</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth=QSearchTraits::MaxDepth)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#1edfa17cb49a8a9e195c3c0e16ed2eb9">search</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#a3d212cc731cf7fcbf31970275f11b5c">searchProbCut</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#733541f95ef4e4ef9e4ce033d3a6bdfa">searchProbCut</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#6eef8df65724efdf72d7a7d208fd947f">searchInternal</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int additional_depth=0)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, bool has_record, bool has_dont_capture, MoveType move_type&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#cd1a93ab09a31f2a6085a8ae659b115f">examineMoves</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *record, int &amp;curVal, const <a class="el" href="classosl_1_1Move.html">Move</a> *first, const <a class="el" href="classosl_1_1Move.html">Move</a> *last, int &amp;alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, int additional_depth, <a class="el" href="classosl_1_1Position.html">Position</a> dont_capture=Position::STAND())</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#401185de6cfa6892e3f1c60ebacc5a3a">takeBackValue</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">単純な取り返しの探索.  <a href="#401185de6cfa6892e3f1c60ebacc5a3a"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#311e5a727aba2a86c2eb432a2360f5d5">examineTakeBack</a> (const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, int &amp;cur_val, int &amp;alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, bool calm_move_only, bool first_nolmal_move_only&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#bef9fb41dac657631f535c8e27592ebb">examineTakeBack2</a> (const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;threat2, <a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;threat1, int beta, int beta2, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">末端の取り返し用.  <a href="#bef9fb41dac657631f535c8e27592ebb"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#1c24d82e5574c88893067f1f80a62c2c">generateAndExamineTakeBack2</a> (<a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;threat2, <a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;threat1, int beta1, int beta2, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">末端の取り返し用.  <a href="#1c24d82e5574c88893067f1f80a62c2c"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#d8334524cc127f9fcaa7461aa83b1400">takeBackOrChase</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">last_move が逃げる手で、逃げた先の取り返し、または追撃の価値を判定  <a href="#d8334524cc127f9fcaa7461aa83b1400"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#8bb32df22b1f62a5356d0816cb0885e0">staticValueWithThreat</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, int alpha, <a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;threat1, <a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;threat2)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#6c615d6aea642495469c00669866c2e2">staticValueWithThreat</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#6c615d6aea642495469c00669866c2e2">staticValueWithThreat</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#6f309a74434c6259998bea741e19d307">nodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const NumEffectState &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#3b899282a56a1df61d08a488f6581d2f">currentState</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1search_1_1FixedEval.html">FixedEval</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#acc98dec8cfd85827f4cbae9fb741dc2">base_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#2c850ca5c7a7625e625b6b1dcd092f21">depthFromRoot</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">rootからの深さ  <a href="#2c850ca5c7a7625e625b6b1dcd092f21"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#2ac59c824e1fe8d7158910764072b94a">depth</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">残り深さ  <a href="#2ac59c824e1fe8d7158910764072b94a"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, bool has_record&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#014f3e3ad2e5aecc449ae9acd4db1619">searchMain</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *record, int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, int additional_depth)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;bool has_record, class TYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#281cb2d7a4bcf1c03217ad1240ad5f5f">recordGeneration</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *record, TYPE type, const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype PTYPE, bool has_record&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#346c1f6c233d12f9e2becf1af6e15392">examineCapture</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *record, int &amp;curVal, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;working, int &amp;alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Piece.html">Piece</a> last_piece, int additional_depth)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">PTYPE を取る手を生成して examineMoves を呼ぶ  <a href="#346c1f6c233d12f9e2becf1af6e15392"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, bool has_record&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#267dfd61ad50fa189982b93376525af2">staticValue</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, int alpha, <a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *record)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#140a285a45cf2984be320991ec62f052">passValue</a> (int alpha, int beta, <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#17fb9d6bd6e66324ab3dff657e2e822c">currentValueWithLastThreat</a> (<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;ev, <a class="el" href="classosl_1_1Piece.html">Piece</a> last_move_piece)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SearchStateCore.html">SearchStateCore</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#589f0ba0f6d3a92733dd23ba9e683386">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#858207b9606ee1e17aa3d118a6dd71d0">table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#a4e8e024cc9ef219a0726d561eabebaa">root_depth</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#e85601fe7c50337ceb49275be8daf102">max_depth</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#34b73cdef7295fe9d80ceee3840ad949">node_count</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">探索ノード数  <a href="#34b73cdef7295fe9d80ceee3840ad949"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class EvalT&gt;<br>
+ class osl::search::QuiescenceSearch&lt; EvalT &gt;</h3>
+
+取り合い探索 (静止探索). 
+<p>
+<ul>
+<li>試すのは取る手と成る手のみ</li><li>KFENDή <a href="http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html">http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html</a></li><li>高速化のため末端の取り返しは，一直線に読む</li><li>合駒が無駄かどうかを考慮する</li><li>「逃れることができない脅威」はまだ実装していない</li><li>末端の成る手は，飛車と角だけで，取り返されない場合だけ</li></ul>
+<p>
+TODO:<ul>
+<li>将来は，逃げる手，有効王手も候補? </li></ul>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00041">41</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="acc98dec8cfd85827f4cbae9fb741dc2"></a><!-- doxytag: member="osl::search::QuiescenceSearch::base_t" ref="acc98dec8cfd85827f4cbae9fb741dc2" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1search_1_1FixedEval.html">FixedEval</a> <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1FixedEval.html">base_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00043">43</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ca0fc88c02eae0c119be87c73bb2c377"></a><!-- doxytag: member="osl::search::QuiescenceSearch::eval_t" ref="ca0fc88c02eae0c119be87c73bb2c377" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef EvalT <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00063">63</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="271184e6825d85268eec901088501276"></a><!-- doxytag: member="osl::search::QuiescenceSearch::effect_state_t" ref="271184e6825d85268eec901088501276" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef NumEffectState <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#271184e6825d85268eec901088501276">effect_state_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4feea340d43d8b1318bc5110635b9a20"></a><!-- doxytag: member="osl::search::QuiescenceSearch::MoveVector" ref="4feea340d43d8b1318bc5110635b9a20" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1container_1_1MoveVector.html">container::MoveVector</a> <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00067">67</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="0aeb729cfcaf961ee0d2178e03885419"></a><!-- doxytag: member="osl::search::QuiescenceSearch::QuiescenceSearch" ref="0aeb729cfcaf961ee0d2178e03885419" args="(SearchStateCore &amp;s, SimpleHashTable &amp;t)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">QuiescenceSearch</a>           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SearchStateCore.html">SearchStateCore</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>t</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="2c850ca5c7a7625e625b6b1dcd092f21"></a><!-- doxytag: member="osl::search::QuiescenceSearch::depthFromRoot" ref="2c850ca5c7a7625e625b6b1dcd092f21" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::depthFromRoot           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+rootからの深さ 
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00053">53</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pathEncoding_8h-source.html#l00072">osl::PathEncoding::getDepth()</a>, <a class="el" href="searchState_8h-source.html#l00251">osl::search::SearchStateCore::path()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00046">osl::search::QuiescenceSearch&lt; EvalT &gt;::root_depth</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8tcc-source.html#l00579">osl::search::QuiescenceSearch&lt; EvalT &gt;::currentValueWithLastThreat()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01343">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack2()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00568">osl::search::QuiescenceSearch&lt; EvalT &gt;::recordGeneration()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00413">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValue()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l01607">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValueWithThreat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2ac59c824e1fe8d7158910764072b94a"></a><!-- doxytag: member="osl::search::QuiescenceSearch::depth" ref="2ac59c824e1fe8d7158910764072b94a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::depth           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+残り深さ 
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8tcc-source.html#l00285">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineMoves()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01304">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01343">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack2()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00075">osl::search::QuiescenceSearch&lt; EvalT &gt;::search()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00094">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchIteratively()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00413">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValue()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l01607">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValueWithThreat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7ff9e23f261c3a6a6df1acfb1e0438ad"></a><!-- doxytag: member="osl::search::QuiescenceSearch::search" ref="7ff9e23f261c3a6a6df1acfb1e0438ad" args="(eval_t const &amp;ev, Move last_move, int depth=QSearchTraits::MaxDepth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::search           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>QSearchTraits::MaxDepth</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00075">75</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="80e65ac8c2d8b3cf9651375a2b67fa76"></a><!-- doxytag: member="osl::search::QuiescenceSearch::search" ref="80e65ac8c2d8b3cf9651375a2b67fa76" args="(Player P, eval_t const &amp;ev, Move last_move, int depth=QSearchTraits::MaxDepth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::search           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>QSearchTraits::MaxDepth</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b899662c9d4a749f8cbe1adaeb3e7ae0"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchIteratively" ref="b899662c9d4a749f8cbe1adaeb3e7ae0" args="(eval_t const &amp;ev, Move last_move, int depth=QSearchTraits::MaxDepth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchIteratively           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>QSearchTraits::MaxDepth</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00094">94</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="05e20530a577ec66f27327497365927b"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchIteratively" ref="05e20530a577ec66f27327497365927b" args="(Player P, eval_t const &amp;ev, Move last_move, int depth=QSearchTraits::MaxDepth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchIteratively           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>QSearchTraits::MaxDepth</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="71c45f128596450f52a5db0fece0a8ec"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchIteratively" ref="71c45f128596450f52a5db0fece0a8ec" args="(int alpha, int beta, eval_t const &amp;ev, Move last_move, int depth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchIteratively           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cef7966d1037177ff90631f8b7bbde7a"></a><!-- doxytag: member="osl::search::QuiescenceSearch::search" ref="cef7966d1037177ff90631f8b7bbde7a" args="(int alpha, int beta, eval_t const &amp;ev, Move last_move, int depth=QSearchTraits::MaxDepth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::search           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>QSearchTraits::MaxDepth</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00126">126</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1edfa17cb49a8a9e195c3c0e16ed2eb9"></a><!-- doxytag: member="osl::search::QuiescenceSearch::search" ref="1edfa17cb49a8a9e195c3c0e16ed2eb9" args="(Player P, int alpha, int beta, eval_t const &amp;ev, Move last_move, int depth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::search           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00132">132</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a3d212cc731cf7fcbf31970275f11b5c"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchProbCut" ref="a3d212cc731cf7fcbf31970275f11b5c" args="(int alpha, int beta, eval_t const &amp;ev, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchProbCut           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00200">200</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00027">osl::search::QSearchTraits::MaxDepth</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="733541f95ef4e4ef9e4ce033d3a6bdfa"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchProbCut" ref="733541f95ef4e4ef9e4ce033d3a6bdfa" args="(Player P, int alpha, int beta, eval_t const &amp;ev, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchProbCut           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00140">140</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6eef8df65724efdf72d7a7d208fd947f"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchInternal" ref="6eef8df65724efdf72d7a7d208fd947f" args="(int alpha, int beta, eval_t const &amp;ev, Move last_move, int additional_depth=0)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchInternal           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>additional_depth</em> = <code>0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">505</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8cc-source.html#l00101">osl::search::SearchStateCore::abort()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="threatmateState_8h-source.html#l00031">osl::search::ThreatmateState::CHECK_AFTER_THREATMATE</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00034">osl::search::QuiescenceLog::enter()</a>, <a class="el" href="searchState_8h-source.html#l00105">osl::search::SearchStateCore::hasLastRecord()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="searchState_8h-source.html#l00113">osl::search::SearchStateCore::lastRecord()</a>, <a class="el" href="searchState_8h-source.html#l00109">osl::search::SearchStateCore::lastRecordPtr()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00027">osl::search::QSearchTraits::MaxDepth</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00064">osl::search::QuiescenceLog::node()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00051">osl::search::QuiescenceSearch&lt; EvalT &gt;::node_count</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00388">osl::search::qallocate()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00027">quiecence_assert</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00267">osl::search::QuiescenceRecord::setVisited()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00045">osl::search::QuiescenceSearch&lt; EvalT &gt;::table</a>, <a class="el" href="fixedEval_8h-source.html#l00031">osl::search::FixedEval::winByFoul()</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="014f3e3ad2e5aecc449ae9acd4db1619"></a><!-- doxytag: member="osl::search::QuiescenceSearch::searchMain" ref="014f3e3ad2e5aecc449ae9acd4db1619" args="(QuiescenceRecord *record, int alpha, int beta, eval_t const &amp;ev, Move last_move, int additional_depth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, bool has_record&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::searchMain           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>additional_depth</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">644</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratio_8h-source.html#l00021">osl::stat::Ratio::add()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00378">osl::search::QuiescenceRecord::addKillerMoves()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00051">osl::search::QuiescenceFlags::ADVANCE_BISHOP</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00062">osl::search::QSearchPrivateTraits::AdvanceBishopDepthFromRoot</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00049">osl::search::QuiescenceFlags::ALL_ESCAPE</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00059">osl::search::QSearchPrivateTraits::AttackGoldSilverDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00063">osl::search::QSearchPrivateTraits::AttackKing8DepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00058">osl::search::QSearchPrivateTraits::AttackKnightDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00061">osl::search::QSearchPrivateTraits::AttackMajorPieceDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00053">osl::search::QSearchPrivateTraits::AttackPinnedDepth</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00410">osl::search::QuiescenceRecord::bestMove()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00052">osl::search::QuiescenceFlags::BREAK_THREATMATE</a>, <a class="el" href="ptype_8h-source.html#l00077">osl::canPromote()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00097">osl::ntesuki::capture()</a>, <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00048">osl::search::QuiescenceFlags::CHECK</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00233">osl::search::QuiescenceRecord::checkmateNodesLeft()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00029">osl::search::QSearchTraits::CheckmateSpecialDepth</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00049">osl::search::QuiescenceFlags::DROP</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00060">osl::search::QSearchPrivateTraits::DropDepthFromRoot</a>, <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00051">osl::search::QuiescenceFlags::ESCAPE_FROM_LAST_MOVE</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00056">osl::search::QSearchPrivateTraits::EscapeDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00057">osl::search::QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot</a>, <a class="el" href="ratingstat_8cc-source.html#l00219">osl::find()</a>, <a class="el" href="progress__perf_8cc-source.html#l00093">finish()</a>, <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="searchState_8h-source.html#l00140">osl::search::SearchStateCore::getBigramKillerMoves()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00050">osl::search::QuiescenceFlags::GOLDSILVER_ATTACK</a>, <a class="el" href="searchState_8h-source.html#l00105">osl::search::SearchStateCore::hasLastRecord()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="ptype_8h-source.html#l00107">osl::isMajorBasic()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="ptype_8h-source.html#l00050">osl::isPiece()</a>, <a class="el" href="position_8h-source.html#l00074">osl::Position::isPieceStand()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00035">osl::search::DualThreatmateState::isThreatmate()</a>, <a class="el" href="searchState_8h-source.html#l00284">osl::search::SearchStateCore::isWinningState()</a>, <a class="el" href="searchState_8h-source.html#l00295">osl::search::SearchStateCore::isWinningStateShort()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00051">osl::search::QuiescenceFlags::KING8_ATTACK</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00220">osl::search::QuiescenceRecord::king8Info()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00048">osl::search::QuiescenceFlags::KING_ESCAPE</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00052">osl::search::QuiescenceFlags::KING_WALK</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00049">osl::search::QuiescenceFlags::KNIGHT_ATTACK</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00050">osl::search::QSearchPrivateTraits::KnightCaptureDepth</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="searchState_8h-source.html#l00248">osl::search::SearchStateCore::lastMove()</a>, <a class="el" href="searchState_8h-source.html#l00113">osl::search::SearchStateCore::lastRecord()</a>, <a class="el" href="searchState_8h-source.html#l00109">osl::search::SearchStateCore::lastRecordPtr()</a>, <a class="el" href="king8Info_8h-source.html#l00047">osl::checkmate::King8Info::liberty()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00414">osl::search::QuiescenceRecord::loadMoves()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00409">osl::search::QuiescenceRecord::lowerBound()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00407">osl::search::QuiescenceRecord::lowerDepth()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00049">osl::search::QuiescenceFlags::MAJOR_PIECE_ATTACK</a>, <a class="el" href="pin_8h-source.html#l00143">osl::effect_util::Pin::make()</a>, <a class="el" href="king8Info_8cc-source.html#l00130">osl::checkmate::King8Info::makeWithPin()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00041">osl::search::DualThreatmateState::mayHaveCheckmate()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00411">osl::search::QuiescenceRecord::moves_size()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00051">osl::search::QuiescenceSearch&lt; EvalT &gt;::node_count</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00051">osl::search::QSearchPrivateTraits::PawnCaptureDepth</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00052">osl::search::QuiescenceFlags::PINNED_ATTACK</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="ptype_8h-source.html#l00145">osl::promote()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00048">osl::search::QuiescenceFlags::PROMOTE</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00388">osl::search::qallocate()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="openingStatistics_8cc-source.html#l00036">ratio</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00186">osl::search::QuiescenceRecord::sendOffPosition()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00299">osl::search::QuiescenceRecord::setLowerBound()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00313">osl::search::QuiescenceRecord::setUpperBound()</a>, <a class="el" href="captureSort_8h-source.html#l00018">osl::move_order::CaptureSort::sort()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00056">osl::search::QuiescenceLog::staticValue()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00045">osl::search::QuiescenceSearch&lt; EvalT &gt;::table</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00158">osl::search::QuiescenceRecord::threatmate</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00044">osl::search::DualThreatmateState::threatmateMove()</a>, <a class="el" href="fixedEval_8h-source.html#l00084">osl::search::FixedEval::threatmatePenalty()</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00408">osl::search::QuiescenceRecord::upperBound()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00406">osl::search::QuiescenceRecord::upperDepth()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00052">osl::search::QuiescenceFlags::UTILIZE_PROMOTED</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00052">osl::search::QSearchPrivateTraits::UtilizePromotedDepth</a>, と <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="281cb2d7a4bcf1c03217ad1240ad5f5f"></a><!-- doxytag: member="osl::search::QuiescenceSearch::recordGeneration" ref="281cb2d7a4bcf1c03217ad1240ad5f5f" args="(QuiescenceRecord *record, TYPE type, const MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;bool has_record, class MOVE_TYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::recordGeneration           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MOVE_TYPE&nbsp;</td>
+          <td class="paramname"> <em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00568">568</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceRecord_8h-source.html#l00370">osl::search::QuiescenceRecord::addMoves()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="346c1f6c233d12f9e2becf1af6e15392"></a><!-- doxytag: member="osl::search::QuiescenceSearch::examineCapture" ref="346c1f6c233d12f9e2becf1af6e15392" args="(QuiescenceRecord *record, int &amp;curVal, MoveVector &amp;working, int &amp;alpha, int beta, eval_t const &amp;ev, Piece last_piece, int additional_depth)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Ptype PTYPE, bool has_record&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::examineCapture           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>curVal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>working</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>last_piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>additional_depth</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+PTYPE を取る手を生成して examineMoves を呼ぶ 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>cut できるか </dd></dl>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00255">255</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="sortCaptureMoves_8cc-source.html#l00046">osl::search::SortCaptureMoves::sortByTakeBack()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="267dfd61ad50fa189982b93376525af2"></a><!-- doxytag: member="osl::search::QuiescenceSearch::staticValue" ref="267dfd61ad50fa189982b93376525af2" args="(eval_t const &amp;ev, int alpha, QuiescenceRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, bool has_record&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::staticValue           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00413">413</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00029">osl::search::QSearchTraits::CheckmateSpecialDepth</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00131">osl::search::QuiescenceRecordBase::EXACT</a>, <a class="el" href="ptype_8h-source.html#l00024">osl::GOLD</a>, <a class="el" href="immediateCheckmate_8tcc-source.html#l00395">osl::checkmate::ImmediateCheckmate::hasCheckmateMove()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00403">osl::search::QuiescenceRecord::hasStaticValue()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searchState_8h-source.html#l00305">osl::search::SearchStateCore::isThreatmateState()</a>, <a class="el" href="searchState_8h-source.html#l00322">osl::search::SearchStateCore::isThreatmateStateShort()</a>, <a class="el" href="move_8cc-source.html#l00011">osl::Move::isValid()</a>, <a class="el" href="searchState_8h-source.html#l00248">osl::search::SearchStateCore::lastMove()</a>, <a class="el" href="searchState_8h-source.html#l00109">osl::search::SearchStateCore::lastRecordPtr()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="ptype_8h-source.html#l00022">osl::PROOK</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00388">osl::search::qallocate()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00283">osl::search::QuiescenceRecord::setStaticValue()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00031">osl::search::DualThreatmateState::setThreatmate()</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00404">osl::search::QuiescenceRecord::staticValue()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00405">osl::search::QuiescenceRecord::staticValueDepth()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00400">osl::search::QuiescenceRecord::staticValueType()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00045">osl::search::QuiescenceSearch&lt; EvalT &gt;::table</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00158">osl::search::QuiescenceRecord::threatmate</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::threatmate_oracle</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00066">osl::search::QSearchPrivateTraits::ThreatMateDepthFromRoot</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00250">osl::search::QuiescenceRecord::threatmateNodesLeft()</a>, <a class="el" href="fixedEval_8h-source.html#l00084">osl::search::FixedEval::threatmatePenalty()</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="searchState_8h-source.html#l00338">osl::search::SearchStateCore::tryThreatmate()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00131">osl::search::QuiescenceRecordBase::UPPER_BOUND</a>, <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="140a285a45cf2984be320991ec62f052"></a><!-- doxytag: member="osl::search::QuiescenceSearch::passValue" ref="140a285a45cf2984be320991ec62f052" args="(int alpha, int beta, eval_t const &amp;ev)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::passValue           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00622">622</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="searchState_8h-source.html#l00238">osl::search::SearchStateCore::doUndoMoveOrPass()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00056">osl::search::QSearchPrivateTraits::EscapeDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00070">osl::search::QSearchPrivateTraits::PassExtraDepth</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="17fb9d6bd6e66324ab3dff657e2e822c"></a><!-- doxytag: member="osl::search::QuiescenceSearch::currentValueWithLastThreat" ref="17fb9d6bd6e66324ab3dff657e2e822c" args="(eval_t const &amp;ev, Piece last_move_piece)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::currentValueWithLastThreat           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move_piece</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00579">579</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00057">osl::search::QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00049">osl::Piece::ptypeO()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00033">osl::search::QSearchTraits::SecondThreat</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8tcc-source.html#l01553">osl::search::QuiescenceSearch&lt; EvalT &gt;::takeBackValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cd1a93ab09a31f2a6085a8ae659b115f"></a><!-- doxytag: member="osl::search::QuiescenceSearch::examineMoves" ref="cd1a93ab09a31f2a6085a8ae659b115f" args="(QuiescenceRecord *record, int &amp;curVal, const Move *first, const Move *last, int &amp;alpha, int beta, eval_t const &amp;ev, int additional_depth, Position dont_capture=Position::STAND())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, bool has_record, bool has_dont_capture, osl::search::QSearchTraits::MoveType move_type&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::examineMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>curVal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a> *&nbsp;</td>
+          <td class="paramname"> <em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a> *&nbsp;</td>
+          <td class="paramname"> <em>last</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>additional_depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>dont_capture</em> = <code>Position::STAND()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>cut できるか </dd></dl>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>dont_capture</em>&nbsp;</td><td>TakeBack で試した手を後から重複して試さないために使う. template parameter の has_dont_capture がtrue の時だけ見る </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00285">285</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8cc-source.html#l00101">osl::search::SearchStateCore::abort()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00035">osl::search::QSearchTraits::CHECK</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="searchState_8h-source.html#l00238">osl::search::SearchStateCore::doUndoMoveOrPass()</a>, <a class="el" href="fixedEval_8h-source.html#l00025">osl::search::FixedEval::drawValue()</a>, <a class="el" href="sennichite_8h-source.html#l00028">osl::Sennichite::hasWinner()</a>, <a class="el" href="repetitionCounter_8h-source.html#l00072">osl::RepetitionCounter::isAlmostSennichite()</a>, <a class="el" href="sennichite_8h-source.html#l00027">osl::Sennichite::isDraw()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="sennichite_8h-source.html#l00026">osl::Sennichite::isNormal()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00035">osl::search::QSearchTraits::KING_ESCAPE</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00409">osl::search::QuiescenceRecord::lowerBound()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00407">osl::search::QuiescenceRecord::lowerDepth()</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00044">osl::search::QuiescenceLog::pushMove()</a>, <a class="el" href="searchState_8h-source.html#l00254">osl::search::SearchStateCore::repetitionCounter()</a>, <a class="el" href="searchState_8h-source.html#l00129">osl::search::SearchStateCore::setKillerMove()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00299">osl::search::QuiescenceRecord::setLowerBound()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00035">osl::search::QSearchTraits::UNKNOWN</a>, <a class="el" href="fixedEval_8h-source.html#l00031">osl::search::FixedEval::winByFoul()</a>, と <a class="el" href="sennichite_8cc-source.html#l00007">osl::Sennichite::winner()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="401185de6cfa6892e3f1c60ebacc5a3a"></a><!-- doxytag: member="osl::search::QuiescenceSearch::takeBackValue" ref="401185de6cfa6892e3f1c60ebacc5a3a" args="(int alpha, int beta, eval_t const &amp;ev, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::takeBackValue           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+単純な取り返しの探索. 
+<p>
+PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす． 王手を正確に判定し，利きも伸びる <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>attack_piece</em>&nbsp;</td><td>last_move が王手回避の時に王手をかけていた駒 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l01553">1553</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00097">osl::ntesuki::capture()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00579">osl::search::QuiescenceSearch&lt; EvalT &gt;::currentValueWithLastThreat()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00051">osl::search::QuiescenceSearch&lt; EvalT &gt;::node_count</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="sortCaptureMoves_8cc-source.html#l00009">osl::search::SortCaptureMoves::sortByMovingPiece()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>, と <a class="el" href="fixedEval_8h-source.html#l00031">osl::search::FixedEval::winByFoul()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="311e5a727aba2a86c2eb432a2360f5d5"></a><!-- doxytag: member="osl::search::QuiescenceSearch::examineTakeBack" ref="311e5a727aba2a86c2eb432a2360f5d5" args="(const MoveVector &amp;moves, int &amp;cur_val, int &amp;alpha, int beta, eval_t const &amp;ev)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::examineTakeBack           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>cur_val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l01304">1304</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="searchState_8h-source.html#l00266">osl::search::SearchStateCore::doUndoMoveLight()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00044">osl::search::QuiescenceLog::pushMove()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bef9fb41dac657631f535c8e27592ebb"></a><!-- doxytag: member="osl::search::QuiescenceSearch::examineTakeBack2" ref="bef9fb41dac657631f535c8e27592ebb" args="(const MoveVector &amp;moves, QuiescenceThreat &amp;threat2, QuiescenceThreat &amp;threat1, int beta, int beta2, eval_t const &amp;ev)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, bool calm_move_only, bool first_normal_move_only&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::examineTakeBack2           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threat2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threat1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+末端の取り返し用. 
+<p>
+二つthreatを求める <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>threat1</em>&nbsp;</td><td>最大の脅威 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>threat2</em>&nbsp;</td><td>2番目の脅威 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>calm_move_only</em>&nbsp;</td><td>相手の利きがあるマスにはいかない </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>king_attack_piece</em>&nbsp;</td><td>P に王手をかけている駒(のうちの一つ) </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l01343">1343</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="searchState_8h-source.html#l00266">osl::search::SearchStateCore::doUndoMoveLight()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00056">osl::search::QSearchPrivateTraits::EscapeDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00057">osl::search::QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot</a>, <a class="el" href="progress__perf_8cc-source.html#l00093">finish()</a>, <a class="el" href="ptypeTable_8h-source.html#l00135">osl::PtypeTable::getEffect()</a>, <a class="el" href="effectContent_8h-source.html#l00034">osl::EffectContent::hasEffect()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="searchState_8h-source.html#l00248">osl::search::SearchStateCore::lastMove()</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="searchState_8h-source.html#l00170">osl::search::SearchStateCore::popPass()</a>, <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>, <a class="el" href="move_8h-source.html#l00132">osl::Move::ptypeO()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00044">osl::search::QuiescenceLog::pushMove()</a>, <a class="el" href="searchState_8h-source.html#l00163">osl::search::SearchStateCore::pushPass()</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, と <a class="el" href="quiescenceRecord_8h-source.html#l00096">osl::search::QuiescenceThreat::value</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1c24d82e5574c88893067f1f80a62c2c"></a><!-- doxytag: member="osl::search::QuiescenceSearch::generateAndExamineTakeBack2" ref="1c24d82e5574c88893067f1f80a62c2c" args="(MoveVector &amp;moves, QuiescenceThreat &amp;threat2, QuiescenceThreat &amp;threat1, int beta1, int beta2, eval_t const &amp;ev)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::generateAndExamineTakeBack2           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threat2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threat1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+末端の取り返し用. 
+<p>
+各取れる駒毎に指手を生成して examineTakeBack2 を呼ぶ 
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l00224">224</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00097">osl::ntesuki::capture()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00243">osl::search::QuiescenceSearch&lt; EvalT &gt;::currentState()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="sortCaptureMoves_8cc-source.html#l00009">osl::search::SortCaptureMoves::sortByMovingPiece()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d8334524cc127f9fcaa7461aa83b1400"></a><!-- doxytag: member="osl::search::QuiescenceSearch::takeBackOrChase" ref="d8334524cc127f9fcaa7461aa83b1400" args="(int alpha, int beta, eval_t const &amp;ev, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::takeBackOrChase           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+last_move が逃げる手で、逃げた先の取り返し、または追撃の価値を判定 
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l01514">1514</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00097">osl::ntesuki::capture()</a>, <a class="el" href="searchState_8h-source.html#l00266">osl::search::SearchStateCore::doUndoMoveLight()</a>, <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00022">osl::PROOK</a>, <a class="el" href="move_8h-source.html#l00132">osl::Move::ptypeO()</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="sortCaptureMoves_8cc-source.html#l00009">osl::search::SortCaptureMoves::sortByMovingPiece()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8bb32df22b1f62a5356d0816cb0885e0"></a><!-- doxytag: member="osl::search::QuiescenceSearch::staticValueWithThreat" ref="8bb32df22b1f62a5356d0816cb0885e0" args="(eval_t const &amp;ev, int alpha, QuiescenceThreat &amp;threat1, QuiescenceThreat &amp;threat2)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::staticValueWithThreat           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threat1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1QuiescenceThreat.html">QuiescenceThreat</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threat2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a> の <a class="el" href="quiescenceSearch_8tcc-source.html#l01607">1607</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00059">osl::search::QSearchPrivateTraits::AttackGoldSilverDepthFromRoot</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00058">osl::search::QSearchPrivateTraits::AttackKnightDepthFromRoot</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00056">osl::search::QSearchPrivateTraits::EscapeDepthFromRoot</a>, <a class="el" href="progress__perf_8cc-source.html#l00093">finish()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00033">osl::search::QSearchTraits::FirstThreat</a>, <a class="el" href="ptype_8h-source.html#l00107">osl::isMajorBasic()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00050">osl::search::QSearchPrivateTraits::KnightCaptureDepth</a>, <a class="el" href="searchState_8h-source.html#l00248">osl::search::SearchStateCore::lastMove()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00047">osl::search::QuiescenceSearch&lt; EvalT &gt;::max_depth</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00097">osl::search::QuiescenceThreat::move</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00051">osl::search::QSearchPrivateTraits::PawnCaptureDepth</a>, <a class="el" href="searchState_8h-source.html#l00170">osl::search::SearchStateCore::popPass()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="searchState_8h-source.html#l00163">osl::search::SearchStateCore::pushPass()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00033">osl::search::QSearchTraits::SecondThreat</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00096">osl::search::QuiescenceThreat::value</a>, と <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6c615d6aea642495469c00669866c2e2"></a><!-- doxytag: member="osl::search::QuiescenceSearch::staticValueWithThreat" ref="6c615d6aea642495469c00669866c2e2" args="(eval_t const &amp;ev)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::staticValueWithThreat           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00229">229</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6c615d6aea642495469c00669866c2e2"></a><!-- doxytag: member="osl::search::QuiescenceSearch::staticValueWithThreat" ref="6c615d6aea642495469c00669866c2e2" args="(eval_t const &amp;ev)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::staticValueWithThreat           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#ca0fc88c02eae0c119be87c73bb2c377">eval_t</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>ev</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00235">235</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f309a74434c6259998bea741e19d307"></a><!-- doxytag: member="osl::search::QuiescenceSearch::nodeCount" ref="6f309a74434c6259998bea741e19d307" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::nodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00242">242</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceSearch_8h-source.html#l00051">osl::search::QuiescenceSearch&lt; EvalT &gt;::node_count</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3b899282a56a1df61d08a488f6581d2f"></a><!-- doxytag: member="osl::search::QuiescenceSearch::currentState" ref="3b899282a56a1df61d08a488f6581d2f" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const NumEffectState&amp; <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::currentState           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00243">243</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, と <a class="el" href="quiescenceSearch_8h-source.html#l00044">osl::search::QuiescenceSearch&lt; EvalT &gt;::state</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8tcc-source.html#l00224">osl::search::QuiescenceSearch&lt; EvalT &gt;::generateAndExamineTakeBack2()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="589f0ba0f6d3a92733dd23ba9e683386"></a><!-- doxytag: member="osl::search::QuiescenceSearch::state" ref="589f0ba0f6d3a92733dd23ba9e683386" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SearchStateCore.html">SearchStateCore</a>&amp; <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#589f0ba0f6d3a92733dd23ba9e683386">state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00044">44</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8h-source.html#l00243">osl::search::QuiescenceSearch&lt; EvalT &gt;::currentState()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00579">osl::search::QuiescenceSearch&lt; EvalT &gt;::currentValueWithLastThreat()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00255">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineCapture()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00285">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineMoves()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01304">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01343">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack2()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00224">osl::search::QuiescenceSearch&lt; EvalT &gt;::generateAndExamineTakeBack2()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00622">osl::search::QuiescenceSearch&lt; EvalT &gt;::passValue()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00075">osl::search::QuiescenceSearch&lt; EvalT &gt;::search()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00094">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchIteratively()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00413">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValue()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00235">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValueWithThreat()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01514">osl::search::QuiescenceSearch&lt; EvalT &gt;::takeBackOrChase()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l01553">osl::search::QuiescenceSearch&lt; EvalT &gt;::takeBackValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="858207b9606ee1e17aa3d118a6dd71d0"></a><!-- doxytag: member="osl::search::QuiescenceSearch::table" ref="858207b9606ee1e17aa3d118a6dd71d0" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a>&amp; <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#858207b9606ee1e17aa3d118a6dd71d0">table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00045">45</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l00413">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a4e8e024cc9ef219a0726d561eabebaa"></a><!-- doxytag: member="osl::search::QuiescenceSearch::root_depth" ref="a4e8e024cc9ef219a0726d561eabebaa" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#a4e8e024cc9ef219a0726d561eabebaa">root_depth</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8h-source.html#l00053">osl::search::QuiescenceSearch&lt; EvalT &gt;::depthFromRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e85601fe7c50337ceb49275be8daf102"></a><!-- doxytag: member="osl::search::QuiescenceSearch::max_depth" ref="e85601fe7c50337ceb49275be8daf102" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#e85601fe7c50337ceb49275be8daf102">max_depth</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8h-source.html#l00058">osl::search::QuiescenceSearch&lt; EvalT &gt;::depth()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00622">osl::search::QuiescenceSearch&lt; EvalT &gt;::passValue()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00075">osl::search::QuiescenceSearch&lt; EvalT &gt;::search()</a>, <a class="el" href="quiescenceSearch_8h-source.html#l00113">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchIteratively()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00200">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchProbCut()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l01607">osl::search::QuiescenceSearch&lt; EvalT &gt;::staticValueWithThreat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="34b73cdef7295fe9d80ceee3840ad949"></a><!-- doxytag: member="osl::search::QuiescenceSearch::node_count" ref="34b73cdef7295fe9d80ceee3840ad949" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class EvalT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html">osl::search::QuiescenceSearch</a>&lt; EvalT &gt;::<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html#34b73cdef7295fe9d80ceee3840ad949">node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+探索ノード数 
+<p>
+
+<p> <a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a> の <a class="el" href="quiescenceSearch_8h-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch_8h-source.html#l00242">osl::search::QuiescenceSearch&lt; EvalT &gt;::nodeCount()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l01553">osl::search::QuiescenceSearch&lt; EvalT &gt;::takeBackValue()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="quiescenceSearch_8h-source.html">quiescenceSearch.h</a><li><a class="el" href="quiescenceSearch_8tcc-source.html">quiescenceSearch.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

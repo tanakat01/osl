@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchWindow.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchWindow.h</h1><a href="searchWindow_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* searchWindow.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _SEARCHWINDOW_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _SEARCHWINDOW_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="evalTraits_8h.html">osl/eval/evalTraits.h</a>"</span>
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00011"></a>00011   {
+<a name="l00012"></a><a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8de6b13f51e13433229bfc3c70206d650b">00012</a>     <span class="keyword">enum</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d">TableHit</a> { <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8dba2fe930e7ca3b42cbcafb2a6eb042a1">NO_HIT</a>=0, <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d9655e22ad48c4292174a86126401e8e9">LOWER_HIT</a>, <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8de6b13f51e13433229bfc3c70206d650b">UPPER_HIT</a> };
+<a name="l00013"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html">00013</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html">AlphaBetaWindow</a>
+<a name="l00014"></a>00014     {
+<a name="l00015"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#0fbb5f481f2f24a94ab7f4dd646ba335">00015</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#ce59e309b6a99f0ead9cbda9fbda3bd2">alpha_value</a>, <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#0fbb5f481f2f24a94ab7f4dd646ba335">beta_value</a>;
+<a name="l00016"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#fb88b43acac847679d515579ebec1201">00016</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#fb88b43acac847679d515579ebec1201">AlphaBetaWindow</a>(<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b) : <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#ce59e309b6a99f0ead9cbda9fbda3bd2">alpha_value</a>(a), <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#0fbb5f481f2f24a94ab7f4dd646ba335">beta_value</a>(b)
+<a name="l00017"></a>00017       {
+<a name="l00018"></a>00018         assert(a % 2);
+<a name="l00019"></a>00019         assert(b % 2);
+<a name="l00020"></a>00020       }
+<a name="l00021"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">00021</a>       <span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>() { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#ce59e309b6a99f0ead9cbda9fbda3bd2">alpha_value</a>; }
+<a name="l00022"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">00022</a>       <span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>()  { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#0fbb5f481f2f24a94ab7f4dd646ba335">beta_value</a>; }
+<a name="l00023"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#7539208779ec50ea8aa01d7d70bf152a">00023</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#ce59e309b6a99f0ead9cbda9fbda3bd2">alpha_value</a>; }
+<a name="l00024"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#47102dfb630c4dc39501ce8f241c58ad">00024</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>()<span class="keyword">  const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#0fbb5f481f2f24a94ab7f4dd646ba335">beta_value</a>; }
+<a name="l00025"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#b8c134c38c17c1c8c4aab42d0f8a1cfe">00025</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html">AlphaBetaWindow</a> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#b8c134c38c17c1c8c4aab42d0f8a1cfe">flipPlayer</a>()<span class="keyword"> const</span>
+<a name="l00026"></a>00026 <span class="keyword">      </span>{
+<a name="l00027"></a>00027         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#fb88b43acac847679d515579ebec1201">AlphaBetaWindow</a>(<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>(), <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>());
+<a name="l00028"></a>00028       }
+<a name="l00029"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#fe0a1b536caeaae034ca306033f3be00">00029</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#fe0a1b536caeaae034ca306033f3be00">isConsistent</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P)<span class="keyword"> const</span>
+<a name="l00030"></a>00030 <span class="keyword">      </span>{
+<a name="l00031"></a>00031         <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1eval.html#a02076321f4f12470c0f87c134ff20d15">eval::notLessThan</a>(P, <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>(), <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>());
+<a name="l00032"></a>00032       }
+<a name="l00033"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#ffd82087115c547e2f369faa91b7d866">00033</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#ffd82087115c547e2f369faa91b7d866">null</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>() == <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>(); }
+<a name="l00034"></a>00034       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#49ec1f54e290e3631c58dcbfbce422d0">dump</a>() <span class="keyword">const</span>;
+<a name="l00035"></a>00035     };
+<a name="l00036"></a>00036 
+<a name="l00037"></a>00037     <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> EvalBase&gt;
+<a name="l00038"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindowUtil.html">00038</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1AlphaBetaWindowUtil.html">AlphaBetaWindowUtil</a>
+<a name="l00039"></a>00039     {
+<a name="l00040"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindowUtil.html#a09f2b4daf1c4e5256d0cb1e7b32b3c1">00040</a>       <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="range-vs-nodes_8cc.html#d361a850730b99b119701cbe9815e630">EvalBase::eval_t</a> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindowUtil.html#a09f2b4daf1c4e5256d0cb1e7b32b3c1">eval_t</a>;
+<a name="l00044"></a>00044       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Recorder&gt;
+<a name="l00045"></a>00045       <span class="keyword">static</span>
+<a name="l00046"></a><a class="code" href="structosl_1_1search_1_1AlphaBetaWindowUtil.html#cbd75892c24b2f6f76d456a5b96f616e">00046</a>       <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d">TableHit</a> <a class="code" href="structosl_1_1search_1_1AlphaBetaWindowUtil.html#cbd75892c24b2f6f76d456a5b96f616e" title="NullWindow の場合と違って window を狭く出来ることがある．">isOutOfWindow</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>&amp; record, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, 
+<a name="l00047"></a>00047                              <a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html">AlphaBetaWindow</a>&amp; w, <span class="keywordtype">int</span>&amp; val,
+<a name="l00048"></a>00048                              <span class="keyword">const</span> Recorder&amp; recorder) 
+<a name="l00049"></a>00049       {
+<a name="l00050"></a>00050 <span class="preprocessor">#ifdef __APPLE__</span>
+<a name="l00051"></a>00051 <span class="preprocessor"></span>        <span class="keywordtype">int</span> table_value=0;
+<a name="l00052"></a>00052 <span class="preprocessor">#else</span>
+<a name="l00053"></a>00053 <span class="preprocessor"></span>        <span class="keywordtype">int</span> table_value;
+<a name="l00054"></a>00054 <span class="preprocessor">#endif</span>
+<a name="l00055"></a>00055 <span class="preprocessor"></span>        <span class="keywordflow">if</span> (record.template hasGreaterLowerBound&lt;P&gt;(limit, w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>(), 
+<a name="l00056"></a>00056                                                     table_value))
+<a name="l00057"></a>00057         {
+<a name="l00058"></a>00058           assert(<a class="code" href="namespaceosl_1_1eval.html#afb201410884aa3e1862afc4938ae8108">eval::isConsistentValue</a>(table_value));
+<a name="l00059"></a>00059           w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>() = table_value + <a class="code" href="namespaceosl_1_1eval.html#ac4abf803403c1a04813813fc33a050b2" title="playerにとってちょっと高い値">EvalTraits&lt;P&gt;::delta</a>;
+<a name="l00060"></a>00060           <span class="keywordflow">if</span> (<a class="code" href="namespaceosl_1_1eval.html#a881e3c8d5ff4c3659313db9ac82b2a81">EvalTraits&lt;P&gt;::betterThan</a>(table_value, w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>()))
+<a name="l00061"></a>00061           {
+<a name="l00062"></a>00062             recorder.tableHitLowerBound(P, table_value, w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>(), limit);
+<a name="l00063"></a>00063             val = table_value;
+<a name="l00064"></a>00064             <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d9655e22ad48c4292174a86126401e8e9">LOWER_HIT</a>;
+<a name="l00065"></a>00065           }
+<a name="l00066"></a>00066         } 
+<a name="l00067"></a>00067         <span class="keywordflow">if</span> (record.template hasLesserUpperBound&lt;P&gt;(limit, w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>(), table_value))
+<a name="l00068"></a>00068         {
+<a name="l00069"></a>00069           assert(<a class="code" href="namespaceosl_1_1eval.html#afb201410884aa3e1862afc4938ae8108">eval::isConsistentValue</a>(table_value));
+<a name="l00070"></a>00070           w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#350b0d86942070fd9695e241c52d17fd">beta</a>() = table_value - <a class="code" href="namespaceosl_1_1eval.html#ac4abf803403c1a04813813fc33a050b2" title="playerにとってちょっと高い値">EvalTraits&lt;P&gt;::delta</a>;
+<a name="l00071"></a>00071           <span class="keywordflow">if</span> (<a class="code" href="namespaceosl_1_1eval.html#a881e3c8d5ff4c3659313db9ac82b2a81">EvalTraits&lt;P&gt;::betterThan</a>(w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>(), table_value))
+<a name="l00072"></a>00072           {
+<a name="l00073"></a>00073             recorder.tableHitUpperBound(P, table_value, w.<a class="code" href="structosl_1_1search_1_1AlphaBetaWindow.html#408a26a5917fbf49760ccb0de048c5d2">alpha</a>(), limit);
+<a name="l00074"></a>00074             val = table_value;
+<a name="l00075"></a>00075             <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8de6b13f51e13433229bfc3c70206d650b">UPPER_HIT</a>;
+<a name="l00076"></a>00076           }
+<a name="l00077"></a>00077         }
+<a name="l00078"></a>00078         <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8dba2fe930e7ca3b42cbcafb2a6eb042a1">NO_HIT</a>;
+<a name="l00079"></a>00079       }
+<a name="l00080"></a>00080     };
+<a name="l00081"></a>00081     
+<a name="l00082"></a>00082 
+<a name="l00083"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html">00083</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1NullWindow.html">NullWindow</a>
+<a name="l00084"></a>00084     {
+<a name="l00085"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">00085</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">value</a>;
+<a name="l00086"></a>00086 
+<a name="l00087"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#bdf7eae647009b50cc2509306a01dfea">00087</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#bdf7eae647009b50cc2509306a01dfea">NullWindow</a>(<span class="keywordtype">int</span> v) :<a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">value</a>(v)
+<a name="l00088"></a>00088       {
+<a name="l00089"></a>00089       }
+<a name="l00090"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#4115f7df73aac5d1bb2060a7ca567267">00090</a>       <span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1search_1_1NullWindow.html#4115f7df73aac5d1bb2060a7ca567267">alpha</a>() { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">value</a>; }
+<a name="l00091"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#787b3619ac8f48ba1cb411b5e1353add">00091</a>       <span class="keywordtype">int</span>&amp; <a class="code" href="structosl_1_1search_1_1NullWindow.html#787b3619ac8f48ba1cb411b5e1353add">beta</a>()  { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">value</a>; }
+<a name="l00092"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#44d35670b4aa7cfa80b960b15adc1426">00092</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#4115f7df73aac5d1bb2060a7ca567267">alpha</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">value</a>; }
+<a name="l00093"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#48828c432f184c1682a2e8c5e4971d66">00093</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#787b3619ac8f48ba1cb411b5e1353add">beta</a>()<span class="keyword">  const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#9296727324bdf5620c78b44f71925dcf">value</a>; }
+<a name="l00094"></a><a class="code" href="structosl_1_1search_1_1NullWindow.html#ce2edfa19b6d620b2e43b54d4f7212c7">00094</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#ce2edfa19b6d620b2e43b54d4f7212c7">isConsistent</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">true</span>; }
+<a name="l00095"></a>00095       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1NullWindow.html#ee33085758eca553632506188148b92d">dump</a>() <span class="keyword">const</span>;
+<a name="l00096"></a>00096     };
+<a name="l00097"></a>00097 
+<a name="l00098"></a>00098     <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> EvalBase, <span class="keywordtype">bool</span> best_move_extension&gt;
+<a name="l00099"></a><a class="code" href="structosl_1_1search_1_1NullWindowUtil.html">00099</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1NullWindowUtil.html">NullWindowUtil</a>
+<a name="l00100"></a>00100     {
+<a name="l00101"></a><a class="code" href="structosl_1_1search_1_1NullWindowUtil.html#48e7acbe8b332239d0c856c91f5ee1b3">00101</a>       <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="range-vs-nodes_8cc.html#d361a850730b99b119701cbe9815e630">EvalBase::eval_t</a> <a class="code" href="structosl_1_1search_1_1NullWindowUtil.html#48e7acbe8b332239d0c856c91f5ee1b3">eval_t</a>;
+<a name="l00110"></a>00110       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Recorder&gt;
+<a name="l00111"></a>00111       <span class="keyword">static</span>
+<a name="l00112"></a><a class="code" href="structosl_1_1search_1_1NullWindowUtil.html#33c9a6667f7d8e9af2a73581ba945f78">00112</a>       <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d">TableHit</a> <a class="code" href="structosl_1_1search_1_1NullWindowUtil.html#33c9a6667f7d8e9af2a73581ba945f78" title="Record と比べて cut できるかどうかを判定する.">isOutOfWindow</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>&amp; record, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, 
+<a name="l00113"></a>00113                              <a class="code" href="structosl_1_1search_1_1NullWindow.html">NullWindow</a> w,
+<a name="l00114"></a>00114                              <span class="keywordtype">int</span>&amp; val, <span class="keyword">const</span> Recorder&amp; recorder)
+<a name="l00115"></a>00115       {
+<a name="l00116"></a>00116         <span class="keyword">const</span> <span class="keywordtype">int</span> lookUpLimit = (best_move_extension ? limit + 200 : limit);
+<a name="l00117"></a>00117 <span class="preprocessor">#ifdef __APPLE__</span>
+<a name="l00118"></a>00118 <span class="preprocessor"></span>        <span class="keywordtype">int</span> table_value=0;
+<a name="l00119"></a>00119 <span class="preprocessor">#else</span>
+<a name="l00120"></a>00120 <span class="preprocessor"></span>        <span class="keywordtype">int</span> table_value;
+<a name="l00121"></a>00121 <span class="preprocessor">#endif</span>
+<a name="l00122"></a>00122 <span class="preprocessor"></span>        <span class="keywordflow">if</span> (record.template hasGreaterLowerBound&lt;P&gt;
+<a name="l00123"></a>00123             (lookUpLimit, w.<a class="code" href="structosl_1_1search_1_1NullWindow.html#787b3619ac8f48ba1cb411b5e1353add">beta</a>(), table_value))
+<a name="l00124"></a>00124         {
+<a name="l00125"></a>00125           assert(<a class="code" href="namespaceosl_1_1eval.html#afb201410884aa3e1862afc4938ae8108">eval::isConsistentValue</a>(table_value));
+<a name="l00126"></a>00126           recorder.tableHitLowerBound(P, table_value, w.<a class="code" href="structosl_1_1search_1_1NullWindow.html#787b3619ac8f48ba1cb411b5e1353add">beta</a>(), limit);
+<a name="l00127"></a>00127 
+<a name="l00128"></a>00128           val = table_value;
+<a name="l00129"></a>00129           <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8d9655e22ad48c4292174a86126401e8e9">LOWER_HIT</a>;
+<a name="l00130"></a>00130         } 
+<a name="l00131"></a>00131         <span class="keywordflow">if</span> (record.template hasLesserUpperBound&lt;P&gt;
+<a name="l00132"></a>00132             (lookUpLimit, w.<a class="code" href="structosl_1_1search_1_1NullWindow.html#4115f7df73aac5d1bb2060a7ca567267">alpha</a>(), table_value))
+<a name="l00133"></a>00133         {
+<a name="l00134"></a>00134           assert(<a class="code" href="namespaceosl_1_1eval.html#afb201410884aa3e1862afc4938ae8108">eval::isConsistentValue</a>(table_value));
+<a name="l00135"></a>00135           recorder.tableHitUpperBound(P, table_value, w.<a class="code" href="structosl_1_1search_1_1NullWindow.html#4115f7df73aac5d1bb2060a7ca567267">alpha</a>(), limit);
+<a name="l00136"></a>00136 
+<a name="l00137"></a>00137           val = table_value;
+<a name="l00138"></a>00138           <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8de6b13f51e13433229bfc3c70206d650b">UPPER_HIT</a>;
+<a name="l00139"></a>00139         }
+<a name="l00140"></a>00140         <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1search.html#8d07650f017a3b1faff2977ba6beab8dba2fe930e7ca3b42cbcafb2a6eb042a1">NO_HIT</a>;
+<a name="l00141"></a>00141       }
+<a name="l00142"></a>00142 
+<a name="l00143"></a>00143     };
+<a name="l00144"></a>00144     
+<a name="l00145"></a>00145   } <span class="comment">// namespace search</span>
+<a name="l00146"></a>00146 } <span class="comment">// namespace osl</span>
+<a name="l00147"></a>00147 
+<a name="l00148"></a>00148 
+<a name="l00149"></a>00149 <span class="preprocessor">#endif </span><span class="comment">/* _SEARCHWINDOW_H */</span>
+<a name="l00150"></a>00150 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00151"></a>00151 <span class="comment">// ;;; mode:c++</span>
+<a name="l00152"></a>00152 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00153"></a>00153 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

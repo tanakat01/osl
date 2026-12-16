@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>classify.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>classify.tcc</h1><a href="classify_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* classify.tcc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_CATEGORY_CLASSIFY_TCC</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_CATEGORY_CLASSIFY_TCC</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>      
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="classify_8h.html">osl/category/classify.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="categoryUtil_8h.html">osl/category/categoryUtil.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveEvaluation_8h.html">osl/category/moveEvaluation.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="allMoves_8h.html">osl/move_generator/allMoves.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="store_8h.html">osl/move_action/store.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">template</span> &lt;<span class="keyword">class</span> SubCategories&gt;
+<a name="l00015"></a>00015 <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1Classify.html#512ddeede2c089bbb2b4c0c9fa25281d">osl::category::Classify&lt;SubCategories&gt;::</a>
+<a name="l00016"></a><a class="code" href="structosl_1_1category_1_1Classify.html#512ddeede2c089bbb2b4c0c9fa25281d">00016</a> <a class="code" href="structosl_1_1category_1_1Classify.html#512ddeede2c089bbb2b4c0c9fa25281d">generate</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; out)
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018   <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00019"></a>00019   <a class="code" href="structosl_1_1move__action_1_1Store.html" title="指手を MoveVector に保管">move_action::Store</a> store(moves);
+<a name="l00020"></a>00020   <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="全ての手を生成">move_generator::AllMoves&lt;NumEffectState,move_action::Store&gt;::</a>
+<a name="l00021"></a>00021 <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="全ての手を生成">    generateMoves</a>(env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getTurn(),*env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, store);
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023   <a class="code" href="structosl_1_1container_1_1Position8.html">Position8</a> sendoffs;
+<a name="l00024"></a>00024   <a class="code" href="structosl_1_1category_1_1CategoryUtilBase.html#0962eeb147af696e37bf420789e22425">CategoryUtilBase::findSendOff</a>(env, sendoffs);
+<a name="l00025"></a>00025   <span class="keywordtype">bool</span> threatmate =
+<a name="l00026"></a>00026     (env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#d7d84949b1cca832b26c2d4bdf7fdb25">record</a> &amp;&amp;
+<a name="l00027"></a>00027      env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#d7d84949b1cca832b26c2d4bdf7fdb25">record</a>-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#3866c88c3ac1f6a884b9d11b0dbc02a2">threatmate</a>().threatmateMove(env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getTurn()).isNormal());
+<a name="l00028"></a>00028   <span class="keywordflow">for</span> (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+<a name="l00029"></a>00029   {
+<a name="l00030"></a>00030     <span class="comment">// TODO: ここで分類/確率を調べるコードを効率化したい</span>
+<a name="l00031"></a>00031     <span class="comment">// 例えば，drop moveではCaptureやPromoteはないなど</span>
+<a name="l00032"></a>00032     <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a> = threatmate ? ((env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#da94b83dc9de36902cc8421fe1b744a4" title="確率の上限 (これ以上指されにくいものは作らない)">limit</a>+1)*5/4+1) : (env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#da94b83dc9de36902cc8421fe1b744a4" title="確率の上限 (これ以上指されにくいものは作らない)">limit</a>+1);
+<a name="l00033"></a>00033     <span class="keyword">const</span> <span class="keywordtype">int</span> diff = <a class="code" href="structosl_1_1category_1_1MoveEvaluation.html#e93f40b8b0757b460d8560bbf529e18a">MoveEvaluation::evalDetailed</a>(env, *p, sendoffs);
+<a name="l00034"></a>00034     
+<a name="l00035"></a>00035     <span class="keywordtype">int</span> prob = <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">getMinProb</a>(SubCategories(), env, *p, diff, max);
+<a name="l00036"></a>00036     assert(prob);
+<a name="l00037"></a>00037     <span class="keywordflow">if</span> (threatmate)
+<a name="l00038"></a>00038       prob = prob*4/5;
+<a name="l00039"></a>00039     <span class="keywordflow">if</span> (prob &lt; env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#da94b83dc9de36902cc8421fe1b744a4" title="確率の上限 (これ以上指されにくいものは作らない)">limit</a>+1)
+<a name="l00040"></a>00040       out.<a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html#aa116b2eadb1fdc67e4386fcb4b416c27">push_back</a>(*p, prob);
+<a name="l00041"></a>00041   }
+<a name="l00042"></a>00042 }
+<a name="l00043"></a>00043       
+<a name="l00044"></a>00044 <span class="keyword">template</span> &lt;<span class="keyword">class</span> SubCategories&gt;
+<a name="l00045"></a>00045 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Head, <span class="keyword">class</span> Tail&gt;
+<a name="l00046"></a>00046 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1Classify.html#2d1590f4886017eb6825ce3accd6b460" title="最初に該当したカテゴリの値を返す">osl::category::Classify&lt;SubCategories&gt;::</a>
+<a name="l00047"></a><a class="code" href="structosl_1_1category_1_1Classify.html#2d1590f4886017eb6825ce3accd6b460">00047</a> <a class="code" href="structosl_1_1category_1_1Classify.html#2d1590f4886017eb6825ce3accd6b460" title="最初に該当したカテゴリの値を返す">getProb</a>(<a class="code" href="structosl_1_1category_1_1CategoryList.html" title="基本は Loki の Typelist だが， 探索(MTDF, AlphaBeta)のMoveGenerator 用の チェックをしたいので具体Ū､...">CategoryList&lt;Head,Tail&gt;</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m, 
+<a name="l00048"></a>00048         <span class="keywordtype">int</span> pieceValue, <span class="keywordtype">int</span> cur)
+<a name="l00049"></a>00049 {
+<a name="l00050"></a>00050   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1category_1_1MinProb.html" title="Category の最小(もっとも指されやすい)確率を調べる">MinProb&lt;Head&gt;::minProb</a>() &lt; cur)
+<a name="l00051"></a>00051   {
+<a name="l00052"></a>00052     <span class="keyword">const</span> std::pair&lt;bool,int&gt; r = <a class="code" href="structosl_1_1category_1_1CategoryUtil.html">CategoryUtil&lt;Head&gt;::getProbIf</a>(env,m,pieceValue);
+<a name="l00053"></a>00053     <span class="keywordflow">if</span> (r.first)
+<a name="l00054"></a>00054       <span class="keywordflow">return</span> r.second;
+<a name="l00055"></a>00055     <span class="comment">// fall thru</span>
+<a name="l00056"></a>00056   }
+<a name="l00057"></a>00057   <span class="keywordflow">return</span> <a class="code" href="structosl_1_1category_1_1Classify.html#2d1590f4886017eb6825ce3accd6b460" title="最初に該当したカテゴリの値を返す">getProb</a>(Tail(), env, m, pieceValue, cur);
+<a name="l00058"></a>00058 }
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060 <span class="keyword">template</span> &lt;<span class="keyword">class</span> SubCategories&gt;
+<a name="l00061"></a>00061 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Head&gt;
+<a name="l00062"></a>00062 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1Classify.html#2d1590f4886017eb6825ce3accd6b460" title="最初に該当したカテゴリの値を返す">osl::category::Classify&lt;SubCategories&gt;::</a>
+<a name="l00063"></a><a class="code" href="structosl_1_1category_1_1Classify.html#51a9461bf4e44d963c6f05d8583ed2f5">00063</a> <a class="code" href="structosl_1_1category_1_1Classify.html#2d1590f4886017eb6825ce3accd6b460" title="最初に該当したカテゴリの値を返す">getProb</a>(<a class="code" href="structosl_1_1category_1_1CategoryList.html" title="基本は Loki の Typelist だが， 探索(MTDF, AlphaBeta)のMoveGenerator 用の チェックをしたいので具体Ū､...">CategoryList&lt;Head,NullCategory&gt;</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m, 
+<a name="l00064"></a>00064         <span class="keywordtype">int</span> pieceValue, <span class="keywordtype">int</span> cur)
+<a name="l00065"></a>00065 {
+<a name="l00066"></a>00066   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1category_1_1MinProb.html" title="Category の最小(もっとも指されやすい)確率を調べる">MinProb&lt;Head&gt;::minProb</a>() &lt; cur)
+<a name="l00067"></a>00067   {
+<a name="l00068"></a>00068     <span class="keyword">const</span> std::pair&lt;bool,int&gt; 
+<a name="l00069"></a>00069       r = <a class="code" href="structosl_1_1category_1_1CategoryUtil.html">CategoryUtil&lt;Head&gt;::getProbIf</a>(env,m,pieceValue);
+<a name="l00070"></a>00070     <span class="keywordflow">if</span> (r.first)
+<a name="l00071"></a>00071       <span class="keywordflow">return</span> r.second;
+<a name="l00072"></a>00072   }
+<a name="l00073"></a>00073   <span class="keywordflow">return</span> cur;
+<a name="l00074"></a>00074 }
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076 <span class="keyword">template</span> &lt;<span class="keyword">class</span> SubCategories&gt;
+<a name="l00077"></a>00077 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Head, <span class="keyword">class</span> Tail&gt;
+<a name="l00078"></a>00078 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">osl::category::Classify&lt;SubCategories&gt;::</a>
+<a name="l00079"></a><a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9">00079</a> <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">getMinProb</a>(<a class="code" href="structosl_1_1category_1_1CategoryList.html" title="基本は Loki の Typelist だが， 探索(MTDF, AlphaBeta)のMoveGenerator 用の チェックをしたいので具体Ū､...">CategoryList&lt;Head,Tail&gt;</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m, 
+<a name="l00080"></a>00080            <span class="keywordtype">int</span> pieceValue, <span class="keywordtype">int</span> cur)
+<a name="l00081"></a>00081 {
+<a name="l00082"></a>00082   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1category_1_1MinProb.html" title="Category の最小(もっとも指されやすい)確率を調べる">MinProb&lt;Head&gt;::minProb</a>() &lt; cur)
+<a name="l00083"></a>00083   {
+<a name="l00084"></a>00084     <span class="keyword">const</span> std::pair&lt;bool,int&gt; r
+<a name="l00085"></a>00085       = <a class="code" href="structosl_1_1category_1_1CategoryUtil.html">CategoryUtil&lt;Head&gt;::getProbIf</a>(env,m,pieceValue);
+<a name="l00086"></a>00086     <span class="keywordflow">if</span> (r.first)
+<a name="l00087"></a>00087       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">getMinProb</a>(Tail(), env, m, pieceValue, <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(cur,r.second));
+<a name="l00088"></a>00088     <span class="comment">// fall thru</span>
+<a name="l00089"></a>00089   }
+<a name="l00090"></a>00090   <span class="keywordflow">return</span> <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">getMinProb</a>(Tail(), env, m, pieceValue, cur);
+<a name="l00091"></a>00091 }
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093 <span class="keyword">template</span> &lt;<span class="keyword">class</span> SubCategories&gt;
+<a name="l00094"></a>00094 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Head&gt;
+<a name="l00095"></a>00095 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">osl::category::Classify&lt;SubCategories&gt;::</a>
+<a name="l00096"></a><a class="code" href="structosl_1_1category_1_1Classify.html#72fc311a0649a5e000a0f394d004a2c4">00096</a> <a class="code" href="structosl_1_1category_1_1Classify.html#b34c39578785f79861b16ca2bbfdbdd9" title="全てのカテゴリの中の最小値を返す">getMinProb</a>(<a class="code" href="structosl_1_1category_1_1CategoryList.html" title="基本は Loki の Typelist だが， 探索(MTDF, AlphaBeta)のMoveGenerator 用の チェックをしたいので具体Ū､...">CategoryList&lt;Head,NullCategory&gt;</a>, 
+<a name="l00097"></a>00097            <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m, <span class="keywordtype">int</span> pieceValue, <span class="keywordtype">int</span> cur)
+<a name="l00098"></a>00098 {
+<a name="l00099"></a>00099   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1category_1_1MinProb.html" title="Category の最小(もっとも指されやすい)確率を調べる">MinProb&lt;Head&gt;::minProb</a>() &lt; cur)
+<a name="l00100"></a>00100   {
+<a name="l00101"></a>00101     <span class="keyword">const</span> std::pair&lt;bool,int&gt; r = <a class="code" href="structosl_1_1category_1_1CategoryUtil.html">CategoryUtil&lt;Head&gt;::getProbIf</a>(env,m,pieceValue);
+<a name="l00102"></a>00102     <span class="keywordflow">if</span> (r.first)
+<a name="l00103"></a>00103       <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(cur,r.second);
+<a name="l00104"></a>00104   }
+<a name="l00105"></a>00105   <span class="keywordflow">return</span> cur;
+<a name="l00106"></a>00106 }
+<a name="l00107"></a>00107 
+<a name="l00108"></a>00108 <span class="preprocessor">#endif </span><span class="comment">/* OSL_CATEGORY_CLASSIFY_TCC */</span>
+<a name="l00109"></a>00109 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00110"></a>00110 <span class="comment">// ;;; mode:c++</span>
+<a name="l00111"></a>00111 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00112"></a>00112 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

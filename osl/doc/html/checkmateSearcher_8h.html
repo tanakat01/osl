@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkmateSearcher.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>checkmateSearcher.h</h1><code>#include &quot;<a class="el" href="proofDisproof_8h-source.html">osl/checkmate/proofDisproof.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashTable_8h-source.html">osl/checkmate/checkHashTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashRecord_8h-source.html">osl/checkmate/checkHashRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="fixedDepthSearcher_8h-source.html">osl/checkmate/fixedDepthSearcher.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hashKey_8h-source.html">osl/hash/hashKey.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pathEncoding_8h-source.html">osl/pathEncoding.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="move_8h-source.html">osl/move.h</a>&quot;</code><br>
+<code>#include &lt;cstddef&gt;</code><br>
+
+<p>
+<div class="dynheader">
+checkmateSearcher.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="checkmateSearcher_8h__incl.gif" border="0" usemap="#checkmateSearcher.h_map" alt=""></center>
+<map name="checkmateSearcher.h_map">
+<area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="333,471,549,497"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1115,548,1205,575"><area shape="rect" href="checkHashTable_8h.html" title="osl/checkmate/checkHashTable.h" alt="" coords="2019,84,2251,111"><area shape="rect" href="pathEncoding_8h.html" title="osl/pathEncoding.h" alt="" coords="843,471,984,497"><area shape="rect" href="checkHashRecord_8h.html" title="osl/checkmate/checkHashRecord.h" alt="" coords="976,84,1219,111"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1869,316,2061,343"><area shape="rect" href="fixedDepthSearcher_8h.html" title="osl/checkmate/fixedDepthSearcher.h" alt="" coords="1301,239,1557,265"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="2553,316,2695,343"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1839,703,1932,729"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2613,625,2704,652"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2256,625,2360,652"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="3496,703,3589,729"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="2253,703,2363,729"><area shape="rect" href="dominanceTable_8h.html" title="osl/checkmate/dominanceTable.h" alt="" coords="2019,161,2251,188"><area shape="rect" href="twinTable_8h.html" title="osl/checkmate/twinTable.h" alt="" coords="1840,239,2027,265"><area shape="rect" href="visitedCounter_8h.html" title="osl/checkmate/visitedCounter.h" alt="" coords="2101,239,2323,265"><area shape="rect" href="twinEntry_8h.html" title="osl/checkmate/twinEntry.h" alt="" coords="848,316,1035,343"><area shape="rect" href="checkMove_8h.html" title="osl/checkmate/checkMove.h" alt="" coords="784,393,984,420"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1952,625,2080,652"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="725,625,869,652"><area shape="rect" href="checkMoveList_8h.html" title="osl/checkmate/checkMoveList.h" alt="" coords="376,316,600,343"><area shape="rect" href="checkAssert_8h.html" title="osl/checkmate/checkAssert.h" alt="" coords="144,316,352,343"><area shape="rect" href="twinList_8h.html" title="osl/checkmate/twinList.h" alt="" coords="636,239,812,265"><area shape="rect" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="1405,161,1608,188"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1109,471,1237,497"><area shape="rect" href="disproofPieces_8h.html" title="osl/checkmate/disproofPieces.h" alt="" coords="1160,161,1381,188"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="488,393,600,420"><area shape="rect" href="slist_8h.html" title="osl/stl/slist.h" alt="" coords="675,316,773,343"><area shape="rect" href="proofPiecesUtil_8h.html" title="osl/checkmate/proofPiecesUtil.h" alt="" coords="1160,393,1384,420"><area shape="rect" href="unblockableCheck_8h.html" title="osl/effect_util/unblockableCheck.h" alt="" coords="1581,239,1816,265"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1957,471,2125,497"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1280,625,1389,652"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1568,548,1691,575"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="2205,548,2328,575"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="3232,548,3320,575"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1381,548,1493,575"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1715,548,1979,575"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="2403,548,2701,575"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1869,393,2061,420"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="2881,471,3084,497"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="2877,548,3056,575"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="2384,625,2589,652"><area shape="rect" href="boardKey_8h.html" title="osl/hash/boardKey.h" alt="" coords="2569,393,2716,420"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="checkmateSearcher_8h__dep__incl.gif" border="0" usemap="#checkmateSearcher.hdep_map" alt=""></center>
+<map name="checkmateSearcher.hdep_map">
+<area shape="rect" href="checkmateSearcher_8tcc.html" title="checkmateSearcher.tcc" alt="" coords="223,84,393,111"><area shape="rect" href="checkmateSearcher_8cc.html" title="checkmateSearcher.cc" alt="" coords="101,161,269,188"><area shape="rect" href="dualCheckmateSearcher_8h.html" title="dualCheckmateSearcher.h" alt="" coords="940,84,1129,111"><area shape="rect" href="searchPlayer_8cc.html" title="searchPlayer.cc" alt="" coords="2367,239,2487,265"><area shape="rect" href="checkstat_8cc.html" title="checkstat.cc" alt="" coords="5,239,107,265"><area shape="rect" href="brinkmateState_8h.html" title="brinkmateState.h" alt="" coords="619,161,752,188"><area shape="rect" href="dualCheckmateSearcher_8tcc.html" title="dualCheckmateSearcher.tcc" alt="" coords="395,161,595,188"><area shape="rect" href="dualCheckmateSearcher_8cc.html" title="dualCheckmateSearcher.cc" alt="" coords="405,239,600,265"><area shape="rect" href="searchPlayer_8tcc.html" title="searchPlayer.tcc" alt="" coords="1396,161,1521,188"><area shape="rect" href="alphaBeta2_8h.html" title="alphaBeta2.h" alt="" coords="624,239,731,265"><area shape="rect" href="mtdf_8h.html" title="mtdf.h" alt="" coords="1520,393,1581,420"><area shape="rect" href="searchState_8h.html" title="searchState.h" alt="" coords="1945,161,2057,188"><area shape="rect" href="quiescenceSearch_8cc.html" title="quiescenceSearch.cc" alt="" coords="2091,393,2245,420"><area shape="rect" href="range-vs-nodes_8cc.html" title="mtdf から QuiescenceSearch を呼ぶ時に良いrangeを求める." alt="" coords="2579,316,2717,343"><area shape="rect" href="searchState2_8h.html" title="searchState2.h" alt="" coords="877,161,997,188"><area shape="rect" href="quiescenceSearch2_8cc.html" title="quiescenceSearch2.cc" alt="" coords="940,393,1103,420"><area shape="rect" href="facade_8cc.html" title="facade.cc" alt="" coords="2132,161,2215,188"><area shape="rect" href="checkmateSearcherHolder_8cc.html" title="checkmateSearcherHolder.cc" alt="" coords="2239,161,2447,188"><area shape="rect" href="searcher_8h.html" title="searcher.h" alt="" coords="131,239,219,265"><area shape="rect" href="brinkmateState_8cc.html" title="brinkmateState.cc" alt="" coords="243,239,381,265"><area shape="rect" href="searcher_8cc.html" title="searcher.cc" alt="" coords="128,316,221,343"><area shape="rect" href="alphaBetaPlayer_8cc.html" title="alphaBetaPlayer.cc" alt="" coords="493,316,635,343"><area shape="rect" href="mtdfPlayer_8cc.html" title="mtdfPlayer.cc" alt="" coords="1399,471,1505,497"><area shape="rect" href="mtdfPerf_8cc.html" title="mtdfPerf.cc" alt="" coords="1496,239,1589,265"><area shape="rect" href="alphaBeta2_8cc.html" title="alphaBeta2.cc" alt="" coords="659,316,771,343"><area shape="rect" href="mtdf_8tcc.html" title="mtdf.tcc" alt="" coords="1580,471,1652,497"><area shape="rect" href="mtdf_8cc.html" title="mtdf.cc" alt="" coords="1583,548,1649,575"><area shape="rect" href="quiescenceSearch_8h.html" title="quiescenceSearch.h" alt="" coords="1945,239,2095,265"><area shape="rect" href="searchFramework_8h.html" title="searchFramework.h" alt="" coords="1719,239,1863,265"><area shape="rect" href="searchState_8cc.html" title="searchState.cc" alt="" coords="2119,239,2236,265"><area shape="rect" href="quiescenceSearch_8tcc.html" title="quiescenceSearch.tcc" alt="" coords="2027,316,2187,343"><area shape="rect" href="opening-validator_8cc.html" title="opening&#45;validator.cc" alt="" coords="2269,393,2419,420"><area shape="rect" href="searchFramework_8tcc.html" title="searchFramework.tcc" alt="" coords="1605,393,1760,420"><area shape="rect" href="quiescenceLog_8cc.html" title="quiescenceLog.cc" alt="" coords="2261,316,2395,343"><area shape="rect" href="quiescencestat_8cc.html" title="quiescencestat.cc" alt="" coords="2419,316,2555,343"><area shape="rect" href="nullWindowSearch_8tcc.html" title="nullWindowSearch.tcc" alt="" coords="1777,471,1935,497"><area shape="rect" href="nullWindowSearch_8cc.html" title="nullWindowSearch.cc" alt="" coords="1780,548,1932,575"><area shape="rect" href="nullWindowSearch_8h.html" title="nullWindowSearch.h" alt="" coords="1755,316,1901,343"><area shape="rect" href="nullWindowSearchPolicy_8h.html" title="nullWindowSearchPolicy.h" alt="" coords="1835,393,2016,420"><area shape="rect" href="moveGenerator_8h.html" title="moveGenerator.h" alt="" coords="805,239,939,265"><area shape="rect" href="moveGenerator_8cc.html" title="moveGenerator.cc" alt="" coords="795,316,933,343"><area shape="rect" href="quiescenceSearch2_8h.html" title="quiescenceSearch2.h" alt="" coords="1064,239,1221,265"><area shape="rect" href="quiescence2stat_8cc.html" title="quiescence2stat.cc" alt="" coords="1301,316,1445,343"><area shape="rect" href="searchState2_8cc.html" title="searchState2.cc" alt="" coords="1296,239,1421,265"><area shape="rect" href="quiescenceSearch2_8tcc.html" title="quiescenceSearch2.tcc" alt="" coords="1059,316,1227,343"><area shape="rect" href="openingStatistics_8cc.html" title="openingStatistics.cc" alt="" coords="1157,393,1307,420"></map>
+</div>
+
+<p>
+<a href="checkmateSearcher_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">dfpn^+ extension.  <a href="classosl_1_1checkmate_1_1CheckmateSearcher.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkmateSearcher_8h.html#326405d744d2eb9a387724f2746bbfc3">CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT</a>&nbsp;&nbsp;&nbsp;5000000</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="326405d744d2eb9a387724f2746bbfc3"></a><!-- doxytag: member="checkmateSearcher.h::CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT" ref="326405d744d2eb9a387724f2746bbfc3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT&nbsp;&nbsp;&nbsp;5000000          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00014">14</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

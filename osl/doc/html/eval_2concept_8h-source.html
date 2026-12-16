@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>concept.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>concept.h</h1><a href="eval_2concept_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef EVAL_CONCEPT_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define EVAL_CONCEPT_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;boost/concept_check.hpp&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="keyword">namespace </span>osl
+<a name="l00008"></a>00008 {
+<a name="l00009"></a><a class="code" href="namespaceosl_1_1eval.html">00009</a>   <span class="keyword">namespace </span>eval
+<a name="l00010"></a>00010   {
+<a name="l00014"></a><a class="code" href="classosl_1_1eval_1_1EvaluationFunction.html">00014</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1EvaluationFunction.html" title="評価関数のinterface (人間用)">EvaluationFunction</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a>00016     <span class="keyword">public</span>:
+<a name="l00017"></a>00017       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1EvaluationFunction.html#a9bcda7d90335c03409fba861c3f3c67">getVal</a>() <span class="keyword">const</span>;
+<a name="l00018"></a>00018     };
+<a name="l00019"></a>00019 
+<a name="l00024"></a>00024     <span class="keyword">template</span> &lt;<span class="keyword">class</span> T&gt;
+<a name="l00025"></a><a class="code" href="structosl_1_1eval_1_1Concept.html">00025</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1eval_1_1Concept.html" title="EvaluationFunction の制約.">Concept</a>
+<a name="l00026"></a>00026     {
+<a name="l00031"></a><a class="code" href="structosl_1_1eval_1_1Concept.html#aa87d6a99aa90331fe2c8badf40dd5f2">00031</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1Concept.html#aa87d6a99aa90331fe2c8badf40dd5f2" title="制約.">constraints</a>() 
+<a name="l00032"></a>00032       {
+<a name="l00033"></a>00033         <span class="keyword">const</span> <span class="keywordtype">int</span> value  = <a class="code" href="structosl_1_1eval_1_1Concept.html#2bd8e677bc475428a8d3d2852792a038">eval</a>.value();
+<a name="l00034"></a>00034         boost::ignore_unused_variable_warning(value);
+<a name="l00035"></a>00035         <span class="keyword">const</span> <span class="keywordtype">int</span> infty = T::infty();
+<a name="l00036"></a>00036         boost::ignore_unused_variable_warning(infty);
+<a name="l00037"></a>00037         <span class="keyword">const</span> <span class="keywordtype">int</span> capture_val = T::captureValue(<a class="code" href="structosl_1_1eval_1_1Concept.html#fe75412e62a2b7b9ff16f69fc6f37bda">ptypeo</a>);
+<a name="l00038"></a>00038         boost::ignore_unused_variable_warning(capture_val);
+<a name="l00039"></a>00039       }
+<a name="l00040"></a><a class="code" href="structosl_1_1eval_1_1Concept.html#2bd8e677bc475428a8d3d2852792a038">00040</a>       T <a class="code" href="structosl_1_1eval_1_1Concept.html#2bd8e677bc475428a8d3d2852792a038">eval</a>;
+<a name="l00041"></a><a class="code" href="structosl_1_1eval_1_1Concept.html#fe75412e62a2b7b9ff16f69fc6f37bda">00041</a>       <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="structosl_1_1eval_1_1Concept.html#fe75412e62a2b7b9ff16f69fc6f37bda">ptypeo</a>;
+<a name="l00042"></a>00042     };
+<a name="l00043"></a>00043   } <span class="comment">// namespace move_action</span>
+<a name="l00044"></a>00044 } <span class="comment">// namespace osl</span>
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047 <span class="preprocessor">#endif </span><span class="comment">/* EVAL_CONCEPT_H */</span>
+<a name="l00048"></a>00048 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00049"></a>00049 <span class="comment">// ;;; mode:c++</span>
+<a name="l00050"></a>00050 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00051"></a>00051 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

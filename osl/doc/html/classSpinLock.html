@@ -1,0 +1,284 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス SpinLock</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス SpinLock</h1><!-- doxytag: class="SpinLock" --><code>#include &lt;<a class="el" href="spinlock_8h-source.html">spinlock.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classSpinLock-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#1988b637df42eac83a7d0db27f7bc0cb">StaticInitializer</a> { <a class="el" href="classSpinLock.html#1988b637df42eac83a7d0db27f7bc0cb4fc75e8021ef11018a5d1e2820b7b2a0">LINKER_INITIALIZED</a>
+ }</td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#7dc17bb50466088acb8ea4a45d43b183">SpinLock</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#daaccea8cad0dcd73815b0c2cb9a75ab">SpinLock</a> (<a class="el" href="classSpinLock.html#1988b637df42eac83a7d0db27f7bc0cb">StaticInitializer</a> x)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#bb10f50b73ba8c3ef0390bc3f87dea4e">Lock</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#d5aaeb6b4be4c26a60ff923a6fff0027">Unlock</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#7e33340fba4aa5bfcc609aa8e9ba0bb2">IsHeld</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#429a1030ca5f175dec887179ee8519b9">SlowLock</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#ccb0dbdd40576998da98eead3aecddd2">DISALLOW_EVIL_CONSTRUCTORS</a> (<a class="el" href="classSpinLock.html">SpinLock</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSpinLock.html#d44de7d0ba433b303a0d6ed0990c0c84">lockword_</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00050">50</a> 行で定義されています。</p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="1988b637df42eac83a7d0db27f7bc0cb"></a><!-- doxytag: member="SpinLock::StaticInitializer" ref="1988b637df42eac83a7d0db27f7bc0cb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="classSpinLock.html#1988b637df42eac83a7d0db27f7bc0cb">SpinLock::StaticInitializer</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="1988b637df42eac83a7d0db27f7bc0cb4fc75e8021ef11018a5d1e2820b7b2a0"></a><!-- doxytag: member="LINKER_INITIALIZED" ref="1988b637df42eac83a7d0db27f7bc0cb4fc75e8021ef11018a5d1e2820b7b2a0" args="" -->LINKER_INITIALIZED</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00063">63</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="7dc17bb50466088acb8ea4a45d43b183"></a><!-- doxytag: member="SpinLock::SpinLock" ref="7dc17bb50466088acb8ea4a45d43b183" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpinLock::SpinLock           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00052">52</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="daaccea8cad0dcd73815b0c2cb9a75ab"></a><!-- doxytag: member="SpinLock::SpinLock" ref="daaccea8cad0dcd73815b0c2cb9a75ab" args="(StaticInitializer x)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpinLock::SpinLock           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSpinLock.html#1988b637df42eac83a7d0db27f7bc0cb">StaticInitializer</a>&nbsp;</td>
+          <td class="paramname"> <em>x</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="bb10f50b73ba8c3ef0390bc3f87dea4e"></a><!-- doxytag: member="SpinLock::Lock" ref="bb10f50b73ba8c3ef0390bc3f87dea4e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SpinLock::Lock           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00068">68</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00093">Acquire_CompareAndSwap()</a>, <a class="el" href="spinlock_8h-source.html#l00088">lockword_</a>, と <a class="el" href="spinlock_8cc-source.html#l00093">SlowLock()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01514">TCMalloc_Central_FreeList::Populate()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01318">TCMalloc_Central_FreeList::ReleaseToSpans()</a>, と <a class="el" href="spinlock_8h-source.html#l00101">SpinLockHolder::SpinLockHolder()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d5aaeb6b4be4c26a60ff923a6fff0027"></a><!-- doxytag: member="SpinLock::Unlock" ref="d5aaeb6b4be4c26a60ff923a6fff0027" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SpinLock::Unlock           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="spinlock_8h-source.html#l00088">lockword_</a>, と <a class="el" href="atomicops-internals-macosx_8h-source.html#l00121">Release_Store()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01514">TCMalloc_Central_FreeList::Populate()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01318">TCMalloc_Central_FreeList::ReleaseToSpans()</a>, と <a class="el" href="spinlock_8h-source.html#l00102">SpinLockHolder::~SpinLockHolder()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7e33340fba4aa5bfcc609aa8e9ba0bb2"></a><!-- doxytag: member="SpinLock::IsHeld" ref="7e33340fba4aa5bfcc609aa8e9ba0bb2" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SpinLock::IsHeld           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="spinlock_8h-source.html#l00088">lockword_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="429a1030ca5f175dec887179ee8519b9"></a><!-- doxytag: member="SpinLock::SlowLock" ref="429a1030ca5f175dec887179ee8519b9" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SpinLock::SlowLock           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8cc-source.html">spinlock.cc</a> の <a class="el" href="spinlock_8cc-source.html#l00093">93</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00093">Acquire_CompareAndSwap()</a>, <a class="el" href="spinlock_8cc-source.html#l00045">adaptive_spin_count</a>, と <a class="el" href="spinlock_8h-source.html#l00088">lockword_</a>.</p>
+
+<p>参照元 <a class="el" href="spinlock_8h-source.html#l00068">Lock()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ccb0dbdd40576998da98eead3aecddd2"></a><!-- doxytag: member="SpinLock::DISALLOW_EVIL_CONSTRUCTORS" ref="ccb0dbdd40576998da98eead3aecddd2" args="(SpinLock)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpinLock::DISALLOW_EVIL_CONSTRUCTORS           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSpinLock.html">SpinLock</a>&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="d44de7d0ba433b303a0d6ed0990c0c84"></a><!-- doxytag: member="SpinLock::lockword_" ref="d44de7d0ba433b303a0d6ed0990c0c84" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> <a class="el" href="classSpinLock.html#d44de7d0ba433b303a0d6ed0990c0c84">SpinLock::lockword_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="spinlock_8h-source.html">spinlock.h</a> の <a class="el" href="spinlock_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="spinlock_8h-source.html#l00082">IsHeld()</a>, <a class="el" href="spinlock_8h-source.html#l00068">Lock()</a>, <a class="el" href="spinlock_8cc-source.html#l00093">SlowLock()</a>, と <a class="el" href="spinlock_8h-source.html#l00074">Unlock()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="spinlock_8h-source.html">spinlock.h</a><li><a class="el" href="spinlock_8cc-source.html">spinlock.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

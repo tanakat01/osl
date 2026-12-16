@@ -1,0 +1,270 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="namespaceosl_1_1search_1_1null__window.html">null_window</a>::<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">DoUndoNullWindow</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;</h1><!-- doxytag: class="osl::search::null_window::DoUndoNullWindow" -->searchWithMove から呼ばれる  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1null__window_1_1DoUndoNullWindow_3_01NullWindowSearch_00_01P_00_01best__move__extension_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1null__window_1_1DoUndoNullWindow_3_01NullWindowSearch_00_01P_00_01best__move__extension_01_4__coll__map">
+<area shape="rect" href="structosl_1_1search_1_1SearchMove.html" title="osl::search::SearchMove" alt="" coords="913,481,1089,508"><area shape="rect" href="structosl_1_1search_1_1SimpleHashRecordBase.html" title="SimpleHashRecord のデータのうちlock, public なデータ以外" alt="" coords="1293,379,1544,405"><area shape="rect" href="classosl_1_1MoveLogProb.html" title="osl::MoveLogProb" alt="" coords="503,507,636,533"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="104,571,184,597"><area shape="rect" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外" alt="" coords="877,688,1125,715"><area shape="rect" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手" alt="" coords="463,632,676,659"><area shape="rect" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ" alt="" coords="1952,399,2171,425"><area shape="rect" href="classosl_1_1search_1_1RecordStack.html" title="SimpleHashRecord** のstack." alt="" coords="2805,388,2981,415"><area shape="rect" href="classosl_1_1search_1_1SearchMoveSet.html" title="osl::search::SearchMoveSet" alt="" coords="901,373,1101,400"><area shape="rect" href="classosl_1_1container_1_1LinearMoveMap.html" title="Move と T のmap をvectorに詰めたもの．" alt="" coords="369,373,769,400"><area shape="rect" href="structosl_1_1category_1_1CategoryFlags.html" title="osl::category::CategoryFlags" alt="" coords="901,323,1101,349"><area shape="rect" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ" alt="" coords="1311,551,1527,577"><area shape="rect" href="structosl_1_1container_1_1Position8.html" title="osl::container::Position8" alt="" coords="483,733,656,760"><area shape="rect" href="structosl_1_1search_1_1QuiescenceFlags.html" title="osl::search::QuiescenceFlags" alt="" coords="467,784,672,811"><area shape="rect" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す." alt="" coords="477,683,661,709"><area shape="rect" href="structosl_1_1checkmate_1_1AttackOracleAges.html" title="osl::checkmate::AttackOracleAges" alt="" coords="881,551,1121,577"><area shape="rect" href="classosl_1_1search_1_1DualThreatmateState.html" title="osl::search::DualThreatmateState" alt="" coords="883,637,1120,664"><area shape="rect" href="classosl_1_1search_1_1NullWindowSearch.html" title="null window search." alt="" coords="4620,391,5185,417"><area shape="rect" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組." alt="" coords="3855,129,4495,156"><area shape="rect" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド." alt="" coords="1852,61,2271,88"><area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="1341,56,1496,83"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="1721,181,2401,208"><area shape="rect" href="classosl_1_1search_1_1SearchState.html" title="SearchFramework のうち，template parameter を含まない部分." alt="" coords="3600,219,3779,245"><area shape="rect" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分" alt="" coords="3341,337,3549,364"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="osl::effect::NumSimpleEffect\&lt; PawnMaskState \&gt;" alt="" coords="2728,337,3059,364"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きonBoardMask (PieceMask) 盤上にある駒..." alt="" coords="1928,232,2195,259"><area shape="rect" href="structState.html" title="State" alt="" coords="1391,232,1447,259"><area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="2629,184,3157,211"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="2827,439,2960,465"><area shape="rect" href="classosl_1_1search_1_1Worker.html" title="osl::search::Worker" alt="" coords="2823,496,2964,523"><area shape="rect" href="classosl_1_1search_1_1Job.html" title="osl::search::Job" alt="" coords="2003,449,2120,476"><area shape="rect" href="classosl_1_1search_1_1ParallelSearch.html" title="osl::search::ParallelSearch" alt="" coords="1968,551,2155,577"><area shape="rect" href="classosl_1_1RepetitionCounter.html" title="千日手の検出." alt="" coords="2813,577,2973,604"><area shape="rect" href="classosl_1_1search_1_1KillerMoveTable.html" title="単純なkiller move" alt="" coords="2796,236,2991,263"><area shape="rect" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack." alt="" coords="2801,287,2985,313"><area shape="rect" href="classosl_1_1search_1_1PassCounter.html" title="osl::search::PassCounter" alt="" coords="2427,124,2605,151"><area shape="rect" href="structosl_1_1search_1_1NullWindow.html" title="osl::search::NullWindow" alt="" coords="4091,391,4259,417"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#18a465a55ee74558469f487505b82e14">DoUndoNullWindow</a> (<a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a> *s, const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;md, int m)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#44b598b9ab05339679e3ffa17cb39f6a">setResultAddress</a> (int *<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#e0df4f4fb36c780d3121ada8ea90059e">result</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#c8da00da394b5f4ed3d32175cdc0d626">operator()</a> (<a class="el" href="classosl_1_1Position.html">Position</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#4a6e96355ab109c028e514a739629422">searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#f2ffcc36ee5ce8cb3184ff8ac647720e">moved</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#6f27c3dfdfe937c708417fe25a5779cc">max_value</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#e0df4f4fb36c780d3121ada8ea90059e">result</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt;<br>
+ struct osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;</h3>
+
+searchWithMove から呼ばれる 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P</em>&nbsp;</td><td>move を指す手番 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00082">82</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="18a465a55ee74558469f487505b82e14"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::DoUndoNullWindow" ref="18a465a55ee74558469f487505b82e14" args="(NullWindowSearch *s, const SearchMove &amp;md, int m)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">DoUndoNullWindow</a>           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a> *&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>md</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>m</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, と <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="44b598b9ab05339679e3ffa17cb39f6a"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::setResultAddress" ref="44b598b9ab05339679e3ffa17cb39f6a" args="(int *result)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::setResultAddress           </td>
+          <td>(</td>
+          <td class="paramtype">int *&nbsp;</td>
+          <td class="paramname"> <em>result</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00093">93</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c8da00da394b5f4ed3d32175cdc0d626"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::operator()" ref="c8da00da394b5f4ed3d32175cdc0d626" args="(Position)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::operator()           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8h-source.html#l00377">osl::search::SearchState::curLimit()</a>, <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00086">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::max_value</a>, <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00085">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::moved</a>, <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00087">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::result</a>, と <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00084">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::searcher</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="4a6e96355ab109c028e514a739629422"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::searcher" ref="4a6e96355ab109c028e514a739629422" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>* <a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#4a6e96355ab109c028e514a739629422">searcher</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00097">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::operator()()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f2ffcc36ee5ce8cb3184ff8ac647720e"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::moved" ref="f2ffcc36ee5ce8cb3184ff8ac647720e" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; <a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#f2ffcc36ee5ce8cb3184ff8ac647720e">moved</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00097">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::operator()()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f27c3dfdfe937c708417fe25a5779cc"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::max_value" ref="6f27c3dfdfe937c708417fe25a5779cc" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#6f27c3dfdfe937c708417fe25a5779cc">max_value</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00086">86</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00097">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::operator()()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e0df4f4fb36c780d3121ada8ea90059e"></a><!-- doxytag: member="osl::search::null_window::DoUndoNullWindow::result" ref="e0df4f4fb36c780d3121ada8ea90059e" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NullWindowSearch, Player P, bool best_move_extension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int* <a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html">osl::search::null_window::DoUndoNullWindow</a>&lt; <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>, P, best_move_extension &gt;::<a class="el" href="structosl_1_1search_1_1null__window_1_1DoUndoNullWindow.html#e0df4f4fb36c780d3121ada8ea90059e">result</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a> の <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00087">87</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nullWindowSearchPolicy_8h-source.html#l00097">osl::search::null_window::DoUndoNullWindow&lt; NullWindowSearch, P, best_move_extension &gt;::operator()()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="nullWindowSearchPolicy_8h-source.html">nullWindowSearchPolicy.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:19 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>generatorPerf.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>generatorPerf.cc</h1><code>#include &quot;<a class="el" href="csaString_8h-source.html">osl/record/csaString.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hashEffectState_8h-source.html">osl/state/hashEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveLogProbSet_8h-source.html">osl/container/moveLogProbSet.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMove_8h-source.html">osl/apply_move/applyMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="standardMoveGenerator_8h-source.html">osl/category/standardMoveGenerator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="categoryListUtil_8h-source.html">osl/category/categoryListUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="perfmon_8h-source.html">osl/misc/perfmon.h</a>&quot;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+
+<p>
+<div class="dynheader">
+generatorPerf.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="generatorPerf_8cc__incl.gif" border="0" usemap="#generatorPerf.cc_map" alt=""></center>
+<map name="generatorPerf.cc_map">
+<area shape="rect" href="csaString_8h.html" title="osl/record/csaString.h" alt="" coords="4167,161,4327,188"><area shape="rect" href="hashEffectState_8h.html" title="osl/state/hashEffectState.h" alt="" coords="1731,239,1925,265"><area shape="rect" href="moveLogProbSet_8h.html" title="osl/container/moveLogProbSet.h" alt="" coords="3996,239,4225,265"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="2229,316,2432,343"><area shape="rect" href="standardMoveGenerator_8h.html" title="osl/category/standardMoveGenerator.h" alt="" coords="2021,84,2291,111"><area shape="rect" href="categoryListUtil_8h.html" title="osl/category/categoryListUtil.h" alt="" coords="3879,161,4092,188"><area shape="rect" href="perfmon_8h.html" title="osl/misc/perfmon.h" alt="" coords="4401,84,4545,111"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="2851,316,3019,343"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2836,393,2924,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2980,393,3071,420"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="2492,393,2756,420"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2828,471,2932,497"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="2635,316,2827,343"><area shape="rect" href="hashState_8h.html" title="osl/hash/hashState.h" alt="" coords="2456,316,2611,343"><area shape="rect" href="linearMoveMap_8h.html" title="osl/container/linearMoveMap.h" alt="" coords="3093,316,3309,343"><area shape="rect" href="moveLogProb_8h.html" title="osl/moveLogProb.h" alt="" coords="3435,316,3579,343"><area shape="rect" href="categoryList_8h.html" title="osl/category/categoryList.h" alt="" coords="3545,239,3737,265"><area shape="rect" href="takeBack_8h.html" title="osl/category/takeBack.h" alt="" coords="1180,161,1353,188"><area shape="rect" href="check_8h.html" title="osl/category/check.h" alt="" coords="3084,161,3236,188"><area shape="rect" href="kingEscape_8h.html" title="osl/category/kingEscape.h" alt="" coords="1377,161,1564,188"><area shape="rect" href="category_2capture_8h.html" title="osl/category/capture.h" alt="" coords="1588,161,1751,188"><area shape="rect" href="addEffect_8h.html" title="osl/category/addEffect.h" alt="" coords="3260,161,3436,188"><area shape="rect" href="category_2promote_8h.html" title="osl/category/promote.h" alt="" coords="1775,161,1945,188"><area shape="rect" href="category_2escape_8h.html" title="osl/category/escape.h" alt="" coords="2900,161,3060,188"><area shape="rect" href="defense_8h.html" title="osl/category/defense.h" alt="" coords="1969,161,2135,188"><area shape="rect" href="ptypePosition_8h.html" title="osl/category/ptypePosition.h" alt="" coords="2159,161,2359,188"><area shape="rect" href="pawn_8h.html" title="osl/category/pawn.h" alt="" coords="2383,161,2529,188"><area shape="rect" href="lance_8h.html" title="osl/category/lance.h" alt="" coords="2553,161,2703,188"><area shape="rect" href="silver_8h.html" title="osl/category/silver.h" alt="" coords="36,161,183,188"><area shape="rect" href="mate_8h.html" title="寄せ関係のカテゴリ" alt="" coords="2727,161,2876,188"><area shape="rect" href="bigramPosition_8h.html" title="osl/category/bigramPosition.h" alt="" coords="3460,161,3671,188"><area shape="rect" href="classify_8h.html" title="osl/category/classify.h" alt="" coords="3695,161,3855,188"><area shape="rect" href="pass_8h.html" title="osl/category/pass.h" alt="" coords="207,161,351,188"><area shape="rect" href="gold_8h.html" title="osl/category/gold.h" alt="" coords="375,161,516,188"><area shape="rect" href="majorPiece_8h.html" title="osl/category/majorPiece.h" alt="" coords="540,161,727,188"><area shape="rect" href="knight_8h.html" title="osl/category/knight.h" alt="" coords="751,161,905,188"><area shape="rect" href="breakThreatmate_8h.html" title="osl/category/breakThreatmate.h" alt="" coords="929,161,1156,188"><area shape="rect" href="categoryConcept_8h.html" title="osl/category/categoryConcept.h" alt="" coords="3828,316,4052,343"><area shape="rect" href="categoryEnv_8h.html" title="osl/category/categoryEnv.h" alt="" coords="1949,239,2141,265"><area shape="rect" href="categoryTraits_8h.html" title="osl/category/categoryTraits.h" alt="" coords="2165,239,2368,265"><area shape="rect" href="effectUtil_8h.html" title="osl/effect_util/effectUtil.h" alt="" coords="3071,239,3249,265"><area shape="rect" href="moveLogProbVector_8h.html" title="osl/container/moveLogProbVector.h" alt="" coords="3273,239,3521,265"><area shape="rect" href="categoryFlags_8h.html" title="osl/category/categoryFlags.h" alt="" coords="3820,393,4023,420"></map>
+</div>
+
+<p>
+<a href="generatorPerf_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structDoUndoHelper.html">DoUndoHelper&lt; State, P, isAttack, withEffect &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, typename State&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="generatorPerf_8cc.html#80fea78d6b0a3478abde514cb65099a2">nextMoves</a> (<a class="el" href="structState.html">State</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, int level)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorPerf_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorPerf_8cc.html#acaef98ccce748a5e200040cfcaa7c42">moveCount</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorPerf_8cc.html#8811afa719f86cb7ddde8770eb580fdc">maxLevel</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> = 800</td></tr>
+
+</table>
+<hr><h2>関数</h2>
+<a class="anchor" name="3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="generatorPerf.cc::main" ref="3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorPerf_8cc-source.html">generatorPerf.cc</a> の <a class="el" href="generatorPerf_8cc-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="checkMovePerf_8cc-source.html#l00040">maxLevel</a>, <a class="el" href="checkMovePerf_8cc-source.html#l00039">moveCount</a>, <a class="el" href="ptype_8h-source.html#l00022">osl::PROOK</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="moveStack_8h-source.html#l00024">osl::container::MoveStack::push()</a>, <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>, と <a class="el" href="perfmon_8h-source.html#l00045">osl::misc::PerfMon::stop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="80fea78d6b0a3478abde514cb65099a2"></a><!-- doxytag: member="generatorPerf.cc::nextMoves" ref="80fea78d6b0a3478abde514cb65099a2" args="(State &amp;state, int level)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, typename State&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void nextMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>level</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorPerf_8cc-source.html">generatorPerf.cc</a> の <a class="el" href="generatorPerf_8cc-source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="checkMovePerf_8cc-source.html#l00040">maxLevel</a>, <a class="el" href="checkMovePerf_8cc-source.html#l00039">moveCount</a>, と <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="a55148470fa19ac305f6dd237de51b25"></a><!-- doxytag: member="generatorPerf.cc::history" ref="a55148470fa19ac305f6dd237de51b25" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> <a class="el" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorPerf_8cc-source.html">generatorPerf.cc</a> の <a class="el" href="generatorPerf_8cc-source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8tcc-source.html#l00078">osl::game_playing::SearchPlayer::search()</a>, <a class="el" href="category__perf_8cc-source.html#l00169">test_file()</a>, と <a class="el" href="generate_8cc-source.html#l00069">testFile()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="093d9695bc7f56e2e457d8ccf15652c1"></a><!-- doxytag: member="generatorPerf.cc::limit" ref="093d9695bc7f56e2e457d8ccf15652c1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> = 800          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorPerf_8cc-source.html">generatorPerf.cc</a> の <a class="el" href="generatorPerf_8cc-source.html#l00021">21</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8811afa719f86cb7ddde8770eb580fdc"></a><!-- doxytag: member="generatorPerf.cc::maxLevel" ref="8811afa719f86cb7ddde8770eb580fdc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="simpleMovePerf_8cc.html#8811afa719f86cb7ddde8770eb580fdc">maxLevel</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorPerf_8cc-source.html">generatorPerf.cc</a> の <a class="el" href="generatorPerf_8cc-source.html#l00018">18</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="acaef98ccce748a5e200040cfcaa7c42"></a><!-- doxytag: member="generatorPerf.cc::moveCount" ref="acaef98ccce748a5e200040cfcaa7c42" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="simpleMovePerf_8cc.html#acaef98ccce748a5e200040cfcaa7c42">moveCount</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorPerf_8cc-source.html">generatorPerf.cc</a> の <a class="el" href="generatorPerf_8cc-source.html#l00017">17</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>simpleState.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a> &#124;
+<a href="#enum-members">列挙型</a> &#124;
+<a href="#func-members">関数</a>  </div>
+  <div class="headertitle">
+<h1>simpleState.h</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="basic__type_8h_source.html">osl/basic_type.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="ptypeTable_8h_source.html">osl/bits/ptypeTable.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="boardTable_8h_source.html">osl/bits/boardTable.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="ptypeTraits_8h_source.html">osl/bits/ptypeTraits.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="pieceMask_8h_source.html">osl/bits/pieceMask.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="bitXmask_8h_source.html">osl/bits/bitXmask.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="effectContent_8h_source.html">osl/bits/effectContent.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="container_8h_source.html">osl/container.h</a>&quot;</code><br/>
+<code>#include &lt;iosfwd&gt;</code><br/>
+<div class="dynheader">
+simpleState.hのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="simpleState_8h__incl.gif" border="0" usemap="#simpleState_8h" alt=""/></div>
+<map name="simpleState_8h" id="simpleState_8h">
+<area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1371,393,1480,420"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1607,316,1716,343"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1612,84,1735,111"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1977,161,2105,188"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="841,393,935,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="899,239,989,265"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1279,161,1401,188"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="900,161,988,188"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="172,161,359,188"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1113,161,1255,188"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="684,161,775,188"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1860,84,1972,111"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="977,84,1180,111"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="735,316,999,343"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1996,84,2295,111"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1360,84,1483,111"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="1476,161,1583,188"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1209,239,1313,265"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1225,316,1316,343"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="313,316,407,343"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="433,239,556,265"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1337,239,1481,265"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="533,393,656,420"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="1809,161,1953,188"></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="simpleState_8h__dep__incl.gif" border="0" usemap="#simpleState_8hdep" alt=""/></div>
+<map name="simpleState_8hdep" id="simpleState_8hdep">
+<area shape="rect" href="doUndoMoveLock_8tcc.html" title="doUndoMoveLock.tcc" alt="" coords="23,84,180,111"><area shape="rect" href="simpleState_8cc.html" title="simpleState.cc" alt="" coords="181,161,296,188"><area shape="rect" href="proofPiecesUtil_8h.html" title="proofPiecesUtil.h" alt="" coords="399,84,527,111"><area shape="rect" href="neighboring25Direct_8h.html" title="neighboring25Direct.h" alt="" coords="601,84,764,111"><area shape="rect" href="attackDefenceAroundKing_8h.html" title="attackDefenceAroundKing.h" alt="" coords="523,161,723,188"><area shape="rect" href="neighboring8Direct_8h.html" title="neighboring8Direct.h" alt="" coords="788,84,943,111"><area shape="rect" href="neighboring8Effect_8h.html" title="neighboring8Effect.h" alt="" coords="967,84,1119,111"><area shape="rect" href="attackKing_8h.html" title="attackKing.h" alt="" coords="1143,84,1241,111"><area shape="rect" href="defenseKing_8h.html" title="defenseKing.h" alt="" coords="1265,84,1377,111"><area shape="rect" href="kingPieceValues_8h.html" title="kingPieceValues.h" alt="" coords="1401,84,1537,111"><area shape="rect" href="minorPieceBonus_8h.html" title="minorPieceBonus.h" alt="" coords="1509,161,1653,188"><area shape="rect" href="pieceEval_8h.html" title="pieceEval.h" alt="" coords="1612,84,1705,111"><area shape="rect" href="piecePairEval_8h.html" title="piecePairEval.h" alt="" coords="1685,161,1800,188"><area shape="rect" href="piecePairIndex_8h.html" title="piecePairIndex.h" alt="" coords="1780,84,1903,111"><area shape="rect" href="hashKey_8h.html" title="hashKey.h" alt="" coords="1977,84,2060,111"><area shape="rect" href="oraclePool_8cc.html" title="oraclePool.cc" alt="" coords="1889,161,1993,188"><area shape="rect" href="repetitionCounter_8cc.html" title="repetitionCounter.cc" alt="" coords="2020,161,2169,188"><area shape="rect" href="noAddEffectFilter_8h.html" title="noAddEffectFilter.h" alt="" coords="2135,84,2273,111"><area shape="rect" href="openCheck_8h.html" title="openCheck.h" alt="" coords="2297,84,2401,111"><area shape="rect" href="open_8h.html" title="open.h" alt="" coords="2476,161,2540,188"><area shape="rect" href="open_8cc.html" title="open.cc" alt="" coords="2437,239,2509,265"><area shape="rect" href="pieceOnBoard_8h.html" title="pieceOnBoard.h" alt="" coords="2527,84,2649,111"><area shape="rect" href="pieceOnBoard_8cc.html" title="pieceOnBoard.cc" alt="" coords="2593,161,2721,188"><area shape="rect" href="ptypeProgress_8h.html" title="ptypeProgress.h" alt="" coords="2724,84,2849,111"><area shape="rect" href="compactBoard_8h.html" title="compactBoard.h" alt="" coords="2924,84,3052,111"><area shape="rect" href="openingBookConverter_8cc.html" title="openingBookConverter.cc" alt="" coords="2896,161,3080,188"><area shape="rect" href="csaString_8h.html" title="csaString.h" alt="" coords="3225,84,3319,111"><area shape="rect" href="kanjiPrint_8h.html" title="kanjiPrint.h" alt="" coords="3343,84,3433,111"><area shape="rect" href="openingBook_8h.html" title="openingBook.h" alt="" coords="3508,84,3623,111"><area shape="rect" href="showOpening_8cc.html" title="showOpening.cc" alt="" coords="3456,161,3579,188"><area shape="rect" href="record_8h.html" title="record.h" alt="" coords="3076,84,3151,111"><area shape="rect" href="bad-moves_8cc.html" title="bad&#45;moves.cc" alt="" coords="3117,161,3229,188"><area shape="rect" href="quiescenceLog_8h.html" title="quiescenceLog.h" alt="" coords="3647,84,3775,111"><area shape="rect" href="pawnMaskState_8h.html" title="pawnMaskState.h" alt="" coords="3799,84,3932,111"><area shape="rect" href="simpleState_8tcc.html" title="simpleState.tcc" alt="" coords="255,84,375,111"><area shape="rect" href="checkmateRecorder_8cc.html" title="checkmateRecorder.cc" alt="" coords="3956,84,4121,111"><area shape="rect" href="oraclePoolLastMove_8cc.html" title="oraclePoolLastMove.cc" alt="" coords="4145,84,4311,111"><area shape="rect" href="pieceValues_8cc.html" title="pieceValues.cc" alt="" coords="4335,84,4449,111"><area shape="rect" href="liberty8_8cc.html" title="liberty8.cc" alt="" coords="4473,84,4559,111"><area shape="rect" href="kingPieceTable_8cc.html" title="kingPieceTable.cc" alt="" coords="4583,84,4713,111"><area shape="rect" href="csaLogger_8cc.html" title="csaLogger.cc" alt="" coords="4737,84,4841,111"><area shape="rect" href="check___8cc.html" title="check_.cc" alt="" coords="4865,84,4948,111"><area shape="rect" href="kingOpenMove_8cc.html" title="kingOpenMove.cc" alt="" coords="4972,84,5105,111"><area shape="rect" href="pieceStand_8cc.html" title="pieceStand.cc" alt="" coords="5129,84,5241,111"><area shape="rect" href="csa_8cc.html" title="csa.cc" alt="" coords="5265,84,5327,111"><area shape="rect" href="psn_8cc.html" title="psn.cc" alt="" coords="5351,84,5412,111"><area shape="rect" href="usi_8cc.html" title="usi.cc" alt="" coords="5436,84,5492,111"><area shape="rect" href="searchRecorder_8cc.html" title="searchRecorder.cc" alt="" coords="5516,84,5652,111"><area shape="rect" href="doUndoMoveLock_8cc.html" title="doUndoMoveLock.cc" alt="" coords="5,161,157,188"></map>
+</div>
+
+<p><a href="simpleState_8h_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1SimpleState.html">osl::SimpleState</a></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td colspan="2"><h2><a name="enum-members"></a>
+列挙型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400">osl::Handicap</a> { <a class="el" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400ad9f30642e65ab36cb0f7e9aecd5befd5">osl::HIRATE</a>
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="func-members"></a>
+関数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ab72d4dc622dfc65ba7331a9e08ac28f4">osl::operator&lt;&lt;</a> (std::ostream &amp;os, const SimpleState &amp;state)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#ab5d55c6303f39f2333daec9d49b19617">osl::operator==</a> (const SimpleState &amp;st1, const SimpleState &amp;st2)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">盤上の駒のみを比較する（持ち駒は見ない）.  <a href="simpleState_8h.html"></a><br/></td></tr>
+</table>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:44に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

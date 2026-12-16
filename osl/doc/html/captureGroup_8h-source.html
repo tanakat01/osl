@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>captureGroup.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>captureGroup.h</h1><a href="captureGroup_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* captureGroup.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _CAPTUREGROUP_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _CAPTUREGROUP_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="group_8h.html">osl/rating/group.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="rating_2feature_2capture_8h.html">osl/rating/feature/capture.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>rating
+<a name="l00012"></a>00012   {
+<a name="l00013"></a><a class="code" href="structosl_1_1rating_1_1CaptureGroup.html">00013</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1CaptureGroup.html">CaptureGroup</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>
+<a name="l00014"></a>00014     {
+<a name="l00015"></a><a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#7a0fbc299eb18e995a29403fc380846c">00015</a>       vector&lt;int&gt; <a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#7a0fbc299eb18e995a29403fc380846c">see_range</a>;
+<a name="l00016"></a>00016       <a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#4092faf34e44178e33a329e7653de488">CaptureGroup</a>();
+<a name="l00017"></a><a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#ee16870bfc7f28660e7f58b7989965b8">00017</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#ee16870bfc7f28660e7f58b7989965b8">show</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keywordtype">int</span> name_width, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a>&amp; range, 
+<a name="l00018"></a>00018                 <span class="keyword">const</span> vector&lt;double&gt;&amp; weights)<span class="keyword"> const</span>
+<a name="l00019"></a>00019 <span class="keyword">      </span>{
+<a name="l00020"></a>00020         <a class="code" href="structosl_1_1rating_1_1Group.html#c7cbf064f8ab2465cb908e5bd5e57015">showAll</a>(os, name_width, range, weights);
+<a name="l00021"></a>00021       }
+<a name="l00022"></a><a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#542dc605207917a642f056b935ff910c">00022</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#542dc605207917a642f056b935ff910c">findMatch</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00023"></a>00023 <span class="keyword">      </span>{
+<a name="l00024"></a>00024         <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00025"></a>00025         <span class="keyword">const</span> <span class="keywordtype">int</span> see = <a class="code" href="classosl_1_1rating_1_1Capture.html#a46b92b2ebbe7484d6496d2f6cc1cf395">Capture::see</a>(state, move, env);
+<a name="l00026"></a>00026         <span class="keywordtype">size_t</span> index;
+<a name="l00027"></a>00027         <span class="keywordflow">if</span> (see &gt; 50)
+<a name="l00028"></a>00028           index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(12, 7 + (see - 51) / 200);
+<a name="l00029"></a>00029         <span class="keywordflow">else</span> <span class="keywordflow">if</span> (see &lt; -50)
+<a name="l00030"></a>00030           index = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(0, (see + 1250) / 200);
+<a name="l00031"></a>00031         <span class="keywordflow">else</span>
+<a name="l00032"></a>00032           index = 6;
+<a name="l00033"></a>00033 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00034"></a>00034 <span class="preprocessor"></span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#7a0fbc299eb18e995a29403fc380846c">see_range</a>.size()-1; ++i) {
+<a name="l00035"></a>00035           <span class="keywordflow">if</span> (see &lt; <a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#7a0fbc299eb18e995a29403fc380846c">see_range</a>[i+1]) {
+<a name="l00036"></a>00036             assert(i == index);
+<a name="l00037"></a>00037             <span class="keywordflow">return</span> i*8+progress8;
+<a name="l00038"></a>00038           }
+<a name="l00039"></a>00039         }
+<a name="l00040"></a>00040         assert(0);
+<a name="l00041"></a>00041         abort();
+<a name="l00042"></a>00042 <span class="preprocessor">#endif</span>
+<a name="l00043"></a>00043 <span class="preprocessor"></span>        <span class="keywordflow">return</span> index*8+progress8;
+<a name="l00044"></a>00044       }
+<a name="l00045"></a><a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#3cee3864bff2cadd08d3f6b2cba5f5a5">00045</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1rating_1_1CaptureGroup.html#3cee3864bff2cadd08d3f6b2cba5f5a5">effectiveInCheck</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">true</span>; }
+<a name="l00046"></a>00046     };
+<a name="l00047"></a>00047 
+<a name="l00048"></a><a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html">00048</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html">ShadowEffectGroup</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>
+<a name="l00049"></a>00049     {
+<a name="l00050"></a><a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html#a6d54be08c32d2f1813c6a7e373c3a14c">00050</a>       <a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html#a6d54be08c32d2f1813c6a7e373c3a14c">ShadowEffectGroup</a>() : <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>(<span class="stringliteral">"ShadowEffect"</span>)
+<a name="l00051"></a>00051       {
+<a name="l00052"></a>00052         push_back(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html">ShadowEffect1</a>());
+<a name="l00053"></a>00053         push_back(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html">ShadowEffect2</a>());
+<a name="l00054"></a>00054       }
+<a name="l00055"></a><a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html">00055</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html">show</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keywordtype">int</span> name_width, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a>&amp; range, 
+<a name="l00056"></a>00056                 <span class="keyword">const</span> vector&lt;double&gt;&amp; weights)<span class="keyword"> const</span>
+<a name="l00057"></a>00057 <span class="keyword">      </span>{
+<a name="l00058"></a>00058         <a class="code" href="structosl_1_1rating_1_1Group.html#c7cbf064f8ab2465cb908e5bd5e57015">showAll</a>(os, name_width, range, weights);
+<a name="l00059"></a>00059       }
+<a name="l00060"></a><a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html#a8bc1f7067d8de009ab04a19d07a52d38">00060</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html#a8bc1f7067d8de009ab04a19d07a52d38">findMatch</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp;)<span class="keyword"> const</span>
+<a name="l00061"></a>00061 <span class="keyword">      </span>{
+<a name="l00062"></a>00062         <span class="keywordflow">return</span> ShadowEffect::count2(state, move.<a class="code" href="classosl_1_1Move.html">to</a>(), move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>()) -1;
+<a name="l00063"></a>00063       }
+<a name="l00064"></a>00064     };
+<a name="l00065"></a>00065 
+<a name="l00066"></a><a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html">00066</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html">ContinueCaptureGroup</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>
+<a name="l00067"></a>00067     {
+<a name="l00068"></a><a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html#a59f1ea12f67808045dace999ecd9fab9">00068</a>       <a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html#a59f1ea12f67808045dace999ecd9fab9">ContinueCaptureGroup</a>() : <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>(<span class="stringliteral">"Cont.Capture"</span>)
+<a name="l00069"></a>00069       {
+<a name="l00070"></a>00070         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> p=0; p&lt;8; ++p) <span class="comment">// progress8</span>
+<a name="l00071"></a>00071           push_back(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1ContinueCapture.html">ContinueCapture</a>());
+<a name="l00072"></a>00072       }
+<a name="l00073"></a><a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html">00073</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html">show</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keywordtype">int</span> name_width, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a>&amp; range, 
+<a name="l00074"></a>00074                 <span class="keyword">const</span> vector&lt;double&gt;&amp; weights)<span class="keyword"> const</span>
+<a name="l00075"></a>00075 <span class="keyword">      </span>{
+<a name="l00076"></a>00076         <a class="code" href="structosl_1_1rating_1_1Group.html#c7cbf064f8ab2465cb908e5bd5e57015">showAll</a>(os, name_width, range, weights);
+<a name="l00077"></a>00077       }
+<a name="l00078"></a><a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html#a0c78204a6da093deac0ec707468e5c56">00078</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html#a0c78204a6da093deac0ec707468e5c56">findMatch</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00079"></a>00079 <span class="keyword">      </span>{
+<a name="l00080"></a>00080         <span class="keywordflow">if</span> (! (*<span class="keyword">this</span>)[0].match(state, move, env))
+<a name="l00081"></a>00081           <span class="keywordflow">return</span> -1;
+<a name="l00082"></a>00082         <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00083"></a>00083         <span class="keywordflow">return</span> progress8;
+<a name="l00084"></a>00084       }
+<a name="l00085"></a>00085     };
+<a name="l00086"></a>00086 
+<a name="l00087"></a><a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">00087</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">DropCapturedGroup</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>
+<a name="l00088"></a>00088     {
+<a name="l00089"></a>00089       <a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html#a17f4f5def0e1f5d15803a8f65b35e955">DropCapturedGroup</a>();
+<a name="l00090"></a><a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">00090</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">show</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keywordtype">int</span> name_width, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a>&amp; range, 
+<a name="l00091"></a>00091                 <span class="keyword">const</span> vector&lt;double&gt;&amp; weights)<span class="keyword"> const</span>
+<a name="l00092"></a>00092 <span class="keyword">      </span>{
+<a name="l00093"></a>00093         <a class="code" href="structosl_1_1rating_1_1Group.html#eed8cdaa0441a63c725c7d80747bf1b3">showTopN</a>(os, name_width, range, weights, 3);
+<a name="l00094"></a>00094       }
+<a name="l00095"></a><a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">00095</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">findMatchWithoutProgress</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00096"></a>00096 <span class="keyword">      </span>{
+<a name="l00097"></a>00097         <span class="keywordflow">if</span> (! (move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>() &amp;&amp; env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.hasLastMove(2)))
+<a name="l00098"></a>00098           <span class="keywordflow">return</span> -1;
+<a name="l00099"></a>00099         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last2_move = env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.lastMove(2);
+<a name="l00100"></a>00100         <span class="keywordflow">if</span> (! (last2_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()
+<a name="l00101"></a>00101                &amp;&amp; last2_move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>() != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>
+<a name="l00102"></a>00102                &amp;&amp; <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(last2_move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>()) == move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>()))
+<a name="l00103"></a>00103           <span class="keywordflow">return</span> -1;
+<a name="l00104"></a>00104         <span class="keywordflow">return</span> move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() - <a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>;
+<a name="l00105"></a>00105       }
+<a name="l00106"></a><a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">00106</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">findMatch</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00107"></a>00107 <span class="keyword">      </span>{
+<a name="l00108"></a>00108         <span class="keyword">const</span> <span class="keywordtype">int</span> index = <a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">findMatchWithoutProgress</a>(state, move, env);
+<a name="l00109"></a>00109         <span class="keywordflow">if</span> (index &lt; 0)
+<a name="l00110"></a>00110           <span class="keywordflow">return</span> index; 
+<a name="l00111"></a>00111         <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00112"></a>00112         <span class="keywordflow">return</span> index*8 + progress8;     
+<a name="l00113"></a>00113       }
+<a name="l00114"></a>00114     };
+<a name="l00115"></a>00115   }
+<a name="l00116"></a>00116 }
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118 
+<a name="l00119"></a>00119 <span class="preprocessor">#endif </span><span class="comment">/* _CAPTUREGROUP_H */</span>
+<a name="l00120"></a>00120 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00121"></a>00121 <span class="comment">// ;;; mode:c++</span>
+<a name="l00122"></a>00122 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00123"></a>00123 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

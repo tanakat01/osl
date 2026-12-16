@@ -1,0 +1,1466 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::search::QuiescenceGenerator&lt; P &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">QuiescenceGenerator</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::search::QuiescenceGenerator&lt; P &gt;</h1><!-- doxytag: class="osl::search::QuiescenceGenerator" --><a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html" title="取り合い探索 (静止探索).">QuiescenceSearch</a> で使う指手生成  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="quiescenceGenerator_8h-source.html">quiescenceGenerator.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1search_1_1QuiescenceGenerator-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE, bool has_dont_capture&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#9a3e59698533a5047d3aa4c6bbbcb040">capture</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> dont_capture)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">P が敵の PTYPE を取る手を生成する．  <a href="#9a3e59698533a5047d3aa4c6bbbcb040"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#182edc4b89de57fddf5b323811e44096">captureAll</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#692104faa769635179022c4eec8f7802">captureAll</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> dont_capture)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#9a3ac75ac7b77a9fe2f6fa46dbe83238">capture</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">P が敵の target を取る手を生成する．  <a href="#9a3ac75ac7b77a9fe2f6fa46dbe83238"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#eb0866da06844f4b9e1a430e89dd13f5">promote</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#2dff283726dc9dc3bfa9f37a055302b4">promote</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#5dc8005887cbcbda5de9c1aad320e00b">check</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, bool no_liberty=false)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#431b13dadce93157d60bf4ca76731476">check</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, bool no_liberty, const <a class="el" href="structosl_1_1container_1_1Position8.html">Position8</a> &amp;sendoffs, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#1b71d60015199417970070f754207805">escapeKing</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#b78ec153e03e32d002c14aac81f30195">escapeKingInTakeBack</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, bool check_by_lance)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#d3c63633d6fe707740220f9015ca86c0">dropMajorPiece</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#4c076b614499dd8be18930ab3f1d4aec">attackMajorPiece</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#f2f8b2eb4e01dfb14d22add05a914085">escapeAll</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#ca2f087832e247856b82e993aeab212c">escapeNormalPiece</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> escape, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, bool add_support_only=false)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#efd5ce80cf52bd39948942bc4b620185">escapeFromLastMove</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">直前に指手から逃げる  <a href="#efd5ce80cf52bd39948942bc4b620185"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#d4e8281bae380974c9d263c8c49e8964">escapeFromLastMoveOtherThanPawn</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#c12ee7bf95a2f9bf54ee65e012283b76">escapeByMoveOnly</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> piece, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#fbe7598a173c0a7b7279210f66fb3acf">attackGoldWithPawn</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#79ff3a76a71d8e31a6b2bf28e1c5e465">attackWithKnight</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1Position.html">Position</a> attack_from, bool has_knight, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#db3b0b72472537d61afec8565b0ef7dc">attackSilverWithPawn</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#1aea74a5719019905e24c6f33836dd58">attackKnightWithPawn</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#6db3ada55f2cf7482a8b63d46b03bbaa">advanceBishop</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">角が前に進む.  <a href="#6db3ada55f2cf7482a8b63d46b03bbaa"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Direction DIR&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#a4b0b3654d926008413b500de4118f74">advanceBishop</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#5c00b847919c60bb5387ae903a08149b">attackKing8</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#1fa15b676b32bf629660f1d40d77947a">attackToPinned</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#0f5dd789a07b3f3da7a219208a215d1c">utilizePromoted</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Piece.html">Piece</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#3b9f0b9932a123ebf4afb3049a22ca2e">breakThreatmate</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> threatmate, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#3f13e7cfe35c2d8049fc19dd0d5a8222">kingWalk</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#8971ed77668b332b32422e48404939a6">attackMajorPieceSecondSelection</a> (bool target_has_support, const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;src, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;out)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#6d9735c95cee80916eb7750cb19242c2">attackMajorPieceFirstSelection</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a> pins, const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="category__perf_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;expensive_drops)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html#487a4b8030aea9cdd93b6fc251dc1c2e">attackMajorPieceZerothSelection</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;src, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;open_out, <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;out)</td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator_1_1CaptureGenerator.html">CaptureGenerator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceGenerator_1_1CaptureGeneratorWithCheck.html">CaptureGeneratorWithCheck</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P&gt;<br>
+ struct osl::search::QuiescenceGenerator&lt; P &gt;</h3>
+
+<a class="el" href="classosl_1_1search_1_1QuiescenceSearch.html" title="取り合い探索 (静止探索).">QuiescenceSearch</a> で使う指手生成 
+<p> <a class="el" href="quiescenceGenerator_8h-source.html">quiescenceGenerator.h</a> の <a class="el" href="quiescenceGenerator_8h-source.html#l00027">27</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="9a3e59698533a5047d3aa4c6bbbcb040"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::capture" ref="9a3e59698533a5047d3aa4c6bbbcb040" args="(const NumEffectState &amp;, MoveVector &amp;moves, Piece dont_capture)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Ptype PTYPE, bool has_dont_capture&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::capture&lt; ROOK, false &gt;           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>dont_capture</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+P が敵の PTYPE を取る手を生成する． 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>dont_capture</em>&nbsp;</td><td>これを取る手は除く </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, と <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="182edc4b89de57fddf5b323811e44096"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::captureAll" ref="182edc4b89de57fddf5b323811e44096" args="(const NumEffectState &amp;, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::captureAll           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="692104faa769635179022c4eec8f7802"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::captureAll" ref="692104faa769635179022c4eec8f7802" args="(const NumEffectState &amp;, MoveVector &amp;moves, Piece dont_capture)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::captureAll           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>dont_capture</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00032">32</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9a3ac75ac7b77a9fe2f6fa46dbe83238"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::capture" ref="9a3ac75ac7b77a9fe2f6fa46dbe83238" args="(const NumEffectState &amp;, Position target, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::capture           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+P が敵の target を取る手を生成する． 
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8h-source.html">quiescenceGenerator.h</a> の <a class="el" href="quiescenceGenerator_8h-source.html#l00157">157</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eb0866da06844f4b9e1a430e89dd13f5"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::promote" ref="eb0866da06844f4b9e1a430e89dd13f5" args="(const NumEffectState &amp;, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::promote           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00660">660</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="ptype_8h-source.html#l00017">osl::PPAWN</a>, <a class="el" href="ptype_8h-source.html#l00022">osl::PROOK</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2dff283726dc9dc3bfa9f37a055302b4"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::promote" ref="2dff283726dc9dc3bfa9f37a055302b4" args="(const NumEffectState &amp;, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::promote           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8h-source.html">quiescenceGenerator.h</a> の <a class="el" href="quiescenceGenerator_8h-source.html#l00175">175</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5dc8005887cbcbda5de9c1aad320e00b"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::check" ref="5dc8005887cbcbda5de9c1aad320e00b" args="(const NumEffectState &amp;, PieceMask pins, MoveVector &amp;moves, bool no_liberty=false)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::check           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>no_liberty</em> = <code>false</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00551">551</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="431b13dadce93157d60bf4ca76731476"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::check" ref="431b13dadce93157d60bf4ca76731476" args="(const NumEffectState &amp;, PieceMask pins, bool no_liberty, const Position8 &amp;sendoffs, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::check           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>no_liberty</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1container_1_1Position8.html">Position8</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>sendoffs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00563">563</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="ptype_8h-source.html#l00198">osl::captured()</a>, <a class="el" href="position8_8h-source.html#l00022">osl::container::Position8::isMember()</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="tables_8cc-source.html#l00111">osl::eval::Ptype_Eval_Table</a>, <a class="el" href="piece_8h-source.html#l00049">osl::Piece::ptypeO()</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00036">osl::eval::PtypeEvalTraits&lt; KNIGHT &gt;::val</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1b71d60015199417970070f754207805"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeKing" ref="1b71d60015199417970070f754207805" args="(const NumEffectState &amp;state, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeKing           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01338">1338</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, と <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b78ec153e03e32d002c14aac81f30195"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeKingInTakeBack" ref="b78ec153e03e32d002c14aac81f30195" args="(const NumEffectState &amp;state, MoveVector &amp;moves, bool check_by_lance)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeKingInTakeBack           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>check_by_lance</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>existance of safe (in takeback) move </dd></dl>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01376">1376</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, と <a class="el" href="position_8h-source.html#l00056">osl::Position::STAND()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d3c63633d6fe707740220f9015ca86c0"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::dropMajorPiece" ref="d3c63633d6fe707740220f9015ca86c0" args="(const NumEffectState &amp;state, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::dropMajorPiece           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01526">1526</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4c076b614499dd8be18930ab3f1d4aec"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackMajorPiece" ref="4c076b614499dd8be18930ab3f1d4aec" args="(const NumEffectState &amp;state, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackMajorPiece           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00203">203</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00085">osl::search::QuiescenceGenerator&lt; P &gt;::attackMajorPieceFirstSelection()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00149">osl::search::QuiescenceGenerator&lt; P &gt;::attackMajorPieceSecondSelection()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00167">osl::search::QuiescenceGenerator&lt; P &gt;::attackMajorPieceZerothSelection()</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="ptypeTraits_8h-source.html#l00197">osl::PtypeTraits&lt; BISHOP &gt;::indexLimit</a>, <a class="el" href="ptypeTraits_8h-source.html#l00196">osl::PtypeTraits&lt; BISHOP &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, と <a class="el" href="direction_8h-source.html#l00010">osl::U</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f2f8b2eb4e01dfb14d22add05a914085"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeAll" ref="f2f8b2eb4e01dfb14d22add05a914085" args="(const NumEffectState &amp;state, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeAll           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00383">383</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00256">osl::search::QuiescenceGenerator&lt; P &gt;::escapeNormalPiece()</a>, <a class="el" href="progress__perf_8cc-source.html#l00093">finish()</a>, <a class="el" href="ptypeTraits_8h-source.html#l00068">osl::PtypeTraits&lt; PAWN &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00100">osl::PtypeTraits&lt; LANCE &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00131">osl::PtypeTraits&lt; KNIGHT &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00162">osl::PtypeTraits&lt; SILVER &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00049">osl::PtypeTraits&lt; GOLD &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00196">osl::PtypeTraits&lt; BISHOP &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="ptype_8h-source.html#l00019">osl::PKNIGHT</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, と <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ca2f087832e247856b82e993aeab212c"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeNormalPiece" ref="ca2f087832e247856b82e993aeab212c" args="(const NumEffectState &amp;state, Piece escape, MoveVector &amp;moves, bool add_support_only=false)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeNormalPiece           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>escape</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>add_support_only</em> = <code>false</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>escape</em>&nbsp;</td><td>KING以外の駒 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00256">256</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="boardTable_8h-source.html#l00084">osl::BoardTable::getShortOffset()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="tables_8cc-source.html#l00111">osl::eval::Ptype_Eval_Table</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00036">osl::eval::PtypeEvalTraits&lt; KNIGHT &gt;::val</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00061">osl::eval::PtypeEvalTraits&lt; BISHOP &gt;::val</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00383">osl::search::QuiescenceGenerator&lt; P &gt;::escapeAll()</a>, と <a class="el" href="quiescenceGenerator_8tcc-source.html#l00476">osl::search::QuiescenceGenerator&lt; P &gt;::escapeFromLastMoveOtherThanPawn()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="efd5ce80cf52bd39948942bc4b620185"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeFromLastMove" ref="efd5ce80cf52bd39948942bc4b620185" args="(const NumEffectState &amp;state, Move last_move, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeFromLastMove           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+直前に指手から逃げる 
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01470">1470</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00476">osl::search::QuiescenceGenerator&lt; P &gt;::escapeFromLastMoveOtherThanPawn()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, と <a class="el" href="direction_8h-source.html#l00010">osl::U</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d4e8281bae380974c9d263c8c49e8964"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeFromLastMoveOtherThanPawn" ref="d4e8281bae380974c9d263c8c49e8964" args="(const NumEffectState &amp;state, Move last_move, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeFromLastMoveOtherThanPawn           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00476">476</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00256">osl::search::QuiescenceGenerator&lt; P &gt;::escapeNormalPiece()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="tables_8cc-source.html#l00111">osl::eval::Ptype_Eval_Table</a>, <a class="el" href="move_8h-source.html#l00132">osl::Move::ptypeO()</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l01470">osl::search::QuiescenceGenerator&lt; P &gt;::escapeFromLastMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c12ee7bf95a2f9bf54ee65e012283b76"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::escapeByMoveOnly" ref="c12ee7bf95a2f9bf54ee65e012283b76" args="(const NumEffectState &amp;state, Piece piece, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::escapeByMoveOnly           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>piece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>利きのない場所に移動可能 </dd></dl>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00503">503</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="boardTable_8h-source.html#l00084">osl::BoardTable::getShortOffset()</a>, <a class="el" href="addEffect8Table_8cc-source.html#l00028">osl::hasEffect()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, と <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fbe7598a173c0a7b7279210f66fb3acf"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackGoldWithPawn" ref="fbe7598a173c0a7b7279210f66fb3acf" args="(const NumEffectState &amp;state, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackGoldWithPawn           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01022">1022</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l01113">osl::search::QuiescenceGenerator&lt; P &gt;::attackWithKnight()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="direction_8h-source.html#l00014">osl::DL</a>, <a class="el" href="direction_8h-source.html#l00016">osl::DR</a>, <a class="el" href="ptypeTraits_8h-source.html#l00049">osl::PtypeTraits&lt; GOLD &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="drop_8tcc-source.html#l00027">osl::move_generator::isPawnMaskSet()</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, と <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="79ff3a76a71d8e31a6b2bf28e1c5e465"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackWithKnight" ref="79ff3a76a71d8e31a6b2bf28e1c5e465" args="(const NumEffectState &amp;state, PieceMask pins, Position attack_from, bool has_knight, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackWithKnight           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>attack_from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>has_knight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01113">1113</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="ptype_8h-source.html#l00024">osl::GOLD</a>, <a class="el" href="ptypeTraits_8h-source.html#l00132">osl::PtypeTraits&lt; KNIGHT &gt;::indexLimit</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="piece_8h-source.html#l00137">osl::Piece::isPromoted()</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, と <a class="el" href="direction_8h-source.html#l00010">osl::U</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l01022">osl::search::QuiescenceGenerator&lt; P &gt;::attackGoldWithPawn()</a>, と <a class="el" href="quiescenceGenerator_8tcc-source.html#l01220">osl::search::QuiescenceGenerator&lt; P &gt;::attackSilverWithPawn()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="db3b0b72472537d61afec8565b0ef7dc"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackSilverWithPawn" ref="db3b0b72472537d61afec8565b0ef7dc" args="(const NumEffectState &amp;state, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackSilverWithPawn           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01220">1220</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l01113">osl::search::QuiescenceGenerator&lt; P &gt;::attackWithKnight()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="direction_8h-source.html#l00014">osl::DL</a>, <a class="el" href="direction_8h-source.html#l00016">osl::DR</a>, <a class="el" href="addEffect8Table_8cc-source.html#l00028">osl::hasEffect()</a>, <a class="el" href="ptypeTraits_8h-source.html#l00162">osl::PtypeTraits&lt; SILVER &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="piece_8h-source.html#l00049">osl::Piece::ptypeO()</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, と <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1aea74a5719019905e24c6f33836dd58"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackKnightWithPawn" ref="1aea74a5719019905e24c6f33836dd58" args="(const NumEffectState &amp;state, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackKnightWithPawn           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01178">1178</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="ptypeTraits_8h-source.html#l00131">osl::PtypeTraits&lt; KNIGHT &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, と <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6db3ada55f2cf7482a8b63d46b03bbaa"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::advanceBishop" ref="6db3ada55f2cf7482a8b63d46b03bbaa" args="(const NumEffectState &amp;state, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::advanceBishop           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+角が前に進む. 
+<p>
+覗いて成を受けにくい読み抜けを防ぐ 
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01429">1429</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="ptypeTraits_8h-source.html#l00196">osl::PtypeTraits&lt; BISHOP &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, と <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a4b0b3654d926008413b500de4118f74"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::advanceBishop" ref="a4b0b3654d926008413b500de4118f74" args="(const NumEffectState &amp;state, const Position from, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Direction DIR&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::advanceBishop           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01450">1450</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, と <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5c00b847919c60bb5387ae903a08149b"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackKing8" ref="5c00b847919c60bb5387ae903a08149b" args="(const NumEffectState &amp;state, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackKing8           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00716">716</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="ptype_8h-source.html#l00198">osl::captured()</a>, <a class="el" href="ptypeTable_8h-source.html#l00107">osl::PtypeTable::getMoveMask()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="neighboring8_8h-source.html#l00012">osl::Neighboring8::isNeighboring8()</a>, <a class="el" href="ptype_8h-source.html#l00067">osl::isPromoted()</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="ptypeTraits_8h-source.html#l00053">osl::PtypeTraits&lt; GOLD &gt;::moveMask</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="position_8h-source.html#l00091">osl::Position::positionForBlack()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>, <a class="el" href="direction_8h-source.html#l00010">osl::U</a>, <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>, <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1fa15b676b32bf629660f1d40d77947a"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackToPinned" ref="1fa15b676b32bf629660f1d40d77947a" args="(const NumEffectState &amp;state, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackToPinned           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00820">820</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="ptype_8h-source.html#l00198">osl::captured()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="piece_8h-source.html#l00049">osl::Piece::ptypeO()</a>, と <a class="el" href="direction_8h-source.html#l00010">osl::U</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0f5dd789a07b3f3da7a219208a215d1c"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::utilizePromoted" ref="0f5dd789a07b3f3da7a219208a215d1c" args="(const NumEffectState &amp;state, Piece target, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::utilizePromoted           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00873">873</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="piece_8h-source.html#l00137">osl::Piece::isPromoted()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, と <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3b9f0b9932a123ebf4afb3049a22ca2e"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::breakThreatmate" ref="3b9f0b9932a123ebf4afb3049a22ca2e" args="(const NumEffectState &amp;state, Move threatmate, PieceMask pins, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::breakThreatmate           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>threatmate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00924">924</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="ptype_8h-source.html#l00198">osl::captured()</a>, <a class="el" href="direction_8h-source.html#l00016">osl::DR</a>, <a class="el" href="ptype_8h-source.html#l00024">osl::GOLD</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="tables_8cc-source.html#l00111">osl::eval::Ptype_Eval_Table</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="direction_8h-source.html#l00009">osl::UL</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00036">osl::eval::PtypeEvalTraits&lt; KNIGHT &gt;::val</a>, と <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3f13e7cfe35c2d8049fc19dd0d5a8222"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::kingWalk" ref="3f13e7cfe35c2d8049fc19dd0d5a8222" args="(const NumEffectState &amp;state, MoveVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::kingWalk           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l01322">1322</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, と <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8971ed77668b332b32422e48404939a6"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackMajorPieceSecondSelection" ref="8971ed77668b332b32422e48404939a6" args="(bool target_has_support, const MoveVector &amp;src, MoveVector &amp;out)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackMajorPieceSecondSelection           </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>target_has_support</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00149">149</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00111">osl::eval::Ptype_Eval_Table</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00056">osl::eval::PtypeEvalTraits&lt; GOLD &gt;::val</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00203">osl::search::QuiescenceGenerator&lt; P &gt;::attackMajorPiece()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6d9735c95cee80916eb7750cb19242c2"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackMajorPieceFirstSelection" ref="6d9735c95cee80916eb7750cb19242c2" args="(const NumEffectState &amp;state, PieceMask pins, const MoveVector &amp;all_moves, MoveVector &amp;moves, MoveVector &amp;expensive_drops)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackMajorPieceFirstSelection           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>all_moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>expensive_drops</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="tables_8cc-source.html#l00111">osl::eval::Ptype_Eval_Table</a>, <a class="el" href="piece_8h-source.html#l00049">osl::Piece::ptypeO()</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00036">osl::eval::PtypeEvalTraits&lt; KNIGHT &gt;::val</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00061">osl::eval::PtypeEvalTraits&lt; BISHOP &gt;::val</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00203">osl::search::QuiescenceGenerator&lt; P &gt;::attackMajorPiece()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="487a4b8030aea9cdd93b6fc251dc1c2e"></a><!-- doxytag: member="osl::search::QuiescenceGenerator::attackMajorPieceZerothSelection" ref="487a4b8030aea9cdd93b6fc251dc1c2e" args="(const NumEffectState &amp;state, const MoveVector &amp;src, Position target, MoveVector &amp;open_out, MoveVector &amp;out)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1search_1_1QuiescenceGenerator.html">osl::search::QuiescenceGenerator</a>&lt; P &gt;::attackMajorPieceZerothSelection           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>open_out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a> の <a class="el" href="quiescenceGenerator_8tcc-source.html#l00167">167</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, と <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00203">osl::search::QuiescenceGenerator&lt; P &gt;::attackMajorPiece()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="quiescenceGenerator_8h-source.html">quiescenceGenerator.h</a><li><a class="el" href="quiescenceGenerator_8tcc-source.html">quiescenceGenerator.tcc</a><li><a class="el" href="quiescenceGenerator_8cc-source.html">quiescenceGenerator.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

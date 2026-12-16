@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>captureEffectToAroundKing8.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>captureEffectToAroundKing8.h</h1><code>#include &quot;<a class="el" href="pieceOnBoard_8h-source.html">osl/move_generator/pieceOnBoard.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="captureFrom_8h-source.html">osl/move_action/captureFrom.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="centering3x3_8h-source.html">osl/centering3x3.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+captureEffectToAroundKing8.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="captureEffectToAroundKing8_8h__incl.gif" border="0" usemap="#captureEffectToAroundKing8.h_map" alt=""></center>
+<map name="captureEffectToAroundKing8.h_map">
+<area shape="rect" href="pieceOnBoard_8h.html" title="osl/move_generator/pieceOnBoard.h" alt="" coords="319,161,575,188"><area shape="rect" href="captureFrom_8h.html" title="osl/move_action/captureFrom.h" alt="" coords="599,161,820,188"><area shape="rect" href="centering3x3_8h.html" title="osl/centering3x3.h" alt="" coords="1176,316,1315,343"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="2575,84,2767,111"><area shape="rect" href="promoteType_8h.html" title="osl/move_generator/promoteType.h" alt="" coords="5,239,253,265"><area shape="rect" href="move__action_2concept_8h.html" title="osl/move_action/concept.h" alt="" coords="480,316,672,343"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1208,625,1317,652"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="2512,316,2691,343"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1956,239,2124,265"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1261,471,1365,497"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1609,625,1703,652"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1075,393,1163,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2745,471,2836,497"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1528,548,1619,575"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="3069,548,3163,575"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2405,393,2533,420"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="2064,548,2173,575"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="2077,316,2200,343"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1837,393,1960,420"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="3376,393,3563,420"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1440,393,1581,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2608,393,2699,420"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="2376,316,2488,343"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="949,316,1152,343"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1491,316,1755,343"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="2968,316,3267,343"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1880,316,2003,343"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="1656,393,1763,420"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="3280,471,3403,497"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1795,471,1939,497"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="3288,548,3411,575"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="2085,393,2229,420"><area shape="rect" href="capture___8h.html" title="osl/move_generator/capture_.h" alt="" coords="599,239,820,265"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="2575,161,2767,188"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="3125,239,3328,265"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="3443,316,3648,343"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="captureEffectToAroundKing8_8h__dep__incl.gif" border="0" usemap="#captureEffectToAroundKing8.hdep_map" alt=""></center>
+<map name="captureEffectToAroundKing8.hdep_map">
+<area shape="rect" href="ntesukiMoveGeneratorAttack_8cc.html" title="ntesukiMoveGeneratorAttack.cc" alt="" coords="5,84,229,111"><area shape="rect" href="ntesukiMoveGeneratorDefense_8cc.html" title="ntesukiMoveGeneratorDefense.cc" alt="" coords="253,84,491,111"></map>
+</div>
+
+<p>
+<a href="captureEffectToAroundKing8_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator.html">osl::move_generator</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__generator_1_1CaptureEffectToAroundKing8.html">osl::move_generator::CaptureEffectToAroundKing8&lt; P &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1move__generator_1_1Capture.html" title="駒を取る手を生成">Capture</a> pieces that has <a class="el" href="namespaceosl_1_1effect.html" title="利きを局面に持たせるためのコード.">effect</a> to squares around King and to the King.  <a href="structosl_1_1move__generator_1_1CaptureEffectToAroundKing8.html#_details">[詳細]</a><br></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

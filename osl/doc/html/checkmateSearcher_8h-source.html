@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkmateSearcher.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>checkmateSearcher.h</h1><a href="checkmateSearcher_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _CHECKMATE_SEARHCER_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _CHECKMATE_SEARHCER_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="proofDisproof_8h.html">osl/checkmate/proofDisproof.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="checkHashTable_8h.html">osl/checkmate/checkHashTable.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="fixedDepthSearcher_8h.html">osl/checkmate/fixedDepthSearcher.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="pathEncoding_8h.html">osl/pathEncoding.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <span class="preprocessor">#ifndef CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT</span>
+<a name="l00014"></a><a class="code" href="checkmateSearcher_8h.html#326405d744d2eb9a387724f2746bbfc3">00014</a> <span class="preprocessor"></span><span class="preprocessor">#define CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT 5000000</span>
+<a name="l00015"></a>00015 <span class="preprocessor"></span><span class="comment">// for 2gb memory</span>
+<a name="l00016"></a>00016 <span class="comment">// #define CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT 1000000</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#endif</span>
+<a name="l00018"></a>00018 <span class="preprocessor"></span>
+<a name="l00019"></a>00019 <span class="keyword">namespace </span>osl
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021   <span class="keyword">namespace </span>checkmate
+<a name="l00022"></a>00022   {
+<a name="l00023"></a>00023     <span class="keyword">class </span>CheckMove;
+<a name="l00024"></a>00024     <span class="keyword">class </span>CheckMoveList;
+<a name="l00025"></a>00025     <span class="keyword">class </span>LibertyEstimator;
+<a name="l00026"></a>00026     <span class="keyword">class </span>PieceCost;
+<a name="l00037"></a>00037     <span class="keyword">template</span>&lt;<span class="keyword">class </span>Table=<a class="code" href="namespaceosl_1_1checkmate.html">CheckHashTable</a>, 
+<a name="l00038"></a>00038              <span class="keyword">class </span>HEstimator=LibertyEstimator, <span class="keyword">class </span>CostEstimator=PieceCost&gt;
+<a name="l00039"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">00039</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html" title="dfpn^+ extension.">CheckmateSearcher</a>
+<a name="l00040"></a>00040     {
+<a name="l00041"></a>00041     <span class="keyword">public</span>:
+<a name="l00042"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">00042</a>       <span class="keyword">typedef</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a>;
+<a name="l00043"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">00043</a>       <span class="keyword">typedef</span> Table <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">table_t</a>;
+<a name="l00044"></a>00044     <span class="keyword">private</span>:
+<a name="l00045"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">00045</a>       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> *<a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>;           <span class="comment">// acquaintance, delete しないこと</span>
+<a name="l00046"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#14a4984804645a0adfc23a57cc46f05b">00046</a>       Table&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#14a4984804645a0adfc23a57cc46f05b">table</a>;
+<a name="l00047"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#baafbb9be11e6cceace6e82223997740">00047</a>       <a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋.">FixedDepthSearcher</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#baafbb9be11e6cceace6e82223997740">fixed_searcher</a>;
+<a name="l00048"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">00048</a>       HashKey <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>;
+<a name="l00049"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">00049</a>       <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>;
+<a name="l00050"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#7a033a9f4721e0536e812fb10025a323">00050</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#7a033a9f4721e0536e812fb10025a323">depth</a>;
+<a name="l00052"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#809e14a890eeff578e7531d32ee2f923">00052</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#809e14a890eeff578e7531d32ee2f923" title="現在の探索で消費したノード数">node_count</a>;
+<a name="l00054"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a">00054</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a" title="現在の探索で消費可能なノード数">search_node_limit</a>;
+<a name="l00056"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#3a8603d06c882f034fb4565b586c7bc7">00056</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#3a8603d06c882f034fb4565b586c7bc7" title="objectが生成されてから消費したノード数">total_node_count</a>;
+<a name="l00058"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a76b27085ee99efbddd6f5e4f8df2f8b">00058</a>       <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a76b27085ee99efbddd6f5e4f8df2f8b" title="objectが生成されてから消費可能なノード数">total_node_limit</a>;
+<a name="l00059"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#4648177cdcfc4be1ce82fd33b0d945d1">00059</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#4648177cdcfc4be1ce82fd33b0d945d1">verbose_destructor</a>;
+<a name="l00060"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">00060</a>       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a>;
+<a name="l00061"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#dba702570c5d5f28f824e6560df12c9e">00061</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#dba702570c5d5f28f824e6560df12c9e">clearNodeCount</a>() { <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#3a8603d06c882f034fb4565b586c7bc7" title="objectが生成されてから消費したノード数">total_node_count</a>+=<a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#809e14a890eeff578e7531d32ee2f923" title="現在の探索で消費したノード数">node_count</a>; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#809e14a890eeff578e7531d32ee2f923" title="現在の探索で消費したノード数">node_count</a>=0; }
+<a name="l00062"></a>00062     <span class="keyword">public</span>:
+<a name="l00066"></a>00066       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#8708f3d974f739160ae4b5eda579ff3b">CheckmateSearcher</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a>, Table&amp; t,
+<a name="l00067"></a>00067                         <span class="keywordtype">size_t</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>=<a class="code" href="checkmateSearcher_8h.html#326405d744d2eb9a387724f2746bbfc3">CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT</a>);
+<a name="l00068"></a>00068       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#30f3dd6398580f6881902699d05e8809">~CheckmateSearcher</a>();
+<a name="l00069"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#545db28c61c4a8defc142e77aa18a093">00069</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#545db28c61c4a8defc142e77aa18a093">totalNodeCount</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#3a8603d06c882f034fb4565b586c7bc7" title="objectが生成されてから消費したノード数">total_node_count</a>; }
+<a name="l00070"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#2b589b53bc5f5b8957afd24bc2d58c4f">00070</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#2b589b53bc5f5b8957afd24bc2d58c4f">totalNodeLimit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a76b27085ee99efbddd6f5e4f8df2f8b" title="objectが生成されてから消費可能なノード数">total_node_limit</a>; }
+<a name="l00071"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a5b9ca44237235ffaac17cd6655ac528">00071</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a5b9ca44237235ffaac17cd6655ac528">verbose</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#4648177cdcfc4be1ce82fd33b0d945d1">verbose_destructor</a>; }
+<a name="l00072"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#cad727fe2464314a1b1129773917f75c">00072</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#cad727fe2464314a1b1129773917f75c">setVerbose</a>(<span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a5b9ca44237235ffaac17cd6655ac528">verbose</a>=<span class="keyword">true</span>) { <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#4648177cdcfc4be1ce82fd33b0d945d1">verbose_destructor</a> = <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a5b9ca44237235ffaac17cd6655ac528">verbose</a>; }
+<a name="l00079"></a>00079       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00080"></a>00080       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>
+<a name="l00081"></a>00081       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#ac3a33c19587265f870825bd9e96af45" title="stateがPから詰む局面かを返す.">hasCheckmateMove</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, 
+<a name="l00082"></a>00082                        <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, 
+<a name="l00083"></a>00083                        <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a" title="現在の探索で消費可能なノード数">search_node_limit</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move);
+<a name="l00084"></a>00084       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> 
+<a name="l00085"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#976c2b61e9a5b4ef83ebf26da3e03dff">00085</a>       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#ac3a33c19587265f870825bd9e96af45" title="stateがPから詰む局面かを返す.">hasCheckmateMove</a>(<a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>,
+<a name="l00086"></a>00086                        <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, <span class="keywordtype">size_t</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move)
+<a name="l00087"></a>00087       {
+<a name="l00088"></a>00088         <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a> == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00089"></a>00089           <span class="keywordflow">return</span> hasCheckmateMove&lt;BLACK&gt;(state, key, path, limit, best_move);
+<a name="l00090"></a>00090         <span class="keywordflow">else</span>
+<a name="l00091"></a>00091           <span class="keywordflow">return</span> hasCheckmateMove&lt;WHITE&gt;(state, key, path, limit, best_move);
+<a name="l00092"></a>00092       }
+<a name="l00102"></a>00102       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00103"></a>00103       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>
+<a name="l00104"></a>00104       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#897477dc475ef179a6684d93093374ef" title="stateがPによって詰んでいる局面かを返す 今のところ打ち歩詰めには対応していない 王手がかかっていない時...">hasEscapeMove</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, <span class="keyword">const</span> HashKey&amp;, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, 
+<a name="l00105"></a>00105                     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a" title="現在の探索で消費可能なノード数">search_node_limit</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00106"></a>00106       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>
+<a name="l00107"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#069ed332d17dfaccb39eaadaa31f0c33">00107</a>       <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#897477dc475ef179a6684d93093374ef" title="stateがPによって詰んでいる局面かを返す 今のところ打ち歩詰めには対応していない 王手がかかっていない時...">hasEscapeMove</a>(<a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, 
+<a name="l00108"></a>00108                     <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, 
+<a name="l00109"></a>00109                     <span class="keywordtype">size_t</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)
+<a name="l00110"></a>00110       {
+<a name="l00111"></a>00111         <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a> == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00112"></a>00112           <span class="keywordflow">return</span> hasEscapeMove&lt;BLACK&gt;(state, key, path, limit, last_move);
+<a name="l00113"></a>00113         <span class="keywordflow">else</span>
+<a name="l00114"></a>00114           <span class="keywordflow">return</span> hasEscapeMove&lt;WHITE&gt;(state, key, path, limit, last_move);
+<a name="l00115"></a>00115       }
+<a name="l00125"></a>00125       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00126"></a>00126       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#32ef28878b04c084b79d43520f67eeae" title="attack¦">attack</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> proofLimit, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> disproofLimit, 
+<a name="l00127"></a>00127                   <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *parent, <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record);
+<a name="l00136"></a>00136       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00137"></a>00137       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#1107d5ee8d2ece0e2a628c1e3c4a4489" title="詰みを逃れる手 alt(P)による">defense</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> proofLimit, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> disproofLimit,
+<a name="l00138"></a>00138                    <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *parent, <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record);
+<a name="l00139"></a>00139 
+<a name="l00140"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#33777508f8276478273e17bdf0cb8634">00140</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">table_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#33777508f8276478273e17bdf0cb8634">getTable</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#14a4984804645a0adfc23a57cc46f05b">table</a>; }
+<a name="l00141"></a>00141     <span class="keyword">private</span>:
+<a name="l00147"></a>00147       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00148"></a>00148       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#f35c1b27b155f145704996b3d4cca233" title="attack の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う">setUpAttackNode</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record);
+<a name="l00154"></a>00154       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00155"></a>00155       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9093798cd6d1429b3bde1a4553801230" title="defense の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う">setUpDefenseNode</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record);
+<a name="l00156"></a>00156 
+<a name="l00157"></a>00157       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#cb16682eb1c4382ba702d014e471afb4">exceedNodeCount</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> futureCost) <span class="keyword">const</span>;
+<a name="l00158"></a>00158       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#28d9fecba4eb8b783129daccbe4aae87">exceedRootTolerance</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> proofNumber, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> disproofNumber,
+<a name="l00159"></a>00159                                       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> continuousNoExpandLoop);
+<a name="l00160"></a>00160     };
+<a name="l00161"></a>00161   } <span class="comment">// namespace checkmate</span>
+<a name="l00162"></a>00162   <span class="keyword">using</span> checkmate::CheckmateSearcher;
+<a name="l00163"></a>00163 } <span class="comment">// namespace osl</span>
+<a name="l00164"></a>00164 <span class="preprocessor">#endif // _CHECKMATE_SEARHCER_H</span>
+<a name="l00165"></a>00165 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00166"></a>00166 <span class="comment">// ;;; mode:c++</span>
+<a name="l00167"></a>00167 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00168"></a>00168 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

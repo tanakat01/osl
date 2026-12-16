@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchBase.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchBase.h</h1><a href="searchBase_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* searchBase.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _SEARCHBASE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _SEARCHBASE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="searchRecorder_8h.html">osl/search/searchRecorder.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="searchTable_8h.html">osl/search/searchTable.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="realizationProbability_8h.html">osl/search/realizationProbability.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="searchWindow_8h.html">osl/search/searchWindow.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="fixedEval_8h.html">osl/search/fixedEval.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="hashCollision_8h.html">osl/hash/hashCollision.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00016"></a>00016 <span class="keyword">namespace </span>osl
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00019"></a>00019   {
+<a name="l00020"></a>00020     <span class="keyword">class </span>SimpleHashTable;
+<a name="l00021"></a>00021 
+<a name="l00026"></a>00026     <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Eval, 
+<a name="l00027"></a>00027              <span class="keyword">typename</span> Table, <span class="keyword">typename</span> Recorder, <span class="keyword">typename</span> Probabilities&gt;
+<a name="l00028"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html">00028</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド.">SearchBase</a> : <span class="keyword">protected</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html">FixedEval</a>
+<a name="l00029"></a>00029     {
+<a name="l00030"></a>00030       <span class="comment">// types</span>
+<a name="l00031"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#8738a8eaa910a6c089796757c3bfbb00">00031</a>       <span class="keyword">typedef</span> Eval <a class="code" href="classosl_1_1eval_1_1ProgressEval.html">eval_t</a>;
+<a name="l00032"></a>00032     
+<a name="l00033"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#aa006880feebe87f73d760b7728f1042">00033</a>       <span class="keyword">typedef</span> Probabilities <a class="code" href="structosl_1_1search_1_1RealizationProbability.html">Probabilities_t</a>;
+<a name="l00034"></a>00034     <span class="keyword">protected</span>:
+<a name="l00035"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">00035</a>       Recorder&amp; <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>;
+<a name="l00036"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">00036</a>       Table *<a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">table</a>;             <span class="comment">// acquaintance</span>
+<a name="l00037"></a>00037     <span class="keyword">public</span>:
+<a name="l00038"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#ece17f9af17b505df16d96c4d816e073">00038</a>       <a class="code" href="structosl_1_1search_1_1SearchBase.html#ece17f9af17b505df16d96c4d816e073">SearchBase</a>(Recorder&amp; r, Table *t) 
+<a name="l00039"></a>00039         : <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>(r), <a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">table</a>(t)
+<a name="l00040"></a>00040       {
+<a name="l00041"></a>00041         assert(<a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">table</a>);
+<a name="l00042"></a>00042         assert(<a class="code" href="classosl_1_1search_1_1FixedEval.html#d66c70f740c7a098ef7d6ae51190737b" title="この値を越えれば勝.">winThreshold</a>(<a class="code" href="namespaceosl.html">BLACK</a>) &gt; eval_t::infty());
+<a name="l00043"></a>00043       }
+<a name="l00044"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#77e36628baa1b30c537dedc8098e2aa8">00044</a>       <span class="keyword">virtual</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#77e36628baa1b30c537dedc8098e2aa8">~SearchBase</a>() {}
+<a name="l00045"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#beda05f4563c98b9249dd1828d3162bc">00045</a>       <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#beda05f4563c98b9249dd1828d3162bc">abort</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }
+<a name="l00046"></a>00046 
+<a name="l00055"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#c8518a2802eaf8feb09c7dd28ecb3fd0">00055</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#c8518a2802eaf8feb09c7dd28ecb3fd0" title="テーブルの指手の正しさを確かめる">validTableMove</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00056"></a>00056                           <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&amp; move, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>)<span class="keyword"> const</span>
+<a name="l00057"></a>00057 <span class="keyword">      </span>{
+<a name="l00058"></a>00058         <span class="keywordflow">if</span> ((limit &lt; move.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>()) || (! move.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>()))
+<a name="l00059"></a>00059           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00060"></a>00060         <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>().<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00061"></a>00061           <span class="keywordflow">return</span> <span class="keyword">false</span>;         <span class="comment">// TODO: この条件分岐は取れそうな気がする</span>
+<a name="l00062"></a>00062         <span class="keyword">const</span> <span class="keywordtype">bool</span> valid
+<a name="l00063"></a>00063           = ((move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>().<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == state.getTurn())
+<a name="l00064"></a>00064              &amp;&amp; state.isAlmostValidMove&lt;<span class="keyword">false</span>&gt;(move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>()));
+<a name="l00065"></a>00065         <span class="keywordflow">if</span> (! valid)
+<a name="l00066"></a>00066         {
+<a name="l00067"></a>00067           <span class="comment">// 本来ここに来てはいけない</span>
+<a name="l00068"></a>00068           <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>.recordInvalidMoveInTable(state, move, limit);
+<a name="l00069"></a>00069           <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1hash_1_1HashCollision.html" title="ハッシュの衝突を検出した時に throw するために使う.">hash::HashCollision</a>();
+<a name="l00070"></a>00070         }
+<a name="l00071"></a>00071         <span class="keywordflow">return</span> valid;
+<a name="l00072"></a>00072       }
+<a name="l00073"></a>00073 
+<a name="l00074"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#b78b89a7a7ebfc9994bc8a34ff136bc8">00074</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#b78b89a7a7ebfc9994bc8a34ff136bc8">recordLowerBound</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P,
+<a name="l00075"></a>00075                             <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>,
+<a name="l00076"></a>00076                             <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; best_move, <span class="keywordtype">int</span> val)<span class="keyword"> const</span>
+<a name="l00077"></a>00077 <span class="keyword">      </span>{
+<a name="l00078"></a>00078         assert(limit &gt;= 0);
+<a name="l00079"></a>00079         <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>.tableStoreLowerBound(P, best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#c4f9c8019278e2d5704eff40858dc0ad">moveLogProb</a>(), val, limit);
+<a name="l00080"></a>00080         <span class="keywordflow">if</span> (best_move.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>())
+<a name="l00081"></a>00081         {
+<a name="l00082"></a>00082           <span class="comment">// 局面表の再利用をしている場合，best_move.record は null の場合あり</span>
+<a name="l00083"></a>00083           <span class="keywordflow">if</span> (! (<a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">isWinValue</a>(P, val) || <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P), val)
+<a name="l00084"></a>00084                  || (val == <a class="code" href="classosl_1_1search_1_1FixedEval.html#c3094f82363fcd285af8d10580f24257">drawValue</a>()) || best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>().<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>()
+<a name="l00085"></a>00085                  || <a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">table</a>-&gt;minimumRecordLimit() &gt;= 0))
+<a name="l00086"></a>00086           {
+<a name="l00087"></a>00087             assert(best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a> || <a class="code" href="structosl_1_1search_1_1SearchBase.html#beda05f4563c98b9249dd1828d3162bc">abort</a>(best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>()));
+<a name="l00088"></a>00088           }
+<a name="l00089"></a>00089           <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> store_move = best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#c4f9c8019278e2d5704eff40858dc0ad">moveLogProb</a>();
+<a name="l00090"></a>00090           store_move.<a class="code" href="classosl_1_1MoveLogProb.html#a1a2138d5b5b8034d9ceeea66db7b74a3" title="logProb を数字上最低 l にする.">setLogProbAtLeast</a>(Probabilities::TableMove);
+<a name="l00091"></a>00091           record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#f3d3157a8dcc2890b269951e0a556848" title="lowerBound の設定.">setLowerBound</a>(P, limit, 
+<a name="l00092"></a>00092                                 <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>(store_move, best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>), val);
+<a name="l00093"></a>00093         }
+<a name="l00094"></a>00094         <span class="keywordflow">else</span>
+<a name="l00095"></a>00095         {
+<a name="l00096"></a>00096           record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#f3d3157a8dcc2890b269951e0a556848" title="lowerBound の設定.">setLowerBound</a>(P, limit, best_move, val);
+<a name="l00097"></a>00097         }
+<a name="l00098"></a>00098       }
+<a name="l00099"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#57c1f87a3a4e8fac251c33e7bafe8a8a">00099</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#57c1f87a3a4e8fac251c33e7bafe8a8a">recordUpperBound</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P,
+<a name="l00100"></a>00100                             <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>,
+<a name="l00101"></a>00101                             <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>&amp; best_move, <span class="keywordtype">int</span> val)<span class="keyword"> const</span>
+<a name="l00102"></a>00102 <span class="keyword">      </span>{
+<a name="l00103"></a>00103         assert(limit &gt;= 0);
+<a name="l00104"></a>00104         <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>.tableStoreUpperBound(P, best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#c4f9c8019278e2d5704eff40858dc0ad">moveLogProb</a>(), val, limit);
+<a name="l00105"></a>00105 
+<a name="l00106"></a>00106         <span class="keywordflow">if</span> (best_move.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>())
+<a name="l00107"></a>00107         {
+<a name="l00108"></a>00108           <span class="keywordflow">if</span> (! (<a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">isWinValue</a>(P, val) || <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P), val)
+<a name="l00109"></a>00109                  || (val == <a class="code" href="classosl_1_1search_1_1FixedEval.html#c3094f82363fcd285af8d10580f24257">drawValue</a>()) || best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>().<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>()
+<a name="l00110"></a>00110                  || <a class="code" href="structosl_1_1search_1_1SearchBase.html#08b256ece83a37b0af06f5e8013449ab">table</a>-&gt;minimumRecordLimit() &gt;= 0))
+<a name="l00111"></a>00111             assert(best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a> || <a class="code" href="structosl_1_1search_1_1SearchBase.html#beda05f4563c98b9249dd1828d3162bc">abort</a>(best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>()));
+<a name="l00112"></a>00112           <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> store_move = best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#c4f9c8019278e2d5704eff40858dc0ad">moveLogProb</a>();
+<a name="l00113"></a>00113           store_move.<a class="code" href="classosl_1_1MoveLogProb.html#a1a2138d5b5b8034d9ceeea66db7b74a3" title="logProb を数字上最低 l にする.">setLogProbAtLeast</a>(Probabilities::TableMove);
+<a name="l00114"></a>00114           record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#63cb6cbd445b113fae26da8a1524f4e4" title="upperBound の設定.">setUpperBound</a>(P, limit, 
+<a name="l00115"></a>00115                                 <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>(store_move, best_move.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>), val);
+<a name="l00116"></a>00116         }
+<a name="l00117"></a>00117         <span class="keywordflow">else</span>
+<a name="l00118"></a>00118         {
+<a name="l00119"></a>00119           record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#63cb6cbd445b113fae26da8a1524f4e4" title="upperBound の設定.">setUpperBound</a>(P, limit, best_move, val);
+<a name="l00120"></a>00120         }
+<a name="l00121"></a>00121       }
+<a name="l00122"></a>00122     <span class="keyword">private</span>:
+<a name="l00123"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#0c39d538d228ecc7e177c50250738f7e">00123</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#0c39d538d228ecc7e177c50250738f7e">recordCheckmateResult</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record,
+<a name="l00124"></a>00124                                  <span class="keywordtype">int</span> val, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00125"></a>00125 <span class="keyword">      </span>{
+<a name="l00126"></a>00126         assert(<a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">isWinValue</a>(P,val) || <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">isWinValue</a>(<a class="code" href="namespaceosl.html">alt</a>(P),val));
+<a name="l00127"></a>00127         <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = <a class="code" href="structosl_1_1search_1_1SearchTable.html#8c5a526a018b244a555ca4d15d082291" title="詰を発見した場合に探索深さとして記録する数値 (上書きされないように大きくする)">SearchTable::CheckmateSpecialDepth</a>;
+<a name="l00128"></a>00128         <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> best_move(move, 101);
+<a name="l00129"></a>00129         <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>.tableStoreLowerBound(P, best_move, val, limit);
+<a name="l00130"></a>00130         <a class="code" href="structosl_1_1search_1_1SearchBase.html#ba728055b419956dddc6c0c733cf82f1">recorder</a>.tableStoreUpperBound(P, best_move, val, limit);
+<a name="l00131"></a>00131         record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#deffeccaac6f483b109e3eadce0d69d3" title="値を書き込む.">setAbsoluteValue</a>(best_move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>(), val,
+<a name="l00132"></a>00132                                  <a class="code" href="structosl_1_1search_1_1SearchTable.html#8c5a526a018b244a555ca4d15d082291" title="詰を発見した場合に探索深さとして記録する数値 (上書きされないように大きくする)">SearchTable::CheckmateSpecialDepth</a>);
+<a name="l00133"></a>00133       }
+<a name="l00134"></a>00134     <span class="keyword">public</span>:
+<a name="l00136"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#6eab4470762c8f48bdd3ab732e7f696c">00136</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#6eab4470762c8f48bdd3ab732e7f696c" title="詰将棋の見つけた勝">recordWinByCheckmate</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record,
+<a name="l00137"></a>00137                                 <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> check_move)<span class="keyword"> const</span>
+<a name="l00138"></a>00138 <span class="keyword">      </span>{
+<a name="l00139"></a>00139         assert(record);
+<a name="l00140"></a>00140         <a class="code" href="structosl_1_1search_1_1SearchBase.html#0c39d538d228ecc7e177c50250738f7e">recordCheckmateResult</a>(P, record, <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">winByCheckmate</a>(P), check_move);
+<a name="l00141"></a>00141       }
+<a name="l00143"></a><a class="code" href="structosl_1_1search_1_1SearchBase.html#0510b97abcc8cedcd8e8abebbbae0220">00143</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1SearchBase.html#0510b97abcc8cedcd8e8abebbbae0220" title="詰将棋の見つけた敗">recordLoseByCheckmate</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record)<span class="keyword"> const</span>
+<a name="l00144"></a>00144 <span class="keyword">      </span>{
+<a name="l00145"></a>00145         assert(record);
+<a name="l00146"></a>00146         <a class="code" href="structosl_1_1search_1_1SearchBase.html#0c39d538d228ecc7e177c50250738f7e">recordCheckmateResult</a>(P, record, <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">winByCheckmate</a>(<a class="code" href="namespaceosl.html">alt</a>(P)), <a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00147"></a>00147       }
+<a name="l00148"></a>00148 
+<a name="l00149"></a>00149       <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#5700c1aecac731f25bb6719e7f1491d9" title="勝かどうか.">FixedEval::isWinValue</a>;
+<a name="l00150"></a>00150       <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#5bf3336d539bc8d1b260a764c9e27426" title="詰による勝">FixedEval::winByCheckmate</a>;
+<a name="l00151"></a>00151       <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#6de428af266f315aa9f372d38fdbe5e7" title="相手の王手千日手，打歩詰.">FixedEval::winByFoul</a>;
+<a name="l00152"></a>00152       <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#7083e6ddf88a5741a529fc9e2e4e1cb9" title="駒得するループ.">FixedEval::winByLoop</a>;
+<a name="l00153"></a>00153       <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#be662391a13731791759552713cb2e39" title="探索windowの下限 (負けでも更新される値)">FixedEval::minusInfty</a>;
+<a name="l00154"></a>00154       <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1FixedEval.html#c3094f82363fcd285af8d10580f24257">FixedEval::drawValue</a>;
+<a name="l00155"></a>00155     
+<a name="l00156"></a>00156     };
+<a name="l00157"></a>00157   } <span class="comment">// namespace search</span>
+<a name="l00158"></a>00158 } <span class="comment">// namespace osl</span>
+<a name="l00159"></a>00159 
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161 <span class="preprocessor">#endif </span><span class="comment">/* _SEARCHBASE_H */</span>
+<a name="l00162"></a>00162 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00163"></a>00163 <span class="comment">// ;;; mode:c++</span>
+<a name="l00164"></a>00164 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00165"></a>00165 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

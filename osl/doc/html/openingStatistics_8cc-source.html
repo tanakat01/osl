@@ -1,0 +1,346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>openingStatistics.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>openingStatistics.cc</h1><a href="openingStatistics_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="openingBook_8h.html">osl/record/opening/openingBook.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="kanjiPrint_8h.html">osl/record/kanjiPrint.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="quiescenceSearch2_8h.html">osl/search/quiescenceSearch2.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="quiescenceSearch2_8tcc.html">osl/search/quiescenceSearch2.tcc</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleHashTable_8h.html">osl/search/simpleHashTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="pieceEval_8h.html">osl/eval/pieceEval.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="math_8h.html">osl/misc/math.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="fixedEval_8h.html">osl/search/fixedEval.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;boost/program_options.hpp&gt;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &lt;boost/progress.hpp&gt;</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include &lt;boost/format.hpp&gt;</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include &lt;boost/lambda/lambda.hpp&gt;</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include &lt;boost/lambda/bind.hpp&gt;</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include &lt;deque&gt;</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;vector&gt;</span>
+<a name="l00020"></a>00020 
+<a name="l00021"></a>00021 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include "<a class="code" href="record_8h.html">osl/record/record.h</a>"</span>
+<a name="l00024"></a>00024 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00025"></a>00025 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00026"></a>00026 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="keyword">using namespace </span>boost::lambda;
+<a name="l00029"></a>00029 <span class="keyword">using namespace </span>osl::record::opening;
+<a name="l00030"></a>00030 
+<a name="l00031"></a><a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">00031</a> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">osl::Player</a> <a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> = <a class="code" href="namespaceosl.html">osl::BLACK</a>;
+<a name="l00032"></a><a class="code" href="openingStatistics_8cc.html#9ad20ba5fdf6fbf4daf792b06b21a09f">00032</a> <span class="keywordtype">bool</span> <a class="code" href="openingStatistics_8cc.html#9ad20ba5fdf6fbf4daf792b06b21a09f">is_dump</a> = <span class="keyword">false</span>;
+<a name="l00033"></a><a class="code" href="openingStatistics_8cc.html#6ec724a8da20736bee0b8cb68826095d">00033</a> <span class="keywordtype">int</span> <a class="code" href="openingStatistics_8cc.html#6ec724a8da20736bee0b8cb68826095d">error_threshold</a> = 500;
+<a name="l00034"></a><a class="code" href="openingStatistics_8cc.html#270efa2fd42a8ca517f88308e3111688">00034</a> <span class="keywordtype">int</span> <a class="code" href="openingStatistics_8cc.html#270efa2fd42a8ca517f88308e3111688">is_determinate</a> = 0;    <span class="comment">// test only top n moves.  0 for all</span>
+<a name="l00035"></a><a class="code" href="openingStatistics_8cc.html#d27591ad164ff4e26e9282e0a5c04499">00035</a> <span class="keywordtype">int</span> <a class="code" href="openingStatistics_8cc.html#c1c5908eb40cf50e444c52cac89b6856">max_depth</a>, <a class="code" href="openingStatistics_8cc.html#d27591ad164ff4e26e9282e0a5c04499">non_determinate_depth</a>;
+<a name="l00036"></a><a class="code" href="openingStatistics_8cc.html#a422b0077d0c570937a73aa5b8eb4440">00036</a> <span class="keywordtype">double</span> <a class="code" href="openingStatistics_8cc.html#a422b0077d0c570937a73aa5b8eb4440">ratio</a>;              <span class="comment">// use moves[n+1] when the weight[n+1] &gt;= ratio*weight[n]</span>
+<a name="l00037"></a><a class="code" href="openingStatistics_8cc.html#e31e2749ac143710f8c526da31ffd3b5">00037</a> <span class="keywordtype">bool</span> <a class="code" href="openingStatistics_8cc.html#e31e2749ac143710f8c526da31ffd3b5">is_quick</a> = <span class="keyword">false</span>;
+<a name="l00038"></a>00038 
+<a name="l00039"></a><a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">00039</a> boost::shared_ptr&lt;osl::NumEffectState&gt; <a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a>;
+<a name="l00040"></a><a class="code" href="openingStatistics_8cc.html#6eea313aa282675aba64e07e3ddc3abb">00040</a> <span class="keywordtype">size_t</span> <a class="code" href="openingStatistics_8cc.html#6eea313aa282675aba64e07e3ddc3abb">state_count</a> = 0;
+<a name="l00041"></a>00041 
+<a name="l00049"></a><a class="code" href="openingStatistics_8cc.html#d92f7f1f189ada2cb58fd78a717298eb">00049</a> <span class="keywordtype">int</span> <a class="code" href="opening-validator_8cc.html#ce03687b4003a09bffe6a715f8f5aada">qsearch</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1state_1_1SimpleState.html">osl::state::SimpleState</a> &amp;s, 
+<a name="l00050"></a>00050             <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; lastMove)
+<a name="l00051"></a>00051 {
+<a name="l00052"></a>00052   <span class="keywordflow">if</span> (<a class="code" href="openingStatistics_8cc.html#e31e2749ac143710f8c526da31ffd3b5">is_quick</a>) <span class="keywordflow">return</span> 0;
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1search_1_1QuiescenceSearch2.html" title="取り合い探索 (静止探索).">osl::search::QuiescenceSearch2&lt;osl::eval::PieceEval&gt;</a> <a class="code" href="range-vs-nodes_8cc.html#cc00ef15905c1616715bef1f386113be">qsearch_t</a>;
+<a name="l00055"></a>00055   <a class="code" href="classosl_1_1hash_1_1HashState.html">osl::state::HashEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(s);
+<a name="l00056"></a>00056   <a class="code" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">osl::search::SimpleHashTable</a> table(100000, -1, <span class="keyword">false</span>);
+<a name="l00057"></a>00057   <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">osl::search::SearchState2Core::checkmate_t</a> checkmate_searcher;
+<a name="l00058"></a>00058   <a class="code" href="classosl_1_1search_1_1SearchState2Core.html">osl::search::SearchState2Core</a> core(state, checkmate_searcher);
+<a name="l00059"></a>00059   qsearch_t qs(core, table);
+<a name="l00060"></a>00060   <a class="code" href="classosl_1_1eval_1_1PieceEval.html" title="駒の価値ベースの評価関数.">osl::eval::PieceEval</a> ev(state);
+<a name="l00061"></a>00061   <span class="keywordflow">return</span> qs.search(state.getTurn(), ev, lastMove, 4);
+<a name="l00062"></a>00062 }
+<a name="l00063"></a>00063 
+<a name="l00064"></a><a class="code" href="openingStatistics_8cc.html#d5f2c9fc095551d080362e045bd9496d">00064</a> <span class="keywordtype">void</span> <a class="code" href="openingStatistics_8cc.html#d5f2c9fc095551d080362e045bd9496d">showStatistics</a>(<span class="keyword">const</span> std::deque&lt;int&gt;&amp; src)
+<a name="l00065"></a>00065 {
+<a name="l00066"></a>00066   <span class="keywordtype">double</span> sum, mean, var, dev, skew, kurt;
+<a name="l00067"></a>00067   <a class="code" href="namespaceosl_1_1misc.html">osl::misc::computeStats</a>(src.begin(), src.end(), sum, mean, var, dev, skew, kurt);
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069   std::cout &lt;&lt; boost::format(<span class="stringliteral">" total: %g\n"</span>)  % src.size()
+<a name="l00070"></a>00070             &lt;&lt; boost::format(<span class="stringliteral">" mean:  %g\n"</span>) % mean
+<a name="l00071"></a>00071             &lt;&lt; boost::format(<span class="stringliteral">" dev:   %g\n"</span>)  % dev;
+<a name="l00072"></a>00072 }
+<a name="l00073"></a>00073 
+<a name="l00074"></a><a class="code" href="openingStatistics_8cc.html#dd2606585671dc6856d3f9611c0ad387">00074</a> <span class="keywordtype">void</span> <a class="code" href="openingStatistics_8cc.html#dd2606585671dc6856d3f9611c0ad387">printUsage</a>(std::ostream&amp; out, 
+<a name="l00075"></a>00075                 <span class="keywordtype">char</span> **argv,
+<a name="l00076"></a>00076                 <span class="keyword">const</span> boost::program_options::options_description&amp; command_line_options)
+<a name="l00077"></a>00077 {
+<a name="l00078"></a>00078   out &lt;&lt;
+<a name="l00079"></a>00079     <span class="stringliteral">"Usage: "</span> &lt;&lt; argv[0] &lt;&lt; <span class="stringliteral">" [options] &lt;a_joseki_file.dat&gt;\n"</span>
+<a name="l00080"></a>00080       &lt;&lt; command_line_options 
+<a name="l00081"></a>00081       &lt;&lt; std::endl;
+<a name="l00082"></a>00082 }
+<a name="l00083"></a>00083 
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085 
+<a name="l00086"></a><a class="code" href="openingStatistics_8cc.html#1c82310229d473eb3e8b4bdadc99b525">00086</a> <span class="keywordtype">void</span> <a class="code" href="openingStatistics_8cc.html#1c82310229d473eb3e8b4bdadc99b525">doMain</a>(<span class="keyword">const</span> std::string&amp; file_name)
+<a name="l00087"></a>00087 {
+<a name="l00088"></a>00088   <a class="code" href="classosl_1_1record_1_1KanjiPrint.html" title="局面を漢字でカラーで表示する.">osl::record::KanjiPrint</a> printer(std::cerr, 
+<a name="l00089"></a>00089                                   boost::shared_ptr&lt;osl::record::Characters&gt;(
+<a name="l00090"></a>00090                                             <span class="keyword">new</span> <a class="code" href="structosl_1_1record_1_1KIFCharacters.html" title="柿木形式（KIF）。頭にv">osl::record::KIFCharacters</a>())
+<a name="l00091"></a>00091                                   );
+<a name="l00092"></a>00092   <a class="code" href="classosl_1_1record_1_1opening_1_1WeightedBook.html" title="StateとWMoveを保持する.">WeightedBook</a> <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>(file_name.c_str());
+<a name="l00093"></a>00093   <span class="keywordtype">bool</span> states[<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>.getTotalState()];
+<a name="l00094"></a>00094   memset(states, 0, <span class="keyword">sizeof</span>(<span class="keywordtype">bool</span>) * <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>.getTotalState());
+<a name="l00095"></a>00095   boost::progress_display progress(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>.getTotalState());
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097   <span class="keyword">typedef</span> std::pair&lt;int, int&gt; state_depth_t;
+<a name="l00098"></a>00098   <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;state_depth_t&gt;</a> stateToVisit;
+<a name="l00099"></a>00099   stateToVisit.push_back(state_depth_t(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>.getStartState(), 1)); <span class="comment">// root is 1</span>
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101   <span class="keyword">typedef</span> std::pair&lt;int, int&gt; eval_depth_t;
+<a name="l00102"></a>00102   std::deque&lt;eval_depth_t&gt; evals;
+<a name="l00103"></a>00103   <span class="keywordtype">long</span> finishing_games = 0;
+<a name="l00104"></a>00104 
+<a name="l00105"></a>00105   <span class="keywordflow">while</span> (!stateToVisit.empty())
+<a name="l00106"></a>00106   {
+<a name="l00107"></a>00107     <span class="keyword">const</span> state_depth_t state_depth = stateToVisit.back();
+<a name="l00108"></a>00108     <span class="keyword">const</span> <span class="keywordtype">int</span> stateIndex = state_depth.first;
+<a name="l00109"></a>00109     <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>      = state_depth.second;
+<a name="l00110"></a>00110     stateToVisit.pop_back();
+<a name="l00111"></a>00111     states[stateIndex] = <span class="keyword">true</span>;
+<a name="l00112"></a>00112     ++progress;
+<a name="l00113"></a>00113 
+<a name="l00114"></a>00114     <span class="keyword">const</span> <a class="code" href="classosl_1_1state_1_1SimpleState.html">osl::state::SimpleState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a> = <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>.getBoard(stateIndex);
+<a name="l00115"></a>00115 
+<a name="l00116"></a>00116     <span class="comment">// see if the state presents in the book</span>
+<a name="l00117"></a>00117     <span class="keywordflow">if</span> (<a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a> &amp;&amp; 
+<a name="l00118"></a>00118         state == *<a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a>)
+<a name="l00119"></a>00119       ++<a class="code" href="openingStatistics_8cc.html#6eea313aa282675aba64e07e3ddc3abb">state_count</a>;
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121     <span class="keyword">typedef</span> std::vector&lt;WMove&gt; WMoveContainer;
+<a name="l00122"></a>00122     WMoveContainer <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a> = <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>.getMoves(stateIndex);
+<a name="l00123"></a>00123     <span class="keywordflow">if</span> ( !moves.empty() &amp;&amp;
+<a name="l00124"></a>00124           ((<a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> == <a class="code" href="namespaceosl.html">osl::BLACK</a> &amp;&amp; depth % 2 == 1) ||
+<a name="l00125"></a>00125            (<a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> == <a class="code" href="namespaceosl.html">osl::WHITE</a> &amp;&amp; depth % 2 == 0)) )
+<a name="l00126"></a>00126     {
+<a name="l00127"></a>00127       std::sort(moves.begin(), moves.end(), 
+<a name="l00128"></a>00128                 bind(&amp;<a class="code" href="classosl_1_1record_1_1opening_1_1WMove.html#10a19920fdce0a4e4e9a5761625eb7f7">osl::record::opening::WMove::getWeight</a>, _1) &gt;
+<a name="l00129"></a>00129                 bind(&amp;<a class="code" href="classosl_1_1record_1_1opening_1_1WMove.html#10a19920fdce0a4e4e9a5761625eb7f7">osl::record::opening::WMove::getWeight</a>, _2) );
+<a name="l00130"></a>00130       <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">min</a> = 1;
+<a name="l00131"></a>00131       <span class="keywordflow">if</span> (<a class="code" href="openingStatistics_8cc.html#270efa2fd42a8ca517f88308e3111688">is_determinate</a>) 
+<a name="l00132"></a>00132       {
+<a name="l00133"></a>00133         min = moves.at(0).getWeight();
+<a name="l00134"></a>00134         <span class="keywordflow">if</span> (depth &lt;= <a class="code" href="openingStatistics_8cc.html#d27591ad164ff4e26e9282e0a5c04499">non_determinate_depth</a>) 
+<a name="l00135"></a>00135         {
+<a name="l00136"></a>00136           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=1; i&lt;=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(<a class="code" href="openingStatistics_8cc.html#270efa2fd42a8ca517f88308e3111688">is_determinate</a>, (<span class="keywordtype">int</span>)moves.size()-1); ++i) 
+<a name="l00137"></a>00137           {
+<a name="l00138"></a>00138             <span class="keyword">const</span> <span class="keywordtype">int</span> weight = moves.at(i).getWeight();
+<a name="l00139"></a>00139             <span class="keywordflow">if</span> ((<span class="keywordtype">double</span>)weight &lt; (<span class="keywordtype">double</span>)moves.at(i-1).getWeight()*<a class="code" href="openingStatistics_8cc.html#a422b0077d0c570937a73aa5b8eb4440">ratio</a>)
+<a name="l00140"></a>00140               <span class="keywordflow">break</span>;
+<a name="l00141"></a>00141             min = weight;
+<a name="l00142"></a>00142           }
+<a name="l00143"></a>00143         }
+<a name="l00144"></a>00144       }
+<a name="l00145"></a>00145 
+<a name="l00146"></a>00146       WMoveContainer::iterator each = moves.begin();
+<a name="l00147"></a>00147       <span class="keywordflow">for</span> (; each != moves.end(); ++each)
+<a name="l00148"></a>00148       {
+<a name="l00149"></a>00149         <span class="keywordflow">if</span> (each-&gt;getWeight() &lt; min)
+<a name="l00150"></a>00150           <span class="keywordflow">break</span>;
+<a name="l00151"></a>00151       }
+<a name="l00152"></a>00152       moves.erase(each, moves.end());
+<a name="l00153"></a>00153     }
+<a name="l00154"></a>00154 
+<a name="l00155"></a>00155     <span class="keywordflow">if</span> (moves.empty() || depth &gt; <a class="code" href="openingStatistics_8cc.html#c1c5908eb40cf50e444c52cac89b6856">max_depth</a>) <span class="comment">// found leaves</span>
+<a name="l00156"></a>00156     {
+<a name="l00157"></a>00157       <span class="keyword">const</span> <span class="keywordtype">int</span> value = <a class="code" href="opening-validator_8cc.html#ce03687b4003a09bffe6a715f8f5aada">qsearch</a>(state, <a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">osl::Move::PASS</a>(<a class="code" href="namespaceosl.html">alt</a>(state.<a class="code" href="classosl_1_1state_1_1SimpleState.html#f1e7d664d5b9ff9b59eafd37a65e07f5">getTurn</a>())));
+<a name="l00158"></a>00158       <span class="keywordflow">if</span> ( (<a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> == <a class="code" href="namespaceosl.html">osl::BLACK</a> &amp;&amp; value &lt; -1 * <a class="code" href="openingStatistics_8cc.html#6ec724a8da20736bee0b8cb68826095d">error_threshold</a>) ||
+<a name="l00159"></a>00159            (<a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> == <a class="code" href="namespaceosl.html">osl::WHITE</a> &amp;&amp; value &gt; <a class="code" href="openingStatistics_8cc.html#6ec724a8da20736bee0b8cb68826095d">error_threshold</a>) )
+<a name="l00160"></a>00160       {
+<a name="l00161"></a>00161         ++finishing_games;
+<a name="l00162"></a>00162         <span class="keywordflow">if</span> (<a class="code" href="openingStatistics_8cc.html#9ad20ba5fdf6fbf4daf792b06b21a09f">is_dump</a>)
+<a name="l00163"></a>00163         {
+<a name="l00164"></a>00164           std::cerr &lt;&lt; std::endl;
+<a name="l00165"></a>00165           std::cerr &lt;&lt; <span class="stringliteral">"eval: "</span> &lt;&lt; value &lt;&lt; std::endl;
+<a name="l00166"></a>00166           printer.<a class="code" href="classosl_1_1record_1_1KanjiPrint.html" title="出力">print</a>(state);
+<a name="l00167"></a>00167           std::cerr &lt;&lt; <span class="stringliteral">"piece value:"</span> &lt;&lt; osl::PieceEval(state).value() &lt;&lt; <span class="stringliteral">"\n"</span> &lt;&lt; state;
+<a name="l00168"></a>00168         }
+<a name="l00169"></a>00169       }
+<a name="l00170"></a>00170       <span class="keywordflow">else</span>
+<a name="l00171"></a>00171       {
+<a name="l00172"></a>00172         evals.push_back(eval_depth_t(value, depth));
+<a name="l00173"></a>00173       }
+<a name="l00174"></a>00174       <span class="keywordflow">continue</span>;
+<a name="l00175"></a>00175     }
+<a name="l00176"></a>00176 
+<a name="l00177"></a>00177     <span class="comment">// recursively search the tree</span>
+<a name="l00178"></a>00178     <span class="keywordflow">for</span> (std::vector&lt;WMove&gt;::const_iterator each = moves.begin();
+<a name="l00179"></a>00179          each != moves.end(); ++each)
+<a name="l00180"></a>00180     {
+<a name="l00181"></a>00181       <span class="keyword">const</span> <span class="keywordtype">int</span> nextIndex = each-&gt;getStateIndex();
+<a name="l00182"></a>00182       <span class="keywordflow">if</span> (! states[nextIndex])
+<a name="l00183"></a>00183         stateToVisit.push_back(state_depth_t(nextIndex, depth+1));
+<a name="l00184"></a>00184     } <span class="comment">// each wmove</span>
+<a name="l00185"></a>00185   } <span class="comment">// while loop</span>
+<a name="l00186"></a>00186 
+<a name="l00187"></a>00187   <span class="comment">// Show the result</span>
+<a name="l00188"></a>00188   std::cout &lt;&lt; std::endl;
+<a name="l00189"></a>00189   std::cout &lt;&lt; boost::format(<span class="stringliteral">"Book: %s\n"</span>) % file_name;
+<a name="l00190"></a>00190   std::cout &lt;&lt; boost::format(<span class="stringliteral">"Player: %s\n"</span>) % <a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a>;
+<a name="l00191"></a>00191   std::cout &lt;&lt; <span class="stringliteral">"FU=128 points\n"</span>;
+<a name="l00192"></a>00192   std::cout &lt;&lt; 
+<a name="l00193"></a>00193     boost::format(<span class="stringliteral">"#states: %d (+ %d finishing games over %d points; max %d)\n"</span>) 
+<a name="l00194"></a>00194                   % evals.size() 
+<a name="l00195"></a>00195                   % finishing_games 
+<a name="l00196"></a>00196                   % <a class="code" href="openingStatistics_8cc.html#6ec724a8da20736bee0b8cb68826095d">error_threshold</a> 
+<a name="l00197"></a>00197                   % <a class="code" href="openingStatistics_8cc.html#c1c5908eb40cf50e444c52cac89b6856">max_depth</a>;
+<a name="l00198"></a>00198   {
+<a name="l00199"></a>00199     std::cout &lt;&lt; <span class="stringliteral">"Eval\n"</span>;
+<a name="l00200"></a>00200     std::deque&lt;int&gt; tmp;
+<a name="l00201"></a>00201     <span class="keywordflow">for</span> (std::deque&lt;eval_depth_t&gt;::const_iterator each = evals.begin();
+<a name="l00202"></a>00202          each != evals.end(); ++each)
+<a name="l00203"></a>00203       tmp.push_back(each-&gt;first);
+<a name="l00204"></a>00204     <a class="code" href="openingStatistics_8cc.html#d5f2c9fc095551d080362e045bd9496d">showStatistics</a>(tmp);
+<a name="l00205"></a>00205   }
+<a name="l00206"></a>00206   {
+<a name="l00207"></a>00207     std::cout &lt;&lt; <span class="stringliteral">"Depth\n"</span>;
+<a name="l00208"></a>00208     std::deque&lt;int&gt; tmp;
+<a name="l00209"></a>00209     <span class="keywordflow">for</span> (std::deque&lt;eval_depth_t&gt;::const_iterator each = evals.begin();
+<a name="l00210"></a>00210          each != evals.end(); ++each)
+<a name="l00211"></a>00211       tmp.push_back(each-&gt;second);
+<a name="l00212"></a>00212     <a class="code" href="openingStatistics_8cc.html#d5f2c9fc095551d080362e045bd9496d">showStatistics</a>(tmp);
+<a name="l00213"></a>00213   }
+<a name="l00214"></a>00214   <span class="keywordflow">if</span> (<a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a>)
+<a name="l00215"></a>00215   {
+<a name="l00216"></a>00216     std::cout &lt;&lt; <span class="stringliteral">"\nthe state hits: "</span> &lt;&lt; <a class="code" href="openingStatistics_8cc.html#6eea313aa282675aba64e07e3ddc3abb">state_count</a> &lt;&lt; std::endl;
+<a name="l00217"></a>00217     printer.<a class="code" href="classosl_1_1record_1_1KanjiPrint.html" title="出力">print</a>(*<a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a>);
+<a name="l00218"></a>00218   }
+<a name="l00219"></a>00219 }
+<a name="l00220"></a>00220 
+<a name="l00221"></a>00221 
+<a name="l00222"></a><a class="code" href="openingStatistics_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00222</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00223"></a>00223 {
+<a name="l00224"></a>00224   std::string player_str;
+<a name="l00225"></a>00225   std::string file_name;
+<a name="l00226"></a>00226   <span class="keywordtype">size_t</span> csa_move_index;
+<a name="l00227"></a>00227   std::string csa_file_name;
+<a name="l00228"></a>00228 
+<a name="l00229"></a>00229   <span class="keyword">namespace </span>bp = boost::program_options;
+<a name="l00230"></a>00230   bp::variables_map vm;
+<a name="l00231"></a>00231   bp::options_description command_line_options;
+<a name="l00232"></a>00232   command_line_options.add_options()
+<a name="l00233"></a>00233     (<span class="stringliteral">"player,p"</span>, bp::value&lt;std::string&gt;(&amp;player_str)-&gt;default_value(<span class="stringliteral">"black"</span>),
+<a name="l00234"></a>00234      <span class="stringliteral">"specify a player, black or white, in whose point of view the book is validated. "</span>
+<a name="l00235"></a>00235      <span class="stringliteral">"default black."</span>)
+<a name="l00236"></a>00236     (<span class="stringliteral">"input-file,f"</span>, bp::value&lt;std::string&gt;(&amp;file_name)-&gt;default_value(<span class="stringliteral">"./joseki.dat"</span>),
+<a name="l00237"></a>00237      <span class="stringliteral">"a joseki file to validate."</span>)
+<a name="l00238"></a>00238     (<span class="stringliteral">"dump"</span>, bp::value&lt;bool&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#9ad20ba5fdf6fbf4daf792b06b21a09f">is_dump</a>)-&gt;default_value(<span class="keyword">false</span>),
+<a name="l00239"></a>00239      <span class="stringliteral">"dump finishing games' states"</span>)
+<a name="l00240"></a>00240     (<span class="stringliteral">"threshold"</span>, bp::value&lt;int&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#6ec724a8da20736bee0b8cb68826095d">error_threshold</a>)-&gt;default_value(500),
+<a name="l00241"></a>00241      <span class="stringliteral">"threshold of evaluatoin value to recognize a finishing game."</span>)
+<a name="l00242"></a>00242     (<span class="stringliteral">"determinate"</span>, bp::value&lt;int&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#270efa2fd42a8ca517f88308e3111688">is_determinate</a>)-&gt;default_value(0),
+<a name="l00243"></a>00243      <span class="stringliteral">"only search the top n moves.  (0 for all,  1 for determinate)."</span>)
+<a name="l00244"></a>00244     (<span class="stringliteral">"non-determinate-depth"</span>, bp::value&lt;int&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#d27591ad164ff4e26e9282e0a5c04499">non_determinate_depth</a>)-&gt;default_value(100),
+<a name="l00245"></a>00245      <span class="stringliteral">"use the best move where the depth is greater than this value"</span>)
+<a name="l00246"></a>00246     (<span class="stringliteral">"max-depth"</span>, bp::value&lt;int&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#c1c5908eb40cf50e444c52cac89b6856">max_depth</a>)-&gt;default_value(100),
+<a name="l00247"></a>00247      <span class="stringliteral">"do not go beyond this depth from the root"</span>)
+<a name="l00248"></a>00248     (<span class="stringliteral">"ratio"</span>, bp::value&lt;double&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#a422b0077d0c570937a73aa5b8eb4440">ratio</a>)-&gt;default_value(0.0),
+<a name="l00249"></a>00249      <span class="stringliteral">"skip move[i] (i &gt;= n), if weight[n] &lt; weight[n-1]*ratio"</span>)
+<a name="l00250"></a>00250     (<span class="stringliteral">"csa-move"</span>, bp::value&lt;size_t&gt;(&amp;csa_move_index)-&gt;default_value(1),
+<a name="l00251"></a>00251      <span class="stringliteral">"n-th-move state in the csa file"</span>)
+<a name="l00252"></a>00252     (<span class="stringliteral">"csa"</span>, bp::value&lt;std::string&gt;(&amp;csa_file_name)-&gt;default_value(<span class="stringliteral">""</span>),
+<a name="l00253"></a>00253      <span class="stringliteral">"a csa file name. See if a state in the game exists in the book or not."</span>)
+<a name="l00254"></a>00254     (<span class="stringliteral">"quick"</span>, bp::value&lt;bool&gt;(&amp;<a class="code" href="openingStatistics_8cc.html#e31e2749ac143710f8c526da31ffd3b5">is_quick</a>)-&gt;default_value(<span class="keyword">false</span>),
+<a name="l00255"></a>00255      <span class="stringliteral">"skip quiescence search."</span>)
+<a name="l00256"></a>00256     (<span class="stringliteral">"help,h"</span>, <span class="stringliteral">"show this help message."</span>);
+<a name="l00257"></a>00257   bp::positional_options_description p;
+<a name="l00258"></a>00258   p.add(<span class="stringliteral">"input-file"</span>, 1);
+<a name="l00259"></a>00259 
+<a name="l00260"></a>00260   <span class="keywordflow">try</span>
+<a name="l00261"></a>00261   {
+<a name="l00262"></a>00262     bp::store(
+<a name="l00263"></a>00263       bp::command_line_parser(
+<a name="l00264"></a>00264         argc, argv).options(command_line_options).positional(p).<a class="code" href="pin__perf_8cc.html#33dc7a5a51c590694293926221cbe851">run</a>(), vm);
+<a name="l00265"></a>00265     bp::notify(vm);
+<a name="l00266"></a>00266     <span class="keywordflow">if</span> (vm.count(<span class="stringliteral">"help"</span>))
+<a name="l00267"></a>00267     {
+<a name="l00268"></a>00268       <a class="code" href="openingStatistics_8cc.html#dd2606585671dc6856d3f9611c0ad387">printUsage</a>(std::cout, argv, command_line_options);
+<a name="l00269"></a>00269       <span class="keywordflow">return</span> 0;
+<a name="l00270"></a>00270     }
+<a name="l00271"></a>00271   }
+<a name="l00272"></a>00272   <span class="keywordflow">catch</span> (std::exception &amp;e)
+<a name="l00273"></a>00273   {
+<a name="l00274"></a>00274     std::cerr &lt;&lt; <span class="stringliteral">"error in parsing options\n"</span>
+<a name="l00275"></a>00275               &lt;&lt; e.what() &lt;&lt; std::endl;
+<a name="l00276"></a>00276     <a class="code" href="openingStatistics_8cc.html#dd2606585671dc6856d3f9611c0ad387">printUsage</a>(std::cerr, argv, command_line_options);
+<a name="l00277"></a>00277     <span class="keywordflow">return</span> 1;
+<a name="l00278"></a>00278   }
+<a name="l00279"></a>00279 
+<a name="l00280"></a>00280   <span class="keywordflow">if</span> (player_str == <span class="stringliteral">"black"</span>)
+<a name="l00281"></a>00281     <a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> = <a class="code" href="namespaceosl.html">osl::BLACK</a>;
+<a name="l00282"></a>00282   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (player_str == <span class="stringliteral">"white"</span>)
+<a name="l00283"></a>00283     <a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> = <a class="code" href="namespaceosl.html">osl::WHITE</a>;
+<a name="l00284"></a>00284   <span class="keywordflow">else</span>
+<a name="l00285"></a>00285   {
+<a name="l00286"></a>00286     <a class="code" href="openingStatistics_8cc.html#dd2606585671dc6856d3f9611c0ad387">printUsage</a>(std::cerr, argv, command_line_options);
+<a name="l00287"></a>00287     <span class="keywordflow">return</span> 1;
+<a name="l00288"></a>00288   }
+<a name="l00289"></a>00289 
+<a name="l00290"></a>00290   <span class="keywordflow">if</span> (!csa_file_name.empty())
+<a name="l00291"></a>00291   {
+<a name="l00292"></a>00292     <a class="code" href="openingStatistics_8cc.html#e31e2749ac143710f8c526da31ffd3b5">is_quick</a> = <span class="keyword">true</span>;
+<a name="l00293"></a>00293     <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html">osl::record::csa::CsaFile</a> csa(csa_file_name);
+<a name="l00294"></a>00294     <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1Record.html">osl::record::Record</a> record = csa.<a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#36785765b822235d0b223b3c5c59fd12">getRecord</a>();
+<a name="l00295"></a>00295     <span class="keyword">const</span> <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;osl::Move&gt;</a> <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a> = record.<a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">getMoves</a>();
+<a name="l00296"></a>00296     <span class="keyword">const</span> osl::SimpleState initialState = record.<a class="code" href="classosl_1_1record_1_1Record.html#aeeee558dd18071b6b00e9754905a6d7">getInitialState</a>();
+<a name="l00297"></a>00297     <a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a>.reset(<span class="keyword">new</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">osl::NumEffectState</a>(initialState));
+<a name="l00298"></a>00298 
+<a name="l00299"></a>00299     <span class="keywordflow">if</span> (csa_move_index &lt; 1) csa_move_index = 1;
+<a name="l00300"></a>00300     <span class="keywordflow">if</span> (csa_move_index &gt; moves.size()) csa_move_index = moves.size();
+<a name="l00301"></a>00301     <span class="keywordflow">if</span> ( (<a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> == <a class="code" href="namespaceosl.html">osl::BLACK</a> &amp;&amp; csa_move_index%2 == 0) ||
+<a name="l00302"></a>00302          (<a class="code" href="openingStatistics_8cc.html#713aaa818fd01d02a8329faf77bc12b0">the_player</a> == <a class="code" href="namespaceosl.html">osl::WHITE</a> &amp;&amp; csa_move_index%2 == 1) )
+<a name="l00303"></a>00303     {
+<a name="l00304"></a>00304       std::cout &lt;&lt; <span class="stringliteral">"Invalid csa move index: "</span> &lt;&lt; csa_move_index &lt;&lt; std::endl;
+<a name="l00305"></a>00305       <span class="keywordflow">return</span> -1;
+<a name="l00306"></a>00306     }
+<a name="l00307"></a>00307     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i &lt; csa_move_index; i++)
+<a name="l00308"></a>00308     {
+<a name="l00309"></a>00309        <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a>&amp; move = moves[i];
+<a name="l00310"></a>00310        osl::ApplyMoveOfTurn::doMove(*<a class="code" href="openingStatistics_8cc.html#18c2412d0b27c988e912e4905ce5d90b">state_to_compare</a>, move);
+<a name="l00311"></a>00311     }
+<a name="l00312"></a>00312   }
+<a name="l00313"></a>00313 
+<a name="l00314"></a>00314   <a class="code" href="openingStatistics_8cc.html#1c82310229d473eb3e8b4bdadc99b525">doMain</a>(file_name);
+<a name="l00315"></a>00315 
+<a name="l00316"></a>00316   <span class="keywordflow">return</span> 0;
+<a name="l00317"></a>00317 }
+<a name="l00318"></a>00318 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00319"></a>00319 <span class="comment">// ;;; mode:c++</span>
+<a name="l00320"></a>00320 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00321"></a>00321 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

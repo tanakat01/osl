@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>quiescenceRecord.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>quiescenceRecord.cc</h1><a href="quiescenceRecord_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* quiescenceRecord.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="quiescenceRecord_8h.html">osl/search/quiescenceRecord.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="ptypeTable_8h.html">osl/ptypeTable.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;boost/static_assert.hpp&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;map&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <a class="code" href="include_2osl_2config_8h.html#f5bcfbb7a42b25dfb4ed74a115df34fb">BOOST_STATIC_ASSERT</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d206b8df6ffe95f8b0b48832778412f8">osl::search::QuiescenceFlags::LAST_FLAG</a> 
+<a name="l00011"></a>00011                     &lt; <span class="keyword">sizeof</span>(<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html">osl::search::QuiescenceFlags</a>)*8);
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <span class="keyword">namespace </span>osl
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00016"></a>00016   {
+<a name="l00017"></a>00017     <span class="keyword">namespace</span>
+<a name="l00018"></a>00018     {
+<a name="l00019"></a><a class="code" href="namespaceosl_1_1search.html#25884b22c3263a840ea708167bb37122">00019</a>       <span class="keyword">typedef</span> std::map&lt;int, const char *&gt; <a class="code" href="namespaceosl_1_1search.html#25884b22c3263a840ea708167bb37122">name_map_t</a>; <span class="comment">// TODO:QuiescenceFlags::lags</span>
+<a name="l00020"></a><a class="code" href="namespaceosl_1_1search.html#006609e87ec2e33a31cf5888de7870f5">00020</a>       <span class="keyword">const</span> name_map_t&amp; <a class="code" href="namespaceosl_1_1search.html#006609e87ec2e33a31cf5888de7870f5">make_names</a>()
+<a name="l00021"></a>00021       {
+<a name="l00022"></a>00022         <span class="keyword">static</span> name_map_t result;
+<a name="l00023"></a>00023         <span class="keywordflow">if</span> (result.empty())
+<a name="l00024"></a>00024         {
+<a name="l00025"></a>00025           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=<a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>; i&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>; ++i)
+<a name="l00026"></a>00026           {
+<a name="l00027"></a>00027             <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> p = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(i);
+<a name="l00028"></a>00028             result[p] = <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a274b4484f9781786dbb9adf99f9a218b">getName</a>(p);
+<a name="l00029"></a>00029           }
+<a name="l00030"></a>00030           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379720bf4082caeef61b6c505e85a0023fa0" title="取る指手と重ならないように，取る以外の指手は取れるPTYPEと 重ならないように設定する必要がある...">QuiescenceFlags::KING_ESCAPE</a>] = <span class="stringliteral">"KING_ESCAPE"</span>;
+<a name="l00031"></a>00031           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797375bf97a864259617078dfef64619716">QuiescenceFlags::PROMOTE</a>] = <span class="stringliteral">"PROMOTE"</span>;
+<a name="l00032"></a>00032           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797cd6d3f8fe5ed410d0f864511f786bf5d">QuiescenceFlags::CHECK</a>] = <span class="stringliteral">"CHECK"</span>;
+<a name="l00033"></a>00033           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437970073c7d6490d2c379dd79f806ebb3319">QuiescenceFlags::DROP</a>] = <span class="stringliteral">"DROP"</span>;
+<a name="l00034"></a>00034           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379733333b45e549d9863e966cfa97e33170">QuiescenceFlags::ALL_ESCAPE</a>] = <span class="stringliteral">"ALL_ESCAPE"</span>;
+<a name="l00035"></a>00035           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379753773c1a5043812154bbfadf5966a30f">QuiescenceFlags::MAJOR_PIECE_ATTACK</a>] = <span class="stringliteral">"MAJOR_PIECE_ATTACK"</span>;
+<a name="l00036"></a>00036           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797ef10b2dd192af3181d21f0037348977d">QuiescenceFlags::KNIGHT_ATTACK</a>] = <span class="stringliteral">"KNIGHT_ATTACK"</span>;
+<a name="l00037"></a>00037           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d63900a6f406e420d9d214de536e7e50">QuiescenceFlags::GOLDSILVER_ATTACK</a>] = <span class="stringliteral">"GOLDSILVER_ATTACK"</span>;
+<a name="l00038"></a>00038           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437972abe31d2a7ed91c8fee7bb603e83d9c2">QuiescenceFlags::ADVANCE_BISHOP</a>] = <span class="stringliteral">"ADVANCE_BISHOP"</span>;
+<a name="l00039"></a>00039           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437973012085ec0062639c748ebb10cb44734">QuiescenceFlags::KING8_ATTACK</a>] = <span class="stringliteral">"KING8_ATTACK"</span>;
+<a name="l00040"></a>00040           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379722acee70488ef6f48eebe2b4d8830587">QuiescenceFlags::ESCAPE_FROM_LAST_MOVE</a>] = <span class="stringliteral">"ESCAPE!"</span>;
+<a name="l00041"></a>00041           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437975860b51b298050b31da2eaab35890f8c">QuiescenceFlags::PINNED_ATTACK</a>] = <span class="stringliteral">"PINNED_ATTACK"</span>;
+<a name="l00042"></a>00042           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437975c300d6841ba0a8c64728f6f6d7967e2">QuiescenceFlags::UTILIZE_PROMOTED</a>] = <span class="stringliteral">"UTILIZE_PROMOTED"</span>;
+<a name="l00043"></a>00043           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437978b3fee7c84d98eeb40002db5fd2aed0a">QuiescenceFlags::BREAK_THREATMATE</a>] = <span class="stringliteral">"BREAK_THREATMATE"</span>;
+<a name="l00044"></a>00044           result[<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437972f6e2f894a9f518e12cf85f35ff79337">QuiescenceFlags::KING_WALK</a>] = <span class="stringliteral">"KING_WALK"</span>;
+<a name="l00045"></a>00045         }
+<a name="l00046"></a>00046         <span class="keywordflow">return</span> result;
+<a name="l00047"></a>00047       }
+<a name="l00048"></a>00048     } <span class="comment">// anonymous namespace</span>
+<a name="l00049"></a>00049   } <span class="comment">// namespace search</span>
+<a name="l00050"></a>00050 } <span class="comment">// namespace osl</span>
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#211a9222f4761222c19276d06251725b">osl::search::</a>
+<a name="l00053"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#211a9222f4761222c19276d06251725b">00053</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#211a9222f4761222c19276d06251725b">QuiescenceRecord::dump</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>)<span class="keyword"> const</span>
+<a name="l00054"></a>00054 <span class="keyword"></span>{
+<a name="l00055"></a>00055   os &lt;&lt; <span class="stringliteral">"QuiescenceRecord "</span> &lt;&lt; <span class="keyword">this</span> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00056"></a>00056   os &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#34bb00debd5afc96c26f7ab35c3f295b">lower_bound</a> &lt;&lt; <span class="stringliteral">" ("</span> &lt;&lt; (int)<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a> &lt;&lt; <span class="stringliteral">")"</span>
+<a name="l00057"></a>00057      &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9bfc97ea510bcb7e29c5cdd0bda4b950">upper_bound</a> &lt;&lt; <span class="stringliteral">" ("</span> &lt;&lt; (<span class="keywordtype">int</span>)<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a> &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00058"></a>00058   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#fe05a8ff5f631edd96656bab62d19dea">hasStaticValue</a>())
+<a name="l00059"></a>00059   {
+<a name="l00060"></a>00060     os &lt;&lt; <span class="stringliteral">" s "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#3edf7e43a36f1bc3e42746a6e15b5fd0">static_value</a> &lt;&lt; <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#71c720289ecf74265d2bad795411823a">toString</a>(<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c5f2349293b0097f847064e4c0e8be3c">staticValueType</a>());
+<a name="l00061"></a>00061     os &lt;&lt; <span class="stringliteral">" t1 "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#0e3eddaa50c5b392b052a5e843e4d80b" title="static_value への脅威">threat1</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#40bd076409995e1f868bf2286418ec6b">value</a> &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#0e3eddaa50c5b392b052a5e843e4d80b" title="static_value への脅威">threat1</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#695cc8d3463973597d9c30ec57fd017b">move</a>)
+<a name="l00062"></a>00062        &lt;&lt; <span class="stringliteral">" t2 "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e483bab95a66739d3ddc41f19e873247">threat2</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#40bd076409995e1f868bf2286418ec6b">value</a> &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e483bab95a66739d3ddc41f19e873247">threat2</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#695cc8d3463973597d9c30ec57fd017b">move</a>);
+<a name="l00063"></a>00063   }
+<a name="l00064"></a>00064   os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00065"></a>00065   os &lt;&lt; <span class="stringliteral">"checkmate read "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a> &lt;&lt; <span class="stringliteral">"\t"</span>
+<a name="l00066"></a>00066      &lt;&lt; <span class="stringliteral">"threatmate read "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00067"></a>00067   os &lt;&lt; <span class="stringliteral">"best move "</span> &lt;&lt;  <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">best_move</a>) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00068"></a>00068   os &lt;&lt; <span class="stringliteral">"threatmate "</span> &lt;&lt;  <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">threatmate</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00069"></a>00069   os &lt;&lt; <span class="stringliteral">"king8info "</span> &lt;&lt;  <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#95f0c51864baa0d3b4b8d4ce3d84692a">king8info</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00070"></a>00070   os &lt;&lt; <span class="stringliteral">"oracle a "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>.<a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html#879b01d851fac67b6b6d98b19e53a86b">proof</a> 
+<a name="l00071"></a>00071      &lt;&lt; <span class="stringliteral">" t "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a>.<a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html#879b01d851fac67b6b6d98b19e53a86b">proof</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00072"></a>00072   os &lt;&lt; <span class="stringliteral">"flags: "</span>;
+<a name="l00073"></a>00073   <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1search.html#25884b22c3263a840ea708167bb37122">name_map_t</a>&amp; names = <a class="code" href="namespaceosl_1_1search.html#006609e87ec2e33a31cf5888de7870f5">make_names</a>();
+<a name="l00074"></a>00074   {
+<a name="l00075"></a>00075     <span class="keywordtype">int</span> printed = 0;
+<a name="l00076"></a>00076     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d206b8df6ffe95f8b0b48832778412f8">QuiescenceFlags::LAST_FLAG</a>; ++i)
+<a name="l00077"></a>00077     {
+<a name="l00078"></a>00078       <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">data</a> &amp; (1 &lt;&lt; (i)))  <span class="comment">// isGenerated</span>
+<a name="l00079"></a>00079       {
+<a name="l00080"></a>00080         ++printed;
+<a name="l00081"></a>00081         <span class="keyword">const</span> name_map_t::const_iterator p=names.find(i);
+<a name="l00082"></a>00082         <span class="keywordflow">if</span> (p != names.end())
+<a name="l00083"></a>00083           os &lt;&lt; p-&gt;second &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00084"></a>00084         <span class="keywordflow">else</span>
+<a name="l00085"></a>00085           os &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">") "</span>;
+<a name="l00086"></a>00086         if (printed % 4 == 0)
+<a name="l00087"></a>00087           os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00088"></a>00088       }
+<a name="l00089"></a>00089     }
+<a name="l00090"></a>00090     <span class="keywordflow">if</span> (printed % 4)
+<a name="l00091"></a>00091       os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00092"></a>00092   }
+<a name="l00093"></a>00093   os &lt;&lt; <span class="stringliteral">"sendoffs "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">sendoffs</a>.size();
+<a name="l00094"></a>00094   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">sendoffs</a>.size(); ++i)
+<a name="l00095"></a>00095   {
+<a name="l00096"></a>00096     os &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">sendoffs</a>[i]);
+<a name="l00097"></a>00097   }
+<a name="l00098"></a>00098   os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00099"></a>00099   os &lt;&lt; <span class="stringliteral">"moves "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#cda2308827ad6cca5fcc9804e480e801">moves_size</a>();
+<a name="l00100"></a>00100   <span class="keywordtype">size_t</span> i=0;
+<a name="l00101"></a>00101   <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> moves_copy;
+<a name="l00102"></a>00102   <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#004202c24fb12829cf46e8ee1a44d18a">loadMoves</a>(moves_copy);
+<a name="l00103"></a>00103   <span class="keywordflow">for</span> (MoveVector::const_iterator p=moves_copy.begin(); p!=moves_copy.end(); ++p, ++i)
+<a name="l00104"></a>00104   {
+<a name="l00105"></a>00105     os &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(*p);
+<a name="l00106"></a>00106     <span class="keywordflow">if</span> (i % 8 == 7)
+<a name="l00107"></a>00107       os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00108"></a>00108   }
+<a name="l00109"></a>00109   <span class="keywordflow">if</span> (i % 8 != 7)
+<a name="l00110"></a>00110     os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00111"></a>00111 }
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113 <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#71c720289ecf74265d2bad795411823a">osl::search::</a>
+<a name="l00114"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#71c720289ecf74265d2bad795411823a">00114</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#71c720289ecf74265d2bad795411823a">QuiescenceRecord::toString</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d">StaticValueType</a> type)
+<a name="l00115"></a>00115 {
+<a name="l00116"></a>00116   <span class="keywordflow">switch</span> (type)
+<a name="l00117"></a>00117   {
+<a name="l00118"></a>00118   <span class="keywordflow">case</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d659c0f2da3ed807e94834489d52f56be">UNKNOWN</a>:
+<a name="l00119"></a>00119     <span class="keywordflow">return</span> <span class="stringliteral">"?"</span>;
+<a name="l00120"></a>00120   <span class="keywordflow">case</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6db7f2d8251aa4cedc1634270748167a30">UPPER_BOUND</a>:
+<a name="l00121"></a>00121     <span class="keywordflow">return</span> <span class="stringliteral">"&gt;"</span>;
+<a name="l00122"></a>00122   <span class="keywordflow">case</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d961c8a87e4df85c77a61509a1a92cb03">EXACT</a>:
+<a name="l00123"></a>00123     <span class="keywordflow">return</span> <span class="stringliteral">"="</span>;
+<a name="l00124"></a>00124   <span class="keywordflow">default</span>:
+<a name="l00125"></a>00125     assert(0);
+<a name="l00126"></a>00126   }
+<a name="l00127"></a>00127   <span class="keywordflow">return</span> <span class="stringliteral">"!"</span>;                   <span class="comment">// should not occur</span>
+<a name="l00128"></a>00128 }
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00131"></a>00131 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00132"></a>00132 <span class="comment">// ;;; mode:c++</span>
+<a name="l00133"></a>00133 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00134"></a>00134 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

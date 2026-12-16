@@ -1,0 +1,808 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::checkmate::DualDfpn</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>      </li>
+      <li><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html">osl::checkmate::DualDfpn</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::checkmate::DualDfpn</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::checkmate::DualDfpn" -->
+<p>一般用詰み探索: 先手後手の詰みを別々に管理  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="dualDfpn_8h_source.html">dualDfpn.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1checkmate_1_1DualDfpn-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ae01cbf3962d18db14cc6d0bf61628be0">DualDfpn</a> (uint64_t ignored=std::numeric_limits&lt; uint64_t &gt;::max())</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ace9c9f735b39cda3dbb240d04e8b6e23">DualDfpn</a> (const <a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html">DualDfpn</a> &amp;src)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a25d9bc8c9886a38c058f8be01f9fe3df">~DualDfpn</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ad63022a2c43e6980a02b385be40ca0fb">setRootPlayer</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#afb920ec05819e54cc9c5796bd3ffdb91">findProof</a> (int node_limit, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a27502def9c510b56b0d0a5f6d3bad39c">isWinningState</a> (int node_limit, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰みを発見.  <a href="#a27502def9c510b56b0d0a5f6d3bad39c"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a27502def9c510b56b0d0a5f6d3bad39c">isWinningState</a> (int node_limit, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ae08bf7bc29eef4ade9373182bea03a67">findProof</a> (int node_limit, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#abb70dba8ff3dae641809e86868e4800d">isLosingState</a> (int node_limit, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a6eb9ac78f8822471e1e4b6a614befe97">isLosingState</a> (int node_limit, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a043b99d398bbd74f3ade655cd77506aa">runGC</a> (bool verbose=false, size_t memory_use_ratio_1000=0)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a12090b5be5593bd02b952a7b8b130f25">setVerbose</a> (int level=1)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ab1cb3990f945d4ba630daa9706c0b0f9">distance</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, const HashKey &amp;key)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a06a2c097ce718710465bcb39b2965e9a">mainNodeCount</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ad22df8db89f846b882d038a5f2e85d55">totalNodeCount</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#abda3cd26f764ad085f2608a3de37b18e">writeRootHistory</a> (const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;counter, const MoveStack &amp;moves, const <a class="el" href="classosl_1_1SimpleState.html">SimpleState</a> &amp;state, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1DfpnTable.html">DfpnTable</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#ab0dcc56a91ee09f210fdf89cb11d0579">table</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>) const </td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1Dfpn.html">Dfpn</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a11c4fe94a24edbeb0fadb1809aba76c6">prepareDfpn</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1Dfpn.html">Dfpn</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#a5126b4024c0db86082b2970bce246016">prepareDfpnSmall</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Shared &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#abfef32bf087b9340ce18090f34b4c5d1">shared</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; Local &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#afc3cabd5a80913fec8c8f7bbfcc6e742">local</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>一般用詰み探索: 先手後手の詰みを別々に管理 </p>
+
+<p> <a class="el" href="dualDfpn_8h_source.html">dualDfpn.h</a> の <a class="el" href="dualDfpn_8h_source.html#l00028">28</a> 行で定義されています。</p>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="ae01cbf3962d18db14cc6d0bf61628be0"></a><!-- doxytag: member="osl::checkmate::DualDfpn::DualDfpn" ref="ae01cbf3962d18db14cc6d0bf61628be0" args="(uint64_t ignored=std::numeric_limits&lt; uint64_t &gt;::max())" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::DualDfpn::DualDfpn </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&nbsp;</td>
+          <td class="paramname"> <em>ignored</em> = <code>std::numeric_limits&lt;uint64_t&gt;::max()</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00264">264</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ace9c9f735b39cda3dbb240d04e8b6e23"></a><!-- doxytag: member="osl::checkmate::DualDfpn::DualDfpn" ref="ace9c9f735b39cda3dbb240d04e8b6e23" args="(const DualDfpn &amp;src)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::DualDfpn::DualDfpn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html">DualDfpn</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00270">270</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a25d9bc8c9886a38c058f8be01f9fe3df"></a><!-- doxytag: member="osl::checkmate::DualDfpn::~DualDfpn" ref="a25d9bc8c9886a38c058f8be01f9fe3df" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::DualDfpn::~DualDfpn </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00276">276</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="ab1cb3990f945d4ba630daa9706c0b0f9"></a><!-- doxytag: member="osl::checkmate::DualDfpn::distance" ref="ab1cb3990f945d4ba630daa9706c0b0f9" args="(Player attack, const HashKey &amp;key)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::checkmate::DualDfpn::distance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00614">614</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dfpn_8cc_source.html#l03131">osl::checkmate::Dfpn::distance()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00281">prepareDfpn()</a>, と <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afb920ec05819e54cc9c5796bd3ffdb91"></a><!-- doxytag: member="osl::checkmate::DualDfpn::findProof" ref="afb920ec05819e54cc9c5796bd3ffdb91" args="(int node_limit, const NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::DualDfpn::findProof&lt; WHITE &gt; </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00378">378</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratio_8h_source.html#l00022">osl::stat::Ratio::add()</a>, <a class="el" href="dfpn_8cc_source.html#l01329">osl::checkmate::Dfpn::hasCheckmateMove()</a>, <a class="el" href="numEffectState_8h_source.html#l00088">osl::NumEffectState::inCheck()</a>, <a class="el" href="proofDisproof_8h_source.html#l00086">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h_source.html#l00088">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="proofDisproof_8h_source.html#l00097">osl::checkmate::ProofDisproof::isLoopDetection()</a>, <a class="el" href="basic__type_8h_source.html#l01088">osl::Move::isNormal()</a>, <a class="el" href="dualDfpn_8h_source.html#l00034">local</a>, <a class="el" href="dualDfpn_8cc_source.html#l00030">local_table_growth_limit</a>, <a class="el" href="proofDisproof_8h_source.html#l00078">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="dfpn_8h_source.html#l00152">osl::checkmate::Dfpn::nodeCount()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00281">prepareDfpn()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00293">prepareDfpnSmall()</a>, <a class="el" href="lightMutex_8h_source.html#l00176">SCOPED_LOCK</a>, <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>, <a class="el" href="simpleState_8h_source.html#l00220">osl::SimpleState::turn()</a>, と <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="dualDfpn_8h_source.html#l00051">isWinningState()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae08bf7bc29eef4ade9373182bea03a67"></a><!-- doxytag: member="osl::checkmate::DualDfpn::findProof" ref="ae08bf7bc29eef4ade9373182bea03a67" args="(int node_limit, const NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::DualDfpn::findProof </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="abb70dba8ff3dae641809e86868e4800d"></a><!-- doxytag: member="osl::checkmate::DualDfpn::isLosingState" ref="abb70dba8ff3dae641809e86868e4800d" args="(int node_limit, const NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template bool osl::checkmate::DualDfpn::isLosingState&lt; WHITE &gt; </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00551">551</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="proofDisproof_8h_source.html#l00086">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="dualDfpn_8h_source.html#l00034">local</a>, <a class="el" href="dualDfpn_8cc_source.html#l00281">prepareDfpn()</a>, <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>, と <a class="el" href="simpleState_8h_source.html#l00220">osl::SimpleState::turn()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6eb9ac78f8822471e1e4b6a614befe97"></a><!-- doxytag: member="osl::checkmate::DualDfpn::isLosingState" ref="a6eb9ac78f8822471e1e4b6a614befe97" args="(int node_limit, const NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::DualDfpn::isLosingState </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a27502def9c510b56b0d0a5f6d3bad39c"></a><!-- doxytag: member="osl::checkmate::DualDfpn::isWinningState" ref="a27502def9c510b56b0d0a5f6d3bad39c" args="(int node_limit, const NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::DualDfpn::isWinningState </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a27502def9c510b56b0d0a5f6d3bad39c"></a><!-- doxytag: member="osl::checkmate::DualDfpn::isWinningState" ref="a27502def9c510b56b0d0a5f6d3bad39c" args="(int node_limit, const NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::DualDfpn::isWinningState </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>詰みを発見. </p>
+<p>別々のスレッドから呼び出し可能 </p>
+<dl class="return"><dt><b>戻り値:</b></dt><dd>相手玉が詰み </dd></dl>
+
+<p> <a class="el" href="dualDfpn_8h_source.html">dualDfpn.h</a> の <a class="el" href="dualDfpn_8h_source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualDfpn_8cc_source.html#l00378">findProof()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00086">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a06a2c097ce718710465bcb39b2965e9a"></a><!-- doxytag: member="osl::checkmate::DualDfpn::mainNodeCount" ref="a06a2c097ce718710465bcb39b2965e9a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::checkmate::DualDfpn::mainNodeCount </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00621">621</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a11c4fe94a24edbeb0fadb1809aba76c6"></a><!-- doxytag: member="osl::checkmate::DualDfpn::prepareDfpn" ref="a11c4fe94a24edbeb0fadb1809aba76c6" args="(Player attack)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1Dfpn.html">osl::checkmate::Dfpn</a> &amp; osl::checkmate::DualDfpn::prepareDfpn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00281">281</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualDfpn_8h_source.html#l00034">local</a>, と <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+<p>参照元 <a class="el" href="dualDfpn_8cc_source.html#l00614">distance()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">findProof()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00551">isLosingState()</a>, と <a class="el" href="dualDfpn_8cc_source.html#l00577">writeRootHistory()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5126b4024c0db86082b2970bce246016"></a><!-- doxytag: member="osl::checkmate::DualDfpn::prepareDfpnSmall" ref="a5126b4024c0db86082b2970bce246016" args="(Player attack)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1Dfpn.html">osl::checkmate::Dfpn</a> &amp; osl::checkmate::DualDfpn::prepareDfpnSmall </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00293">293</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualDfpn_8h_source.html#l00034">local</a>, と <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+<p>参照元 <a class="el" href="dualDfpn_8cc_source.html#l00378">findProof()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a043b99d398bbd74f3ade655cd77506aa"></a><!-- doxytag: member="osl::checkmate::DualDfpn::runGC" ref="a043b99d398bbd74f3ade655cd77506aa" args="(bool verbose=false, size_t memory_use_ratio_1000=0)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::DualDfpn::runGC </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em> = <code>false</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>memory_use_ratio_1000</em> = <code>0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00301">301</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="milliSeconds_8h_source.html#l00029">osl::misc::elapsedSeconds()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00030">local_table_growth_limit</a>, <a class="el" href="oslConfig_8h_source.html#l00059">osl::OslConfig::memoryUseLimit()</a>, と <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad63022a2c43e6980a02b385be40ca0fb"></a><!-- doxytag: member="osl::checkmate::DualDfpn::setRootPlayer" ref="ad63022a2c43e6980a02b385be40ca0fb" args="(Player)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::DualDfpn::setRootPlayer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>root</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00602">602</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, と <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a12090b5be5593bd02b952a7b8b130f25"></a><!-- doxytag: member="osl::checkmate::DualDfpn::setVerbose" ref="a12090b5be5593bd02b952a7b8b130f25" args="(int level=1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::DualDfpn::setVerbose </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>level</em> = <code>1</code></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00609">609</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ab0dcc56a91ee09f210fdf89cb11d0579"></a><!-- doxytag: member="osl::checkmate::DualDfpn::table" ref="ab0dcc56a91ee09f210fdf89cb11d0579" args="(Player) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1DfpnTable.html">osl::checkmate::DfpnTable</a> &amp; osl::checkmate::DualDfpn::table </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00640">640</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+<p>参照元 <a class="el" href="dualDfpn_8cc_source.html#l00066">checkmate::DualDfpn::OraclePool::addProof()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00243">checkmate::DualDfpn::Local::Local()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00077">checkmate::DualDfpn::OraclePool::probe()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00165">checkmate::DualDfpn::Shared::Shared()</a>, と <a class="el" href="dualDfpn_8cc_source.html#l00178">checkmate::DualDfpn::Shared::showStats()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad22df8db89f846b882d038a5f2e85d55"></a><!-- doxytag: member="osl::checkmate::DualDfpn::totalNodeCount" ref="ad22df8db89f846b882d038a5f2e85d55" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::checkmate::DualDfpn::totalNodeCount </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00631">631</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abda3cd26f764ad085f2608a3de37b18e"></a><!-- doxytag: member="osl::checkmate::DualDfpn::writeRootHistory" ref="abda3cd26f764ad085f2608a3de37b18e" args="(const RepetitionCounter &amp;counter, const MoveStack &amp;moves, const SimpleState &amp;state, Player attack)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::DualDfpn::writeRootHistory </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>counter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MoveStack &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1SimpleState.html">SimpleState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a> の <a class="el" href="dualDfpn_8cc_source.html#l00577">577</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="repetitionCounter_8h_source.html#l00091">osl::RepetitionCounter::checkCount()</a>, <a class="el" href="repetitionCounter_8h_source.html#l00095">osl::RepetitionCounter::history()</a>, <a class="el" href="basic__type_8h_source.html#l01088">osl::Move::isNormal()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00281">prepareDfpn()</a>, <a class="el" href="bits_2pieceStand_8h_source.html#l00226">osl::PieceStand::previousStand()</a>, <a class="el" href="dfpn_8cc_source.html#l01311">osl::checkmate::Dfpn::setIllegal()</a>, <a class="el" href="dualDfpn_8h_source.html#l00032">shared</a>, と <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="afc3cabd5a80913fec8c8f7bbfcc6e742"></a><!-- doxytag: member="osl::checkmate::DualDfpn::local" ref="afc3cabd5a80913fec8c8f7bbfcc6e742" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;Local&gt; <a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#afc3cabd5a80913fec8c8f7bbfcc6e742">osl::checkmate::DualDfpn::local</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8h_source.html">dualDfpn.h</a> の <a class="el" href="dualDfpn_8h_source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualDfpn_8cc_source.html#l00378">findProof()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00551">isLosingState()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00281">prepareDfpn()</a>, と <a class="el" href="dualDfpn_8cc_source.html#l00293">prepareDfpnSmall()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abfef32bf087b9340ce18090f34b4c5d1"></a><!-- doxytag: member="osl::checkmate::DualDfpn::shared" ref="abfef32bf087b9340ce18090f34b4c5d1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;Shared&gt; <a class="el" href="classosl_1_1checkmate_1_1DualDfpn.html#abfef32bf087b9340ce18090f34b4c5d1">osl::checkmate::DualDfpn::shared</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dualDfpn_8h_source.html">dualDfpn.h</a> の <a class="el" href="dualDfpn_8h_source.html#l00032">32</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualDfpn_8cc_source.html#l00614">distance()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">findProof()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00551">isLosingState()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00621">mainNodeCount()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00281">prepareDfpn()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00293">prepareDfpnSmall()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00301">runGC()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00602">setRootPlayer()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00640">table()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00213">checkmate::DualDfpn::Shared::TableUseLock::TableUseLock()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00631">totalNodeCount()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00577">writeRootHistory()</a>, と <a class="el" href="dualDfpn_8cc_source.html#l00222">checkmate::DualDfpn::Shared::TableUseLock::~TableUseLock()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="dualDfpn_8h_source.html">dualDfpn.h</a></li>
+<li><a class="el" href="dualDfpn_8cc_source.html">dualDfpn.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

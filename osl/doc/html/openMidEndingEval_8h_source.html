@@ -1,0 +1,522 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>openMidEndingEval.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>openMidEndingEval.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="openMidEndingEval_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* openMidEndingEval.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a>00004 <span class="preprocessor">#ifndef EVAL_ML_OPENMIDENDINGEVAL_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#define EVAL_ML_OPENMIDENDINGEVAL_H</span>
+<a name="l00006"></a>00006 <span class="preprocessor"></span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="weights_8h.html">osl/eval/weights.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &quot;<a class="code" href="ptypeEval_8h.html">osl/eval/ptypeEval.h</a>&quot;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &quot;<a class="code" href="evalStagePair_8h.html">osl/eval/evalStagePair.h</a>&quot;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &quot;<a class="code" href="evalTraits_8h.html">osl/eval/evalTraits.h</a>&quot;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &quot;<a class="code" href="ptypeEval_8h.html">osl/eval/ptypeEval.h</a>&quot;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &quot;<a class="code" href="numEffectState_8h.html">osl/numEffectState.h</a>&quot;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &quot;<a class="code" href="progress_8h.html">osl/progress.h</a>&quot;</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include &quot;<a class="code" href="align16New_8h.html">osl/bits/align16New.h</a>&quot;</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include &quot;<a class="code" href="oslConfig_8h.html">osl/oslConfig.h</a>&quot;</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include &lt;cstring&gt;</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a><a class="code" href="openMidEndingEval_8h.html#a72484d5dbd639af7c6e699cf2626000c">00018</a> <span class="preprocessor">#define USE_TEST_PROGRESS</span>
+<a name="l00019"></a>00019 <span class="preprocessor"></span><span class="comment">// NewProgressが学習可能な場合に定義 (現在はosl側に変更はないので常に定義)</span>
+<a name="l00020"></a><a class="code" href="openMidEndingEval_8h.html#affae6e2534d65e94a89993ba604a1890">00020</a> <span class="preprocessor">#define LEARN_TEST_PROGRESS</span>
+<a name="l00021"></a>00021 <span class="preprocessor"></span>
+<a name="l00022"></a>00022 <span class="keyword">namespace </span>osl
+<a name="l00023"></a>00023 {
+<a name="l00024"></a>00024   <span class="keyword">namespace </span>eval
+<a name="l00025"></a>00025   {
+<a name="l00026"></a>00026     <span class="keyword">namespace </span>ml
+<a name="l00027"></a>00027     {
+<a name="l00028"></a>00028       <span class="keyword">using namespace </span>osl::progress::ml;
+<a name="l00029"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingPtypeTable.html">00029</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingPtypeTable.html">OpenMidEndingPtypeTable</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1PtypeEvalTable.html">PtypeEvalTable</a>
+<a name="l00030"></a>00030       {
+<a name="l00031"></a>00031       <span class="keyword">public</span>:
+<a name="l00032"></a>00032         <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingPtypeTable.html">OpenMidEndingPtypeTable</a>();
+<a name="l00033"></a>00033       };
+<a name="l00034"></a>00034 
+<a name="l00035"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html">00035</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html">OpenMidEndingEvalDebugInfo</a>
+<a name="l00036"></a>00036       {
+<a name="l00037"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238">00037</a>         <span class="keyword">enum</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238">StageFeature</a>
+<a name="l00038"></a>00038         {
+<a name="l00039"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238adcc5610eca48cc6e08e6438ef4d79343">00039</a>           KING_PIECE_RELATIVE,
+<a name="l00040"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238aea76e9bf0a027a56077cee2aa279a255">00040</a>           PIECE_STAND,
+<a name="l00041"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238aab617d94aa8326a501f422e711b94f9c">00041</a>           KING25_EFFECT_EACH,
+<a name="l00042"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a266227f065af59dbbde1306a12627696">00042</a>           PTYPEX,
+<a name="l00043"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a1d39bc4dfc790a0d521529c535608ce7">00043</a>           PTYPEY,
+<a name="l00044"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a7ba0bfd5c9552d119e2d5720978ce876">00044</a>           ROOK_MOBILITY,
+<a name="l00045"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a0258d1ed33dbf352734cba581cf31fcc">00045</a>           BISHOP_MOBILITY,
+<a name="l00046"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a63cd67a3526a70288ac406dc36fcca63">00046</a>           LANCE_MOBILITY,
+<a name="l00047"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a6b2897c8e4d6d0fe63507b3b933670ed">00047</a>           ROOK_EFFECT,
+<a name="l00048"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a92a517fc72714d053f0f894a3a34398a">00048</a>           BISHOP_EFFECT,
+<a name="l00049"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a9aa6b62683f5865cecc2a86b68165cf5">00049</a>           PIECE_STAND_COMBINATION,
+<a name="l00050"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a751fea734ac13d40e3a1f88bbffd1396">00050</a>           PIECE_STAND_TURN,
+<a name="l00051"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a53a4b68aac680e0b4ea9b4318bd95db1">00051</a>           ROOK_PAWN,
+<a name="l00052"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a66e11608a784fc61b8f6606847185ad2">00052</a>           PAWN_DROP,
+<a name="l00053"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ab93749b6a8372fa38c5ae61c0387fc99">00053</a>           PIECE_STAND_Y,
+<a name="l00054"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a1b3978e53c0891713f35f721de1eb272">00054</a>           KNIGHT_CHECK,
+<a name="l00055"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a7d5054b3e6cc48cccdfa87e9b25ab377">00055</a>           PAWN_ADVANCE,
+<a name="l00056"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ab7420dd004b150663cf231c19f0ff7e0">00056</a>           PAWN_PTYPEO,
+<a name="l00057"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a5cbbf690cc8ed9a69374da455c6f59d4">00057</a>           PROMOTED_MINOR_PIECE,
+<a name="l00058"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a6d0e1cadabb8f8eda74b991df63cecfd">00058</a>           KING_PIECE_RELATIVE_NOSUPPORT,
+<a name="l00059"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a89b308b8c6160c7841993678a7fe1b33">00059</a>           NON_PAWN_ATTACKED,
+<a name="l00060"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a5044705b7335ff0b26f53d932e7bdab8">00060</a>           NON_PAWN_ATTACKED_PTYPE,
+<a name="l00061"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a4ffa4572881adde407665dca2b0d4815">00061</a>           PTYPE_YY,
+<a name="l00062"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a9ee0c781fd717d6a1f19b11705af4c98">00062</a>           KING3PIECES,
+<a name="l00063"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a51584bb6c279572323ced8f3960e402c">00063</a>           BISHOP_HEAD,
+<a name="l00064"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a8426b946e8a907a34208b846cc60a8ac">00064</a>           KNIGHT_HEAD,
+<a name="l00065"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a91f74d8cde1be00107a4b24146a4f467">00065</a>           ROOK_PROMOTE_DEFENSE,
+<a name="l00066"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ade981cc2778f703803de1d03ad6949fd">00066</a>           PTYPE_COUNT,
+<a name="l00067"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a5235bfa96d0746e6369aa08028191d56">00067</a>           LANCE_EFFECT_PIECE,
+<a name="l00068"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238aba3c7f9fdac364d9193f66cd8ede4542">00068</a>           PTYPE_Y_PAWN_Y,
+<a name="l00069"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238aecd2a52a9fc804cd0f9180579dc5f5dd">00069</a>           BISHOP_AND_KING,
+<a name="l00070"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a59393fa120813b10f2f74120e39d8c39">00070</a>           PIECE_FORK_TURN,
+<a name="l00071"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a7d079d88b92bf913191c89134c2469b8">00071</a>           ROOK_SILVER_KNIGHT,
+<a name="l00072"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a3600f3e050dec5af101cbeb8b35dfb06">00072</a>           BISHOP_SILVER_KNIGHT,
+<a name="l00073"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a9f570c93d095a6540cf2a3ae792d08b8">00073</a>           KING25_EFFECT_SUPPORTED,
+<a name="l00074"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a2df34f4e180738808558bb9e6f2919c2">00074</a>           KING_ROOK_BISHOP,
+<a name="l00075"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ae5300a4890f3bdd96327c25c15b87b31">00075</a>           KING_X_BLOCKED3,
+<a name="l00076"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238afac38f4c1e2d025d195f01e9b684b1bf">00076</a>           GOLD_RETREAT,
+<a name="l00077"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a49f3da9f2939db99496298e1af099603">00077</a>           SILVER_RETREAT,
+<a name="l00078"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a974de51b37f39e736bd570793ba58fab">00078</a>           ALL_GOLD,
+<a name="l00079"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a4b25988e5f53ad64d7a0ab3840952e1d">00079</a>           ALL_MAJOR,
+<a name="l00080"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a7f98376c3e87f14829d672dec8f818bb">00080</a>           KING25_EFFECT_DEFENSE,
+<a name="l00081"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a672bbab888db2c05464ac663e7e9b910">00081</a>           ANAGUMA_EMPTY,
+<a name="l00082"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238af5ea6ef7152418a788dc6e63941a6afa">00082</a>           NO_PAWN_ON_STAND,
+<a name="l00083"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ad99a5e7cb8c18e9fd74c40431dba49f1">00083</a>           NON_PAWN_PIECE_STAND,
+<a name="l00084"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238af47716aea6ac131aa40af1293e2a8a3d">00084</a>           PIN_PTYPE_ALL,
+<a name="l00085"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ab26ddbeb44328458f1bd392a5fab6274">00085</a>           KING_MOBILITY,
+<a name="l00086"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a753fb9b21de00c4e02b14dc9a006f404">00086</a>           GOLD_AND_SILVER_NEAR_KING,
+<a name="l00087"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a55ce7d972fd10eafaadf448ad4562119">00087</a>           PTYPE_COMBINATION,
+<a name="l00088"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238aada3ac3a3d355d40705414ff1f4f34f4">00088</a>           KING25_BOTH_SIDE,
+<a name="l00089"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a85b9eb94f70782a3de520f55687e043f">00089</a>           KING25_MOBILITY,
+<a name="l00090"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a389a62358b44b2b935855111ce91965f">00090</a>           BISHOP_STAND_FILE5,
+<a name="l00091"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ab71f606056973a15d1f50058d2f8de2b">00091</a>           MAJOR_CHECK_WITH_CAPTURE,
+<a name="l00092"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a28ef75aad8e79e4626f526acdd79f666">00092</a>           SILVER_ADVANCE26,
+<a name="l00093"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ab52266cd980f226a4c0422decd85f409">00093</a>           KING25_EFFECT3,
+<a name="l00094"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a0c83d5f486a317f43c23a280fc1161ae">00094</a>           BISHOP_BISHOP_PIECE,
+<a name="l00095"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a6a7f435fa4cdcab5c2b35bcc9abf6614">00095</a>           ROOK_ROOK,
+<a name="l00096"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a4da885c392b70af3e8cea9e273acc3f2">00096</a>           ROOK_ROOK_PIECE,
+<a name="l00097"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238aa4fd477d77bac171eebf82d95089e02d">00097</a>           KING25_EFFECT_COUNT_COMBINATION,
+<a name="l00098"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a00dadeaeaa41173315873f051a58c460">00098</a>           NON_PAWN_ATTACKED_PTYPE_PAIR,
+<a name="l00099"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238ac0723ea578364b254913efc1f1fd6129">00099</a>           ATTACK_MAJORS_IN_BASE,
+<a name="l00100"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238a6a13c884af11d65dd5e30038176bfab1">00100</a>           STAGE_FEATURE_LIMIT
+<a name="l00101"></a>00101         };
+<a name="l00102"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338f">00102</a>         <span class="keyword">enum</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338f">ProgressIndependentFeature</a>
+<a name="l00103"></a>00103         {
+<a name="l00104"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338faa3dbde8805756659758b168bb036f2c8">00104</a>           PIECE,
+<a name="l00105"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338fafede553ec045b5e0a5675d2696fe0c4f">00105</a>           BISHOP_EXCHANGE_SILVER_KING, <span class="comment">// recalculated_value</span>
+<a name="l00106"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338fad37dcaaa3e203457a9563fa8a659c87b">00106</a>           ENTER_KING_DEFENSE,
+<a name="l00107"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338fa7ae35dcf7577b727aaba89416fca5caa">00107</a>           KING25_EFFECT_ATTACK, <span class="comment">// end recalculated_value</span>
+<a name="l00108"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338fa6e5b13841fa974bb6bd85de3b5620f17">00108</a>           PIECE_PAIR,
+<a name="l00109"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338fa00cc6aa562a059e7cb84d811d09c92dc">00109</a>           PIECE_PAIR_KING,
+<a name="l00110"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338fa63ab25dcb6c5b094ee3d44045eb5bc99">00110</a>           PROGRESS_INDEPENDENT_FEATURE_LIMIT
+<a name="l00111"></a>00111         };
+<a name="l00112"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a4118b134020b1acb7d0901485d4663a3">00112</a>         <span class="keywordtype">int</span> value;
+<a name="l00113"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#af61613304fab8c1953b0d4865d34afeb">00113</a>         <span class="keywordtype">int</span> progress;
+<a name="l00114"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a3b28ce449caab7925f18d77e67110a13">00114</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, PROGRESS_INDEPENDENT_FEATURE_LIMIT&gt;</a> progress_independent_values;
+<a name="l00115"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a585287a06a42243a6d340ed26a361f50">00115</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, STAGE_FEATURE_LIMIT&gt;</a> stage_values;
+<a name="l00116"></a>00116 
+<a name="l00117"></a>00117         <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name(<a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a8308821528d2cf0db3b11b7718f8338f">ProgressIndependentFeature</a>);
+<a name="l00118"></a>00118         <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name(<a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html#a967aaffb15705b668cf4568907eec238">StageFeature</a>);
+<a name="l00119"></a>00119       };
+<a name="l00120"></a>00120 
+<a name="l00121"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html">00121</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html">OpenMidEndingEval</a>
+<a name="l00122"></a>00122 #if <a class="code" href="config_8h.html#ab067da168a29520ef73ef16f6b9faf46">OSL_WORDSIZE</a> == 32
+<a name="l00123"></a>00123         : <span class="keyword">public</span> <a class="code" href="structosl_1_1misc_1_1Align16New.html">misc::Align16New</a>
+<a name="l00124"></a>00124 <span class="preprocessor">#endif</span>
+<a name="l00125"></a>00125 <span class="preprocessor"></span>      {
+<a name="l00126"></a>00126       <span class="keyword">private</span>:
+<a name="l00127"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ac8df401ecf66d6b2560257e66ebed262adaacff70c5aec7e3bd6500128d443f91">00127</a>         <span class="keyword">enum</span> { INVALID=<a class="code" href="structosl_1_1eval_1_1EvalTraits_3_01BLACK_01_4.html#a538631fde3436cb232f759d9d224e9ee">EvalTraits&lt;BLACK&gt;::MAX_VALUE</a>+1 };
+<a name="l00128"></a>00128         <span class="keyword">enum</span> {
+<a name="l00130"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a4ae1ee7768ba2e4c3e485c0e2a53dbbfa3f288483ea7d4e2285e28d0f9b1ca63d">00130</a>           ProgressIndependentValueLimit = 4000
+<a name="l00131"></a>00131         };
+<a name="l00132"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a51676411796e87574f5f86cd680b8fc3adeea331d1b04399348b453754adefee0">00132</a>         <span class="keyword">enum</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a51676411796e87574f5f86cd680b8fc3">LoadStatus</a> { Zero=0, Loaded, Random };
+<a name="l00133"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ab12fab9e22d08f7cae16447821fbf7db">00133</a>         <span class="keyword">static</span> <span class="keyword">volatile</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a51676411796e87574f5f86cd680b8fc3">LoadStatus</a> initialized_flag;
+<a name="l00134"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ab8e8b5ab0b94b98cc77f4d557b963e16">00134</a>         <span class="keyword">static</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> piece_pair_weights;
+<a name="l00135"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ae2a3929ef12a902c73f86e2e3f97bfab">00135</a>         <span class="keyword">typedef</span> <a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html">osl::progress::ml::NewProgress</a> <a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html">progress_t</a>;
+<a name="l00136"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a8abcc32e7f4cd604a36d3cf7da2e61e7">00136</a>         progress_t progress;
+<a name="l00137"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ab89fa8f61df9b83dac88f75dd3d273d8">00137</a>         <a class="code" href="namespaceosl.html#a4d67899055a08cc2f83bdefa2c24b8f2">MultiIntPair</a> kingx_blocked, king25_effect_each;
+<a name="l00138"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#acebb55d8f90a78c9994c8d62fa20fda3">00138</a>         <a class="code" href="namespaceosl.html#a4d67899055a08cc2f83bdefa2c24b8f2">MultiIntPair</a> king25_both_side,king_rook_bishop;
+<a name="l00139"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a77ce1439b5a68264c1ed3feb27a4d702">00139</a>         <a class="code" href="namespaceosl.html#a4d67899055a08cc2f83bdefa2c24b8f2">MultiIntPair</a> piece_stand_turn, non_pawn_attacked,
+<a name="l00140"></a>00140           non_pawn_attacked_ptype, piece_fork_turn;
+<a name="l00141"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a6e5dd3c6e37fa057f0fd9b8fe2716ca8">00141</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> ptypey, ptypex, king_table_value;
+<a name="l00142"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ad327818fca20a70efb0118bcafb73a68">00142</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> piece_stand_value, recalculated_stage_value, pawn_advance;
+<a name="l00143"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a9a4403497c55a0b55947c35e03f9b8cd">00143</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> rook_mobility, bishop_mobility, lance_mobility;
+<a name="l00144"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aef75660eabcaf23dce1da0f5374485ed">00144</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> knight_advance, pawn_drop, promoted_minor_piece, rook_pawn,
+<a name="l00145"></a>00145           rook_effect, bishop_effect, bishop_head, nosupport, ptype_yy, king3pieces;
+<a name="l00146"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a4f31cbf5ede62e55e175e8d239fba721">00146</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> rook_promote_defense;
+<a name="l00147"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a525ad3950451741691fde2d8bd5b4118">00147</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> piece_stand_combination, piece_stand_y, knight_check,
+<a name="l00148"></a>00148           knight_head, pawn_ptypeo, ptype_count_value, lance_effect_piece,
+<a name="l00149"></a>00149           ptype_y_pawn_y, bishop_and_king, rook_silver_knight, bishop_silver_knight;
+<a name="l00150"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aef07b44ed27f2c85681175bc5378162c">00150</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;BoardMask, 2&gt;</a> knight_fork_squares;
+<a name="l00151"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a385c0a3a613f101aec80d306b4602efa">00151</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> effect25; <span class="comment">// index: owner of king</span>
+<a name="l00152"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aeddb6abfb997c0f6919fbd1998739093">00152</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> effect25_supported; <span class="comment">// index: owner of king</span>
+<a name="l00153"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ab7e1886b5484171c6969d16619620d4b">00153</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> effected_mask;
+<a name="l00154"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ac408ace6d600fc75618af0084db9da4e">00154</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> effected_mask_for_attacked;
+<a name="l00155"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#acdebe7eb6457f4ddfc1961f1f42d65b2">00155</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 40&gt;</a> attacked_mask;
+<a name="l00156"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#afd5d5f5c4d8bf9cab60144642fd114ea">00156</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a>  black_vertical, white_vertical,
+<a name="l00157"></a>00157           black_king_vertical, white_king_vertical;
+<a name="l00158"></a>00158         <span class="comment">// flat</span>
+<a name="l00159"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a75873b30fdf642b19047633d784849b5">00159</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a> piece_pair_king_value;
+<a name="l00160"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a370e6ae232d90d94b679edf85e9d71a3">00160</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 2&gt;</a> non_pawn_stand_count;
+<a name="l00161"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#abbb18208f88167ef4003e41449af27fd">00161</a>         CArray2d&lt;int, 2, 3&gt; gs_near_king_count;
+<a name="l00162"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a63b086060ebf1ce52a1b54cc5951df3b">00162</a>         CArray2d&lt;int, 2, PTYPE_SIZE&gt; ptype_count, ptype_board_count;
+<a name="l00163"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ad7783ef5af02aed6ca6739da2eeca457">00163</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;std::pair&lt;Square,int&gt;</a>, 2&gt; knight_drop, silver_drop, bishop_drop, rook_drop;
+<a name="l00164"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aa16652d9c6190afcf3f51e8f1689269c">00164</a>         CArray2d&lt;int, 2, 9&gt; pawns;
+<a name="l00165"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a1b8764520ef584c7ee47d83febaea8f2">00165</a>         <span class="keywordtype">int</span> progress_independent_value, <span class="comment">// should be renamed to piece</span>
+<a name="l00166"></a>00166           recalculated_value, piece_pair_value;
+<a name="l00167"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ab32dc1ece578fdfae6726315aff4ff64">00167</a>         <span class="keywordtype">int</span> black_pawn_count;
+<a name="l00168"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#adc8b90d5a00376baff19b1cbcdfd60b2">00168</a>         <span class="keywordtype">int</span> black_major_count, black_gold_count;
+<a name="l00169"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a08e5fc6257f6bbd7442c72bd84540302">00169</a>         <span class="keywordtype">int</span> black_attack_effect, black_attack_piece,
+<a name="l00170"></a>00170           white_attack_effect, white_attack_piece,
+<a name="l00171"></a>00171           black_attack_supported_piece, white_attack_supported_piece;
+<a name="l00172"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a3d3d57e36a4d90982da8d8579c23eb09">00172</a>         <span class="keywordtype">int</span> black_defense_effect, black_defense_piece,
+<a name="l00173"></a>00173           white_defense_effect, white_defense_piece;
+<a name="l00174"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a65fed8665f1900a641d8a264f73992dc">00174</a>         <span class="keyword">mutable</span> <span class="keywordtype">int</span> cache;
+<a name="l00175"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#acceed0556607a00ddcecf28b77e9b06b">00175</a>         <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn;
+<a name="l00176"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a9f74e06461e9ff88a0490d0a33774f29">00176</a>         <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ptypeo_mask;
+<a name="l00177"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a0dbdc5286cdfcb4c64aeb9d80677602c">00177</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;bool, 2&gt;</a> can_check; <span class="comment">// king is defense</span>
+<a name="l00178"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a1a82dbcc998a2779a25631986ce9fcf1">00178</a>         <span class="keywordtype">bool</span> use_progress_independent_value_limit;
+<a name="l00179"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ad5a6f427b4a191e495bac93b13c39bab">00179</a>         <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> ROUND_UP = 2;
+<a name="l00180"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a29d8aab32732f7b3fa6f932eea27cadf">00180</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> roundUp(<span class="keywordtype">int</span> v)
+<a name="l00181"></a>00181         {
+<a name="l00182"></a>00182           <span class="keywordflow">return</span> v &amp; (~(ROUND_UP-1)); 
+<a name="l00183"></a>00183         }
+<a name="l00184"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a8483b1a6b8827b5c54526767513649e1">00184</a>         <span class="keywordtype">void</span> updateGoldSilverNearKing(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state)
+<a name="l00185"></a>00185         {
+<a name="l00186"></a>00186           <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;Square,2&gt;</a> kings = {{ 
+<a name="l00187"></a>00187               state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>),
+<a name="l00188"></a>00188               state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>),
+<a name="l00189"></a>00189             }};
+<a name="l00190"></a>00190           gs_near_king_count.fill(0);
+<a name="l00191"></a>00191           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = <a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a59f8ab627b2f4285202c3cb48dd1d415">PtypeTraits&lt;GOLD&gt;::indexMin</a>;
+<a name="l00192"></a>00192                i &lt; PtypeTraits&lt;GOLD&gt;::indexLimit; ++i)
+<a name="l00193"></a>00193           {
+<a name="l00194"></a>00194             <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p = state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(i);
+<a name="l00195"></a>00195             <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>())
+<a name="l00196"></a>00196             {
+<a name="l00197"></a>00197               <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> pos = p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>();
+<a name="l00198"></a>00198               <span class="keyword">const</span> <span class="keywordtype">int</span> y_diff = std::abs(pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() - kings[p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()].y());
+<a name="l00199"></a>00199               <span class="keyword">const</span> <span class="keywordtype">int</span> x_diff = std::abs(pos.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() - kings[p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()].x());
+<a name="l00200"></a>00200               <span class="keywordflow">if</span> (y_diff &lt;= 2 &amp;&amp; x_diff &lt;= 3)
+<a name="l00201"></a>00201               {
+<a name="l00202"></a>00202                 ++gs_near_king_count[p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()][<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(x_diff, y_diff) - 1];
+<a name="l00203"></a>00203               }
+<a name="l00204"></a>00204             }
+<a name="l00205"></a>00205           }
+<a name="l00206"></a>00206           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = <a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#aa945d3a8a40f7078e7a866b3ef69fe35">PtypeTraits&lt;SILVER&gt;::indexMin</a>;
+<a name="l00207"></a>00207                i &lt; PtypeTraits&lt;SILVER&gt;::indexLimit; ++i)
+<a name="l00208"></a>00208           {
+<a name="l00209"></a>00209             <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p = state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(i);
+<a name="l00210"></a>00210             <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>())
+<a name="l00211"></a>00211             {
+<a name="l00212"></a>00212               <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> pos = p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>();
+<a name="l00213"></a>00213               <span class="keyword">const</span> <span class="keywordtype">int</span> y_diff = std::abs(pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() - kings[p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()].y());
+<a name="l00214"></a>00214               <span class="keyword">const</span> <span class="keywordtype">int</span> x_diff = std::abs(pos.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() - kings[p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()].x());
+<a name="l00215"></a>00215               <span class="keywordflow">if</span> (y_diff &lt;= 2 &amp;&amp; x_diff &lt;= 3)
+<a name="l00216"></a>00216               {
+<a name="l00217"></a>00217                 ++gs_near_king_count[p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()][<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(x_diff, y_diff) - 1];
+<a name="l00218"></a>00218               }
+<a name="l00219"></a>00219             }
+<a name="l00220"></a>00220           }
+<a name="l00221"></a>00221         }
+<a name="l00222"></a>00222       <span class="keyword">public</span>:
+<a name="l00223"></a>00223         <span class="keyword">explicit</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html">OpenMidEndingEval</a>
+<a name="l00224"></a>00224         (<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state=<a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>(),
+<a name="l00225"></a>00225          <span class="keywordtype">bool</span> limit_progress_independent_value=! <a class="code" href="structosl_1_1OslConfig.html#aa51b7f7d13d4d41f3c87d17f64137dc2">OslConfig::hasByoyomi</a>());
+<a name="l00226"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#af66766f25026718d0770c32a2c4c38ae">00226</a>         <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html">OpenMidEndingEval</a>&amp; operator=(<span class="keyword">const</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html">OpenMidEndingEval</a>&amp; src)
+<a name="l00227"></a>00227         {
+<a name="l00228"></a>00228           <span class="keywordflow">if</span> (<span class="keyword">this</span> != &amp;src)
+<a name="l00229"></a>00229             memcpy(<span class="keyword">this</span>, &amp;src, <span class="keyword">sizeof</span>(<a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html">OpenMidEndingEval</a>));
+<a name="l00230"></a>00230           <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00231"></a>00231         }
+<a name="l00232"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a89c33674e6ac3ec74960a74401b3d9bf">00232</a>         <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a89c33674e6ac3ec74960a74401b3d9bf">changeTurn</a>() { }
+<a name="l00233"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a2a6cecd0da95f201521c456dd85faa5e">00233</a>         <span class="keyword">static</span> <span class="keywordtype">bool</span> initialized()
+<a name="l00234"></a>00234         {
+<a name="l00235"></a>00235           <span class="keywordflow">return</span> initialized_flag;
+<a name="l00236"></a>00236         }
+<a name="l00237"></a>00237         <span class="keyword">static</span> <span class="keywordtype">bool</span> setUp(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00238"></a>00238         <span class="keyword">static</span> <span class="keywordtype">bool</span> setUp();
+<a name="l00239"></a>00239         <span class="keyword">static</span> std::string defaultFilename();
+<a name="l00240"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aac2ced4f4f0ca83f9191e3544b1b940d">00240</a>         <span class="keywordtype">int</span> progressIndependentValue()<span class="keyword"> const </span>
+<a name="l00241"></a>00241 <span class="keyword">        </span>{
+<a name="l00242"></a>00242           <span class="keywordflow">return</span> progress_independent_value + recalculated_value + piece_pair_value
+<a name="l00243"></a>00243             + piece_pair_king_value[BLACK] + piece_pair_king_value[WHITE];
+<a name="l00244"></a>00244         }
+<a name="l00245"></a>00245         <span class="keywordtype">void</span> debug() <span class="keyword">const</span>;
+<a name="l00246"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aef6faba238ab2aac865be5a35ee2ceda">00246</a>         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> stageValue()<span class="keyword"> const </span>
+<a name="l00247"></a>00247 <span class="keyword">        </span>{
+<a name="l00248"></a>00248           <span class="keywordflow">return</span> king_table_value + piece_stand_value +
+<a name="l00249"></a>00249             king25_effect_each[BLACK] + king25_effect_each[WHITE] +
+<a name="l00250"></a>00250             ptypex + ptypey + rook_mobility + bishop_mobility + lance_mobility +
+<a name="l00251"></a>00251             rook_effect + bishop_effect +
+<a name="l00252"></a>00252             piece_stand_combination + piece_stand_turn[turn] +
+<a name="l00253"></a>00253             rook_pawn + pawn_drop + piece_stand_y + knight_check +
+<a name="l00254"></a>00254             pawn_advance + pawn_ptypeo + promoted_minor_piece +
+<a name="l00255"></a>00255             nosupport +
+<a name="l00256"></a>00256             non_pawn_attacked[turn] + non_pawn_attacked_ptype[turn] +
+<a name="l00257"></a>00257             ptype_yy + king3pieces + bishop_head + knight_head
+<a name="l00258"></a>00258             + rook_promote_defense +
+<a name="l00259"></a>00259             ptype_count_value + lance_effect_piece + ptype_y_pawn_y +
+<a name="l00260"></a>00260             bishop_and_king + piece_fork_turn[turn] + rook_silver_knight + bishop_silver_knight +
+<a name="l00261"></a>00261             recalculated_stage_value;
+<a name="l00262"></a>00262         }
+<a name="l00263"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a02d4419873bde397f26080f212ded376">00263</a>         <span class="keywordtype">int</span> openingValue()<span class="keyword"> const </span>
+<a name="l00264"></a>00264 <span class="keyword">        </span>{
+<a name="l00265"></a>00265           <span class="keywordflow">return</span> stageValue()[0];
+<a name="l00266"></a>00266         }
+<a name="l00267"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a772989551e155d72e39a57e370cf5789">00267</a>         <span class="keywordtype">int</span> midgameValue()<span class="keyword"> const </span>
+<a name="l00268"></a>00268 <span class="keyword">        </span>{
+<a name="l00269"></a>00269           <span class="keywordflow">return</span> stageValue()[1];
+<a name="l00270"></a>00270         }
+<a name="l00271"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#af9c058b9322135dd046d3d4c89fb8f4e">00271</a>         <span class="keywordtype">int</span> midgame2Value()<span class="keyword"> const </span>
+<a name="l00272"></a>00272 <span class="keyword">        </span>{
+<a name="l00273"></a>00273           <span class="keywordflow">return</span> stageValue()[2];
+<a name="l00274"></a>00274         }
+<a name="l00275"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aecabac29c7a841b5bd8619c08579bc70">00275</a>         <span class="keywordtype">int</span> endgameValue()<span class="keyword"> const </span>
+<a name="l00276"></a>00276 <span class="keyword">        </span>{
+<a name="l00277"></a>00277           <span class="keywordflow">return</span> stageValue()[<a class="code" href="namespaceosl.html#a46e109e4195aa1a41a5b6c9546b09f1b">EndgameIndex</a>];
+<a name="l00278"></a>00278         }
+<a name="l00279"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a6d1cb04d145ed85ebd4c030d1d047660">00279</a>         <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a6d1cb04d145ed85ebd4c030d1d047660">invalidateCache</a>() { cache=INVALID; }
+<a name="l00280"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aee5dafbe05a46602da77d3a225817012">00280</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> progressIndependentValueAdjusted(<span class="keywordtype">int</span> value, <span class="keywordtype">int</span> progress,
+<a name="l00281"></a>00281                                                     <span class="keywordtype">int</span> progress_max)
+<a name="l00282"></a>00282         {
+<a name="l00283"></a>00283           <span class="keywordflow">if</span> (value &gt; ProgressIndependentValueLimit) {
+<a name="l00284"></a>00284             <span class="keywordtype">int</span> diff = value - ProgressIndependentValueLimit;
+<a name="l00285"></a>00285             value = ProgressIndependentValueLimit
+<a name="l00286"></a>00286               + diff * progress/progress_max;
+<a name="l00287"></a>00287           }
+<a name="l00288"></a>00288           <span class="keywordflow">else</span> <span class="keywordflow">if</span> (value &lt; -ProgressIndependentValueLimit) {
+<a name="l00289"></a>00289             <span class="keywordtype">int</span> diff = value + ProgressIndependentValueLimit;
+<a name="l00290"></a>00290             value = -ProgressIndependentValueLimit
+<a name="l00291"></a>00291               + diff * progress/progress_max;
+<a name="l00292"></a>00292           }
+<a name="l00293"></a>00293           <span class="keywordflow">return</span> value;
+<a name="l00294"></a>00294         }
+<a name="l00295"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a6b3fd0a07256976c9b1756572058ef7e">00295</a>         <span class="keywordtype">int</span> composeOpenMidEndgame()<span class="keyword"> const</span>
+<a name="l00296"></a>00296 <span class="keyword">        </span>{
+<a name="l00297"></a>00297           <span class="keyword">const</span> <span class="keywordtype">int</span> progress_max = <a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>(), c = progress_max/2;
+<a name="l00298"></a>00298           <span class="keyword">const</span> <span class="keywordtype">int</span> progress = this-&gt;progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a984d62dddab5fb6018ef32949ea6d6a8">progress</a>();
+<a name="l00299"></a>00299           <span class="keywordtype">int</span> progress_independent = use_progress_independent_value_limit
+<a name="l00300"></a>00300             ? progressIndependentValueAdjusted
+<a name="l00301"></a>00301             (progressIndependentValue(), progress, progress_max)
+<a name="l00302"></a>00302             : progressIndependentValue();
+<a name="l00303"></a>00303           <span class="keywordtype">int</span> sum = progress_independent * progress_max;
+<a name="l00304"></a>00304           <span class="keywordflow">if</span> (progress &lt; c) 
+<a name="l00305"></a>00305           {
+<a name="l00306"></a>00306             sum += openingValue() * 2*(c - progress);
+<a name="l00307"></a>00307             sum += midgameValue() * 2*progress;
+<a name="l00308"></a>00308           }
+<a name="l00309"></a>00309           <span class="keywordflow">else</span> 
+<a name="l00310"></a>00310           {
+<a name="l00311"></a>00311             sum += midgameValue() * 2*(progress_max - progress);
+<a name="l00312"></a>00312             sum += endgameValue() * 2*(progress - c);
+<a name="l00313"></a>00313           }
+<a name="l00314"></a>00314           <span class="keywordflow">return</span> sum;
+<a name="l00315"></a>00315         }
+<a name="l00316"></a>00316 <span class="preprocessor">#ifdef EVAL_QUAD</span>
+<a name="l00317"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#ae5fa0ec5937c7d2b7c0e20908f8a2bf0">00317</a> <span class="preprocessor"></span>        <span class="keywordtype">int</span> composeOpenMid2Endgame()<span class="keyword"> const</span>
+<a name="l00318"></a>00318 <span class="keyword">        </span>{
+<a name="l00319"></a>00319           <span class="keyword">const</span> <span class="keywordtype">int</span> progress_max = <a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>();
+<a name="l00320"></a>00320           <span class="keyword">const</span> <span class="keywordtype">int</span> progress = this-&gt;progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a984d62dddab5fb6018ef32949ea6d6a8">progress</a>();
+<a name="l00321"></a>00321           <span class="keyword">const</span> <span class="keywordtype">int</span> c0 = progress_max/3, c1 = c0*2;
+<a name="l00322"></a>00322 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00323"></a>00323 <span class="preprocessor"></span>          <span class="keyword">const</span> <span class="keywordtype">int</span> w2 = progress_max - c1;
+<a name="l00324"></a>00324 <span class="preprocessor">#endif</span>
+<a name="l00325"></a>00325 <span class="preprocessor"></span>          assert(c0 == w2);
+<a name="l00326"></a>00326           <span class="keywordtype">int</span> progress_independent = use_progress_independent_value_limit
+<a name="l00327"></a>00327             ? progressIndependentValueAdjusted
+<a name="l00328"></a>00328             (progressIndependentValue(), progress, progress_max)
+<a name="l00329"></a>00329             : progressIndependentValue();
+<a name="l00330"></a>00330           <span class="keywordtype">int</span> sum = progress_independent * c0;
+<a name="l00331"></a>00331           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> stage_sum = stageValue();
+<a name="l00332"></a>00332           <span class="keywordflow">if</span> (progress &lt; c0) 
+<a name="l00333"></a>00333           {
+<a name="l00334"></a>00334             sum += stage_sum[0] * (c0 - progress);
+<a name="l00335"></a>00335             sum += stage_sum[1] * progress;
+<a name="l00336"></a>00336           }
+<a name="l00337"></a>00337           <span class="keywordflow">else</span> <span class="keywordflow">if</span> (progress &lt; c1) 
+<a name="l00338"></a>00338           {
+<a name="l00339"></a>00339             sum += stage_sum[1] * (c1 - progress);
+<a name="l00340"></a>00340             sum += stage_sum[2] * (progress-c0);
+<a name="l00341"></a>00341           }
+<a name="l00342"></a>00342           <span class="keywordflow">else</span> 
+<a name="l00343"></a>00343           {
+<a name="l00344"></a>00344             sum += stage_sum[2] * (progress_max - progress);
+<a name="l00345"></a>00345             sum += stage_sum[3] * (progress - c1);
+<a name="l00346"></a>00346           }
+<a name="l00347"></a>00347           <span class="keywordflow">return</span> sum;
+<a name="l00348"></a>00348         }
+<a name="l00349"></a>00349 <span class="preprocessor">#endif</span>
+<a name="l00350"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a84b981da6ee5371a3610d6dfe5327caf">00350</a> <span class="preprocessor"></span>        <span class="keywordtype">int</span> value()<span class="keyword"> const</span>
+<a name="l00351"></a>00351 <span class="keyword">        </span>{
+<a name="l00352"></a>00352           <span class="keywordflow">if</span> (cache==INVALID) 
+<a name="l00353"></a>00353           {
+<a name="l00354"></a>00354 <span class="preprocessor">#ifdef EVAL_QUAD</span>
+<a name="l00355"></a>00355 <span class="preprocessor"></span>            cache = roundUp(composeOpenMid2Endgame());
+<a name="l00356"></a>00356 <span class="preprocessor">#else</span>
+<a name="l00357"></a>00357 <span class="preprocessor"></span>            cache = roundUp(composeOpenMidEndgame());
+<a name="l00358"></a>00358 <span class="preprocessor">#endif</span>
+<a name="l00359"></a>00359 <span class="preprocessor"></span>          }
+<a name="l00360"></a>00360           <span class="keywordflow">return</span> cache;
+<a name="l00361"></a>00361         }
+<a name="l00362"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a312b3693fe525968fc9c2617b4f1bd6a">00362</a>         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> suggestMove(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state)<span class="keyword"> const</span>
+<a name="l00363"></a>00363 <span class="keyword">        </span>{
+<a name="l00364"></a>00364           assert(turn == state.<a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>());
+<a name="l00365"></a>00365           <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> suggest;
+<a name="l00366"></a>00366           <span class="keywordtype">int</span> best_value = 0;
+<a name="l00367"></a>00367           <span class="keywordflow">if</span> (! rook_drop[turn].first.isPieceStand()) {
+<a name="l00368"></a>00368             assert(state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>(turn, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>));
+<a name="l00369"></a>00369             suggest = <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(rook_drop[turn].first, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>, turn);
+<a name="l00370"></a>00370             best_value = rook_drop[turn].second;
+<a name="l00371"></a>00371           }
+<a name="l00372"></a>00372           assert(best_value &gt;= 0);
+<a name="l00373"></a>00373           <span class="keywordflow">if</span> (bishop_drop[turn].second &gt; best_value) {
+<a name="l00374"></a>00374             assert(! bishop_drop[turn].first.isPieceStand());
+<a name="l00375"></a>00375             assert(state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>(turn, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>));
+<a name="l00376"></a>00376             suggest = <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(bishop_drop[turn].first, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>, turn);
+<a name="l00377"></a>00377             best_value = bishop_drop[turn].second;
+<a name="l00378"></a>00378           }
+<a name="l00379"></a>00379           <span class="keywordflow">if</span> (silver_drop[turn].second &gt; best_value) {
+<a name="l00380"></a>00380             assert(! silver_drop[turn].first.isPieceStand());
+<a name="l00381"></a>00381             assert(state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>(turn, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a>));
+<a name="l00382"></a>00382             suggest = <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(silver_drop[turn].first, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a>, turn);
+<a name="l00383"></a>00383             best_value = silver_drop[turn].second;
+<a name="l00384"></a>00384           }
+<a name="l00385"></a>00385           <span class="keywordflow">if</span> (knight_drop[turn].second &gt; best_value
+<a name="l00386"></a>00386               &amp;&amp; state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>(turn, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>)) {
+<a name="l00387"></a>00387             assert(! knight_drop[turn].first.isPieceStand());
+<a name="l00388"></a>00388             suggest = <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(knight_drop[turn].first, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>, turn);
+<a name="l00389"></a>00389             best_value = knight_drop[turn].second;
+<a name="l00390"></a>00390           }
+<a name="l00391"></a>00391           <span class="keywordflow">return</span> suggest;
+<a name="l00392"></a>00392         }
+<a name="l00393"></a>00393         <span class="keywordtype">int</span> expect(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00394"></a>00394         <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00395"></a>00395         <span class="keywordtype">void</span> updateSub(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;new_state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00396"></a>00396         <span class="keywordtype">void</span> update(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;new_state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00397"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#aac191303fe5019b21d982247b94a23a7">00397</a>         <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1progress.html#aac0c3de273df31478a8a43d6c64cfd1e">Progress32</a> progress32()<span class="keyword"> const</span>
+<a name="l00398"></a>00398 <span class="keyword">        </span>{ 
+<a name="l00399"></a>00399           <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1progress.html#aac0c3de273df31478a8a43d6c64cfd1e">Progress32</a>(progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#aa581247aa59eabe46056b66049ee459c">progress16</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>).value()
+<a name="l00400"></a>00400                             + progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#aa581247aa59eabe46056b66049ee459c">progress16</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>).value()); 
+<a name="l00401"></a>00401         }
+<a name="l00402"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a2fd1a4c51040aa86d3984810eb964b2e">00402</a>         <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1progress.html#aaa2e33e91625871a0931734c35a9c9e5">Progress16</a> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a2fd1a4c51040aa86d3984810eb964b2e">progress16</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#aa581247aa59eabe46056b66049ee459c">progress16</a>(); }
+<a name="l00403"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#acb6d3140b448be04b263449ab8cae0bb">00403</a>         <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#acb6d3140b448be04b263449ab8cae0bb">progressValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a984d62dddab5fb6018ef32949ea6d6a8">progress</a>(); }
+<a name="l00404"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a7e73bffb2d0d8e9bd1b76bdea60cbdc2">00404</a>         <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a7e73bffb2d0d8e9bd1b76bdea60cbdc2">progressMax</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> progress.<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">maxProgress</a>(); }
+<a name="l00405"></a>00405       <span class="keyword">public</span>:
+<a name="l00406"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#abc8650e5157cbfb506aad4e094f592f7">00406</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> infty()
+<a name="l00407"></a>00407         {
+<a name="l00408"></a>00408 <span class="preprocessor">#ifdef EVAL_QUAD</span>
+<a name="l00409"></a>00409 <span class="preprocessor"></span>          assert(<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>() % 3 == 0);
+<a name="l00410"></a>00410           <span class="keywordflow">return</span> 57984 * (<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>()/3);
+<a name="l00411"></a>00411 <span class="preprocessor">#else</span>
+<a name="l00412"></a>00412 <span class="preprocessor"></span>          <span class="keywordflow">return</span> 57984 * <a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>();
+<a name="l00413"></a>00413 <span class="preprocessor">#endif</span>
+<a name="l00414"></a>00414 <span class="preprocessor"></span>        }
+<a name="l00415"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a3b28dc64950549b9eeda6d7c2e4637df">00415</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a3b28dc64950549b9eeda6d7c2e4637df">captureValue</a>(<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeO) {
+<a name="l00416"></a>00416           assert(<a class="code" href="namespaceosl.html#a1f691dbe4da734c78117ddda11220f6d">isValidPtypeO</a>(ptypeO));
+<a name="l00417"></a>00417           <span class="keywordflow">return</span> roundUp((-<a class="code" href="classosl_1_1eval_1_1ml_1_1PieceEval.html#aa5bc1419282c7516cdbcd49954bb2698">PieceEval::value</a>(ptypeO) +
+<a name="l00418"></a>00418                           <a class="code" href="classosl_1_1eval_1_1ml_1_1PieceEval.html#aa5bc1419282c7516cdbcd49954bb2698">PieceEval::value</a>(<a class="code" href="namespaceosl.html#af600ae9ec280a657ee2422fff8c43cf6" title="unpromoteすると共に，ownerを反転する．">captured</a>(ptypeO))) * seeScale());
+<a name="l00419"></a>00419         }
+<a name="l00420"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a05352b6b01cdf5c6133bad33ab8293f8">00420</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a05352b6b01cdf5c6133bad33ab8293f8">seeScale</a>() {
+<a name="l00421"></a>00421 <span class="preprocessor">#ifdef EVAL_QUAD</span>
+<a name="l00422"></a>00422 <span class="preprocessor"></span>          assert(<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>() % 3 == 0);
+<a name="l00423"></a>00423           <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>()/3);
+<a name="l00424"></a>00424 <span class="preprocessor">#else</span>
+<a name="l00425"></a>00425 <span class="preprocessor"></span>          <span class="keywordflow">return</span> <a class="code" href="classosl_1_1progress_1_1ml_1_1NewProgress.html#a94a22d4fb16c21c528e3aade616266ee">NewProgress::maxProgress</a>();
+<a name="l00426"></a>00426 <span class="preprocessor">#endif</span>
+<a name="l00427"></a>00427 <span class="preprocessor"></span>        }
+<a name="l00428"></a>00428 
+<a name="l00429"></a>00429         <a class="code" href="structosl_1_1eval_1_1ml_1_1OpenMidEndingEvalDebugInfo.html">OpenMidEndingEvalDebugInfo</a> debugInfo(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00430"></a>00430         <span class="keyword">static</span> <span class="keywordtype">void</span> setRandom();
+<a name="l00431"></a>00431         <span class="keyword">static</span> <span class="keywordtype">void</span> resetWeights(<span class="keyword">const</span> <span class="keywordtype">int</span> *w, <span class="keywordtype">size_t</span> length);
+<a name="l00432"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a9a449a35a0dc4237a8bcf28e81825cae">00432</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingPtypeTable.html">OpenMidEndingPtypeTable</a> Piece_Value;
+<a name="l00433"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a5a6e87fff306e3fce948a2fabd546e2f">00433</a>         <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1OpenMidEndingEval.html#a5a6e87fff306e3fce948a2fabd546e2f">progressIndependentValueLimit</a>()<span class="keyword"> const </span>{
+<a name="l00434"></a>00434           <span class="keywordflow">return</span> use_progress_independent_value_limit;
+<a name="l00435"></a>00435         }
+<a name="l00436"></a>00436       <span class="keyword">private</span>:
+<a name="l00437"></a>00437         <span class="keyword">template</span> &lt;<span class="keyword">class</span> Reader&gt;
+<a name="l00438"></a>00438         <span class="keyword">static</span> <span class="keywordtype">void</span> doResetWeights(Reader&amp; reader);
+<a name="l00439"></a>00439       };
+<a name="l00440"></a>00440     }
+<a name="l00441"></a>00441     <span class="keyword">using</span> ml::OpenMidEndingEval;
+<a name="l00442"></a>00442   }
+<a name="l00443"></a>00443   <span class="keyword">using</span> eval::OpenMidEndingEval;
+<a name="l00444"></a>00444 }
+<a name="l00445"></a>00445 
+<a name="l00446"></a>00446 <span class="preprocessor">#endif // EVAL_ML_OPENMIDENDINGEVAL_H</span>
+<a name="l00447"></a>00447 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00448"></a>00448 <span class="comment">// ;;; mode:c++</span>
+<a name="l00449"></a>00449 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00450"></a>00450 <span class="comment">// ;;; coding:utf-8</span>
+<a name="l00451"></a>00451 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

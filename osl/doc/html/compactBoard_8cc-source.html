@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>compactBoard.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>compactBoard.cc</h1><a href="compactBoard_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="record_8h.html">osl/record/record.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="compactBoard_8h.html">osl/record/compactBoard.h</a>"</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>osl
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keyword">namespace </span>record
+<a name="l00009"></a>00009   {
+<a name="l00010"></a>00010 
+<a name="l00011"></a><a class="code" href="structosl_1_1record_1_1opiece__sort.html">00011</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1record_1_1opiece__sort.html">opiece_sort</a>
+<a name="l00012"></a>00012     { 
+<a name="l00013"></a><a class="code" href="structosl_1_1record_1_1opiece__sort.html#21fead873765926cad2569b89b0578f9">00013</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1record_1_1opiece__sort.html#21fead873765926cad2569b89b0578f9">operator()</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1OPiece.html">OPiece</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1OPiece.html">OPiece</a>&amp; r)
+<a name="l00014"></a>00014       {
+<a name="l00015"></a>00015         <span class="comment">// need to special case pieces on stand</span>
+<a name="l00016"></a>00016         <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>() == <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>() || r.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>() == <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>())
+<a name="l00017"></a>00017           {
+<a name="l00018"></a>00018             <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>() == <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>() &amp;&amp; r.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>() != <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>())
+<a name="l00019"></a>00019               <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00020"></a>00020             <span class="keywordflow">else</span> <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>() != <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>() &amp;&amp; r.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>() == <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>())
+<a name="l00021"></a>00021               <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00022"></a>00022             <span class="keywordflow">else</span>
+<a name="l00023"></a>00023               {
+<a name="l00024"></a>00024                 <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#2300292d130396c874e1e7bb0f961b57">getOwner</a>() != r.<a class="code" href="classosl_1_1record_1_1OPiece.html#2300292d130396c874e1e7bb0f961b57">getOwner</a>())
+<a name="l00025"></a>00025                   <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1record_1_1OPiece.html#2300292d130396c874e1e7bb0f961b57">getOwner</a>() == <a class="code" href="namespaceosl.html">WHITE</a>;
+<a name="l00026"></a>00026                 <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1record_1_1OPiece.html#1ae96b1debf9794d499c0fd426eb3034">getPtype</a>() &lt; r.<a class="code" href="classosl_1_1record_1_1OPiece.html#1ae96b1debf9794d499c0fd426eb3034">getPtype</a>();
+<a name="l00027"></a>00027               }
+<a name="l00028"></a>00028           }
+<a name="l00029"></a>00029         <span class="keywordflow">else</span>
+<a name="l00030"></a>00030           {
+<a name="l00031"></a>00031             <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>() &lt; r.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>())
+<a name="l00032"></a>00032               <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00033"></a>00033             <span class="keywordflow">else</span> <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>() &gt; r.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>())
+<a name="l00034"></a>00034               <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00035"></a>00035             <span class="keywordflow">else</span>
+<a name="l00036"></a>00036               {
+<a name="l00037"></a>00037                 <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &lt;= r.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>())
+<a name="l00038"></a>00038                   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00039"></a>00039                 <span class="keywordflow">else</span>
+<a name="l00040"></a>00040                   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00041"></a>00041               }
+<a name="l00042"></a>00042           }
+<a name="l00043"></a>00043       }
+<a name="l00044"></a>00044     };
+<a name="l00045"></a>00045 
+<a name="l00046"></a><a class="code" href="classosl_1_1record_1_1CompactBoard.html#bd9b6d60b876e02e6d29b8864aa343ea">00046</a>     <a class="code" href="classosl_1_1record_1_1CompactBoard.html#bc8615619254db83691956d3276116b2">CompactBoard::CompactBoard</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00047"></a>00047     {
+<a name="l00048"></a>00048       <a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.reserve(40);
+<a name="l00049"></a>00049       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 40; i++)
+<a name="l00050"></a>00050       {
+<a name="l00051"></a>00051         <a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.push_back(<a class="code" href="classosl_1_1record_1_1OPiece.html">OPiece</a>(state.getPieceOf(i)));
+<a name="l00052"></a>00052       }
+<a name="l00053"></a>00053       std::sort(<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.begin(), <a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.end(), <a class="code" href="structosl_1_1record_1_1opiece__sort.html">opiece_sort</a>());
+<a name="l00054"></a>00054       <a class="code" href="classosl_1_1record_1_1CompactBoard.html#4c4171d25c0e86097cfa10fe29439e41">turn</a> = state.getTurn();
+<a name="l00055"></a>00055     }
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057     SimpleState
+<a name="l00058"></a><a class="code" href="classosl_1_1record_1_1CompactBoard.html#56e964b6a18115c2eda9c64ea01c4c71">00058</a>     CompactBoard::getState()
+<a name="l00059"></a>00059     {
+<a name="l00060"></a>00060       assert(<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.size() == 40);
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062       SimpleState <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00063"></a>00063       state.init();
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065       <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.size(); i++)
+<a name="l00066"></a>00066       {
+<a name="l00067"></a>00067         <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1OPiece.html">OPiece</a>&amp; p = <a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>[i];
+<a name="l00068"></a>00068         state.setPiece(p.<a class="code" href="classosl_1_1record_1_1OPiece.html#2300292d130396c874e1e7bb0f961b57">getOwner</a>(), p.<a class="code" href="classosl_1_1record_1_1OPiece.html#a6c4cfcb90024531d55853d04b1db900">getPosition</a>(), p.<a class="code" href="classosl_1_1record_1_1OPiece.html#1ae96b1debf9794d499c0fd426eb3034">getPtype</a>());
+<a name="l00069"></a>00069       }
+<a name="l00070"></a>00070       state.setTurn(<a class="code" href="classosl_1_1record_1_1CompactBoard.html#4c4171d25c0e86097cfa10fe29439e41">turn</a>);
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072       <span class="keywordflow">return</span> state;
+<a name="l00073"></a>00073     }
+<a name="l00074"></a>00074 
+<a name="l00075"></a><a class="code" href="namespaceosl_1_1record.html">00075</a>     std::ostream&amp; <a class="code" href="hashState_8tcc.html#5fba9de93432e9e94ec448b35873c3d6">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1CompactBoard.html">CompactBoard</a>&amp; c)
+<a name="l00076"></a>00076     {
+<a name="l00077"></a>00077       assert(c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.size() == 40);
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079       <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.size(); i++)
+<a name="l00080"></a>00080       {
+<a name="l00081"></a>00081         <a class="code" href="namespaceosl_1_1record.html">writeInt</a>(os, static_cast&lt;int&gt;(c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>[i]));
+<a name="l00082"></a>00082       }
+<a name="l00083"></a>00083       <a class="code" href="namespaceosl_1_1record.html">writeInt</a>(os, static_cast&lt;int&gt;(c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#4c4171d25c0e86097cfa10fe29439e41">turn</a>));
+<a name="l00084"></a>00084       <span class="keywordflow">return</span> os;
+<a name="l00085"></a>00085     }
+<a name="l00086"></a>00086 
+<a name="l00087"></a><a class="code" href="namespaceosl_1_1record.html">00087</a>     std::istream&amp; <a class="code" href="namespaceosl_1_1record.html">operator&gt;&gt;</a>(std::istream&amp; is, <a class="code" href="classosl_1_1record_1_1CompactBoard.html">CompactBoard</a>&amp; c)
+<a name="l00088"></a>00088     {
+<a name="l00089"></a>00089       assert(c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.size() == 0);
+<a name="l00090"></a>00090 
+<a name="l00091"></a>00091       <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; 40; i++)
+<a name="l00092"></a>00092       {
+<a name="l00093"></a>00093         c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#274c6b86f693f03cf0749c2e471bd7b5">pieces</a>.push_back(<a class="code" href="classosl_1_1record_1_1OPiece.html">OPiece</a>(<a class="code" href="namespaceosl_1_1record.html">readInt</a>(is)));
+<a name="l00094"></a>00094       }
+<a name="l00095"></a>00095       c.<a class="code" href="classosl_1_1record_1_1CompactBoard.html#4c4171d25c0e86097cfa10fe29439e41">turn</a> = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a><span class="keyword">&gt;</span>(<a class="code" href="namespaceosl_1_1record.html">readInt</a>(is));
+<a name="l00096"></a>00096       <span class="keywordflow">return</span> is;
+<a name="l00097"></a>00097     }
+<a name="l00098"></a>00098   }
+<a name="l00099"></a>00099 }
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00102"></a>00102 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00103"></a>00103 <span class="comment">// ;;; mode:c++</span>
+<a name="l00104"></a>00104 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00105"></a>00105 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

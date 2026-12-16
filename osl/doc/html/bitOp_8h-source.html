@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>bitOp.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>bitOp.h</h1><a href="bitOp_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef MISC_BITOP_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define MISC_BITOP_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00005"></a>00005 <span class="keyword">namespace </span>osl
+<a name="l00006"></a>00006 {
+<a name="l00007"></a>00007   <span class="keyword">namespace </span>misc
+<a name="l00008"></a>00008   {
+<a name="l00012"></a>00012   <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">struct </span>Bsf;
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014   <span class="keyword">template</span> &lt;&gt; 
+<a name="l00015"></a><a class="code" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01int_01_4.html">00015</a>   <span class="keyword">struct </span>Bsf&lt;unsigned int&gt;
+<a name="l00016"></a>00016   {
+<a name="l00017"></a><a class="code" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01int_01_4.html#a09a7f504362f154e5b491c5f55cd22c1">00017</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> bsf(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask)
+<a name="l00018"></a>00018     {
+<a name="l00019"></a>00019       assert(mask);
+<a name="l00020"></a>00020 <span class="preprocessor">#ifdef __x86_64</span>
+<a name="l00021"></a>00021 <span class="preprocessor"></span>      <span class="keywordtype">int</span> ret;
+<a name="l00022"></a>00022       __asm__(<span class="stringliteral">"bsfl %1,%0"</span> : <span class="stringliteral">"=r"</span>(ret) : <span class="stringliteral">"r"</span>(mask));
+<a name="l00023"></a>00023       <span class="keywordflow">return</span> ret;
+<a name="l00024"></a>00024 <span class="preprocessor">#else </span><span class="comment">/* これ以下は 32bit 環境 */</span>
+<a name="l00025"></a>00025 <span class="preprocessor">#  ifdef i386</span>
+<a name="l00026"></a>00026 <span class="preprocessor"></span>      <span class="keywordtype">int</span> ret;
+<a name="l00027"></a>00027       __asm__(<span class="stringliteral">"bsfl %1,%0"</span> : <span class="stringliteral">"=r"</span>(ret) : <span class="stringliteral">"r"</span>(mask));
+<a name="l00028"></a>00028       <span class="keywordflow">return</span> ret;
+<a name="l00029"></a>00029 <span class="preprocessor">#  else</span>
+<a name="l00030"></a>00030 <span class="preprocessor"></span>      <span class="keywordflow">return</span> __builtin_ctzl(mask);
+<a name="l00031"></a>00031 <span class="preprocessor">#  endif</span>
+<a name="l00032"></a>00032 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00033"></a>00033 <span class="preprocessor"></span>    }
+<a name="l00034"></a>00034   };
+<a name="l00035"></a>00035   
+<a name="l00036"></a>00036   <span class="keyword">template</span> &lt;&gt; 
+<a name="l00037"></a><a class="code" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01long_01long_01_4.html">00037</a>   <span class="keyword">struct </span>Bsf&lt;unsigned long long&gt;
+<a name="l00038"></a>00038   {
+<a name="l00039"></a><a class="code" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01long_01long_01_4.html#acb29816059b102e20f32ff1c90e28271">00039</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> bsf(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> mask)
+<a name="l00040"></a>00040     {
+<a name="l00041"></a>00041       assert(mask);
+<a name="l00042"></a>00042 <span class="preprocessor">#ifdef __x86_64</span>
+<a name="l00043"></a>00043 <span class="preprocessor"></span>      <span class="keywordtype">long</span> <span class="keywordtype">long</span> ret;
+<a name="l00044"></a>00044       __asm__(<span class="stringliteral">"bsfq %1,%0"</span> : <span class="stringliteral">"=r"</span>(ret) : <span class="stringliteral">"r"</span>(mask));
+<a name="l00045"></a>00045       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(ret);
+<a name="l00046"></a>00046 <span class="preprocessor">#else </span><span class="comment">/* これ以下は 32bit 環境 */</span>
+<a name="l00047"></a>00047       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask32 = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(mask);
+<a name="l00048"></a>00048       <span class="keywordflow">if</span> (mask32)
+<a name="l00049"></a>00049         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01int_01_4.html#a09a7f504362f154e5b491c5f55cd22c1">Bsf&lt;unsigned int&gt;::bsf</a>(mask32);
+<a name="l00050"></a>00050       mask32 = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(mask &gt;&gt; 32);
+<a name="l00051"></a>00051       <span class="keywordflow">return</span> 32+<a class="code" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01int_01_4.html#a09a7f504362f154e5b491c5f55cd22c1">Bsf&lt;unsigned int&gt;::bsf</a>(mask32);
+<a name="l00052"></a>00052 <span class="preprocessor">#endif</span>
+<a name="l00053"></a>00053 <span class="preprocessor"></span>    }
+<a name="l00054"></a>00054   };
+<a name="l00055"></a>00055   
+<a name="l00056"></a><a class="code" href="structosl_1_1misc_1_1BitOp.html">00056</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1misc_1_1BitOp.html">BitOp</a>
+<a name="l00057"></a>00057   {
+<a name="l00058"></a>00058     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt;
+<a name="l00059"></a><a class="code" href="structosl_1_1misc_1_1BitOp.html#aa0ecdfa0bbeddd5c4ce15c73f4ca2df0">00059</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#aa0ecdfa0bbeddd5c4ce15c73f4ca2df0">bsf</a>(Integer mask)
+<a name="l00060"></a>00060     {
+<a name="l00061"></a>00061       <span class="keywordflow">return</span> Bsf&lt;Integer&gt;::bsf(mask);
+<a name="l00062"></a>00062     }
+<a name="l00063"></a>00063     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt;
+<a name="l00064"></a><a class="code" href="structosl_1_1misc_1_1BitOp.html#a4f71940c22bbd36e9d60c8695c38f815">00064</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#a4f71940c22bbd36e9d60c8695c38f815">takeOneBit</a>(Integer&amp; mask){
+<a name="l00065"></a>00065       assert(mask);
+<a name="l00066"></a>00066       <span class="keyword">const</span> <span class="keywordtype">int</span> num=<a class="code" href="structosl_1_1misc_1_1BitOp.html#aa0ecdfa0bbeddd5c4ce15c73f4ca2df0">bsf</a>(mask);
+<a name="l00067"></a>00067       mask &amp;= mask-1;
+<a name="l00068"></a>00068       <span class="keywordflow">return</span> num;
+<a name="l00069"></a>00069     }
+<a name="l00070"></a>00070 
+<a name="l00071"></a>00071     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt;
+<a name="l00072"></a><a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">00072</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">countBit</a>(Integer mask)
+<a name="l00073"></a>00073     {
+<a name="l00074"></a>00074       <span class="keywordtype">int</span> count=0;
+<a name="l00075"></a>00075       <span class="keywordflow">while</span> (mask) 
+<a name="l00076"></a>00076       {
+<a name="l00077"></a>00077         ++count;
+<a name="l00078"></a>00078         mask &amp;= (mask-1);
+<a name="l00079"></a>00079       }
+<a name="l00080"></a>00080       <span class="keywordflow">return</span> count;
+<a name="l00081"></a>00081     }
+<a name="l00082"></a>00082     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt;
+<a name="l00083"></a><a class="code" href="structosl_1_1misc_1_1BitOp.html#ab733655b1d424a03c9bfae8da2669555">00083</a>     <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#ab733655b1d424a03c9bfae8da2669555">hasMultipleBit</a>(Integer mask){
+<a name="l00084"></a>00084       assert(mask);
+<a name="l00085"></a>00085       <span class="keywordflow">return</span> (mask &amp; (mask-1));
+<a name="l00086"></a>00086     }
+<a name="l00090"></a>00090     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt;
+<a name="l00091"></a><a class="code" href="structosl_1_1misc_1_1BitOp.html#a3d7c30d33cf697a6add989e251a06f0b">00091</a>     <span class="keyword">static</span> Integer <a class="code" href="structosl_1_1misc_1_1BitOp.html#a3d7c30d33cf697a6add989e251a06f0b" title="non-zeroのmaskのsetされているビットをLSBから探し，そのビットだけがsetされたmaskを返す...">lowestBit</a>(Integer mask){
+<a name="l00092"></a>00092       assert(mask);
+<a name="l00093"></a>00093       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Integer<span class="keyword">&gt;</span>(mask &amp; (-mask));
+<a name="l00094"></a>00094     }
+<a name="l00095"></a>00095   };
+<a name="l00096"></a>00096   
+<a name="l00097"></a>00097 <span class="preprocessor">#if 0</span>
+<a name="l00098"></a>00098 <span class="preprocessor"></span>
+<a name="l00111"></a>00111   <span class="keyword">inline</span> <span class="keywordtype">int</span> countBitDense(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask)
+<a name="l00112"></a>00112   {
+<a name="l00113"></a>00113     mask = ((mask&gt;&gt;1)&amp;0x55555555)+(mask&amp;0x55555555);
+<a name="l00114"></a>00114     mask = ((mask&gt;&gt;2)&amp;0x33333333)+(mask&amp;0x33333333);
+<a name="l00115"></a>00115     mask = ((mask&gt;&gt;4)+mask)&amp;0xf0f0f0f;
+<a name="l00116"></a>00116     mask = (mask&gt;&gt;8)+mask;
+<a name="l00117"></a>00117     <span class="keywordflow">return</span> ((mask&gt;&gt;16)+mask)&amp;0x3f;
+<a name="l00118"></a>00118   }
+<a name="l00119"></a>00119 <span class="preprocessor">#endif</span>
+<a name="l00120"></a>00120 <span class="preprocessor"></span>  } <span class="comment">// namespace misc</span>
+<a name="l00121"></a>00121 } <span class="comment">// namespace osl</span>
+<a name="l00122"></a>00122 <span class="preprocessor">#endif // _BITOP_H</span>
+<a name="l00123"></a>00123 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00124"></a>00124 <span class="comment">// ;;; mode:c++</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>simpleState.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>simpleState.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="simpleState_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* simpleState.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_SIMPLE_STATE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_SIMPLE_STATE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="basic__type_8h.html">osl/basic_type.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="ptypeTable_8h.html">osl/bits/ptypeTable.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &quot;<a class="code" href="boardTable_8h.html">osl/bits/boardTable.h</a>&quot;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &quot;<a class="code" href="ptypeTraits_8h.html">osl/bits/ptypeTraits.h</a>&quot;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &quot;<a class="code" href="pieceMask_8h.html">osl/bits/pieceMask.h</a>&quot;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &quot;<a class="code" href="bitXmask_8h.html">osl/bits/bitXmask.h</a>&quot;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &quot;<a class="code" href="effectContent_8h.html">osl/bits/effectContent.h</a>&quot;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &quot;<a class="code" href="container_8h.html">osl/container.h</a>&quot;</span>
+<a name="l00014"></a>00014 
+<a name="l00015"></a>00015 
+<a name="l00016"></a>00016 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <span class="keyword">namespace </span>osl
+<a name="l00019"></a>00019 {
+<a name="l00020"></a><a class="code" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400">00020</a>   <span class="keyword">enum</span> <a class="code" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400">Handicap</a>{
+<a name="l00021"></a><a class="code" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400ad9f30642e65ab36cb0f7e9aecd5befd5">00021</a>     HIRATE,
+<a name="l00022"></a>00022     <span class="comment">//    KYOUOCHI,</span>
+<a name="l00023"></a>00023     <span class="comment">//    KAKUOCHI,</span>
+<a name="l00024"></a>00024   };
+<a name="l00025"></a>00025     <span class="keyword">class </span>SimpleState;
+<a name="l00026"></a>00026     std::ostream&amp; <a class="code" href="namespaceosl.html#af84199039ceeca10f20a398e5cfb649e">operator&lt;&lt;</a>(std::ostream&amp; os,<span class="keyword">const</span> SimpleState&amp; state);
+<a name="l00032"></a>00032     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#afabd164fac062806cc4e0d7ba2eb5e22">operator==</a>(<span class="keyword">const</span> SimpleState&amp; st1,<span class="keyword">const</span> SimpleState&amp; st2);
+<a name="l00033"></a>00033 
+<a name="l00034"></a><a class="code" href="classosl_1_1SimpleState.html">00034</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>
+<a name="l00035"></a>00035     {
+<a name="l00036"></a>00036     <span class="keyword">private</span>:
+<a name="l00037"></a>00037       <span class="keyword">friend</span> std::ostream&amp; <a class="code" href="classosl_1_1SimpleState.html#a46bc8198564e0cf0fc47efd5d115cb88">operator&lt;&lt;</a>(std::ostream&amp; os,<span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp; state);
+<a name="l00038"></a>00038       <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a96c055531a723208bc245626afb54663" title="盤上の駒のみを比較する（持ち駒は見ない）.">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp; st1,<span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp; st2);
+<a name="l00039"></a><a class="code" href="classosl_1_1SimpleState.html#a1f560c8c272acdb05b83e2e947a477c5">00039</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <a class="code" href="classosl_1_1SimpleState.html">state_t</a>;
+<a name="l00040"></a>00040     <span class="keyword">public</span>:
+<a name="l00041"></a><a class="code" href="classosl_1_1SimpleState.html#ae99ffbe69e23a40bee67ab445476bc6b">00041</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#ae99ffbe69e23a40bee67ab445476bc6b">hasPawnMask</a>=<span class="keyword">true</span>;
+<a name="l00042"></a>00042     <span class="keyword">protected</span>:
+<a name="l00043"></a>00043       <a class="code" href="classosl_1_1CArray.html">CArray&lt;Piece,Square::SIZE&gt;</a> <a class="code" href="classosl_1_1SimpleState.html#a0797bb39c81c7daf50ea6fb2acedaecc">board</a>
+<a name="l00044"></a>00044 <span class="preprocessor">#ifdef __GNUC__</span>
+<a name="l00045"></a>00045 <span class="preprocessor"></span>      <a class="code" href="namespaceosl_1_1mobility.html#a6824fb21ef64e3de6948998bc933db4a">__attribute__</a>((aligned(16)))
+<a name="l00046"></a>00046 <span class="preprocessor">#endif</span>
+<a name="l00047"></a><a class="code" href="classosl_1_1SimpleState.html#a0797bb39c81c7daf50ea6fb2acedaecc">00047</a> <span class="preprocessor"></span>        ;
+<a name="l00051"></a>00051       <a class="code" href="classosl_1_1CArray.html">CArray&lt;Piece,Piece::SIZE&gt;</a> <a class="code" href="classosl_1_1SimpleState.html#aab5c845a527cebacde4c43c9290682a3" title="全てのpieceが登録されている">pieces</a>
+<a name="l00052"></a>00052 <span class="preprocessor">#ifdef __GNUC__</span>
+<a name="l00053"></a>00053 <span class="preprocessor"></span>      <a class="code" href="namespaceosl_1_1mobility.html#a6824fb21ef64e3de6948998bc933db4a">__attribute__</a>((aligned(16)))
+<a name="l00054"></a>00054 <span class="preprocessor">#endif</span>
+<a name="l00055"></a><a class="code" href="classosl_1_1SimpleState.html#aab5c845a527cebacde4c43c9290682a3">00055</a> <span class="preprocessor"></span>        ;
+<a name="l00056"></a><a class="code" href="classosl_1_1SimpleState.html#aa5c3f2a8fc204bc584edbf154ccef3c6">00056</a>       <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask,2&gt;</a> <a class="code" href="classosl_1_1SimpleState.html#aa5c3f2a8fc204bc584edbf154ccef3c6">stand_mask</a>;
+<a name="l00057"></a><a class="code" href="classosl_1_1SimpleState.html#a0043ee49dc637d7bac2bc1df0fc7e332">00057</a>       <a class="code" href="classosl_1_1CArray.html">CArray&lt;BitXmask,2&gt;</a> <a class="code" href="classosl_1_1SimpleState.html#a0043ee49dc637d7bac2bc1df0fc7e332">pawnMask</a>;
+<a name="l00058"></a><a class="code" href="classosl_1_1SimpleState.html#a3823481155396ea0b700e73cc591c74e">00058</a>       <a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;<a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;char,<a class="code" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a>-<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ab6066e14877ae9157f46d78b7c8ff1bc">PTYPE_BASIC_MIN</a>&gt;,2&gt; <a class="code" href="classosl_1_1SimpleState.html#a3823481155396ea0b700e73cc591c74e">stand_count</a>;
+<a name="l00059"></a>00059 
+<a name="l00061"></a><a class="code" href="classosl_1_1SimpleState.html#a2844ff3f0d648e53141650d4e73c5cbf">00061</a>       <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1SimpleState.html#a2844ff3f0d648e53141650d4e73c5cbf" title="手番">player_to_move</a>;
+<a name="l00062"></a><a class="code" href="classosl_1_1SimpleState.html#a3b72bae1a5364ad5b88e4f27fe24ad21">00062</a>       <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> <a class="code" href="classosl_1_1SimpleState.html#a3b72bae1a5364ad5b88e4f27fe24ad21">used_mask</a>;
+<a name="l00063"></a>00063     <span class="keyword">public</span>:
+<a name="l00064"></a>00064       <span class="comment">// 生成に関するもの</span>
+<a name="l00065"></a>00065       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1SimpleState.html#a5e6c6861aa42acc66cd397682a8cedfc">SimpleState</a>();
+<a name="l00066"></a>00066       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1SimpleState.html#a5e6c6861aa42acc66cd397682a8cedfc">SimpleState</a>(<a class="code" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400">Handicap</a> h);
+<a name="l00067"></a>00067       <span class="comment">// public継承させるには，virtual destructorを定義する．</span>
+<a name="l00068"></a>00068       <span class="keyword">virtual</span> <a class="code" href="classosl_1_1SimpleState.html#a86dd10009403b8fea4aafa1d05877c53">~SimpleState</a>();
+<a name="l00070"></a>00070       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a4d80d6f02e7418ebf85f371857cb6163" title="盤面が空の状態に初期化">init</a>();
+<a name="l00072"></a>00072       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a4d80d6f02e7418ebf85f371857cb6163" title="盤面が空の状態に初期化">init</a>(<a class="code" href="namespaceosl.html#aac4fcadb9ef2750ece2d1a4801e06400">Handicap</a> h);
+<a name="l00073"></a>00073       <span class="comment">// private:</span>
+<a name="l00074"></a>00074       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a99a4adf1f09f62fdbdb96d40cc7f8cfc">initPawnMask</a>();
+<a name="l00075"></a>00075     <span class="keyword">public</span>:
+<a name="l00076"></a><a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">00076</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(<span class="keywordtype">int</span> num)<span class="keyword"> const</span>{
+<a name="l00077"></a>00077         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#aab5c845a527cebacde4c43c9290682a3" title="全てのpieceが登録されている">pieces</a>[num];
+<a name="l00078"></a>00078       }
+<a name="l00079"></a><a class="code" href="classosl_1_1SimpleState.html#a4086e3effc4f3a3dc83602d4badd4d29">00079</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a4086e3effc4f3a3dc83602d4badd4d29">setPieceOf</a>(<span class="keywordtype">int</span> num,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p) {
+<a name="l00080"></a>00080         <a class="code" href="classosl_1_1SimpleState.html#aab5c845a527cebacde4c43c9290682a3" title="全てのpieceが登録されている">pieces</a>[num]=p;
+<a name="l00081"></a>00081       }
+<a name="l00082"></a>00082       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00083"></a><a class="code" href="classosl_1_1SimpleState.html#a8dd67e236ace4e487dca3510a8cfa26d">00083</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#a8dd67e236ace4e487dca3510a8cfa26d">kingPiece</a>()<span class="keyword"> const</span>{
+<a name="l00084"></a>00084         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(<a class="code" href="structosl_1_1KingTraits.html">KingTraits&lt;P&gt;::index</a>);
+<a name="l00085"></a>00085       }
+<a name="l00086"></a><a class="code" href="classosl_1_1SimpleState.html#af41a8dfbad7cef28155f77937aadc448">00086</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#af41a8dfbad7cef28155f77937aadc448">kingPiece</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P)<span class="keyword"> const</span>{
+<a name="l00087"></a>00087         assert(<a class="code" href="namespaceosl.html#a6aa41fb4600af1f572cb075ba8913efa" title="cast等で作られたplayerが正しいかどうかを返す">isValid</a>(P));
+<a name="l00088"></a>00088         <span class="keywordflow">if</span> (P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>)
+<a name="l00089"></a>00089           <span class="keywordflow">return</span> kingPiece&lt;BLACK&gt;();
+<a name="l00090"></a>00090         <span class="keywordflow">else</span>
+<a name="l00091"></a>00091           <span class="keywordflow">return</span> kingPiece&lt;WHITE&gt;();
+<a name="l00092"></a>00092       }
+<a name="l00093"></a>00093       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00094"></a><a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">00094</a>       <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>()<span class="keyword"> const</span>{
+<a name="l00095"></a>00095         <span class="keywordflow">return</span> kingPiece&lt;P&gt;().square();
+<a name="l00096"></a>00096       }
+<a name="l00097"></a><a class="code" href="classosl_1_1SimpleState.html#a6533fd5cac3cc519f26f42bb07f7005e">00097</a>       <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1SimpleState.html#a6533fd5cac3cc519f26f42bb07f7005e">kingSquare</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player)<span class="keyword"> const</span>{
+<a name="l00098"></a>00098         assert(<a class="code" href="namespaceosl.html#a6aa41fb4600af1f572cb075ba8913efa" title="cast等で作られたplayerが正しいかどうかを返す">isValid</a>(player));
+<a name="l00099"></a>00099         <span class="keywordflow">if</span> (player==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>)
+<a name="l00100"></a>00100           <span class="keywordflow">return</span> kingSquare&lt;BLACK&gt;();
+<a name="l00101"></a>00101         <span class="keywordflow">else</span>
+<a name="l00102"></a>00102           <span class="keywordflow">return</span> kingSquare&lt;WHITE&gt;();
+<a name="l00103"></a>00103       }
+<a name="l00104"></a>00104       <span class="keyword">template</span> &lt;Ptype PTYPE&gt;
+<a name="l00105"></a><a class="code" href="classosl_1_1SimpleState.html#a421877c7b706f250648bf6bf1efa3eee">00105</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1SimpleState.html#a421877c7b706f250648bf6bf1efa3eee">nthLimit</a>() {
+<a name="l00106"></a>00106         <span class="keywordflow">return</span> PtypeTraits&lt;PTYPE&gt;::indexLimit - PtypeTraits&lt;PTYPE&gt;::indexMin;
+<a name="l00107"></a>00107       }
+<a name="l00113"></a>00113       <span class="keyword">template</span> &lt;Ptype PTYPE&gt;
+<a name="l00114"></a><a class="code" href="classosl_1_1SimpleState.html#a41835538f8a33b7be304709521f1d3bf">00114</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#a41835538f8a33b7be304709521f1d3bf" title="unpromote(PTYPE)のn番目の駒を帰す.">nth</a>(<span class="keywordtype">int</span> n)<span class="keyword"> const </span>{
+<a name="l00115"></a>00115         assert(0 &lt;= n &amp;&amp; n &lt; nthLimit&lt;PTYPE&gt;());
+<a name="l00116"></a>00116         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(PtypeTraits&lt;PTYPE&gt;::indexMin+n);
+<a name="l00117"></a>00117       }
+<a name="l00118"></a>00118 
+<a name="l00119"></a><a class="code" href="classosl_1_1SimpleState.html#aa91a483f164a8e379b4044ddec094966">00119</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#aa91a483f164a8e379b4044ddec094966">setBoard</a>(<a class="code" href="classosl_1_1Square.html">Square</a> sq,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece)
+<a name="l00120"></a>00120       {
+<a name="l00121"></a>00121         <a class="code" href="classosl_1_1SimpleState.html#a0797bb39c81c7daf50ea6fb2acedaecc">board</a>[sq.<a class="code" href="classosl_1_1Square.html#ad37c7d7fa68739a209fc3dca703ee3e4">index</a>()]=piece;
+<a name="l00122"></a>00122       }
+<a name="l00123"></a>00123     <span class="keyword">protected</span>:
+<a name="l00124"></a><a class="code" href="classosl_1_1SimpleState.html#aad12bfc918bc75f60c1974b2d8ac2a9e">00124</a>       <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a>&amp; <a class="code" href="classosl_1_1SimpleState.html#aad12bfc918bc75f60c1974b2d8ac2a9e">standMask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) {
+<a name="l00125"></a>00125         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#aa5c3f2a8fc204bc584edbf154ccef3c6">stand_mask</a>[p];
+<a name="l00126"></a>00126       }
+<a name="l00127"></a>00127     <span class="keyword">public</span>:
+<a name="l00128"></a><a class="code" href="classosl_1_1SimpleState.html#a802ac44a8d1fcbbafb37ccaf02e6715f">00128</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a>&amp; <a class="code" href="classosl_1_1SimpleState.html#a802ac44a8d1fcbbafb37ccaf02e6715f">standMask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const </span>{
+<a name="l00129"></a>00129         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#aa5c3f2a8fc204bc584edbf154ccef3c6">stand_mask</a>[p];
+<a name="l00130"></a>00130       }
+<a name="l00131"></a><a class="code" href="classosl_1_1SimpleState.html#a24780bd54439341f7da313584547adb6">00131</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a>&amp; <a class="code" href="classosl_1_1SimpleState.html#a24780bd54439341f7da313584547adb6">usedMask</a>()<span class="keyword"> const </span>{<span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a3b72bae1a5364ad5b88e4f27fe24ad21">used_mask</a>;}
+<a name="l00132"></a><a class="code" href="classosl_1_1SimpleState.html#a36805e5efe783bf9aa404dbc1f4df865">00132</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a36805e5efe783bf9aa404dbc1f4df865">isOffBoard</a>(<span class="keywordtype">int</span> num)<span class="keyword"> const</span>{
+<a name="l00133"></a>00133         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#aad12bfc918bc75f60c1974b2d8ac2a9e">standMask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) 
+<a name="l00134"></a>00134           || <a class="code" href="classosl_1_1SimpleState.html#aad12bfc918bc75f60c1974b2d8ac2a9e">standMask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num);
+<a name="l00135"></a>00135       }
+<a name="l00136"></a>00136       <span class="comment">// protected:</span>
+<a name="l00138"></a><a class="code" href="classosl_1_1SimpleState.html#a57849c2c364d8d39af95dedc0184f73f">00138</a> <span class="comment"></span>      <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a57849c2c364d8d39af95dedc0184f73f" title="(internal)">clearPawn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<a class="code" href="classosl_1_1Square.html">Square</a> sq){
+<a name="l00139"></a>00139         <a class="code" href="classosl_1_1SimpleState.html#a0043ee49dc637d7bac2bc1df0fc7e332">pawnMask</a>[pl].clear(sq);
+<a name="l00140"></a>00140       }
+<a name="l00142"></a><a class="code" href="classosl_1_1SimpleState.html#add42676d65d60f020548701412c2a6aa">00142</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#add42676d65d60f020548701412c2a6aa" title="(internal)">setPawn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<a class="code" href="classosl_1_1Square.html">Square</a> sq){
+<a name="l00143"></a>00143         <a class="code" href="classosl_1_1SimpleState.html#a0043ee49dc637d7bac2bc1df0fc7e332">pawnMask</a>[pl].set(sq);
+<a name="l00144"></a>00144       }
+<a name="l00145"></a>00145     <span class="keyword">public</span>:      
+<a name="l00146"></a><a class="code" href="classosl_1_1SimpleState.html#a71ef01623d7048238aae428526e7aefe">00146</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a71ef01623d7048238aae428526e7aefe">isPawnMaskSet</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <span class="keywordtype">int</span> x)<span class="keyword"> const</span>
+<a name="l00147"></a>00147 <span class="keyword">      </span>{
+<a name="l00148"></a>00148         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a0043ee49dc637d7bac2bc1df0fc7e332">pawnMask</a>[player].isSet(x);
+<a name="l00149"></a>00149       }
+<a name="l00150"></a>00150 
+<a name="l00151"></a>00151       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00152"></a><a class="code" href="classosl_1_1SimpleState.html#a3356f9e7a61f5bbe07897b9aba8b519d">00152</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a3356f9e7a61f5bbe07897b9aba8b519d">isPawnMaskSet</a>(<span class="keywordtype">int</span> x)<span class="keyword">const </span>{<span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a3356f9e7a61f5bbe07897b9aba8b519d">isPawnMaskSet</a>(P,x); }
+<a name="l00153"></a>00153 
+<a name="l00155"></a><a class="code" href="classosl_1_1SimpleState.html#aa5502ccb132f146c18e9f4de1ea03c8d">00155</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#aa5502ccb132f146c18e9f4de1ea03c8d" title="xの筋に歩を打てる">canDropPawnTo</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <span class="keywordtype">int</span> x)<span class="keyword"> const</span>
+<a name="l00156"></a>00156 <span class="keyword">      </span>{
+<a name="l00157"></a>00157         <span class="keywordflow">return</span> hasPieceOnStand&lt;PAWN&gt;(player) &amp;&amp; ! <a class="code" href="classosl_1_1SimpleState.html#a71ef01623d7048238aae428526e7aefe">isPawnMaskSet</a>(player, x);
+<a name="l00158"></a>00158       }
+<a name="l00159"></a>00159 
+<a name="l00160"></a>00160       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#aee38a6b56a33a3b3d26fc8ac57997a34">setPiece</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player,<a class="code" href="classosl_1_1Square.html">Square</a> sq,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype);
+<a name="l00161"></a>00161       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a86a76643d37280d725dd60a9acc99ae2">setPieceAll</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player);
+<a name="l00162"></a>00162 
+<a name="l00167"></a><a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">00167</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(<a class="code" href="classosl_1_1Square.html">Square</a> sq)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a0797bb39c81c7daf50ea6fb2acedaecc">board</a>[sq.<a class="code" href="classosl_1_1Square.html#ad37c7d7fa68739a209fc3dca703ee3e4">index</a>()];}
+<a name="l00168"></a><a class="code" href="classosl_1_1SimpleState.html#aef7659527491fe152fa3b6c5840ea172">00168</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#aef7659527491fe152fa3b6c5840ea172">operator[]</a>(<a class="code" href="classosl_1_1Square.html">Square</a> sq)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(sq);}
+<a name="l00169"></a><a class="code" href="classosl_1_1SimpleState.html#af7a3d2ce430a22bd635b1428fe930a20">00169</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>* <a class="code" href="classosl_1_1SimpleState.html#af7a3d2ce430a22bd635b1428fe930a20">getPiecePtr</a>(<a class="code" href="classosl_1_1Square.html">Square</a> sq)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1SimpleState.html#a0797bb39c81c7daf50ea6fb2acedaecc">board</a>[sq.<a class="code" href="classosl_1_1Square.html#ad37c7d7fa68739a209fc3dca703ee3e4">index</a>()];}
+<a name="l00170"></a><a class="code" href="classosl_1_1SimpleState.html#a0a4ef22fc076eec8d21e257f86e1409b">00170</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#a0a4ef22fc076eec8d21e257f86e1409b">pieceOnBoard</a>(<a class="code" href="classosl_1_1Square.html">Square</a> sq)<span class="keyword"> const</span>
+<a name="l00171"></a>00171 <span class="keyword">      </span>{
+<a name="l00172"></a>00172         assert(sq.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>());
+<a name="l00173"></a>00173         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(sq);
+<a name="l00174"></a>00174       }
+<a name="l00175"></a>00175 
+<a name="l00176"></a><a class="code" href="classosl_1_1SimpleState.html#a3272a7c3692cdd0b4ea7bf67b6e91b22">00176</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a3272a7c3692cdd0b4ea7bf67b6e91b22">isOnBoard</a>(<span class="keywordtype">int</span> num)<span class="keyword"> const </span>{
+<a name="l00177"></a>00177         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num).<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>();
+<a name="l00178"></a>00178       }
+<a name="l00182"></a><a class="code" href="classosl_1_1SimpleState.html#abc2df18ec4198a81de34ca84e6205e0b">00182</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1SimpleState.html#abc2df18ec4198a81de34ca84e6205e0b" title="持駒の枚数を数える">countPiecesOnStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)<span class="keyword"> const </span>{
+<a name="l00183"></a>00183         assert(<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>(ptype));
+<a name="l00184"></a>00184         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a3823481155396ea0b700e73cc591c74e">stand_count</a>[pl][ptype-PTYPE_BASIC_MIN];
+<a name="l00185"></a>00185       }
+<a name="l00187"></a>00187       <span class="keyword">template</span> &lt;Ptype Type&gt;
+<a name="l00188"></a><a class="code" href="classosl_1_1SimpleState.html#a7969dab74ba1d8faf0a818e60c92e61e">00188</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1SimpleState.html#a7969dab74ba1d8faf0a818e60c92e61e" title="後方互換">countPiecesOnStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl)<span class="keyword"> const </span>{
+<a name="l00189"></a>00189         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#abc2df18ec4198a81de34ca84e6205e0b" title="持駒の枚数を数える">countPiecesOnStand</a>(pl, Type);
+<a name="l00190"></a>00190       }
+<a name="l00191"></a><a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">00191</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)<span class="keyword"> const</span>{
+<a name="l00192"></a>00192         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#abc2df18ec4198a81de34ca84e6205e0b" title="持駒の枚数を数える">countPiecesOnStand</a>(player, ptype)!=0;
+<a name="l00193"></a>00193       }
+<a name="l00194"></a>00194       <span class="keyword">template</span>&lt;Ptype T&gt;
+<a name="l00195"></a><a class="code" href="classosl_1_1SimpleState.html#a5e765f15d8c2380f869631ab67b25e75">00195</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a5e765f15d8c2380f869631ab67b25e75">hasPieceOnStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P)<span class="keyword"> const </span>{
+<a name="l00196"></a>00196         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#abc2df18ec4198a81de34ca84e6205e0b" title="持駒の枚数を数える">countPiecesOnStand</a>(P, T);
+<a name="l00197"></a>00197       }
+<a name="l00198"></a>00198     <span class="keyword">private</span>:
+<a name="l00199"></a><a class="code" href="classosl_1_1SimpleState.html#ab34342fb16d6b937d28e0f77e55f925e">00199</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1SimpleState.html#ab34342fb16d6b937d28e0f77e55f925e">countPiecesOnStandBit</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)<span class="keyword"> const </span>{
+<a name="l00200"></a>00200         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1SimpleState.html#aad12bfc918bc75f60c1974b2d8ac2a9e">standMask</a>(pl).getMask(0)
+<a name="l00201"></a>00201                 &amp; <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a9746439e570d10ca9c7ff086c512ee89">getMaskLow</a>(ptype)).countBit();
+<a name="l00202"></a>00202       }
+<a name="l00203"></a>00203     <span class="keyword">public</span>:
+<a name="l00208"></a><a class="code" href="classosl_1_1SimpleState.html#a1c8f72fdc96e4750cc48ceec84ed2ffc">00208</a>       <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1SimpleState.html#a1c8f72fdc96e4750cc48ceec84ed2ffc" title="diff方向にあるPiece を求める.">nextPiece</a>(<a class="code" href="classosl_1_1Square.html">Square</a> cur, <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> diff)<span class="keyword"> const</span>
+<a name="l00209"></a>00209 <span class="keyword">      </span>{
+<a name="l00210"></a>00210         assert(! diff.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>());
+<a name="l00211"></a>00211         cur += diff;
+<a name="l00212"></a>00212         <span class="keywordflow">while</span> (<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(cur) == <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>())
+<a name="l00213"></a>00213           cur += diff;
+<a name="l00214"></a>00214         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(cur);
+<a name="l00215"></a>00215       }
+<a name="l00216"></a>00216     
+<a name="l00217"></a><a class="code" href="classosl_1_1SimpleState.html#a3023f3e9cdfe63387933a6d81925b7a5">00217</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a3023f3e9cdfe63387933a6d81925b7a5">setTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player) {
+<a name="l00218"></a>00218         <a class="code" href="classosl_1_1SimpleState.html#a2844ff3f0d648e53141650d4e73c5cbf" title="手番">player_to_move</a>=player;
+<a name="l00219"></a>00219       }
+<a name="l00220"></a><a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">00220</a>       <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>()<span class="keyword"> const</span>{
+<a name="l00221"></a>00221         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#a2844ff3f0d648e53141650d4e73c5cbf" title="手番">player_to_move</a>;
+<a name="l00222"></a>00222       }
+<a name="l00226"></a><a class="code" href="classosl_1_1SimpleState.html#a8acca136e068c49e08ac9c48e7e7ed72">00226</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1SimpleState.html#a8acca136e068c49e08ac9c48e7e7ed72" title="手番を変更する">changeTurn</a>() {
+<a name="l00227"></a>00227         <a class="code" href="classosl_1_1SimpleState.html#a2844ff3f0d648e53141650d4e73c5cbf" title="手番">player_to_move</a> = <a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(<a class="code" href="classosl_1_1SimpleState.html#a2844ff3f0d648e53141650d4e73c5cbf" title="手番">player_to_move</a>);
+<a name="l00228"></a>00228       }
+<a name="l00229"></a>00229       <span class="comment">// check</span>
+<a name="l00230"></a>00230       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#ab819ed794cd2dbdf0c99d0ae01aa3ae6">isConsistent</a>(<span class="keywordtype">bool</span> show_error=<span class="keyword">true</span>) <span class="keyword">const</span>;
+<a name="l00232"></a>00232       <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> show_error&gt;
+<a name="l00233"></a>00233       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#ab1fec095e0b065898f515542c8c38c6f" title="エラー表示をするかどうかをtemplateパラメータにした高速化版">isAlmostValidMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00241"></a>00241       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#ab1fec095e0b065898f515542c8c38c6f" title="エラー表示をするかどうかをtemplateパラメータにした高速化版">isAlmostValidMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move,<span class="keywordtype">bool</span> show_error=<span class="keyword">true</span>) <span class="keyword">const</span>;
+<a name="l00248"></a>00248       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a2101411ba5fdf1658cffb502e311397d" title="合法手かどうかを検査する． isValidMoveByRule, isAlmostValidMove をおこなう． 玉の素抜きや王手を防いでいるか， 千日手，打歩詰かどうかは検査しない．">isValidMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move,<span class="keywordtype">bool</span> show_error=<span class="keyword">true</span>) <span class="keyword">const</span>;
+<a name="l00249"></a>00249     <span class="keyword">protected</span>:
+<a name="l00250"></a>00250       <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> show_error&gt; <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a5ad56c8bb090d59cf54d860968111233">isAlmostValidDrop</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00251"></a>00251       <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> show_error&gt; <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#af906d3516d3775fb8996e62c664049a4">testValidityOtherThanEffect</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00252"></a>00252     <span class="keyword">public</span>:
+<a name="l00257"></a>00257       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a3789cf847a5dd582275c91823d30c1d9" title="盤面以外の部分の反則のチェック">isValidMoveByRule</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move,<span class="keywordtype">bool</span> show_error);
+<a name="l00258"></a>00258 
+<a name="l00267"></a><a class="code" href="classosl_1_1SimpleState.html#ae01ed36e2650a2300a3f7e603a728042">00267</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#ae01ed36e2650a2300a3f7e603a728042">isEmptyBetween</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from, <a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset,<span class="keywordtype">bool</span> pieceExistsAtTo=<span class="keyword">false</span>) const
+<a name="l00268"></a>00268 <span class="preprocessor">#ifdef __GNUC__</span>
+<a name="l00269"></a>00269 <span class="preprocessor"></span>        <a class="code" href="namespaceosl_1_1mobility.html#a6824fb21ef64e3de6948998bc933db4a">__attribute__</a> ((pure))
+<a name="l00270"></a>00270 <span class="preprocessor">#endif</span>
+<a name="l00271"></a>00271 <span class="preprocessor"></span>      {
+<a name="l00272"></a>00272         assert(from.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>());
+<a name="l00273"></a>00273         assert(! offset.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>());
+<a name="l00274"></a>00274         assert(offset==<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a897cf86536cc4b44d0487ee7f12315b4" title="Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを Shortの利きのoffsetの場合はそれ自身を返す.">getShortOffset</a>(<a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,from)));
+<a name="l00275"></a>00275         <a class="code" href="classosl_1_1Square.html">Square</a> sq=from+offset;
+<a name="l00276"></a>00276         <span class="keywordflow">for</span> (; <a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(sq).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>(); sq+=offset) {
+<a name="l00277"></a>00277           <span class="keywordflow">if</span> (!pieceExistsAtTo &amp;&amp; sq==to) 
+<a name="l00278"></a>00278             <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00279"></a>00279         }
+<a name="l00280"></a>00280         <span class="keywordflow">return</span> sq==to;
+<a name="l00281"></a>00281       
+<a name="l00282"></a>00282       }
+<a name="l00289"></a>00289       <span class="keywordtype">bool</span>
+<a name="l00290"></a>00290 <span class="preprocessor">#ifdef __GNUC__</span>
+<a name="l00291"></a>00291 <span class="preprocessor"></span>        <a class="code" href="namespaceosl_1_1mobility.html#a6824fb21ef64e3de6948998bc933db4a">__attribute__</a> ((pure))
+<a name="l00292"></a>00292 <span class="preprocessor">#endif</span>
+<a name="l00293"></a><a class="code" href="classosl_1_1SimpleState.html#ab11e282210e98e3429328a5bef13131e">00293</a> <span class="preprocessor"></span>      <a class="code" href="classosl_1_1SimpleState.html#ab11e282210e98e3429328a5bef13131e">isEmptyBetween</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from, <a class="code" href="classosl_1_1Square.html">Square</a> to,<span class="keywordtype">bool</span> noSpaceAtTo=<span class="keyword">false</span>)<span class="keyword"> const</span>{
+<a name="l00294"></a>00294         assert(from.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>());
+<a name="l00295"></a>00295         <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a897cf86536cc4b44d0487ee7f12315b4" title="Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを Shortの利きのoffsetの場合はそれ自身を返す.">getShortOffset</a>(<a class="code" href="namespaceosl.html#a9670df7eb78edd8476793a9e38b141f1">Offset32</a>(to,from));
+<a name="l00296"></a>00296         assert(! offset.zero());
+<a name="l00297"></a>00297         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1SimpleState.html#ae01ed36e2650a2300a3f7e603a728042">isEmptyBetween</a>(from,to,offset,noSpaceAtTo);
+<a name="l00298"></a>00298       }
+<a name="l00299"></a>00299 
+<a name="l00301"></a>00301       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1SimpleState.html#a0b8bc3a86c97e8f499d64f9949b95294" title="dump: 自分を cerr に表示する。abort 前などにデバッグに使う">dump</a>() <span class="keyword">const</span>;
+<a name="l00305"></a>00305       <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <a class="code" href="classosl_1_1SimpleState.html#aacefc8a523a1ebf58fd7259995f66c0c" title="from で表現されたPieceをnew_ownerの持駒にした局面を作る.">emulateCapture</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> from, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> new_owner) <span class="keyword">const</span>;
+<a name="l00306"></a>00306 
+<a name="l00310"></a>00310       <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <a class="code" href="classosl_1_1SimpleState.html#a8a8f89058a7fe90417200a59f6c8e85c" title="from からto に ptypeの持駒を一枚渡した局面を作る.">emulateHandPiece</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> from, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> to, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype) <span class="keyword">const</span>;
+<a name="l00311"></a>00311       <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <a class="code" href="classosl_1_1SimpleState.html#a074eeb8de47189a4cc0c3a66b37bb668">rotate180</a>() <span class="keyword">const</span>;
+<a name="l00312"></a>00312       <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <a class="code" href="classosl_1_1SimpleState.html#a09f47cafc3638150ba6121ea004495a4">flipHorizontal</a>() <span class="keyword">const</span>;
+<a name="l00313"></a>00313     };  
+<a name="l00314"></a>00314 
+<a name="l00315"></a>00315 } <span class="comment">// namespace osl</span>
+<a name="l00316"></a>00316 
+<a name="l00317"></a>00317 <span class="preprocessor">#endif </span><span class="comment">/* OSL_SIMPLE_STATE_H */</span>
+<a name="l00318"></a>00318 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00319"></a>00319 <span class="comment">// ;;; mode:c++</span>
+<a name="l00320"></a>00320 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00321"></a>00321 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:42に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

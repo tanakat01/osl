@@ -1,0 +1,558 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ntesukiRecord.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ntesukiRecord.cc</h1><a href="ntesukiRecord_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="ntesukiRecord_8h.html">osl/ntesuki/ntesukiRecord.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="ntesukiRecord_8tcc.html">osl/ntesuki/ntesukiRecord.tcc</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#a85cead11d15b79e921a315b409efb48" title="探索関係の色々な情報.">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00009"></a>00009 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#a85cead11d15b79e921a315b409efb48" title="探索関係の色々な情報.">fixed_search_depth</a> = 0;
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#7ffdbbda14cfd8c457d889ef08880bd7">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00012"></a>00012 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#7ffdbbda14cfd8c457d889ef08880bd7">inversion_cost</a> = 0;
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6d396c9be0ec0bf5ab7debdbbf36d577">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00015"></a>00015 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6d396c9be0ec0bf5ab7debdbbf36d577">use_dominance</a> = <span class="keyword">false</span>;
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord.">osl::ntesuki::NtesukiTable</a> *
+<a name="l00018"></a>00018 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#73c432e55e5759d3d3ac99fb4550dfce">osl::ntesuki::NtesukiRecord::table</a> = NULL;
+<a name="l00019"></a>00019 
+<a name="l00020"></a>00020 <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">osl::NumEffectState</a> *
+<a name="l00021"></a>00021 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e9fde425e5e1a048a218fa078751f563">osl::ntesuki::NtesukiRecord::state</a> = NULL;
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <a class="code" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class.">osl::ntesuki::NtesukiMoveGenerator</a> *
+<a name="l00024"></a>00024 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#0e4775b479425763d9709ed127b5fea7">osl::ntesuki::NtesukiRecord::mg</a> = NULL;
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4d01f30a33b2f58a94ce26133f4ce7a4">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00027"></a>00027 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4d01f30a33b2f58a94ce26133f4ce7a4">pass_count</a> = 0;
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#24c31f42dd267777c97beb3c9c2931ee">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00030"></a>00030 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#24c31f42dd267777c97beb3c9c2931ee">max_for_split</a> = <span class="keyword">false</span>;
+<a name="l00031"></a>00031 
+<a name="l00032"></a>00032 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#398ddf4afd40f0700710e4f5ba4c4af2">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00033"></a>00033 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#398ddf4afd40f0700710e4f5ba4c4af2">use_rzone_move_generation</a>= <span class="keyword">false</span>;
+<a name="l00034"></a>00034 
+<a name="l00035"></a>00035 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#7b04264d553c05a4f03a799b5a2c8bdd">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00036"></a>00036 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#7b04264d553c05a4f03a799b5a2c8bdd">delay_lame_long</a> = <span class="keyword">false</span>;
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#adf33a88fc7f8870a63de56b86bf3595">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00039"></a>00039 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#adf33a88fc7f8870a63de56b86bf3595">use_9rzone</a> = <span class="keyword">false</span>;
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#5f2f5e6ded3d4e3711cacf7aa493b2cb" title="分流点がいくつあるか.">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00042"></a>00042 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#5f2f5e6ded3d4e3711cacf7aa493b2cb" title="分流点がいくつあるか.">split_count</a> = 0;
+<a name="l00043"></a>00043 
+<a name="l00044"></a>00044 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#0325e9ea7c5d94931e99f27cde37ea1a" title="合流点がいくつあるか.">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00045"></a>00045 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#0325e9ea7c5d94931e99f27cde37ea1a" title="合流点がいくつあるか.">confluence_count</a> = 0;
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047 <span class="comment">/* constructor</span>
+<a name="l00048"></a>00048 <span class="comment"> */</span>
+<a name="l00049"></a>00049 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ad061728b72dc5e8e1145db90f2eeb8b">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00050"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ab5901675814657abd3ac41e1111871b">00050</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ad061728b72dc5e8e1145db90f2eeb8b">NtesukiRecord</a>(<span class="keywordtype">signed</span> <span class="keywordtype">short</span> distance,
+<a name="l00051"></a>00051               <span class="keyword">const</span> HashKey&amp; key,
+<a name="l00052"></a>00052               <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; white_stand,
+<a name="l00053"></a>00053               <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#0dce2334cc2eefc42a30943fb9387647">RecordList</a>* same_board_list)
+<a name="l00054"></a>00054   :  black_stand(key.getPieceStand()), white_stand(white_stand),
+<a name="l00055"></a>00055      distance(distance), key(key), same_board_list(same_board_list),
+<a name="l00056"></a>00056      rev_refcount(0),
+<a name="l00057"></a>00057      child_count(0), read_count(0), written_count(0),
+<a name="l00058"></a>00058      visited(false), by_simulation(false),
+<a name="l00059"></a>00059      by_fixed_black(false), by_fixed_white(false),
+<a name="l00060"></a>00060      already_set_up(false),
+<a name="l00061"></a>00061      final(false), is_split(false),
+<a name="l00062"></a>00062      do_oracle_attack(true),
+<a name="l00063"></a>00063      do_oracle_aunt(true),
+<a name="l00064"></a>00064      rzone_move_generation(use_rzone_move_generation)
+<a name="l00065"></a>00065 {
+<a name="l00066"></a>00066   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4d53d1eab40ff73814a593773534881c">values_black</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4d53d1eab40ff73814a593773534881c">values_black</a>.end(), <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>(1, 1));
+<a name="l00067"></a>00067   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6d3027001723190198105945854fa367">values_white</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6d3027001723190198105945854fa367">values_white</a>.end(), <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>(1, 1));
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#18f97c1e643ac15a0ac3c26cbfadd586">read_interpose</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#18f97c1e643ac15a0ac3c26cbfadd586">read_interpose</a>.end(), <span class="keyword">false</span>);
+<a name="l00070"></a>00070   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#c7aa065be1ec75f2449885191e2bb9d7">read_check_defense</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#c7aa065be1ec75f2449885191e2bb9d7">read_check_defense</a>.end(), <span class="keyword">false</span>);
+<a name="l00071"></a>00071   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f3a06c6c78cd0e4609de57e62b0d7f98">read_non_attack</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f3a06c6c78cd0e4609de57e62b0d7f98">read_non_attack</a>.end(), <span class="keyword">false</span>);
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4386dde6fa63d5bfe91a507bd89c0e21">is_ntesuki_black</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4386dde6fa63d5bfe91a507bd89c0e21">is_ntesuki_black</a>.end(), <span class="keyword">false</span>);
+<a name="l00074"></a>00074   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#140ae353eb144cb76c2287969e75d80a">is_ntesuki_white</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#140ae353eb144cb76c2287969e75d80a">is_ntesuki_white</a>.end(), <span class="keyword">false</span>);
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f85a24ce1c6f344148b72cf2da05ef5c">propagated_oracle_black</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f85a24ce1c6f344148b72cf2da05ef5c">propagated_oracle_black</a>.end(), <span class="keyword">false</span>);
+<a name="l00077"></a>00077   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4615724916c9dde4594d963286005294">propagated_oracle_white</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4615724916c9dde4594d963286005294">propagated_oracle_white</a>.end(), <span class="keyword">false</span>);
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#10e09f6d1f4327624bc2353a9c2f5418">use_old_black</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#10e09f6d1f4327624bc2353a9c2f5418">use_old_black</a>.end(), <span class="keyword">false</span>);
+<a name="l00080"></a>00080   std::fill(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3362d40cdfafead248778b15ec4d2d81">use_old_white</a>.begin(), <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3362d40cdfafead248778b15ec4d2d81">use_old_white</a>.end(), <span class="keyword">false</span>);
+<a name="l00081"></a>00081 
+<a name="l00082"></a>00082   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6d396c9be0ec0bf5ab7debdbbf36d577">use_dominance</a>)
+<a name="l00083"></a>00083   {
+<a name="l00084"></a>00084     <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3a9c332e38873a58e44d9f08af30e7b4" title="Dominace の伝播用.">lookup_same_board_list</a>();
+<a name="l00085"></a>00085   }
+<a name="l00086"></a>00086 }
+<a name="l00087"></a>00087 
+<a name="l00088"></a>00088 <span class="keywordtype">void</span>
+<a name="l00089"></a>00089 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e4e763566cb7908b3727cec1dd797bee">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00090"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e4e763566cb7908b3727cec1dd797bee">00090</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e4e763566cb7908b3727cec1dd797bee">updateWithChild</a>(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">osl::ntesuki::NtesukiRecord</a>* child,
+<a name="l00091"></a>00091                 <span class="keywordtype">int</span> pass_left)
+<a name="l00092"></a>00092 {
+<a name="l00093"></a>00093   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = pass_left; i &lt; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6bc102b18446f83b636a809a7724f5f9" title="各配列のサイズ.">SIZE</a>; i++)
+<a name="l00094"></a>00094   {
+<a name="l00095"></a>00095     rzone&lt;BLACK&gt;()[i].update(child-&gt;<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#c442a377ea39260e03152e498e5d5799">rzone</a>&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;()[i]);
+<a name="l00096"></a>00096     rzone&lt;WHITE&gt;()[i].update(child-&gt;<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#c442a377ea39260e03152e498e5d5799">rzone</a>&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;()[i]);
+<a name="l00097"></a>00097   }
+<a name="l00098"></a>00098 }
+<a name="l00099"></a>00099 <span class="keywordtype">void</span>
+<a name="l00100"></a>00100 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3a9c332e38873a58e44d9f08af30e7b4" title="Dominace の伝播用.">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00101"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3a9c332e38873a58e44d9f08af30e7b4">00101</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3a9c332e38873a58e44d9f08af30e7b4" title="Dominace の伝播用.">lookup_same_board_list</a>()
+<a name="l00102"></a>00102 {
+<a name="l00103"></a>00103   <span class="keywordflow">for</span> (RecordList::iterator it = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#831fe65108b03bcb2102caf199386b3f" title="盤面・手番が同じで，持駒だけ違う局面のリスト">same_board_list</a>-&gt;begin();
+<a name="l00104"></a>00104        it != <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#831fe65108b03bcb2102caf199386b3f" title="盤面・手番が同じで，持駒だけ違う局面のリスト">same_board_list</a>-&gt;end(); it++)
+<a name="l00105"></a>00105   {
+<a name="l00106"></a>00106     <span class="keywordflow">if</span> (&amp;(*it) == <span class="keyword">this</span>) <span class="keywordflow">continue</span>;
+<a name="l00107"></a>00107     
+<a name="l00108"></a>00108     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> pass_left = 0; pass_left &lt; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6bc102b18446f83b636a809a7724f5f9" title="各配列のサイズ.">SIZE</a>; pass_left++)
+<a name="l00109"></a>00109     {
+<a name="l00110"></a>00110       <span class="keywordflow">if</span> (isDominatedByProofPieces&lt;BLACK&gt;(&amp;(*it), pass_left))
+<a name="l00111"></a>00111       {
+<a name="l00112"></a>00112         <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> ps = it-&gt;getPDPieces&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(pass_left);
+<a name="l00113"></a>00113         <a class="code" href="ntesukiExceptions_8h.html#9e5204336eecc07078e0ff4a6920d40a">TRY_DFPN</a>;
+<a name="l00114"></a>00114         setResult&lt;BLACK&gt;(pass_left, it-&gt;getValue&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(pass_left),
+<a name="l00115"></a>00115                          it-&gt;getBestMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(pass_left), <span class="keyword">false</span>, &amp;ps);
+<a name="l00116"></a>00116         <a class="code" href="ntesukiExceptions_8h.html#95b2711760094397ff1a95f6fff84ca1">CATCH_DFPN</a>;
+<a name="l00117"></a>00117         <span class="keywordflow">return</span>; 
+<a name="l00118"></a>00118       }
+<a name="l00119"></a>00119       <span class="keywordflow">else</span> <span class="keywordflow">if</span> (isDominatedByProofPieces&lt;WHITE&gt;(&amp;(*it), pass_left))
+<a name="l00120"></a>00120       {
+<a name="l00121"></a>00121         <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> ps = it-&gt;getPDPieces&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(pass_left);
+<a name="l00122"></a>00122         <a class="code" href="ntesukiExceptions_8h.html#9e5204336eecc07078e0ff4a6920d40a">TRY_DFPN</a>;
+<a name="l00123"></a>00123         setResult&lt;WHITE&gt;(pass_left, it-&gt;getValue&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(pass_left),
+<a name="l00124"></a>00124                          it-&gt;getBestMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(pass_left), <span class="keyword">false</span>, &amp;ps);
+<a name="l00125"></a>00125         <a class="code" href="ntesukiExceptions_8h.html#95b2711760094397ff1a95f6fff84ca1">CATCH_DFPN</a>;
+<a name="l00126"></a>00126         <span class="keywordflow">return</span>;
+<a name="l00127"></a>00127       }
+<a name="l00128"></a>00128     }
+<a name="l00129"></a>00129     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> pass_left = (<span class="keywordtype">int</span>)SIZE - 1; pass_left &gt;= 0; pass_left--)
+<a name="l00130"></a>00130     {
+<a name="l00131"></a>00131       <span class="keywordflow">if</span> (isDominatedByDisproofPieces&lt;BLACK&gt;(&amp;(*it), pass_left))
+<a name="l00132"></a>00132       {
+<a name="l00133"></a>00133         <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> ps = it-&gt;getPDPieces&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(pass_left);
+<a name="l00134"></a>00134         <a class="code" href="ntesukiExceptions_8h.html#9e5204336eecc07078e0ff4a6920d40a">TRY_DFPN</a>;
+<a name="l00135"></a>00135         setResult&lt;BLACK&gt;(pass_left, it-&gt;getValue&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(pass_left),
+<a name="l00136"></a>00136                          it-&gt;getBestMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(pass_left), <span class="keyword">false</span>, &amp;ps);
+<a name="l00137"></a>00137         <a class="code" href="ntesukiExceptions_8h.html#95b2711760094397ff1a95f6fff84ca1">CATCH_DFPN</a>;
+<a name="l00138"></a>00138         <span class="keywordflow">return</span>;
+<a name="l00139"></a>00139       }
+<a name="l00140"></a>00140       <span class="keywordflow">else</span> <span class="keywordflow">if</span> (isDominatedByDisproofPieces&lt;WHITE&gt;(&amp;(*it), pass_left))
+<a name="l00141"></a>00141       {
+<a name="l00142"></a>00142         <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> ps = it-&gt;getPDPieces&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(pass_left);
+<a name="l00143"></a>00143         <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3a8c0a1a63558c4d772db78e0105de80">best_move</a> = it-&gt;getBestMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(pass_left);
+<a name="l00144"></a>00144         <a class="code" href="ntesukiExceptions_8h.html#9e5204336eecc07078e0ff4a6920d40a">TRY_DFPN</a>;
+<a name="l00145"></a>00145         setResult&lt;WHITE&gt;(pass_left, it-&gt;getValue&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(pass_left),
+<a name="l00146"></a>00146                          best_move, <span class="keyword">false</span>, &amp;ps);
+<a name="l00147"></a>00147         <a class="code" href="ntesukiExceptions_8h.html#95b2711760094397ff1a95f6fff84ca1">CATCH_DFPN</a>;
+<a name="l00148"></a>00148         <span class="keywordflow">return</span>;
+<a name="l00149"></a>00149       }
+<a name="l00150"></a>00150     }
+<a name="l00151"></a>00151   }
+<a name="l00152"></a>00152 }
+<a name="l00153"></a>00153 
+<a name="l00154"></a>00154 
+<a name="l00155"></a>00155 <span class="comment">/* =============================================================================</span>
+<a name="l00156"></a>00156 <span class="comment"> * 'slow' accessors</span>
+<a name="l00157"></a>00157 <span class="comment"> */</span>
+<a name="l00158"></a>00158 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::ntesuki::NtesukiResult</a>
+<a name="l00159"></a>00159 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#46aae755072942e4a38e33995430237c">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00160"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#46aae755072942e4a38e33995430237c">00160</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#46aae755072942e4a38e33995430237c">getValueSlow</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00161"></a>00161 <span class="keyword"></span>{
+<a name="l00162"></a>00162   <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html">BLACK</a> == player)
+<a name="l00163"></a>00163     <span class="keywordflow">return</span>  values&lt;BLACK&gt;()[i];
+<a name="l00164"></a>00164   <span class="keywordflow">else</span>
+<a name="l00165"></a>00165     <span class="keywordflow">return</span>  values&lt;WHITE&gt;()[i];
+<a name="l00166"></a>00166 }
+<a name="l00167"></a>00167 
+<a name="l00168"></a>00168 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::ntesuki::NtesukiResult</a>
+<a name="l00169"></a>00169 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#1ced98c47514132b7f677ed0cb96b935">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00170"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#1ced98c47514132b7f677ed0cb96b935">00170</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#1ced98c47514132b7f677ed0cb96b935">getValueOfTurn</a>(<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00171"></a>00171 <span class="keyword"></span>{
+<a name="l00172"></a>00172   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#46aae755072942e4a38e33995430237c">getValueSlow</a>(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6767c9ed65fe3623ae46da1d72548375" title="手番">turn</a>(), i);
+<a name="l00173"></a>00173 }
+<a name="l00174"></a>00174 
+<a name="l00175"></a>00175 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::ntesuki::NtesukiResult</a>
+<a name="l00176"></a>00176 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e9eaf80568c63ebde375feaaf46595fa">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00177"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e9eaf80568c63ebde375feaaf46595fa">00177</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#e9eaf80568c63ebde375feaaf46595fa">valueBeforeFinal</a>()<span class="keyword"> const</span>
+<a name="l00178"></a>00178 <span class="keyword"></span>{
+<a name="l00179"></a>00179   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#caa7b198f6432daf83ab67dcfedcb0bb">value_before_final</a>;
+<a name="l00180"></a>00180 }
+<a name="l00181"></a>00181 
+<a name="l00182"></a>00182 <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">osl::ntesuki::NtesukiMove</a>&amp;
+<a name="l00183"></a>00183 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4feffa85af7b21eacd497367d1e6bc71">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00184"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4feffa85af7b21eacd497367d1e6bc71">00184</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#4feffa85af7b21eacd497367d1e6bc71">getBestMoveSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00185"></a>00185 <span class="keyword"></span>{
+<a name="l00186"></a>00186   <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html">BLACK</a> == P)
+<a name="l00187"></a>00187     <span class="keywordflow">return</span> getBestMove&lt;BLACK&gt;(i);
+<a name="l00188"></a>00188   <span class="keywordflow">else</span>
+<a name="l00189"></a>00189     <span class="keywordflow">return</span> getBestMove&lt;WHITE&gt;(i);
+<a name="l00190"></a>00190 }
+<a name="l00191"></a>00191 
+<a name="l00192"></a>00192 <span class="keywordtype">bool</span>
+<a name="l00193"></a>00193 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f7298029afe0ed7a7502acfa391ff823">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00194"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f7298029afe0ed7a7502acfa391ff823">00194</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#f7298029afe0ed7a7502acfa391ff823">isByFixedSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P)<span class="keyword"> const</span>
+<a name="l00195"></a>00195 <span class="keyword"></span>{
+<a name="l00196"></a>00196   <span class="keywordflow">if</span> (P == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00197"></a>00197     <span class="keywordflow">return</span> isByFixed&lt;BLACK&gt;();
+<a name="l00198"></a>00198   <span class="keywordflow">else</span>
+<a name="l00199"></a>00199     <span class="keywordflow">return</span> isByFixed&lt;WHITE&gt;();
+<a name="l00200"></a>00200 }
+<a name="l00201"></a>00201 
+<a name="l00202"></a>00202 <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">osl::PieceStand</a>
+<a name="l00203"></a>00203 <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3100db25827413fa9ff1e974997763b8">osl::ntesuki::NtesukiRecord::</a>
+<a name="l00204"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3100db25827413fa9ff1e974997763b8">00204</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#3100db25827413fa9ff1e974997763b8">getPDPiecesSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, <span class="keywordtype">int</span> pass_left)<span class="keyword"> const</span>
+<a name="l00205"></a>00205 <span class="keyword"></span>{
+<a name="l00206"></a>00206   <span class="keywordflow">if</span> (p == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00207"></a>00207     <span class="keywordflow">return</span> pdpieces&lt;BLACK&gt;()[pass_left];
+<a name="l00208"></a>00208   <span class="keywordflow">else</span>
+<a name="l00209"></a>00209     <span class="keywordflow">return</span> pdpieces&lt;WHITE&gt;()[pass_left];
+<a name="l00210"></a>00210 }
+<a name="l00211"></a>00211 
+<a name="l00212"></a>00212 <span class="comment">/* =============================================================================</span>
+<a name="l00213"></a>00213 <span class="comment"> * explicit instantiation</span>
+<a name="l00214"></a>00214 <span class="comment"> */</span>
+<a name="l00215"></a>00215 <span class="keyword">namespace </span>osl
+<a name="l00216"></a>00216 {
+<a name="l00217"></a>00217   <span class="keyword">namespace </span>ntesuki
+<a name="l00218"></a>00218   {
+<a name="l00219"></a>00219     <span class="keyword">template</span>
+<a name="l00220"></a>00220     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00221"></a>00221     setResult&lt;BLACK&gt;(<span class="keywordtype">int</span> i,
+<a name="l00222"></a>00222                      <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a>&amp; r,
+<a name="l00223"></a>00223                      <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; m,
+<a name="l00224"></a>00224                      <span class="keywordtype">bool</span> bs,
+<a name="l00225"></a>00225                      <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>* ps);
+<a name="l00226"></a>00226     <span class="keyword">template</span>
+<a name="l00227"></a>00227     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00228"></a>00228     setResult&lt;WHITE&gt;(<span class="keywordtype">int</span> i,
+<a name="l00229"></a>00229                      <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a>&amp; r,
+<a name="l00230"></a>00230                      <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; m,
+<a name="l00231"></a>00231                      <span class="keywordtype">bool</span> bs,
+<a name="l00232"></a>00232                      <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>* ps);
+<a name="l00233"></a>00233 
+<a name="l00234"></a>00234     <span class="keyword">template</span>
+<a name="l00235"></a>00235     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00236"></a>00236     setUpNode&lt;BLACK&gt;();
+<a name="l00237"></a>00237 
+<a name="l00238"></a>00238     <span class="keyword">template</span>
+<a name="l00239"></a>00239     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00240"></a>00240     setUpNode&lt;WHITE&gt;();
+<a name="l00241"></a>00241 
+<a name="l00242"></a>00242     <span class="keyword">template</span>
+<a name="l00243"></a>00243     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00244"></a>00244     generateMoves&lt;BLACK&gt;(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html" title="ntesuki 探索で使う指手のリスト">NtesukiMoveList</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>,
+<a name="l00245"></a>00245                          <span class="keywordtype">int</span> pass_left,
+<a name="l00246"></a>00246                          <span class="keywordtype">bool</span> <a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a>);
+<a name="l00247"></a>00247 
+<a name="l00248"></a>00248     <span class="keyword">template</span>
+<a name="l00249"></a>00249     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00250"></a>00250     generateMoves&lt;WHITE&gt;(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html" title="ntesuki 探索で使う指手のリスト">NtesukiMoveList</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>,
+<a name="l00251"></a>00251                          <span class="keywordtype">int</span> pass_left,
+<a name="l00252"></a>00252                          <span class="keywordtype">bool</span> <a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a>);
+<a name="l00253"></a>00253 
+<a name="l00254"></a>00254     <span class="keyword">template</span>
+<a name="l00255"></a>00255     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00256"></a>00256     isNtesuki&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00257"></a>00257 
+<a name="l00258"></a>00258     <span class="keyword">template</span>
+<a name="l00259"></a>00259     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00260"></a>00260     isNtesuki&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00261"></a>00261 
+<a name="l00262"></a>00262     <span class="keyword">template</span>
+<a name="l00263"></a>00263     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00264"></a>00264     setNtesuki&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left);
+<a name="l00265"></a>00265 
+<a name="l00266"></a>00266     <span class="keyword">template</span>
+<a name="l00267"></a>00267     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00268"></a>00268     setNtesuki&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left);
+<a name="l00269"></a>00269 
+<a name="l00270"></a>00270     <span class="keyword">template</span>
+<a name="l00271"></a>00271     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00272"></a>00272     hasTriedPropagatedOracle&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00273"></a>00273 
+<a name="l00274"></a>00274     <span class="keyword">template</span>
+<a name="l00275"></a>00275     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00276"></a>00276     hasTriedPropagatedOracle&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00277"></a>00277 
+<a name="l00278"></a>00278     <span class="keyword">template</span>
+<a name="l00279"></a>00279     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00280"></a>00280     triedPropagatedOracle&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left);
+<a name="l00281"></a>00281 
+<a name="l00282"></a>00282     <span class="keyword">template</span>
+<a name="l00283"></a>00283     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00284"></a>00284     triedPropagatedOracle&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left);
+<a name="l00285"></a>00285     
+<a name="l00286"></a>00286     <span class="keyword">template</span>
+<a name="l00287"></a>00287     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00288"></a>00288     useOld&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00289"></a>00289 
+<a name="l00290"></a>00290     <span class="keyword">template</span>
+<a name="l00291"></a>00291     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00292"></a>00292     useOld&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00293"></a>00293 
+<a name="l00294"></a>00294     <span class="keyword">template</span>
+<a name="l00295"></a>00295     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00296"></a>00296     setUseOld&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left, <span class="keywordtype">bool</span> b);
+<a name="l00297"></a>00297 
+<a name="l00298"></a>00298     <span class="keyword">template</span>
+<a name="l00299"></a>00299     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00300"></a>00300     setUseOld&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left, <span class="keywordtype">bool</span> b);
+<a name="l00301"></a>00301     
+<a name="l00302"></a>00302     <span class="keyword">template</span>
+<a name="l00303"></a>00303     <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> NtesukiRecord::
+<a name="l00304"></a>00304     getPDPieces&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00305"></a>00305 
+<a name="l00306"></a>00306     <span class="keyword">template</span>
+<a name="l00307"></a>00307     <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> NtesukiRecord::
+<a name="l00308"></a>00308     getPDPieces&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00309"></a>00309 
+<a name="l00310"></a>00310     <span class="keyword">template</span>
+<a name="l00311"></a>00311     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00312"></a>00312     setPDPieces&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left,
+<a name="l00313"></a>00313                        <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> p);
+<a name="l00314"></a>00314     <span class="keyword">template</span>
+<a name="l00315"></a>00315     <span class="keywordtype">void</span> NtesukiRecord::
+<a name="l00316"></a>00316     setPDPieces&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left,
+<a name="l00317"></a>00317                        <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> p);
+<a name="l00318"></a>00318 
+<a name="l00319"></a>00319     <span class="keyword">template</span>
+<a name="l00320"></a>00320     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00321"></a>00321     isLoopWithPath&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left,
+<a name="l00322"></a>00322                           <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path) <span class="keyword">const</span>;
+<a name="l00323"></a>00323     <span class="keyword">template</span>
+<a name="l00324"></a>00324     <span class="keywordtype">bool</span> NtesukiRecord::
+<a name="l00325"></a>00325     isLoopWithPath&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left,
+<a name="l00326"></a>00326                           <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path) <span class="keyword">const</span>;
+<a name="l00327"></a>00327 
+<a name="l00328"></a>00328     <span class="keyword">template</span>
+<a name="l00329"></a>00329     <span class="keywordtype">void</span>  NtesukiRecord::
+<a name="l00330"></a>00330     setLoopWithPath&lt;BLACK&gt;(<span class="keywordtype">int</span> pass_left,
+<a name="l00331"></a>00331                            <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path);
+<a name="l00332"></a>00332 
+<a name="l00333"></a>00333     <span class="keyword">template</span>
+<a name="l00334"></a>00334     <span class="keywordtype">void</span>  NtesukiRecord::
+<a name="l00335"></a>00335     setLoopWithPath&lt;WHITE&gt;(<span class="keywordtype">int</span> pass_left,
+<a name="l00336"></a>00336                            <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path);
+<a name="l00337"></a>00337 
+<a name="l00338"></a>00338     <span class="keyword">template</span>
+<a name="l00339"></a>00339     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a> NtesukiRecord::
+<a name="l00340"></a>00340     getValueWithPath&lt;BLACK&gt;(<span class="keywordtype">int</span> max_pass_left, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> path) <span class="keyword">const</span>;
+<a name="l00341"></a>00341 
+<a name="l00342"></a>00342     <span class="keyword">template</span>
+<a name="l00343"></a>00343     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a> NtesukiRecord::
+<a name="l00344"></a>00344     getValueWithPath&lt;WHITE&gt;(<span class="keywordtype">int</span> max_pass_left, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> pat) <span class="keyword">const</span>;
+<a name="l00345"></a>00345 
+<a name="l00346"></a>00346     <span class="keyword">template</span>
+<a name="l00347"></a>00347     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a> NtesukiRecord::
+<a name="l00348"></a>00348     getValueOr&lt;BLACK&gt;(<span class="keywordtype">int</span> max_pass_left, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> path,
+<a name="l00349"></a>00349                       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">IWScheme</a> iwscheme) <span class="keyword">const</span>;
+<a name="l00350"></a>00350 
+<a name="l00351"></a>00351     <span class="keyword">template</span>
+<a name="l00352"></a>00352     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a> NtesukiRecord::
+<a name="l00353"></a>00353     getValueOr&lt;WHITE&gt;(<span class="keywordtype">int</span> max_pass_left, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> pat,
+<a name="l00354"></a>00354                       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">IWScheme</a> iwscheme) <span class="keyword">const</span>;
+<a name="l00355"></a>00355 
+<a name="l00356"></a>00356     <span class="keyword">template</span>
+<a name="l00357"></a>00357     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a> NtesukiRecord::
+<a name="l00358"></a>00358     getValueAnd&lt;BLACK&gt;(<span class="keywordtype">int</span> max_pass_left, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> pat,
+<a name="l00359"></a>00359                        <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">IWScheme</a> iwscheme, <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">PSScheme</a> psscheme) <span class="keyword">const</span>;
+<a name="l00360"></a>00360 
+<a name="l00361"></a>00361     <span class="keyword">template</span>
+<a name="l00362"></a>00362     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">NtesukiResult</a> NtesukiRecord::
+<a name="l00363"></a>00363     getValueAnd&lt;WHITE&gt;(<span class="keywordtype">int</span> max_pass_left, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> pat,
+<a name="l00364"></a>00364                        <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">IWScheme</a> iwscheme, <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">PSScheme</a> psscheme) <span class="keyword">const</span>;
+<a name="l00365"></a>00365 
+<a name="l00366"></a>00366 
+<a name="l00367"></a>00367     std::ostream&amp;
+<a name="l00368"></a><a class="code" href="namespaceosl_1_1ntesuki.html#b802dcf6d03f68c6618a8386289571f9">00368</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a>&amp; record)
+<a name="l00369"></a>00369     {
+<a name="l00370"></a>00370       os &lt;&lt; <span class="stringliteral">"player:\t"</span>  &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#9c5ba2ccab8a8c8009ceeb1fbad6d482" title="局面の HashKey">key</a>.turn() &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00371"></a>00371          &lt;&lt; <span class="stringliteral">"visited:\t"</span>  &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#70e72d6475d61e42bde2f2bb62e67837" title="Loop になっているかチェック.">isVisited</a>() &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00372"></a>00372          &lt;&lt; <span class="stringliteral">"distance:\t"</span>  &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#c01d7c24074f7bbc138c8ae5422eef31" title="root からの最短 path の距離">distance</a> &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00373"></a>00373          &lt;&lt; <span class="stringliteral">"subtree:\t"</span> &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#1b05b072ae8d1ca9ea48d4b7a7400a87">getChildCount</a>() &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00374"></a>00374          &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#9c5ba2ccab8a8c8009ceeb1fbad6d482" title="局面の HashKey">key</a> &lt;&lt; <span class="stringliteral">"\nBS"</span>
+<a name="l00375"></a>00375          &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#9676374a7fda0c93a3b8d5d031fc3726" title="各プレイヤの持駒">black_stand</a> &lt;&lt; <span class="stringliteral">"\nWS"</span>
+<a name="l00376"></a>00376          &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8971a6cbad4418aeca650a5f1a742093">white_stand</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00377"></a>00377 
+<a name="l00378"></a>00378 
+<a name="l00379"></a>00379       <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6bc102b18446f83b636a809a7724f5f9" title="各配列のサイズ.">NtesukiRecord::SIZE</a>; ++i)
+<a name="l00380"></a>00380       {
+<a name="l00381"></a>00381         os &lt;&lt; i &lt;&lt; <span class="stringliteral">" B\tmove("</span>
+<a name="l00382"></a>00382            &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8a1a44c6f15759016dd9b15300e8dd4d" title="登録されてる最善手を返す.">getBestMove</a>&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(i) &lt;&lt; <span class="stringliteral">")\t"</span>
+<a name="l00383"></a>00383            &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#1e1916dfc6a4af82e388f3d8b9df1c0e" title="このノードの NtesukiResult の値を調べるA 攻撃側のプレイヤ">getValue</a>&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(i) &lt;&lt; <span class="stringliteral">"\tdom("</span>
+<a name="l00384"></a>00384            &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#29c5581a73ffe51c922d7426616b4ea6" title="証明駒を得る">getPDPieces</a>&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(i)
+<a name="l00385"></a>00385            &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00386"></a>00386            &lt;&lt; i &lt;&lt; <span class="stringliteral">" W\tmove("</span>
+<a name="l00387"></a>00387            &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8a1a44c6f15759016dd9b15300e8dd4d" title="登録されてる最善手を返す.">getBestMove</a>&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(i) &lt;&lt; <span class="stringliteral">")\t"</span>
+<a name="l00388"></a>00388            &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#1e1916dfc6a4af82e388f3d8b9df1c0e" title="このノードの NtesukiResult の値を調べるA 攻撃側のプレイヤ">getValue</a>&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(i) &lt;&lt; <span class="stringliteral">"\tdom("</span>
+<a name="l00389"></a>00389            &lt;&lt; record.<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#29c5581a73ffe51c922d7426616b4ea6" title="証明駒を得る">getPDPieces</a>&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;(i)
+<a name="l00390"></a>00390            &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00391"></a>00391       }
+<a name="l00392"></a>00392 
+<a name="l00393"></a>00393       <span class="keywordflow">return</span> os;
+<a name="l00394"></a>00394     }
+<a name="l00395"></a>00395 
+<a name="l00396"></a>00396     std::ostream&amp;
+<a name="l00397"></a><a class="code" href="namespaceosl_1_1ntesuki.html#b4f7fc16dd265abe6d7ab3e4befd7242">00397</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,
+<a name="l00398"></a>00398                <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">NtesukiRecord::IWScheme</a>&amp; s)
+<a name="l00399"></a>00399     {
+<a name="l00400"></a>00400       <span class="keywordflow">switch</span> (s)
+<a name="l00401"></a>00401       {
+<a name="l00402"></a>00402       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b476449f4ecb3cbe1de89a4c55a3373a03ca1">NtesukiRecord::no_iw</a>: os &lt;&lt; <span class="stringliteral">"no_widening"</span>;
+<a name="l00403"></a>00403         <span class="keywordflow">break</span>;
+<a name="l00404"></a>00404       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b476435e196960c50689af8257f974aea7423">NtesukiRecord::strict_iw</a>: os &lt;&lt; <span class="stringliteral">"iterative_widening"</span>;
+<a name="l00405"></a>00405         <span class="keywordflow">break</span>;
+<a name="l00406"></a>00406       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b47649b27e90b2111e27f63827ea6f5bab976">NtesukiRecord::pn_iw</a>: os &lt;&lt; <span class="stringliteral">"pnbased_widening"</span>;
+<a name="l00407"></a>00407         <span class="keywordflow">break</span>;
+<a name="l00408"></a>00408       <span class="keywordflow">default</span>:
+<a name="l00409"></a>00409         <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">"cannot parse string"</span>);
+<a name="l00410"></a>00410       }
+<a name="l00411"></a>00411       <span class="keywordflow">return</span> os;
+<a name="l00412"></a>00412     }
+<a name="l00413"></a>00413 
+<a name="l00414"></a>00414     std::istream&amp;
+<a name="l00415"></a><a class="code" href="namespaceosl_1_1ntesuki.html#4722fada6dad988f992f66a486f62282">00415</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#4722fada6dad988f992f66a486f62282">operator&gt;&gt;</a>(std::istream&amp; is,
+<a name="l00416"></a>00416                <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">NtesukiRecord::IWScheme</a>&amp; s)
+<a name="l00417"></a>00417     {
+<a name="l00418"></a>00418       std::string token;
+<a name="l00419"></a>00419       is &gt;&gt; token;
+<a name="l00420"></a>00420 
+<a name="l00421"></a>00421       <span class="keywordflow">switch</span> (token[0])
+<a name="l00422"></a>00422       {
+<a name="l00423"></a>00423       <span class="keywordflow">case</span> <span class="charliteral">'n'</span>:
+<a name="l00424"></a>00424         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b476449f4ecb3cbe1de89a4c55a3373a03ca1">NtesukiRecord::no_iw</a>;
+<a name="l00425"></a>00425         <span class="keywordflow">break</span>;
+<a name="l00426"></a>00426       <span class="keywordflow">case</span> <span class="charliteral">'i'</span>:
+<a name="l00427"></a>00427         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b476435e196960c50689af8257f974aea7423">NtesukiRecord::strict_iw</a>;
+<a name="l00428"></a>00428         <span class="keywordflow">break</span>;
+<a name="l00429"></a>00429       <span class="keywordflow">case</span> <span class="charliteral">'p'</span>:
+<a name="l00430"></a>00430         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b47649b27e90b2111e27f63827ea6f5bab976">NtesukiRecord::pn_iw</a>;
+<a name="l00431"></a>00431         <span class="keywordflow">break</span>;
+<a name="l00432"></a>00432       <span class="keywordflow">default</span>:
+<a name="l00433"></a>00433         <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">"cannot parse string"</span>);
+<a name="l00434"></a>00434       }
+<a name="l00435"></a>00435       <span class="keywordflow">return</span> is;
+<a name="l00436"></a>00436     }
+<a name="l00437"></a>00437 
+<a name="l00438"></a>00438     std::ostream&amp;
+<a name="l00439"></a><a class="code" href="namespaceosl_1_1ntesuki.html#47232d850a3f6d010d17a02fdc9cee92">00439</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,
+<a name="l00440"></a>00440                <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">NtesukiRecord::PSScheme</a>&amp; s)
+<a name="l00441"></a>00441     {
+<a name="l00442"></a>00442       <span class="keywordflow">switch</span> (s)
+<a name="l00443"></a>00443       {
+<a name="l00444"></a>00444       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b6435071bfd08c32c2a1cb0ed798e76ef">NtesukiRecord::no_ps</a>: os &lt;&lt; <span class="stringliteral">"single_lambda"</span>;
+<a name="l00445"></a>00445         <span class="keywordflow">break</span>;
+<a name="l00446"></a>00446       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b3ece427b1e441994d72ac2b368d7daf3">NtesukiRecord::pn_ps</a>: os &lt;&lt; <span class="stringliteral">"dual_lambda"</span>;
+<a name="l00447"></a>00447         <span class="keywordflow">break</span>;
+<a name="l00448"></a>00448       <span class="keywordflow">default</span>:
+<a name="l00449"></a>00449         <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">"cannot parse string"</span>);
+<a name="l00450"></a>00450       }
+<a name="l00451"></a>00451       <span class="keywordflow">return</span> os;
+<a name="l00452"></a>00452     }
+<a name="l00453"></a>00453 
+<a name="l00454"></a>00454     std::istream&amp;
+<a name="l00455"></a><a class="code" href="namespaceosl_1_1ntesuki.html#b293e3774dddea8bcbea166e305bc729">00455</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#4722fada6dad988f992f66a486f62282">operator&gt;&gt;</a>(std::istream&amp; is,
+<a name="l00456"></a>00456                <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">NtesukiRecord::PSScheme</a>&amp; s)
+<a name="l00457"></a>00457     {
+<a name="l00458"></a>00458       std::string token;
+<a name="l00459"></a>00459       is &gt;&gt; token;
+<a name="l00460"></a>00460 
+<a name="l00461"></a>00461       <span class="keywordflow">switch</span> (token[0])
+<a name="l00462"></a>00462       {
+<a name="l00463"></a>00463       <span class="keywordflow">case</span> <span class="charliteral">'n'</span>:
+<a name="l00464"></a>00464       <span class="keywordflow">case</span> <span class="charliteral">'s'</span>:
+<a name="l00465"></a>00465         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b6435071bfd08c32c2a1cb0ed798e76ef">NtesukiRecord::no_ps</a>;
+<a name="l00466"></a>00466         <span class="keywordflow">break</span>;
+<a name="l00467"></a>00467       <span class="keywordflow">case</span> <span class="charliteral">'p'</span>:
+<a name="l00468"></a>00468       <span class="keywordflow">case</span> <span class="charliteral">'d'</span>:
+<a name="l00469"></a>00469         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b3ece427b1e441994d72ac2b368d7daf3">NtesukiRecord::pn_ps</a>;
+<a name="l00470"></a>00470         <span class="keywordflow">break</span>;
+<a name="l00471"></a>00471       <span class="keywordflow">default</span>:
+<a name="l00472"></a>00472         <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">"cannot parse string"</span>);
+<a name="l00473"></a>00473       }
+<a name="l00474"></a>00474       <span class="keywordflow">return</span> is;
+<a name="l00475"></a>00475     }
+<a name="l00476"></a>00476 
+<a name="l00477"></a>00477     std::ostream&amp;
+<a name="l00478"></a><a class="code" href="namespaceosl_1_1ntesuki.html#49fd06277b72fe20c880449d27944085">00478</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#3c29d2357f5601c307a8d03c14693061">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,
+<a name="l00479"></a>00479                <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a>&amp; s)
+<a name="l00480"></a>00480     {
+<a name="l00481"></a>00481       <span class="keywordflow">switch</span> (s)
+<a name="l00482"></a>00482       {
+<a name="l00483"></a>00483       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac2113c5ee01ee216dc577100a252c2159810">NtesukiRecord::no_is</a>: os &lt;&lt; <span class="stringliteral">"katagyoku"</span>;
+<a name="l00484"></a>00484         <span class="keywordflow">break</span>;
+<a name="l00485"></a>00485       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211e14049a37368e6412cc523b99960f64b">NtesukiRecord::tonshi_is</a>: os &lt;&lt; <span class="stringliteral">"tonshi-only"</span>;
+<a name="l00486"></a>00486         <span class="keywordflow">break</span>;
+<a name="l00487"></a>00487       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211efcd657cd26f97614c34d259095e5e63">NtesukiRecord::delay_is</a>: os &lt;&lt; <span class="stringliteral">"delay-inversion"</span>;
+<a name="l00488"></a>00488         <span class="keywordflow">break</span>;
+<a name="l00489"></a>00489       <span class="keywordflow">case</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac2112e3d68056a2b57d072a1a0c79ac53d0f">NtesukiRecord::normal_is</a>: os &lt;&lt; <span class="stringliteral">"full-inversion"</span>;
+<a name="l00490"></a>00490         <span class="keywordflow">break</span>;
+<a name="l00491"></a>00491       <span class="keywordflow">default</span>:
+<a name="l00492"></a>00492         <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">"cannot parse string"</span>);
+<a name="l00493"></a>00493       }
+<a name="l00494"></a>00494 
+<a name="l00495"></a>00495       <span class="keywordflow">return</span> os;
+<a name="l00496"></a>00496     }
+<a name="l00497"></a>00497 
+<a name="l00498"></a>00498     std::istream&amp;
+<a name="l00499"></a><a class="code" href="namespaceosl_1_1ntesuki.html#e6491b9bbe5e73d13924dd5424ad9ff0">00499</a>     <a class="code" href="namespaceosl_1_1ntesuki.html#4722fada6dad988f992f66a486f62282">operator&gt;&gt;</a>(std::istream&amp; is,
+<a name="l00500"></a>00500                <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a>&amp; s)
+<a name="l00501"></a>00501     {
+<a name="l00502"></a>00502       std::string token;
+<a name="l00503"></a>00503       is &gt;&gt; token;
+<a name="l00504"></a>00504 
+<a name="l00505"></a>00505       <span class="keywordflow">switch</span> (token[0])
+<a name="l00506"></a>00506       {
+<a name="l00507"></a>00507       <span class="keywordflow">case</span> <span class="charliteral">'n'</span>:
+<a name="l00508"></a>00508         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac2113c5ee01ee216dc577100a252c2159810">NtesukiRecord::no_is</a>;
+<a name="l00509"></a>00509         <span class="keywordflow">break</span>;
+<a name="l00510"></a>00510       <span class="keywordflow">case</span> <span class="charliteral">'t'</span>:
+<a name="l00511"></a>00511         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211e14049a37368e6412cc523b99960f64b">NtesukiRecord::tonshi_is</a>;
+<a name="l00512"></a>00512         <span class="keywordflow">break</span>;
+<a name="l00513"></a>00513       <span class="keywordflow">case</span> <span class="charliteral">'d'</span>:
+<a name="l00514"></a>00514         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211efcd657cd26f97614c34d259095e5e63">NtesukiRecord::delay_is</a>;
+<a name="l00515"></a>00515         <span class="keywordflow">break</span>;
+<a name="l00516"></a>00516       <span class="keywordflow">case</span> <span class="charliteral">'f'</span>:
+<a name="l00517"></a>00517         s = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac2112e3d68056a2b57d072a1a0c79ac53d0f">NtesukiRecord::normal_is</a>;
+<a name="l00518"></a>00518         <span class="keywordflow">break</span>;
+<a name="l00519"></a>00519       <span class="keywordflow">default</span>:
+<a name="l00520"></a>00520         <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">"cannot parse string"</span>);
+<a name="l00521"></a>00521       }
+<a name="l00522"></a>00522       <span class="keywordflow">return</span> is;
+<a name="l00523"></a>00523     }
+<a name="l00524"></a>00524 
+<a name="l00525"></a>00525   }
+<a name="l00526"></a>00526 }
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

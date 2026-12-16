@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>kisen.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>kisen.h</h1><a href="kisen_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _KISEN_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _KISEN_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="record_8h.html">osl/record/record.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>record
+<a name="l00013"></a>00013   {
+<a name="l00014"></a><a class="code" href="classosl_1_1record_1_1KisenUtils.html">00014</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1KisenUtils.html">KisenUtils</a>{
+<a name="l00015"></a>00015     <span class="keyword">public</span>:
+<a name="l00016"></a>00016       <span class="keyword">static</span> <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1record_1_1KisenUtils.html">convertPosition</a>( <span class="keywordtype">int</span> pos );
+<a name="l00017"></a>00017       <span class="keyword">static</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1record_1_1KisenUtils.html">convertMove</a>( SimpleState <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<span class="keywordtype">int</span> c0,<span class="keywordtype">int</span> c1 );
+<a name="l00018"></a>00018     };
+<a name="l00019"></a>00019 
+<a name="l00020"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html">00020</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1IKisenStream.html">IKisenStream</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1record_1_1IRecordStream.html">IRecordStream</a>{
+<a name="l00021"></a>00021     <span class="keyword">private</span>:
+<a name="l00022"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html#1fc7cd36d1693f9bbc366e2fd9a30018">00022</a>       CArray&lt;unsigned char, 512&gt; <a class="code" href="classosl_1_1record_1_1IKisenStream.html#1fc7cd36d1693f9bbc366e2fd9a30018">cbuf</a>;
+<a name="l00023"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html#165a686a490ecacd3425b878aa80c8ce">00023</a>       SimpleState <a class="code" href="classosl_1_1record_1_1IKisenStream.html#165a686a490ecacd3425b878aa80c8ce">state</a>;
+<a name="l00024"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html#157fe3f7821d54f0bcb750eac63c93e0">00024</a>       <a class="code" href="classosl_1_1record_1_1RecordVisitor.html">RecordVisitor</a> <a class="code" href="classosl_1_1record_1_1IKisenStream.html#157fe3f7821d54f0bcb750eac63c93e0">rv</a>;
+<a name="l00025"></a>00025     <span class="keyword">public</span>:
+<a name="l00026"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html#2c5c1494249dddbcc4aec31c45a49d81">00026</a>       <a class="code" href="classosl_1_1record_1_1IKisenStream.html#2c5c1494249dddbcc4aec31c45a49d81">IKisenStream</a>(<span class="keywordtype">char</span> <span class="keyword">const</span> readbuf[]) : <a class="code" href="classosl_1_1record_1_1IKisenStream.html#165a686a490ecacd3425b878aa80c8ce">state</a>(<a class="code" href="namespaceosl.html">HIRATE</a>) {
+<a name="l00027"></a>00027         std::copy(&amp;readbuf[0],&amp;readbuf[512],&amp;<a class="code" href="classosl_1_1record_1_1IKisenStream.html#1fc7cd36d1693f9bbc366e2fd9a30018">cbuf</a>[0]);
+<a name="l00028"></a>00028       }
+<a name="l00029"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html#e600e37ac692f79281d06aceb6825ba5">00029</a>       SimpleState <a class="code" href="classosl_1_1record_1_1IKisenStream.html#e600e37ac692f79281d06aceb6825ba5">getState</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1IKisenStream.html#165a686a490ecacd3425b878aa80c8ce">state</a>;}
+<a name="l00030"></a>00030       <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1IKisenStream.html#44436284b19bb395c3eecdbe9f4ef199">load</a>(<a class="code" href="classosl_1_1record_1_1Record.html">Record</a>*);
+<a name="l00031"></a><a class="code" href="classosl_1_1record_1_1IKisenStream.html#a99c12e1538de86e0a2f8b8631b1a2d8">00031</a>       <span class="keyword">virtual</span> <a class="code" href="classosl_1_1record_1_1IKisenStream.html#a99c12e1538de86e0a2f8b8631b1a2d8">~IKisenStream</a>(){};
+<a name="l00032"></a>00032     };
+<a name="l00037"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00037</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1KisenFile.html" title="「.kif」という拡張子を持つ棋泉形式ファイル.">KisenFile</a>{
+<a name="l00038"></a>00038     <span class="keyword">private</span>:
+<a name="l00039"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html#af14ea3cae94aed6fc437e9e7932c76a7">00039</a>       std::ifstream <a class="code" href="classosl_1_1record_1_1KisenFile.html#af14ea3cae94aed6fc437e9e7932c76a7">ifs</a>;
+<a name="l00040"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00040</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">numberOfGames</a>;
+<a name="l00041"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00041</a>       SimpleState <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">initialState</a>;
+<a name="l00042"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00042</a>       <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1record_1_1KisenFile.html">fileName</a>;
+<a name="l00043"></a>00043     <span class="keyword">public</span>:
+<a name="l00044"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00044</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">maxMoves</a>=256;
+<a name="l00045"></a>00045       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">KisenFile</a>(<span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1KisenFile.html">fileName</a>);
+<a name="l00046"></a>00046       <a class="code" href="classosl_1_1record_1_1KisenFile.html#a7ce9b145bb09e1da215710971261c689">~KisenFile</a>();
+<a name="l00047"></a>00047 
+<a name="l00048"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html#a2d4fc125cc52bdd4901a9fcf6e7e8ea3">00048</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html#a2d4fc125cc52bdd4901a9fcf6e7e8ea3">size</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">numberOfGames</a>; }
+<a name="l00049"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00049</a>       SimpleState <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1record_1_1KisenFile.html">getInitialState</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">initialState</a>; }
+<a name="l00050"></a>00050       <span class="keyword">const</span> vector&lt;Move&gt; <a class="code" href="classosl_1_1record_1_1KisenFile.html">getMoves</a>(<span class="keywordtype">size_t</span> index);
+<a name="l00051"></a><a class="code" href="classosl_1_1record_1_1KisenFile.html">00051</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1KisenFile.html">getFileName</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenFile.html">fileName</a>; }
+<a name="l00052"></a>00052       std::string <a class="code" href="classosl_1_1record_1_1KisenFile.html">getIpxFileName</a>() <span class="keyword">const</span>;
+<a name="l00053"></a>00053     };
+<a name="l00059"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00059</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html" title="「.ipx」という拡張子を持つ棋泉形式ファイル.">KisenIpxFile</a>{
+<a name="l00060"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#a26157620cb30d92f7fd734ab04d46543">00060</a>       std::ifstream <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#a26157620cb30d92f7fd734ab04d46543">ifs</a>;
+<a name="l00061"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00061</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">numberOfGames</a>;
+<a name="l00062"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#af9fe115249b992c2384100de62aba39f">00062</a>       <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#af9fe115249b992c2384100de62aba39f">file_name</a>;
+<a name="l00063"></a>00063     <span class="keyword">public</span>:
+<a name="l00064"></a>00064       <span class="keyword">enum</span>{
+<a name="l00065"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00065</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">BY_PARITY</a>=0,
+<a name="l00066"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00066</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">BLACK_WIN</a>=1,
+<a name="l00067"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00067</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">WHITE_WIN</a>=2,
+<a name="l00068"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00068</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">SENNNICHITE</a>=3,
+<a name="l00069"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00069</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">JISHOGI</a>=4,
+<a name="l00070"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00070</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">BLACK_WIN_256</a>=5,
+<a name="l00071"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00071</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">WHITE_WIN_256</a>=6,
+<a name="l00072"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00072</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">SENNNICHITE_256</a>=7,
+<a name="l00073"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00073</a>         <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">JISHOGI_256</a>=8,
+<a name="l00074"></a>00074       };
+<a name="l00075"></a>00075       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">KisenIpxFile</a>(std::string <span class="keyword">const</span>&amp; fileName);
+<a name="l00076"></a>00076       <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#ad49b99932f32b8f7bd1e9fe9d95d526a">~KisenIpxFile</a>();
+<a name="l00077"></a>00077       
+<a name="l00078"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#a9f5558d5ee66206aad555dfaada076a2">00078</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#a9f5558d5ee66206aad555dfaada076a2">size</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">numberOfGames</a>; }
+<a name="l00079"></a>00079       <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">getPlayer</a>(<span class="keywordtype">size_t</span> index,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl);
+<a name="l00080"></a>00080       <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">getTitle</a>(<span class="keywordtype">size_t</span> index,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl);
+<a name="l00081"></a>00081       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">getRating</a>(<span class="keywordtype">size_t</span> index,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl);
+<a name="l00082"></a>00082       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">getResult</a>(<span class="keywordtype">size_t</span> index);
+<a name="l00083"></a><a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">00083</a>       <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html">getFileName</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenIpxFile.html#af9fe115249b992c2384100de62aba39f">file_name</a>; }
+<a name="l00084"></a>00084     };
+<a name="l00089"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">00089</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html" title="「.kpf」という拡張子を持つ棋泉プラス形式ファイル.">KisenPlusFile</a>{
+<a name="l00090"></a>00090     <span class="keyword">private</span>:
+<a name="l00091"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#a79a0a2194dde0f75865657874d2cf55a">00091</a>       std::ifstream <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#a79a0a2194dde0f75865657874d2cf55a">ifs</a>;
+<a name="l00092"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">00092</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">numberOfGames</a>;
+<a name="l00093"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">00093</a>       SimpleState <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">initialState</a>;
+<a name="l00094"></a>00094     <span class="keyword">public</span>:
+<a name="l00095"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#a436c03772ec0c7cd30ffe27d38944bdd">00095</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#a436c03772ec0c7cd30ffe27d38944bdd">maxMoves</a>=256;
+<a name="l00096"></a>00096       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#ac7698725053b5ce6548e8c9e351146cb">KisenPlusFile</a>(<span class="keyword">const</span> std::string&amp; fileName);
+<a name="l00097"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#ab04246593950847883aa88a2614c1a34">00097</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html#ab04246593950847883aa88a2614c1a34">size</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">numberOfGames</a>; }
+<a name="l00098"></a><a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">00098</a>       SimpleState <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">getInitialState</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">initialState</a>; }
+<a name="l00099"></a>00099       <span class="keyword">const</span> vector&lt;Move&gt; <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">getMoves</a>(<span class="keywordtype">size_t</span> index);
+<a name="l00100"></a>00100       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1KisenPlusFile.html">getMoves</a>(<span class="keywordtype">size_t</span> index, vector&lt;Move&gt;&amp;, vector&lt;int&gt;&amp;);
+<a name="l00101"></a>00101     };
+<a name="l00102"></a>00102   } <span class="comment">// namespace record</span>
+<a name="l00103"></a>00103   <span class="keyword">using</span> record::KisenFile;
+<a name="l00104"></a>00104   <span class="keyword">using</span> record::KisenIpxFile;
+<a name="l00105"></a>00105 } <span class="comment">// namespace osl</span>
+<a name="l00106"></a>00106 <span class="preprocessor">#endif // _KISEN_H </span>
+<a name="l00107"></a>00107 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00108"></a>00108 <span class="comment">// ;;; mode:c++</span>
+<a name="l00109"></a>00109 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00110"></a>00110 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

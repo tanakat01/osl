@@ -1,0 +1,707 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::checkmate::OracleProver&lt; Table &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">OracleProver</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::checkmate::OracleProver&lt; Table &gt;</h1><!-- doxytag: class="osl::checkmate::OracleProver" -->Simulationによる詰の確認.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="oracleProver_8h-source.html">oracleProver.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::OracleProver&lt; Table &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1OracleProver__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1OracleProver_3_01Table_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1OracleProver_3_01Table_01_4__coll__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋." alt="" coords="67,103,323,129"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="347,103,480,129"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1checkmate_1_1OracleProver-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef NumEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#748621974ecf1e41032f4a9b3a94aea9">OracleProver</a> (Table &amp;t)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player Attacker&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1">proofWin</a> (<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, const HashKey &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; Attacker &gt; oracle, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">oracle に基づき詰められるかどうかを判定する  <a href="#85b0658c9b9a1e100cebc2ea2e9f29e1"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player Attacker&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570">proofLose</a> (<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, const HashKey &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="el" href="structosl_1_1checkmate_1_1ProofOracleDefense.html">ProofOracleDefense</a>&lt; Attacker &gt; oracle, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">oracle に基づき詰んでいるかどうかを判定する  <a href="#3a8c536ca5e1490d95cf41ad098b1570"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#dadc31857a4a6a4eac1da33cc74eb925">nodeCount</a> () const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#14c125f37a14e3fd13911ea732374233">attack</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, <a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; P &gt; oracle)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#b8978bb42a6734c87014306de700c267">defense</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, <a class="el" href="structosl_1_1checkmate_1_1ProofOracleDefense.html">ProofOracleDefense</a>&lt; P &gt; oracle)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#ac508526d25f6fedcb7fe5def265cfb0">testFixedDepthAttack</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, <a class="el" href="classosl_1_1Move.html">Move</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#a37e7eee8c12688c71ae5225b1ac5abb">testFixedDepthDefense</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#608854dcf50eaf75c8c7554b609a70a5">proofWin</a> (<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *oracle, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#94bb171feb807de9128097db969f7c06">proofLose</a> (<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *oracle, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Table &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">HashKey&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#3e561a6d96d58c9e94b9ce02509fd48a">attacker</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html">FixedDepthSearcher</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class Table&gt;<br>
+ class osl::checkmate::OracleProver&lt; Table &gt;</h3>
+
+Simulationによる詰の確認. 
+<p>
+攻撃側は類似局面で詰める手のみを試す． 
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00021">21</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="e3fa9e5f8ef6476823347e0eb9ac0f47"></a><!-- doxytag: member="osl::checkmate::OracleProver::state_t" ref="e3fa9e5f8ef6476823347e0eb9ac0f47" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef NumEffectState <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="748621974ecf1e41032f4a9b3a94aea9"></a><!-- doxytag: member="osl::checkmate::OracleProver::OracleProver" ref="748621974ecf1e41032f4a9b3a94aea9" args="(Table &amp;t)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">OracleProver</a>           </td>
+          <td>(</td>
+          <td class="paramtype">Table &amp;&nbsp;</td>
+          <td class="paramname"> <em>t</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00034">34</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="85b0658c9b9a1e100cebc2ea2e9f29e1"></a><!-- doxytag: member="osl::checkmate::OracleProver::proofWin" ref="85b0658c9b9a1e100cebc2ea2e9f29e1" args="(state_t &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, ProofOracleAttack&lt; Attacker &gt; oracle, Move &amp;best_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::proofWin           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; P &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+oracle に基づき詰められるかどうかを判定する 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>best_move</em>&nbsp;</td><td>詰む場合に詰ます手で上書きする </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="oracleProver_8h-source.html#l00031">osl::checkmate::OracleProver&lt; Table &gt;::fixed_searcher</a>, <a class="el" href="checkHashRecord_8h-source.html#l00243">osl::checkmate::CheckHashRecord::getBestMove()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00242">osl::checkmate::CheckHashRecord::hasBestMove()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="proofOracle_8h-source.html#l00039">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="oracleProver_8h-source.html#l00029">osl::checkmate::OracleProver&lt; Table &gt;::path</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00093">osl::checkmate::CheckmateRecorder::setState()</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00040">osl::checkmate::FixedDepthSearcher::setState()</a>, <a class="el" href="oracleProver_8h-source.html#l00026">osl::checkmate::OracleProver&lt; Table &gt;::table</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00528">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3a8c536ca5e1490d95cf41ad098b1570"></a><!-- doxytag: member="osl::checkmate::OracleProver::proofLose" ref="3a8c536ca5e1490d95cf41ad098b1570" args="(state_t &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, ProofOracleDefense&lt; Attacker &gt; oracle, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::proofLose           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleDefense.html">ProofOracleDefense</a>&lt; P &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+oracle に基づき詰んでいるかどうかを判定する 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>に alt(Attacker) に対して王手がかかっていること </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00115">115</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="oracleProver_8h-source.html#l00031">osl::checkmate::OracleProver&lt; Table &gt;::fixed_searcher</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="proofDisproof_8h-source.html#l00090">osl::checkmate::ProofDisproof::isPawnDropFoul()</a>, <a class="el" href="proofOracle_8h-source.html#l00095">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="oracleProver_8h-source.html#l00029">osl::checkmate::OracleProver&lt; Table &gt;::path</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00093">osl::checkmate::CheckmateRecorder::setState()</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00040">osl::checkmate::FixedDepthSearcher::setState()</a>, <a class="el" href="oracleProver_8h-source.html#l00026">osl::checkmate::OracleProver&lt; Table &gt;::table</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00546">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dadc31857a4a6a4eac1da33cc74eb925"></a><!-- doxytag: member="osl::checkmate::OracleProver::nodeCount" ref="dadc31857a4a6a4eac1da33cc74eb925" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::nodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oracleProver_8h-source.html#l00032">osl::checkmate::OracleProver&lt; Table &gt;::node_count</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="14c125f37a14e3fd13911ea732374233"></a><!-- doxytag: member="osl::checkmate::OracleProver::attack" ref="14c125f37a14e3fd13911ea732374233" args="(CheckHashRecord *record, ProofOracleAttack&lt; P &gt; oracle)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::attack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; P &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00215">215</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pieceStand_8h-source.html#l00071">osl::PieceStand::add()</a>, <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="oracleAdjust_8h-source.html#l00014">osl::checkmate::OracleAdjust::attack()</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="checkMoveList_8h-source.html#l00051">osl::checkmate::CheckMoveListBase::empty()</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="proofOracle_8h-source.html#l00099">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::expandOracle()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00496">osl::checkmate::CheckMove::findLoop()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="checkMove_8h-source.html#l00100">osl::checkmate::CheckMove::flags</a>, <a class="el" href="checkHashRecord_8h-source.html#l00243">osl::checkmate::CheckHashRecord::getBestMove()</a>, <a class="el" href="proofOracle_8h-source.html#l00023">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::guide</a>, <a class="el" href="checkHashRecord_8h-source.html#l00242">osl::checkmate::CheckHashRecord::hasBestMove()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00228">osl::checkmate::CheckHashRecord::hasProofPieces()</a>, <a class="el" href="checkMove_8h-source.html#l00034">osl::checkmate::MoveFlags::ImmediateCheckmate</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="checkHashRecord_8cc-source.html#l00038">osl::checkmate::CheckHashRecord::isConsistent()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="proofDisproof_8h-source.html#l00090">osl::checkmate::ProofDisproof::isPawnDropFoul()</a>, <a class="el" href="checkMove_8h-source.html#l00052">osl::checkmate::MoveFlags::isSet()</a>, <a class="el" href="proofOracle_8h-source.html#l00095">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="proofOracle_8h-source.html#l00039">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="oracleProver_8h-source.html#l00028">osl::checkmate::OracleProver&lt; Table &gt;::key</a>, <a class="el" href="disproofPieces_8h-source.html#l00014">osl::checkmate::DisproofPieces::leaf()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00253">osl::checkmate::CheckHashRecord::needMoveGeneration()</a>, <a class="el" href="proofDisproof_8h-source.html#l00074">osl::checkmate::ProofDisproof::NoCheckmate()</a>, <a class="el" href="oracleProver_8h-source.html#l00032">osl::checkmate::OracleProver&lt; Table &gt;::node_count</a>, <a class="el" href="proofOracle_8h-source.html#l00033">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::oracle()</a>, <a class="el" href="oracleProver_8h-source.html#l00029">osl::checkmate::OracleProver&lt; Table &gt;::path</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00280">osl::checkmate::CheckHashRecord::propagateNoCheckmate()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>, <a class="el" href="checkMove_8h-source.html#l00042">osl::checkmate::MoveFlags::set()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00212">osl::checkmate::CheckHashRecord::setDisproofPieces()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkMoveList_8cc-source.html#l00028">osl::checkmate::CheckMoveListBase::setOne()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00132">osl::checkmate::CheckHashRecord::setProofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00203">osl::checkmate::CheckHashRecord::setProofPiecesAttack()</a>, <a class="el" href="checkMoveList_8h-source.html#l00050">osl::checkmate::CheckMoveListBase::size()</a>, <a class="el" href="checkMove_8h-source.html#l00023">osl::checkmate::MoveFlags::Solved</a>, <a class="el" href="checkHashRecord_8h-source.html#l00188">osl::checkmate::CheckHashRecord::stand()</a>, <a class="el" href="oracleProver_8h-source.html#l00027">osl::checkmate::OracleProver&lt; Table &gt;::state</a>, と <a class="el" href="oracleProver_8h-source.html#l00026">osl::checkmate::OracleProver&lt; Table &gt;::table</a>.</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00152">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b8978bb42a6734c87014306de700c267"></a><!-- doxytag: member="osl::checkmate::OracleProver::defense" ref="b8978bb42a6734c87014306de700c267" args="(CheckHashRecord *record, ProofOracleDefense&lt; P &gt; oracle)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::defense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleDefense.html">ProofOracleDefense</a>&lt; P &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00374">374</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkMove_8h-source.html#l00069">osl::checkmate::MoveFilter::addTarget()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00381">osl::checkmate::CheckHashRecord::addToSolvedInDefense()</a>, <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkHashRecord_8h-source.html#l00062">osl::checkmate::CheckHashRecord::bestResultInSolved</a>, <a class="el" href="checkMove_8h-source.html#l00025">osl::checkmate::MoveFlags::BlockingBySacrifice</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofPieces_8cc-source.html#l00008">osl::checkmate::ProofPieces::defense()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="checkMoveList_8h-source.html#l00051">osl::checkmate::CheckMoveListBase::empty()</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="proofOracle_8h-source.html#l00058">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::expandOracle()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00086">osl::checkmate::CheckHashRecord::filter</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="checkHashRecord_8cc-source.html#l00038">osl::checkmate::CheckHashRecord::isConsistent()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="proofDisproof_8h-source.html#l00095">osl::checkmate::ProofDisproof::isLoopDetection()</a>, <a class="el" href="position_8h-source.html#l00074">osl::Position::isPieceStand()</a>, <a class="el" href="checkMove_8h-source.html#l00065">osl::checkmate::MoveFilter::isTarget()</a>, <a class="el" href="proofOracle_8h-source.html#l00039">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="proofOracle_8h-source.html#l00095">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="oracleProver_8h-source.html#l00028">osl::checkmate::OracleProver&lt; Table &gt;::key</a>, <a class="el" href="proofPieces_8h-source.html#l00015">osl::checkmate::ProofPieces::leaf()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00253">osl::checkmate::CheckHashRecord::needMoveGeneration()</a>, <a class="el" href="oracleProver_8h-source.html#l00032">osl::checkmate::OracleProver&lt; Table &gt;::node_count</a>, <a class="el" href="proofDisproof_8h-source.html#l00072">osl::checkmate::ProofDisproof::NoEscape()</a>, <a class="el" href="oracleProver_8h-source.html#l00029">osl::checkmate::OracleProver&lt; Table &gt;::path</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00280">osl::checkmate::CheckHashRecord::propagateNoCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00219">osl::checkmate::CheckHashRecord::setDisproofPiecesDefense()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00083">osl::checkmate::CheckmateRecorder::setLeaveReason()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00386">osl::checkmate::CheckHashRecord::setLoopDetection()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00394">osl::checkmate::CheckHashRecord::setLoopDetectionTryMerge()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00132">osl::checkmate::CheckHashRecord::setProofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, <a class="el" href="checkMoveList_8h-source.html#l00050">osl::checkmate::CheckMoveListBase::size()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00188">osl::checkmate::CheckHashRecord::stand()</a>, <a class="el" href="oracleProver_8h-source.html#l00027">osl::checkmate::OracleProver&lt; Table &gt;::state</a>, <a class="el" href="oracleProver_8h-source.html#l00026">osl::checkmate::OracleProver&lt; Table &gt;::table</a>, <a class="el" href="checkMove_8h-source.html#l00032">osl::checkmate::MoveFlags::Upward</a>, と <a class="el" href="checkHashRecord_8h-source.html#l00091">osl::checkmate::CheckHashRecord::useMaxInsteadOfSum</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ac508526d25f6fedcb7fe5def265cfb0"></a><!-- doxytag: member="osl::checkmate::OracleProver::testFixedDepthAttack" ref="ac508526d25f6fedcb7fe5def265cfb0" args="(CheckHashRecord *record, Move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::testFixedDepthAttack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>guide</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00152">152</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="checkMoveList_8cc-source.html#l00038">osl::checkmate::CheckMoveList::find()</a>, <a class="el" href="oracleProver_8h-source.html#l00031">osl::checkmate::OracleProver&lt; Table &gt;::fixed_searcher</a>, <a class="el" href="checkMove_8h-source.html#l00100">osl::checkmate::CheckMove::flags</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00081">osl::checkmate::FixedDepthSearcher::hasCheckmateMove()</a>, <a class="el" href="fixedDepthSearcher_8tcc-source.html#l00425">osl::checkmate::FixedDepthSearcher::hasCheckmateWithGuide()</a>, <a class="el" href="checkMove_8h-source.html#l00034">osl::checkmate::MoveFlags::ImmediateCheckmate</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="proofDisproof_8h-source.html#l00087">osl::checkmate::ProofDisproof::isUnknown()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkMove_8h-source.html#l00042">osl::checkmate::MoveFlags::set()</a>, <a class="el" href="checkMoveList_8cc-source.html#l00028">osl::checkmate::CheckMoveListBase::setOne()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00132">osl::checkmate::CheckHashRecord::setProofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, と <a class="el" href="oracleProver_8h-source.html#l00026">osl::checkmate::OracleProver&lt; Table &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a37e7eee8c12688c71ae5225b1ac5abb"></a><!-- doxytag: member="osl::checkmate::OracleProver::testFixedDepthDefense" ref="a37e7eee8c12688c71ae5225b1ac5abb" args="(CheckHashRecord *record, CheckMove &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::testFixedDepthDefense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>next_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00188">188</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="oracleProver_8h-source.html#l00031">osl::checkmate::OracleProver&lt; Table &gt;::fixed_searcher</a>, <a class="el" href="fixedDepthSearcher_8tcc-source.html#l00397">osl::checkmate::FixedDepthSearcher::hasEscapeByMove()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00087">osl::checkmate::ProofDisproof::isUnknown()</a>, <a class="el" href="oracleProver_8h-source.html#l00028">osl::checkmate::OracleProver&lt; Table &gt;::key</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="oracleProver_8h-source.html#l00029">osl::checkmate::OracleProver&lt; Table &gt;::path</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00132">osl::checkmate::CheckHashRecord::setProofDisproof()</a>, と <a class="el" href="oracleProver_8h-source.html#l00026">osl::checkmate::OracleProver&lt; Table &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="608854dcf50eaf75c8c7554b609a70a5"></a><!-- doxytag: member="osl::checkmate::OracleProver::proofWin" ref="608854dcf50eaf75c8c7554b609a70a5" args="(state_t &amp;state, const PathEncoding &amp;path, const CheckHashRecord *oracle, Move &amp;best_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::proofWin           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00528">528</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="oracleProver_8h-source.html#l00028">osl::checkmate::OracleProver&lt; Table &gt;::key</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00072">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="94bb171feb807de9128097db969f7c06"></a><!-- doxytag: member="osl::checkmate::OracleProver::proofLose" ref="94bb171feb807de9128097db969f7c06" args="(state_t &amp;state, const PathEncoding &amp;path, const CheckHashRecord *oracle, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::proofLose           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a> の <a class="el" href="oracleProver_8tcc-source.html#l00546">546</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="oracleProver_8h-source.html#l00028">osl::checkmate::OracleProver&lt; Table &gt;::key</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00115">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="c9f0f0aba99ffafa63e9689234ae8684"></a><!-- doxytag: member="osl::checkmate::OracleProver::table" ref="c9f0f0aba99ffafa63e9689234ae8684" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Table&amp; <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00115">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00072">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00152">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthAttack()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00188">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="98efa4783e22b9fe8d6e118cc7409ae0"></a><!-- doxytag: member="osl::checkmate::OracleProver::state" ref="98efa4783e22b9fe8d6e118cc7409ae0" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>* <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="01a761f949fbf8c2346d28dc2f4e239c"></a><!-- doxytag: member="osl::checkmate::OracleProver::key" ref="01a761f949fbf8c2346d28dc2f4e239c" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">HashKey <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00546">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00528">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00188">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9b79c80d6b6fec203c08dda1f4b041bc"></a><!-- doxytag: member="osl::checkmate::OracleProver::path" ref="9b79c80d6b6fec203c08dda1f4b041bc" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00029">29</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00115">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00072">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00188">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3e561a6d96d58c9e94b9ce02509fd48a"></a><!-- doxytag: member="osl::checkmate::OracleProver::attacker" ref="3e561a6d96d58c9e94b9ce02509fd48a" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#3e561a6d96d58c9e94b9ce02509fd48a">attacker</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00030">30</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d988ed979667d49e6ec07be4873e88c9"></a><!-- doxytag: member="osl::checkmate::OracleProver::fixed_searcher" ref="d988ed979667d49e6ec07be4873e88c9" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html">FixedDepthSearcher</a> <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00115">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00072">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00152">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthAttack()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00188">osl::checkmate::OracleProver&lt; Table &gt;::testFixedDepthDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="14f2d75530f52f1216caf80daea91e46"></a><!-- doxytag: member="osl::checkmate::OracleProver::node_count" ref="14f2d75530f52f1216caf80daea91e46" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">osl::checkmate::OracleProver</a>&lt; Table &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oracleProver_8h-source.html">oracleProver.h</a> の <a class="el" href="oracleProver_8h-source.html#l00032">32</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>, と <a class="el" href="oracleProver_8h-source.html#l00057">osl::checkmate::OracleProver&lt; Table &gt;::nodeCount()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="oracleProver_8h-source.html">oracleProver.h</a><li><a class="el" href="oracleProver_8tcc-source.html">oracleProver.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

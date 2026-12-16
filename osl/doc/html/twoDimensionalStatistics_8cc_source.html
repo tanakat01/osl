@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>twoDimensionalStatistics.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>twoDimensionalStatistics.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="twoDimensionalStatistics_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* TwoDimensionalStatistics.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="twoDimensionalStatistics_8h.html">osl/stat/twoDimensionalStatistics.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="average_8h.html">osl/stat/average.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;cmath&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html">00007</a> <span class="keyword">class </span><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html">osl::stat::TwoDimensionalStatistics::Data</a> 
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009 <span class="keyword">public</span>:
+<a name="l00010"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aa09548ce07bcbb198c8df8f352204dab">00010</a>   <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">Average</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a939452a31e8fc68d1fbd875f3f622ef4">m_x</a>, <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9ed2810608687a4d3b262921691046d2">m_y</a>, <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a75e1f67bfd648fd27bc814a898f33f40">m_x2</a>, <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aa09548ce07bcbb198c8df8f352204dab">m_y2</a>, <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#afd9555866988fd164ccac785b048c110">m_xy</a>;
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012   <span class="comment">// MANIPULATORS</span>
+<a name="l00013"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9f3af55fe04e7ef82e694da0001d4566">00013</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9f3af55fe04e7ef82e694da0001d4566">add</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>&amp; x, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; y) 
+<a name="l00014"></a>00014   {
+<a name="l00015"></a>00015     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a939452a31e8fc68d1fbd875f3f622ef4">m_x</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x.">add</a>(x);
+<a name="l00016"></a>00016     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9ed2810608687a4d3b262921691046d2">m_y</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x.">add</a>(y);
+<a name="l00017"></a>00017     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a75e1f67bfd648fd27bc814a898f33f40">m_x2</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x.">add</a>(x*x);
+<a name="l00018"></a>00018     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aa09548ce07bcbb198c8df8f352204dab">m_y2</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x.">add</a>(y*y);
+<a name="l00019"></a>00019     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#afd9555866988fd164ccac785b048c110">m_xy</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x.">add</a>(x*y);
+<a name="l00020"></a>00020   }
+<a name="l00021"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aefcbdd68245459997edf91f0f9790738">00021</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aefcbdd68245459997edf91f0f9790738">merge</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html">Data</a>&amp; r)
+<a name="l00022"></a>00022   {
+<a name="l00023"></a>00023     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a939452a31e8fc68d1fbd875f3f622ef4">m_x</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(r.<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a939452a31e8fc68d1fbd875f3f622ef4">m_x</a>);
+<a name="l00024"></a>00024     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9ed2810608687a4d3b262921691046d2">m_y</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(r.<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9ed2810608687a4d3b262921691046d2">m_y</a>);
+<a name="l00025"></a>00025     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a75e1f67bfd648fd27bc814a898f33f40">m_x2</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(r.<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a75e1f67bfd648fd27bc814a898f33f40">m_x2</a>);
+<a name="l00026"></a>00026     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aa09548ce07bcbb198c8df8f352204dab">m_y2</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(r.<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aa09548ce07bcbb198c8df8f352204dab">m_y2</a>);
+<a name="l00027"></a>00027     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#afd9555866988fd164ccac785b048c110">m_xy</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(r.<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#afd9555866988fd164ccac785b048c110">m_xy</a>);
+<a name="l00028"></a>00028   }
+<a name="l00029"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#ae21ee1c2fa8e4e48747c8ea106a289ae">00029</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#ae21ee1c2fa8e4e48747c8ea106a289ae">clear</a>()
+<a name="l00030"></a>00030   {
+<a name="l00031"></a>00031     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a939452a31e8fc68d1fbd875f3f622ef4">m_x</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a113f7074c609870c924d38875de8589c">clear</a>();
+<a name="l00032"></a>00032     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a9ed2810608687a4d3b262921691046d2">m_y</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a113f7074c609870c924d38875de8589c">clear</a>();
+<a name="l00033"></a>00033     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#a75e1f67bfd648fd27bc814a898f33f40">m_x2</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a113f7074c609870c924d38875de8589c">clear</a>();
+<a name="l00034"></a>00034     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#aa09548ce07bcbb198c8df8f352204dab">m_y2</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a113f7074c609870c924d38875de8589c">clear</a>();
+<a name="l00035"></a>00035     <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html#afd9555866988fd164ccac785b048c110">m_xy</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a113f7074c609870c924d38875de8589c">clear</a>();
+<a name="l00036"></a>00036   }
+<a name="l00037"></a>00037 };
+<a name="l00038"></a>00038 
+<a name="l00039"></a>00039 <span class="comment">// CREATORS</span>
+<a name="l00040"></a>00040 <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a0fab23ba5c46ec0b38391ff14277d91f">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00041"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a0fab23ba5c46ec0b38391ff14277d91f">00041</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a0fab23ba5c46ec0b38391ff14277d91f">TwoDimensionalStatistics</a>() : m_data(new <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics_1_1Data.html">Data</a>())
+<a name="l00042"></a>00042 {
+<a name="l00043"></a>00043 }
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045 <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#addc732fa9454e5447521ae807c9ea516">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00046"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#addc732fa9454e5447521ae807c9ea516">00046</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#addc732fa9454e5447521ae807c9ea516">~TwoDimensionalStatistics</a>()
+<a name="l00047"></a>00047 {
+<a name="l00048"></a>00048 }
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050 <span class="comment">// MANIPULATORS</span>
+<a name="l00051"></a>00051 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afaa9c9d6b55d5118c798e1a781460083">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00052"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afaa9c9d6b55d5118c798e1a781460083">00052</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afaa9c9d6b55d5118c798e1a781460083">add</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>&amp; x, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; y)
+<a name="l00053"></a>00053 {
+<a name="l00054"></a>00054   <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;add(x,y);
+<a name="l00055"></a>00055 }
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#ad360c16443315da94b20d0f853f13a11">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00058"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#ad360c16443315da94b20d0f853f13a11">00058</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#ad360c16443315da94b20d0f853f13a11">merge</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html">TwoDimensionalStatistics</a>&amp; r)
+<a name="l00059"></a>00059 {
+<a name="l00060"></a>00060   <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;merge(*r.<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>);
+<a name="l00061"></a>00061 }
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a11c7e5f6ecb53f274420023069508acf">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00064"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a11c7e5f6ecb53f274420023069508acf">00064</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a11c7e5f6ecb53f274420023069508acf">clear</a>()
+<a name="l00065"></a>00065 {
+<a name="l00066"></a>00066   <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;clear();
+<a name="l00067"></a>00067 }
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070 <span class="comment">// ACCESSORS</span>
+<a name="l00071"></a>00071 <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#ab0303cd3e72a7ff0125192dd6a892250">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00072"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#ab0303cd3e72a7ff0125192dd6a892250">00072</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#ab0303cd3e72a7ff0125192dd6a892250">size</a>()<span class="keyword"> const</span>
+<a name="l00073"></a>00073 <span class="keyword"></span>{
+<a name="l00074"></a>00074   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;m_x.numElements();
+<a name="l00075"></a>00075 }
+<a name="l00076"></a>00076 
+<a name="l00077"></a>00077 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00078"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">00078</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()<span class="keyword"> const</span>
+<a name="l00079"></a>00079 <span class="keyword"></span>{
+<a name="l00080"></a>00080   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;m_x.average();
+<a name="l00081"></a>00081 }
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00084"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">00084</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()<span class="keyword"> const</span>
+<a name="l00085"></a>00085 <span class="keyword"></span>{
+<a name="l00086"></a>00086   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;m_y.average();
+<a name="l00087"></a>00087 }
+<a name="l00088"></a>00088 
+<a name="l00089"></a>00089 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00090"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">00090</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">averageX2</a>()<span class="keyword"> const</span>
+<a name="l00091"></a>00091 <span class="keyword"></span>{
+<a name="l00092"></a>00092   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;m_x2.average();
+<a name="l00093"></a>00093 }
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00096"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">00096</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">averageY2</a>()<span class="keyword"> const</span>
+<a name="l00097"></a>00097 <span class="keyword"></span>{
+<a name="l00098"></a>00098   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;m_y2.average();
+<a name="l00099"></a>00099 }
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00102"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">00102</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">averageXY</a>()<span class="keyword"> const</span>
+<a name="l00103"></a>00103 <span class="keyword"></span>{
+<a name="l00104"></a>00104   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1c7881d49f16d4fc9f054d4880a955ad">m_data</a>-&gt;m_xy.average();
+<a name="l00105"></a>00105 }
+<a name="l00106"></a>00106 
+<a name="l00107"></a>00107 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af3f26a8a0a0b95622a1f8da6a9ec3f6c">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00108"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af3f26a8a0a0b95622a1f8da6a9ec3f6c">00108</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af3f26a8a0a0b95622a1f8da6a9ec3f6c">meanSquaredErrors</a>()<span class="keyword"> const</span>
+<a name="l00109"></a>00109 <span class="keyword"></span>{
+<a name="l00110"></a>00110   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">averageX2</a>() - 2*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">averageXY</a>() + <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">averageY2</a>();
+<a name="l00111"></a>00111 }
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1bb27c1f97c55a0fbeb072bf97c013af">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00114"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1bb27c1f97c55a0fbeb072bf97c013af">00114</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a1bb27c1f97c55a0fbeb072bf97c013af">meanSquaredErrorsAdjustConstant</a>()<span class="keyword"> const</span>
+<a name="l00115"></a>00115 <span class="keyword"></span>{
+<a name="l00116"></a>00116   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">averageX2</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()
+<a name="l00117"></a>00117     -2*(<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">averageXY</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>())
+<a name="l00118"></a>00118     + <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">averageY2</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>();
+<a name="l00119"></a>00119 }
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a164ac64711d01dbf4bf0726c70ba49c4">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00122"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a164ac64711d01dbf4bf0726c70ba49c4">00122</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a164ac64711d01dbf4bf0726c70ba49c4">correlation</a>()<span class="keyword"> const</span>
+<a name="l00123"></a>00123 <span class="keyword"></span>{
+<a name="l00124"></a>00124   <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">averageXY</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>())
+<a name="l00125"></a>00125     / sqrt((<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">averageX2</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>())
+<a name="l00126"></a>00126            * (<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">averageY2</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()));
+<a name="l00127"></a>00127 }
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a821f07cb00b4be5b442444d2c534a31b" title="ax + b = y">osl::stat::TwoDimensionalStatistics::</a>
+<a name="l00130"></a><a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a821f07cb00b4be5b442444d2c534a31b">00130</a> <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a821f07cb00b4be5b442444d2c534a31b" title="ax + b = y">fitting</a>(<span class="keywordtype">double</span> &amp;a, <span class="keywordtype">double</span> &amp;b, <span class="keywordtype">double</span> &amp;residual)<span class="keyword"> const</span>
+<a name="l00131"></a>00131 <span class="keyword"></span>{
+<a name="l00132"></a>00132   <span class="keywordtype">double</span> d = <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">averageX2</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>();
+<a name="l00133"></a>00133   <span class="keywordtype">double</span> n = <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">averageXY</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>();
+<a name="l00134"></a>00134   <span class="keywordflow">if</span> (std::abs(d) &lt; 1e-8) {
+<a name="l00135"></a>00135     a = 0.0;
+<a name="l00136"></a>00136     b = <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>();
+<a name="l00137"></a>00137     residual = <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">averageY2</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>();
+<a name="l00138"></a>00138     <span class="keywordflow">return</span>;
+<a name="l00139"></a>00139   }
+<a name="l00140"></a>00140   a = n / d;
+<a name="l00141"></a>00141   b = (<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a58b6685f69b111b724ca6aef4db54bcf">averageX2</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>() - <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a18cccbba8ac78b9e02579e63dc2599e5">averageXY</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#a16d0bab39df036068ed17fac46ff0a7b">averageX</a>()) / d;
+<a name="l00142"></a>00142   residual = <a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#af5303deea139a404f96ac35d63668ea0">averageY2</a>()-<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()*<a class="code" href="classosl_1_1stat_1_1TwoDimensionalStatistics.html#afd6a7d8da3441948d44913eb57b4ce5a">averageY</a>()
+<a name="l00143"></a>00143     - n * n / d;
+<a name="l00144"></a>00144 }
+<a name="l00145"></a>00145 
+<a name="l00146"></a>00146 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00148"></a>00148 <span class="comment">// ;;; mode:c++</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00150"></a>00150 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:42に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

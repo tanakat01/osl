@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>bradleyTerry.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>bradleyTerry.h</h1><a href="bradleyTerry_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* bradleyTerry.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _BRADLEYTERRY_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _BRADLEYTERRY_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="featureSet_8h.html">osl/rating/featureSet.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;valarray&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a><a class="code" href="namespaceosl_1_1rating.html">00011</a>   <span class="keyword">namespace </span>rating
+<a name="l00012"></a>00012   {
+<a name="l00013"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">00013</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">BradleyTerry</a>
+<a name="l00014"></a>00014     {
+<a name="l00015"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">00015</a>       <span class="keyword">typedef</span> std::valarray&lt;double&gt; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a>;
+<a name="l00016"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">00016</a>       <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a>&amp; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>;
+<a name="l00017"></a>00017       
+<a name="l00018"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aeb4c83a1b9e6a0bddb4736583ffe7f1c">00018</a>       std::string <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d7c7a857bff7d91a532c811ecaf08a2">kisen_filename</a>, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aeb4c83a1b9e6a0bddb4736583ffe7f1c">output_directory</a>;
+<a name="l00019"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adb84216c75da157172c0beae9901d122">00019</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adb84216c75da157172c0beae9901d122">kisen_start</a>;
+<a name="l00020"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">00020</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a>;
+<a name="l00021"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#abd1e0c694b8433df0943135fe9ed45ac">00021</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#abd1e0c694b8433df0943135fe9ed45ac">verbose</a>;
+<a name="l00022"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aaf25f85004cb64781d4f860c6b94bbb9">00022</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aaf25f85004cb64781d4f860c6b94bbb9">fix_group</a>;
+<a name="l00023"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#afe9ae1cda10e1c90184ccc72b7dc77bb">00023</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#afe9ae1cda10e1c90184ccc72b7dc77bb">min_rating</a>;
+<a name="l00024"></a>00024     <span class="keyword">public</span>:
+<a name="l00025"></a>00025       <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a28e2d2464d043840a400c12a596b769b">BradleyTerry</a>(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a>&amp; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>, <span class="keyword">const</span> std::string&amp; kisen_file, <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adb84216c75da157172c0beae9901d122">kisen_start</a>=0);
+<a name="l00026"></a>00026       <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a77008d7f201273e60e2771b27f38bee5">~BradleyTerry</a>();
+<a name="l00027"></a>00027       
+<a name="l00028"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a58e0b9e0c256d5a438767d6b193155e4">00028</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a58e0b9e0c256d5a438767d6b193155e4">setNumCpus</a>(<span class="keywordtype">int</span> new_num_cpus) { <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a> = new_num_cpus; };
+<a name="l00029"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0b33bdd19c5bfdf064dd34a40118fd2b">00029</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0b33bdd19c5bfdf064dd34a40118fd2b">setNumRecords</a>(<span class="keywordtype">size_t</span> new_num_records) { <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a> = new_num_records; };
+<a name="l00030"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aa43c3dd01f6b618048240ea0537b0e62">00030</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aa43c3dd01f6b618048240ea0537b0e62">setOutputDirectory</a>(<span class="keyword">const</span> std::string&amp; new_output) { <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aeb4c83a1b9e6a0bddb4736583ffe7f1c">output_directory</a> = new_output; };
+<a name="l00031"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aa8c8257519272d50c1fbe0f5046f0a00">00031</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aa8c8257519272d50c1fbe0f5046f0a00">setFixGroup</a>(<span class="keywordtype">int</span> new_fix_group) { <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aaf25f85004cb64781d4f860c6b94bbb9">fix_group</a> = new_fix_group; };
+<a name="l00032"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a49d344755ed4bff1158aadd6340018eb">00032</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a49d344755ed4bff1158aadd6340018eb">setVerbose</a>(<span class="keywordtype">int</span> new_verbose) { <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#abd1e0c694b8433df0943135fe9ed45ac">verbose</a> = new_verbose; };
+<a name="l00033"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aa12f38e24ccfb6e5419b97014a122b0b">00033</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aa12f38e24ccfb6e5419b97014a122b0b">setMinRating</a>(<span class="keywordtype">int</span> new_min) { <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#afe9ae1cda10e1c90184ccc72b7dc77bb">min_rating</a> = new_min; };
+<a name="l00034"></a>00034       
+<a name="l00035"></a>00035       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aee2a6ea2e4e1b0448b3183dc2c7bda69">iterate</a>();
+<a name="l00036"></a>00036     <span class="keyword">private</span>:
+<a name="l00037"></a>00037       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0f9933868c4b07dd89168d986a676ce6">update</a>(<span class="keywordtype">size_t</span> g);
+<a name="l00038"></a>00038       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">addPosition</a>(<span class="keywordtype">size_t</span> g, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00039"></a>00039                        <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> selected,
+<a name="l00040"></a>00040                        <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a>&amp; wins, std::valarray&lt;long double&gt;&amp; denominator) <span class="keyword">const</span>;  
+<a name="l00041"></a>00041 
+<a name="l00042"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adbc148eaddd341d7ae4d07c9e9e33bfd">00042</a>       <span class="keyword">class </span><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html">Thread</a>;
+<a name="l00043"></a>00043       <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html">Thread</a>;
+<a name="l00044"></a>00044       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d1157dfbd6ef58aa5072c88f2d3ba7b">accumulate</a>(<span class="keywordtype">size_t</span> g, <span class="keywordtype">size_t</span> first, <span class="keywordtype">size_t</span> last, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a>&amp; wins, std::valarray&lt;long double&gt;&amp; denominator) <span class="keyword">const</span>;
+<a name="l00045"></a>00045     <span class="keyword">public</span>:
+<a name="l00046"></a>00046       <span class="keyword">static</span> std::string <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">makeIpx</a>(<span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d7c7a857bff7d91a532c811ecaf08a2">kisen_filename</a>);
+<a name="l00047"></a>00047     };
+<a name="l00048"></a>00048   }
+<a name="l00049"></a>00049 }
+<a name="l00050"></a>00050 
+<a name="l00051"></a>00051 <span class="preprocessor">#endif </span><span class="comment">/* _BRADLEYTERRY_H */</span>
+<a name="l00052"></a>00052 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00053"></a>00053 <span class="comment">// ;;; mode:c++</span>
+<a name="l00054"></a>00054 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00055"></a>00055 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

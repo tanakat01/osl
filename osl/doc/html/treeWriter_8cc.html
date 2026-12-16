@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>treeWriter.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>treeWriter.cc</h1><code>#include &quot;<a class="el" href="treeWriter_8h-source.html">osl/checkmate/analyzer/treeWriter.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="recordSet_8h-source.html">osl/checkmate/analyzer/recordSet.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashRecord_8h-source.html">osl/checkmate/checkHashRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkMove_8h-source.html">osl/checkmate/checkMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="sameBoardList_8h-source.html">osl/checkmate/sameBoardList.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveVector_8h-source.html">osl/container/moveVector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csa_8h-source.html">osl/record/csa.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+treeWriter.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="treeWriter_8cc__incl.gif" border="0" usemap="#treeWriter.cc_map" alt=""></center>
+<map name="treeWriter.cc_map">
+<area shape="rect" href="treeWriter_8h.html" title="osl/checkmate/analyzer/treeWriter.h" alt="" coords="2405,471,2653,497"><area shape="rect" href="recordSet_8h.html" title="osl/checkmate/analyzer/recordSet.h" alt="" coords="500,84,751,111"><area shape="rect" href="checkHashRecord_8h.html" title="osl/checkmate/checkHashRecord.h" alt="" coords="1224,161,1467,188"><area shape="rect" href="checkMove_8h.html" title="osl/checkmate/checkMove.h" alt="" coords="1339,393,1539,420"><area shape="rect" href="sameBoardList_8h.html" title="osl/checkmate/sameBoardList.h" alt="" coords="1073,84,1300,111"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="1963,393,2157,420"><area shape="rect" href="csa_8h.html" title="osl/record/csa.h" alt="" coords="2259,471,2381,497"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1707,548,1797,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1707,780,1800,807"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1817,625,1908,652"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2033,625,2137,652"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="1816,703,1909,729"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="2117,780,2227,807"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="2035,703,2125,729"><area shape="rect" href="pointerSet_8h.html" title="osl/container/pointerSet.h" alt="" coords="153,161,340,188"><area shape="rect" href="include_2osl_2stl_2hash__set_8h.html" title="osl/stl/hash_set.h" alt="" coords="181,239,312,265"><area shape="rect" href="pointerHash_8h.html" title="osl/stl/pointerHash.h" alt="" coords="5,239,157,265"><area shape="rect" href="hash_8h.html" title="osl/stl/hash.h" alt="" coords="149,316,253,343"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="496,393,659,420"><area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="1563,471,1779,497"><area shape="rect" href="checkMoveList_8h.html" title="osl/checkmate/checkMoveList.h" alt="" coords="837,239,1061,265"><area shape="rect" href="checkAssert_8h.html" title="osl/checkmate/checkAssert.h" alt="" coords="328,316,536,343"><area shape="rect" href="twinList_8h.html" title="osl/checkmate/twinList.h" alt="" coords="637,239,813,265"><area shape="rect" href="twinTable_8h.html" title="osl/checkmate/twinTable.h" alt="" coords="1355,239,1541,265"><area shape="rect" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="1341,316,1544,343"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1195,471,1323,497"><area shape="rect" href="disproofPieces_8h.html" title="osl/checkmate/disproofPieces.h" alt="" coords="1565,239,1787,265"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="733,316,845,343"><area shape="rect" href="pathEncoding_8h.html" title="osl/pathEncoding.h" alt="" coords="1347,471,1488,497"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1201,548,1329,575"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="828,548,972,575"><area shape="rect" href="twinEntry_8h.html" title="osl/checkmate/twinEntry.h" alt="" coords="1029,316,1216,343"><area shape="rect" href="slist_8h.html" title="osl/stl/slist.h" alt="" coords="560,316,659,343"><area shape="rect" href="proofPiecesUtil_8h.html" title="osl/checkmate/proofPiecesUtil.h" alt="" coords="1613,393,1837,420"><area shape="rect" href="unblockableCheck_8h.html" title="osl/effect_util/unblockableCheck.h" alt="" coords="1080,393,1315,420"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="2009,471,2177,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2049,548,2137,575"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="979,471,1171,497"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="691,471,904,497"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="1047,548,1177,575"></map>
+</div>
+
+<p>
+<a href="treeWriter_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::focus</a> (const CheckHashRecord &amp;record, size_t <a class="el" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::primaryFocus</a> (const CheckHashRecord &amp;record)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::writeEdge</a> (std::ostream &amp;<a class="el" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, const std::string &amp;header, const CheckHashRecord *from, const CheckHashRecord *to, const char *color, const char *style)</td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,2383 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::ntesuki::NtesukiSearcher</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1ntesuki.html">ntesuki</a>::<a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html">NtesukiSearcher</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::ntesuki::NtesukiSearcher</h1><!-- doxytag: class="osl::ntesuki::NtesukiSearcher" --><code>#include &lt;<a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::ntesuki::NtesukiSearcherのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1ntesuki_1_1NtesukiSearcher__coll__graph.gif" border="0" usemap="#osl_1_1ntesuki_1_1NtesukiSearcher__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1ntesuki_1_1NtesukiSearcher__coll__map">
+<area shape="rect" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord." alt="" coords="591,76,772,103"><area shape="rect" href="classosl_1_1ntesuki_1_1NtesukiSimulationSearcher.html" title="osl::ntesuki::NtesukiSimulationSearcher" alt="" coords="903,193,1177,220"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="615,265,748,292"><area shape="rect" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class." alt="" coords="557,352,805,379"><area shape="rect" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number)." alt="" coords="576,193,787,220"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きonBoardMask (PieceMask) 盤上にある駒..." alt="" coords="548,143,815,169"><area shape="rect" href="structState.html" title="State" alt="" coords="293,121,349,148"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1ntesuki_1_1NtesukiSearcher-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef NumEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#952e2f63db5236985d571ac53b44be2e">State</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#c68ca291c2ed441a1cca4113949757e0">NtesukiSearcher</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#952e2f63db5236985d571ac53b44be2e">State</a> &amp;<a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#be4628cd1c51033bc4ab0d32375100f3">state</a>, <a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a> *<a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#75ad33ff34df1b276a39e645ae127256">mg</a>, unsigned int table_limit, volatile int *<a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#0ae215355ab3d3ac283726425e894aee">stop_flag</a>, bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#3c21d46aa0e78484dc13f92d9c81cc61">verbose</a>, int maxPass=<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6bc102b18446f83b636a809a7724f5f9">NtesukiRecord::SIZE</a>, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">NtesukiRecord::IWScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9480168f38880b97ab3b2dfaacd70c54">iwscheme</a>=NtesukiRecord::pn_iw, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">NtesukiRecord::PSScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#d296b9d13d2a16a78571b2f976fc86ca">psscheme</a>=NtesukiRecord::no_ps, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#af2d70f611441c87948bf23237ec515f">isscheme</a>=NtesukiRecord::no_is, int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ce68f52809a918004b79fae009f910de">tsumero_cost</a>=0, int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#4894616c230c9a1d95f0cbfbe13ae48a">tsumero_estimate</a>=0, double <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#0656a8b9cc9d2c3b14f1117fb3617cfc">gc_ratio</a>=0.33)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#79d4b392c252275d1d8d4666f29c3a98">~NtesukiSearcher</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#25c9eb26108dcda8ea16f8c2b0e8f1ba">search</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#a474185e40a8ed38d06d405b8991e3f9">searchSlow</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker, int rnl=160000)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">NtesukiTable</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#262c616da2fab9ff471fad6de85f9640">getTable</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#a400d698df900b2e8b3d38cf8d7e0fc1">getNodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#310e8839787d1f5fa98013124c6dfcbc">exceedReadNodeLimit</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#548bd31b47a08e7a7a699b63d56fdda9">delay_non_pass</a> = false</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">探索のふるまいを制御する変数.  <a href="#548bd31b47a08e7a7a699b63d56fdda9"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1286203301c1a76f29e31e39419e5bf6">ptt_invalid_defense</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bec1297c2359f4203c99498c10f2ef6b">delay_interpose</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#71b64a2419e4c78cf52fa1526f8ef5a1">delay_nopromote</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#45977e03e9f77cc1c04962a423c03063">delay_non_attack</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#179b39f680401054727464c2a26ad4a1">read_attack_only</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#6e100b079124546fbe5aef5e4072a201">ptt_non_attack</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#561b917f613992d389a1013b88f3145f">ptt_siblings_fail</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#85f07bc1d8a8091736bfc871e1838d70">ptt_siblings_success</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b6a7a30f5c709edf5e842923c260e7de">ptt_uncle</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9f51116cb0b331f6c3fd52660395726e">ptt_aunt</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#5bd4df52e287f27675edb62e5f4a3c3c">NtesukiNotFound</a> = -1</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#efa607901174f8c786eba14c4dfb815e">ReadLimitReached</a> = -2</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#de78a5eae92b28c6dae572896ab0a0df">TableLimitReached</a> = -3</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#43d24b8293ae6ee0de1612cd13be70cf">moves_t</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ルートから現在探索中のノードまでの move.  <a href="#43d24b8293ae6ee0de1612cd13be70cf"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef std::vector<br>
+&lt; <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> * &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#f515695c2e12cd98f28351c9aa515c68">nodes_t</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ルートから現在探索中のノードまでの局面.  <a href="#f515695c2e12cd98f28351c9aa515c68"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">NtesukiResult</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#5053996e253455f986f68217f69c7a5e">attack</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_attack, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">攻撃側の処理  <a href="#5053996e253455f986f68217f69c7a5e"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#94c8a9316cb225b68a049e288ee2d8f8">attackWithOrder</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_attack, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMove.html">NtesukiMove</a> *&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#c4349ee0bde5ba665970facb07b63029">selectMoveAttack</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, unsigned int &amp;best_proof, unsigned int &amp;sum_disproof, unsigned int &amp;second_proof, unsigned int &amp;best_disproof, unsigned int &amp;step_cost, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, const int pass_left)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">NtesukiResult</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b1277497deabdb8dc9585dd1fe32d514">defense</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_attack, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">防御に関する計算  <a href="#b1277497deabdb8dc9585dd1fe32d514"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#50ac084722920b62efdfcdc30eb1f37c">defenseWithPlayer</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_attack, const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMove.html">NtesukiMove</a> *&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1b779f13d1778bd2d6c91c617f3a6d97">selectMoveDefense</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, unsigned int &amp;best_disproof, unsigned int &amp;sum_proof, unsigned int &amp;second_disproof, unsigned int &amp;best_proof, unsigned int &amp;step_cost, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, const int pass_left, const <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bf83cfc8e7cfd77d91339e81f47c2510">simulateSiblingsSuccess</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_best, int pass_left, unsigned int &amp;success_count, unsigned int &amp;total_count)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">受け手番で，ある手が Success だとわかった場合， 他の手も同様に Success にならないか Simulaition で調べる.  <a href="#bf83cfc8e7cfd77d91339e81f47c2510"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#89fad09f8289f8167a256f58b24337b7">simulateSiblingsFail</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record_best, int pass_left, unsigned int &amp;success_count, unsigned int &amp;total_count)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">攻め手番で，ある手が Fail だとわかった場合， 他の手も同様に Fail にならないか Simulaition で調べる.  <a href="#89fad09f8289f8167a256f58b24337b7"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#62c71ab0ace978a383651958845ff7b7">handleNonAttack</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, int pass_left)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">攻めになっていない手を除く.  <a href="#62c71ab0ace978a383651958845ff7b7"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#dbcb1707b505522e46a608d58ee6bb2a">handleTonshi</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, int pass_left, const <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">頓死がないか調べる.  <a href="#dbcb1707b505522e46a608d58ee6bb2a"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#45cefa8b261efc9dc458a2fe1199bd75">handleInterpose</a> (<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *record, int pass_left)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">無駄合候補が本当に無駄合が調べる.  <a href="#45cefa8b261efc9dc458a2fe1199bd75"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#952e2f63db5236985d571ac53b44be2e">State</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#be4628cd1c51033bc4ab0d32375100f3">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#75ad33ff34df1b276a39e645ae127256">mg</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">手生成器.  <a href="#75ad33ff34df1b276a39e645ae127256"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">NtesukiTable</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9d65dcc8274d3faffcc537d749ca5859">table</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">トランスポジションテーブル.  <a href="#9d65dcc8274d3faffcc537d749ca5859"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSimulationSearcher.html">NtesukiSimulationSearcher</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ef1d92ee37e07eefd80b4d77d8b84b77">simulator</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">シミュレーション探索器.  <a href="#ef1d92ee37e07eefd80b4d77d8b84b77"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#798ef99708223bb476fdeea4ff9f7fb3">node_count</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">現在までに何ノード読んだか.  <a href="#798ef99708223bb476fdeea4ff9f7fb3"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#8474e68b1ecc7d61e9dd7fd780845e01">read_node_limit</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">最大何ノードまで読むか.  <a href="#8474e68b1ecc7d61e9dd7fd780845e01"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#3c21d46aa0e78484dc13f92d9c81cc61">verbose</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">経過をどこまで表示するか.  <a href="#3c21d46aa0e78484dc13f92d9c81cc61"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile int *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#0ae215355ab3d3ac283726425e894aee">stop_flag</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">探索を途中で強制的に終了させるための flag.  <a href="#0ae215355ab3d3ac283726425e894aee"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ac25e585e7eb12f6f51ad982740b423b">path</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ルートから現在探索中のノードまでの path の hash値.  <a href="#ac25e585e7eb12f6f51ad982740b423b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#43d24b8293ae6ee0de1612cd13be70cf">moves_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#040b32c9d76bea0ef51bd345fbd53e73">moves_played</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#f515695c2e12cd98f28351c9aa515c68">nodes_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bc576be54f46073ed00b6b56053df91a">nodes_played</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#078ba66e8804eebf1db486b3cdc22e73">max_pass</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">λオーダ  <a href="#078ba66e8804eebf1db486b3cdc22e73"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">NtesukiRecord::IWScheme</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9480168f38880b97ab3b2dfaacd70c54">iwscheme</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Iterative widening の scheme  <a href="#9480168f38880b97ab3b2dfaacd70c54"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">NtesukiRecord::PSScheme</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#d296b9d13d2a16a78571b2f976fc86ca">psscheme</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Player selection の scheme  <a href="#d296b9d13d2a16a78571b2f976fc86ca"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#af2d70f611441c87948bf23237ec515f">isscheme</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Inversion searching の scheme  <a href="#af2d70f611441c87948bf23237ec515f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ce68f52809a918004b79fae009f910de">tsumero_cost</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰めろな手に関する cost  <a href="#ce68f52809a918004b79fae009f910de"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#4894616c230c9a1d95f0cbfbe13ae48a">tsumero_estimate</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰めろな手に関する証明数の予測値  <a href="#4894616c230c9a1d95f0cbfbe13ae48a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">double&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#0656a8b9cc9d2c3b14f1117fb3617cfc">gc_ratio</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">GC の際にテーブル をどこまで小さくするか  <a href="#0656a8b9cc9d2c3b14f1117fb3617cfc"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bfa1e3711742506c43d88da24e18f3f5">blockByAttackBack</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#e30e7cb0258fa50d6fe68e0401723635">blockByPass</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#7cef488f8d3631d2fe4230ca83646f5c">attack_node_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#c8944ffbc10480a79f8460b332057646">attack_node_under_attack_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b2ed3a4cc39a97c0a86a0eefc37f78b8">attack_node_moves_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#5132cb34cc32fd70161a85f5ab0132e7">defense_node_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#6f2d46caf96a38be0d5502d021b1f4ef">defense_node_under_attack_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#00b4f9d538cbc727091e452d0fc8dcfd">defense_node_moves_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#e7d4b372b11517526177561061d41399">pass_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#850f32bf4d23cba8793c3d0af64c9e21">pass_success_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1abc46ed646b8e72a45759e7450cd5f6">pass_attack_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#7e581a2894ce9c19d0d449cb4524a516">pass_attack_success_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1ad7852c2e07cd07119a83a32e08a413">sibling_defense_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#42ecab802b119afbd70328a2a0bd58d7">sibling_defense_success_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#6f5f572c55c81eb82983929dcca83022">sibling_attack_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#8dfabbb9d53e3bc6218d5982910f7c4e">sibling_attack_success_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ccfd21d070127b77a7b779a1fb416b27">isshogi_defense_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#728f937eb01ec0e4931ed2f95c5a0952">isshogi_defense_success_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1c84a001045a7e8238fe5d9660b9b2d0">isshogi_attack_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#908466d50fca311d4fbd8ed0f60f275e">isshogi_attack_success_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9d89c7114cefa68d4c0e9abc1f63748f">immediate_win</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b70c6f62983803b036aae13dcf35a28a">immediate_lose</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#f78918605aa6f3e7c50549b68a16adb3">attack_back_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#03903b71b395cb00c584247db47d72b5">proof_without_inversion_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#2b3a272f5c082282a553aec2205520d3">proof_AND_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#87187073ce4293990782b24f0e35338b">disproof_by_inversion_count</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#4fa8729ed3986f21c271bf092d5605b0">INITIAL_PROOF_LIMIT</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#d70d9a8ed496c020eebcd673c835b71f">INITIAL_DISPROOF_LIMIT</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher_1_1AttackHelper.html">AttackHelper</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher_1_1CallSimulationAttack.html">CallSimulationAttack</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher_1_1CallSimulationDefense.html">CallSimulationDefense</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher_1_1CallSimulationDefenseDisproof.html">CallSimulationDefenseDisproof</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher_1_1DefenseHelper.html">DefenseHelper</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00020">20</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="952e2f63db5236985d571ac53b44be2e"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::State" ref="952e2f63db5236985d571ac53b44be2e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef NumEffectState <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#952e2f63db5236985d571ac53b44be2e">osl::ntesuki::NtesukiSearcher::State</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="43d24b8293ae6ee0de1612cd13be70cf"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::moves_t" ref="43d24b8293ae6ee0de1612cd13be70cf" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::vector&lt;<a class="el" href="classosl_1_1Move.html">Move</a>&gt; <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#43d24b8293ae6ee0de1612cd13be70cf">osl::ntesuki::NtesukiSearcher::moves_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ルートから現在探索中のノードまでの move. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00054">54</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f515695c2e12cd98f28351c9aa515c68"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::nodes_t" ref="f515695c2e12cd98f28351c9aa515c68" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::vector&lt;<a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&gt; <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#f515695c2e12cd98f28351c9aa515c68">osl::ntesuki::NtesukiSearcher::nodes_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ルートから現在探索中のノードまでの局面. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="c68ca291c2ed441a1cca4113949757e0"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::NtesukiSearcher" ref="c68ca291c2ed441a1cca4113949757e0" args="(State &amp;state, NtesukiMoveGenerator *mg, unsigned int table_limit, volatile int *stop_flag, bool verbose, int maxPass=NtesukiRecord::SIZE, NtesukiRecord::IWScheme iwscheme=NtesukiRecord::pn_iw, NtesukiRecord::PSScheme psscheme=NtesukiRecord::no_ps, NtesukiRecord::ISScheme isscheme=NtesukiRecord::no_is, int tsumero_cost=0, int tsumero_estimate=0, double gc_ratio=0.33)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::ntesuki::NtesukiSearcher::NtesukiSearcher           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#952e2f63db5236985d571ac53b44be2e">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a> *&nbsp;</td>
+          <td class="paramname"> <em>mg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>table_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">volatile int *&nbsp;</td>
+          <td class="paramname"> <em>stop_flag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>maxPass</em> = <code><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#6bc102b18446f83b636a809a7724f5f9">NtesukiRecord::SIZE</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">NtesukiRecord::IWScheme</a>&nbsp;</td>
+          <td class="paramname"> <em>iwscheme</em> = <code>NtesukiRecord::pn_iw</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">NtesukiRecord::PSScheme</a>&nbsp;</td>
+          <td class="paramname"> <em>psscheme</em> = <code>NtesukiRecord::no_ps</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a>&nbsp;</td>
+          <td class="paramname"> <em>isscheme</em> = <code>NtesukiRecord::no_is</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>tsumero_cost</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>tsumero_estimate</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&nbsp;</td>
+          <td class="paramname"> <em>gc_ratio</em> = <code>0.33</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8cc-source.html">ntesukiSearcher.cc</a> の <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiRecord_8h-source.html#l00070">osl::ntesuki::NtesukiRecord::confluence_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00072">delay_interpose</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00074">delay_non_attack</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00069">delay_non_pass</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00073">delay_nopromote</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00056">osl::ntesuki::NtesukiRecord::fixed_search_depth</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00057">osl::ntesuki::NtesukiRecord::inversion_cost</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00066">osl::ntesuki::NtesukiRecord::mg</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00070">ptt_invalid_defense</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00076">ptt_non_attack</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00078">ptt_siblings_fail</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00079">ptt_siblings_success</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00081">ptt_uncle</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00075">read_attack_only</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00040">osl::ntesuki::NtesukiRecord::SIZE</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00070">osl::ntesuki::NtesukiRecord::split_count</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00065">osl::ntesuki::NtesukiRecord::state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00067">osl::ntesuki::NtesukiRecord::table</a>, と <a class="el" href="ntesukiRecord_8h-source.html#l00058">osl::ntesuki::NtesukiRecord::use_dominance</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="79d4b392c252275d1d8d4666f29c3a98"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::~NtesukiSearcher" ref="79d4b392c252275d1d8d4666f29c3a98" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::ntesuki::NtesukiSearcher::~NtesukiSearcher           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8cc-source.html">ntesukiSearcher.cc</a> の <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">137</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8h-source.html#l00123">attack_back_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00110">attack_node_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00112">attack_node_moves_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00111">attack_node_under_attack_count</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00070">osl::ntesuki::NtesukiRecord::confluence_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00113">defense_node_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00115">defense_node_moves_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00114">defense_node_under_attack_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00124">disproof_by_inversion_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00122">immediate_lose</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00122">immediate_win</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00121">isshogi_attack_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00121">isshogi_attack_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00120">isshogi_defense_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00120">isshogi_defense_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00039">node_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00116">pass_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00116">pass_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00124">proof_AND_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00124">proof_without_inversion_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00042">read_node_limit</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00119">sibling_attack_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00119">sibling_attack_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00118">sibling_defense_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00118">sibling_defense_success_count</a>, <a class="el" href="ntesukiTable_8h-source.html#l00300">osl::ntesuki::NtesukiTable::size()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00070">osl::ntesuki::NtesukiRecord::split_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, と <a class="el" href="ntesukiSearcher_8h-source.html#l00045">verbose</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="5053996e253455f986f68217f69c7a5e"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::attack" ref="5053996e253455f986f68217f69c7a5e" args="(NtesukiRecord *record, const NtesukiRecord *oracle_attack, const NtesukiRecord *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">NtesukiResult</a> osl::ntesuki::NtesukiSearcher::attack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+攻撃側の処理 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">390</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h-source.html#l00099">osl::checkmate::ProofDisproof::BigProofNumber</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00946">osl::ntesuki::NtesukiRecord::getValueOr()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00122">immediate_win</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00207">osl::ntesuki::NtesukiMove::isInvalid()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00086">iwscheme</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00041">osl::ntesuki::NtesukiRecord::no_iw</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00043">osl::ntesuki::NtesukiRecord::pn_iw</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00028">RETURN</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00144">osl::ntesuki::NtesukiRecord::setUpNode()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00042">osl::ntesuki::NtesukiRecord::strict_iw</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="94c8a9316cb225b68a049e288ee2d8f8"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::attackWithOrder" ref="94c8a9316cb225b68a049e288ee2d8f8" args="(NtesukiRecord *record, const NtesukiRecord *oracle_attack, const NtesukiRecord *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::attackWithOrder           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">524</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00047">addWithSaturation()</a>, <a class="el" href="ntesukiTable_8h-source.html#l00173">osl::ntesuki::NtesukiTable::allocateWithMove()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00110">attack_node_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00112">attack_node_moves_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00111">attack_node_under_attack_count</a>, <a class="el" href="proofDisproof_8h-source.html#l00099">osl::checkmate::ProofDisproof::BigProofNumber</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00303">osl::ntesuki::NtesukiRecord::generateMoves()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00059">osl::ntesuki::NtesukiMove::INVALID()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00070">osl::ntesuki::NtesukiMove::isCheck()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00054">osl::ntesuki::NtesukiMove::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00207">osl::ntesuki::NtesukiMove::isInvalid()</a>, <a class="el" href="proofDisproof_8h-source.html#l00076">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00055">moves_played</a>, <a class="el" href="proofDisproof_8h-source.html#l00074">osl::checkmate::ProofDisproof::NoCheckmate()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00039">node_count</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="proofDisproof_8h-source.html#l00075">osl::checkmate::ProofDisproof::PawnCheckmate()</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00082">ptt_aunt</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00078">ptt_siblings_fail</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00549">osl::ntesuki::NtesukiRecord::rzone_move_generation</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00061">osl::ntesuki::NtesukiMove::setCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00045">osl::ntesuki::NtesukiMove::setCheckmateSuccess()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00164">osl::ntesuki::NtesukiMove::setPawnDropCheckmate()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00119">sibling_attack_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00119">sibling_attack_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00129">TableLimitReached</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c4349ee0bde5ba665970facb07b63029"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::selectMoveAttack" ref="c4349ee0bde5ba665970facb07b63029" args="(NtesukiRecord *record, unsigned int &amp;best_proof, unsigned int &amp;sum_disproof, unsigned int &amp;second_proof, unsigned int &amp;best_disproof, unsigned int &amp;step_cost, NtesukiMoveList &amp;moves, const int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMove.html">osl::ntesuki::NtesukiMove</a> * osl::ntesuki::NtesukiSearcher::selectMoveAttack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>sum_disproof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>second_proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_disproof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>step_cost</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">783</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00047">addWithSaturation()</a>, <a class="el" href="proofDisproof_8h-source.html#l00099">osl::checkmate::ProofDisproof::BigProofNumber</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00074">delay_non_attack</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00073">delay_nopromote</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00081">osl::ntesuki::NtesukiRecord::distance</a>, <a class="el" href="ntesukiTable_8h-source.html#l00234">osl::ntesuki::NtesukiTable::findWithMove()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00083">osl::ntesuki::NtesukiMove::getOrder()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00990">osl::ntesuki::NtesukiRecord::getValueAnd()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiMove_8h-source.html#l00080">osl::ntesuki::NtesukiMove::h_a_disproof</a>, <a class="el" href="ntesukiMove_8h-source.html#l00080">osl::ntesuki::NtesukiMove::h_a_proof</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00059">osl::ntesuki::NtesukiMove::INVALID()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00540">osl::ntesuki::NtesukiRecord::is_split</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00070">osl::ntesuki::NtesukiMove::isCheck()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00071">osl::ntesuki::NtesukiMove::isCheckmateFail()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00123">osl::ntesuki::NtesukiMove::isLameLong()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00097">osl::ntesuki::NtesukiMove::isNoPromote()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00211">osl::ntesuki::NtesukiMove::isPass()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00170">osl::ntesuki::NtesukiMove::isPawnDropCheckmate()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00226">osl::ntesuki::NtesukiRecord::isVisited()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00086">iwscheme</a>, <a class="el" href="proofDisproof_8h-source.html#l00076">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00060">osl::ntesuki::NtesukiRecord::max_for_split</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="proofDisproof_8h-source.html#l00074">osl::checkmate::ProofDisproof::NoCheckmate()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="proofDisproof_8h-source.html#l00075">osl::checkmate::ProofDisproof::PawnCheckmate()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00088">psscheme</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00076">ptt_non_attack</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00075">read_attack_only</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00295">osl::ntesuki::NtesukiRecord::readNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00549">osl::ntesuki::NtesukiRecord::rzone_move_generation</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00061">osl::ntesuki::NtesukiMove::setCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00045">osl::ntesuki::NtesukiMove::setCheckmateSuccess()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00910">osl::ntesuki::NtesukiRecord::setLoopWithPath()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00164">osl::ntesuki::NtesukiMove::setPawnDropCheckmate()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00300">osl::ntesuki::NtesukiRecord::setReadNonAttack()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00884">osl::ntesuki::NtesukiRecord::setUseOld()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00093">tsumero_cost</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00096">tsumero_estimate</a>, と <a class="el" href="ntesukiRecord_8tcc-source.html#l00877">osl::ntesuki::NtesukiRecord::useOld()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b1277497deabdb8dc9585dd1fe32d514"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::defense" ref="b1277497deabdb8dc9585dd1fe32d514" args="(NtesukiRecord *record, const NtesukiRecord *oracle_attack, const NtesukiRecord *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">NtesukiResult</a> osl::ntesuki::NtesukiSearcher::defense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+防御に関する計算 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">1165</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00990">osl::ntesuki::NtesukiRecord::getValueAnd()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00946">osl::ntesuki::NtesukiRecord::getValueOr()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00122">immediate_lose</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00207">osl::ntesuki::NtesukiMove::isInvalid()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00086">iwscheme</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00039">node_count</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00088">psscheme</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00028">RETURN</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00144">osl::ntesuki::NtesukiRecord::setUpNode()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="50ac084722920b62efdfcdc30eb1f37c"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::defenseWithPlayer" ref="50ac084722920b62efdfcdc30eb1f37c" args="(NtesukiRecord *record, const NtesukiRecord *oracle_attack, const NtesukiRecord *oracle_defense, unsigned int proofLimit, unsigned int disproofLimit, int pass_left, const Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::defenseWithPlayer           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">1272</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00047">addWithSaturation()</a>, <a class="el" href="ntesukiTable_8h-source.html#l00173">osl::ntesuki::NtesukiTable::allocateWithMove()</a>, <a class="el" href="proofDisproof_8h-source.html#l00077">osl::checkmate::ProofDisproof::AttackBack()</a>, <a class="el" href="proofDisproof_8h-source.html#l00099">osl::checkmate::ProofDisproof::BigProofNumber</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00113">defense_node_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00115">defense_node_moves_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00114">defense_node_under_attack_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00069">delay_non_pass</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00124">disproof_by_inversion_count</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00541">osl::ntesuki::NtesukiRecord::do_oracle_attack</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00546">osl::ntesuki::NtesukiRecord::do_oracle_aunt</a>, <a class="el" href="ntesukiTable_8h-source.html#l00234">osl::ntesuki::NtesukiTable::findWithMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00303">osl::ntesuki::NtesukiRecord::generateMoves()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00946">osl::ntesuki::NtesukiRecord::getValueOr()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00059">osl::ntesuki::NtesukiMove::INVALID()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00070">osl::ntesuki::NtesukiMove::isCheck()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00071">osl::ntesuki::NtesukiMove::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00893">osl::ntesuki::NtesukiRecord::isLoopWithPath()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00211">osl::ntesuki::NtesukiMove::isPass()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00121">isshogi_attack_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00121">isshogi_attack_success_count</a>, <a class="el" href="proofDisproof_8h-source.html#l00087">osl::checkmate::ProofDisproof::isUnknown()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00226">osl::ntesuki::NtesukiRecord::isVisited()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00086">iwscheme</a>, <a class="el" href="proofDisproof_8h-source.html#l00076">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00055">moves_played</a>, <a class="el" href="proofDisproof_8h-source.html#l00072">osl::checkmate::ProofDisproof::NoEscape()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00059">osl::ntesuki::NtesukiRecord::pass_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00116">pass_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00116">pass_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00070">ptt_invalid_defense</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00079">ptt_siblings_success</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00081">ptt_uncle</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00150">osl::ntesuki::NtesukiMove::setBySimulation()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00061">osl::ntesuki::NtesukiMove::setCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00045">osl::ntesuki::NtesukiMove::setCheckmateSuccess()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00910">osl::ntesuki::NtesukiRecord::setLoopWithPath()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01041">osl::ntesuki::NtesukiRecord::setNtesuki()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00118">sibling_defense_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00118">sibling_defense_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00036">simulator</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00129">TableLimitReached</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1b779f13d1778bd2d6c91c617f3a6d97"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::selectMoveDefense" ref="1b779f13d1778bd2d6c91c617f3a6d97" args="(NtesukiRecord *record, unsigned int &amp;best_disproof, unsigned int &amp;sum_proof, unsigned int &amp;second_disproof, unsigned int &amp;best_proof, unsigned int &amp;step_cost, NtesukiMoveList &amp;moves, const int pass_left, const Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMove.html">osl::ntesuki::NtesukiMove</a> * osl::ntesuki::NtesukiSearcher::selectMoveDefense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_disproof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>sum_proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>second_disproof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>step_cost</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiMoveList.html">NtesukiMoveList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">1626</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00047">addWithSaturation()</a>, <a class="el" href="proofDisproof_8h-source.html#l00099">osl::checkmate::ProofDisproof::BigProofNumber</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00072">delay_interpose</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00050">osl::ntesuki::NtesukiRecord::delay_is</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00069">delay_non_pass</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00124">disproof_by_inversion_count</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00081">osl::ntesuki::NtesukiRecord::distance</a>, <a class="el" href="ntesukiTable_8h-source.html#l00234">osl::ntesuki::NtesukiTable::findWithMove()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00946">osl::ntesuki::NtesukiRecord::getValueOr()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiMove_8h-source.html#l00081">osl::ntesuki::NtesukiMove::h_d_disproof</a>, <a class="el" href="ntesukiMove_8h-source.html#l00081">osl::ntesuki::NtesukiMove::h_d_proof</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00059">osl::ntesuki::NtesukiMove::INVALID()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00540">osl::ntesuki::NtesukiRecord::is_split</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00070">osl::ntesuki::NtesukiMove::isCheck()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00071">osl::ntesuki::NtesukiMove::isCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00054">osl::ntesuki::NtesukiMove::isCheckmateSuccess()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00110">osl::ntesuki::NtesukiMove::isInterpose()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00123">osl::ntesuki::NtesukiMove::isLameLong()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00893">osl::ntesuki::NtesukiRecord::isLoopWithPath()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00211">osl::ntesuki::NtesukiMove::isPass()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00090">isscheme</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00226">osl::ntesuki::NtesukiRecord::isVisited()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00086">iwscheme</a>, <a class="el" href="proofDisproof_8h-source.html#l00076">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00060">osl::ntesuki::NtesukiRecord::max_for_split</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00048">osl::ntesuki::NtesukiRecord::no_is</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00051">osl::ntesuki::NtesukiRecord::normal_is</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00116">pass_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00116">pass_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00124">proof_without_inversion_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00070">ptt_invalid_defense</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00079">ptt_siblings_success</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00282">osl::ntesuki::NtesukiRecord::readCheckDefense()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00269">osl::ntesuki::NtesukiRecord::readInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00061">osl::ntesuki::NtesukiMove::setCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00045">osl::ntesuki::NtesukiMove::setCheckmateSuccess()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00910">osl::ntesuki::NtesukiRecord::setLoopWithPath()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01041">osl::ntesuki::NtesukiRecord::setNtesuki()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00274">osl::ntesuki::NtesukiRecord::setReadInterpose()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00884">osl::ntesuki::NtesukiRecord::setUseOld()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00118">sibling_defense_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00118">sibling_defense_success_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00049">osl::ntesuki::NtesukiRecord::tonshi_is</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>, と <a class="el" href="ntesukiRecord_8tcc-source.html#l00877">osl::ntesuki::NtesukiRecord::useOld()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bf83cfc8e7cfd77d91339e81f47c2510"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::simulateSiblingsSuccess" ref="bf83cfc8e7cfd77d91339e81f47c2510" args="(NtesukiRecord *record, NtesukiRecord *record_best, int pass_left, unsigned int &amp;success_count, unsigned int &amp;total_count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::simulateSiblingsSuccess           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_best</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>success_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>total_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+受け手番で，ある手が Success だとわかった場合， 他の手も同様に Success にならないか Simulaition で調べる. 
+<p>
+現在 $^n$ 探索中の場合には，原則 $^(n-1)$ move の場合には調べない.<p>
+e.g. 必至探索中には王手は調べない. 
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">2007</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiTable_8h-source.html#l00173">osl::ntesuki::NtesukiTable::allocateWithMove()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00283">osl::ntesuki::NtesukiMoveGenerator::generate()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00226">osl::ntesuki::NtesukiRecord::isVisited()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00030">mg</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00150">osl::ntesuki::NtesukiMove::setBySimulation()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00045">osl::ntesuki::NtesukiMove::setCheckmateSuccess()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00036">simulator</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00129">TableLimitReached</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="89fad09f8289f8167a256f58b24337b7"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::simulateSiblingsFail" ref="89fad09f8289f8167a256f58b24337b7" args="(NtesukiRecord *record, NtesukiRecord *record_best, int pass_left, unsigned int &amp;success_count, unsigned int &amp;total_count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::simulateSiblingsFail           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record_best</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>success_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>total_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+攻め手番で，ある手が Fail だとわかった場合， 他の手も同様に Fail にならないか Simulaition で調べる. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">300</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiTable_8h-source.html#l00173">osl::ntesuki::NtesukiTable::allocateWithMove()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00283">osl::ntesuki::NtesukiMoveGenerator::generate()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00219">osl::ntesuki::NtesukiMove::getMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00071">osl::ntesuki::NtesukiMove::isCheckmateFail()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00226">osl::ntesuki::NtesukiRecord::isVisited()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00030">mg</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00150">osl::ntesuki::NtesukiMove::setBySimulation()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00061">osl::ntesuki::NtesukiMove::setCheckmateFail()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00036">simulator</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00129">TableLimitReached</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="62c71ab0ace978a383651958845ff7b7"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::handleNonAttack" ref="62c71ab0ace978a383651958845ff7b7" args="(NtesukiRecord *record, int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::handleNonAttack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+攻めになっていない手を除く. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">1083</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiTable_8h-source.html#l00173">osl::ntesuki::NtesukiTable::allocateWithMove()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="ntesukiTable_8h-source.html#l00234">osl::ntesuki::NtesukiTable::findWithMove()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00283">osl::ntesuki::NtesukiMoveGenerator::generate()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00226">osl::ntesuki::NtesukiRecord::isVisited()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00030">mg</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00910">osl::ntesuki::NtesukiRecord::setLoopWithPath()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00036">simulator</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00129">TableLimitReached</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dbcb1707b505522e46a608d58ee6bb2a"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::handleTonshi" ref="dbcb1707b505522e46a608d58ee6bb2a" args="(NtesukiRecord *record, int pass_left, const Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::handleTonshi           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+頓死がないか調べる. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">1955</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8h-source.html#l00123">attack_back_count</a>, <a class="el" href="proofDisproof_8h-source.html#l00080">osl::checkmate::ProofDisproof::Bottom()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00081">osl::ntesuki::NtesukiRecord::distance</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00131">INITIAL_PROOF_LIMIT</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00059">osl::ntesuki::NtesukiMove::INVALID()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00039">node_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="openingStatistics_8cc-source.html#l00036">ratio</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00025">READ_ATTACK_BACK_LIMIT</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00042">read_node_limit</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="45cefa8b261efc9dc458a2fe1199bd75"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::handleInterpose" ref="45cefa8b261efc9dc458a2fe1199bd75" args="(NtesukiRecord *record, int pass_left)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::ntesuki::NtesukiSearcher::handleInterpose           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html">NtesukiRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pass_left</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+無駄合候補が本当に無駄合が調べる. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">2070</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiTable_8h-source.html#l00173">osl::ntesuki::NtesukiTable::allocateWithMove()</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00021">CATCH_DFPN</a>, <a class="el" href="ntesukiTable_8h-source.html#l00234">osl::ntesuki::NtesukiTable::findWithMove()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00283">osl::ntesuki::NtesukiMoveGenerator::generate()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l01025">osl::ntesuki::NtesukiRecord::getBestMove()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00930">osl::ntesuki::NtesukiRecord::getValueWithPath()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00207">osl::ntesuki::NtesukiMove::isInvalid()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00030">mg</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00051">path</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00039">RETURN_ON_STOP</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00036">simulator</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00129">TableLimitReached</a>, と <a class="el" href="ntesukiExceptions_8h-source.html#l00017">TRY_DFPN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="25c9eb26108dcda8ea16f8c2b0e8f1ba"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::search" ref="25c9eb26108dcda8ea16f8c2b0e8f1ba" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player A&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template int osl::ntesuki::NtesukiSearcher::search&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a> の <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">2141</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiTable_8h-source.html#l00160">osl::ntesuki::NtesukiTable::allocateRoot()</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00921">osl::ntesuki::NtesukiRecord::getValue()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00133">INITIAL_DISPROOF_LIMIT</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00131">INITIAL_PROOF_LIMIT</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00062">max_pass</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00039">node_count</a>, <a class="el" href="ntesukiExceptions_8h-source.html#l00009">ntesuki_assert</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00127">NtesukiNotFound</a>, <a class="el" href="ntesukiRecord_8h-source.html#l00059">osl::ntesuki::NtesukiRecord::pass_count</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00042">read_node_limit</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00128">ReadLimitReached</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00027">state</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00048">stop_flag</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>, <a class="el" href="ntesukiSearcher_8h-source.html#l00045">verbose</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a474185e40a8ed38d06d405b8991e3f9"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::searchSlow" ref="a474185e40a8ed38d06d405b8991e3f9" args="(Player attacker, int rnl=160000)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::ntesuki::NtesukiSearcher::searchSlow           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>rnl</em> = <code>160000</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00259">259</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="262c616da2fab9ff471fad6de85f9640"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::getTable" ref="262c616da2fab9ff471fad6de85f9640" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">NtesukiTable</a> &amp; osl::ntesuki::NtesukiSearcher::getTable           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8cc-source.html">ntesukiSearcher.cc</a> の <a class="el" href="ntesukiSearcher_8cc-source.html#l00185">185</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ntesukiSearcher_8h-source.html#l00033">table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a400d698df900b2e8b3d38cf8d7e0fc1"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::getNodeCount" ref="a400d698df900b2e8b3d38cf8d7e0fc1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::ntesuki::NtesukiSearcher::getNodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00269">269</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="310e8839787d1f5fa98013124c6dfcbc"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::exceedReadNodeLimit" ref="310e8839787d1f5fa98013124c6dfcbc" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::ntesuki::NtesukiSearcher::exceedReadNodeLimit           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00270">270</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="be4628cd1c51033bc4ab0d32375100f3"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::state" ref="be4628cd1c51033bc4ab0d32375100f3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#952e2f63db5236985d571ac53b44be2e">State</a>&amp; <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#be4628cd1c51033bc4ab0d32375100f3">osl::ntesuki::NtesukiSearcher::state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="75ad33ff34df1b276a39e645ae127256"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::mg" ref="75ad33ff34df1b276a39e645ae127256" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html">NtesukiMoveGenerator</a>* <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#75ad33ff34df1b276a39e645ae127256">osl::ntesuki::NtesukiSearcher::mg</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+手生成器. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00030">30</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9d65dcc8274d3faffcc537d749ca5859"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::table" ref="9d65dcc8274d3faffcc537d749ca5859" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiTable.html">NtesukiTable</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9d65dcc8274d3faffcc537d749ca5859">osl::ntesuki::NtesukiSearcher::table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+トランスポジションテーブル. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00033">33</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00367">CountChildLock::CountChildLock()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8cc-source.html#l00185">getTable()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00289">osl::ntesuki::NtesukiSearcher::CallSimulationDefenseDisproof&lt; Search, T &gt;::operator()()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00249">osl::ntesuki::NtesukiSearcher::CallSimulationDefense&lt; Search, T &gt;::operator()()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00167">osl::ntesuki::NtesukiSearcher::CallSimulationAttack&lt; Search, T &gt;::operator()()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00374">CountChildLock::~CountChildLock()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ef1d92ee37e07eefd80b4d77d8b84b77"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::simulator" ref="ef1d92ee37e07eefd80b4d77d8b84b77" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSimulationSearcher.html">NtesukiSimulationSearcher</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ef1d92ee37e07eefd80b4d77d8b84b77">osl::ntesuki::NtesukiSearcher::simulator</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+シミュレーション探索器. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00036">36</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00289">osl::ntesuki::NtesukiSearcher::CallSimulationDefenseDisproof&lt; Search, T &gt;::operator()()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00249">osl::ntesuki::NtesukiSearcher::CallSimulationDefense&lt; Search, T &gt;::operator()()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00167">osl::ntesuki::NtesukiSearcher::CallSimulationAttack&lt; Search, T &gt;::operator()()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="798ef99708223bb476fdeea4ff9f7fb3"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::node_count" ref="798ef99708223bb476fdeea4ff9f7fb3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#798ef99708223bb476fdeea4ff9f7fb3">osl::ntesuki::NtesukiSearcher::node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+現在までに何ノード読んだか. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00039">39</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">handleTonshi()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8474e68b1ecc7d61e9dd7fd780845e01"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::read_node_limit" ref="8474e68b1ecc7d61e9dd7fd780845e01" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#8474e68b1ecc7d61e9dd7fd780845e01">osl::ntesuki::NtesukiSearcher::read_node_limit</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+最大何ノードまで読むか. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">handleTonshi()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c21d46aa0e78484dc13f92d9c81cc61"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::verbose" ref="3c21d46aa0e78484dc13f92d9c81cc61" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#3c21d46aa0e78484dc13f92d9c81cc61">osl::ntesuki::NtesukiSearcher::verbose</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+経過をどこまで表示するか. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00045">45</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0ae215355ab3d3ac283726425e894aee"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::stop_flag" ref="0ae215355ab3d3ac283726425e894aee" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int* <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#0ae215355ab3d3ac283726425e894aee">osl::ntesuki::NtesukiSearcher::stop_flag</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+探索を途中で強制的に終了させるための flag. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00048">48</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ac25e585e7eb12f6f51ad982740b423b"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::path" ref="ac25e585e7eb12f6f51ad982740b423b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ac25e585e7eb12f6f51ad982740b423b">osl::ntesuki::NtesukiSearcher::path</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ルートから現在探索中のノードまでの path の hash値. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">handleTonshi()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="040b32c9d76bea0ef51bd345fbd53e73"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::moves_played" ref="040b32c9d76bea0ef51bd345fbd53e73" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#43d24b8293ae6ee0de1612cd13be70cf">moves_t</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#040b32c9d76bea0ef51bd345fbd53e73">osl::ntesuki::NtesukiSearcher::moves_played</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00055">55</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bc576be54f46073ed00b6b56053df91a"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::nodes_played" ref="bc576be54f46073ed00b6b56053df91a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#f515695c2e12cd98f28351c9aa515c68">nodes_t</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bc576be54f46073ed00b6b56053df91a">osl::ntesuki::NtesukiSearcher::nodes_played</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="078ba66e8804eebf1db486b3cdc22e73"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::max_pass" ref="078ba66e8804eebf1db486b3cdc22e73" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#078ba66e8804eebf1db486b3cdc22e73">osl::ntesuki::NtesukiSearcher::max_pass</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+λオーダ 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00062">62</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="548bd31b47a08e7a7a699b63d56fdda9"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::delay_non_pass" ref="548bd31b47a08e7a7a699b63d56fdda9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#548bd31b47a08e7a7a699b63d56fdda9">osl::ntesuki::NtesukiSearcher::delay_non_pass</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+探索のふるまいを制御する変数. 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1286203301c1a76f29e31e39419e5bf6"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ptt_invalid_defense" ref="1286203301c1a76f29e31e39419e5bf6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1286203301c1a76f29e31e39419e5bf6">osl::ntesuki::NtesukiSearcher::ptt_invalid_defense</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bec1297c2359f4203c99498c10f2ef6b"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::delay_interpose" ref="bec1297c2359f4203c99498c10f2ef6b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bec1297c2359f4203c99498c10f2ef6b">osl::ntesuki::NtesukiSearcher::delay_interpose</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="71b64a2419e4c78cf52fa1526f8ef5a1"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::delay_nopromote" ref="71b64a2419e4c78cf52fa1526f8ef5a1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#71b64a2419e4c78cf52fa1526f8ef5a1">osl::ntesuki::NtesukiSearcher::delay_nopromote</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="45977e03e9f77cc1c04962a423c03063"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::delay_non_attack" ref="45977e03e9f77cc1c04962a423c03063" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#45977e03e9f77cc1c04962a423c03063">osl::ntesuki::NtesukiSearcher::delay_non_attack</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="179b39f680401054727464c2a26ad4a1"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::read_attack_only" ref="179b39f680401054727464c2a26ad4a1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#179b39f680401054727464c2a26ad4a1">osl::ntesuki::NtesukiSearcher::read_attack_only</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00075">75</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6e100b079124546fbe5aef5e4072a201"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ptt_non_attack" ref="6e100b079124546fbe5aef5e4072a201" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#6e100b079124546fbe5aef5e4072a201">osl::ntesuki::NtesukiSearcher::ptt_non_attack</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00076">76</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="561b917f613992d389a1013b88f3145f"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ptt_siblings_fail" ref="561b917f613992d389a1013b88f3145f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#561b917f613992d389a1013b88f3145f">osl::ntesuki::NtesukiSearcher::ptt_siblings_fail</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00078">78</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="85f07bc1d8a8091736bfc871e1838d70"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ptt_siblings_success" ref="85f07bc1d8a8091736bfc871e1838d70" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#85f07bc1d8a8091736bfc871e1838d70">osl::ntesuki::NtesukiSearcher::ptt_siblings_success</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00079">79</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b6a7a30f5c709edf5e842923c260e7de"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ptt_uncle" ref="b6a7a30f5c709edf5e842923c260e7de" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b6a7a30f5c709edf5e842923c260e7de">osl::ntesuki::NtesukiSearcher::ptt_uncle</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00081">81</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00041">NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9f51116cb0b331f6c3fd52660395726e"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ptt_aunt" ref="9f51116cb0b331f6c3fd52660395726e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9f51116cb0b331f6c3fd52660395726e">osl::ntesuki::NtesukiSearcher::ptt_aunt</a> = false<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9480168f38880b97ab3b2dfaacd70c54"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::iwscheme" ref="9480168f38880b97ab3b2dfaacd70c54" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#eef1a7060eebe2f4e78c8fb9499b4764">NtesukiRecord::IWScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9480168f38880b97ab3b2dfaacd70c54">osl::ntesuki::NtesukiSearcher::iwscheme</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+Iterative widening の scheme 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00086">86</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d296b9d13d2a16a78571b2f976fc86ca"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::psscheme" ref="d296b9d13d2a16a78571b2f976fc86ca" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#8adcba9a376d48126f9e7b5a4aad113b">NtesukiRecord::PSScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#d296b9d13d2a16a78571b2f976fc86ca">osl::ntesuki::NtesukiSearcher::psscheme</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+Player selection の scheme 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="af2d70f611441c87948bf23237ec515f"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::isscheme" ref="af2d70f611441c87948bf23237ec515f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a> <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#af2d70f611441c87948bf23237ec515f">osl::ntesuki::NtesukiSearcher::isscheme</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+Inversion searching の scheme 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00090">90</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ce68f52809a918004b79fae009f910de"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::tsumero_cost" ref="ce68f52809a918004b79fae009f910de" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ce68f52809a918004b79fae009f910de">osl::ntesuki::NtesukiSearcher::tsumero_cost</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰めろな手に関する cost 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00093">93</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4894616c230c9a1d95f0cbfbe13ae48a"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::tsumero_estimate" ref="4894616c230c9a1d95f0cbfbe13ae48a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#4894616c230c9a1d95f0cbfbe13ae48a">osl::ntesuki::NtesukiSearcher::tsumero_estimate</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰めろな手に関する証明数の予測値 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00096">96</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">selectMoveAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0656a8b9cc9d2c3b14f1117fb3617cfc"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::gc_ratio" ref="0656a8b9cc9d2c3b14f1117fb3617cfc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#0656a8b9cc9d2c3b14f1117fb3617cfc">osl::ntesuki::NtesukiSearcher::gc_ratio</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+GC の際にテーブル をどこまで小さくするか 
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00099">99</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bfa1e3711742506c43d88da24e18f3f5"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::blockByAttackBack" ref="bfa1e3711742506c43d88da24e18f3f5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#bfa1e3711742506c43d88da24e18f3f5">osl::ntesuki::NtesukiSearcher::blockByAttackBack</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00105">105</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e30e7cb0258fa50d6fe68e0401723635"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::blockByPass" ref="e30e7cb0258fa50d6fe68e0401723635" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#e30e7cb0258fa50d6fe68e0401723635">osl::ntesuki::NtesukiSearcher::blockByPass</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00109">109</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7cef488f8d3631d2fe4230ca83646f5c"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::attack_node_count" ref="7cef488f8d3631d2fe4230ca83646f5c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#7cef488f8d3631d2fe4230ca83646f5c">osl::ntesuki::NtesukiSearcher::attack_node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00110">110</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c8944ffbc10480a79f8460b332057646"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::attack_node_under_attack_count" ref="c8944ffbc10480a79f8460b332057646" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#c8944ffbc10480a79f8460b332057646">osl::ntesuki::NtesukiSearcher::attack_node_under_attack_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b2ed3a4cc39a97c0a86a0eefc37f78b8"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::attack_node_moves_count" ref="b2ed3a4cc39a97c0a86a0eefc37f78b8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b2ed3a4cc39a97c0a86a0eefc37f78b8">osl::ntesuki::NtesukiSearcher::attack_node_moves_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00112">112</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5132cb34cc32fd70161a85f5ab0132e7"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::defense_node_count" ref="5132cb34cc32fd70161a85f5ab0132e7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#5132cb34cc32fd70161a85f5ab0132e7">osl::ntesuki::NtesukiSearcher::defense_node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f2d46caf96a38be0d5502d021b1f4ef"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::defense_node_under_attack_count" ref="6f2d46caf96a38be0d5502d021b1f4ef" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#6f2d46caf96a38be0d5502d021b1f4ef">osl::ntesuki::NtesukiSearcher::defense_node_under_attack_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="00b4f9d538cbc727091e452d0fc8dcfd"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::defense_node_moves_count" ref="00b4f9d538cbc727091e452d0fc8dcfd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#00b4f9d538cbc727091e452d0fc8dcfd">osl::ntesuki::NtesukiSearcher::defense_node_moves_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00115">115</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e7d4b372b11517526177561061d41399"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::pass_count" ref="e7d4b372b11517526177561061d41399" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#e7d4b372b11517526177561061d41399">osl::ntesuki::NtesukiSearcher::pass_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00116">116</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="850f32bf4d23cba8793c3d0af64c9e21"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::pass_success_count" ref="850f32bf4d23cba8793c3d0af64c9e21" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#850f32bf4d23cba8793c3d0af64c9e21">osl::ntesuki::NtesukiSearcher::pass_success_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00116">116</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1abc46ed646b8e72a45759e7450cd5f6"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::pass_attack_count" ref="1abc46ed646b8e72a45759e7450cd5f6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1abc46ed646b8e72a45759e7450cd5f6">osl::ntesuki::NtesukiSearcher::pass_attack_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00117">117</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7e581a2894ce9c19d0d449cb4524a516"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::pass_attack_success_count" ref="7e581a2894ce9c19d0d449cb4524a516" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#7e581a2894ce9c19d0d449cb4524a516">osl::ntesuki::NtesukiSearcher::pass_attack_success_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00117">117</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1ad7852c2e07cd07119a83a32e08a413"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::sibling_defense_count" ref="1ad7852c2e07cd07119a83a32e08a413" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1ad7852c2e07cd07119a83a32e08a413">osl::ntesuki::NtesukiSearcher::sibling_defense_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="42ecab802b119afbd70328a2a0bd58d7"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::sibling_defense_success_count" ref="42ecab802b119afbd70328a2a0bd58d7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#42ecab802b119afbd70328a2a0bd58d7">osl::ntesuki::NtesukiSearcher::sibling_defense_success_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f5f572c55c81eb82983929dcca83022"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::sibling_attack_count" ref="6f5f572c55c81eb82983929dcca83022" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#6f5f572c55c81eb82983929dcca83022">osl::ntesuki::NtesukiSearcher::sibling_attack_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8dfabbb9d53e3bc6218d5982910f7c4e"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::sibling_attack_success_count" ref="8dfabbb9d53e3bc6218d5982910f7c4e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#8dfabbb9d53e3bc6218d5982910f7c4e">osl::ntesuki::NtesukiSearcher::sibling_attack_success_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ccfd21d070127b77a7b779a1fb416b27"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::isshogi_defense_count" ref="ccfd21d070127b77a7b779a1fb416b27" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#ccfd21d070127b77a7b779a1fb416b27">osl::ntesuki::NtesukiSearcher::isshogi_defense_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00120">120</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="728f937eb01ec0e4931ed2f95c5a0952"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::isshogi_defense_success_count" ref="728f937eb01ec0e4931ed2f95c5a0952" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#728f937eb01ec0e4931ed2f95c5a0952">osl::ntesuki::NtesukiSearcher::isshogi_defense_success_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00120">120</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1c84a001045a7e8238fe5d9660b9b2d0"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::isshogi_attack_count" ref="1c84a001045a7e8238fe5d9660b9b2d0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#1c84a001045a7e8238fe5d9660b9b2d0">osl::ntesuki::NtesukiSearcher::isshogi_attack_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00121">121</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="908466d50fca311d4fbd8ed0f60f275e"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::isshogi_attack_success_count" ref="908466d50fca311d4fbd8ed0f60f275e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#908466d50fca311d4fbd8ed0f60f275e">osl::ntesuki::NtesukiSearcher::isshogi_attack_success_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00121">121</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9d89c7114cefa68d4c0e9abc1f63748f"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::immediate_win" ref="9d89c7114cefa68d4c0e9abc1f63748f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#9d89c7114cefa68d4c0e9abc1f63748f">osl::ntesuki::NtesukiSearcher::immediate_win</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00122">122</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">attack()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b70c6f62983803b036aae13dcf35a28a"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::immediate_lose" ref="b70c6f62983803b036aae13dcf35a28a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#b70c6f62983803b036aae13dcf35a28a">osl::ntesuki::NtesukiSearcher::immediate_lose</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00122">122</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">defense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f78918605aa6f3e7c50549b68a16adb3"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::attack_back_count" ref="f78918605aa6f3e7c50549b68a16adb3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#f78918605aa6f3e7c50549b68a16adb3">osl::ntesuki::NtesukiSearcher::attack_back_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00123">123</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">handleTonshi()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="03903b71b395cb00c584247db47d72b5"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::proof_without_inversion_count" ref="03903b71b395cb00c584247db47d72b5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#03903b71b395cb00c584247db47d72b5">osl::ntesuki::NtesukiSearcher::proof_without_inversion_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2b3a272f5c082282a553aec2205520d3"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::proof_AND_count" ref="2b3a272f5c082282a553aec2205520d3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#2b3a272f5c082282a553aec2205520d3">osl::ntesuki::NtesukiSearcher::proof_AND_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="87187073ce4293990782b24f0e35338b"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::disproof_by_inversion_count" ref="87187073ce4293990782b24f0e35338b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#87187073ce4293990782b24f0e35338b">osl::ntesuki::NtesukiSearcher::disproof_by_inversion_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">selectMoveDefense()</a>, と <a class="el" href="ntesukiSearcher_8cc-source.html#l00137">~NtesukiSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5bd4df52e287f27675edb62e5f4a3c3c"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::NtesukiNotFound" ref="5bd4df52e287f27675edb62e5f4a3c3c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#5bd4df52e287f27675edb62e5f4a3c3c">osl::ntesuki::NtesukiSearcher::NtesukiNotFound</a> = -1<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00127">127</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="efa607901174f8c786eba14c4dfb815e"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::ReadLimitReached" ref="efa607901174f8c786eba14c4dfb815e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#efa607901174f8c786eba14c4dfb815e">osl::ntesuki::NtesukiSearcher::ReadLimitReached</a> = -2<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="de78a5eae92b28c6dae572896ab0a0df"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::TableLimitReached" ref="de78a5eae92b28c6dae572896ab0a0df" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#de78a5eae92b28c6dae572896ab0a0df">osl::ntesuki::NtesukiSearcher::TableLimitReached</a> = -3<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00129">129</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">attackWithOrder()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">simulateSiblingsFail()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">simulateSiblingsSuccess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4fa8729ed3986f21c271bf092d5605b0"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::INITIAL_PROOF_LIMIT" ref="4fa8729ed3986f21c271bf092d5605b0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#4fa8729ed3986f21c271bf092d5605b0">osl::ntesuki::NtesukiSearcher::INITIAL_PROOF_LIMIT</a><code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>初期値:</b><div class="fragment"><pre class="fragment">
+      <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の証明数の上限">ProofDisproof::PROOF_LIMIT</a> / 4
+</pre></div>
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00131">131</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">handleTonshi()</a>, と <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d70d9a8ed496c020eebcd673c835b71f"></a><!-- doxytag: member="osl::ntesuki::NtesukiSearcher::INITIAL_DISPROOF_LIMIT" ref="d70d9a8ed496c020eebcd673c835b71f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="classosl_1_1ntesuki_1_1NtesukiSearcher.html#d70d9a8ed496c020eebcd673c835b71f">osl::ntesuki::NtesukiSearcher::INITIAL_DISPROOF_LIMIT</a><code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>初期値:</b><div class="fragment"><pre class="fragment">
+      <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の反証数の上限">ProofDisproof::DISPROOF_LIMIT</a> / 4
+</pre></div>
+<p> <a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a> の <a class="el" href="ntesukiSearcher_8h-source.html#l00133">133</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">search()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="ntesukiSearcher_8h-source.html">ntesukiSearcher.h</a><li><a class="el" href="ntesukiSearcher_8tcc-source.html">ntesukiSearcher.tcc</a><li><a class="el" href="ntesukiSearcher_8cc-source.html">ntesukiSearcher.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

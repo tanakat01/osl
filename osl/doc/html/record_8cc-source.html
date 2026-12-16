@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>record.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>record.cc</h1><a href="record_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="record_8h.html">osl/record/record.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="csaIOError_8h.html">osl/record/csaIOError.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="doUndoMoveLock_8h.html">osl/apply_move/doUndoMoveLock.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;stack&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <a class="code" href="classosl_1_1record_1_1MoveRecord.html#73ff2db79b3a00f16c1594144ee2b6eb">osl::record::</a>
+<a name="l00009"></a><a class="code" href="classosl_1_1record_1_1MoveRecord.html#73ff2db79b3a00f16c1594144ee2b6eb">00009</a> <a class="code" href="classosl_1_1record_1_1MoveRecord.html#73ff2db79b3a00f16c1594144ee2b6eb">MoveRecord::MoveRecord</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; mv, <span class="keywordtype">int</span> ni)
+<a name="l00010"></a>00010   : move(mv), nodeIndex(ni), time(0)
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012 }
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">namespace </span>osl
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016 <span class="keyword">namespace </span>record
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018 
+<a name="l00019"></a><a class="code" href="classosl_1_1record_1_1IRecordStream.html#afeadf9732b826fd917ac072b3e976c1">00019</a>   <a class="code" href="classosl_1_1record_1_1IRecordStream.html#afeadf9732b826fd917ac072b3e976c1">IRecordStream::~IRecordStream</a>(){}
+<a name="l00020"></a>00020   
+<a name="l00021"></a><a class="code" href="classosl_1_1record_1_1ORecordStream.html#f8a0b42115849c52d305bb84bb3eca37">00021</a>   <a class="code" href="classosl_1_1record_1_1ORecordStream.html#f8a0b42115849c52d305bb84bb3eca37">ORecordStream::~ORecordStream</a>(){}
+<a name="l00022"></a>00022   
+<a name="l00023"></a><a class="code" href="classosl_1_1record_1_1MoveRecord.html#e20cee8f5e8fe44b4ba9869f5bc27ac4">00023</a>   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1record_1_1MoveRecord.html#e20cee8f5e8fe44b4ba9869f5bc27ac4">MoveRecord::getMove</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html#5b4135906fd82f1a3fb9e0eb1c8db520">move</a>; }
+<a name="l00024"></a>00024   
+<a name="l00025"></a><a class="code" href="classosl_1_1record_1_1MoveRecord.html#985ea6a2137903deba4c5bb6739b780e">00025</a>   <span class="keywordtype">int</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html#985ea6a2137903deba4c5bb6739b780e">MoveRecord::getNodeIndex</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html#489683fafbf3d32287b83a7a8b9fdddf">nodeIndex</a>; }
+<a name="l00026"></a>00026   
+<a name="l00027"></a><a class="code" href="classosl_1_1record_1_1MoveRecord.html#7146c51be0e9afbb435e49175749b4d9">00027</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html#7146c51be0e9afbb435e49175749b4d9">MoveRecord::setTime</a>(<span class="keywordtype">int</span> t){
+<a name="l00028"></a>00028     <a class="code" href="classosl_1_1record_1_1MoveRecord.html#ee4bca7970b273a457fef5a9147e78d7">time</a>=t;
+<a name="l00029"></a>00029   }
+<a name="l00030"></a>00030   
+<a name="l00031"></a><a class="code" href="classosl_1_1record_1_1NodeRecord.html#e6828ed0750d290efe20240453b26ed4">00031</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1NodeRecord.html#e6828ed0750d290efe20240453b26ed4">NodeRecord::addMoveRecord</a>(<span class="keywordtype">int</span> moveIndex){
+<a name="l00032"></a>00032     <a class="code" href="classosl_1_1record_1_1NodeRecord.html#42e67601f11d8cf3eaae6a08c9cf3b90">moves</a>.push_back(moveIndex);
+<a name="l00033"></a>00033   }
+<a name="l00034"></a>00034   
+<a name="l00035"></a>00035   
+<a name="l00036"></a><a class="code" href="classosl_1_1record_1_1Record.html#1f6c060bc84f9596da6650023456234c">00036</a>   <a class="code" href="classosl_1_1record_1_1Record.html#1f6c060bc84f9596da6650023456234c">Record::Record</a>(){ <a class="code" href="classosl_1_1record_1_1Record.html#09aa64673800be093f330c4d0a85a716">init</a>(); }
+<a name="l00037"></a>00037   
+<a name="l00038"></a><a class="code" href="classosl_1_1record_1_1Record.html#09aa64673800be093f330c4d0a85a716">00038</a>   <span class="keywordtype">void</span> <a class="code" href="namespaceosl.html">Record::init</a>(){
+<a name="l00039"></a>00039     <a class="code" href="classosl_1_1record_1_1Record.html#1f1755f643de1ad4321b15e383341854">version</a>=<span class="stringliteral">""</span>;
+<a name="l00040"></a>00040     <a class="code" href="classosl_1_1record_1_1Record.html#9d27f035fd30110455cfd03c1ccbdd15">playerNames</a>[0]=<a class="code" href="classosl_1_1record_1_1Record.html#9d27f035fd30110455cfd03c1ccbdd15">playerNames</a>[1]=<span class="stringliteral">""</span>;
+<a name="l00041"></a>00041     <a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.clear();
+<a name="l00042"></a>00042     <a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.push_back(<a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>());
+<a name="l00043"></a>00043     <a class="code" href="classosl_1_1record_1_1Record.html#5e66a19f3134f6710996fd05a9abf247">initialState</a>.init(<a class="code" href="namespaceosl.html">HIRATE</a>);
+<a name="l00044"></a>00044   }
+<a name="l00045"></a>00045 
+<a name="l00046"></a><a class="code" href="classosl_1_1record_1_1Record.html#e77b248c80a588b19a76d3ffb3c5ce08">00046</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#e77b248c80a588b19a76d3ffb3c5ce08">Record::load</a>(<a class="code" href="classosl_1_1record_1_1IRecordStream.html">IRecordStream</a>&amp; irs){
+<a name="l00047"></a>00047     irs.<a class="code" href="classosl_1_1record_1_1IRecordStream.html#b409e147d565bb66f594a2746e66d19c">load</a>(<span class="keyword">this</span>);
+<a name="l00048"></a>00048   }
+<a name="l00049"></a><a class="code" href="classosl_1_1record_1_1Record.html#db4233937f3aebbbe50a98e5f6ec557a">00049</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#db4233937f3aebbbe50a98e5f6ec557a">Record::save</a>(<a class="code" href="classosl_1_1record_1_1ORecordStream.html">ORecordStream</a>&amp; <span class="comment">/*irs*/</span>){
+<a name="l00050"></a>00050     <span class="comment">// irs.save(this);</span>
+<a name="l00051"></a>00051   }
+<a name="l00052"></a>00052   
+<a name="l00053"></a><a class="code" href="classosl_1_1record_1_1Record.html#1e2909f8fbc2e34099dbe5e179561492">00053</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#1e2909f8fbc2e34099dbe5e179561492">Record::setVersion</a>(<span class="keyword">const</span> std::string&amp; str){
+<a name="l00054"></a>00054     <a class="code" href="classosl_1_1record_1_1Record.html#1f1755f643de1ad4321b15e383341854">version</a>=str;
+<a name="l00055"></a>00055   }
+<a name="l00056"></a><a class="code" href="classosl_1_1record_1_1Record.html#b4401b86d43b83b7f4d9d7b6cee86e7d">00056</a>   <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Record.html#b4401b86d43b83b7f4d9d7b6cee86e7d">Record::getVersion</a>()<span class="keyword"> const</span>{
+<a name="l00057"></a>00057     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Record.html#1f1755f643de1ad4321b15e383341854">version</a>;
+<a name="l00058"></a>00058   }
+<a name="l00059"></a><a class="code" href="classosl_1_1record_1_1Record.html#cbe6982ef0e5cac724335f66c476b118">00059</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#cbe6982ef0e5cac724335f66c476b118">Record::setPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player,<span class="keyword">const</span> std::string&amp; str){
+<a name="l00060"></a>00060     <a class="code" href="classosl_1_1record_1_1Record.html#9d27f035fd30110455cfd03c1ccbdd15">playerNames</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(player)]=str;
+<a name="l00061"></a>00061   }
+<a name="l00062"></a><a class="code" href="classosl_1_1record_1_1Record.html#b98825aa35813a9585f6ecbe0a581d3c">00062</a>   <span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1record_1_1Record.html#b98825aa35813a9585f6ecbe0a581d3c">Record::getPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player)<span class="keyword"> const</span>{
+<a name="l00063"></a>00063     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Record.html#9d27f035fd30110455cfd03c1ccbdd15">playerNames</a>[<a class="code" href="namespaceosl.html">playerToIndex</a>(player)];
+<a name="l00064"></a>00064   }
+<a name="l00065"></a><a class="code" href="classosl_1_1record_1_1Record.html#6c83c2e7ef4ef30d4c711c2747f5bec8">00065</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#6c83c2e7ef4ef30d4c711c2747f5bec8">Record::setInitialState</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>){
+<a name="l00066"></a>00066     <a class="code" href="classosl_1_1record_1_1Record.html#5e66a19f3134f6710996fd05a9abf247">initialState</a>=state;
+<a name="l00067"></a>00067   }
+<a name="l00068"></a><a class="code" href="classosl_1_1record_1_1Record.html#aeeee558dd18071b6b00e9754905a6d7">00068</a>   SimpleState <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1record_1_1Record.html#aeeee558dd18071b6b00e9754905a6d7">Record::getInitialState</a>()<span class="keyword"> const </span>{
+<a name="l00069"></a>00069     <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1record_1_1Record.html#5e66a19f3134f6710996fd05a9abf247">initialState</a>.isConsistent(<span class="keyword">true</span>))
+<a name="l00070"></a>00070     {
+<a name="l00071"></a>00071       <span class="keyword">const</span> <span class="keywordtype">char</span> *msg = <span class="stringliteral">"Record: bad initial state"</span>;
+<a name="l00072"></a>00072       std::cerr &lt;&lt; msg &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00073"></a>00073       <span class="keywordflow">throw</span> CsaIOError(msg);
+<a name="l00074"></a>00074     }
+<a name="l00075"></a>00075     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Record.html#5e66a19f3134f6710996fd05a9abf247">initialState</a>;
+<a name="l00076"></a>00076   }
+<a name="l00077"></a><a class="code" href="classosl_1_1record_1_1Record.html#1953e6ca80afeadd56bd94d745ccd76b">00077</a>   <span class="keywordtype">int</span> <a class="code" href="classosl_1_1record_1_1Record.html#1953e6ca80afeadd56bd94d745ccd76b">Record::addNodeRecord</a>(){
+<a name="l00078"></a>00078     <a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.push_back(<a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>());
+<a name="l00079"></a>00079     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.size()-1;
+<a name="l00080"></a>00080   }
+<a name="l00081"></a><a class="code" href="classosl_1_1record_1_1Record.html#0f33b076d08508f8b5b02d7e6c8447a4">00081</a>   <span class="keywordtype">int</span> <a class="code" href="classosl_1_1record_1_1Record.html#0f33b076d08508f8b5b02d7e6c8447a4">Record::addMoveRecord</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a>&amp; moveRecord){
+<a name="l00082"></a>00082     <a class="code" href="classosl_1_1record_1_1Record.html#6b2e347082d9fc9aca8b054d17ea46a2">mrs</a>.push_back(moveRecord);
+<a name="l00083"></a>00083     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Record.html#6b2e347082d9fc9aca8b054d17ea46a2">mrs</a>.size()-1;
+<a name="l00084"></a>00084   }
+<a name="l00085"></a><a class="code" href="classosl_1_1record_1_1Record.html#8941a10d83ae3f7710e31d346602ea56">00085</a>   <a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>* <a class="code" href="classosl_1_1record_1_1Record.html#8941a10d83ae3f7710e31d346602ea56">Record::nodeOf</a>(<span class="keywordtype">int</span> index){
+<a name="l00086"></a>00086     <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.at(index);
+<a name="l00087"></a>00087   }
+<a name="l00088"></a><a class="code" href="classosl_1_1record_1_1Record.html#345a846dfb71d004c23b1210dfd4d401">00088</a>   <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>* <a class="code" href="classosl_1_1record_1_1Record.html#8941a10d83ae3f7710e31d346602ea56">Record::nodeOf</a>(<span class="keywordtype">int</span> index)<span class="keyword"> const</span>{
+<a name="l00089"></a>00089     <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.at(index);
+<a name="l00090"></a>00090   }
+<a name="l00091"></a><a class="code" href="classosl_1_1record_1_1Record.html#4abf9119dd27b6b3e257175c4852637d">00091</a>   <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a>* <a class="code" href="classosl_1_1record_1_1Record.html#4abf9119dd27b6b3e257175c4852637d">Record::moveOf</a>(<span class="keywordtype">int</span> index){
+<a name="l00092"></a>00092     <span class="keywordflow">if</span> (static_cast&lt;size_t&gt;(index) &gt;= <a class="code" href="classosl_1_1record_1_1Record.html#6b2e347082d9fc9aca8b054d17ea46a2">mrs</a>.size())
+<a name="l00093"></a>00093       <span class="keywordflow">return</span> NULL;
+<a name="l00094"></a>00094     <span class="keywordflow">else</span>
+<a name="l00095"></a>00095       <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1record_1_1Record.html#6b2e347082d9fc9aca8b054d17ea46a2">mrs</a>.at(index);
+<a name="l00096"></a>00096   }
+<a name="l00097"></a><a class="code" href="classosl_1_1record_1_1Record.html#e1c5e5614064a89d786761a1f2ea8d08">00097</a>   <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a>* <a class="code" href="classosl_1_1record_1_1Record.html#4abf9119dd27b6b3e257175c4852637d">Record::moveOf</a>(<span class="keywordtype">int</span> index)<span class="keyword"> const </span>{
+<a name="l00098"></a>00098     <span class="keywordflow">if</span> (static_cast&lt;size_t&gt;(index) &gt;= <a class="code" href="classosl_1_1record_1_1Record.html#6b2e347082d9fc9aca8b054d17ea46a2">mrs</a>.size())
+<a name="l00099"></a>00099       <span class="keywordflow">return</span> NULL;
+<a name="l00100"></a>00100     <span class="keywordflow">else</span>
+<a name="l00101"></a>00101       <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1record_1_1Record.html#6b2e347082d9fc9aca8b054d17ea46a2">mrs</a>.at(index);
+<a name="l00102"></a>00102   }
+<a name="l00103"></a><a class="code" href="classosl_1_1record_1_1Record.html#6556b82aa8d18bc83b119f6296ef9b2b">00103</a>   <a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>&amp; <a class="code" href="classosl_1_1record_1_1Record.html#6556b82aa8d18bc83b119f6296ef9b2b">Record::operator[]</a>(<span class="keywordtype">int</span> index){
+<a name="l00104"></a>00104     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1record_1_1Record.html#e49f49c509bd8d3e6069eb3e873f5dda">nrs</a>.at(index);
+<a name="l00105"></a>00105   }
+<a name="l00106"></a>00106   
+<a name="l00107"></a><a class="code" href="classosl_1_1record_1_1RecordVisitor.html#5538817fd840bd05e9c321e1a85e5ca5">00107</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#5538817fd840bd05e9c321e1a85e5ca5">RecordVisitor::addMoveAndAdvance</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move){
+<a name="l00108"></a>00108     assert(<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>-&gt;isValidMove(move));
+<a name="l00109"></a>00109 
+<a name="l00110"></a>00110     <span class="keywordtype">int</span> newNode=<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#c3a5d8ef822accc0aa00e94dc8f99e11">rec</a>-&gt;<a class="code" href="classosl_1_1record_1_1Record.html#1953e6ca80afeadd56bd94d745ccd76b">addNodeRecord</a>();
+<a name="l00111"></a>00111     <span class="keywordtype">int</span> newMove=<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#c3a5d8ef822accc0aa00e94dc8f99e11">rec</a>-&gt;<a class="code" href="classosl_1_1record_1_1Record.html#0f33b076d08508f8b5b02d7e6c8447a4">addMoveRecord</a>(<a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a>(move,newNode));
+<a name="l00112"></a>00112     (*rec)[<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#3cde623f034e7108702dd7c9d578ddcf">nodeIndex</a>].addMoveRecord(newMove);
+<a name="l00113"></a>00113     <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#3cde623f034e7108702dd7c9d578ddcf">nodeIndex</a>=newNode;
+<a name="l00114"></a>00114     <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#02ec839286c2e0e64d7ae1c4c18c3670">lastMoveIndex</a>=newMove;
+<a name="l00115"></a>00115 
+<a name="l00116"></a>00116     assert(<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>-&gt;isConsistent() || ((std::cerr &lt;&lt; move &lt;&lt;<span class="stringliteral">"\n"</span>&lt;&lt; *<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>),0));
+<a name="l00117"></a>00117     ApplyMoveOfTurn::doMove(*<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>, move);
+<a name="l00118"></a>00118     assert(<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>-&gt;isConsistent() || ((std::cerr &lt;&lt; move &lt;&lt;<span class="stringliteral">"\n"</span>&lt;&lt; *<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>),0));
+<a name="l00119"></a>00119     <span class="keywordflow">for</span>(boost::ptr_vector&lt;record::RecordVisitorObserver&gt;::iterator each = <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#cb86209273078778c796b8ad1a6ff3dc">observers</a>.begin(); each != <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#cb86209273078778c796b8ad1a6ff3dc">observers</a>.end(); ++each){ 
+<a name="l00120"></a>00120       each-&gt;update(<span class="keyword">this</span>); 
+<a name="l00121"></a>00121     }
+<a name="l00122"></a>00122   }
+<a name="l00123"></a>00123   
+<a name="l00124"></a>00124   
+<a name="l00125"></a><a class="code" href="namespaceosl_1_1record.html">00125</a>   std::ostream&amp; <a class="code" href="namespaceosl_1_1record.html#af8fb5d817a4db166bf410cb24eac1e01">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a> &amp; mr){
+<a name="l00126"></a>00126     <span class="keywordflow">return</span> os &lt;&lt; <span class="stringliteral">"MoveRecord("</span> &lt;&lt; <span class="comment">// mr.getMove() &lt;&lt; ',' &lt;&lt;</span>
+<a name="l00127"></a>00127       mr.<a class="code" href="classosl_1_1record_1_1MoveRecord.html#985ea6a2137903deba4c5bb6739b780e">getNodeIndex</a>()  &lt;&lt; <span class="charliteral">')'</span>;
+<a name="l00128"></a>00128   }
+<a name="l00129"></a>00129   
+<a name="l00130"></a><a class="code" href="namespaceosl_1_1record.html">00130</a>   std::ostream&amp; <a class="code" href="namespaceosl_1_1record.html#af8fb5d817a4db166bf410cb24eac1e01">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<a class="code" href="classosl_1_1record_1_1Record.html">Record</a> &amp; r){
+<a name="l00131"></a>00131     os &lt;&lt; <span class="stringliteral">"Record("</span>;
+<a name="l00132"></a>00132     os &lt;&lt; <span class="stringliteral">"version="</span> &lt;&lt; r.<a class="code" href="classosl_1_1record_1_1Record.html#b4401b86d43b83b7f4d9d7b6cee86e7d">getVersion</a>()
+<a name="l00133"></a>00133        &lt;&lt; <span class="stringliteral">",BLACK="</span> &lt;&lt; r.<a class="code" href="classosl_1_1record_1_1Record.html#b98825aa35813a9585f6ecbe0a581d3c">getPlayer</a>(<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00134"></a>00134        &lt;&lt; <span class="stringliteral">",WHITE="</span> &lt;&lt; r.<a class="code" href="classosl_1_1record_1_1Record.html#b98825aa35813a9585f6ecbe0a581d3c">getPlayer</a>(<a class="code" href="namespaceosl.html">WHITE</a>);
+<a name="l00135"></a>00135     os &lt;&lt; <span class="stringliteral">",initial="</span> &lt;&lt; std:: endl &lt;&lt; r.<a class="code" href="classosl_1_1record_1_1Record.html#aeeee558dd18071b6b00e9754905a6d7">getInitialState</a>() &lt;&lt; std::endl;
+<a name="l00136"></a>00136     SimpleState <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#4837ece11c874db9193e02554c107570">state</a>=r.<a class="code" href="classosl_1_1record_1_1Record.html#aeeee558dd18071b6b00e9754905a6d7">getInitialState</a>();
+<a name="l00137"></a>00137     <a class="code" href="classosl_1_1record_1_1RecordVisitor.html">RecordVisitor</a> visitor;
+<a name="l00138"></a>00138     std::stack&lt;DoUndoMoveLock*&gt; moveStack;
+<a name="l00139"></a>00139     visitor.<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#88f42fbb548a0f9b1b19bd8613b38e75">setState</a>(&amp;state);
+<a name="l00140"></a>00140     visitor.<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#de1dd652cffa43b74650fe7b1f1800bf">setRecord</a>(&amp;r);
+<a name="l00141"></a>00141     <a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>* node=visitor.<a class="code" href="classosl_1_1record_1_1RecordVisitor.html#353331613e24fea300e7fa6ed134b43b">getNode</a>();
+<a name="l00142"></a>00142     <span class="keywordflow">while</span>(node-&gt;<a class="code" href="classosl_1_1record_1_1NodeRecord.html#eae09fffbbd614f9b6999ad7d11790a7">size</a>()&gt;0){
+<a name="l00143"></a>00143       <span class="keywordtype">int</span> moveIndex=node-&gt;<a class="code" href="classosl_1_1record_1_1NodeRecord.html#4a220bb350e71a4478597d22badcc430">at</a>(0);
+<a name="l00144"></a>00144       <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a>* mr=r.<a class="code" href="classosl_1_1record_1_1Record.html#4abf9119dd27b6b3e257175c4852637d">moveOf</a>(moveIndex);
+<a name="l00145"></a>00145       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move=mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#e20cee8f5e8fe44b4ba9869f5bc27ac4">getMove</a>();
+<a name="l00146"></a>00146       os &lt;&lt; move &lt;&lt; <span class="stringliteral">","</span> &lt;&lt; mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#23368520e2de4f0f5a474e61c4749afd">getTime</a>() &lt;&lt; <span class="stringliteral">","</span> &lt;&lt; mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#061040b564c619302a3ddfa2ed98d961">getComment</a>() &lt;&lt; std::endl;
+<a name="l00147"></a>00147       node=r.<a class="code" href="classosl_1_1record_1_1Record.html#8941a10d83ae3f7710e31d346602ea56">nodeOf</a>(mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#985ea6a2137903deba4c5bb6739b780e">getNodeIndex</a>());
+<a name="l00148"></a>00148       moveStack.push(<span class="keyword">new</span> DoUndoMoveLock(state, move)); <span class="comment">// doMove</span>
+<a name="l00149"></a>00149       assert(state.isConsistent());
+<a name="l00150"></a>00150     }
+<a name="l00151"></a>00151     os &lt;&lt; state;
+<a name="l00152"></a>00152     <span class="keywordflow">while</span>(!moveStack.empty())
+<a name="l00153"></a>00153     {
+<a name="l00154"></a>00154       DoUndoMoveLock *lock = moveStack.top();
+<a name="l00155"></a>00155       moveStack.pop();
+<a name="l00156"></a>00156       <span class="keyword">delete</span> lock; <span class="comment">// state.undoMove(move);</span>
+<a name="l00157"></a>00157       assert(state.isConsistent());
+<a name="l00158"></a>00158     }
+<a name="l00159"></a>00159     os &lt;&lt; state;
+<a name="l00160"></a>00160     <span class="keywordflow">return</span> os &lt;&lt; <span class="charliteral">')'</span>;
+<a name="l00161"></a>00161   }
+<a name="l00162"></a>00162   
+<a name="l00163"></a>00163   
+<a name="l00164"></a><a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">00164</a>   <span class="keyword">const</span> vector&lt;Move&gt; <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">Record::getMoves</a>()<span class="keyword"> const </span>{
+<a name="l00165"></a>00165     vector&lt;Move&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00166"></a>00166     vector&lt;int&gt; dummy_time;
+<a name="l00167"></a>00167     <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">getMoves</a>(moves, dummy_time);
+<a name="l00168"></a>00168     <span class="keywordflow">return</span> moves;
+<a name="l00169"></a>00169   }
+<a name="l00170"></a>00170 
+<a name="l00171"></a><a class="code" href="namespaceosl_1_1record.html">00171</a>   <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1record.html">readInt</a>(std::istream&amp; is)
+<a name="l00172"></a>00172   {
+<a name="l00173"></a>00173     <span class="keywordtype">int</span> ret=0;
+<a name="l00174"></a>00174     CArray&lt;char,4&gt; cs;
+<a name="l00175"></a>00175     is.read(&amp;cs[0],4);
+<a name="l00176"></a>00176     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0;i&lt;4;i++) {
+<a name="l00177"></a>00177       ret = (ret&lt;&lt;8)|(cs[i]&amp;255);
+<a name="l00178"></a>00178     }
+<a name="l00179"></a>00179     <span class="keywordflow">return</span> ret;
+<a name="l00180"></a>00180   }
+<a name="l00181"></a>00181   
+<a name="l00182"></a>00182   <span class="keywordtype">void</span>
+<a name="l00183"></a><a class="code" href="namespaceosl_1_1record.html">00183</a>   <a class="code" href="namespaceosl_1_1record.html">writeInt</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keywordtype">int</span> n)
+<a name="l00184"></a>00184   {
+<a name="l00185"></a>00185     CArray&lt;char,4&gt; buf;
+<a name="l00186"></a>00186     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 4; i++)
+<a name="l00187"></a>00187       {
+<a name="l00188"></a>00188         buf[i] = (n &gt;&gt; (8 * (4 - i - 1))) &amp; 255;
+<a name="l00189"></a>00189       }
+<a name="l00190"></a>00190     os.write(&amp;buf[0], 4);
+<a name="l00191"></a>00191   }
+<a name="l00192"></a>00192 
+<a name="l00193"></a>00193 } <span class="comment">// namespace record</span>
+<a name="l00194"></a>00194 } <span class="comment">// namespace osl</span>
+<a name="l00195"></a>00195 
+<a name="l00196"></a>00196 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">osl::record::</a>
+<a name="l00197"></a><a class="code" href="classosl_1_1record_1_1Record.html#ab6e577f16a9e7e6635424696407c2ef">00197</a> <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">Record::getMoves</a>(vector&lt;Move&gt;&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, vector&lt;int&gt;&amp; times,
+<a name="l00198"></a>00198                  vector&lt;std::string&gt;&amp; comments,
+<a name="l00199"></a>00199                  vector&lt;SearchInfo&gt;&amp; info)<span class="keyword"> const </span>
+<a name="l00200"></a>00200 <span class="keyword"></span>{
+<a name="l00201"></a>00201   <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1NodeRecord.html">NodeRecord</a>* node=<a class="code" href="classosl_1_1record_1_1Record.html#8941a10d83ae3f7710e31d346602ea56">nodeOf</a>(0);
+<a name="l00202"></a>00202   <span class="keywordflow">while</span>(node-&gt;<a class="code" href="classosl_1_1record_1_1NodeRecord.html#eae09fffbbd614f9b6999ad7d11790a7">size</a>()&gt;0){
+<a name="l00203"></a>00203     <span class="keyword">const</span> <span class="keywordtype">int</span> moveIndex=node-&gt;<a class="code" href="classosl_1_1record_1_1NodeRecord.html#4a220bb350e71a4478597d22badcc430">at</a>(0);
+<a name="l00204"></a>00204     <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1MoveRecord.html" title="とりあえず tree を表現できるようにする． 合流は考えない． 所詮，出すのは CSA かGCF...">MoveRecord</a>* mr=<a class="code" href="classosl_1_1record_1_1Record.html#4abf9119dd27b6b3e257175c4852637d">moveOf</a>(moveIndex);
+<a name="l00205"></a>00205     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move=mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#e20cee8f5e8fe44b4ba9869f5bc27ac4">getMove</a>();
+<a name="l00206"></a>00206     moves.push_back(move);
+<a name="l00207"></a>00207     times.push_back(mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#23368520e2de4f0f5a474e61c4749afd">getTime</a>());
+<a name="l00208"></a>00208     comments.push_back(mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#061040b564c619302a3ddfa2ed98d961">getComment</a>());
+<a name="l00209"></a>00209     info.push_back(mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#ef31f17c3ae27066d23706d26354cbad">info</a>);
+<a name="l00210"></a>00210 
+<a name="l00211"></a>00211     node=<a class="code" href="classosl_1_1record_1_1Record.html#8941a10d83ae3f7710e31d346602ea56">nodeOf</a>(mr-&gt;<a class="code" href="classosl_1_1record_1_1MoveRecord.html#985ea6a2137903deba4c5bb6739b780e">getNodeIndex</a>());
+<a name="l00212"></a>00212   }
+<a name="l00213"></a>00213 }
+<a name="l00214"></a>00214 
+<a name="l00215"></a>00215 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">osl::record::</a>
+<a name="l00216"></a><a class="code" href="classosl_1_1record_1_1Record.html#8a8a78684bff89357ea8fba13280b8fa">00216</a> <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">Record::getMoves</a>(vector&lt;Move&gt;&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, vector&lt;int&gt;&amp; times)<span class="keyword"> const </span>
+<a name="l00217"></a>00217 <span class="keyword"></span>{
+<a name="l00218"></a>00218   vector&lt;std::string&gt; dummy_comments;
+<a name="l00219"></a>00219   vector&lt;SearchInfo&gt; dummy_info;
+<a name="l00220"></a>00220   <a class="code" href="classosl_1_1record_1_1Record.html#da3772671bc5978caf34eafc99188f8d">getMoves</a>(moves, times, dummy_comments, dummy_info);
+<a name="l00221"></a>00221 }
+<a name="l00222"></a>00222 
+<a name="l00223"></a>00223 <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#db384a6152f8f6caa00bb9e294394d85">osl::record::</a>
+<a name="l00224"></a><a class="code" href="classosl_1_1record_1_1RecordVisitor.html#db384a6152f8f6caa00bb9e294394d85">00224</a> <a class="code" href="classosl_1_1record_1_1RecordVisitor.html#db384a6152f8f6caa00bb9e294394d85">RecordVisitor::~RecordVisitor</a>()
+<a name="l00225"></a>00225 {
+<a name="l00226"></a>00226 }
+<a name="l00227"></a>00227 
+<a name="l00228"></a>00228 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00229"></a>00229 <span class="comment">// ;;; mode:c++</span>
+<a name="l00230"></a>00230 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00231"></a>00231 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

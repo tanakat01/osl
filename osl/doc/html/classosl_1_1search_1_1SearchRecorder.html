@@ -1,0 +1,805 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::search::SearchRecorder</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1SearchRecorder.html">SearchRecorder</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::search::SearchRecorder</h1><!-- doxytag: class="osl::search::SearchRecorder" --><!-- doxytag: inherits="osl::search::CountRecorder" --><code>#include &lt;<a class="el" href="searchRecorder_8h-source.html">searchRecorder.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::SearchRecorderに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SearchRecorder__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1SearchRecorder__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1SearchRecorder__inherit__map">
+<area shape="rect" href="classosl_1_1search_1_1CountRecorder.html" title="recorder of MTDF/AlphaBeta" alt="" coords="9,7,201,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::SearchRecorderのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SearchRecorder__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1SearchRecorder__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1SearchRecorder__coll__map">
+<area shape="rect" href="classosl_1_1search_1_1CountRecorder.html" title="recorder of MTDF/AlphaBeta" alt="" coords="9,7,201,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1SearchRecorder-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#8d89e77b18e9f3a14c329987d61d8c6f">SearchRecorder</a> (const char *filename=&quot;mtdf.log&quot;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#b5a78d4791a92d76a6e9cbb9159f4eeb">~SearchRecorder</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#30b2b78eb99456cdc12589d08fb199ba">setLogMargin</a> (int margin=500)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">どの程度深く記録を取るか指示  <a href="#30b2b78eb99456cdc12589d08fb199ba"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#60e054124b489bc83429fcb6c7a07b82">tryMove</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;m, int last_f, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">recordValue とセットで呼ぶ  <a href="#60e054124b489bc83429fcb6c7a07b82"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#df5161d2b0aa8598da926e4930e79f30">retryMove</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;m, int last_f, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, int retryCount) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">recordValue とセットで呼ぶ  <a href="#df5161d2b0aa8598da926e4930e79f30"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#356a2503217b21f9743754e5f3d98f18">recordValue</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;m, int val, bool betterMove, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">tryMove とセットで呼ぶ  <a href="#356a2503217b21f9743754e5f3d98f18"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#8bb374a3b253af58538137286f7bafa3">tableHitLowerBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, int val, int last_f, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#0029416fa767827426f65eaf57b33f2d">tableHitUpperBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, int val, int last_f, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#d734aa5c8a79c460b3bcb43b37d0126c">tableStoreLowerBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;best_move, int val, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#ad19d2735a7acd4267c0c632f70f6fa1">tableStoreUpperBound</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;best_move, int val, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#68e617b140d6182e7426ed5cec733895">recordTopLevelLowFail</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;, int last_f) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">主に数の記録用  <a href="#68e617b140d6182e7426ed5cec733895"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#4ab848685760fcaddf2ed25d2d24ed3e">recordTopLevelHighFail</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;best_move, int last_f) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#a3b57c656e2037922e1823c79dcb1574">startSearch</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#905723d3bff9980aa6d85e129a268513">finishSearch</a> (<a class="el" href="classosl_1_1Move.html">Move</a> best_move, double seconds_consumed, bool <a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a>) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">これは遅くても気にしない  <a href="#905723d3bff9980aa6d85e129a268513"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#5635c344fd1753a25a47305b4ec3d95f">newCategory</a> (const char *name, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#aebb5cd66b08c8cd3afa0be1714beaad">gotoCheckmateSearch</a> (const <a class="el" href="classosl_1_1state_1_1SimpleState.html">state::SimpleState</a> &amp;, int nodeLimit) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰将棋無限ループ発見用  <a href="#aebb5cd66b08c8cd3afa0be1714beaad"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#d6c671b12079c0469928cba64ae91814">backFromCheckmateSearch</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#5e75a3252c6d3c43f54da9e6e879cf0b">stream</a> () const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ログにメッセージを混ぜたいときに使う  <a href="#5e75a3252c6d3c43f54da9e6e879cf0b"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="structosl_1_1search_1_1SearchRecorder_1_1Recorder.html">Recorder</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html#3514b5ff122b387500dbef650b2ea622">recorder</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">hide implementation  <a href="#3514b5ff122b387500dbef650b2ea622"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1SearchRecorder_1_1Recorder.html">Recorder</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="searchRecorder_8h-source.html">searchRecorder.h</a> の <a class="el" href="searchRecorder_8h-source.html#l00083">83</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="8d89e77b18e9f3a14c329987d61d8c6f"></a><!-- doxytag: member="osl::search::SearchRecorder::SearchRecorder" ref="8d89e77b18e9f3a14c329987d61d8c6f" args="(const char *filename=&quot;mtdf.log&quot;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::SearchRecorder::SearchRecorder           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em> = <code>&quot;mtdf.log&quot;</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00121">121</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b5a78d4791a92d76a6e9cbb9159f4eeb"></a><!-- doxytag: member="osl::search::SearchRecorder::~SearchRecorder" ref="b5a78d4791a92d76a6e9cbb9159f4eeb" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::SearchRecorder::~SearchRecorder           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00127">127</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="30b2b78eb99456cdc12589d08fb199ba"></a><!-- doxytag: member="osl::search::SearchRecorder::setLogMargin" ref="30b2b78eb99456cdc12589d08fb199ba" args="(int margin=500)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::setLogMargin           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>margin</em> = <code>500</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+どの程度深く記録を取るか指示 
+<p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00132">132</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="60e054124b489bc83429fcb6c7a07b82"></a><!-- doxytag: member="osl::search::SearchRecorder::tryMove" ref="60e054124b489bc83429fcb6c7a07b82" args="(const MoveLogProb &amp;m, int last_f, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::tryMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+recordValue とセットで呼ぶ 
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#955d4cd27ffb05be047c17f68ccf3391">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00151">151</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="csa_8cc-source.html#l00181">osl::csaShow()</a>, <a class="el" href="moveLogProb_8h-source.html#l00041">osl::MoveLogProb::getLogProb()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="df5161d2b0aa8598da926e4930e79f30"></a><!-- doxytag: member="osl::search::SearchRecorder::retryMove" ref="df5161d2b0aa8598da926e4930e79f30" args="(const MoveLogProb &amp;m, int last_f, int limit, int retryCount) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::retryMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+recordValue とセットで呼ぶ 
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#9fb9789f59af5794c2e7a4857c7794ec">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00166">166</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="csa_8cc-source.html#l00181">osl::csaShow()</a>, <a class="el" href="moveLogProb_8h-source.html#l00041">osl::MoveLogProb::getLogProb()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="356a2503217b21f9743754e5f3d98f18"></a><!-- doxytag: member="osl::search::SearchRecorder::recordValue" ref="356a2503217b21f9743754e5f3d98f18" args="(const MoveLogProb &amp;m, int val, bool betterMove, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::recordValue           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+tryMove とセットで呼ぶ 
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#effc968de52dcb0aeaeeb03c8954e73c">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00182">182</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="csa_8cc-source.html#l00181">osl::csaShow()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, <a class="el" href="searchRecorder_8h-source.html#l00052">osl::search::CountRecorder::recordValue()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8bb374a3b253af58538137286f7bafa3"></a><!-- doxytag: member="osl::search::SearchRecorder::tableHitLowerBound" ref="8bb374a3b253af58538137286f7bafa3" args="(Player p, int val, int last_f, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::tableHitLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>last_f</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#93c59d3284edb9c4cfeac51c58885f36">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00207">207</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8cc-source.html#l00197">lowerChar()</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0029416fa767827426f65eaf57b33f2d"></a><!-- doxytag: member="osl::search::SearchRecorder::tableHitUpperBound" ref="0029416fa767827426f65eaf57b33f2d" args="(Player p, int val, int last_f, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::tableHitUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>last_f</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#abebcb4b423fe60348cbcf1a17263949">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00218">218</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8cc-source.html#l00201">higherChar()</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d734aa5c8a79c460b3bcb43b37d0126c"></a><!-- doxytag: member="osl::search::SearchRecorder::tableStoreLowerBound" ref="d734aa5c8a79c460b3bcb43b37d0126c" args="(Player p, const MoveLogProb &amp;best_move, int val, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::tableStoreLowerBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#b9d2e4bc9a704f9c6e0b616870fe74d0">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00229">229</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="csa_8cc-source.html#l00181">osl::csaShow()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="move_8h-source.html#l00195">osl::Move::isInvalid()</a>, <a class="el" href="move_8h-source.html#l00198">osl::Move::isValidOrPass()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00197">lowerChar()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ad19d2735a7acd4267c0c632f70f6fa1"></a><!-- doxytag: member="osl::search::SearchRecorder::tableStoreUpperBound" ref="ad19d2735a7acd4267c0c632f70f6fa1" args="(Player p, const MoveLogProb &amp;best_move, int val, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::tableStoreUpperBound           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#c671bbf4a187b2d6b16a775b4eca9141">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00245">245</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="csa_8cc-source.html#l00181">osl::csaShow()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00201">higherChar()</a>, <a class="el" href="move_8h-source.html#l00195">osl::Move::isInvalid()</a>, <a class="el" href="move_8h-source.html#l00198">osl::Move::isValidOrPass()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>, <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="68e617b140d6182e7426ed5cec733895"></a><!-- doxytag: member="osl::search::SearchRecorder::recordTopLevelLowFail" ref="68e617b140d6182e7426ed5cec733895" args="(const MoveLogProb &amp;, int last_f) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::recordTopLevelLowFail           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+主に数の記録用 
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#08665d7f8c58e141ad5c27ab8460bf74">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00260">260</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8cc-source.html#l00064">osl::search::CountRecorder::reportCount()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4ab848685760fcaddf2ed25d2d24ed3e"></a><!-- doxytag: member="osl::search::SearchRecorder::recordTopLevelHighFail" ref="4ab848685760fcaddf2ed25d2d24ed3e" args="(const MoveLogProb &amp;best_move, int last_f) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::recordTopLevelHighFail           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>last_f</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#6ed91f2398c705082f34d5e985f63c6c">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00266">266</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8cc-source.html#l00064">osl::search::CountRecorder::reportCount()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a3b57c656e2037922e1823c79dcb1574"></a><!-- doxytag: member="osl::search::SearchRecorder::startSearch" ref="a3b57c656e2037922e1823c79dcb1574" args="(int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::startSearch           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#69a766df81b261484616a16d7ab13a15">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00273">273</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, <a class="el" href="searchRecorder_8h-source.html#l00066">osl::search::CountRecorder::startSearch()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="905723d3bff9980aa6d85e129a268513"></a><!-- doxytag: member="osl::search::SearchRecorder::finishSearch" ref="905723d3bff9980aa6d85e129a268513" args="(Move best_move, double seconds_consumed, bool verbose) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::finishSearch           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>best</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&nbsp;</td>
+          <td class="paramname"> <em>seconds_consumed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+これは遅くても気にしない 
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#e804245e98c1e7af37ade3f90e8d4cae">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00281">281</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8cc-source.html#l00048">osl::search::CountRecorder::finishSearch()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5635c344fd1753a25a47305b4ec3d95f"></a><!-- doxytag: member="osl::search::SearchRecorder::newCategory" ref="5635c344fd1753a25a47305b4ec3d95f" args="(const char *name, int limit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::newCategory           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#14e3e84d495a6253842a205989dbbcca">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00138">138</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="aebb5cd66b08c8cd3afa0be1714beaad"></a><!-- doxytag: member="osl::search::SearchRecorder::gotoCheckmateSearch" ref="aebb5cd66b08c8cd3afa0be1714beaad" args="(const state::SimpleState &amp;, int nodeLimit) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::gotoCheckmateSearch           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1state_1_1SimpleState.html">state::SimpleState</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰将棋無限ループ発見用 
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#67d33b69f5d730a958515dbc9278918f">osl::search::CountRecorder</a>を再定義しています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d6c671b12079c0469928cba64ae91814"></a><!-- doxytag: member="osl::search::SearchRecorder::backFromCheckmateSearch" ref="d6c671b12079c0469928cba64ae91814" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchRecorder::backFromCheckmateSearch           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1CountRecorder.html#0622dd298b858c8e0e6f5bb8227e2d54">osl::search::CountRecorder</a>を再定義しています。</p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00306">306</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8cc-source.html#l00014">checkmateFileName</a>, と <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5e75a3252c6d3c43f54da9e6e879cf0b"></a><!-- doxytag: member="osl::search::SearchRecorder::stream" ref="5e75a3252c6d3c43f54da9e6e879cf0b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; osl::search::SearchRecorder::stream           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ログにメッセージを混ぜたいときに使う 
+<p>
+
+<p> <a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a> の <a class="el" href="searchRecorder_8cc-source.html#l00315">315</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchRecorder_8h-source.html#l00085">recorder</a>.</p>
+
+<p>参照元 <a class="el" href="searchRecorder_8cc-source.html#l00281">finishSearch()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00138">newCategory()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00266">recordTopLevelHighFail()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00260">recordTopLevelLowFail()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00182">recordValue()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00166">retryMove()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00273">startSearch()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00207">tableHitLowerBound()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00218">tableHitUpperBound()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00229">tableStoreLowerBound()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00245">tableStoreUpperBound()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00151">tryMove()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="3514b5ff122b387500dbef650b2ea622"></a><!-- doxytag: member="osl::search::SearchRecorder::recorder" ref="3514b5ff122b387500dbef650b2ea622" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="structosl_1_1search_1_1SearchRecorder_1_1Recorder.html">Recorder</a>&gt; <a class="el" href="classosl_1_1search_1_1SearchRecorder.html#3514b5ff122b387500dbef650b2ea622">osl::search::SearchRecorder::recorder</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+hide implementation 
+<p>
+
+<p> <a class="el" href="searchRecorder_8h-source.html">searchRecorder.h</a> の <a class="el" href="searchRecorder_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchRecorder_8cc-source.html#l00138">newCategory()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00182">recordValue()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00166">retryMove()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00132">setLogMargin()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00273">startSearch()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00315">stream()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00207">tableHitLowerBound()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00218">tableHitUpperBound()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00229">tableStoreLowerBound()</a>, <a class="el" href="searchRecorder_8cc-source.html#l00245">tableStoreUpperBound()</a>, と <a class="el" href="searchRecorder_8cc-source.html#l00151">tryMove()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searchRecorder_8h-source.html">searchRecorder.h</a><li><a class="el" href="searchRecorder_8cc-source.html">searchRecorder.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

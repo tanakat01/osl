@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>addEffect8Table.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>addEffect8Table.h</h1><a href="addEffect8Table_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _ADD_EFFECT8_TABLE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _ADD_EFFECT8_TABLE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="offset32_8h.html">osl/offset32.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="carray2d_8h.html">osl/misc/carray2d.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="carray3d_8h.html">osl/misc/carray3d.h</a>"</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;utility&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>move_generator
+<a name="l00015"></a>00015   {
+<a name="l00020"></a><a class="code" href="namespaceosl_1_1move__generator.html">00020</a>     <span class="keyword">typedef</span> std::pair&lt;Offset,Offset&gt; <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a>;
+<a name="l00021"></a><a class="code" href="namespaceosl_1_1move__generator.html">00021</a>     <span class="keyword">typedef</span> std::pair&lt;Position,Offset&gt; <a class="code" href="namespaceosl_1_1move__generator.html">PO</a>;
+<a name="l00022"></a><a class="code" href="namespaceosl_1_1move__generator.html">00022</a>     <span class="keyword">typedef</span> std::pair&lt;Position,OffsetPair&gt; <a class="code" href="namespaceosl_1_1move__generator.html">POO</a>;
+<a name="l00023"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html">00023</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html">AddEffect8Table</a>
+<a name="l00024"></a>00024     {
+<a name="l00025"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3c6981fb611f1ae67ecb002ee5bb4fef">00025</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3c6981fb611f1ae67ecb002ee5bb4fef">maxDropPosition</a>=32;
+<a name="l00026"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#edfa270548b83edc9de8fe69fdab2ae3">00026</a>       CArray3d&lt;Position,PTYPE_SIZE,Position::SIZE,maxDropPosition&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#edfa270548b83edc9de8fe69fdab2ae3">dropPosition</a>;
+<a name="l00027"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#25fdf0d937955360631f17cc00a6cb8d">00027</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#25fdf0d937955360631f17cc00a6cb8d">maxLongDropDirect</a>=8;
+<a name="l00028"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#91ccd35c4df3d644fc71354fccbe8960">00028</a>       CArray3d&lt;Offset,PTYPE_SIZE,Position::SIZE,maxLongDropDirect&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#91ccd35c4df3d644fc71354fccbe8960">longDropDirect</a>;
+<a name="l00029"></a>00029 
+<a name="l00030"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#848d38fa7530ab74fd9587fc9036de13">00030</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#848d38fa7530ab74fd9587fc9036de13">maxLongDropPosition</a>=32;
+<a name="l00031"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#018e53cba1bf67d27de25952d90ae851">00031</a>       CArray3d&lt;PO,PTYPE_SIZE,Position::SIZE,maxLongDropPosition&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#018e53cba1bf67d27de25952d90ae851">longDropPosition</a>;
+<a name="l00032"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#36b622b7d5684b6a8d2fdf173fb49a09">00032</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#36b622b7d5684b6a8d2fdf173fb49a09">maxLongDrop2Position</a>=8;
+<a name="l00033"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#4734e305d512ff628c4b9eac5afff557">00033</a>       CArray3d&lt;POO,PTYPE_SIZE,Position::SIZE,maxLongDrop2Position&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#4734e305d512ff628c4b9eac5afff557">longDrop2Position</a>;
+<a name="l00034"></a>00034 
+<a name="l00035"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#f1feb55b07a18ac4551ccb57436ee185">00035</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#f1feb55b07a18ac4551ccb57436ee185">maxShortMoveOffset</a>=32;
+<a name="l00036"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#2576c63c0bd6d38290853ecdc9537f5f">00036</a>       CArray3d&lt;Offset,PTYPE_SIZE,Offset32::SIZE,maxShortMoveOffset&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#2576c63c0bd6d38290853ecdc9537f5f">shortMoveOffset</a>;
+<a name="l00037"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#79ad04873c7acc877179e921488fd4d6">00037</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#79ad04873c7acc877179e921488fd4d6">maxShortPromoteMoveOffset</a>=32;
+<a name="l00038"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#e9db0f4584522e767fa735ab7bbeaf34">00038</a>       CArray3d&lt;Offset,PTYPE_SIZE,Offset32::SIZE,maxShortPromoteMoveOffset&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#e9db0f4584522e767fa735ab7bbeaf34">shortPromoteMoveOffset</a>;
+<a name="l00039"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3a9c4d3b2d3b7f88fe258ec760eb7227">00039</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3a9c4d3b2d3b7f88fe258ec760eb7227">maxLongMoveOffset</a>=32;
+<a name="l00040"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#84fc6303041d099ed360a0affba52257">00040</a>       CArray3d&lt;OffsetPair,PTYPE_SIZE,Offset32::SIZE,maxLongMoveOffset&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#84fc6303041d099ed360a0affba52257">longMoveOffset</a>;
+<a name="l00041"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#7b1885ccef477b3f5f946ae1a405261b">00041</a>       CArray2d&lt;OffsetPair,PTYPE_SIZE,Offset32::SIZE&gt; <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#7b1885ccef477b3f5f946ae1a405261b">betweenOffset</a>;
+<a name="l00042"></a>00042     <span class="keyword">public</span>:
+<a name="l00043"></a>00043       <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#af9f2a17d2ec63f94c845812e22362d3">AddEffect8Table</a>();
+<a name="l00044"></a>00044 
+<a name="l00051"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#58de79b1744ae2aaf52419a8bb6f08e7">00051</a>       <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#58de79b1744ae2aaf52419a8bb6f08e7" title="ptypeの駒を打って敵の玉の8近傍に短い利きがつく地点の相対位置.">getDropPosition</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> kingPosition,<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00052"></a>00052 <span class="keyword">      </span>{
+<a name="l00053"></a>00053         <span class="comment">//      std::cerr &lt;&lt; "getDropOffset(" &lt;&lt; ptype &lt;&lt; "," &lt;&lt; i &lt;&lt; ")" &lt;&lt; std::endl;</span>
+<a name="l00054"></a>00054         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#edfa270548b83edc9de8fe69fdab2ae3">dropPosition</a>[ptype](kingPosition.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),i);
+<a name="l00055"></a>00055       }
+<a name="l00056"></a>00056 
+<a name="l00061"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#88feb987ba0b28375814d47ef1815ae1">00061</a>       <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#88feb987ba0b28375814d47ef1815ae1" title="ptypeの駒を打って敵の玉の8近傍に長い利きをつける.">getLongDropDirect</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> kingPosition,<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00062"></a>00062 <span class="keyword">      </span>{
+<a name="l00063"></a>00063         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#91ccd35c4df3d644fc71354fccbe8960">longDropDirect</a>[ptype](kingPosition.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),i);
+<a name="l00064"></a>00064       }
+<a name="l00065"></a>00065 
+<a name="l00072"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#bee23dfe3c2e93ca3014f9977619a6cf">00072</a>       <a class="code" href="namespaceosl_1_1move__generator.html">PO</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#bee23dfe3c2e93ca3014f9977619a6cf" title="ptypeの駒を打って敵の玉の8近傍に長い利きをつける.">getLongDropPosition</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> kingPosition,<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00073"></a>00073 <span class="keyword">      </span>{
+<a name="l00074"></a>00074         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#018e53cba1bf67d27de25952d90ae851">longDropPosition</a>[ptype](kingPosition.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),i);
+<a name="l00075"></a>00075       }
+<a name="l00076"></a>00076 
+<a name="l00083"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#d2bcb97f25d9f2b44122f3938924648b">00083</a>       <a class="code" href="namespaceosl_1_1move__generator.html">POO</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#d2bcb97f25d9f2b44122f3938924648b" title="ptypeの駒を打って敵の玉の8近傍に長い利きをつける.">getLongDrop2Position</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> kingPosition,<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00084"></a>00084 <span class="keyword">      </span>{
+<a name="l00085"></a>00085         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#4734e305d512ff628c4b9eac5afff557">longDrop2Position</a>[ptype](kingPosition.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>(),i);
+<a name="l00086"></a>00086       }
+<a name="l00087"></a>00087 
+<a name="l00097"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#a7f5cb7c735eed70328a9d597c27eaa8">00097</a>       <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#a7f5cb7c735eed70328a9d597c27eaa8" title="ptypeの駒を動かして(長い動きも可 )敵の玉の8近傍に短い利きがつく地点の相対位置.">getShortMoveOffset</a>(<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32,<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00098"></a>00098 <span class="keyword">      </span>{
+<a name="l00099"></a>00099         <span class="keywordflow">if</span>(!isPromote){
+<a name="l00100"></a>00100           assert(i&lt;<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#f1feb55b07a18ac4551ccb57436ee185">maxShortMoveOffset</a>);
+<a name="l00101"></a>00101           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#2576c63c0bd6d38290853ecdc9537f5f">shortMoveOffset</a>[ptype](o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>(),i);
+<a name="l00102"></a>00102         }
+<a name="l00103"></a>00103         <span class="keywordflow">else</span>{
+<a name="l00104"></a>00104           assert(i&lt;<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#79ad04873c7acc877179e921488fd4d6">maxShortPromoteMoveOffset</a>);
+<a name="l00105"></a>00105           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#e9db0f4584522e767fa735ab7bbeaf34">shortPromoteMoveOffset</a>[ptype](o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>(),i);
+<a name="l00106"></a>00106         }
+<a name="l00107"></a>00107       }
+<a name="l00116"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#497f0ffef1ad3b4012efdd3ed729aae3">00116</a>       <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#497f0ffef1ad3b4012efdd3ed729aae3" title="ptypeの駒を動かして敵の玉の8近傍に長い利きがつく地点の相対位置.">getLongMoveOffset</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32,<span class="keywordtype">int</span> i)<span class="keyword"> const</span>
+<a name="l00117"></a>00117 <span class="keyword">      </span>{
+<a name="l00118"></a>00118         assert(i&lt;<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3a9c4d3b2d3b7f88fe258ec760eb7227">maxLongMoveOffset</a>);
+<a name="l00119"></a>00119         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#84fc6303041d099ed360a0affba52257">longMoveOffset</a>[ptype](o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>(),i);
+<a name="l00120"></a>00120       }
+<a name="l00127"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#20f54939ea505306c9ff901add53db9e">00127</a>       <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#20f54939ea505306c9ff901add53db9e" title="ptypeの駒が敵の駒がなければ8近傍に長い利きがある場合.">getBetweenOffset</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32)<span class="keyword"> const</span>
+<a name="l00128"></a>00128 <span class="keyword">      </span>{
+<a name="l00129"></a>00129         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#7b1885ccef477b3f5f946ae1a405261b">betweenOffset</a>[ptype][o32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()];
+<a name="l00130"></a>00130       }
+<a name="l00131"></a>00131     <span class="keyword">private</span>:
+<a name="l00132"></a>00132       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#cdb15ce5c23c4383169a6faea10d55c1">initDropPosition</a>();
+<a name="l00133"></a>00133       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#c6a68f00b17f2e1b6bca927ebc7ec8ea">initLongDropPosition</a>();
+<a name="l00134"></a>00134       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#3e039b200c95187227e3c7157a7c42e0">initMoveOffset</a>();
+<a name="l00135"></a>00135     };
+<a name="l00136"></a>00136     <span class="keyword">extern</span> <span class="keyword">const</span> AddEffect8Table <a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>;
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138   } <span class="comment">// namespace move_generator</span>
+<a name="l00139"></a>00139 } <span class="comment">// namespace osl</span>
+<a name="l00140"></a>00140 <span class="preprocessor">#endif </span><span class="comment">/* _ADD_EFFECT8_TABLE_H */</span>
+<a name="l00141"></a>00141 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00142"></a>00142 <span class="comment">// ;;; mode:c++</span>
+<a name="l00143"></a>00143 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00144"></a>00144 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:04 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>check-kisen.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>check-kisen.cc</h1><a href="check-kisen_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="kisen_8h.html">osl/record/kisen.h</a>"</span>
+<a name="l00004"></a>00004 
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a><a class="code" href="check-kisen_8cc.html#4363d14b85fe8970acb3dc617389d772">00007</a> <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a> (<span class="keyword">const</span> <span class="keywordtype">char</span> *program_name)
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009   std::cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; program_name &lt;&lt; <span class="stringliteral">" KISEN-FILE"</span>
+<a name="l00010"></a>00010             &lt;&lt; std::endl;
+<a name="l00011"></a>00011   exit(1);
+<a name="l00012"></a>00012 }
+<a name="l00013"></a>00013 
+<a name="l00014"></a><a class="code" href="check-kisen_8cc.html#ac668db56c9bda47a2c21192e484cb96">00014</a> <span class="keywordtype">void</span> <a class="code" href="check-kisen_8cc.html#ac668db56c9bda47a2c21192e484cb96">check_all</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>*filename)
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <a class="code" href="classosl_1_1record_1_1KisenFile.html" title="「.kif」という拡張子を持つ棋泉形式ファイル.">osl::record::KisenFile</a> kisen(filename);
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; kisen.<a class="code" href="classosl_1_1record_1_1KisenFile.html#a2d4fc125cc52bdd4901a9fcf6e7e8ea3">size</a>(); i++)
+<a name="l00019"></a>00019   {
+<a name="l00020"></a>00020     std::cout &lt;&lt; i &lt;&lt; std::endl;
+<a name="l00021"></a>00021     <span class="keyword">const</span> osl::vector&lt;osl::Move&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a> = kisen.<a class="code" href="classosl_1_1record_1_1KisenFile.html">getMoves</a>(i);
+<a name="l00022"></a>00022     <a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">osl::state::NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(kisen.<a class="code" href="classosl_1_1record_1_1KisenFile.html">getInitialState</a>());
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; moves.size(); j++)
+<a name="l00025"></a>00025     {
+<a name="l00026"></a>00026       <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">osl::Position</a> opKingPosition 
+<a name="l00027"></a>00027         = <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getKingPosition(<a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getTurn()));
+<a name="l00028"></a>00028       <span class="keywordflow">if</span> (<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.hasEffectBy(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getTurn(), opKingPosition))
+<a name="l00029"></a>00029       {
+<a name="l00030"></a>00030         <span class="keywordflow">break</span>;
+<a name="l00031"></a>00031       }
+<a name="l00032"></a>00032       <a class="code" href="structosl_1_1apply__move_1_1ApplyMoveOfTurn.html#261c0749d02ad02e9da825d461db1f30" title="undo しない move を呼ぶ時の interface">osl::apply_move::ApplyMoveOfTurn::doMove</a>(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, moves[j]);
+<a name="l00033"></a>00033     }
+<a name="l00034"></a>00034   }
+<a name="l00035"></a>00035 }
+<a name="l00036"></a>00036 
+<a name="l00037"></a><a class="code" href="check-kisen_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00037</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00038"></a>00038 {
+<a name="l00039"></a>00039   <span class="keywordflow">if</span> (argc != 2)
+<a name="l00040"></a>00040     <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(argv[0]);
+<a name="l00041"></a>00041 
+<a name="l00042"></a>00042   <a class="code" href="check-kisen_8cc.html#ac668db56c9bda47a2c21192e484cb96">check_all</a>(argv[1]);
+<a name="l00043"></a>00043 
+<a name="l00044"></a>00044   <span class="keywordflow">return</span> 0;
+<a name="l00045"></a>00045 }
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

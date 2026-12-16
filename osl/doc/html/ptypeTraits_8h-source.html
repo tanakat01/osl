@@ -1,0 +1,426 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypeTraits.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ptypeTraits.h</h1><a href="ptypeTraits_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ptypeTraits.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _PTYPETRAITS_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _PTYPETRAITS_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="mask_8h.html">osl/misc/mask.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="directionTraits_8h.html">osl/directionTraits.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">template</span>&lt;Ptype T&gt;
+<a name="l00015"></a>00015   <span class="keyword">struct </span>PtypeTraits;
+<a name="l00016"></a>00016   
+<a name="l00017"></a>00017   <span class="keyword">template</span> &lt;&gt;
+<a name="l00018"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html">00018</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>&gt;
+<a name="l00019"></a>00019   {
+<a name="l00020"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html#aaf8cb7db4dbc2cfd08b834b1e4326571">00020</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00021"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html#a55fbfc1cc9ce2a7772cac26d4d737c2b">00021</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00023"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html#a79327533df81ad9e14d418b5f2545268">00023</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00024"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html#ac68ca073773530a6d0efec9bb36b6af7">00024</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PTYPE_EMPTY"</span>;}
+<a name="l00025"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html#a2cefdabd504c1cc3117663fc173d3083">00025</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">".."</span>;}
+<a name="l00026"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EMPTY_01_4.html#aaf54a2673356e1bcc337d92148308e82">00026</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=0;
+<a name="l00027"></a>00027   };
+<a name="l00028"></a>00028   
+<a name="l00029"></a>00029   <span class="keyword">template</span> &lt;&gt;
+<a name="l00030"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html">00030</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PTYPE_EDGE</a>&gt;
+<a name="l00031"></a>00031   {
+<a name="l00032"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html#a80b8d6a4ce8558b9730de5dbb8e4bd2c">00032</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00033"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html#a4ee9ebb2d29dcbbe41998717cabf6725">00033</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00034"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html#aaeaf03d7671b6d79fe608dadfc609642">00034</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00035"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html#a04886514905bbc2fc09762e7a3e8d8c1">00035</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PTYPE_EDGE"</span>;}
+<a name="l00036"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html#a8c095351d61d9bf48045d0af407d1e95">00036</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"XX"</span>;}
+<a name="l00037"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PTYPE__EDGE_01_4.html#a91499ceeef8ae9d2bde27b73178e7317">00037</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=0;
+<a name="l00038"></a>00038   };
+<a name="l00039"></a>00039   
+<a name="l00040"></a>00040   <span class="keyword">template</span> &lt;&gt;
+<a name="l00041"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html">00041</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">GOLD</a>&gt;
+<a name="l00042"></a>00042   {
+<a name="l00043"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#ac4e835fb29f20677a3dd0814882173c6">00043</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00044"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a26535d8875ee45db4a8c02e350aef294">00044</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00045"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a1117f067ed8f1406f6f71ac008eb4f5f">00045</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00046"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a23c077ef31e368beadcfbffe0663b5de">00046</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">GOLD</a>;
+<a name="l00047"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#ae0988418a92d6c03eaccbefc09374deb">00047</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"GOLD"</span>;}
+<a name="l00048"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#aa03cbabc7540bd5c3626e9e444a40886">00048</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"KI"</span>;}
+<a name="l00049"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a59f8ab627b2f4285202c3cb48dd1d415">00049</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=26;
+<a name="l00050"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#ab9d54acd4eef23af3fc62f988593b718">00050</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=30;
+<a name="l00051"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a0392004cfe10a3a0896663ac6b67ec2c">00051</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=1;
+<a name="l00052"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a294d1c6ef5d943febc536ebdb51bd259">00052</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00053"></a><a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a223260d142199850300cfe3eabf903d7">00053</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00054"></a>00054     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>
+<a name="l00055"></a>00055     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UR&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;L&gt;::mask</a>
+<a name="l00056"></a>00056     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;R&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;D&gt;::mask</a>;
+<a name="l00057"></a>00057   };
+<a name="l00058"></a>00058   
+<a name="l00059"></a>00059   <span class="keyword">template</span> &lt;&gt;
+<a name="l00060"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html">00060</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PAWN</a>&gt;
+<a name="l00061"></a>00061   {
+<a name="l00062"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a6a03ef898deabebc6ecc5d15e9b685c7">00062</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00063"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#ad9e263206c6518703338745b6f9f2cbe">00063</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">true</span>;
+<a name="l00064"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a932db288bd5926494fd37fe039478cac">00064</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">true</span>;
+<a name="l00065"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a7f972da499c8c71c927f3bacf847ba5c">00065</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">PAWN</a>;
+<a name="l00066"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#aacfb73e0d3fee82a5790be0b31bd7873">00066</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PAWN"</span>;}
+<a name="l00067"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#aa250bf8e8373f7e096f3754c93db6058">00067</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"FU"</span>;}
+<a name="l00068"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a02393d81f799790b13c352fb3127b93e">00068</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=0;
+<a name="l00069"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a7eb8fa15c097bb63e76afb47d20e2d74">00069</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=18;
+<a name="l00070"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a1cd85dfeac09894a391ed97ce72bc150">00070</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=2;
+<a name="l00071"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a0c853f19b508a68962adae0b95429f88">00071</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00072"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a55dbe1cdbbf3206d9168908acc78de32">00072</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mayPromoteToY=4;
+<a name="l00073"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PAWN_01_4.html#a0f12160e3d1d2312b43f0214c2fb2120">00073</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>;
+<a name="l00074"></a>00074   };
+<a name="l00075"></a>00075   
+<a name="l00076"></a>00076   <span class="keyword">template</span> &lt;&gt;
+<a name="l00077"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html">00077</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PPAWN</a>&gt;
+<a name="l00078"></a>00078   {
+<a name="l00079"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a7e2ef07c7209d47ee0d43a75fbde89a0">00079</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00080"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a050fc9bd66cc788a3d59117fd75aac97">00080</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00081"></a>00081     <span class="comment">// 疑問 falseの方がよいのでは?</span>
+<a name="l00082"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a1a7d5dddf5fba3f930d2d9d53fbac78c">00082</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">true</span>;
+<a name="l00083"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a71c501a87569a4497f7eb21744b2bed0">00083</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">GOLD</a>;
+<a name="l00084"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a98f81e0fdca937679fd053301120cfa0">00084</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PPAWN"</span>;}
+<a name="l00085"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a4089ce1b97f35cd03e0a7cfbe2e2de38">00085</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"TO"</span>;}
+<a name="l00086"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#ac6257c74475eef092a5fda8bf47c6d87">00086</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a223260d142199850300cfe3eabf903d7">PtypeTraits&lt;GOLD&gt;::moveMask</a>;
+<a name="l00087"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a3d90dcf507ec316a8abf5356344d9c9d">00087</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> basicType=<a class="code" href="namespaceosl.html">PAWN</a>;
+<a name="l00088"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PPAWN_01_4.html#a9d801fff1f004025f9249c3ed92dda0a">00088</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=PtypeTraits&lt;basicType&gt;::indexMin;
+<a name="l00089"></a>00089   };
+<a name="l00090"></a>00090   
+<a name="l00091"></a>00091   <span class="keyword">template</span> &lt;&gt;
+<a name="l00092"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html">00092</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">LANCE</a>&gt;
+<a name="l00093"></a>00093   {
+<a name="l00094"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a197d253eabce53c4e5c323e4a139e3d0">00094</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00095"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a8bfe16c281c70d092a189f7b843c32be">00095</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">true</span>;
+<a name="l00096"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#abf3053212b31e877707e50b9332f8a8b">00096</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00097"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a1651ee99b77b2b8e6d3c3a2e754e37ef">00097</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">LANCE</a>;
+<a name="l00098"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a68cd02af5d624b142a7686183c78930a">00098</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"LANCE"</span>;}
+<a name="l00099"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#ae908d35bf0b531b3cd5759bfbeec2537">00099</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"KY"</span>;}
+<a name="l00100"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a13cdcb37cfa29a7080513d7295742276">00100</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=32;
+<a name="l00101"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a26f6965043c276a177c6981e827480e6">00101</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=36;
+<a name="l00102"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a327657202cbc188b1c517ef509448994">00102</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=2;
+<a name="l00103"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#aeb80505529c1c334c96779f0552ec4f6">00103</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00104"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#a065855ea55a25c62354ff62a854a30c1">00104</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mayPromoteToY=9;
+<a name="l00105"></a><a class="code" href="structosl_1_1PtypeTraits_3_01LANCE_01_4.html#ae9457aaae98999ef1eced486c5e88b5f">00105</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>;
+<a name="l00106"></a>00106   };
+<a name="l00107"></a>00107   
+<a name="l00108"></a>00108   <span class="keyword">template</span> &lt;&gt;
+<a name="l00109"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html">00109</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PLANCE</a>&gt;
+<a name="l00110"></a>00110   {
+<a name="l00111"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#a115e6a80ff47ed9e25f348cb75a189b7">00111</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00112"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#ac7fce4a2f49bb2e089b6e44e9ff4287d">00112</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00113"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#af806accde8d874b1356d2800a0ebcee3">00113</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00114"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#af308d2cedcb1a8a6ce50777c78ec2be5">00114</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">GOLD</a>;
+<a name="l00115"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#a1d09dc61859c7623f259545c074ca3bf">00115</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PLANCE"</span>;}
+<a name="l00116"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#a8b7666d4a5142c39ac7c51e54f245a27">00116</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"NY"</span>;}
+<a name="l00117"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#a2c24a83dd1a949b2fa0c2fe7f4b45c68">00117</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a223260d142199850300cfe3eabf903d7">PtypeTraits&lt;GOLD&gt;::moveMask</a>;
+<a name="l00118"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#ac7e760613805c17dac0c08ee6919dc7e">00118</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> basicType=<a class="code" href="namespaceosl.html">LANCE</a>;
+<a name="l00119"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PLANCE_01_4.html#aae8f4df0c6db022df1a00a58217bf371">00119</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=PtypeTraits&lt;basicType&gt;::indexMin;
+<a name="l00120"></a>00120   };
+<a name="l00121"></a>00121   
+<a name="l00122"></a>00122   <span class="keyword">template</span> &lt;&gt;
+<a name="l00123"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html">00123</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">KNIGHT</a>&gt;
+<a name="l00124"></a>00124   {
+<a name="l00125"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a06d2c7a8f073e525771056f6c301bc60">00125</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00126"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a78c749ee09fea124e422fcc3b4e3de52">00126</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">true</span>;
+<a name="l00127"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a591dd0691ce3b0f4298fa332dc72567f">00127</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00128"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#aceaedef3837b362b2aeda10296a22aae">00128</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">KNIGHT</a>;
+<a name="l00129"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a4d67c7e4bc7e5bd32c043d00e37f8d77">00129</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"KNIGHT"</span>;}
+<a name="l00130"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a8da584e7f6821c73b0ba354ba867db26">00130</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"KE"</span>;}
+<a name="l00131"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#aafe39041acb2b767f98d0f6c856e738b">00131</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=18;
+<a name="l00132"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a920172fefdd1e18a83c8f0f47e7c2c13">00132</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=22;
+<a name="l00133"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#a4b6fee404c7a1940ca79d2bc552e5ca5">00133</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=3;
+<a name="l00134"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#adfd301a62db1d46bb7ffe2a8ef4a4e0d">00134</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00135"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#ab7e7fd00658426ff12693c457089b2d6">00135</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mayPromoteToY=5;
+<a name="l00136"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KNIGHT_01_4.html#aa62a3a0fe751bbc6dace9c07bce09434">00136</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UUL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UUR&gt;::mask</a>;
+<a name="l00137"></a>00137   };
+<a name="l00138"></a>00138   
+<a name="l00139"></a>00139   <span class="keyword">template</span> &lt;&gt;
+<a name="l00140"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html">00140</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PKNIGHT</a>&gt;
+<a name="l00141"></a>00141   {
+<a name="l00142"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#a93a83e93f102fc66cc828553558b5ab7">00142</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00143"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#a7a05722e3db60c0b8d6f679fcd3cbc4b">00143</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00144"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#af06ffc31d29ade45476e615e21376b4e">00144</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00145"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#ae0a917db03169c983f98141bc67c2a07">00145</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">GOLD</a>;
+<a name="l00146"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#a10eb4aab20c86eb26bb4b1fc5fc589fc">00146</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PKNIGHT"</span>;}
+<a name="l00147"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#ab13440c09f781333c161baf4ec7f25b7">00147</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"NK"</span>;}
+<a name="l00148"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#a641e11f087f72769ce9bc3754c1c9f83">00148</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a223260d142199850300cfe3eabf903d7">PtypeTraits&lt;GOLD&gt;::moveMask</a>;
+<a name="l00149"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#a604e4c25fa8a706b25e555521aa868d9">00149</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> basicType=<a class="code" href="namespaceosl.html">KNIGHT</a>;
+<a name="l00150"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PKNIGHT_01_4.html#ac3765c79e2f5f89ea539f4b50306772a">00150</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=PtypeTraits&lt;basicType&gt;::indexMin;
+<a name="l00151"></a>00151   };
+<a name="l00152"></a>00152   
+<a name="l00153"></a>00153   <span class="keyword">template</span> &lt;&gt;
+<a name="l00154"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html">00154</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">SILVER</a>&gt;
+<a name="l00155"></a>00155   {
+<a name="l00156"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a37d6dcaa1b92aa9a19b4355096a5e677">00156</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00157"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a14b6075ebbe883059325da63ee7e5329">00157</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">true</span>;
+<a name="l00158"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a0fac69f0c51f8cbe5990537977c70788">00158</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00159"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a4c59b4bc7f1c31ad969ec37b8d771ead">00159</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">SILVER</a>;
+<a name="l00160"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a365f00b2dbb24d9e439b719a665c0466">00160</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"SILVER"</span>;}
+<a name="l00161"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a1abb16d250e4a1bd3031d773e053f0f5">00161</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"GI"</span>;}
+<a name="l00162"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#aa945d3a8a40f7078e7a866b3ef69fe35">00162</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=22;
+<a name="l00163"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a9c9389cc0f464b087957c80ec79a6bff">00163</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=26;
+<a name="l00164"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#af29b151f4e48546e18359ab1fc6a9a8f">00164</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=1;
+<a name="l00165"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#abc79095ebb0bfad9cddb651d4fd2fb84">00165</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00166"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#a265c5a02fa2d6b26055f7c367ecd0363">00166</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mayPromoteToY=4;
+<a name="l00167"></a><a class="code" href="structosl_1_1PtypeTraits_3_01SILVER_01_4.html#ac96082055cec3d969c5db09a432909dc">00167</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00168"></a>00168     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>
+<a name="l00169"></a>00169     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UR&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;DL&gt;::mask</a>
+<a name="l00170"></a>00170     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;DR&gt;::mask</a>;
+<a name="l00171"></a>00171   };
+<a name="l00172"></a>00172   
+<a name="l00173"></a>00173   <span class="keyword">template</span> &lt;&gt;
+<a name="l00174"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html">00174</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PSILVER</a>&gt;
+<a name="l00175"></a>00175   {
+<a name="l00176"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#aefe6e4e5459258bf543e68092c338fa2">00176</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00177"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#ad45d70da04d6e30eaf4e5b6b5933f903">00177</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00178"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#a52e8efcadb46c163a17b32a53ce5e60a">00178</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00179"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#a498d33e46af96c149fff1a1622725683">00179</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">GOLD</a>;
+<a name="l00180"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#ab8538d226c2fe13d6f1852c09f4df64a">00180</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PSILVER"</span>;}
+<a name="l00181"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#a7fdf8ac78323361bc3ca1e4c69ca7d70">00181</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"NG"</span>;}
+<a name="l00182"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#a72d326c522b8cd4c2ef1fa444b38532d">00182</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=<a class="code" href="structosl_1_1PtypeTraits_3_01GOLD_01_4.html#a223260d142199850300cfe3eabf903d7">PtypeTraits&lt;GOLD&gt;::moveMask</a>;
+<a name="l00183"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#ac6b320ea73b3aba215bd8015dc072e96">00183</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> basicType=<a class="code" href="namespaceosl.html">SILVER</a>;
+<a name="l00184"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PSILVER_01_4.html#a96a21a405caa19a03a5f9abbe057fd69">00184</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=PtypeTraits&lt;basicType&gt;::indexMin;
+<a name="l00185"></a>00185   };
+<a name="l00186"></a>00186   
+<a name="l00187"></a>00187   <span class="keyword">template</span> &lt;&gt;
+<a name="l00188"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html">00188</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">BISHOP</a>&gt;
+<a name="l00189"></a>00189   {
+<a name="l00190"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a6d7abcf23596d7b10b384aab568d1b03">00190</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00191"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a02955f23aba9ee271510cfcef01e444b">00191</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">true</span>;
+<a name="l00192"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a7126660b9525aaeb11e4d7aa75a958e6">00192</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">true</span>;
+<a name="l00193"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#ac7c4f6597d10bf1d70d48fe3c4b4080c">00193</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">BISHOP</a>;
+<a name="l00194"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a032f8578a4cc5bf95cddd8eddf7f1d68">00194</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"BISHOP"</span>;}
+<a name="l00195"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a9acb6b1cfd3504c0a917209d4dfb611f">00195</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"KA"</span>;}
+<a name="l00196"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a0a3ce987e70dfa26b5d153ca44cdb43a">00196</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=36;
+<a name="l00197"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a250dd071bf44d9e5245be2bfeb7ff792">00197</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=38;
+<a name="l00198"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a94fb0666fba2395da3606e29b5a767d9">00198</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=1;
+<a name="l00199"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a9d3b5eb33d130958dca33f2d7fd7e919">00199</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00200"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#ae94bad28de147cd29c286ceacc165e93">00200</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mayPromoteToY=9;
+<a name="l00201"></a><a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#ab44316fa43195de3f25e711e0f5dc4b5">00201</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00202"></a>00202     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_UL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_UR&gt;::mask</a>
+<a name="l00203"></a>00203     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_DL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_DR&gt;::mask</a>;
+<a name="l00204"></a>00204   };
+<a name="l00205"></a>00205   
+<a name="l00206"></a>00206   <span class="keyword">template</span> &lt;&gt;
+<a name="l00207"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html">00207</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PBISHOP</a>&gt;
+<a name="l00208"></a>00208   {
+<a name="l00209"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#a7afa7335cdd70b0b703de6759aa0517b">00209</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00210"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#a6a47274721a46222568e992372cded0c">00210</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00211"></a>00211     <span class="comment">// 疑問 falseの方がよいのでは?</span>
+<a name="l00212"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#adda5e31dec29f85472d8c7f4dcf137c0">00212</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">true</span>;
+<a name="l00213"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#af6d0bcad7c02e5c8b8142eff2bb716b8">00213</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">PBISHOP</a>;
+<a name="l00214"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#ad762a963bb1d4b5560fd832f8457f3f3">00214</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PBISHOP"</span>;}
+<a name="l00215"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#a6e72b9d54ad83eeacac4d1ebea0f9856">00215</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"UM"</span>;}
+<a name="l00216"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#af838da7880ccdc8a32860ef452c6dbcf">00216</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00217"></a>00217     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_UL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_UR&gt;::mask</a>
+<a name="l00218"></a>00218     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_DL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_DR&gt;::mask</a>
+<a name="l00219"></a>00219     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;L&gt;::mask</a>
+<a name="l00220"></a>00220     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;R&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;D&gt;::mask</a>;
+<a name="l00221"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#a0fa47ad38b5af802a58dee75944f47c5">00221</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> basicType=<a class="code" href="namespaceosl.html">BISHOP</a>;
+<a name="l00222"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PBISHOP_01_4.html#a3cb30d8b2e132fbfef0b86a6491ea697">00222</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=PtypeTraits&lt;basicType&gt;::indexMin;
+<a name="l00223"></a>00223   };
+<a name="l00224"></a>00224   
+<a name="l00225"></a>00225   <span class="keyword">template</span> &lt;&gt;
+<a name="l00226"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html">00226</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">ROOK</a>&gt;
+<a name="l00227"></a>00227   {
+<a name="l00228"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#afeeb5ea63d5444911bd2373d7ac0eabf">00228</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00229"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#ae3a5f01ee1466007541f7d1685aaf175">00229</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">true</span>;
+<a name="l00230"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a41000d5ae91487e85086cddc38d84a64">00230</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">true</span>;
+<a name="l00231"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a1b890fecad1784497d0d63b7ec2753c4">00231</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">ROOK</a>;
+<a name="l00232"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#adeb61a20bfc2e2307c7a90fc71e3f210">00232</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"ROOK"</span>;}
+<a name="l00233"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a05c1957baff9caa659adb36ac48aad20">00233</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"HI"</span>;}
+<a name="l00234"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a1f4711a99113e599603759acc6cb5fce">00234</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=38;
+<a name="l00235"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a434b24e5c9a178a1331be1f451c7896a">00235</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=40;
+<a name="l00236"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#ae3e85ee0708b2c8eee66883e35234f75">00236</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=1;
+<a name="l00237"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a7a091b3d635f3d1160a68f5b9ef3cf7d">00237</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00238"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#abfab3b2cfe681acbcfc3095a56d30f5b">00238</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mayPromoteToY=9;
+<a name="l00239"></a><a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a7c1eeb17862c9d34f73eb57fdf1e3c53">00239</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00240"></a>00240     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_L&gt;::mask</a>
+<a name="l00241"></a>00241     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_R&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_D&gt;::mask</a>;
+<a name="l00242"></a>00242   };
+<a name="l00243"></a>00243   
+<a name="l00244"></a>00244   <span class="keyword">template</span> &lt;&gt;
+<a name="l00245"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html">00245</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">PROOK</a>&gt;
+<a name="l00246"></a>00246   {
+<a name="l00247"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#a5a554efb60a30cfa0b33725470de3c7d">00247</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">false</span>;
+<a name="l00248"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#a8db286ddd4a84ff38705f8e394f9f311">00248</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00249"></a>00249     <span class="comment">// 疑問 falseの方がよいのでは?</span>
+<a name="l00250"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#a70f6479415e8071d08f5fd13d3be6247">00250</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">true</span>;
+<a name="l00251"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#ad7141a21fbd23d417a519f229c4d63c2">00251</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">PROOK</a>;
+<a name="l00252"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#a0f7d4731bcfbcad8c6c6cb90856b9221">00252</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"PROOK"</span>;}
+<a name="l00253"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#a5f094be3bb5dfad77687897b10459e85">00253</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"RY"</span>;}
+<a name="l00254"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#a1de92ff9343beb86a850210e0fa62e63">00254</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00255"></a>00255     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_L&gt;::mask</a>
+<a name="l00256"></a>00256     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_R&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_D&gt;::mask</a>
+<a name="l00257"></a>00257     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UR&gt;::mask</a>
+<a name="l00258"></a>00258     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;DL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;DR&gt;::mask</a>;
+<a name="l00259"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#acfbdffe971ba76afbc7cc1723e8bce03">00259</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> basicType=<a class="code" href="namespaceosl.html">ROOK</a>;
+<a name="l00260"></a><a class="code" href="structosl_1_1PtypeTraits_3_01PROOK_01_4.html#acf23e22075b5edd67b5fa10f11c16767">00260</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=PtypeTraits&lt;basicType&gt;::indexMin;
+<a name="l00261"></a>00261   };
+<a name="l00262"></a>00262   
+<a name="l00263"></a>00263   
+<a name="l00264"></a>00264   <span class="keyword">template</span> &lt;&gt;
+<a name="l00265"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html">00265</a>   <span class="keyword">struct </span>PtypeTraits&lt;<a class="code" href="namespaceosl.html">KING</a>&gt;
+<a name="l00266"></a>00266   {
+<a name="l00267"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a92a88c1acbfc8c36a5b5e537f5b90c1c">00267</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>=<span class="keyword">true</span>;
+<a name="l00268"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#ad41eb5192773215233fdb1a5bde4aee8">00268</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>=<span class="keyword">false</span>;
+<a name="l00269"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#ae08f98114c3ef3551ee71617d933e3b3">00269</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> betterToPromote=<span class="keyword">false</span>;
+<a name="l00270"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a15aca8914a7759c1765a7839095659c5">00270</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> moveType=<a class="code" href="namespaceosl.html">KING</a>;
+<a name="l00271"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a3046404600e4edef94bb429a2d217957">00271</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *name() { <span class="keywordflow">return</span> <span class="stringliteral">"KING"</span>;}
+<a name="l00272"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a5d560a93d0d2b11a1f399dd005366a88">00272</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *csaName() { <span class="keywordflow">return</span> <span class="stringliteral">"OU"</span>;}
+<a name="l00273"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a9263b4c9077186d7b971b7d1d50628e5">00273</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexMin=30;
+<a name="l00274"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a29b3d32434ff5e72a228e27b7702b40e">00274</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> indexLimit=32;
+<a name="l00275"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a610aaac327776d4447c27fa50bd4a080">00275</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackFromY=1;
+<a name="l00276"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a78b141d253d8dec4752a1209d99cd25e">00276</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> dropBlackToY=9;
+<a name="l00277"></a><a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#abf4859b7025f1d7271ce15468eea37bc">00277</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> moveMask=
+<a name="l00278"></a>00278     <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;L&gt;::mask</a>
+<a name="l00279"></a>00279     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;R&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;D&gt;::mask</a>
+<a name="l00280"></a>00280     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;UR&gt;::mask</a>
+<a name="l00281"></a>00281     |<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;DL&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;DR&gt;::mask</a>;
+<a name="l00282"></a>00282   };
+<a name="l00283"></a>00283 
+<a name="l00284"></a>00284   <span class="keyword">template</span>&lt;Ptype T,<span class="keywordtype">bool</span> IsBasic&gt;
+<a name="l00285"></a>00285   <span class="keyword">struct </span>PtypeFunsSub;
+<a name="l00286"></a>00286   
+<a name="l00287"></a>00287   <span class="keyword">template</span>&lt;Ptype T&gt;
+<a name="l00288"></a><a class="code" href="structosl_1_1PtypeFunsSub_3_01T_00_01true_01_4.html">00288</a>   <span class="keyword">struct </span>PtypeFunsSub&lt;T,true&gt;
+<a name="l00289"></a>00289   {
+<a name="l00290"></a>00290 <span class="preprocessor">#if OSL_WORDSIZE == 64</span>
+<a name="l00291"></a>00291 <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> mask_int_t indexMask=<span class="keyword">static_cast&lt;</span>mask_int_t<span class="keyword">&gt;</span>((-1LL&lt;&lt;(PtypeTraits&lt;T&gt;::indexMin))^(-1LL&lt;&lt;(PtypeTraits&lt;T&gt;::indexLimit)));
+<a name="l00292"></a>00292 <span class="preprocessor">#elif OSL_WORDSIZE == 32</span>
+<a name="l00293"></a>00293 <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> mask_int_t indexMask=<span class="keyword">static_cast&lt;</span>mask_int_t<span class="keyword">&gt;</span>((-1&lt;&lt;(PtypeTraits&lt;T&gt;::indexMin&amp;31))^((-1&lt;&lt;(((PtypeTraits&lt;T&gt;::indexLimit-1)&amp;31)))&lt;&lt;1));
+<a name="l00294"></a>00294 <span class="preprocessor">#endif</span>
+<a name="l00295"></a><a class="code" href="structosl_1_1PtypeFunsSub_3_01T_00_01true_01_4.html#ade2db182e10a25e412fe288ee7b6a99f">00295</a> <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> promotePtype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)-8);
+<a name="l00296"></a>00296   };
+<a name="l00297"></a>00297   
+<a name="l00298"></a>00298   <span class="keyword">template</span>&lt;Ptype T&gt;
+<a name="l00299"></a><a class="code" href="structosl_1_1PtypeFunsSub_3_01T_00_01false_01_4.html">00299</a>   <span class="keyword">struct </span>PtypeFunsSub&lt;T,false&gt;
+<a name="l00300"></a>00300   {
+<a name="l00301"></a><a class="code" href="structosl_1_1PtypeFunsSub_3_01T_00_01false_01_4.html">00301</a>     <span class="keyword">static</span> <span class="keyword">const</span> mask_int_t indexMask=<span class="keyword">static_cast&lt;</span>mask_int_t<span class="keyword">&gt;</span>(0);
+<a name="l00302"></a>00302     <span class="comment">//    static const Ptype promotePtype=PTYPE_EMPTY;</span>
+<a name="l00303"></a><a class="code" href="structosl_1_1PtypeFunsSub_3_01T_00_01false_01_4.html#a09ce509ef12d3963d9366ba586dd88c2">00303</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> promotePtype=T;
+<a name="l00304"></a>00304   };
+<a name="l00305"></a>00305   
+<a name="l00306"></a>00306   <span class="keyword">template</span>&lt;Ptype T&gt;
+<a name="l00307"></a><a class="code" href="structosl_1_1PtypeFuns.html">00307</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns</a>
+<a name="l00308"></a>00308   {
+<a name="l00309"></a>00309 <span class="preprocessor">#if OSL_WORDSIZE == 64</span>
+<a name="l00310"></a>00310 <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> indexNum=0;
+<a name="l00311"></a>00311 <span class="preprocessor">#elif OSL_WORDSIZE == 32</span>
+<a name="l00312"></a>00312 <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> indexNum=(PtypeTraits&lt;T&gt;::indexMin &gt;&gt; 5);
+<a name="l00313"></a>00313 <span class="preprocessor">#endif</span>
+<a name="l00314"></a><a class="code" href="structosl_1_1PtypeFuns.html#af4407ddc1ce09693388464fb4da4fabf">00314</a> <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypeFuns.html#af4407ddc1ce09693388464fb4da4fabf">hasLongMove</a>=(PtypeTraits&lt;T&gt;::indexMin&gt;=32);
+<a name="l00315"></a><a class="code" href="structosl_1_1PtypeFuns.html">00315</a>     <span class="keyword">static</span> <span class="keyword">const</span> mask_int_t <a class="code" href="structosl_1_1PtypeFuns.html">indexMask</a>=<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeFunsSub&lt;T,PtypeTraits&lt;T&gt;::isBasic</a>&gt;<a class="code" href="structosl_1_1PtypeFuns.html">::indexMask</a>;
+<a name="l00316"></a><a class="code" href="structosl_1_1PtypeFuns.html#a3aebb1d5e987a9d0f5759299852a6b8c">00316</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="structosl_1_1PtypeFuns.html#a3aebb1d5e987a9d0f5759299852a6b8c">promotePtype</a>=<a class="code" href="namespaceosl.html#afc0dbb976e01595e25a1ecbb5fe446f1">PtypeFunsSub&lt;T,PtypeTraits&lt;T&gt;::canPromote</a>&gt;<a class="code" href="structosl_1_1PtypeFuns.html#a3aebb1d5e987a9d0f5759299852a6b8c">::promotePtype</a>;
+<a name="l00317"></a>00317   };
+<a name="l00318"></a>00318 
+<a name="l00323"></a><a class="code" href="namespaceosl.html#af03be2e990458a47a82c5e49f89b4748">00323</a>   <span class="keyword">enum</span> <a class="code" href="namespaceosl.html#af03be2e990458a47a82c5e49f89b4748" title="ある方向にある駒が移動可能かを表す.">MoveConstraint</a> { 
+<a name="l00325"></a><a class="code" href="namespaceosl.html">00325</a>     <a class="code" href="namespaceosl.html" title="可能でない">CannotMove</a>,
+<a name="l00327"></a><a class="code" href="namespaceosl.html">00327</a>     <a class="code" href="namespaceosl.html" title="promote済みの駒の場合にのみ可能">OnlyPromoted</a>,
+<a name="l00329"></a><a class="code" href="namespaceosl.html">00329</a>     <a class="code" href="namespaceosl.html" title="promoteしていない駒の場合にのみ可能">OnlyBasic</a>,
+<a name="l00331"></a><a class="code" href="namespaceosl.html">00331</a>     <a class="code" href="namespaceosl.html" title="promoteしていようが，いまいが可能">NoConstraint</a>,
+<a name="l00332"></a>00332   };
+<a name="l00333"></a>00333 
+<a name="l00334"></a>00334   <span class="keyword">template</span>&lt;Ptype T,Direction D&gt;
+<a name="l00335"></a><a class="code" href="structosl_1_1PtypeDirectionTraits.html">00335</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1PtypeDirectionTraits.html">PtypeDirectionTraits</a>
+<a name="l00336"></a>00336   {
+<a name="l00337"></a><a class="code" href="structosl_1_1PtypeDirectionTraits.html#a202eab073ea9de0a8f73e1499afb7bc8">00337</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypeDirectionTraits.html#a202eab073ea9de0a8f73e1499afb7bc8">hasMove</a>=(PtypeTraits&lt;T&gt;::moveMask &amp; <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;D&gt;::mask</a>)!=0;
+<a name="l00338"></a><a class="code" href="structosl_1_1PtypeDirectionTraits.html#a231ee2104541c49517eb9198969405e5">00338</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypeDirectionTraits.html#a231ee2104541c49517eb9198969405e5">canMove</a>=
+<a name="l00339"></a>00339     (PtypeTraits&lt;T&gt;::moveMask &amp; <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;D&gt;::mask</a>)!=0 ||
+<a name="l00340"></a>00340     (PtypeTraits&lt;T&gt;::moveMask &amp; 
+<a name="l00341"></a>00341      <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits</a>&lt;<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;D&gt;::longDir</a>&gt;::mask)!=0;
+<a name="l00342"></a><a class="code" href="structosl_1_1PtypeDirectionTraits.html#a862cd76f8779e40e81c99cf59f2f3fa4">00342</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#af03be2e990458a47a82c5e49f89b4748" title="ある方向にある駒が移動可能かを表す.">MoveConstraint</a> <a class="code" href="structosl_1_1PtypeDirectionTraits.html#a862cd76f8779e40e81c99cf59f2f3fa4">moveConstraint</a> =
+<a name="l00343"></a>00343     (<a class="code" href="structosl_1_1PtypeDirectionTraits.html">PtypeDirectionTraits&lt;T,D&gt;::canMove</a> 
+<a name="l00344"></a>00344      ? (<a class="code" href="structosl_1_1PtypeDirectionTraits.html">PtypeDirectionTraits&lt;PtypeFuns&lt;T&gt;::promotePtype</a>,<a class="code" href="namespaceosl.html">D</a>&gt;<a class="code" href="structosl_1_1PtypeDirectionTraits.html#a231ee2104541c49517eb9198969405e5">::canMove</a> 
+<a name="l00345"></a>00345         ? <a class="code" href="namespaceosl.html" title="promoteしていようが，いまいが可能">NoConstraint</a> : <a class="code" href="namespaceosl.html" title="promoteしていない駒の場合にのみ可能">OnlyBasic</a> ) 
+<a name="l00346"></a>00346      : (<a class="code" href="structosl_1_1PtypeDirectionTraits.html">PtypeDirectionTraits</a>&lt;<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<a class="code" href="namespaceosl.html">D</a>&gt;::<a class="code" href="structosl_1_1PtypeDirectionTraits.html#a231ee2104541c49517eb9198969405e5">canMove</a> 
+<a name="l00347"></a>00347         ? <a class="code" href="namespaceosl.html" title="promote済みの駒の場合にのみ可能">OnlyPromoted</a> : <a class="code" href="namespaceosl.html" title="可能でない">CannotMove</a>));
+<a name="l00348"></a>00348   };
+<a name="l00349"></a>00349   
+<a name="l00350"></a>00350   
+<a name="l00351"></a>00351   <span class="keyword">template</span>&lt;Player T&gt;
+<a name="l00352"></a><a class="code" href="structosl_1_1KingTraits.html">00352</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1KingTraits.html">KingTraits</a>
+<a name="l00353"></a>00353   {
+<a name="l00354"></a><a class="code" href="structosl_1_1KingTraits.html#a342762cdc2da336d88bf657781fd6ad8">00354</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1KingTraits.html#a342762cdc2da336d88bf657781fd6ad8">index</a>=<a class="code" href="structosl_1_1PtypeTraits_3_01KING_01_4.html#a9263b4c9077186d7b971b7d1d50628e5">PtypeTraits&lt;KING&gt;::indexMin</a>+PlayerTraits&lt;T&gt;::index;
+<a name="l00355"></a>00355   };
+<a name="l00356"></a>00356 
+<a name="l00357"></a>00357   <span class="keyword">template</span>&lt;Ptype T,Player P&gt;
+<a name="l00358"></a><a class="code" href="structosl_1_1PtypePlayerTraits.html">00358</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1PtypePlayerTraits.html">PtypePlayerTraits</a>
+<a name="l00359"></a>00359   {
+<a name="l00360"></a><a class="code" href="structosl_1_1PtypePlayerTraits.html">00360</a>     <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html">canDropTo</a>(<a class="code" href="classosl_1_1Position.html">Position</a> <span class="comment">/*pos*/</span>,Int2Type&lt;false&gt;)
+<a name="l00361"></a>00361     {
+<a name="l00362"></a>00362       assert(0);
+<a name="l00363"></a>00363       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00364"></a>00364     }
+<a name="l00365"></a><a class="code" href="structosl_1_1PtypePlayerTraits.html">00365</a>     <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html">canDropTo</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos,Int2Type&lt;true&gt;)
+<a name="l00366"></a>00366     {
+<a name="l00367"></a>00367       <span class="keywordflow">if</span> (PtypeTraits&lt;T&gt;::dropBlackFromY == 1)
+<a name="l00368"></a>00368         <span class="keywordflow">return</span> <span class="keyword">true</span>; 
+<a name="l00369"></a>00369 
+<a name="l00370"></a>00370       <span class="keywordflow">if</span> (P==<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00371"></a>00371         <span class="keywordflow">return</span> pos.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &gt;= PtypeTraits&lt;T&gt;::dropBlackFromY;
+<a name="l00372"></a>00372       <span class="keywordflow">else</span>
+<a name="l00373"></a>00373         <span class="keywordflow">return</span> pos.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &lt;= <a class="code" href="classosl_1_1Position.html#bca101b5adfd67ddbdf49f9ad5652265">Position::reverseY</a>(PtypeTraits&lt;T&gt;::dropBlackFromY);
+<a name="l00374"></a>00374     }
+<a name="l00375"></a><a class="code" href="structosl_1_1PtypePlayerTraits.html">00375</a>     <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html">canDropTo</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos)
+<a name="l00376"></a>00376     {
+<a name="l00377"></a>00377       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html">canDropTo</a>(pos,Int2Type&lt;<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeTraits&lt;T&gt;::isBasic</a>&gt;());
+<a name="l00378"></a>00378     }
+<a name="l00383"></a><a class="code" href="structosl_1_1PtypePlayerTraits.html">00383</a>     <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html" title="posにある駒がpromoteする可能性があるか? 先手BISHOPが49,58,59,69などにいる場合は可ǽ性がないが，このｻ...">mayPromote</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos,Int2Type&lt;true&gt;)
+<a name="l00384"></a>00384     {
+<a name="l00385"></a>00385       <span class="keywordflow">if</span> (PtypeTraits&lt;T&gt;::mayPromoteToY == 9)
+<a name="l00386"></a>00386         <span class="keywordflow">return</span> <span class="keyword">true</span>; 
+<a name="l00387"></a>00387 
+<a name="l00388"></a>00388       <span class="keywordflow">if</span> (P==<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00389"></a>00389         <span class="keywordflow">return</span> pos.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &lt;= PtypeTraits&lt;T&gt;::mayPromoteToY;
+<a name="l00390"></a>00390       <span class="keywordflow">else</span>
+<a name="l00391"></a>00391         <span class="keywordflow">return</span> pos.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &gt;= <a class="code" href="classosl_1_1Position.html#bca101b5adfd67ddbdf49f9ad5652265">Position::reverseY</a>(PtypeTraits&lt;T&gt;::mayPromoteToY);
+<a name="l00392"></a>00392     }
+<a name="l00393"></a><a class="code" href="structosl_1_1PtypePlayerTraits.html">00393</a>     <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html" title="posにある駒がpromoteする可能性があるか? 先手BISHOPが49,58,59,69などにいる場合は可ǽ性がないが，このｻ...">mayPromote</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos)
+<a name="l00394"></a>00394     {
+<a name="l00395"></a>00395       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1PtypePlayerTraits.html" title="posにある駒がpromoteする可能性があるか? 先手BISHOPが49,58,59,69などにいる場合は可ǽ性がないが，このｻ...">mayPromote</a>(pos,Int2Type&lt;<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeTraits&lt;T&gt;::isBasic</a> &amp;&amp;
+<a name="l00396"></a>00396                         <a class="code" href="namespaceosl.html#afc0dbb976e01595e25a1ecbb5fe446f1">PtypeTraits&lt;T&gt;::canPromote</a>&gt;());
+<a name="l00397"></a>00397     }
+<a name="l00398"></a>00398   };
+<a name="l00399"></a>00399   
+<a name="l00400"></a>00400   
+<a name="l00401"></a>00401 } <span class="comment">// namespace osl</span>
+<a name="l00402"></a>00402 
+<a name="l00403"></a>00403 <span class="preprocessor">#endif </span><span class="comment">/* _PTYPETRAITS_H */</span>
+<a name="l00404"></a>00404 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00405"></a>00405 <span class="comment">// ;;; mode:c++</span>
+<a name="l00406"></a>00406 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00407"></a>00407 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

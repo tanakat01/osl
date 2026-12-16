@@ -1,0 +1,445 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::record::KanjiMove</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1record.html">record</a>      </li>
+      <li><a class="el" href="classosl_1_1record_1_1KanjiMove.html">osl::record::KanjiMove</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-types">Private 型</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::record::KanjiMove</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::record::KanjiMove" -->
+<p>Parse kanji records such as "７六歩", the style of which is generally used to write Shogi records in Japanese.  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1record_1_1KanjiMove-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a136860318a3bb4cda69b96a12ae1d6dd">KanjiMove</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#acf8e6241322085229547381cdfb0b9c4">~KanjiMove</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#ac926df12d754da8fdd032ada368e2cff">strToMove</a> (const std::string &amp;, const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const <a class="el" href="classosl_1_1Move.html">Move</a> &amp;last_move) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Convert a Japanese string (one token) to a move object.  <a href="#ac926df12d754da8fdd032ada368e2cff"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#ae38cc72a45c64d489c11d1a34b5bb272">setVerbose</a> (bool <a class="el" href="classosl_1_1record_1_1KanjiMove.html#a62c0f0503530a81c52899c62c798113e">verbose</a>)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a61164b96fc14933555140ec3d68fad69">toSquare</a> (const std::string &amp;) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#aedc533a9b34006034194061a98f0909d">toPtype</a> (const std::string &amp;) const </td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1record_1_1KanjiMove.html">KanjiMove</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a809ad7487d01a4fed55a4bb60ac86fd9">instance</a> ()</td></tr>
+<tr><td colspan="2"><h2><a name="pri-types"></a>
+Private 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef std::list&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#ac46241febcad2b2848f603481a805b25">found_moves_t</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef std::unordered_map<br class="typebreak"/>
+&lt; std::string, <a class="el" href="classosl_1_1Square.html">Square</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a703a058a6b24ff51818d4e7f27700c54">str2position_t</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef std::unordered_map<br class="typebreak"/>
+&lt; std::string, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a7aafdd179891ed19c2062f8265a5ef01">str2piece_t</a></td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a089c409972bb2179f60a90734e4c74e3">selectCandidates</a> (<a class="el" href="classosl_1_1record_1_1KanjiMove.html#ac46241febcad2b2848f603481a805b25">found_moves_t</a> &amp;found, std::string &amp;str, const <a class="el" href="classosl_1_1Square.html">Square</a> &amp;to_pos, const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> &amp;player) const </td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a703a058a6b24ff51818d4e7f27700c54">str2position_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a65075befe79795153da5045960ab1eec">str2position</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a7aafdd179891ed19c2062f8265a5ef01">str2piece_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">str2piece</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a62c0f0503530a81c52899c62c798113e">verbose</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>Parse kanji records such as "７六歩", the style of which is generally used to write Shogi records in Japanese. </p>
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00019">19</a> 行で定義されています。</p>
+<hr/><h2>型定義</h2>
+<a class="anchor" id="ac46241febcad2b2848f603481a805b25"></a><!-- doxytag: member="osl::record::KanjiMove::found_moves_t" ref="ac46241febcad2b2848f603481a805b25" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::list&lt;<a class="el" href="classosl_1_1Move.html">Move</a>&gt; <a class="el" href="classosl_1_1record_1_1KanjiMove.html#ac46241febcad2b2848f603481a805b25">osl::record::KanjiMove::found_moves_t</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00038">38</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a7aafdd179891ed19c2062f8265a5ef01"></a><!-- doxytag: member="osl::record::KanjiMove::str2piece_t" ref="a7aafdd179891ed19c2062f8265a5ef01" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::unordered_map&lt;std::string, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&gt; <a class="el" href="classosl_1_1record_1_1KanjiMove.html#a7aafdd179891ed19c2062f8265a5ef01">osl::record::KanjiMove::str2piece_t</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00046">46</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a703a058a6b24ff51818d4e7f27700c54"></a><!-- doxytag: member="osl::record::KanjiMove::str2position_t" ref="a703a058a6b24ff51818d4e7f27700c54" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::unordered_map&lt;std::string, <a class="el" href="classosl_1_1Square.html">Square</a>&gt; <a class="el" href="classosl_1_1record_1_1KanjiMove.html#a703a058a6b24ff51818d4e7f27700c54">osl::record::KanjiMove::str2position_t</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00044">44</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="a136860318a3bb4cda69b96a12ae1d6dd"></a><!-- doxytag: member="osl::record::KanjiMove::KanjiMove" ref="a136860318a3bb4cda69b96a12ae1d6dd" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::record::KanjiMove::KanjiMove </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00219">219</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="kanjiPrint_8h_source.html#l00146">osl::record::StandardCharacters::dan</a>, <a class="el" href="kanjiMove_8h_source.html#l00047">str2piece</a>, <a class="el" href="kanjiMove_8h_source.html#l00045">str2position</a>, と <a class="el" href="kanjiPrint_8h_source.html#l00148">osl::record::StandardCharacters::suji</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acf8e6241322085229547381cdfb0b9c4"></a><!-- doxytag: member="osl::record::KanjiMove::~KanjiMove" ref="acf8e6241322085229547381cdfb0b9c4" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::record::KanjiMove::~KanjiMove </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00255">255</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a809ad7487d01a4fed55a4bb60ac86fd9"></a><!-- doxytag: member="osl::record::KanjiMove::instance" ref="a809ad7487d01a4fed55a4bb60ac86fd9" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1record_1_1KanjiMove.html">osl::record::KanjiMove</a> &amp; osl::record::KanjiMove::instance </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00493">493</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a089c409972bb2179f60a90734e4c74e3"></a><!-- doxytag: member="osl::record::KanjiMove::selectCandidates" ref="a089c409972bb2179f60a90734e4c74e3" args="(found_moves_t &amp;found, std::string &amp;str, const Square &amp;to_pos, const Player &amp;player) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::record::KanjiMove::selectCandidates </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#ac46241febcad2b2848f603481a805b25">found_moves_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>found</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>str</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Square.html">Square</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>to_pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>player</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00278">278</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="eucToLang_8cc_source.html#l00014">osl::misc::eucToLang()</a>, <a class="el" href="basic__type_8h_source.html#l01125">osl::Move::from()</a>, <a class="el" href="kanjiCode_8h_source.html#l00046">K_HIDARI</a>, <a class="el" href="kanjiCode_8h_source.html#l00051">K_HIKU</a>, <a class="el" href="kanjiCode_8h_source.html#l00045">K_MIGI</a>, <a class="el" href="kanjiCode_8h_source.html#l00048">K_SHITA</a>, <a class="el" href="kanjiCode_8h_source.html#l00049">K_SUGU</a>, <a class="el" href="kanjiCode_8h_source.html#l00047">K_UE</a>, <a class="el" href="kanjiCode_8h_source.html#l00052">K_YUKU</a>, <a class="el" href="evalTraits_8h_source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h_source.html#l00092">osl::eval::min()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+<p>参照元 <a class="el" href="kanjiMove_8cc_source.html#l00361">strToMove()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae38cc72a45c64d489c11d1a34b5bb272"></a><!-- doxytag: member="osl::record::KanjiMove::setVerbose" ref="ae38cc72a45c64d489c11d1a34b5bb272" args="(bool verbose)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::record::KanjiMove::setVerbose </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00031">31</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ac926df12d754da8fdd032ada368e2cff"></a><!-- doxytag: member="osl::record::KanjiMove::strToMove" ref="ac926df12d754da8fdd032ada368e2cff" args="(const std::string &amp;, const NumEffectState &amp;state, const Move &amp;last_move) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> osl::record::KanjiMove::strToMove </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>orig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Convert a Japanese string (one token) to a move object. </p>
+
+<p><p>eliminate duplicate moves </p>
+</p>
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00361">361</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="numEffectState_8cc_source.html#l01105">osl::NumEffectState::generateWithFullUnpromotions()</a>, <a class="el" href="basic__type_8h_source.html#l01095">osl::Move::INVALID()</a>, <a class="el" href="basic__type_8h_source.html#l01150">osl::Move::isDrop()</a>, <a class="el" href="basic__type_8h_source.html#l01147">osl::Move::isPromotion()</a>, <a class="el" href="kanjiCode_8h_source.html#l00013">K_BLACK_SIGN</a>, <a class="el" href="kanjiCode_8h_source.html#l00055">K_FUNARI</a>, <a class="el" href="kanjiCode_8h_source.html#l00054">K_NARU</a>, <a class="el" href="kanjiCode_8h_source.html#l00053">K_ONAZI</a>, <a class="el" href="kanjiCode_8h_source.html#l00118">K_RESIGN</a>, <a class="el" href="basic__type_8h_source.html#l01174">osl::Move::oldPtype()</a>, <a class="el" href="kanjiMove_8cc_source.html#l00278">selectCandidates()</a>, <a class="el" href="basic__type_8h_source.html#l01132">osl::Move::to()</a>, <a class="el" href="kanjiMove_8cc_source.html#l00269">toPtype()</a>, <a class="el" href="kanjiMove_8cc_source.html#l00260">toSquare()</a>, <a class="el" href="simpleState_8h_source.html#l00220">osl::SimpleState::turn()</a>, と <a class="el" href="kanjiMove_8h_source.html#l00048">verbose</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aedc533a9b34006034194061a98f0909d"></a><!-- doxytag: member="osl::record::KanjiMove::toPtype" ref="aedc533a9b34006034194061a98f0909d" args="(const std::string &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">osl::Ptype</a> osl::record::KanjiMove::toPtype </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00269">269</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="kanjiMove_8h_source.html#l00047">str2piece</a>.</p>
+
+<p>参照元 <a class="el" href="kanjiMove_8cc_source.html#l00361">strToMove()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a61164b96fc14933555140ec3d68fad69"></a><!-- doxytag: member="osl::record::KanjiMove::toSquare" ref="a61164b96fc14933555140ec3d68fad69" args="(const std::string &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Square.html">osl::Square</a> osl::record::KanjiMove::toSquare </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a> の <a class="el" href="kanjiMove_8cc_source.html#l00260">260</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="kanjiMove_8h_source.html#l00045">str2position</a>.</p>
+
+<p>参照元 <a class="el" href="kanjiMove_8cc_source.html#l00361">strToMove()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="abba4242369984a10994e7ee2ba7be3ee"></a><!-- doxytag: member="osl::record::KanjiMove::str2piece" ref="abba4242369984a10994e7ee2ba7be3ee" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a7aafdd179891ed19c2062f8265a5ef01">str2piece_t</a> <a class="el" href="classosl_1_1record_1_1KanjiMove.html#abba4242369984a10994e7ee2ba7be3ee">osl::record::KanjiMove::str2piece</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="kanjiMove_8cc_source.html#l00219">KanjiMove()</a>, と <a class="el" href="kanjiMove_8cc_source.html#l00269">toPtype()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a65075befe79795153da5045960ab1eec"></a><!-- doxytag: member="osl::record::KanjiMove::str2position" ref="a65075befe79795153da5045960ab1eec" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1record_1_1KanjiMove.html#a703a058a6b24ff51818d4e7f27700c54">str2position_t</a> <a class="el" href="classosl_1_1record_1_1KanjiMove.html#a65075befe79795153da5045960ab1eec">osl::record::KanjiMove::str2position</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00045">45</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="kanjiMove_8cc_source.html#l00219">KanjiMove()</a>, と <a class="el" href="kanjiMove_8cc_source.html#l00260">toSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a62c0f0503530a81c52899c62c798113e"></a><!-- doxytag: member="osl::record::KanjiMove::verbose" ref="a62c0f0503530a81c52899c62c798113e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1record_1_1KanjiMove.html#a62c0f0503530a81c52899c62c798113e">osl::record::KanjiMove::verbose</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a> の <a class="el" href="kanjiMove_8h_source.html#l00048">48</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="kanjiMove_8cc_source.html#l00361">strToMove()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="kanjiMove_8h_source.html">kanjiMove.h</a></li>
+<li><a class="el" href="kanjiMove_8cc_source.html">kanjiMove.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:48に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

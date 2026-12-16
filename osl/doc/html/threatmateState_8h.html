@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>threatmateState.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>threatmateState.h</h1><code>#include &quot;<a class="el" href="carray_8h-source.html">osl/misc/carray.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="move_8h-source.html">osl/move.h</a>&quot;</code><br>
+<code>#include &lt;iosfwd&gt;</code><br>
+
+<p>
+<div class="dynheader">
+threatmateState.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="threatmateState_8h__incl.gif" border="0" usemap="#threatmateState.h_map" alt=""></center>
+<map name="threatmateState.h_map">
+<area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="240,84,368,111"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="672,84,763,111"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="627,316,720,343"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="544,239,635,265"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="711,161,815,188"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="353,316,447,343"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="795,316,904,343"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="715,239,805,265"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="threatmateState_8h__dep__incl.gif" border="0" usemap="#threatmateState.hdep_map" alt=""></center>
+<map name="threatmateState.hdep_map">
+<area shape="rect" href="dualThreatmateState_8h.html" title="dualThreatmateState.h" alt="" coords="2203,84,2373,111"><area shape="rect" href="threatmateState_8cc.html" title="threatmateState.cc" alt="" coords="2397,84,2544,111"><area shape="rect" href="quiescenceRecord_8h.html" title="quiescenceRecord.h" alt="" coords="2123,161,2269,188"><area shape="rect" href="dualThreatmateState_8cc.html" title="dualThreatmateState.cc" alt="" coords="2293,161,2469,188"><area shape="rect" href="quiescenceSearch_8h.html" title="quiescenceSearch.h" alt="" coords="483,239,632,265"><area shape="rect" href="quiescenceLog_8cc.html" title="quiescenceLog.cc" alt="" coords="5,316,139,343"><area shape="rect" href="quiescenceSearch2_8h.html" title="quiescenceSearch2.h" alt="" coords="2779,393,2936,420"><area shape="rect" href="simpleHashRecord_8h.html" title="simpleHashRecord.h" alt="" coords="2120,239,2272,265"><area shape="rect" href="quiescenceRecord_8cc.html" title="quiescenceRecord.cc" alt="" coords="3928,239,4083,265"><area shape="rect" href="quiescenceSearch_8tcc.html" title="quiescenceSearch.tcc" alt="" coords="536,316,696,343"><area shape="rect" href="quiescenceSearch_8cc.html" title="quiescenceSearch.cc" alt="" coords="641,393,796,420"><area shape="rect" href="opening-validator_8cc.html" title="opening&#45;validator.cc" alt="" coords="439,393,588,420"><area shape="rect" href="searchFramework_8tcc.html" title="searchFramework.tcc" alt="" coords="771,316,925,343"><area shape="rect" href="quiescencestat_8cc.html" title="quiescencestat.cc" alt="" coords="163,316,299,343"><area shape="rect" href="range-vs-nodes_8cc.html" title="mtdf から QuiescenceSearch を呼ぶ時に良いrangeを求める." alt="" coords="323,316,461,343"><area shape="rect" href="nullWindowSearch_8tcc.html" title="nullWindowSearch.tcc" alt="" coords="929,393,1087,420"><area shape="rect" href="nullWindowSearch_8cc.html" title="nullWindowSearch.cc" alt="" coords="932,471,1084,497"><area shape="rect" href="mtdf_8cc.html" title="mtdf.cc" alt="" coords="1241,471,1308,497"><area shape="rect" href="quiescenceSearch2_8tcc.html" title="quiescenceSearch2.tcc" alt="" coords="2833,471,3001,497"><area shape="rect" href="quiescenceSearch2_8cc.html" title="quiescenceSearch2.cc" alt="" coords="2731,548,2893,575"><area shape="rect" href="openingStatistics_8cc.html" title="openingStatistics.cc" alt="" coords="2948,548,3097,575"><area shape="rect" href="alphaBeta2_8cc.html" title="alphaBeta2.cc" alt="" coords="2031,471,2143,497"><area shape="rect" href="quiescence2stat_8cc.html" title="quiescence2stat.cc" alt="" coords="2425,471,2569,497"><area shape="rect" href="breakThreatmate_8h.html" title="breakThreatmate.h" alt="" coords="1669,316,1813,343"><area shape="rect" href="category__perf_8cc.html" title="カテゴリの成績を測る" alt="" coords="1408,471,1533,497"><area shape="rect" href="categoryUtil_8h.html" title="categoryUtil.h" alt="" coords="1681,393,1791,420"><area shape="rect" href="pass_8h.html" title="pass.h" alt="" coords="1531,316,1595,343"><area shape="rect" href="moveGenerator_8h.html" title="moveGenerator.h" alt="" coords="1865,393,1999,420"><area shape="rect" href="sacrificeCheck_8h.html" title="sacrificeCheck.h" alt="" coords="2184,316,2307,343"><area shape="rect" href="searchState_8cc.html" title="searchState.cc" alt="" coords="2324,393,2441,420"><area shape="rect" href="searchState2_8cc.html" title="searchState2.cc" alt="" coords="2175,393,2300,420"><area shape="rect" href="searchBase_8h.html" title="searchBase.h" alt="" coords="2648,393,2755,420"><area shape="rect" href="searchState2_8h.html" title="searchState2.h" alt="" coords="1989,316,2109,343"><area shape="rect" href="searchWindow_8h.html" title="searchWindow.h" alt="" coords="2640,316,2763,343"><area shape="rect" href="facade_8cc.html" title="facade.cc" alt="" coords="2381,316,2464,343"><area shape="rect" href="historyToTable_8cc.html" title="historyToTable.cc" alt="" coords="2488,316,2616,343"><area shape="rect" href="searchPlayer_8cc.html" title="searchPlayer.cc" alt="" coords="2787,316,2907,343"><area shape="rect" href="dotAnalyzer_8cc.html" title="dotAnalyzer.cc" alt="" coords="2931,316,3045,343"><area shape="rect" href="dotAnalyzerAll_8cc.html" title="dotAnalyzerAll.cc" alt="" coords="3069,316,3200,343"><area shape="rect" href="dotAnalyzerProof_8cc.html" title="dotAnalyzerProof.cc" alt="" coords="3224,316,3371,343"><area shape="rect" href="dotWriter_8cc.html" title="dotWriter.cc" alt="" coords="3395,316,3491,343"><area shape="rect" href="tableAnalyzer_8cc.html" title="tableAnalyzer.cc" alt="" coords="3515,316,3640,343"><area shape="rect" href="searchMoveSet_8cc.html" title="searchMoveSet.cc" alt="" coords="3664,316,3803,343"><area shape="rect" href="searchMoveVector_8cc.html" title="searchMoveVector.cc" alt="" coords="949,316,1104,343"><area shape="rect" href="simpleHashRecord_8cc.html" title="simpleHashRecord.cc" alt="" coords="1128,316,1285,343"><area shape="rect" href="simpleHashTable_8cc.html" title="simpleHashTable.cc" alt="" coords="1309,316,1456,343"><area shape="rect" href="standardMoveGenerator_8h.html" title="standardMoveGenerator.h" alt="" coords="1247,393,1433,420"><area shape="rect" href="breakThreatmate_8cc.html" title="breakThreatmate.cc" alt="" coords="1508,393,1657,420"><area shape="rect" href="moveGenerator_8cc.html" title="moveGenerator.cc" alt="" coords="1863,471,2001,497"></map>
+</div>
+
+<p>
+<a href="threatmateState_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1search.html">osl::search</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1ThreatmateState.html">osl::search::ThreatmateState</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰めろを考慮した詰将棋探索のための状態管理.  <a href="classosl_1_1search_1_1ThreatmateState.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1search.html#a284d6e816e0a022f6f42f7fafb49a7d">osl::search::operator&lt;&lt;</a> (std::ostream &amp;, ThreatmateState)</td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

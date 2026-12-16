@@ -1,0 +1,443 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>addEffect8.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>addEffect8.tcc</h1><a href="addEffect8_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _MOVE_GENERATOR_ADD_EFFECT8_TCC</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _MOVE_GENERATOR_ADD_EFFECT8_TCC</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="addEffect8_8h.html">osl/move_generator/addEffect8.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="open_8h.html">osl/move_generator/open.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="addEffect8Table_8h.html">osl/move_generator/addEffect8Table.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;boost/static_assert.hpp&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">using namespace </span>osl;
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>move_generator
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016     <span class="keyword">namespace </span>{
+<a name="l00025"></a>00025       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00026"></a><a class="code" href="namespaceosl_1_1move__generator.html">00026</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="短い利きを持つ駒のdropによる手生成.">generateShortDrop</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00027"></a>00027       {
+<a name="l00028"></a>00028         <a class="code" href="classosl_1_1Position.html">Position</a> targetForP=target.<a class="code" href="classosl_1_1Position.html#fea33d7ced6e472048f03e4f9892bc8f">positionForBlack</a>(P);
+<a name="l00029"></a>00029         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00030"></a>00030           <a class="code" href="classosl_1_1Position.html">Position</a> pos=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#58de79b1744ae2aaf52419a8bb6f08e7" title="ptypeの駒を打って敵の玉の8近傍に短い利きがつく地点の相対位置.">getDropPosition</a>(T,targetForP,i);
+<a name="l00031"></a>00031           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>()) <span class="keywordflow">break</span>;
+<a name="l00032"></a>00032           pos=pos.<a class="code" href="classosl_1_1Position.html#fea33d7ced6e472048f03e4f9892bc8f">positionForBlack</a>&lt;P&gt;();
+<a name="l00033"></a>00033           <span class="keywordflow">if</span>(state.getPieceAt(pos).isEmpty() &amp;&amp;
+<a name="l00034"></a>00034              (T!=<a class="code" href="namespaceosl.html">PAWN</a> || !state.isPawnMaskSet&lt;P&gt;(pos.<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>()))){
+<a name="l00035"></a>00035             <span class="keywordflow">if</span>((T==<a class="code" href="namespaceosl.html">BISHOP</a> || T==<a class="code" href="namespaceosl.html">ROOK</a>) &amp;&amp; 
+<a name="l00036"></a>00036                state.hasEffectBy&lt;PlayerTraits&lt;P&gt;::opponent&gt;(pos)) <span class="keywordflow">continue</span>;
+<a name="l00037"></a>00037             action.dropMove(pos,T,P);
+<a name="l00038"></a>00038           }
+<a name="l00039"></a>00039         }
+<a name="l00040"></a>00040       }
+<a name="l00041"></a>00041 
+<a name="l00052"></a>00052       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00053"></a><a class="code" href="namespaceosl_1_1move__generator.html">00053</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="方向を決めて，long dropを作成する．">generateLongDropWithOffset</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> to,<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset,<span class="keywordtype">int</span> countMax,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00054"></a>00054         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=PlayerTraits&lt;P&gt;::opponent;
+<a name="l00055"></a>00055         <span class="keywordtype">int</span> count=0;
+<a name="l00056"></a>00056         <span class="keywordflow">for</span>(;;){
+<a name="l00057"></a>00057           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p;
+<a name="l00058"></a>00058           <span class="keywordflow">for</span>(;(p=state.getPieceAt(from)).isEmpty();from+=offset){
+<a name="l00059"></a>00059             <span class="keywordflow">if</span>(T==<a class="code" href="namespaceosl.html">LANCE</a>)
+<a name="l00060"></a>00060               action.dropMove(from,T,P);
+<a name="l00061"></a>00061             <span class="keywordflow">else</span> <span class="keywordflow">if</span>(!state.hasEffectBy&lt;altP&gt;(from)){
+<a name="l00062"></a>00062               action.dropMove(from,T,P);
+<a name="l00063"></a>00063               <span class="keywordflow">if</span>(++count&gt;=countMax) <span class="keywordflow">return</span>;
+<a name="l00064"></a>00064             }
+<a name="l00065"></a>00065           }
+<a name="l00066"></a>00066           <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;()) <span class="keywordflow">return</span>;
+<a name="l00067"></a>00067           <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(),from,to).<a class="code" href="namespaceosl.html">hasEffect</a>()) <span class="keywordflow">return</span>;
+<a name="l00068"></a>00068           from+=offset;
+<a name="l00069"></a>00069         }
+<a name="l00070"></a>00070       }
+<a name="l00071"></a>00071       
+<a name="l00081"></a>00081       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00082"></a><a class="code" href="namespaceosl_1_1move__generator.html">00082</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="長い利きを持つ駒のdropによる手生成.">generateLongDrop</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00083"></a>00083       {
+<a name="l00084"></a>00084         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>(T==<a class="code" href="namespaceosl.html">ROOK</a> || T==<a class="code" href="namespaceosl.html">BISHOP</a> || T==<a class="code" href="namespaceosl.html">LANCE</a>);
+<a name="l00085"></a>00085         <span class="comment">// 8近傍以内へのdropはshort扱いで作る．</span>
+<a name="l00086"></a>00086         generateShortDrop&lt;P,T,Action&gt;(state,target,action);
+<a name="l00087"></a>00087         <a class="code" href="classosl_1_1Position.html">Position</a> targetForP=target.positionForBlack(P);
+<a name="l00088"></a>00088         <span class="comment">// 8近傍に駒がある時(王手にならない)に直接方向の利き</span>
+<a name="l00089"></a>00089         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00090"></a>00090           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#88feb987ba0b28375814d47ef1815ae1" title="ptypeの駒を打って敵の玉の8近傍に長い利きをつける.">getLongDropDirect</a>(T,targetForP,i);
+<a name="l00091"></a>00091           <span class="keywordflow">if</span>(offset.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>()) <span class="keywordflow">break</span>;
+<a name="l00092"></a>00092           offset=offset.<a class="code" href="classosl_1_1Offset.html">blackOffset</a>&lt;P&gt;();
+<a name="l00093"></a>00093           <a class="code" href="classosl_1_1Position.html">Position</a> pos=target+offset;
+<a name="l00094"></a>00094           assert(pos.isOnBoard());
+<a name="l00095"></a>00095           <a class="code" href="classosl_1_1Position.html">Position</a> from=pos+offset;
+<a name="l00096"></a>00096           <span class="keywordflow">if</span>(state.getPieceAt(pos).isEmpty()){
+<a name="l00097"></a>00097             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.getPieceAt(from);
+<a name="l00098"></a>00098             <span class="comment">// 一つ置いて短い利きの時のみOK</span>
+<a name="l00099"></a>00099             <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;() ||
+<a name="l00100"></a>00100                !state.hasEffectByPiece(p,pos)) <span class="keywordflow">continue</span>;
+<a name="l00101"></a>00101             from+=offset;
+<a name="l00102"></a>00102           }
+<a name="l00103"></a>00103           generateLongDropWithOffset&lt;P,T,Action&gt;(state,pos,from,offset,2,action);
+<a name="l00104"></a>00104         }
+<a name="l00105"></a>00105         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00106"></a>00106           <a class="code" href="namespaceosl_1_1move__generator.html">PO</a> po=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#bee23dfe3c2e93ca3014f9977619a6cf" title="ptypeの駒を打って敵の玉の8近傍に長い利きをつける.">getLongDropPosition</a>(T,targetForP,i);
+<a name="l00107"></a>00107           <span class="keywordflow">if</span>(po.first.isPieceStand()) <span class="keywordflow">break</span>;
+<a name="l00108"></a>00108           <a class="code" href="classosl_1_1Position.html">Position</a> pos=po.first.positionForBlack&lt;P&gt;();
+<a name="l00109"></a>00109           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=po.second.blackOffset&lt;P&gt;();
+<a name="l00110"></a>00110           assert(!offset.zero());
+<a name="l00111"></a>00111           generateLongDropWithOffset&lt;P,T,Action&gt;(state,pos-offset,pos,offset,2,action);
+<a name="l00112"></a>00112         }
+<a name="l00113"></a>00113         <span class="keywordflow">if</span>(T==<a class="code" href="namespaceosl.html">BISHOP</a>){
+<a name="l00114"></a>00114           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00115"></a>00115             <a class="code" href="namespaceosl_1_1move__generator.html">POO</a> poo=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#d2bcb97f25d9f2b44122f3938924648b" title="ptypeの駒を打って敵の玉の8近傍に長い利きをつける.">getLongDrop2Position</a>(T,targetForP,i);
+<a name="l00116"></a>00116             <span class="keywordflow">if</span>(poo.first.isPieceStand()) <span class="keywordflow">break</span>;
+<a name="l00117"></a>00117             <a class="code" href="classosl_1_1Position.html">Position</a> pos=poo.first.positionForBlack&lt;P&gt;();
+<a name="l00118"></a>00118             <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset1=poo.second.first.blackOffset&lt;P&gt;();
+<a name="l00119"></a>00119             assert(!offset1.zero());
+<a name="l00120"></a>00120             <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset2=poo.second.second.blackOffset&lt;P&gt;();
+<a name="l00121"></a>00121             assert(!offset2.zero());
+<a name="l00122"></a>00122             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.getPieceAt(pos);
+<a name="l00123"></a>00123             <span class="keywordflow">if</span>(p.isEmpty()){
+<a name="l00124"></a>00124               generateLongDropWithOffset&lt;P,T,Action&gt;(state,pos-offset1,
+<a name="l00125"></a>00125                                                      pos,offset1,2,action);
+<a name="l00126"></a>00126               generateLongDropWithOffset&lt;P,T,Action&gt;(state,pos-offset2,
+<a name="l00127"></a>00127                                                      pos+offset2,offset2,1,
+<a name="l00128"></a>00128                                                      action);
+<a name="l00129"></a>00129             }
+<a name="l00130"></a>00130             <span class="keywordflow">else</span> <span class="keywordflow">if</span>(p.isOnBoardByOwner&lt;P&gt;()){
+<a name="l00131"></a>00131               <span class="keywordflow">if</span>(state.hasEffectByPiece(p,pos-offset1)){
+<a name="l00132"></a>00132                 generateLongDropWithOffset&lt;P,T,Action&gt;(state,pos-offset1,
+<a name="l00133"></a>00133                                                        pos+offset1,offset1,
+<a name="l00134"></a>00134                                                        2,action);
+<a name="l00135"></a>00135               }
+<a name="l00136"></a>00136               <span class="keywordflow">if</span>(state.hasEffectByPiece(p,pos-offset2)){
+<a name="l00137"></a>00137                 generateLongDropWithOffset&lt;P,T,Action&gt;(state,pos-offset2,
+<a name="l00138"></a>00138                                                        pos+offset2,offset2,
+<a name="l00139"></a>00139                                                        2,action);
+<a name="l00140"></a>00140               }
+<a name="l00141"></a>00141             }
+<a name="l00142"></a>00142           }
+<a name="l00143"></a>00143         }
+<a name="l00144"></a>00144       }
+<a name="l00145"></a>00145 
+<a name="l00155"></a>00155       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> isPromote&gt;
+<a name="l00156"></a><a class="code" href="namespaceosl_1_1move__generator.html">00156</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="unblockableな動きでunblockableな利きをつける手生成.">generateShortMove</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> attacker,
+<a name="l00157"></a>00157                              <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00158"></a>00158       {
+<a name="l00159"></a>00159         <a class="code" href="classosl_1_1Position.html">Position</a> from=attacker.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00160"></a>00160         <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(from,target).blackOffset32&lt;P&gt;();
+<a name="l00161"></a>00161         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00162"></a>00162           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> o=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#a7f5cb7c735eed70328a9d597c27eaa8" title="ptypeの駒を動かして(長い動きも可 )敵の玉の8近傍に短い利きがつく地点の相対位置.">getShortMoveOffset</a>(isPromote,T,o32,i);
+<a name="l00163"></a>00163           <span class="keywordflow">if</span>(o.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>()) <span class="keywordflow">break</span>;
+<a name="l00164"></a>00164           <a class="code" href="classosl_1_1Position.html">Position</a> pos=target+o.<a class="code" href="classosl_1_1Offset.html">blackOffset</a>&lt;P&gt;();
+<a name="l00165"></a>00165           <span class="keywordflow">if</span>(!pos.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>()) <span class="keywordflow">continue</span>;
+<a name="l00166"></a>00166           <span class="keywordflow">if</span>(isPromote &amp;&amp;
+<a name="l00167"></a>00167              !from.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;() &amp;&amp;
+<a name="l00168"></a>00168              !pos.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;()) <span class="keywordflow">continue</span>;
+<a name="l00169"></a>00169           <span class="keywordflow">if</span>(!isPromote &amp;&amp; 
+<a name="l00170"></a>00170              (T==<a class="code" href="namespaceosl.html">PAWN</a> ? pos.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;() :
+<a name="l00171"></a>00171               (<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeTraits&lt;T&gt;::isBasic</a> 
+<a name="l00172"></a>00172                &amp;&amp; !<a class="code" href="structosl_1_1PtypePlayerTraits.html">PtypePlayerTraits&lt;T,P&gt;::canDropTo</a>(pos))))
+<a name="l00173"></a>00173             <span class="keywordflow">continue</span>;
+<a name="l00174"></a>00174           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.getPieceAt(pos);
+<a name="l00175"></a>00175           <span class="keywordflow">if</span>(p.template canMoveOn&lt;P&gt;()){
+<a name="l00176"></a>00176             action.unknownMove(from,pos,p,
+<a name="l00177"></a>00177                                (isPromote ? <a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a> : T),
+<a name="l00178"></a>00178                                isPromote,P);
+<a name="l00179"></a>00179           }
+<a name="l00180"></a>00180         }
+<a name="l00181"></a>00181       }
+<a name="l00182"></a>00182 
+<a name="l00195"></a>00195       <span class="keyword">template</span>&lt;Player P,Ptype T&gt;
+<a name="l00196"></a><a class="code" href="namespaceosl_1_1move__generator.html">00196</a>       <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="fromにプレイヤーPの種類Tの駒があったら利きがある盤面かどうか.">canAddLongEffect</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>&amp; blocker,<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset)
+<a name="l00197"></a>00197       {
+<a name="l00198"></a>00198         <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p;
+<a name="l00199"></a>00199         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Position.html">Position</a> pos=to+offset;pos!=from;pos+=offset){
+<a name="l00200"></a>00200           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.getPieceAt(pos);
+<a name="l00201"></a>00201           <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00202"></a>00202             <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;() ||
+<a name="l00203"></a>00203                !<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(),pos,to).<a class="code" href="namespaceosl.html">hasEffect</a>()){
+<a name="l00204"></a>00204               blocker=p;
+<a name="l00205"></a>00205               assert(!blocker.<a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">isEdge</a>());
+<a name="l00206"></a>00206               <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00207"></a>00207             }
+<a name="l00208"></a>00208           }
+<a name="l00209"></a>00209         }
+<a name="l00210"></a>00210         <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00211"></a>00211       }
+<a name="l00223"></a>00223       <span class="keyword">template</span>&lt;Player P,Ptype T&gt;
+<a name="l00224"></a><a class="code" href="namespaceosl_1_1move__generator.html">00224</a>       <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="fromにプレイヤーPの種類Tの駒があったら利きがある盤面かどうか.">canAddLongEffect</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>&amp; blocker)
+<a name="l00225"></a>00225       {
+<a name="l00226"></a>00226         <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a897cf86536cc4b44d0487ee7f12315b4" title="Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを Shortの利きのoffsetの場合はそれ自身を返､...">getShortOffset</a>(<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(from,to));
+<a name="l00227"></a>00227         <span class="keywordflow">return</span> canAddLongEffect&lt;P,T&gt;(state,from,to,blocker,offset);
+<a name="l00228"></a>00228       }
+<a name="l00239"></a>00239       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> canPromote&gt;
+<a name="l00240"></a><a class="code" href="namespaceosl_1_1move__generator.html">00240</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html" title="長い利きも持つ駒の手生成.">generateLongMove</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> attacker,
+<a name="l00241"></a>00241                             <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00242"></a>00242       {
+<a name="l00243"></a>00243         <a class="code" href="classosl_1_1Position.html">Position</a> from=attacker.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00244"></a>00244         <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(from,target).blackOffset32&lt;P&gt;();
+<a name="l00245"></a>00245         <span class="comment">// 間の敵の駒を取る</span>
+<a name="l00246"></a>00246         <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a> op=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#20f54939ea505306c9ff901add53db9e" title="ptypeの駒が敵の駒がなければ8近傍に長い利きがある場合.">getBetweenOffset</a>(T,o32);
+<a name="l00247"></a>00247         <span class="keywordflow">if</span>(!op.first.zero()){
+<a name="l00248"></a>00248           <a class="code" href="classosl_1_1Position.html">Position</a> pos=target+op.first.blackOffset&lt;P&gt;();
+<a name="l00249"></a>00249           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=op.second.blackOffset&lt;P&gt;();
+<a name="l00250"></a>00250           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>()){
+<a name="l00251"></a>00251             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> blocker=<a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>();
+<a name="l00252"></a>00252             <span class="keywordflow">if</span>(!canAddLongEffect&lt;P,T&gt;(state,from,pos,blocker,-offset) &amp;&amp;
+<a name="l00253"></a>00253                state.hasEffectByPiece(attacker,blocker.<a class="code" href="classosl_1_1Piece.html">position</a>())){
+<a name="l00254"></a>00254               assert(!blocker.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>() &amp;&amp; !blocker.<a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">isEdge</a>());
+<a name="l00255"></a>00255               <a class="code" href="classosl_1_1Position.html">Position</a> pos1=blocker.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00256"></a>00256               <span class="keywordflow">if</span>(blocker.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00257"></a>00257                 <span class="comment">// open</span>
+<a name="l00258"></a>00258                 <a class="code" href="classosl_1_1move__generator_1_1Open.html" title="長い利きを止めている駒を動かして, 利きを伸ばす.">Open&lt;P&gt;::generate</a>
+<a name="l00259"></a>00259                   (state,blocker,action,pos,
+<a name="l00260"></a>00260                    <a class="code" href="namespaceosl.html">longToShort</a>(<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a15ac80dc69803143026149fcaebeb6e6">getLongDirection</a>&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(pos,from).blackOffset32&lt;P&gt;())));
+<a name="l00261"></a>00261               }
+<a name="l00262"></a>00262               <span class="keywordflow">else</span>{
+<a name="l00263"></a>00263                 <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a> &amp;&amp; T!=<a class="code" href="namespaceosl.html">LANCE</a> &amp;&amp; 
+<a name="l00264"></a>00264                    (from.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;() || pos1.canPromote&lt;P&gt;())){
+<a name="l00265"></a>00265                   action.unknownMove(from,pos1,state.getPieceAt(pos1),
+<a name="l00266"></a>00266                                      <a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00267"></a>00267                 }
+<a name="l00268"></a>00268                 <span class="keywordflow">else</span> <span class="keywordflow">if</span> (T!=<a class="code" href="namespaceosl.html">LANCE</a> || <a class="code" href="structosl_1_1PtypePlayerTraits.html">PtypePlayerTraits&lt;KNIGHT,P&gt;::canDropTo</a>(pos1))
+<a name="l00269"></a>00269                   action.unknownMove(from,pos1,state.getPieceAt(pos1),T,<span class="keyword">false</span>,P);
+<a name="l00270"></a>00270               }
+<a name="l00271"></a>00271             }
+<a name="l00272"></a>00272           }
+<a name="l00273"></a>00273         }
+<a name="l00274"></a>00274         <span class="comment">// 移動後に短い利きで迫る</span>
+<a name="l00275"></a>00275         <span class="comment">// promoteなし</span>
+<a name="l00276"></a>00276         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00277"></a>00277           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> o=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#a7f5cb7c735eed70328a9d597c27eaa8" title="ptypeの駒を動かして(長い動きも可 )敵の玉の8近傍に短い利きがつく地点の相対位置.">getShortMoveOffset</a>(<span class="keyword">false</span>,T,o32,i);
+<a name="l00278"></a>00278           <span class="keywordflow">if</span>(o.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>()) <span class="keywordflow">break</span>;
+<a name="l00279"></a>00279           <a class="code" href="classosl_1_1Position.html">Position</a> pos=target+o.<a class="code" href="classosl_1_1Offset.html">blackOffset</a>&lt;P&gt;();
+<a name="l00280"></a>00280           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; 
+<a name="l00281"></a>00281              (T==<a class="code" href="namespaceosl.html">LANCE</a> || !<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a> || 
+<a name="l00282"></a>00282               (!from.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;() &amp;&amp; (!pos.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;()))) &amp;&amp;
+<a name="l00283"></a>00283              state.getPieceAt(pos).template canMoveOn&lt;P&gt;() &amp;&amp;
+<a name="l00284"></a>00284              state.hasEffectByPiece(attacker,pos) &amp;&amp;
+<a name="l00285"></a>00285              <span class="comment">// 2段目に成らずに香車が動くことはない</span>
+<a name="l00286"></a>00286              (T!=<a class="code" href="namespaceosl.html">LANCE</a> || <a class="code" href="structosl_1_1PtypePlayerTraits.html">PtypePlayerTraits&lt;KNIGHT,P&gt;::canDropTo</a>(pos))
+<a name="l00287"></a>00287              ){
+<a name="l00288"></a>00288             action.unknownMove(from,pos,state.getPieceAt(pos),
+<a name="l00289"></a>00289                                T,<span class="keyword">false</span>,P);
+<a name="l00290"></a>00290           }
+<a name="l00291"></a>00291         }
+<a name="l00292"></a>00292         <span class="comment">// promoteの可能性</span>
+<a name="l00293"></a>00293         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00294"></a>00294           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> o=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#a7f5cb7c735eed70328a9d597c27eaa8" title="ptypeの駒を動かして(長い動きも可 )敵の玉の8近傍に短い利きがつく地点の相対位置.">getShortMoveOffset</a>(<span class="keyword">true</span>,T,o32,i);
+<a name="l00295"></a>00295           <span class="keywordflow">if</span>(o.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>()) <span class="keywordflow">break</span>;
+<a name="l00296"></a>00296           <a class="code" href="classosl_1_1Position.html">Position</a> pos=target+o.<a class="code" href="classosl_1_1Offset.html">blackOffset</a>&lt;P&gt;();
+<a name="l00297"></a>00297           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; state.getPieceAt(pos).template canMoveOn&lt;P&gt;() &amp;&amp;
+<a name="l00298"></a>00298              (from.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;() || pos.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;()) &amp;&amp;
+<a name="l00299"></a>00299              state.hasEffectByPiece(attacker,pos)
+<a name="l00300"></a>00300              ){
+<a name="l00301"></a>00301             action.unknownMove(from,pos,state.getPieceAt(pos),
+<a name="l00302"></a>00302                                <a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00303"></a>00303           }
+<a name="l00304"></a>00304         }
+<a name="l00305"></a>00305         <span class="comment">// 移動後に長い利きで迫る</span>
+<a name="l00306"></a>00306         <span class="keywordflow">if</span>(T!=<a class="code" href="namespaceosl.html">LANCE</a>){
+<a name="l00307"></a>00307           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;;i++){
+<a name="l00308"></a>00308             <a class="code" href="namespaceosl_1_1move__generator.html" title="利きをつける手を生成するためのテーブル．">OffsetPair</a> op=<a class="code" href="namespaceosl_1_1move__generator.html">Add_Effect8_Table</a>.<a class="code" href="classosl_1_1move__generator_1_1AddEffect8Table.html#497f0ffef1ad3b4012efdd3ed729aae3" title="ptypeの駒を動かして敵の玉の8近傍に長い利きがつく地点の相対位置.">getLongMoveOffset</a>(T,o32,i);
+<a name="l00309"></a>00309             <span class="keywordflow">if</span>(op.first.zero()) <span class="keywordflow">break</span>;
+<a name="l00310"></a>00310             <a class="code" href="classosl_1_1Position.html">Position</a> pos1=target+op.first.blackOffset&lt;P&gt;();
+<a name="l00311"></a>00311             <a class="code" href="classosl_1_1Position.html">Position</a> pos2=target+op.second.blackOffset&lt;P&gt;();
+<a name="l00312"></a>00312             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> blocker=<a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>();
+<a name="l00313"></a>00313             <span class="keywordflow">if</span>(pos1.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; pos2.isOnBoard() &amp;&amp;
+<a name="l00314"></a>00314                state.getPieceAt(pos1).template canMoveOn&lt;P&gt;() &amp;&amp;
+<a name="l00315"></a>00315                state.hasEffectByPiece(attacker,pos1) &amp;&amp;
+<a name="l00316"></a>00316                canAddLongEffect&lt;P,T&gt;(state,pos1,pos2,blocker)){
+<a name="l00317"></a>00317               <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a> &amp;&amp; 
+<a name="l00318"></a>00318                  (from.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>&lt;P&gt;() || pos1.canPromote&lt;P&gt;())){
+<a name="l00319"></a>00319                 action.unknownMove(from,pos1,state.getPieceAt(pos1),
+<a name="l00320"></a>00320                                    <a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00321"></a>00321               }
+<a name="l00322"></a>00322               <span class="keywordflow">else</span> action.unknownMove(from,pos1,state.getPieceAt(pos1),T,<span class="keyword">false</span>,P);
+<a name="l00323"></a>00323             }
+<a name="l00324"></a>00324           }
+<a name="l00325"></a>00325         }
+<a name="l00326"></a>00326       }
+<a name="l00327"></a>00327 
+<a name="l00331"></a>00331       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00332"></a>00332       <span class="keyword">class </span>ShortPieceAction
+<a name="l00333"></a>00333       {
+<a name="l00334"></a><a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">00334</a>         <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00335"></a><a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">00335</a>         <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>;
+<a name="l00336"></a><a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">00336</a>         Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>;
+<a name="l00337"></a>00337       <span class="keyword">public</span>:
+<a name="l00338"></a>00338         ShortPieceAction(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; s,<a class="code" href="classosl_1_1Position.html">Position</a> p,Action&amp; a)
+<a name="l00339"></a>00339           :<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(s),<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>(p),<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>(a)
+<a name="l00340"></a>00340         {}
+<a name="l00344"></a>00344         <span class="keywordtype">void</span> operator()(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p)
+<a name="l00345"></a>00345         {
+<a name="l00346"></a>00346           <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#ae8e067b09d7aa8747e17bd19fc39be21" title="promote可能な種類の駒がpromoteしているかどうかをチェックする">isPromotedNotKingGold</a>())
+<a name="l00347"></a>00347             {
+<a name="l00348"></a>00348               generateShortMove&lt;P,PtypeFuns&lt;T&gt;::promotePtype,Action,<span class="keyword">false</span>&gt;(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,p,<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00349"></a>00349             }
+<a name="l00350"></a>00350           <span class="keywordflow">else</span>
+<a name="l00351"></a>00351             {
+<a name="l00352"></a>00352               generateShortMove&lt;P,T,Action,true&gt;(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,p,<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00353"></a>00353               generateShortMove&lt;P,T,Action,false&gt;(state,p,target,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00354"></a>00354             }  
+<a name="l00355"></a>00355         }
+<a name="l00356"></a>00356       };
+<a name="l00357"></a>00357 
+<a name="l00361"></a>00361       <span class="keyword">template</span> &lt;Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00362"></a>00362       <span class="keyword">class </span>GoldAction
+<a name="l00363"></a>00363       {
+<a name="l00364"></a>00364         <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00365"></a>00365         <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>;
+<a name="l00366"></a>00366         Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>;
+<a name="l00367"></a>00367       <span class="keyword">public</span>:
+<a name="l00368"></a>00368         GoldAction(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; s,<a class="code" href="classosl_1_1Position.html">Position</a> p,Action&amp; a)
+<a name="l00369"></a>00369           :<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(s),<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>(p),<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>(a)
+<a name="l00370"></a>00370         {}
+<a name="l00374"></a>00374         <span class="keywordtype">void</span> operator()(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p)
+<a name="l00375"></a>00375         {
+<a name="l00376"></a>00376           generateShortMove&lt;P,GOLD,Action,false&gt;(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,p,<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00377"></a>00377         }
+<a name="l00378"></a>00378       };
+<a name="l00379"></a>00379 
+<a name="l00383"></a>00383       <span class="keyword">template</span> &lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00384"></a>00384       <span class="keyword">class </span>LongPieceAction
+<a name="l00385"></a>00385       {
+<a name="l00386"></a>00386         <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00387"></a>00387         <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>;
+<a name="l00388"></a>00388         Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>;
+<a name="l00389"></a>00389       <span class="keyword">public</span>:
+<a name="l00390"></a>00390         LongPieceAction(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; s,<a class="code" href="classosl_1_1Position.html">Position</a> p,Action&amp; a)
+<a name="l00391"></a>00391           :<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(s),<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>(p),<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>(a)
+<a name="l00392"></a>00392         {}
+<a name="l00396"></a>00396         <span class="keywordtype">void</span> operator()(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p)
+<a name="l00397"></a>00397         {
+<a name="l00398"></a>00398           <a class="code" href="classosl_1_1Position.html">Position</a> from=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00399"></a>00399           <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#ae8e067b09d7aa8747e17bd19fc39be21" title="promote可能な種類の駒がpromoteしているかどうかをチェックする">isPromotedNotKingGold</a>())
+<a name="l00400"></a>00400             {
+<a name="l00401"></a>00401               <span class="keywordflow">if</span> (T==<a class="code" href="namespaceosl.html">LANCE</a>)
+<a name="l00402"></a>00402                 generateShortMove&lt;P,PtypeFuns&lt;T&gt;::promotePtype,Action,<span class="keyword">false</span>&gt;(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,p,<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00403"></a>00403               <span class="keywordflow">else</span>
+<a name="l00404"></a>00404                 generateLongMove&lt;P,PtypeFuns&lt;T&gt;::promotePtype,Action,<span class="keyword">false</span>&gt;(state,p,target,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00405"></a>00405             }
+<a name="l00406"></a>00406           <span class="keywordflow">else</span>
+<a name="l00407"></a>00407             {
+<a name="l00408"></a>00408               generateLongMove&lt;P,T,Action,true&gt;(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,p,<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,<a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00409"></a>00409             }  
+<a name="l00410"></a>00410         }
+<a name="l00411"></a>00411       };
+<a name="l00412"></a>00412 
+<a name="l00413"></a>00413       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00414"></a><a class="code" href="namespaceosl_1_1move__generator.html">00414</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html">generateShort</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,
+<a name="l00415"></a>00415                          Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00416"></a>00416       {
+<a name="l00417"></a>00417         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>((<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeTraits&lt;T&gt;::isBasic</a>));
+<a name="l00418"></a>00418         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>((<a class="code" href="namespaceosl.html#afc0dbb976e01595e25a1ecbb5fe446f1">PtypeTraits&lt;T&gt;::canPromote</a>));
+<a name="l00419"></a>00419         <span class="keyword">typedef</span> ShortPieceAction&lt;P,T,Action&gt; action_t;
+<a name="l00420"></a>00420         action_t gkAction(state,target,action);
+<a name="l00421"></a>00421         state.template forEachOnBoard&lt;P,T,action_t&gt;(gkAction);
+<a name="l00423"></a>00423         <span class="keywordflow">if</span> (state.template hasPieceOnStand&lt;P,T&gt;()){
+<a name="l00424"></a>00424           generateShortDrop&lt;P,T,Action&gt;(state,target,action);
+<a name="l00425"></a>00425         }
+<a name="l00426"></a>00426       }
+<a name="l00427"></a>00427 
+<a name="l00428"></a>00428       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00429"></a><a class="code" href="namespaceosl_1_1move__generator.html">00429</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html">generateLong</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,
+<a name="l00430"></a>00430                         Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00431"></a>00431       {
+<a name="l00432"></a>00432         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>((<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeTraits&lt;T&gt;::isBasic</a>));
+<a name="l00433"></a>00433         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>((<a class="code" href="namespaceosl.html#afc0dbb976e01595e25a1ecbb5fe446f1">PtypeTraits&lt;T&gt;::canPromote</a>));
+<a name="l00434"></a>00434         <span class="keyword">typedef</span> LongPieceAction&lt;P,T,Action&gt; action_t;
+<a name="l00435"></a>00435         action_t gkAction(state,target,action);
+<a name="l00436"></a>00436         state.template forEachOnBoard&lt;P,T,action_t&gt;(gkAction);
+<a name="l00437"></a>00437       }
+<a name="l00438"></a>00438 
+<a name="l00439"></a>00439       <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00440"></a><a class="code" href="namespaceosl_1_1move__generator.html">00440</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator.html">generateGold</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,
+<a name="l00441"></a>00441                         Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00442"></a>00442       {
+<a name="l00443"></a>00443         <span class="keyword">typedef</span> GoldAction&lt;P,Action&gt; action_t;
+<a name="l00444"></a>00444         action_t gkAction(state,target,action);
+<a name="l00445"></a>00445         state.template forEachOnBoard&lt;P,GOLD,action_t&gt;(gkAction);
+<a name="l00447"></a>00447         <span class="keywordflow">if</span> (state.template hasPieceOnStand&lt;P,GOLD&gt;()){
+<a name="l00448"></a>00448           generateShortDrop&lt;P,GOLD,Action&gt;(state,target,action);
+<a name="l00449"></a>00449         }
+<a name="l00450"></a>00450       }
+<a name="l00451"></a>00451     }
+<a name="l00452"></a>00452 
+<a name="l00453"></a>00453     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00454"></a>00454     <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action&gt;
+<a name="l00455"></a>00455     <span class="keywordtype">void</span> AddEffect8&lt;P&gt;::
+<a name="l00456"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html#32c3cccec7b9b8f06111b87ea3fa40e2">00456</a>     generateBigDrop(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00457"></a>00457     {
+<a name="l00458"></a>00458       <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>=state.getKingPosition&lt;PlayerTraits&lt;P&gt;::opponent&gt;();
+<a name="l00459"></a>00459       <span class="keywordflow">if</span> (state.template hasPieceOnStand&lt;P,BISHOP&gt;()){
+<a name="l00460"></a>00460         generateLongDrop&lt;P,BISHOP,Action&gt;(state,target,action);
+<a name="l00461"></a>00461       }
+<a name="l00462"></a>00462       <span class="keywordflow">if</span> (state.template hasPieceOnStand&lt;P,ROOK&gt;()){
+<a name="l00463"></a>00463         generateLongDrop&lt;P,ROOK,Action&gt;(state,target,action);
+<a name="l00464"></a>00464       }
+<a name="l00465"></a>00465     }
+<a name="l00466"></a>00466 
+<a name="l00467"></a>00467     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00468"></a>00468     <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action&gt;
+<a name="l00469"></a>00469     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html" title="敵の8近傍に利きを付ける． 王手の手は重複を避けるために，なるべく生成しない (意図せずに王手になるのは...">AddEffect8&lt;P&gt;::</a>
+<a name="l00470"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html#90dbf2ca0c94a87b8cfa6aba9560059d">00470</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html" title="敵の8近傍に利きを付ける． 王手の手は重複を避けるために，なるべく生成しない (意図せずに王手になるのは...">    generateNotBigDrop</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00471"></a>00471     {
+<a name="l00472"></a>00472       <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>=state.getKingPosition&lt;PlayerTraits&lt;P&gt;::opponent&gt;();
+<a name="l00473"></a>00473       generateShort&lt;P,PAWN,Action&gt;(state,target,action);
+<a name="l00474"></a>00474       generateLong&lt;P,LANCE,Action&gt;(state,target,action);
+<a name="l00475"></a>00475       <span class="keywordflow">if</span> (state.template hasPieceOnStand&lt;P,LANCE&gt;()){
+<a name="l00476"></a>00476         generateLongDrop&lt;P,LANCE,Action&gt;(state,target,action);
+<a name="l00477"></a>00477       }
+<a name="l00478"></a>00478       generateShort&lt;P,KNIGHT,Action&gt;(state,target,action);
+<a name="l00479"></a>00479       generateShort&lt;P,SILVER,Action&gt;(state,target,action);
+<a name="l00480"></a>00480       generateGold&lt;P,Action&gt;(state,target,action);
+<a name="l00481"></a>00481       <span class="comment">// no king move</span>
+<a name="l00482"></a>00482       generateLong&lt;P,BISHOP,Action&gt;(state,target,action);
+<a name="l00483"></a>00483       generateLong&lt;P,ROOK,Action&gt;(state,target,action);
+<a name="l00484"></a>00484     }
+<a name="l00485"></a>00485 
+<a name="l00486"></a>00486     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00487"></a>00487     <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action&gt;
+<a name="l00488"></a>00488     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html" title="敵の8近傍に利きを付ける． 王手の手は重複を避けるために，なるべく生成しない (意図せずに王手になるのは...">AddEffect8&lt;P&gt;::</a>
+<a name="l00489"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html#e210e63a78d772b387978dada8ebf2a1">00489</a> <a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html" title="敵の8近傍に利きを付ける． 王手の手は重複を避けるために，なるべく生成しない (意図せずに王手になるのは...">    generate</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)
+<a name="l00490"></a>00490     {
+<a name="l00491"></a>00491       <a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html#90dbf2ca0c94a87b8cfa6aba9560059d" title="大駒のdrop以外">generateNotBigDrop</a>(state,action);
+<a name="l00492"></a>00492       <a class="code" href="classosl_1_1move__generator_1_1AddEffect8.html#32c3cccec7b9b8f06111b87ea3fa40e2" title="大駒のdrop">generateBigDrop</a>(state,action);
+<a name="l00493"></a>00493     }
+<a name="l00494"></a>00494   }
+<a name="l00495"></a>00495 }
+<a name="l00496"></a>00496 <span class="preprocessor">#endif </span><span class="comment">/* _MOVE_GENERATOR_ADD_EFFECT8_TCC */</span>
+<a name="l00497"></a>00497 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00498"></a>00498 <span class="comment">// ;;; mode:c++</span>
+<a name="l00499"></a>00499 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00500"></a>00500 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:04 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

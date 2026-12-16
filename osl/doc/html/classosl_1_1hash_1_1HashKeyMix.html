@@ -1,0 +1,703 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1hash.html">hash</a>::<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;</h1><!-- doxytag: class="osl::hash::HashKeyMix" -->2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないことがない)であることを assertで確認しながら動くHashKey  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1hash_1_1HashKeyMix__coll__graph.gif" border="0" usemap="#osl_1_1hash_1_1HashKeyMix_3_01hash1__t_00_01hash2__t_01_4__coll__map" alt="Collaboration graph"></center>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1hash_1_1HashKeyMix-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#3c8e2cff245922ac69d7e2d895ca5203">HashKeyMix</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#fa9300c7aa5254a65de5609862de1b30">HashKeyMix</a> (unsigned int v0, unsigned int v1, unsigned int v2, unsigned int v3, unsigned int v4, unsigned int v5)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#ec999d7f3b4440b1ec8f0a1089439eff">isSameBoard</a> (const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;key) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#e6dd8d9611870eeec179d3777a74ccfa">operator+=</a> (const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#401d4acb9a16ddbd4e721a20ea3404cc">operator-=</a> (const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#9bb2761096a0dda44dbe8608f89887e6">blackStand</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#0d0bb76e5e64251fed9e42412542be32">changeTurn</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#92607a8adf859e369ae00f369fba2ed5">setPlayer</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#9175d8d51fd6f1b5e48d191cf2de1fd5">isPlayerOfTurn</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#a92ac0e3f550a1bda6ce1a5403d22a9f">size</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#9a7c1dcbf18c49e929a6d2368352bd96">value</a> (unsigned int i) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#d002e99b2cb77b1c713b35cdac23658b">setRandom</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">hash1_t const &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#db09079e39e35a3fd5ed95cdb144baba">getHash1</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">hash1_t &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#d88053bddbffde7a553a7d599e006392">getHash1</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">hash2_t const &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#9562babc63b5e966fddd04874be52bc1">getHash2</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">hash2_t &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#2a2d3c15ffe74d95085d1ed41c7c53b1">getHash2</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">hash1_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">hash2_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a></td></tr>
+
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#d88497d6e411a7cc600cc9949c2efd5a">operator==</a> (<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> const &amp;l, <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> const &amp;r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#dcaff0bf3210375197b46a8f479ee840">operator&lt;</a> (<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> const &amp;l, <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> const &amp;r)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ここの順序はset等に入れるためだけに使うので，完全に一致する必要はない  <a href="#dcaff0bf3210375197b46a8f479ee840"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#85d33871139a0b5672ece6a9fe902a16">operator!=</a> (const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;h1, const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a> &amp;h2)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;typename hash1_t, typename hash2_t&gt;<br>
+ class osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;</h3>
+
+2つのhashKey(たとえばHashKey32とHashKey64)を保持して， 常に同じ結果(片方で一致して片方で一致しないことがない)であることを assertで確認しながら動くHashKey 
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00017">17</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="3c8e2cff245922ac69d7e2d895ca5203"></a><!-- doxytag: member="osl::hash::HashKeyMix::HashKeyMix" ref="3c8e2cff245922ac69d7e2d895ca5203" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fa9300c7aa5254a65de5609862de1b30"></a><!-- doxytag: member="osl::hash::HashKeyMix::HashKeyMix" ref="fa9300c7aa5254a65de5609862de1b30" args="(unsigned int v0, unsigned int v1, unsigned int v2, unsigned int v3, unsigned int v4, unsigned int v5)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>v0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>v1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>v2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>v3</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>v4</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>v5</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="db09079e39e35a3fd5ed95cdb144baba"></a><!-- doxytag: member="osl::hash::HashKeyMix::getHash1" ref="db09079e39e35a3fd5ed95cdb144baba" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">hash1_t const&amp; <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::getHash1           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>.</p>
+
+<p>参照元 <a class="el" href="hashKeyMix_8h-source.html#l00033">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::isSameBoard()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00041">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator+=()</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00046">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator-=()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d88053bddbffde7a553a7d599e006392"></a><!-- doxytag: member="osl::hash::HashKeyMix::getHash1" ref="d88053bddbffde7a553a7d599e006392" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">hash1_t&amp; <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::getHash1           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9562babc63b5e966fddd04874be52bc1"></a><!-- doxytag: member="osl::hash::HashKeyMix::getHash2" ref="9562babc63b5e966fddd04874be52bc1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">hash2_t const&amp; <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::getHash2           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+<p>参照元 <a class="el" href="hashKeyMix_8h-source.html#l00033">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::isSameBoard()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00041">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator+=()</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00046">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator-=()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2a2d3c15ffe74d95085d1ed41c7c53b1"></a><!-- doxytag: member="osl::hash::HashKeyMix::getHash2" ref="2a2d3c15ffe74d95085d1ed41c7c53b1" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">hash2_t&amp; <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::getHash2           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ec999d7f3b4440b1ec8f0a1089439eff"></a><!-- doxytag: member="osl::hash::HashKeyMix::isSameBoard" ref="ec999d7f3b4440b1ec8f0a1089439eff" args="(const HashKeyMix &amp;key) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::isSameBoard           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00033">33</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00021">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash1()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00023">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash2()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e6dd8d9611870eeec179d3777a74ccfa"></a><!-- doxytag: member="osl::hash::HashKeyMix::operator+=" ref="e6dd8d9611870eeec179d3777a74ccfa" args="(const HashKeyMix &amp;r)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&amp; <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::operator+=           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00021">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash1()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00023">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash2()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="401d4acb9a16ddbd4e721a20ea3404cc"></a><!-- doxytag: member="osl::hash::HashKeyMix::operator-=" ref="401d4acb9a16ddbd4e721a20ea3404cc" args="(const HashKeyMix &amp;r)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&amp; <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::operator-=           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00021">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash1()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00023">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash2()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9bb2761096a0dda44dbe8608f89887e6"></a><!-- doxytag: member="osl::hash::HashKeyMix::blackStand" ref="9bb2761096a0dda44dbe8608f89887e6" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::blackStand           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0d0bb76e5e64251fed9e42412542be32"></a><!-- doxytag: member="osl::hash::HashKeyMix::changeTurn" ref="0d0bb76e5e64251fed9e42412542be32" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::changeTurn           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="92607a8adf859e369ae00f369fba2ed5"></a><!-- doxytag: member="osl::hash::HashKeyMix::setPlayer" ref="92607a8adf859e369ae00f369fba2ed5" args="(Player p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::setPlayer           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9175d8d51fd6f1b5e48d191cf2de1fd5"></a><!-- doxytag: member="osl::hash::HashKeyMix::isPlayerOfTurn" ref="9175d8d51fd6f1b5e48d191cf2de1fd5" args="(Player p) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::isPlayerOfTurn           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a92ac0e3f550a1bda6ce1a5403d22a9f"></a><!-- doxytag: member="osl::hash::HashKeyMix::size" ref="a92ac0e3f550a1bda6ce1a5403d22a9f" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::size           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>, と <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>.</p>
+
+<p>参照元 <a class="el" href="hashKeyMix_8h-source.html#l00073">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9a7c1dcbf18c49e929a6d2368352bd96"></a><!-- doxytag: member="osl::hash::HashKeyMix::value" ref="9a7c1dcbf18c49e929a6d2368352bd96" args="(unsigned int i) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::value           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>i</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00069">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::size()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d002e99b2cb77b1c713b35cdac23658b"></a><!-- doxytag: member="osl::hash::HashKeyMix::setRandom" ref="d002e99b2cb77b1c713b35cdac23658b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::setRandom           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00078">78</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="hashKeyMix_8h-source.html#l00019">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash1</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00020">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::hash2</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="d88497d6e411a7cc600cc9949c2efd5a"></a><!-- doxytag: member="osl::hash::HashKeyMix::operator==" ref="d88497d6e411a7cc600cc9949c2efd5a" args="(HashKeyMix const &amp;l, HashKeyMix const &amp;r)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator==           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; const &amp;&nbsp;</td>
+          <td class="paramname"> <em>l</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; const &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00082">82</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dcaff0bf3210375197b46a8f479ee840"></a><!-- doxytag: member="osl::hash::HashKeyMix::operator&lt;" ref="dcaff0bf3210375197b46a8f479ee840" args="(HashKeyMix const &amp;l, HashKeyMix const &amp;r)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator&lt;           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; const &amp;&nbsp;</td>
+          <td class="paramname"> <em>l</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; const &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ここの順序はset等に入れるためだけに使うので，完全に一致する必要はない 
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00090">90</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="85d33871139a0b5672ece6a9fe902a16"></a><!-- doxytag: member="osl::hash::HashKeyMix::operator!=" ref="85d33871139a0b5672ece6a9fe902a16" args="(const HashKeyMix &amp;h1, const HashKeyMix &amp;h2)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator!=           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>h1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">HashKeyMix</a>&lt; hash1_t, hash2_t &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>h2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="261f3705f94eba5c483d7c0ff89e2753"></a><!-- doxytag: member="osl::hash::HashKeyMix::hash1" ref="261f3705f94eba5c483d7c0ff89e2753" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">hash1_t <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#261f3705f94eba5c483d7c0ff89e2753">hash1</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="hashKeyMix_8h-source.html#l00051">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::blackStand()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00056">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::changeTurn()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00021">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash1()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00064">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::isPlayerOfTurn()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00033">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::isSameBoard()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00041">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator+=()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00046">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator-=()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00060">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::setPlayer()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00078">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::setRandom()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00069">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::size()</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00073">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3191dc99948d0e3ca8f6a3581dfb425a"></a><!-- doxytag: member="osl::hash::HashKeyMix::hash2" ref="3191dc99948d0e3ca8f6a3581dfb425a" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename hash1_t, typename hash2_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">hash2_t <a class="el" href="classosl_1_1hash_1_1HashKeyMix.html">osl::hash::HashKeyMix</a>&lt; hash1_t, hash2_t &gt;::<a class="el" href="classosl_1_1hash_1_1HashKeyMix.html#3191dc99948d0e3ca8f6a3581dfb425a">hash2</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a> の <a class="el" href="hashKeyMix_8h-source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="hashKeyMix_8h-source.html#l00051">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::blackStand()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00056">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::changeTurn()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00023">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::getHash2()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00064">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::isPlayerOfTurn()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00033">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::isSameBoard()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00041">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator+=()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00046">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::operator-=()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00060">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::setPlayer()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00078">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::setRandom()</a>, <a class="el" href="hashKeyMix_8h-source.html#l00069">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::size()</a>, と <a class="el" href="hashKeyMix_8h-source.html#l00073">osl::hash::HashKeyMix&lt; hash1_t, hash2_t &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="hashKeyMix_8h-source.html">hashKeyMix.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

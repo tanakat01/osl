@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>offset.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>offset.h</h1><a href="offset_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* offset.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _OFFSET_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _OFFSET_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl 
+<a name="l00011"></a>00011 {
+<a name="l00015"></a><a class="code" href="classosl_1_1Offset.html">00015</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>
+<a name="l00016"></a>00016   {
+<a name="l00017"></a>00017     <span class="keyword">enum</span> {
+<a name="l00018"></a><a class="code" href="classosl_1_1Offset.html">00018</a>       <a class="code" href="classosl_1_1Offset.html">OFFSET_MIN</a>=-0x100,
+<a name="l00019"></a><a class="code" href="classosl_1_1Offset.html">00019</a>       <a class="code" href="classosl_1_1Offset.html">OFFSET_ZERO</a>=0,
+<a name="l00020"></a><a class="code" href="classosl_1_1Offset.html">00020</a>       <a class="code" href="classosl_1_1Offset.html">OFFSET_MAX</a>=0x100
+<a name="l00021"></a>00021     };
+<a name="l00022"></a>00022   <span class="keyword">public</span>:
+<a name="l00023"></a><a class="code" href="classosl_1_1Offset.html#ad0adc105d5d76bd6f32cae569b897dd9">00023</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#ad0adc105d5d76bd6f32cae569b897dd9">BOARD_HEIGHT</a>=16;
+<a name="l00024"></a>00024   <span class="keyword">private</span>:
+<a name="l00025"></a><a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">00025</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>;
+<a name="l00026"></a><a class="code" href="classosl_1_1Offset.html#af5d510d7f8b58455e3676ebbe2ad0455">00026</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a>(<span class="keywordtype">int</span> o) : <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>(o)
+<a name="l00027"></a>00027     {
+<a name="l00028"></a>00028     }
+<a name="l00029"></a>00029   <span class="keyword">public</span>:
+<a name="l00030"></a><a class="code" href="classosl_1_1Offset.html#ab68d70d85d39bd7cbce6c5084be20ca9">00030</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#ab68d70d85d39bd7cbce6c5084be20ca9">makeDirect</a>(<span class="keywordtype">int</span> value) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a>(value); }
+<a name="l00031"></a><a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">00031</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>; }
+<a name="l00032"></a>00032   <span class="keyword">public</span>:
+<a name="l00033"></a><a class="code" href="classosl_1_1Offset.html#a04f85cf97cde8e8de3c773e77cc71bcf">00033</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a04f85cf97cde8e8de3c773e77cc71bcf">makeOffset</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d" title="Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする">dx</a>,<span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299" title="Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする">dy</a>) { <span class="keywordflow">return</span> dx*<a class="code" href="classosl_1_1Offset.html#ad0adc105d5d76bd6f32cae569b897dd9">BOARD_HEIGHT</a> + dy; }
+<a name="l00034"></a><a class="code" href="classosl_1_1Offset.html#a77ec460b7e6e6acfc0b43ceec166e092">00034</a>     <a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d" title="Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする">dx</a>,<span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299" title="Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする">dy</a>) : <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>(<a class="code" href="classosl_1_1Offset.html#a04f85cf97cde8e8de3c773e77cc71bcf">makeOffset</a>(dx,dy))
+<a name="l00035"></a>00035     {
+<a name="l00036"></a>00036     }
+<a name="l00037"></a><a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">00037</a>     <a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a>() : <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>(<a class="code" href="classosl_1_1Offset.html">OFFSET_ZERO</a>)
+<a name="l00038"></a>00038     {
+<a name="l00039"></a>00039     }
+<a name="l00040"></a><a class="code" href="classosl_1_1Offset.html#affd88e8d9c625c1a41275f58979befeb">00040</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#affd88e8d9c625c1a41275f58979befeb">ZERO</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a>(<a class="code" href="classosl_1_1Offset.html">OFFSET_ZERO</a>); }
+<a name="l00041"></a>00041     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a68614c52dc90412c199a84b11da5977d" title="Offsetから一般に dxは求まらないので, ここでの入力は12近傍のみとする">dx</a>() <span class="keyword">const</span>;
+<a name="l00042"></a>00042     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a7c7d28e739096c75f8914ce04b95b299" title="Offsetから一般に dyは求まらないので, ここでの入力は12近傍のみとする">dy</a>() <span class="keyword">const</span>;
+<a name="l00043"></a><a class="code" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">00043</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Offset.html#a00d87ed4db93c5098e59ddd9886c4750">index</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a> - <a class="code" href="classosl_1_1Offset.html">OFFSET_MIN</a>; }
+<a name="l00044"></a>00044 
+<a name="l00045"></a><a class="code" href="classosl_1_1Offset.html#a0c9b718259b9e8e46031c5b2c12fcb11">00045</a>     <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>&amp; <a class="code" href="classosl_1_1Offset.html#a0c9b718259b9e8e46031c5b2c12fcb11">operator+=</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> other)
+<a name="l00046"></a>00046     {
+<a name="l00047"></a>00047       <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a> += other.<a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>;
+<a name="l00048"></a>00048       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00049"></a>00049     }
+<a name="l00050"></a><a class="code" href="classosl_1_1Offset.html#a3d699c76a51524d36645c481c1a38244">00050</a>     <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>&amp; <a class="code" href="classosl_1_1Offset.html#a3d699c76a51524d36645c481c1a38244">operator-=</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> other){
+<a name="l00051"></a>00051       <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a> -= other.<a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>;
+<a name="l00052"></a>00052       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00053"></a>00053     }
+<a name="l00054"></a><a class="code" href="classosl_1_1Offset.html#af06ee28783a0645cfbb070a3d4aa5006">00054</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#af06ee28783a0645cfbb070a3d4aa5006">operator+</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> other)<span class="keyword"> const </span>
+<a name="l00055"></a>00055 <span class="keyword">    </span>{
+<a name="l00056"></a>00056       <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> result(*<span class="keyword">this</span>);
+<a name="l00057"></a>00057       <span class="keywordflow">return</span> result += other;
+<a name="l00058"></a>00058     }
+<a name="l00059"></a><a class="code" href="classosl_1_1Offset.html#a7bcb63dd065f214a77bafb6fbb4fce9d">00059</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#a696daaf85c2e4baece259d9c3f4616bf">operator-</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> other)<span class="keyword"> const</span>
+<a name="l00060"></a>00060 <span class="keyword">    </span>{
+<a name="l00061"></a>00061       <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> result(*<span class="keyword">this</span>);
+<a name="l00062"></a>00062       <span class="keywordflow">return</span> result -= other;
+<a name="l00063"></a>00063     }
+<a name="l00064"></a><a class="code" href="classosl_1_1Offset.html#a6967a73f7ed223c0c1e68d6136429133">00064</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#a6967a73f7ed223c0c1e68d6136429133">operator*</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> mult)<span class="keyword"> const </span>{
+<a name="l00065"></a>00065       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>)*mult);
+<a name="l00066"></a>00066     }
+<a name="l00067"></a><a class="code" href="classosl_1_1Offset.html#a696daaf85c2e4baece259d9c3f4616bf">00067</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#a696daaf85c2e4baece259d9c3f4616bf">operator-</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#a70afed5217f9fb70038d72cfeeed55e1">Offset</a>(-<a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a>); }
+<a name="l00068"></a>00068 <span class="preprocessor">#if 0</span>
+<a name="l00069"></a>00069 <span class="preprocessor"></span>    <span class="keyword">inline</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#a6967a73f7ed223c0c1e68d6136429133">operator*</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> off1,<span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> off2){
+<a name="l00070"></a>00070       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(off1)*static_cast&lt;int&gt;(off2));
+<a name="l00071"></a>00071     }
+<a name="l00072"></a>00072 <span class="preprocessor">#endif</span>
+<a name="l00073"></a>00073 <span class="preprocessor"></span>  <span class="keyword">private</span>:
+<a name="l00074"></a><a class="code" href="classosl_1_1Offset.html">00074</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#ab829980919bd921ffa7b392a66f32775" title="Player P からみた offset を黒番のものに変更する">blackOffset</a>(Int2Type&lt;BLACK&gt;)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<span class="keyword">this</span>; }
+<a name="l00075"></a><a class="code" href="classosl_1_1Offset.html">00075</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#ab829980919bd921ffa7b392a66f32775" title="Player P からみた offset を黒番のものに変更する">blackOffset</a>(Int2Type&lt;WHITE&gt;)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> -(*this); }
+<a name="l00076"></a>00076   <span class="keyword">public</span>:
+<a name="l00080"></a>00080     <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00081"></a><a class="code" href="classosl_1_1Offset.html#ab829980919bd921ffa7b392a66f32775">00081</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1Offset.html#ab829980919bd921ffa7b392a66f32775" title="Player P からみた offset を黒番のものに変更する">blackOffset</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#ab829980919bd921ffa7b392a66f32775" title="Player P からみた offset を黒番のものに変更する">blackOffset</a>(Int2Type&lt;P&gt;()); }
+<a name="l00082"></a>00082 
+<a name="l00083"></a><a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">00083</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#aa5997d1b60493c21a2679f28aa92122b">offset</a> == <a class="code" href="classosl_1_1Offset.html">OFFSET_ZERO</a>; }
+<a name="l00084"></a>00084   };
+<a name="l00085"></a>00085 
+<a name="l00089"></a><a class="code" href="namespaceosl.html#abc58b0b456c6b7f71bf8e1bdc1f3256f">00089</a>   <span class="keyword">inline</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="namespaceosl.html#abc58b0b456c6b7f71bf8e1bdc1f3256f">newOffset</a>(<span class="keywordtype">int</span> dx,<span class="keywordtype">int</span> dy){
+<a name="l00090"></a>00090     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx,dy);
+<a name="l00091"></a>00091   }
+<a name="l00092"></a>00092 
+<a name="l00093"></a><a class="code" href="namespaceosl.html#a223e2914562e9a9130cea9cb352bfbe2">00093</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a70422d432ea203293983c215f392ca94">operator==</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> l, <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> r)
+<a name="l00094"></a>00094   {
+<a name="l00095"></a>00095     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>() == r.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>();
+<a name="l00096"></a>00096   }
+<a name="l00097"></a><a class="code" href="namespaceosl.html#a9cd837ba0b09d4d0ebdd8184c13fab10">00097</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a6c9d63268b3baf0225f14dcbc1ff1daa">operator!=</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> l, <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> r)
+<a name="l00098"></a>00098   {
+<a name="l00099"></a>00099     <span class="keywordflow">return</span> ! (l == r);
+<a name="l00100"></a>00100   }
+<a name="l00101"></a><a class="code" href="namespaceosl.html#a74f7938009ee0221be11e6630e87b12b">00101</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a51efc781e222e1b769630d1eaf6a40e3">operator&lt;</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> l, <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> r)
+<a name="l00102"></a>00102   {
+<a name="l00103"></a>00103     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>() &lt; r.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>();
+<a name="l00104"></a>00104   }
+<a name="l00105"></a>00105   
+<a name="l00106"></a>00106 
+<a name="l00107"></a>00107   std::ostream&amp; <a class="code" href="namespaceosl.html#ade332bb9130536a94fe4286a42701626">operator&lt;&lt;</a>(std::ostream&amp;, Offset);
+<a name="l00108"></a>00108 
+<a name="l00109"></a>00109 } <span class="comment">// namespace osl</span>
+<a name="l00110"></a>00110 
+<a name="l00111"></a>00111 <span class="preprocessor">#endif </span><span class="comment">/* _OFFSET_H */</span>
+<a name="l00112"></a>00112 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00113"></a>00113 <span class="comment">// ;;; mode:c++</span>
+<a name="l00114"></a>00114 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00115"></a>00115 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

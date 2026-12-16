@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::search::SearchTable</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="structosl_1_1search_1_1SearchTable.html">SearchTable</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::search::SearchTable</h1><!-- doxytag: class="osl::search::SearchTable" --><code>#include &lt;<a class="el" href="searchTable_8h-source.html">searchTable.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1search_1_1SearchTable-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1SearchTable.html#8c5a526a018b244a555ca4d15d082291">CheckmateSpecialDepth</a> = 10000</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰を発見した場合に探索深さとして記録する数値 (上書きされないように大きくする)  <a href="#8c5a526a018b244a555ca4d15d082291"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1SearchTable.html#f3d4959645808be024bdcf63bb8cb934">HistorySpecialDepth</a> = 9998</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">今までの指手へのループの場合の探索深さとして記録する数値 (上書きされないように大きくする)  <a href="#f3d4959645808be024bdcf63bb8cb934"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="searchTable_8h-source.html">searchTable.h</a> の <a class="el" href="searchTable_8h-source.html#l00010">10</a> 行で定義されています。</p>
+<hr><h2>変数</h2>
+<a class="anchor" name="8c5a526a018b244a555ca4d15d082291"></a><!-- doxytag: member="osl::search::SearchTable::CheckmateSpecialDepth" ref="8c5a526a018b244a555ca4d15d082291" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="structosl_1_1search_1_1SearchTable.html#8c5a526a018b244a555ca4d15d082291">osl::search::SearchTable::CheckmateSpecialDepth</a> = 10000<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰を発見した場合に探索深さとして記録する数値 (上書きされないように大きくする) 
+<p>
+
+<p> <a class="el" href="searchTable_8h-source.html">searchTable.h</a> の <a class="el" href="searchTable_8h-source.html#l00013">13</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="tableAnalyzer_8cc-source.html#l00178">osl::search::analyzer::TableAnalyzer::examineTopLevel()</a>, <a class="el" href="searchBase_8h-source.html#l00123">osl::search::SearchBase&lt; osl::eval::ProgressEval, osl::search::SimpleHashTable, osl::search::CountRecorder, osl::search::RealizationProbability &gt;::recordCheckmateResult()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, と <a class="el" href="tableAnalyzer_8cc-source.html#l00093">osl::search::analyzer::TopLevelAnalyzer::showMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f3d4959645808be024bdcf63bb8cb934"></a><!-- doxytag: member="osl::search::SearchTable::HistorySpecialDepth" ref="f3d4959645808be024bdcf63bb8cb934" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="structosl_1_1search_1_1SearchTable.html#f3d4959645808be024bdcf63bb8cb934">osl::search::SearchTable::HistorySpecialDepth</a> = 9998<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+今までの指手へのループの場合の探索深さとして記録する数値 (上書きされないように大きくする) 
+<p>
+
+<p> <a class="el" href="searchTable_8h-source.html">searchTable.h</a> の <a class="el" href="searchTable_8h-source.html#l00015">15</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searchTable_8h-source.html">searchTable.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:19 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

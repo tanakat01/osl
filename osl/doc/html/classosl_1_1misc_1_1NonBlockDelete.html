@@ -1,0 +1,361 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::misc::NonBlockDelete</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1misc.html">misc</a>::<a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html">NonBlockDelete</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::misc::NonBlockDelete</h1><!-- doxytag: class="osl::misc::NonBlockDelete" --><code>#include &lt;<a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1misc_1_1NonBlockDelete-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#36bd57f1f2a821dca1e3e080181a4328">planDelete</a> (T *ptr)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">別スレッドに消去を依頼する  <a href="#36bd57f1f2a821dca1e3e080181a4328"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#182868af25aec97c565c2d7194ceddf7">reset</a> (boost::shared_ptr&lt; T &gt; &amp;ptr)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">make ptr empty immediately  <a href="#182868af25aec97c565c2d7194ceddf7"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#04dba7b2c86469e09785d3e0ae8d8651">resetAny</a> (boost::shared_ptr&lt; void &gt; &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#e4f2324ac6555ee3fe6a4c1e7e5977aa">deleteAll</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">空になるまで待つまたは自分で消去する  <a href="#e4f2324ac6555ee3fe6a4c1e7e5977aa"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#490b93df0f6c4068330b202e8d428b48">waiting</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#550e3eeee4fb2e583b1cc531a0e61a95">NonBlockDelete</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#c041bbe76af361e379186063f7b84499">~NonBlockDelete</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#fa085000c35befe06d3ab853655e6fc8">push_back</a> (boost::shared_ptr&lt; void &gt; &amp;)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html">NonBlockDelete</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#4e39608d2501464c6c3442e74459bad8">instance</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr&lt; <a class="el" href="classosl_1_1misc_1_1NonBlockDelete_1_1Queue.html">Queue</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#7dc9c4397e01f407d70266d8c622046c">queue</a></td></tr>
+
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#e28c30aec19c2e6d592c0637f9b11696">Runner</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete_1_1Queue.html">Queue</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1NonBlockDelete_1_1Runner.html">Runner</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a> の <a class="el" href="nonBlockDelete_8h-source.html#l00012">12</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="550e3eeee4fb2e583b1cc531a0e61a95"></a><!-- doxytag: member="osl::misc::NonBlockDelete::NonBlockDelete" ref="550e3eeee4fb2e583b1cc531a0e61a95" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::misc::NonBlockDelete::NonBlockDelete           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00094">94</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8h-source.html#l00049">queue</a>, と <a class="el" href="nonBlockDelete_8h-source.html#l00052">Runner</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c041bbe76af361e379186063f7b84499"></a><!-- doxytag: member="osl::misc::NonBlockDelete::~NonBlockDelete" ref="c041bbe76af361e379186063f7b84499" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::misc::NonBlockDelete::~NonBlockDelete           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8h-source.html#l00049">queue</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="36bd57f1f2a821dca1e3e080181a4328"></a><!-- doxytag: member="osl::misc::NonBlockDelete::planDelete" ref="36bd57f1f2a821dca1e3e080181a4328" args="(T *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::misc::NonBlockDelete::planDelete           </td>
+          <td>(</td>
+          <td class="paramtype">T *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+別スレッドに消去を依頼する 
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a> の <a class="el" href="nonBlockDelete_8h-source.html#l00017">17</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8cc-source.html#l00113">resetAny()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="182868af25aec97c565c2d7194ceddf7"></a><!-- doxytag: member="osl::misc::NonBlockDelete::reset" ref="182868af25aec97c565c2d7194ceddf7" args="(boost::shared_ptr&lt; T &gt; &amp;ptr)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::misc::NonBlockDelete::reset           </td>
+          <td>(</td>
+          <td class="paramtype">boost::shared_ptr&lt; T &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+make ptr empty immediately 
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a> の <a class="el" href="nonBlockDelete_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8cc-source.html#l00113">resetAny()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="04dba7b2c86469e09785d3e0ae8d8651"></a><!-- doxytag: member="osl::misc::NonBlockDelete::resetAny" ref="04dba7b2c86469e09785d3e0ae8d8651" args="(boost::shared_ptr&lt; void &gt; &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::misc::NonBlockDelete::resetAny           </td>
+          <td>(</td>
+          <td class="paramtype">boost::shared_ptr&lt; void &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8cc-source.html#l00087">instance()</a>, と <a class="el" href="nonBlockDelete_8cc-source.html#l00118">push_back()</a>.</p>
+
+<p>参照元 <a class="el" href="nonBlockDelete_8h-source.html#l00017">planDelete()</a>, と <a class="el" href="nonBlockDelete_8h-source.html#l00027">reset()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4f2324ac6555ee3fe6a4c1e7e5977aa"></a><!-- doxytag: member="osl::misc::NonBlockDelete::deleteAll" ref="e4f2324ac6555ee3fe6a4c1e7e5977aa" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::misc::NonBlockDelete::deleteAll           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+空になるまで待つまたは自分で消去する 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>自力で消した数 </dd></dl>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8cc-source.html#l00087">instance()</a>, と <a class="el" href="nonBlockDelete_8h-source.html#l00049">queue</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="490b93df0f6c4068330b202e8d428b48"></a><!-- doxytag: member="osl::misc::NonBlockDelete::waiting" ref="490b93df0f6c4068330b202e8d428b48" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::misc::NonBlockDelete::waiting           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8cc-source.html#l00087">instance()</a>, と <a class="el" href="nonBlockDelete_8h-source.html#l00049">queue</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4e39608d2501464c6c3442e74459bad8"></a><!-- doxytag: member="osl::misc::NonBlockDelete::instance" ref="4e39608d2501464c6c3442e74459bad8" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html">osl::misc::NonBlockDelete</a> &amp; osl::misc::NonBlockDelete::instance           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00087">87</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nonBlockDelete_8cc-source.html#l00124">deleteAll()</a>, <a class="el" href="nonBlockDelete_8cc-source.html#l00113">resetAny()</a>, と <a class="el" href="nonBlockDelete_8cc-source.html#l00107">waiting()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fa085000c35befe06d3ab853655e6fc8"></a><!-- doxytag: member="osl::misc::NonBlockDelete::push_back" ref="fa085000c35befe06d3ab853655e6fc8" args="(boost::shared_ptr&lt; void &gt; &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::misc::NonBlockDelete::push_back           </td>
+          <td>(</td>
+          <td class="paramtype">boost::shared_ptr&lt; void &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a> の <a class="el" href="nonBlockDelete_8cc-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="nonBlockDelete_8h-source.html#l00049">queue</a>.</p>
+
+<p>参照元 <a class="el" href="nonBlockDelete_8cc-source.html#l00113">resetAny()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="e28c30aec19c2e6d592c0637f9b11696"></a><!-- doxytag: member="osl::misc::NonBlockDelete::Runner" ref="e28c30aec19c2e6d592c0637f9b11696" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1misc_1_1NonBlockDelete_1_1Runner.html">Runner</a><code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a> の <a class="el" href="nonBlockDelete_8h-source.html#l00052">52</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nonBlockDelete_8cc-source.html#l00094">NonBlockDelete()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="7dc9c4397e01f407d70266d8c622046c"></a><!-- doxytag: member="osl::misc::NonBlockDelete::queue" ref="7dc9c4397e01f407d70266d8c622046c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt;<a class="el" href="classosl_1_1misc_1_1NonBlockDelete_1_1Queue.html">Queue</a>&gt; <a class="el" href="classosl_1_1misc_1_1NonBlockDelete.html#7dc9c4397e01f407d70266d8c622046c">osl::misc::NonBlockDelete::queue</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a> の <a class="el" href="nonBlockDelete_8h-source.html#l00049">49</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="nonBlockDelete_8cc-source.html#l00124">deleteAll()</a>, <a class="el" href="nonBlockDelete_8cc-source.html#l00094">NonBlockDelete()</a>, <a class="el" href="nonBlockDelete_8cc-source.html#l00118">push_back()</a>, <a class="el" href="nonBlockDelete_8cc-source.html#l00107">waiting()</a>, と <a class="el" href="nonBlockDelete_8cc-source.html#l00101">~NonBlockDelete()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="nonBlockDelete_8h-source.html">nonBlockDelete.h</a><li><a class="el" href="nonBlockDelete_8cc-source.html">nonBlockDelete.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

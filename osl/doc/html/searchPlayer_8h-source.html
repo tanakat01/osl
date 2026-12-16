@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchPlayer.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>searchPlayer.h</h1><a href="searchPlayer_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef GAME_PLAYING_SEARCHPLAYER_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define GAME_PLAYING_SEARCHPLAYER_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="computerPlayer_8h.html">osl/game_playing/computerPlayer.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="historyTable_8h.html">osl/search/historyTable.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="hasTimer_8h.html">osl/search/hasTimer.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="alarm_8h.html">osl/misc/alarm.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a><a class="code" href="namespaceosl_1_1misc.html">00014</a>   <span class="keyword">namespace </span>misc
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016     <span class="keyword">class </span><a class="code" href="classosl_1_1misc_1_1RealTime.html">RealTime</a>;
+<a name="l00017"></a>00017   }
+<a name="l00018"></a>00018   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00019"></a>00019   {
+<a name="l00020"></a>00020     <span class="keyword">class </span>SearchRecorder;
+<a name="l00021"></a>00021     <span class="keyword">class </span>SimpleHashTable;
+<a name="l00022"></a>00022     <span class="keyword">class </span>BigramKillerMove;
+<a name="l00023"></a>00023   }
+<a name="l00024"></a>00024   <span class="keyword">namespace </span>game_playing
+<a name="l00025"></a>00025   {
+<a name="l00026"></a>00026     <span class="keyword">struct </span>Config;
+<a name="l00027"></a>00027     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1game__playing.html#c2c5bae2f9f8b30dff61e1f85cc54261">operator==</a>(<span class="keyword">const</span> Config&amp; l, <span class="keyword">const</span> Config&amp; r);
+<a name="l00028"></a>00028     <span class="keyword">class </span>TableStack;
+<a name="l00032"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html">00032</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a>
+<a name="l00033"></a>00033     {
+<a name="l00034"></a>00034     <span class="keyword">public</span>:
+<a name="l00035"></a>00035       <span class="keyword">struct </span><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1CheckmateSearcher.html">CheckmateSearcher</a>;
+<a name="l00036"></a>00036       <span class="keyword">struct </span>NtesukiThread;
+<a name="l00037"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">00037</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a>
+<a name="l00038"></a>00038       {
+<a name="l00039"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#d985e1ff30569450df1b21f41ed3739a">00039</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#d985e1ff30569450df1b21f41ed3739a">limit</a>;
+<a name="l00040"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#23cdc179d5c2e42d3f0a8ce2cd35c2fd">00040</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#23cdc179d5c2e42d3f0a8ce2cd35c2fd">node_limit</a>;
+<a name="l00041"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#f3b69c01ad66ed1581f0f69a1c89f806">00041</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#f3b69c01ad66ed1581f0f69a1c89f806">table_size</a>;
+<a name="l00042"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#6d8b019c5a89110b553a13cf0102eb22">00042</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#6d8b019c5a89110b553a13cf0102eb22">table_record_limit</a>;
+<a name="l00043"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#b6793ff41ee22b403db079a9281cbac0">00043</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#b6793ff41ee22b403db079a9281cbac0">initial_limit</a>;
+<a name="l00044"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#92f2cd82991da3c9c22664e1d4a28514">00044</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#92f2cd82991da3c9c22664e1d4a28514">deepening_step</a>;
+<a name="l00045"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#bc0d4994557221c6e678e713c3d54ae6">00045</a>         <span class="keywordtype">size_t</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#bc0d4994557221c6e678e713c3d54ae6">total_checkmate_limit</a>;
+<a name="l00046"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#5f0542d8af7c33e966259d7e9b1fa703">00046</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#5f0542d8af7c33e966259d7e9b1fa703">verbose</a>;
+<a name="l00048"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#b3bed97f6e57b9f466958e142b34ac5c">00048</a>         <span class="keywordtype">double</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#b3bed97f6e57b9f466958e142b34ac5c" title="SearchBase::next_iteration_coefficient に設定するもの">next_iteration_coefficient</a>;
+<a name="l00050"></a><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#dfb4a3f871c998f9e59c3b48ff4a2613">00050</a>         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#dfb4a3f871c998f9e59c3b48ff4a2613" title="千日手に対するボーナス/ペナルティの歩の相対値.">draw_coef</a>;
+<a name="l00051"></a>00051         <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#be800579584ff64b7415908458c16f4d">Config</a>();
+<a name="l00052"></a>00052         <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#767f3e90a9ab01d4f9a0979e330dd542">operator==</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a>&amp; r);
+<a name="l00053"></a>00053       };
+<a name="l00054"></a>00054     <span class="keyword">protected</span>:
+<a name="l00055"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#577c244056d8b3dad648eef7c6cf0db3">00055</a>       <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#577c244056d8b3dad648eef7c6cf0db3">config</a>;
+<a name="l00056"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">00056</a>       boost::scoped_ptr&lt;search::SimpleHashTable&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>;
+<a name="l00057"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">00057</a>       boost::shared_ptr&lt;CheckmateSearcher&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>;
+<a name="l00058"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">00058</a>       boost::scoped_ptr&lt;search::SearchRecorder&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>;
+<a name="l00059"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#cfad99c253ada4e1fbc0239f1990df0f">00059</a>       boost::scoped_ptr&lt;search::BigramKillerMove&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#cfad99c253ada4e1fbc0239f1990df0f">bigram_ptr</a>;
+<a name="l00060"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#325d576bd2d89525ad9a109d27a99193">00060</a>       boost::scoped_ptr&lt;TableStack&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#325d576bd2d89525ad9a109d27a99193">table_stack_ptr</a>;
+<a name="l00061"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#fe2cd63d36ad4084a0a49da8dafd9042">00061</a>       <span class="keyword">class </span><a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1KeyOfMove.html">KeyOfMove</a>;
+<a name="l00062"></a>00062       boost::scoped_ptr&lt;KeyOfMove&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#fe2cd63d36ad4084a0a49da8dafd9042">key_of_move</a>;
+<a name="l00063"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff3fa5f0059c47d85a0787d5192c6144">00063</a>       AlarmSwitch <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff3fa5f0059c47d85a0787d5192c6144">stop_flag</a>;
+<a name="l00064"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#9b8b8c9120598b470d2fb5eb3773c1b3">00064</a>       HistoryTable <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#9b8b8c9120598b470d2fb5eb3773c1b3">history_table</a>;
+<a name="l00065"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">00065</a>       boost::scoped_ptr&lt;search::HasTimer&gt; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>;
+<a name="l00067"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#2b0699b75cc6ee07b2ef9f6fff147e54">00067</a>       <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#2b0699b75cc6ee07b2ef9f6fff147e54" title="探索に入る前に止める">plan_stop</a>;
+<a name="l00068"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#6373568c1b52be1db68288a6f144e912">00068</a>       <span class="keyword">const</span> MoveVector *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#6373568c1b52be1db68288a6f144e912">root_ignore_moves</a>; <span class="comment">// acquaintance</span>
+<a name="l00069"></a>00069     <span class="keyword">public</span>:
+<a name="l00070"></a>00070       <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#286fc40a98e1d44e6618719164f52d08">SearchPlayer</a>();
+<a name="l00071"></a>00071       <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#286fc40a98e1d44e6618719164f52d08">SearchPlayer</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a>&amp;);
+<a name="l00072"></a>00072       <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#2e19d73d272d898694e2366eb57895a3">~SearchPlayer</a>();
+<a name="l00073"></a>00073 
+<a name="l00075"></a>00075       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#a669c0a706e028cc3a475d5adec062f7" title="詰将棋探索合計の上限">setTotalCheckmateLimit</a>(<span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>);
+<a name="l00076"></a>00076 
+<a name="l00077"></a>00077       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#fcb34caa497ccb3537f556d0d0884f91">setDepthLimit</a>(<span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <span class="keywordtype">int</span> initial_limit, <span class="keywordtype">int</span> deepening_step);
+<a name="l00078"></a>00078       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#364872493f4bb1e2a4e9d56ec83cd141">setNodeLimit</a>(<span class="keywordtype">int</span> node_limit);
+<a name="l00079"></a>00079       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#0321e6743611513cba82af2103613e32">setTableLimit</a>(<span class="keywordtype">int</span> size, <span class="keywordtype">int</span> record_limit);
+<a name="l00080"></a>00080       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#cad4f0a6c99c0eac98032abb3a9e024d">setVerbose</a>(<span class="keywordtype">int</span> <a class="code" href="oslConfig_8cc.html">verbose</a>=1);
+<a name="l00081"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c7571acf1ed7469b5763ec9ce851c1a9">00081</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c7571acf1ed7469b5763ec9ce851c1a9">setDrawCoef</a>(<span class="keywordtype">int</span> new_value) { <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#577c244056d8b3dad648eef7c6cf0db3">config</a>.<a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html#dfb4a3f871c998f9e59c3b48ff4a2613" title="千日手に対するボーナス/ペナルティの歩の相対値.">draw_coef</a> = new_value; }
+<a name="l00082"></a>00082       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#f0717682329799cc8b5216b6a3879deb">setNextIterationCoefficient</a>(<span class="keywordtype">double</span> new_value);
+<a name="l00083"></a>00083 
+<a name="l00084"></a>00084       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#bf48cbe9b922eb2c6b30a0bcd7b0ef7e">enableTableStack</a>(<span class="keywordtype">bool</span> enable=<span class="keyword">true</span>);
+<a name="l00086"></a>00086       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#1eabe77d84c6ed0e0dbb186d5728291e" title="所有権移転">resetRecorder</a>(<a class="code" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a> *new_recorder);
+<a name="l00087"></a>00087 
+<a name="l00088"></a>00088       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#0b6c4212697e68b0fb1dc08722223d17">pushMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m);
+<a name="l00089"></a>00089       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#982286a84c5d587dbf0d9c3e8fe5532a">popMove</a>();
+<a name="l00090"></a>00090 
+<a name="l00094"></a>00094       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#50421cbe92a4a33e7956fd65f2697d46" title="other の局面表と取り替える">swapTable</a>(<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a>&amp; other);
+<a name="l00095"></a>00095 
+<a name="l00096"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#f17eca909a0405587ffbec8caec88dcf">00096</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">search::SimpleHashTable</a>* <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#f17eca909a0405587ffbec8caec88dcf">table</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>.get(); }
+<a name="l00097"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff2c081bd4dc417084b017c58bd6d04e">00097</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff2c081bd4dc417084b017c58bd6d04e">recorder</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>; }
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#1c717b37814b0f6ca9fd22bdb5256109">stopSearchNow</a>();
+<a name="l00100"></a>00100       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#97bc5c7361df50e67efef60192ce112e">canStopSearch</a>();     <span class="comment">// 呼出を省略されないよう念の為 const でなくした</span>
+<a name="l00104"></a>00104 <span class="comment"></span>      <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#4cbff28dddd35ce64be6af9f1943f93f" title="searchWithSecondsForThisMove を呼び出す">selectBestMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp;, <span class="keywordtype">int</span>, <span class="keywordtype">int</span>);
+<a name="l00105"></a>00105     <span class="keyword">protected</span>:
+<a name="l00106"></a>00106       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Searcher&gt;
+<a name="l00107"></a>00107       <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a>* <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#aff0c709763a10ed652ca58f610ecbaa">cloneIt</a>(<span class="keyword">const</span> <a class="code" href="classSearcher.html">Searcher</a>&amp;) <span class="keyword">const</span>;
+<a name="l00109"></a>00109       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp;, <span class="keywordtype">int</span> pawn_value);
+<a name="l00110"></a>00110       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Searcher&gt;
+<a name="l00111"></a>00111       <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#1fa86e489ee5a2f8e2c6bf26fdab2425">search</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp;, <span class="keywordtype">int</span>);
+<a name="l00112"></a>00112       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Searcher&gt;
+<a name="l00113"></a>00113       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#77eb80677c50333094c64c1be5254ddd">isReasonableMoveBySearch</a>(<a class="code" href="classSearcher.html">Searcher</a>&amp;, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pawn_sacrifice);
+<a name="l00114"></a>00114       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Searcher&gt;
+<a name="l00115"></a>00115       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#b41db89e5054ab56f91a8749e965e90d">pawnValue</a>();
+<a name="l00116"></a>00116       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Searcher&gt;
+<a name="l00117"></a>00117       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#b02bd0ec165d7c0c4f307f4775066b52">pawnValueOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn);
+<a name="l00118"></a>00118     <span class="keyword">public</span>:
+<a name="l00119"></a>00119       <span class="keyword">virtual</span> <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#583be130aa706f8294b27185b4ecc2d7">searchWithSecondsForThisMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp;, <span class="keywordtype">int</span>)=0;
+<a name="l00120"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#a5d5da1828cf7760b59b846b6dc10238">00120</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#a5d5da1828cf7760b59b846b6dc10238">setRootIgnoreMoves</a>(<span class="keyword">const</span> MoveVector *rim) { <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#6373568c1b52be1db68288a6f144e912">root_ignore_moves</a> = rim; }
+<a name="l00124"></a>00124       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c91964de7f1eca8b16fa2d133f04a99f" title="state で有力な手をいくつか選ぶ">pickUpBestMoves</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, MoveVector&amp;) <span class="keyword">const</span>;
+<a name="l00125"></a>00125 
+<a name="l00126"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#a2cd86a21d25630b5563034768121f8e">00126</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#a2cd86a21d25630b5563034768121f8e">getConfig</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#577c244056d8b3dad648eef7c6cf0db3">config</a>; }
+<a name="l00127"></a>00127 
+<a name="l00128"></a>00128       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#838828f245babb69d2a748729446f1c3">secondsForThisMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00129"></a>00129                                     <span class="keywordtype">int</span> total_seconds_left, <span class="keywordtype">int</span> byoyomi);
+<a name="l00130"></a>00130 
+<a name="l00131"></a><a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#165317cb446416c886a36c6e7c067a54">00131</a>       <span class="keyword">const</span> HistoryTable&amp; <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#165317cb446416c886a36c6e7c067a54">historyTable</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#9b8b8c9120598b470d2fb5eb3773c1b3">history_table</a>; }
+<a name="l00132"></a>00132       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#6f47209197752f1eb2fc95c76632e833">setStopSchedule</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>&amp; new_timer);
+<a name="l00133"></a>00133     <span class="keyword">private</span>:
+<a name="l00134"></a>00134       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#a9a9f4546bedf68a8533dc2a05e18863">fillMoveComment</a>(<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&amp;, <span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp;, 
+<a name="l00135"></a>00135                            <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">search::SimpleHashTable</a> *, <span class="keywordtype">int</span> pawn_value);
+<a name="l00136"></a>00136     };
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138   } <span class="comment">// namespace game_playing</span>
+<a name="l00139"></a>00139 } <span class="comment">// namespace osl</span>
+<a name="l00140"></a>00140 
+<a name="l00141"></a>00141 <span class="preprocessor">#endif </span><span class="comment">/* GAME_PLAYING_SEARCHPLAYER_H */</span>
+<a name="l00142"></a>00142 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00143"></a>00143 <span class="comment">// ;;; mode:c++</span>
+<a name="l00144"></a>00144 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00145"></a>00145 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

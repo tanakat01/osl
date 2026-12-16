@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ntesukiMove.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ntesukiMove.h</h1><a href="ntesukiMove_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ntesukiMove.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _NTESUKIMOVE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _NTESUKIMOVE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="ntesukiExceptions_8h.html">osl/ntesuki/ntesukiExceptions.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>ntesuki
+<a name="l00012"></a>00012   {
+<a name="l00018"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html">00018</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>
+<a name="l00019"></a>00019     {
+<a name="l00020"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1">00020</a>       <span class="keyword">enum</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1">Flags</a>
+<a name="l00021"></a>00021       {
+<a name="l00022"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1dfac8865cab381321a87238a1b5a6bd5">00022</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1dfac8865cab381321a87238a1b5a6bd5">NONE</a> = 0,
+<a name="l00023"></a>00023         <span class="comment">/* 2^0 */</span>
+<a name="l00024"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f19cd4fc4c6c2b3da06550376f03c5b20b">00024</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f19cd4fc4c6c2b3da06550376f03c5b20b">CHECK_FLAG</a> = 1,                 
+<a name="l00025"></a>00025         <span class="comment">/* 2^1 */</span>
+<a name="l00026"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f143817cad079559dd8eaca7e57373f464">00026</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f143817cad079559dd8eaca7e57373f464" title="If this move is a check move.">PAWN_DROP_CHECKMATE_FLAG</a> = 2,   
+<a name="l00027"></a>00027         <span class="comment">/* 2^2 */</span>
+<a name="l00028"></a>00028         <span class="comment">/* 4 not used */</span>
+<a name="l00029"></a>00029         <span class="comment">/* 2^3 */</span>
+<a name="l00030"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1473897ed3b2bc3f7d3e3867679c454e7">00030</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1473897ed3b2bc3f7d3e3867679c454e7" title="If this move is a pawn drop checkmate foul.">IMMEDIATE_CHECKMATE</a> = 8,        
+<a name="l00031"></a>00031         <span class="comment">/* 2^4 */</span>
+<a name="l00032"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1764dd95a8b2cc8748f811a7d3f56fc84">00032</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1764dd95a8b2cc8748f811a7d3f56fc84" title="If this move is an immidiate checkmate.">TO_OLDER_CHILD</a> = 16,            
+<a name="l00033"></a>00033         <span class="comment">/* 2^5 */</span>
+<a name="l00034"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f188b753312879cff891a993d8d8e3e63b">00034</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f188b753312879cff891a993d8d8e3e63b" title="If the distance of the parent is larger than the child">NOPROMOTE</a> = 32,                 
+<a name="l00035"></a>00035         <span class="comment">/* 2^6 */</span>
+<a name="l00036"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f19977c5a97b68440aec282015abd25aef">00036</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f19977c5a97b68440aec282015abd25aef" title="A promotable PAWN,ROOK,BISHOP move without promotion">INTERPOSE</a> = 64,                 
+<a name="l00037"></a>00037         <span class="comment">/* 2^7 */</span>
+<a name="l00038"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1dacab23930c406220c92d70fb3fc6a6d">00038</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1dacab23930c406220c92d70fb3fc6a6d" title="Aigoma">ATTACK_FLAG</a> = 128,              
+<a name="l00039"></a>00039         <span class="comment">/* 2^8 */</span>
+<a name="l00040"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1c2985094336c56e6a7c81a02ec754b9c">00040</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1c2985094336c56e6a7c81a02ec754b9c" title="Attack move candidate">BY_SIMULATION</a> = 256,            
+<a name="l00041"></a>00041         <span class="comment">/* 2^9 */</span>
+<a name="l00042"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f11204ac77be3a12337023bcb162a34ef8">00042</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f11204ac77be3a12337023bcb162a34ef8" title="Value of the node after this move determined by simulation">LAME_LONG</a> = 512,
+<a name="l00043"></a>00043         <span class="comment">/* 2^10 */</span>
+<a name="l00044"></a>00044         <span class="comment">/* 2^11 */</span>
+<a name="l00045"></a>00045         <span class="comment">/* 2^12 */</span>
+<a name="l00046"></a>00046         <span class="comment">/* 2^13 */</span>
+<a name="l00047"></a>00047         <span class="comment">/* 2^14 */</span>
+<a name="l00048"></a>00048         <span class="comment">/* 2^15 */</span>
+<a name="l00049"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1472b69f719b6a0fc4e87104a4bdd3087">00049</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1472b69f719b6a0fc4e87104a4bdd3087">WHITE_SHIFT</a> = 4,
+<a name="l00050"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1b1de6fd6ea57caf5782e58cbb1c40cee">00050</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1b1de6fd6ea57caf5782e58cbb1c40cee">IS_SUCCESS_SHIFT</a> = 16,          
+<a name="l00051"></a>00051         <span class="comment">/* 16-19 BLACK SUCCESS */</span>
+<a name="l00052"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f177e61a18a1003762526f921dbba4a133">00052</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f177e61a18a1003762526f921dbba4a133" title="This move leads to checkmate success.">IS_SUCCESS_BLACK_SHIFT</a> = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1b1de6fd6ea57caf5782e58cbb1c40cee">IS_SUCCESS_SHIFT</a>,
+<a name="l00053"></a>00053         <span class="comment">/* 20-23 WHITE SUCCESS */</span>
+<a name="l00054"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1726678117858a50bb7290776c4ab9615">00054</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1726678117858a50bb7290776c4ab9615">IS_SUCCESS_WHITE_SHIFT</a> = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1b1de6fd6ea57caf5782e58cbb1c40cee">IS_SUCCESS_SHIFT</a> + <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1472b69f719b6a0fc4e87104a4bdd3087">WHITE_SHIFT</a>,
+<a name="l00055"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1208f1d8a748abdc95185f6f7787eed3c">00055</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1208f1d8a748abdc95185f6f7787eed3c">IS_SUCCESS_BLACK_BASE</a> = 1 &lt;&lt; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f177e61a18a1003762526f921dbba4a133" title="This move leads to checkmate success.">IS_SUCCESS_BLACK_SHIFT</a>,
+<a name="l00056"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1d74e812a8059936c2798dabd1d82164f">00056</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1d74e812a8059936c2798dabd1d82164f">IS_SUCCESS_WHITE_BASE</a> = 1 &lt;&lt; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1726678117858a50bb7290776c4ab9615">IS_SUCCESS_WHITE_SHIFT</a>,
+<a name="l00057"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1dcc4a2e7e7d78ca83844b416d9efd565">00057</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1dcc4a2e7e7d78ca83844b416d9efd565">IS_SUCCESS_BLACK_MASK</a> = 0xf * <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1208f1d8a748abdc95185f6f7787eed3c">IS_SUCCESS_BLACK_BASE</a>,
+<a name="l00058"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f155cbca7dc9bfafeb7757bdc74d205a2a">00058</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f155cbca7dc9bfafeb7757bdc74d205a2a">IS_SUCCESS_WHITE_MASK</a> = 0xf * <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1d74e812a8059936c2798dabd1d82164f">IS_SUCCESS_WHITE_BASE</a>,
+<a name="l00059"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18a8c0843619d26edc78f98583179bad2">00059</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18a8c0843619d26edc78f98583179bad2">IS_FAIL_SHIFT</a> = 24,             
+<a name="l00060"></a>00060         <span class="comment">/* 24-27 BLACK FAIL */</span>
+<a name="l00061"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1126e90e7d2385134140bf0849ecee69d">00061</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1126e90e7d2385134140bf0849ecee69d" title="This move leads to checkmate fail.">IS_FAIL_BLACK_SHIFT</a> = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18a8c0843619d26edc78f98583179bad2">IS_FAIL_SHIFT</a>,
+<a name="l00062"></a>00062         <span class="comment">/* 28-31 WHITE FAIL */</span>
+<a name="l00063"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1ca9341d920426457f93d71ea1a528840">00063</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1ca9341d920426457f93d71ea1a528840">IS_FAIL_WHITE_SHIFT</a> = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18a8c0843619d26edc78f98583179bad2">IS_FAIL_SHIFT</a> + WHITE_SHIFT,
+<a name="l00064"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1d28a000d51be363d905009aa112a455f">00064</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1d28a000d51be363d905009aa112a455f">IS_FAIL_BLACK_BASE</a> = 1 &lt;&lt; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18a8c0843619d26edc78f98583179bad2">IS_FAIL_SHIFT</a>,
+<a name="l00065"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18956434812d6222ad494f5583784d2ec">00065</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18956434812d6222ad494f5583784d2ec">IS_FAIL_WHITE_BASE</a> = 1 &lt;&lt; (<a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18a8c0843619d26edc78f98583179bad2">IS_FAIL_SHIFT</a> + WHITE_SHIFT),
+<a name="l00066"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f129a3495e8004ed82cae6e917770f10dc">00066</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f129a3495e8004ed82cae6e917770f10dc">IS_FAIL_BLACK_MASK</a> = 0xf * <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1d28a000d51be363d905009aa112a455f">IS_FAIL_BLACK_BASE</a>,
+<a name="l00067"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f15cf8f60825e46d66eff105b135023f42">00067</a>         <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f15cf8f60825e46d66eff105b135023f42">IS_FAIL_WHITE_MASK</a> = 0xfLL * <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f18956434812d6222ad494f5583784d2ec">IS_FAIL_WHITE_BASE</a>,
+<a name="l00068"></a>00068       };
+<a name="l00069"></a>00069 
+<a name="l00070"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#dd6fb24dd5843c7ccf79666836131222">00070</a>       <span class="keyword">static</span> std::string <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#dd6fb24dd5843c7ccf79666836131222">FlagsStr</a>[];
+<a name="l00071"></a>00071       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00072"></a>00072       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#995752aaca6652f5b9d657f687a75026">is_success_flag</a>(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00073"></a>00073       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00074"></a>00074       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#cf2094bd374ab3fc86768c804ae5950d">is_fail_flag</a>(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00075"></a>00075 
+<a name="l00076"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#0102400bf9b17e1bc4802643da498e15">00076</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#0102400bf9b17e1bc4802643da498e15">move</a>;
+<a name="l00077"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#09e107ea60283b20cf0afe8079ff37ed">00077</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#09e107ea60283b20cf0afe8079ff37ed">flags</a>;
+<a name="l00078"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#3eebd234a294fe3fd937b25c73ed67e3">00078</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#3eebd234a294fe3fd937b25c73ed67e3">order</a>;
+<a name="l00079"></a>00079     <span class="keyword">public</span>:
+<a name="l00080"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#37c02d03bb4f8b58aaa8c530155f6177">00080</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#37c02d03bb4f8b58aaa8c530155f6177">h_a_proof</a>, <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#f2abdf07f90037dca15ed0b25cffb3f5">h_a_disproof</a>;   <span class="comment">// 4 byte</span>
+<a name="l00081"></a><a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#2ecb8921868e28e51a19e26190e1d135">00081</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#2ecb8921868e28e51a19e26190e1d135">h_d_proof</a>, <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#fff65005ca4e04c0d29f6d1496838068">h_d_disproof</a>;   <span class="comment">// 4 byte</span>
+<a name="l00082"></a>00082       
+<a name="l00083"></a>00083     <span class="keyword">public</span>:
+<a name="l00084"></a>00084       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#9b75e158ed3c9a953c25855705052ac2">NtesukiMove</a>();
+<a name="l00085"></a>00085       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#9b75e158ed3c9a953c25855705052ac2">NtesukiMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> m);
+<a name="l00086"></a>00086       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#9b75e158ed3c9a953c25855705052ac2">NtesukiMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> m, <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a9c070a0d0160c7051b5f0a89de050f1">Flags</a> f);
+<a name="l00087"></a>00087       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#9b75e158ed3c9a953c25855705052ac2">NtesukiMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp;);
+<a name="l00088"></a>00088       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#8944373f30f5d172e674605e0542882f">~NtesukiMove</a>();
+<a name="l00089"></a>00089       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#f26a0e9d9b0d2c7d4776fe5c27d8ca30">operator=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp;);
+<a name="l00090"></a>00090 
+<a name="l00091"></a>00091       <span class="comment">/* static methods */</span>
+<a name="l00092"></a>00092       <span class="keyword">static</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#6a6ca87d753c89542081a28e0ee95340">INVALID</a>();
+<a name="l00093"></a>00093 
+<a name="l00094"></a>00094       <span class="comment">/* about the state of the node</span>
+<a name="l00095"></a>00095 <span class="comment">       */</span>
+<a name="l00096"></a>00096       <span class="comment">/* if it is a check move */</span>
+<a name="l00097"></a>00097       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#d77a9b6291ec852ebc5822d4e576e8d3">setCheck</a>();
+<a name="l00098"></a>00098       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1ecb460d75088f3f1661541a814cb19e">isCheck</a>() <span class="keyword">const</span>;
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100       <span class="comment">/* if it is a check move */</span>
+<a name="l00101"></a>00101       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#3dd43167e51a4ed53ef9b09b378f001b">setOrder</a>(<span class="keywordtype">int</span> o);
+<a name="l00102"></a>00102       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#555e75b00f7ef3bd2eeb340c58e9f520">getOrder</a>() <span class="keyword">const</span>;
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104       <span class="comment">/* interpose */</span>
+<a name="l00105"></a>00105       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#0094f3b3ccc3eaec0d81db4d694ea604">setInterpose</a>();
+<a name="l00106"></a>00106       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#2088c99becc86398f9f54eda8a260f6c">isInterpose</a>() <span class="keyword">const</span>;
+<a name="l00107"></a>00107 
+<a name="l00108"></a>00108       <span class="comment">/* long move with no specific meaning */</span>
+<a name="l00109"></a>00109       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#d713e01d013171017f467d5b8e770dae">setLameLong</a>();
+<a name="l00110"></a>00110       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#99f95747595d13a839d712036ff29fc6">isLameLong</a>() <span class="keyword">const</span>;
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112       <span class="comment">/* by simulation */</span>
+<a name="l00113"></a>00113       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#aff32099ccd8eb849aa62797ef2a364c">setBySimulation</a>();
+<a name="l00114"></a>00114       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#87a3e5e2b6ccf9bf67e0a798d5e59af3">isBySimulation</a>() <span class="keyword">const</span>;
+<a name="l00115"></a>00115 
+<a name="l00116"></a>00116       <span class="comment">/* nopromote */</span>
+<a name="l00117"></a>00117       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#9be944d91a083c1b74829ed0369dad3e">setNoPromote</a>();
+<a name="l00118"></a>00118       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#c850dd22142bb428ab73743efaf063cc">isNoPromote</a>() <span class="keyword">const</span>;
+<a name="l00119"></a>00119 
+<a name="l00120"></a>00120       <span class="comment">/* if it is a move to an child with less depth */</span>
+<a name="l00121"></a>00121       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#0a799cf3cabd1172f4a0232b2ad536b3">setToOld</a>();
+<a name="l00122"></a>00122       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#bece836ce6891316329bd28993c2dc12">isToOld</a>() <span class="keyword">const</span>;
+<a name="l00123"></a>00123 
+<a name="l00124"></a>00124       <span class="comment">/* if it is a immidiate checkmate move */</span>
+<a name="l00125"></a>00125       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00126"></a>00126       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#c2f06f2bc4c5ea1cb3317b60e189f8a3">setImmediateCheckmate</a>();
+<a name="l00127"></a>00127       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#57b66efe73fb1321474a4e5c54b93965">isImmediateCheckmate</a>() <span class="keyword">const</span>;
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129       <span class="comment">/* if it is a success/fail move */</span>
+<a name="l00130"></a>00130       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00131"></a>00131       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#c66dc17309ed2dddbc8853ee614f8c9a">setCheckmateSuccess</a>(<span class="keywordtype">int</span> pass_left);
+<a name="l00132"></a>00132       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00133"></a>00133       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#750b090a7a836fd4c3e7a430731bfe73">isCheckmateSuccess</a>(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00134"></a>00134       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#f25e1749c41f435f90bf25eaad8dcab8">isCheckmateSuccessSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00137"></a>00137       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#6e11e2dcadf50ccdbaea4785865766ae">setCheckmateFail</a>(<span class="keywordtype">int</span> pass_left);
+<a name="l00138"></a>00138       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00139"></a>00139       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#8ce9d425239fc97af662ae52c7cd8ddf">isCheckmateFail</a>(<span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00140"></a>00140       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1c1bf20a1634efdb385c6b6791a63da9">isCheckmateFailSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <span class="keywordtype">int</span> pass_left) <span class="keyword">const</span>;
+<a name="l00141"></a>00141 
+<a name="l00142"></a>00142       <span class="comment">/* if it is a pawn drop checkmate move */</span>
+<a name="l00143"></a>00143       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#f558e882ba839ece477ca02d96a9bbc6">setPawnDropCheckmate</a>();
+<a name="l00144"></a>00144       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#35d6e718b60665d3ae0775fd071b97c9">isPawnDropCheckmate</a>() <span class="keyword">const</span>;
+<a name="l00145"></a>00145 
+<a name="l00146"></a>00146       <span class="comment">/* estimates used before the node after the move is expanded */</span>
+<a name="l00147"></a>00147       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#51770abcd3655945adc09b1fc0af73b5">setHEstimates</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> p_a, <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> d_a,
+<a name="l00148"></a>00148                          <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> p_d, <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> d_d);
+<a name="l00149"></a>00149       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#8e0aaf6748be3f05e0aa8983cc9ea134">setCEstimates</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> p, <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> d);
+<a name="l00150"></a>00150 
+<a name="l00151"></a>00151       <span class="comment">/* about the move itself */</span>
+<a name="l00152"></a>00152       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#7d18a1a1421ef2b9e8056a51da5f339b">isValid</a>() <span class="keyword">const</span>;
+<a name="l00153"></a>00153       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#97c72eac2515c09c2b6c343bc7067f17">isInvalid</a>() <span class="keyword">const</span>;
+<a name="l00154"></a>00154       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#b3eb10e9ddc0e67f99b0abc7b31360ee">isNormal</a>() <span class="keyword">const</span>;
+<a name="l00155"></a>00155       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#d6318526cfa52b1d3478536a2944d2d1">isPass</a>() <span class="keyword">const</span>;
+<a name="l00156"></a>00156       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#38c88cc8192ba9dec8d2a191bb4e8ef8">isDrop</a>() <span class="keyword">const</span>;
+<a name="l00157"></a>00157       <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#affbd32d8d0c8bfe6c9c56c6b7b97c5b">to</a>() <span class="keyword">const</span>;
+<a name="l00158"></a>00158       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#be41a58f31f385acaded132e23cfc480">ptype</a>() <span class="keyword">const</span>;
+<a name="l00159"></a>00159       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#1abaa2bef6d3a39eac72c8a1ecc0953c">getMove</a>() <span class="keyword">const</span>;
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161       <span class="comment">/* equality, only the equality of the move is checked</span>
+<a name="l00162"></a>00162 <span class="comment">       * (the flags are not considered) */</span>
+<a name="l00163"></a>00163       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#a530d16f3b711c0a1b71fa4833c0faa2">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; rhs) <span class="keyword">const</span>;
+<a name="l00164"></a>00164       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#4b2942c01257a184cb49190b723c7340">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; rhs) <span class="keyword">const</span>;
+<a name="l00165"></a>00165 
+<a name="l00166"></a>00166       <span class="comment">/* output to stream */</span>
+<a name="l00167"></a>00167       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#f90f8461c2c4ce1628a001aeb04831f4">flagsToStream</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>) <span class="keyword">const</span>;
+<a name="l00168"></a>00168       <span class="keyword">friend</span> std::ostream&amp; <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html#8de4d5d6b282afeb29d9eba4c9d8455a">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiMove.html" title="Move に ntesuki 探索に関する情報を加えたもの">NtesukiMove</a>&amp; move);
+<a name="l00169"></a>00169     };
+<a name="l00170"></a>00170 
+<a name="l00171"></a>00171   }<span class="comment">// ntesuki</span>
+<a name="l00172"></a>00172 }<span class="comment">// osl</span>
+<a name="l00173"></a>00173 <span class="preprocessor">#endif </span><span class="comment">/* _NTESUKIMOVE_H */</span>
+<a name="l00174"></a>00174 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00175"></a>00175 <span class="comment">// ;;; mode:c++</span>
+<a name="l00176"></a>00176 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00177"></a>00177 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

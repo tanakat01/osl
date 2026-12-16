@@ -1,0 +1,368 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス Analyzer</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス Analyzer</h1><!-- doxytag: class="Analyzer" --><div class="dynheader">
+Analyzerのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classAnalyzer__coll__graph.gif" border="0" usemap="#Analyzer__coll__map" alt="Collaboration graph"></center>
+<map name="Analyzer__coll__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="2227,109,2755,136"><area shape="rect" href="classosl_1_1search_1_1SearchStateCore.html" title="QuiescenceSearch でも必要な部分" alt="" coords="2960,295,3168,321"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="1367,48,2047,75"><area shape="rect" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table." alt="" coords="2960,33,3168,60"><area shape="rect" href="classosl_1_1search_1_1QuiescenceSearch.html" title="取り合い探索 (静止探索)." alt="" coords="3272,271,3552,297"><area shape="rect" href="classosl_1_1container_1_1GeneralSimpleHashTable.html" title="基本的な hash table とりあえず g++ (SGI STL) の hash_map を使って実装" alt="" coords="2240,33,2741,60"><area shape="rect" href="classFullWidth.html" title="FullWidth" alt="" coords="4129,163,4204,189"><area shape="rect" href="classNormalSearcher.html" title="NormalSearcher" alt="" coords="3820,184,3945,211"><area shape="rect" href="classSearcher.html" title="Searcher" alt="" coords="3659,199,3739,225"><area shape="rect" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence" alt="" coords="3347,199,3477,225"><area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="2987,345,3141,372"><area shape="rect" href="structosl_1_1search_1_1QSearchTraits.html" title="osl::search::QSearchTraits" alt="" coords="2971,244,3157,271"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="osl::effect::NumSimpleEffect\&lt; PawnMaskState \&gt;" alt="" coords="2325,345,2656,372"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きonBoardMask (PieceMask) 盤上にある駒..." alt="" coords="1573,411,1840,437"><area shape="rect" href="structState.html" title="State" alt="" coords="1064,431,1120,457"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="2424,193,2557,220"><area shape="rect" href="classosl_1_1search_1_1Worker.html" title="osl::search::Worker" alt="" coords="2420,244,2561,271"><area shape="rect" href="classosl_1_1search_1_1Job.html" title="osl::search::Job" alt="" coords="1648,244,1765,271"><area shape="rect" href="classosl_1_1search_1_1ParallelSearch.html" title="osl::search::ParallelSearch" alt="" coords="1613,137,1800,164"><area shape="rect" href="classosl_1_1search_1_1RecordStack.html" title="SimpleHashRecord** のstack." alt="" coords="2403,548,2579,575"><area shape="rect" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ" alt="" coords="1597,605,1816,632"><area shape="rect" href="structosl_1_1search_1_1SearchMove.html" title="osl::search::SearchMove" alt="" coords="2403,700,2579,727"><area shape="rect" href="structosl_1_1search_1_1SimpleHashRecordBase.html" title="SimpleHashRecord のデータのうちlock, public なデータ以外" alt="" coords="2939,624,3189,651"><area shape="rect" href="classosl_1_1search_1_1SearchMoveSet.html" title="osl::search::SearchMoveSet" alt="" coords="2391,497,2591,524"><area shape="rect" href="classosl_1_1container_1_1LinearMoveMap.html" title="Move と T のmap をvectorに詰めたもの．" alt="" coords="1507,512,1907,539"><area shape="rect" href="classosl_1_1MoveLogProb.html" title="osl::MoveLogProb" alt="" coords="411,769,544,796"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="7,719,87,745"><area shape="rect" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外" alt="" coords="568,615,816,641"><area shape="rect" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手" alt="" coords="173,719,387,745"><area shape="rect" href="structosl_1_1category_1_1CategoryFlags.html" title="osl::category::CategoryFlags" alt="" coords="2391,599,2591,625"><area shape="rect" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ" alt="" coords="984,571,1200,597"><area shape="rect" href="structosl_1_1container_1_1Position8.html" title="osl::container::Position8" alt="" coords="193,612,367,639"><area shape="rect" href="structosl_1_1search_1_1QuiescenceFlags.html" title="osl::search::QuiescenceFlags" alt="" coords="177,663,383,689"><area shape="rect" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す." alt="" coords="188,496,372,523"><area shape="rect" href="structosl_1_1checkmate_1_1AttackOracleAges.html" title="osl::checkmate::AttackOracleAges" alt="" coords="572,513,812,540"><area shape="rect" href="classosl_1_1search_1_1DualThreatmateState.html" title="osl::search::DualThreatmateState" alt="" coords="573,564,811,591"><area shape="rect" href="classosl_1_1RepetitionCounter.html" title="千日手の検出." alt="" coords="2411,295,2571,321"><area shape="rect" href="classosl_1_1search_1_1KillerMoveTable.html" title="単純なkiller move" alt="" coords="2393,396,2588,423"><area shape="rect" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack." alt="" coords="2399,447,2583,473"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classAnalyzer-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#1be2ff17bba265bdef6e1b44748eaf96">Analyzer</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#d648dfad94d51dee9e70462c99e24bdb">report</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#9d3fb72a85120d301dd20d514c7d229a">search</a> (size_t i, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#89f2f48984355af3d211149628c45e2a">search</a> (const char *filename)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef slist&lt; <a class="el" href="classSearcher.html">Searcher</a> * &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#c2221994e8f8e35d1f45172c741ae266">list_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#3cd47b22afe4b865e9fcf61eb9eae5fa">records</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">HashEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#a2f05f0a6e11bedb75d78114e516eebb">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="range-vs-nodes_8cc.html#d361a850730b99b119701cbe9815e630">eval_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#8f6d7cc600b39b82e9d230d9b03017cb">ev</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="range-vs-nodes_8cc.html#7a23e4fb8837bf60037b151ed7880d5e">checkmate_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#6debd15031f8e1baf97189bd685aeda8">checkmate</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#e873742188ab334801845b8091cd3898">table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="range-vs-nodes_8cc.html#cc00ef15905c1616715bef1f386113be">qsearch_t</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#37e2e22fb472b394be55b1230b76138f">qs</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classFullWidth.html">FullWidth</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#4b0ac6fc77161c8d2e46fb738dad3160">full_searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classAnalyzer.html#c2221994e8f8e35d1f45172c741ae266">list_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAnalyzer.html#4dea9615e2d11f40b2a998ca0eea94ca">searchers</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00381">381</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="c2221994e8f8e35d1f45172c741ae266"></a><!-- doxytag: member="Analyzer::list_t" ref="c2221994e8f8e35d1f45172c741ae266" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef slist&lt;<a class="el" href="classSearcher.html">Searcher</a>*&gt; <a class="el" href="classAnalyzer.html#c2221994e8f8e35d1f45172c741ae266">Analyzer::list_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00390">390</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="1be2ff17bba265bdef6e1b44748eaf96"></a><!-- doxytag: member="Analyzer::Analyzer" ref="1be2ff17bba265bdef6e1b44748eaf96" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Analyzer::Analyzer           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00393">393</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="range-vs-nodes_8cc-source.html#l00052">center</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00385">ev</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00388">qs</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00391">searchers</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="d648dfad94d51dee9e70462c99e24bdb"></a><!-- doxytag: member="Analyzer::report" ref="d648dfad94d51dee9e70462c99e24bdb" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Analyzer::report           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00436">436</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="range-vs-nodes_8cc-source.html#l00389">full_searcher</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00383">records</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00144">Searcher::report()</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00391">searchers</a>.</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00467">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9d3fb72a85120d301dd20d514c7d229a"></a><!-- doxytag: member="Analyzer::search" ref="9d3fb72a85120d301dd20d514c7d229a" args="(size_t i, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Analyzer::search           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>i</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00445">445</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00386">checkmate</a>, <a class="el" href="generalSimpleHashTable_8tcc-source.html#l00136">osl::container::GeneralSimpleHashTable&lt; Record &gt;::clear()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00389">full_searcher</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00388">qs</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00162">NormalSearcher::search()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00391">searchers</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00384">state</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00387">table</a>, と <a class="el" href="oslConfig_8cc-source.html#l00010">verbose</a>.</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00467">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="89f2f48984355af3d211149628c45e2a"></a><!-- doxytag: member="Analyzer::search" ref="89f2f48984355af3d211149628c45e2a" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Analyzer::search           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00467">467</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00385">ev</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00383">records</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00436">report()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>, <a class="el" href="pin__perf_8cc-source.html#l00021">skip_first</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00384">state</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="3cd47b22afe4b865e9fcf61eb9eae5fa"></a><!-- doxytag: member="Analyzer::records" ref="3cd47b22afe4b865e9fcf61eb9eae5fa" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classAnalyzer.html#3cd47b22afe4b865e9fcf61eb9eae5fa">Analyzer::records</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00383">383</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00436">report()</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00467">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a2f05f0a6e11bedb75d78114e516eebb"></a><!-- doxytag: member="Analyzer::state" ref="a2f05f0a6e11bedb75d78114e516eebb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HashEffectState <a class="el" href="classAnalyzer.html#a2f05f0a6e11bedb75d78114e516eebb">Analyzer::state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00384">384</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8f6d7cc600b39b82e9d230d9b03017cb"></a><!-- doxytag: member="Analyzer::ev" ref="8f6d7cc600b39b82e9d230d9b03017cb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="range-vs-nodes_8cc.html#d361a850730b99b119701cbe9815e630">eval_t</a> <a class="el" href="classAnalyzer.html#8f6d7cc600b39b82e9d230d9b03017cb">Analyzer::ev</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00385">385</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00393">Analyzer()</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00467">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6debd15031f8e1baf97189bd685aeda8"></a><!-- doxytag: member="Analyzer::checkmate" ref="6debd15031f8e1baf97189bd685aeda8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="range-vs-nodes_8cc.html#7a23e4fb8837bf60037b151ed7880d5e">checkmate_t</a> <a class="el" href="classAnalyzer.html#6debd15031f8e1baf97189bd685aeda8">Analyzer::checkmate</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00386">386</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e873742188ab334801845b8091cd3898"></a><!-- doxytag: member="Analyzer::table" ref="e873742188ab334801845b8091cd3898" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a> <a class="el" href="classAnalyzer.html#e873742188ab334801845b8091cd3898">Analyzer::table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00387">387</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="37e2e22fb472b394be55b1230b76138f"></a><!-- doxytag: member="Analyzer::qs" ref="37e2e22fb472b394be55b1230b76138f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="range-vs-nodes_8cc.html#cc00ef15905c1616715bef1f386113be">qsearch_t</a>* <a class="el" href="classAnalyzer.html#37e2e22fb472b394be55b1230b76138f">Analyzer::qs</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00388">388</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00393">Analyzer()</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4b0ac6fc77161c8d2e46fb738dad3160"></a><!-- doxytag: member="Analyzer::full_searcher" ref="4b0ac6fc77161c8d2e46fb738dad3160" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classFullWidth.html">FullWidth</a> <a class="el" href="classAnalyzer.html#4b0ac6fc77161c8d2e46fb738dad3160">Analyzer::full_searcher</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00389">389</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00436">report()</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4dea9615e2d11f40b2a998ca0eea94ca"></a><!-- doxytag: member="Analyzer::searchers" ref="4dea9615e2d11f40b2a998ca0eea94ca" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classAnalyzer.html#c2221994e8f8e35d1f45172c741ae266">list_t</a> <a class="el" href="classAnalyzer.html#4dea9615e2d11f40b2a998ca0eea94ca">Analyzer::searchers</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a> の <a class="el" href="range-vs-nodes_8cc-source.html#l00391">391</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="range-vs-nodes_8cc-source.html#l00393">Analyzer()</a>, <a class="el" href="range-vs-nodes_8cc-source.html#l00436">report()</a>, と <a class="el" href="range-vs-nodes_8cc-source.html#l00445">search()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="range-vs-nodes_8cc-source.html">range-vs-nodes.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

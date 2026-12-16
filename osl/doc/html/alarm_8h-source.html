@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>alarm.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>alarm.h</h1><a href="alarm_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* alarm.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef MISC_ALARM_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define MISC_ALARM_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>osl
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keyword">namespace </span>misc
+<a name="l00009"></a>00009   {
+<a name="l00010"></a><a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html">00010</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html">AlarmSwitch</a>
+<a name="l00011"></a>00011     {
+<a name="l00012"></a><a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">00012</a>       <span class="keyword">volatile</span> <span class="keywordtype">int</span> *<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a>;
+<a name="l00013"></a><a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#d29e2fdb357c7913e88b049096cdee42">00013</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#d29e2fdb357c7913e88b049096cdee42">AlarmSwitch</a>(<span class="keyword">volatile</span> <span class="keywordtype">int</span> *<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a>) : notify(notify)
+<a name="l00014"></a>00014       {
+<a name="l00015"></a>00015       }
+<a name="l00016"></a>00016     };
+<a name="l00017"></a>00017     
+<a name="l00021"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html">00021</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1misc_1_1Alarm.html" title="タイムアウトをつかまえるためのクラス.">Alarm</a>
+<a name="l00022"></a>00022     {
+<a name="l00023"></a>00023       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#07ef5a41782f45a5912c647140b82a7e">catchSignal</a>(<span class="keywordtype">int</span> signum);
+<a name="l00024"></a>00024       <span class="comment">// 値は書換わる, ポインタも書換わりうる</span>
+<a name="l00025"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">00025</a>       <span class="keyword">static</span> <span class="keyword">volatile</span> <span class="keywordtype">int</span> * <span class="keyword">volatile</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">notify</a>;
+<a name="l00026"></a>00026     <span class="keyword">public</span>:
+<a name="l00027"></a>00027       <span class="keyword">enum</span> { 
+<a name="l00029"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e35e5fe164e0ab329b9d918d3f4c07e6903">00029</a>         <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e35e5fe164e0ab329b9d918d3f4c07e6903" title="監視中">WATCHING</a>, 
+<a name="l00031"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e351e319c7d3ec7718047e4a144d92f7c57">00031</a>         <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e351e319c7d3ec7718047e4a144d92f7c57" title="タイムアウトした">TIMEOUT</a>, 
+<a name="l00033"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e35248f1fee1bcf88e014f2e44d9d01811a">00033</a>         <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e35248f1fee1bcf88e014f2e44d9d01811a" title="alarm利用不可">UNAVAILABLE</a> 
+<a name="l00034"></a>00034       };
+<a name="l00040"></a>00040       <span class="keyword">static</span> <span class="keywordtype">bool</span> <span class="keyword">set</span>(<span class="keywordtype">int</span> timeout, <a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html">AlarmSwitch</a> alarm);
+<a name="l00041"></a>00041       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#56c3822fbcb980a642c109a292097b8a">reset</a>(<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html">AlarmSwitch</a> alarm);
+<a name="l00042"></a>00042     };
+<a name="l00043"></a>00043   } <span class="comment">// namespace misc</span>
+<a name="l00044"></a>00044   <span class="keyword">using</span> misc::Alarm;
+<a name="l00045"></a>00045   <span class="keyword">using</span> misc::AlarmSwitch;
+<a name="l00046"></a>00046 } <span class="comment">// namespace osl</span>
+<a name="l00047"></a>00047 
+<a name="l00048"></a>00048 <span class="preprocessor">#endif </span><span class="comment">/* MISC_ALARM_H */</span>
+<a name="l00049"></a>00049 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00050"></a>00050 <span class="comment">// ;;; mode:c++</span>
+<a name="l00051"></a>00051 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00052"></a>00052 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

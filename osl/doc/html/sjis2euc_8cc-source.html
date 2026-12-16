@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>sjis2euc.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>sjis2euc.cc</h1><a href="sjis2euc_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* sjis2euc.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="sjis2euc_8h.html">osl/misc/sjis2euc.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;cctype&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;vector&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a><a class="code" href="namespaceosl_1_1misc.html">00008</a> <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1misc.html" title="Convert character encoding from Shift_JIS to EUC-JP.">osl::misc::sjis2euc</a>(std::string&amp; str)
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keywordflow">if</span> (str.empty()) <span class="keywordflow">return</span>;
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012   <span class="keyword">typedef</span> std::vector&lt;std::string::value_type&gt; v_str;
+<a name="l00013"></a>00013   v_str v(str.begin(), str.end());
+<a name="l00014"></a>00014   <span class="keywordtype">size_t</span> index = 0;
+<a name="l00015"></a>00015   <span class="keywordflow">while</span> (index &lt; v.size())
+<a name="l00016"></a>00016   {
+<a name="l00017"></a>00017     <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> c1 = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(v[index++]);
+<a name="l00018"></a>00018     <span class="keywordflow">if</span> (!isascii(c1))
+<a name="l00019"></a>00019     {
+<a name="l00020"></a>00020       <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> c2 = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(v[index++]);
+<a name="l00021"></a>00021       <a class="code" href="namespaceosl_1_1misc.html" title="Convert character encoding from Shift_JIS to EUC-JP.">sjis2euc</a>(c1, c2);
+<a name="l00022"></a>00022       v[index-2] = c1;
+<a name="l00023"></a>00023       v[index-1] = c2;
+<a name="l00024"></a>00024     }
+<a name="l00025"></a>00025   }
+<a name="l00026"></a>00026   str.assign(v.begin(), v.end());
+<a name="l00027"></a>00027 }
+<a name="l00028"></a>00028 
+<a name="l00033"></a><a class="code" href="namespaceosl_1_1misc.html#ac34cde07f197ebd6b368075cf8944b0f">00033</a> <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1misc.html" title="Convert character encoding from Shift_JIS to EUC-JP.">osl::misc::sjis2euc</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>&amp; c1, <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>&amp; c2)
+<a name="l00034"></a>00034 {
+<a name="l00035"></a>00035   <span class="keywordflow">if</span>( c2 &lt; 0x9f )
+<a name="l00036"></a>00036   {
+<a name="l00037"></a>00037     <span class="keywordflow">if</span>( c1 &lt; 0xa0 )
+<a name="l00038"></a>00038     {
+<a name="l00039"></a>00039       c1 -= 0x81;
+<a name="l00040"></a>00040       c1 *= 2;
+<a name="l00041"></a>00041       c1 += 0xa1;
+<a name="l00042"></a>00042     }
+<a name="l00043"></a>00043     <span class="keywordflow">else</span>
+<a name="l00044"></a>00044     {
+<a name="l00045"></a>00045       c1 -= 0xe0;
+<a name="l00046"></a>00046       c1 *= 2;
+<a name="l00047"></a>00047       c1 += 0xdf;
+<a name="l00048"></a>00048     }
+<a name="l00049"></a>00049     <span class="keywordflow">if</span>( c2 &gt; 0x7f )
+<a name="l00050"></a>00050       -- c2;
+<a name="l00051"></a>00051     c2 += 0x61;
+<a name="l00052"></a>00052   }
+<a name="l00053"></a>00053   <span class="keywordflow">else</span>
+<a name="l00054"></a>00054   {
+<a name="l00055"></a>00055     <span class="keywordflow">if</span>( c1 &lt; 0xa0 )
+<a name="l00056"></a>00056     {
+<a name="l00057"></a>00057       c1 -= 0x81;
+<a name="l00058"></a>00058       c1 *= 2;
+<a name="l00059"></a>00059       c1 += 0xa2;
+<a name="l00060"></a>00060     }
+<a name="l00061"></a>00061     <span class="keywordflow">else</span>
+<a name="l00062"></a>00062     {
+<a name="l00063"></a>00063       c1 -= 0xe0;
+<a name="l00064"></a>00064       c1 *= 2;
+<a name="l00065"></a>00065       c1 += 0xe0;
+<a name="l00066"></a>00066     }
+<a name="l00067"></a>00067     c2 += 2;
+<a name="l00068"></a>00068   }
+<a name="l00069"></a>00069 }
+<a name="l00070"></a>00070 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00071"></a>00071 <span class="comment">// ;;; mode:c++</span>
+<a name="l00072"></a>00072 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00073"></a>00073 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

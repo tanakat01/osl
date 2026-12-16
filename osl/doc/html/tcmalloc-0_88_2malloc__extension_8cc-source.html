@@ -1,0 +1,324 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>malloc_extension.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>malloc_extension.cc</h1><a href="tcmalloc-0_88_2malloc__extension_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// Copyright (c) 2005, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment">// All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment">// </span>
+<a name="l00004"></a>00004 <span class="comment">// Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment">// modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment">// met:</span>
+<a name="l00007"></a>00007 <span class="comment">// </span>
+<a name="l00008"></a>00008 <span class="comment">//     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment">// notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment">//     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment">// copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment">// in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment">// distribution.</span>
+<a name="l00014"></a>00014 <span class="comment">//     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment">// contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment">// this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment">// </span>
+<a name="l00018"></a>00018 <span class="comment">// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment">// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment">// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment">// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment">// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment">// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment">// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment">// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment">// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment">// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment">// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="comment">// ---</span>
+<a name="l00031"></a>00031 <span class="comment">// Author: Sanjay Ghemawat &lt;opensource@google.com&gt;</span>
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <span class="preprocessor">#include "<a class="code" href="lib_2third__party_2tcmalloc-0_88_2config_8h.html">config.h</a>"</span>
+<a name="l00034"></a>00034 <span class="preprocessor">#include &lt;assert.h&gt;</span>
+<a name="l00035"></a>00035 <span class="preprocessor">#include &lt;string.h&gt;</span>
+<a name="l00036"></a>00036 <span class="preprocessor">#include &lt;pthread.h&gt;</span>
+<a name="l00037"></a>00037 <span class="preprocessor">#include &lt;stdio.h&gt;</span>
+<a name="l00038"></a>00038 <span class="preprocessor">#if defined HAVE_STDINT_H</span>
+<a name="l00039"></a>00039 <span class="preprocessor"></span><span class="preprocessor">#include &lt;stdint.h&gt;</span>
+<a name="l00040"></a>00040 <span class="preprocessor">#elif defined HAVE_INTTYPES_H</span>
+<a name="l00041"></a>00041 <span class="preprocessor"></span><span class="preprocessor">#include &lt;inttypes.h&gt;</span>
+<a name="l00042"></a>00042 <span class="preprocessor">#else</span>
+<a name="l00043"></a>00043 <span class="preprocessor"></span><span class="preprocessor">#include &lt;sys/types.h&gt;</span>
+<a name="l00044"></a>00044 <span class="preprocessor">#endif</span>
+<a name="l00045"></a>00045 <span class="preprocessor"></span><span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00046"></a>00046 <span class="preprocessor">#include "<a class="code" href="lib_2third__party_2tcmalloc-0_88_2google_2perftools_2hash__set_8h.html">google/perftools/hash_set.h</a>"</span>
+<a name="l00047"></a>00047 <span class="preprocessor">#include "google/malloc_extension.h"</span>
+<a name="l00048"></a>00048 <span class="preprocessor">#include "<a class="code" href="tcmalloc-0_88_2maybe__threads_8h.html">maybe_threads.h</a>"</span>
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050 <span class="keyword">using</span> STL_NAMESPACE::string;
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052 <span class="comment">// Note: this routine is meant to be called before threads are spawned.</span>
+<a name="l00053"></a><a class="code" href="classMallocExtension.html#37a07a7a807b99c9b9a028e0a6e4f0ac">00053</a> <span class="keywordtype">void</span> <a class="code" href="classMallocExtension.html#37a07a7a807b99c9b9a028e0a6e4f0ac">MallocExtension::Initialize</a>() {
+<a name="l00054"></a>00054   <span class="keyword">static</span> <span class="keywordtype">bool</span> initialize_called = <span class="keyword">false</span>;
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056   <span class="keywordflow">if</span> (initialize_called) <span class="keywordflow">return</span>;
+<a name="l00057"></a>00057   initialize_called = <span class="keyword">true</span>;
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059   <span class="comment">// GNU libc++ versions 3.3 and 3.4 obey the environment variables</span>
+<a name="l00060"></a>00060   <span class="comment">// GLIBCPP_FORCE_NEW and GLIBCXX_FORCE_NEW respectively.  Setting</span>
+<a name="l00061"></a>00061   <span class="comment">// one of these variables forces the STL default allocator to call</span>
+<a name="l00062"></a>00062   <span class="comment">// new() or delete() for each allocation or deletion.  Otherwise</span>
+<a name="l00063"></a>00063   <span class="comment">// the STL allocator tries to avoid the high cost of doing</span>
+<a name="l00064"></a>00064   <span class="comment">// allocations by pooling memory internally.  However, tcmalloc</span>
+<a name="l00065"></a>00065   <span class="comment">// does allocations really fast, especially for the types of small</span>
+<a name="l00066"></a>00066   <span class="comment">// items one sees in STL, so it's better off just using us.</span>
+<a name="l00067"></a>00067   <span class="comment">// TODO: control whether we do this via an environment variable?</span>
+<a name="l00068"></a>00068   setenv(<span class="stringliteral">"GLIBCPP_FORCE_NEW"</span>, <span class="stringliteral">"1"</span>, <span class="keyword">false</span> <span class="comment">/* no overwrite*/</span>);
+<a name="l00069"></a>00069   setenv(<span class="stringliteral">"GLIBCXX_FORCE_NEW"</span>, <span class="stringliteral">"1"</span>, <span class="keyword">false</span> <span class="comment">/* no overwrite*/</span>);
+<a name="l00070"></a>00070 
+<a name="l00071"></a>00071   <span class="comment">// Now we need to make the setenv 'stick', which it may not do since</span>
+<a name="l00072"></a>00072   <span class="comment">// the env is flakey before main() is called.  But luckily stl only</span>
+<a name="l00073"></a>00073   <span class="comment">// looks at this env var the first time it tries to do an alloc, and</span>
+<a name="l00074"></a>00074   <span class="comment">// caches what it finds.  So we just cause an stl alloc here.</span>
+<a name="l00075"></a>00075   <span class="keywordtype">string</span> dummy(<span class="stringliteral">"I need to be allocated"</span>);
+<a name="l00076"></a>00076   dummy += <span class="stringliteral">"!"</span>;         <span class="comment">// so the definition of dummy isn't optimized out</span>
+<a name="l00077"></a>00077 }
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079 <span class="comment">// Default implementation -- does nothing</span>
+<a name="l00080"></a><a class="code" href="classMallocExtension.html#ce6cc3b3198c88265791d45b3ccad5e5">00080</a> <a class="code" href="classMallocExtension.html#ce6cc3b3198c88265791d45b3ccad5e5">MallocExtension::~MallocExtension</a>() { }
+<a name="l00081"></a><a class="code" href="classMallocExtension.html#2b902087577bda387728daddfd463faa">00081</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#2b902087577bda387728daddfd463faa">MallocExtension::VerifyAllMemory</a>() { <span class="keywordflow">return</span> <span class="keyword">true</span>; }
+<a name="l00082"></a><a class="code" href="classMallocExtension.html#ddad7a699777689ea656452880e2fab7">00082</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#ddad7a699777689ea656452880e2fab7">MallocExtension::VerifyNewMemory</a>(<span class="keywordtype">void</span>* p) { <span class="keywordflow">return</span> <span class="keyword">true</span>; }
+<a name="l00083"></a><a class="code" href="classMallocExtension.html#c83178593c17600db7f2c8a92bb6201a">00083</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#c83178593c17600db7f2c8a92bb6201a">MallocExtension::VerifyArrayNewMemory</a>(<span class="keywordtype">void</span>* p) { <span class="keywordflow">return</span> <span class="keyword">true</span>; }
+<a name="l00084"></a><a class="code" href="classMallocExtension.html#a5c54436ba879c622a3d9c07afd0d758">00084</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#a5c54436ba879c622a3d9c07afd0d758">MallocExtension::VerifyMallocMemory</a>(<span class="keywordtype">void</span>* p) { <span class="keywordflow">return</span> <span class="keyword">true</span>; }
+<a name="l00085"></a>00085 
+<a name="l00086"></a><a class="code" href="classMallocExtension.html#aff63b6ed7aa70511fd9ff5a0536fb29">00086</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#aff63b6ed7aa70511fd9ff5a0536fb29">MallocExtension::GetNumericProperty</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* property, <span class="keywordtype">size_t</span>* value) {
+<a name="l00087"></a>00087   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00088"></a>00088 }
+<a name="l00089"></a>00089 
+<a name="l00090"></a><a class="code" href="classMallocExtension.html#9f500695b0eecd2fbeaef41f0ea826b4">00090</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#9f500695b0eecd2fbeaef41f0ea826b4">MallocExtension::SetNumericProperty</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* property, <span class="keywordtype">size_t</span> value) {
+<a name="l00091"></a>00091   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00092"></a>00092 }
+<a name="l00093"></a>00093 
+<a name="l00094"></a><a class="code" href="classMallocExtension.html#d8b9bbbce3086d7c4c382e305c879852">00094</a> <span class="keywordtype">void</span> <a class="code" href="classMallocExtension.html#d8b9bbbce3086d7c4c382e305c879852">MallocExtension::GetStats</a>(<span class="keywordtype">char</span>* buffer, <span class="keywordtype">int</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>) {
+<a name="l00095"></a>00095   assert(length &gt; 0);
+<a name="l00096"></a>00096   buffer[0] = <span class="charliteral">'\0'</span>;
+<a name="l00097"></a>00097 }
+<a name="l00098"></a>00098 
+<a name="l00099"></a><a class="code" href="classMallocExtension.html#e885e38b22756eac41e59aad99312fb7">00099</a> <span class="keywordtype">bool</span> <a class="code" href="classMallocExtension.html#e885e38b22756eac41e59aad99312fb7">MallocExtension::MallocMemoryStats</a>(<span class="keywordtype">int</span>* blocks, <span class="keywordtype">size_t</span>* total,
+<a name="l00100"></a>00100                                        <span class="keywordtype">int</span> histogram[<a class="code" href="tcmalloc-0_88_2google_2malloc__extension_8h.html#fac2a7e8fd65d8ef25ae2a5faef1430c">kMallocHistogramSize</a>]) {
+<a name="l00101"></a>00101   *blocks = 0;
+<a name="l00102"></a>00102   *total = 0;
+<a name="l00103"></a>00103   memset(histogram, <span class="keyword">sizeof</span>(histogram), 0);
+<a name="l00104"></a>00104   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00105"></a>00105 }
+<a name="l00106"></a>00106 
+<a name="l00107"></a><a class="code" href="classMallocExtension.html#bc6f5df144473aa9cf95b2aa242bc750">00107</a> <span class="keywordtype">void</span>** <a class="code" href="classMallocExtension.html#bc6f5df144473aa9cf95b2aa242bc750">MallocExtension::ReadStackTraces</a>() {
+<a name="l00108"></a>00108   <span class="keywordflow">return</span> NULL;
+<a name="l00109"></a>00109 }
+<a name="l00110"></a>00110 
+<a name="l00111"></a><a class="code" href="classMallocExtension.html#aefbad5923ff0d0d917e5fcce5d78c3a">00111</a> <span class="keywordtype">void</span>** <a class="code" href="classMallocExtension.html#aefbad5923ff0d0d917e5fcce5d78c3a">MallocExtension::ReadHeapGrowthStackTraces</a>() {
+<a name="l00112"></a>00112   <span class="keywordflow">return</span> NULL;
+<a name="l00113"></a>00113 }
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115 <span class="comment">// The current malloc extension object.  We also keep a pointer to</span>
+<a name="l00116"></a>00116 <span class="comment">// the default implementation so that the heap-leak checker does not</span>
+<a name="l00117"></a>00117 <span class="comment">// complain about a memory leak.</span>
+<a name="l00118"></a>00118 
+<a name="l00119"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#9a68bb60c4cf2e1f5d1c31a0fffd5cf0">00119</a> <span class="keyword">static</span> pthread_once_t <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#9a68bb60c4cf2e1f5d1c31a0fffd5cf0">module_init</a> = PTHREAD_ONCE_INIT;
+<a name="l00120"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#7765aed3a0ca0b66613aa36bcb431b5a">00120</a> <span class="keyword">static</span> <a class="code" href="classMallocExtension.html">MallocExtension</a>* <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#7765aed3a0ca0b66613aa36bcb431b5a">default_instance</a> = NULL;
+<a name="l00121"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#c0a15e97742409d5f1712d39e18ad0ec">00121</a> <span class="keyword">static</span> <a class="code" href="classMallocExtension.html">MallocExtension</a>* <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#c0a15e97742409d5f1712d39e18ad0ec">current_instance</a> = NULL;
+<a name="l00122"></a>00122 
+<a name="l00123"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#f7b139e7c350816d2b7ad8ff21be535a">00123</a> <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#f7b139e7c350816d2b7ad8ff21be535a">InitModule</a>() {
+<a name="l00124"></a>00124   default_instance = <span class="keyword">new</span> <a class="code" href="classMallocExtension.html">MallocExtension</a>;
+<a name="l00125"></a>00125   current_instance = default_instance;
+<a name="l00126"></a>00126 }
+<a name="l00127"></a>00127 
+<a name="l00128"></a><a class="code" href="classMallocExtension.html#8ab373be0b3053683e2ac6eb7234c5e0">00128</a> <a class="code" href="classMallocExtension.html">MallocExtension</a>* <a class="code" href="classMallocExtension.html#8ab373be0b3053683e2ac6eb7234c5e0">MallocExtension::instance</a>() {
+<a name="l00129"></a>00129   <a class="code" href="tcmalloc-0_88_2maybe__threads_8cc.html#01df2d9c48b5c5f5b4553c74451f4919">perftools_pthread_once</a>(&amp;<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#9a68bb60c4cf2e1f5d1c31a0fffd5cf0">module_init</a>, <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#f7b139e7c350816d2b7ad8ff21be535a">InitModule</a>);
+<a name="l00130"></a>00130   <span class="keywordflow">return</span> current_instance;
+<a name="l00131"></a>00131 }
+<a name="l00132"></a>00132 
+<a name="l00133"></a><a class="code" href="classMallocExtension.html#d0df687d437473be1478a500dcd4ab20">00133</a> <span class="keywordtype">void</span> <a class="code" href="classMallocExtension.html#d0df687d437473be1478a500dcd4ab20">MallocExtension::Register</a>(<a class="code" href="classMallocExtension.html">MallocExtension</a>* implementation) {
+<a name="l00134"></a>00134   <a class="code" href="tcmalloc-0_88_2maybe__threads_8cc.html#01df2d9c48b5c5f5b4553c74451f4919">perftools_pthread_once</a>(&amp;<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#9a68bb60c4cf2e1f5d1c31a0fffd5cf0">module_init</a>, <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#f7b139e7c350816d2b7ad8ff21be535a">InitModule</a>);
+<a name="l00135"></a>00135   current_instance = implementation;
+<a name="l00136"></a>00136 }
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138 <span class="comment">// -----------------------------------------------------------------------</span>
+<a name="l00139"></a>00139 <span class="comment">// Heap sampling support</span>
+<a name="l00140"></a>00140 <span class="comment">// -----------------------------------------------------------------------</span>
+<a name="l00141"></a>00141 
+<a name="l00142"></a>00142 <span class="keyword">namespace </span>{
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144 <span class="comment">// Accessors</span>
+<a name="l00145"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">00145</a> uintptr_t <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(<span class="keywordtype">void</span>** entry) {
+<a name="l00146"></a>00146   <span class="keywordflow">return</span> <span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(entry[0]);
+<a name="l00147"></a>00147 }
+<a name="l00148"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">00148</a> uintptr_t <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a>(<span class="keywordtype">void</span>** entry) {
+<a name="l00149"></a>00149   <span class="keywordflow">return</span> <span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(entry[1]);
+<a name="l00150"></a>00150 }
+<a name="l00151"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">00151</a> uintptr_t <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(<span class="keywordtype">void</span>** entry) {
+<a name="l00152"></a>00152   <span class="keywordflow">return</span> <span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(entry[2]);
+<a name="l00153"></a>00153 }
+<a name="l00154"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">00154</a> <span class="keywordtype">void</span>* <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(<span class="keywordtype">void</span>** entry, <span class="keywordtype">int</span> i) {
+<a name="l00155"></a>00155   <span class="keywordflow">return</span> entry[3+i];
+<a name="l00156"></a>00156 }
+<a name="l00157"></a>00157 
+<a name="l00158"></a>00158 <span class="comment">// Hash table routines for grouping all entries with same stack trace</span>
+<a name="l00159"></a>00159 <span class="keyword">struct </span>StackTraceHash {
+<a name="l00160"></a>00160   <span class="keywordtype">size_t</span> operator()(<span class="keywordtype">void</span>** entry)<span class="keyword"> const </span>{
+<a name="l00161"></a>00161     uintptr_t h = 0;
+<a name="l00162"></a>00162     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry); i++) {
+<a name="l00163"></a>00163       uintptr_t pc = <span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry, i));
+<a name="l00164"></a>00164       h = (h &lt;&lt; 8) | (h &gt;&gt; (8*(<span class="keyword">sizeof</span>(h)-1)));
+<a name="l00165"></a>00165       h += (pc * 31) + (pc * 7) + (pc * 3);
+<a name="l00166"></a>00166     }
+<a name="l00167"></a>00167     <span class="keywordflow">return</span> h;
+<a name="l00168"></a>00168   }
+<a name="l00169"></a>00169   <span class="comment">// Less operator for MSVC's hash containers.</span>
+<a name="l00170"></a>00170   <span class="keywordtype">bool</span> operator()(<span class="keywordtype">void</span>** entry1, <span class="keywordtype">void</span>** entry2)<span class="keyword"> const </span>{
+<a name="l00171"></a>00171     <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry1) != <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry2))
+<a name="l00172"></a>00172       <span class="keywordflow">return</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry1) &lt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry2);
+<a name="l00173"></a>00173     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry1); i++) {
+<a name="l00174"></a>00174       <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry1, i) != <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry2, i)) {
+<a name="l00175"></a>00175         <span class="keywordflow">return</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry1, i) &lt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry2, i);
+<a name="l00176"></a>00176       }
+<a name="l00177"></a>00177     }
+<a name="l00178"></a>00178     <span class="keywordflow">return</span> <span class="keyword">false</span>;  <span class="comment">// entries are equal</span>
+<a name="l00179"></a>00179   }
+<a name="l00180"></a>00180   <span class="comment">// These two public members are required by msvc.  4 and 8 are the</span>
+<a name="l00181"></a>00181   <span class="comment">// default values.</span>
+<a name="l00182"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#dc4fc3bf01ff15b2c265a25be13e8b1c">00182</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#dc4fc3bf01ff15b2c265a25be13e8b1c">bucket_size</a> = 4;
+<a name="l00183"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#83e1373a12f3fcd875cf47965c769e79">00183</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#83e1373a12f3fcd875cf47965c769e79">min_buckets</a> = 8;
+<a name="l00184"></a>00184 };
+<a name="l00185"></a>00185 
+<a name="l00186"></a>00186 <span class="keyword">struct </span>StackTraceEqual {
+<a name="l00187"></a>00187   <span class="keywordtype">bool</span> operator()(<span class="keywordtype">void</span>** entry1, <span class="keywordtype">void</span>** entry2)<span class="keyword"> const </span>{
+<a name="l00188"></a>00188     <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry1) != <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry2)) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00189"></a>00189     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry1); i++) {
+<a name="l00190"></a>00190       <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry1, i) != <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry2, i)) {
+<a name="l00191"></a>00191         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00192"></a>00192       }
+<a name="l00193"></a>00193     }
+<a name="l00194"></a>00194     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00195"></a>00195   }
+<a name="l00196"></a>00196 };
+<a name="l00197"></a>00197 
+<a name="l00198"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#72d7dc3198de270c61474065f728628a">00198</a> <span class="keyword">typedef</span> HASH_NAMESPACE::hash_set&lt;void**, StackTraceHash, StackTraceEqual&gt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#72d7dc3198de270c61474065f728628a">StackTraceTable</a>;
+<a name="l00199"></a>00199 
+<a name="l00200"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#4a262456bc8d8df3595df8252b683dc5">00200</a> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#4a262456bc8d8df3595df8252b683dc5">PrintHeader</a>(<span class="keywordtype">string</span>* result, <span class="keyword">const</span> <span class="keywordtype">char</span>* label, <span class="keywordtype">void</span>** entries) {
+<a name="l00201"></a>00201   <span class="comment">// Compute the total count and total size</span>
+<a name="l00202"></a>00202   uintptr_t total_count = 0;
+<a name="l00203"></a>00203   uintptr_t total_size = 0;
+<a name="l00204"></a>00204   <span class="keywordflow">for</span> (<span class="keywordtype">void</span>** entry = entries; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry) != 0; entry += 3 + <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry)) {
+<a name="l00205"></a>00205     total_count += <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry);
+<a name="l00206"></a>00206     total_size += <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a>(entry);
+<a name="l00207"></a>00207   }
+<a name="l00208"></a>00208 
+<a name="l00209"></a>00209   <span class="keywordtype">char</span> buf[200];
+<a name="l00210"></a>00210   snprintf(buf, <span class="keyword">sizeof</span>(buf),
+<a name="l00211"></a>00211            <span class="stringliteral">"heap profile: %6lld: %8lld [%6lld: %8lld] @ %s\n"</span>,
+<a name="l00212"></a>00212            static_cast&lt;long long&gt;(total_count),
+<a name="l00213"></a>00213            static_cast&lt;long long&gt;(total_size),
+<a name="l00214"></a>00214            static_cast&lt;long long&gt;(total_count),
+<a name="l00215"></a>00215            static_cast&lt;long long&gt;(total_size),
+<a name="l00216"></a>00216            label);
+<a name="l00217"></a>00217   *result += buf;
+<a name="l00218"></a>00218 }
+<a name="l00219"></a>00219 
+<a name="l00220"></a><a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#60b7a16e6741e944962dc95ade31e5b0">00220</a> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#60b7a16e6741e944962dc95ade31e5b0">PrintStackEntry</a>(<span class="keywordtype">string</span>* result, <span class="keywordtype">void</span>** entry) {
+<a name="l00221"></a>00221   <span class="keywordtype">char</span> buf[100];
+<a name="l00222"></a>00222   snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">"%6d: %8d [%6d: %8d] @"</span>,
+<a name="l00223"></a>00223            <span class="keywordtype">int</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry)), <span class="keywordtype">int</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a>(entry)),
+<a name="l00224"></a>00224            <span class="keywordtype">int</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry)), <span class="keywordtype">int</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a>(entry)));
+<a name="l00225"></a>00225   *result += buf;
+<a name="l00226"></a>00226   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry); i++) {
+<a name="l00227"></a>00227     snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">" %p"</span>, <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a>(entry, i));
+<a name="l00228"></a>00228     *result += buf;
+<a name="l00229"></a>00229   }
+<a name="l00230"></a>00230   *result += <span class="stringliteral">"\n"</span>;
+<a name="l00231"></a>00231 }
+<a name="l00232"></a>00232 
+<a name="l00233"></a>00233 }
+<a name="l00234"></a>00234 
+<a name="l00235"></a>00235 <span class="keywordtype">void</span> <a class="code" href="classMallocExtension.html#a01d061b4ba4dfb353dced724be66144">MallocExtension::GetHeapSample</a>(<span class="keywordtype">string</span>* result) {
+<a name="l00236"></a>00236   <span class="keywordtype">void</span>** entries = <a class="code" href="classMallocExtension.html#bc6f5df144473aa9cf95b2aa242bc750">ReadStackTraces</a>();
+<a name="l00237"></a>00237   <span class="keywordflow">if</span> (entries == NULL) {
+<a name="l00238"></a>00238     *result += <span class="stringliteral">"This malloc implementation does not support sampling.\n"</span>
+<a name="l00239"></a>00239                <span class="stringliteral">"As of 2005/01/26, only tcmalloc supports sampling, and you\n"</span>
+<a name="l00240"></a>00240                <span class="stringliteral">"are probably running a binary that does not use tcmalloc.\n"</span>;
+<a name="l00241"></a>00241     <span class="keywordflow">return</span>;
+<a name="l00242"></a>00242   }
+<a name="l00243"></a>00243 
+<a name="l00244"></a>00244   <span class="comment">// Group together all entries with same stack trace</span>
+<a name="l00245"></a>00245   <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#72d7dc3198de270c61474065f728628a">StackTraceTable</a> table;
+<a name="l00246"></a>00246   <span class="keywordflow">for</span> (<span class="keywordtype">void</span>** entry = entries; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry) != 0; entry += 3 + <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry)) {
+<a name="l00247"></a>00247     StackTraceTable::iterator iter = table.find(entry);
+<a name="l00248"></a>00248     <span class="keywordflow">if</span> (iter == table.end()) {
+<a name="l00249"></a>00249       <span class="comment">// New occurrence</span>
+<a name="l00250"></a>00250       table.insert(entry);
+<a name="l00251"></a>00251     } <span class="keywordflow">else</span> {
+<a name="l00252"></a>00252       <span class="keywordtype">void</span>** canonical = *iter;
+<a name="l00253"></a>00253       canonical[0] = <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">void</span>*<span class="keyword">&gt;</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(canonical) + <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry));
+<a name="l00254"></a>00254       canonical[1] = <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">void</span>*<span class="keyword">&gt;</span>(<a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a>(canonical) +  <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a>(entry));
+<a name="l00255"></a>00255     }
+<a name="l00256"></a>00256   }
+<a name="l00257"></a>00257 
+<a name="l00258"></a>00258   <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#4a262456bc8d8df3595df8252b683dc5">PrintHeader</a>(result, <span class="stringliteral">"heap"</span>, entries);
+<a name="l00259"></a>00259   <span class="keywordflow">for</span> (StackTraceTable::iterator iter = table.begin();
+<a name="l00260"></a>00260        iter != table.end();
+<a name="l00261"></a>00261        ++iter) {
+<a name="l00262"></a>00262     <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#60b7a16e6741e944962dc95ade31e5b0">PrintStackEntry</a>(result, *iter);
+<a name="l00263"></a>00263   }
+<a name="l00264"></a>00264 
+<a name="l00265"></a>00265   <span class="comment">// TODO(menage) Get this working in google-perftools</span>
+<a name="l00266"></a>00266   <span class="comment">//DumpAddressMap(DebugStringWriter, result);</span>
+<a name="l00267"></a>00267   <span class="keyword">delete</span>[] entries;
+<a name="l00268"></a>00268 }
+<a name="l00269"></a>00269 
+<a name="l00270"></a><a class="code" href="classMallocExtension.html#74f80d6c504c234a2ec1f1beea4988ac">00270</a> <span class="keywordtype">void</span> <a class="code" href="classMallocExtension.html#74f80d6c504c234a2ec1f1beea4988ac">MallocExtension::GetHeapGrowthStacks</a>(std::string* result) {
+<a name="l00271"></a>00271   <span class="keywordtype">void</span>** entries = <a class="code" href="classMallocExtension.html#aefbad5923ff0d0d917e5fcce5d78c3a">ReadHeapGrowthStackTraces</a>();
+<a name="l00272"></a>00272   <span class="keywordflow">if</span> (entries == NULL) {
+<a name="l00273"></a>00273     *result += <span class="stringliteral">"This malloc implementation does not support "</span>
+<a name="l00274"></a>00274                <span class="stringliteral">"ReadHeapGrowhStackTraces().\n"</span>
+<a name="l00275"></a>00275                <span class="stringliteral">"As of 2005/09/27, only tcmalloc supports this, and you\n"</span>
+<a name="l00276"></a>00276                <span class="stringliteral">"are probably running a binary that does not use tcmalloc.\n"</span>;
+<a name="l00277"></a>00277     <span class="keywordflow">return</span>;
+<a name="l00278"></a>00278   }
+<a name="l00279"></a>00279 
+<a name="l00280"></a>00280   <span class="comment">// Do not canonicalize the stack entries, so that we get a</span>
+<a name="l00281"></a>00281   <span class="comment">// time-ordered list of stack traces, which may be useful if the</span>
+<a name="l00282"></a>00282   <span class="comment">// client wants to focus on the latest stack traces.</span>
+<a name="l00283"></a>00283 
+<a name="l00284"></a>00284   <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#4a262456bc8d8df3595df8252b683dc5">PrintHeader</a>(result, <span class="stringliteral">"growth"</span>, entries);
+<a name="l00285"></a>00285   <span class="keywordflow">for</span> (<span class="keywordtype">void</span>** entry = entries; <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a>(entry) != 0; entry += 3 + <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a>(entry)) {
+<a name="l00286"></a>00286     <a class="code" href="tcmalloc-0_88_2malloc__extension_8cc.html#60b7a16e6741e944962dc95ade31e5b0">PrintStackEntry</a>(result, entry);
+<a name="l00287"></a>00287   }
+<a name="l00288"></a>00288   <span class="keyword">delete</span>[] entries;
+<a name="l00289"></a>00289 
+<a name="l00290"></a>00290   <span class="comment">// TODO(menage) Get this working in google-perftools</span>
+<a name="l00291"></a>00291   <span class="comment">//DumpAddressMap(DebugStringWriter, result);</span>
+<a name="l00292"></a>00292 }
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

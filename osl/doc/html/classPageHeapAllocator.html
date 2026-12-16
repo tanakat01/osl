@@ -1,0 +1,424 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート PageHeapAllocator&lt; T &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート PageHeapAllocator&lt; T &gt;</h1><!-- doxytag: class="PageHeapAllocator" -->
+<p>
+<a href="classPageHeapAllocator-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#1c5a9616e5ca9d965a1a9730c10182c4">Init</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">T *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#ae00ff566143ba4b406ed169983fd0af">New</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#a014b7dbde867b44075dae8ff37183e1">Delete</a> (T *p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#8c44ffbb1014f4681b607050fe55124b">inuse</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#1c5a9616e5ca9d965a1a9730c10182c4">Init</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">T *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#ae00ff566143ba4b406ed169983fd0af">New</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#a014b7dbde867b44075dae8ff37183e1">Delete</a> (T *p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#8c44ffbb1014f4681b607050fe55124b">inuse</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#10ff5da607ecf18deb370a2f034a8cc8">free_area_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#71feca482ecfa076841f959f773aa4f3">free_avail_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#eedbfc87ed307a9c182347968f9bf28f">free_list_</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#5b5fcf57987bc976ffccea95a3767560">inuse_</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#62f56ab483d0c0fe4eaea1699489cada">kAllocIncrement</a> = 128 &lt;&lt; 10</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPageHeapAllocator.html#b3bd10023d606d1395a16f8ce7461f61">kAlignedSize</a> = (((sizeof(T) + <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#86520dd5dede97710ce20edaeb32fc76">kAlignment</a> - 1) / <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#86520dd5dede97710ce20edaeb32fc76">kAlignment</a>) * <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#86520dd5dede97710ce20edaeb32fc76">kAlignment</a>)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class T&gt;<br>
+ class PageHeapAllocator&lt; T &gt;</h3>
+
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00435">435</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="1c5a9616e5ca9d965a1a9730c10182c4"></a><!-- doxytag: member="PageHeapAllocator::Init" ref="1c5a9616e5ca9d965a1a9730c10182c4" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::Init           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">455</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00078">ASSERT</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">PageHeapAllocator&lt; T &gt;::Delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00445">PageHeapAllocator&lt; T &gt;::free_area_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00446">PageHeapAllocator&lt; T &gt;::free_avail_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">PageHeapAllocator&lt; T &gt;::free_list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00442">PageHeapAllocator&lt; T &gt;::kAlignedSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00438">PageHeapAllocator&lt; T &gt;::kAllocIncrement</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01718">TCMalloc_ThreadCache::InitModule()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ae00ff566143ba4b406ed169983fd0af"></a><!-- doxytag: member="PageHeapAllocator::New" ref="ae00ff566143ba4b406ed169983fd0af" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::New           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">465</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00445">PageHeapAllocator&lt; T &gt;::free_area_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00446">PageHeapAllocator&lt; T &gt;::free_avail_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">PageHeapAllocator&lt; T &gt;::free_list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00442">PageHeapAllocator&lt; T &gt;::kAlignedSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00438">PageHeapAllocator&lt; T &gt;::kAllocIncrement</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00426">MetaDataAlloc()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01758">TCMalloc_ThreadCache::CreateCacheIfNecessary()</a>, <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02594">DoSampledAllocation()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01718">TCMalloc_ThreadCache::InitModule()</a>, <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02085">TCMalloc_ThreadCache::NewHeap()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00556">NewSpan()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00958">RecordGrowth()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a014b7dbde867b44075dae8ff37183e1"></a><!-- doxytag: member="PageHeapAllocator::Delete" ref="a014b7dbde867b44075dae8ff37183e1" args="(T *p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::Delete           </td>
+          <td>(</td>
+          <td class="paramtype">T *&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">486</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">PageHeapAllocator&lt; T &gt;::free_list_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01807">TCMalloc_ThreadCache::DeleteCache()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00567">DeleteSpan()</a>, <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02668">do_free()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8c44ffbb1014f4681b607050fe55124b"></a><!-- doxytag: member="PageHeapAllocator::inuse" ref="8c44ffbb1014f4681b607050fe55124b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::inuse           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00492">492</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l01891">DumpStats()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1c5a9616e5ca9d965a1a9730c10182c4"></a><!-- doxytag: member="PageHeapAllocator::Init" ref="1c5a9616e5ca9d965a1a9730c10182c4" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::Init           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l00577">577</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2internal__logging_8h-source.html#l00078">ASSERT</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">PageHeapAllocator&lt; T &gt;::Delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00445">PageHeapAllocator&lt; T &gt;::free_area_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00446">PageHeapAllocator&lt; T &gt;::free_avail_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">PageHeapAllocator&lt; T &gt;::free_list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00442">PageHeapAllocator&lt; T &gt;::kAlignedSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00438">PageHeapAllocator&lt; T &gt;::kAllocIncrement</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ae00ff566143ba4b406ed169983fd0af"></a><!-- doxytag: member="PageHeapAllocator::New" ref="ae00ff566143ba4b406ed169983fd0af" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::New           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l00587">587</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00445">PageHeapAllocator&lt; T &gt;::free_area_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00446">PageHeapAllocator&lt; T &gt;::free_avail_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">PageHeapAllocator&lt; T &gt;::free_list_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00442">PageHeapAllocator&lt; T &gt;::kAlignedSize</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00438">PageHeapAllocator&lt; T &gt;::kAllocIncrement</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00426">MetaDataAlloc()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a014b7dbde867b44075dae8ff37183e1"></a><!-- doxytag: member="PageHeapAllocator::Delete" ref="a014b7dbde867b44075dae8ff37183e1" args="(T *p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::Delete           </td>
+          <td>(</td>
+          <td class="paramtype">T *&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l00608">608</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">PageHeapAllocator&lt; T &gt;::free_list_</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8c44ffbb1014f4681b607050fe55124b"></a><!-- doxytag: member="PageHeapAllocator::inuse" ref="8c44ffbb1014f4681b607050fe55124b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::inuse           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l00614">614</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">PageHeapAllocator&lt; T &gt;::inuse_</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="62f56ab483d0c0fe4eaea1699489cada"></a><!-- doxytag: member="PageHeapAllocator::kAllocIncrement" ref="62f56ab483d0c0fe4eaea1699489cada" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static const int <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::<a class="el" href="classPageHeapAllocator.html#62f56ab483d0c0fe4eaea1699489cada">kAllocIncrement</a> = 128 &lt;&lt; 10<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00438">438</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b3bd10023d606d1395a16f8ce7461f61"></a><!-- doxytag: member="PageHeapAllocator::kAlignedSize" ref="b3bd10023d606d1395a16f8ce7461f61" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static const size_t <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::<a class="el" href="classPageHeapAllocator.html#b3bd10023d606d1395a16f8ce7461f61">kAlignedSize</a> = (((sizeof(T) + <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#86520dd5dede97710ce20edaeb32fc76">kAlignment</a> - 1) / <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#86520dd5dede97710ce20edaeb32fc76">kAlignment</a>) * <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc.html#86520dd5dede97710ce20edaeb32fc76">kAlignment</a>)<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00442">442</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="10ff5da607ecf18deb370a2f034a8cc8"></a><!-- doxytag: member="PageHeapAllocator::free_area_" ref="10ff5da607ecf18deb370a2f034a8cc8" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">char * <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::<a class="el" href="classPageHeapAllocator.html#10ff5da607ecf18deb370a2f034a8cc8">free_area_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00445">445</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="71feca482ecfa076841f959f773aa4f3"></a><!-- doxytag: member="PageHeapAllocator::free_avail_" ref="71feca482ecfa076841f959f773aa4f3" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::<a class="el" href="classPageHeapAllocator.html#71feca482ecfa076841f959f773aa4f3">free_avail_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00446">446</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eedbfc87ed307a9c182347968f9bf28f"></a><!-- doxytag: member="PageHeapAllocator::free_list_" ref="eedbfc87ed307a9c182347968f9bf28f" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void * <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::<a class="el" href="classPageHeapAllocator.html#eedbfc87ed307a9c182347968f9bf28f">free_list_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00449">449</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">PageHeapAllocator&lt; T &gt;::Delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5b5fcf57987bc976ffccea95a3767560"></a><!-- doxytag: member="PageHeapAllocator::inuse_" ref="5b5fcf57987bc976ffccea95a3767560" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classPageHeapAllocator.html">PageHeapAllocator</a>&lt; T &gt;::<a class="el" href="classPageHeapAllocator.html#5b5fcf57987bc976ffccea95a3767560">inuse_</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a> の <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00452">452</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00486">PageHeapAllocator&lt; T &gt;::Delete()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00455">PageHeapAllocator&lt; T &gt;::Init()</a>, <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00492">PageHeapAllocator&lt; T &gt;::inuse()</a>, と <a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html#l00465">PageHeapAllocator&lt; T &gt;::New()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="tcmalloc-0_88_2tcmalloc_8cc-source.html">tcmalloc-0.8/tcmalloc.cc</a><li><a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html">tcmalloc-0.93/tcmalloc.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

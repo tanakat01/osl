@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>sendOffPosition.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>sendOffPosition.h</h1><a href="sendOffPosition_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* sendOffPosition.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _SENDOFFPOSITION_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _SENDOFFPOSITION_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="position8_8h.html">osl/container/position8.h</a>"</span>
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>effect_util
+<a name="l00011"></a>00011   {
+<a name="l00012"></a><a class="code" href="structosl_1_1effect__util_1_1Offset8.html">00012</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1effect__util_1_1Offset8.html">Offset8</a> : <span class="keyword">public</span> FixedCapacityVector&lt;Offset,8&gt;
+<a name="l00013"></a>00013     {
+<a name="l00014"></a>00014     };
+<a name="l00016"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html">00016</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html" title="送り金のような玉で取ると利きがはずれる駒が発生するマスを調査">SendOffPosition</a>
+<a name="l00017"></a>00017     {
+<a name="l00018"></a>00018       <span class="keyword">template</span> &lt;Player Attack&gt;
+<a name="l00019"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#6c8750fa4f036cddbec4606d6dddf3ad">00019</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#6c8750fa4f036cddbec4606d6dddf3ad">onlyOneSupport</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>)
+<a name="l00020"></a>00020       {
+<a name="l00021"></a>00021         <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p = state.getPieceAt(target);
+<a name="l00022"></a>00022         <span class="keywordflow">if</span> (! p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;PlayerTraits&lt;Attack&gt;::opponent&gt;())
+<a name="l00023"></a>00023           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00024"></a>00024         <span class="keywordflow">return</span> state.hasEffectBy&lt;Attack&gt;(target) 
+<a name="l00025"></a>00025           &amp;&amp; (state.countEffect(<a class="code" href="namespaceosl.html">alt</a>(Attack), target) == 1);
+<a name="l00026"></a>00026       }
+<a name="l00027"></a>00027       <span class="keyword">template</span> &lt;Player Attack&gt;
+<a name="l00028"></a>00028       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#7ba6e3d0fd4adf534b1be46015de209b">find</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> king_position,
+<a name="l00029"></a>00029                        Position8&amp; out);
+<a name="l00030"></a>00030       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#7ba6e3d0fd4adf534b1be46015de209b">find</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack,
+<a name="l00031"></a>00031                        <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> king_position,
+<a name="l00032"></a>00032                        Position8&amp; out);
+<a name="l00033"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html">00033</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html">Table</a>
+<a name="l00034"></a>00034       {
+<a name="l00035"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#1a7a1bbe60b7cf49780c1e82d49cc8df">00035</a>         CArray&lt;Offset,8&gt; <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#1a7a1bbe60b7cf49780c1e82d49cc8df">normal</a>;
+<a name="l00036"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#7b47f3f0e085fca4d6b53c1e874ba531">00036</a>         CArray&lt;Offset8,8&gt; <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#7b47f3f0e085fca4d6b53c1e874ba531">reverse</a>;
+<a name="l00037"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#a3ecfc7e1e00b5eea40a8af9d1757f3d">00037</a>         CArray&lt;Offset8,256&gt; <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#a3ecfc7e1e00b5eea40a8af9d1757f3d">reverse_all</a>;
+<a name="l00038"></a>00038         <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html#bdff1c9ed7d9723f5457006df540e987">Table</a>();
+<a name="l00039"></a>00039       };
+<a name="l00040"></a>00040     <span class="keyword">private</span>:
+<a name="l00041"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#c0009023ad2e38b94b1a12060cc9322c">00041</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition_1_1Table.html">Table</a> <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#c0009023ad2e38b94b1a12060cc9322c">table</a>;
+<a name="l00042"></a>00042       <span class="keyword">template</span> &lt;Player Attack&gt;
+<a name="l00043"></a><a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#10ae3ae8c646cd503a7c5765577d153c">00043</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect__util_1_1SendOffPosition.html#10ae3ae8c646cd503a7c5765577d153c">testPosition</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> candidate,
+<a name="l00044"></a>00044                                <span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keywordtype">int</span>&amp; out)
+<a name="l00045"></a>00045       {
+<a name="l00046"></a>00046         <span class="keywordflow">if</span> (onlyOneSupport&lt;Attack&gt;(state, candidate))
+<a name="l00047"></a>00047         {
+<a name="l00048"></a>00048           out |= (1&lt;&lt;id);
+<a name="l00049"></a>00049         }
+<a name="l00050"></a>00050       }
+<a name="l00051"></a>00051     };
+<a name="l00052"></a>00052   } <span class="comment">// namespace effect_util</span>
+<a name="l00053"></a>00053 } <span class="comment">// namespace osl</span>
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055 <span class="preprocessor">#endif </span><span class="comment">/* _SENDOFFPOSITION_H */</span>
+<a name="l00056"></a>00056 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00057"></a>00057 <span class="comment">// ;;; mode:c++</span>
+<a name="l00058"></a>00058 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

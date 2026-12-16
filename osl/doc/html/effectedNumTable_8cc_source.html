@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>effectedNumTable.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>effectedNumTable.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="effectedNumTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* effectedNumTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="effectedNumTable_8h.html">osl/bits/effectedNumTable.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="ptypeTable_8h.html">osl/bits/ptypeTable.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &quot;<a class="code" href="boardTable_8h.html">osl/bits/boardTable.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keywordtype">void</span>
+<a name="l00009"></a><a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a53b56c26f477a45a3efe28656dfae8a9">00009</a> <a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a53b56c26f477a45a3efe28656dfae8a9">osl::effect::EffectedNumTable::clear</a>()
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;40;i++) <a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a632a9996e758b68c898b3929072c8e60">contents</a>[i].<a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a53b56c26f477a45a3efe28656dfae8a9">clear</a>();
+<a name="l00012"></a>00012 }
+<a name="l00013"></a>00013 
+<a name="l00014"></a><a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#adc12b5b9c489622b19a8c02d4ff96ad5">00014</a> <a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a49dea01d068968a1c61e4eefb1440ef7">osl::effect::EffectedNumTable::EffectedNumTable</a>(<a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <span class="keyword">const</span>&amp; state)
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a53b56c26f477a45a3efe28656dfae8a9">clear</a>();
+<a name="l00017"></a>00017   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=32;num&lt;=39;num++){
+<a name="l00018"></a>00018     <a class="code" href="classosl_1_1Piece.html" title="駒.">osl::Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00019"></a>00019     <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>()) <span class="keywordflow">continue</span>;
+<a name="l00020"></a>00020     <span class="keywordtype">int</span> moveMask=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>());
+<a name="l00021"></a>00021     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;8;i++){
+<a name="l00022"></a>00022       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(i);
+<a name="l00023"></a>00023       <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()==WHITE) d=<a class="code" href="namespaceosl.html#afa635247b89cc0b5a361a6723637149e">inverse</a>(d);
+<a name="l00024"></a>00024       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> longD=<a class="code" href="namespaceosl.html#ae21f6c279b08b6854e68dca34a0e8b31" title="引数に longDirを与えてはいけない">shortToLong</a>(d);
+<a name="l00025"></a>00025       <span class="keywordflow">if</span>((moveMask&amp;<a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">dirToMask</a>(longD))==0) <span class="keywordflow">continue</span>;
+<a name="l00026"></a>00026       <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> o=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#aa0c6981462c454080bc134e4db0756ae" title="黒にとってのoffsetを返す">getOffsetForBlack</a>(static_cast&lt;Direction&gt;(i));
+<a name="l00027"></a>00027       <a class="code" href="classosl_1_1Square.html">Square</a> pos=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>()+o;
+<a name="l00028"></a>00028       <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1;
+<a name="l00029"></a>00029       <span class="keywordflow">for</span>(;(p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos)).isEmpty();pos+=o) ;
+<a name="l00030"></a>00030       <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Square.html#a78c46af2b610407f85995dba10801141" title="onBoardから8近傍のオフセットを足した点がedgeかどうかの判定 そこそこ速くなった．">isEdge</a>()) <span class="keywordflow">continue</span>;
+<a name="l00031"></a>00031       <span class="keywordtype">int</span> num1=p1.<a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">number</a>();
+<a name="l00032"></a>00032       <a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html#a632a9996e758b68c898b3929072c8e60">contents</a>[num1][<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(i)]=num1;
+<a name="l00033"></a>00033     }
+<a name="l00034"></a>00034   }
+<a name="l00035"></a>00035 }
+<a name="l00036"></a>00036 
+<a name="l00037"></a>00037 std::ostream&amp; <a class="code" href="namespaceosl_1_1effect.html#a13114001a31eef1098d1b26d67c02a33">osl::effect::operator&lt;&lt;</a>(std::ostream&amp; os,osl::EffectedNumTable <span class="keyword">const</span>&amp; et)
+<a name="l00038"></a>00038 {
+<a name="l00039"></a>00039   os &lt;&lt; <span class="stringliteral">&quot;[\n&quot;</span>;
+<a name="l00040"></a>00040   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=0;num&lt;=39;num++){
+<a name="l00041"></a>00041     os &lt;&lt; <span class="stringliteral">&quot; [&quot;</span>;
+<a name="l00042"></a>00042     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> d=0;d&lt;7;d++) os &lt;&lt; et[num][static_cast&lt;Direction&gt;(d)] &lt;&lt; <span class="stringliteral">&quot;,&quot;</span>;
+<a name="l00043"></a>00043     os &lt;&lt; et[num][static_cast&lt;Direction&gt;(7)] &lt;&lt; <span class="stringliteral">&quot;],\n&quot;</span>;
+<a name="l00044"></a>00044   }
+<a name="l00045"></a>00045   <span class="keywordflow">return</span> os &lt;&lt;  <span class="stringliteral">&quot;]\n&quot;</span>;
+<a name="l00046"></a>00046 }
+<a name="l00047"></a><a class="code" href="namespaceosl_1_1effect.html#a1bdb520f5e7c4109f6f0a4c3649e0141">00047</a> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1effect.html#a1bdb520f5e7c4109f6f0a4c3649e0141">osl::effect::operator==</a>(<a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html">EffectedNumTable</a> <span class="keyword">const</span>&amp; e1, <a class="code" href="classosl_1_1effect_1_1EffectedNumTable.html">EffectedNumTable</a> <span class="keyword">const</span>&amp; e2)
+<a name="l00048"></a>00048 {
+<a name="l00049"></a>00049   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;8;i++){
+<a name="l00050"></a>00050     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=0;num&lt;=39;num++){
+<a name="l00051"></a>00051       <span class="keywordflow">if</span>(e1[num][static_cast&lt;Direction&gt;(i)]!=e2[num][static_cast&lt;Direction&gt;(i)]) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00052"></a>00052     }
+<a name="l00053"></a>00053   }
+<a name="l00054"></a>00054   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00055"></a>00055 }
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:39に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

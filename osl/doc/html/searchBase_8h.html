@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>searchBase.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>searchBase.h</h1><code>#include &quot;<a class="el" href="searchRecorder_8h-source.html">osl/search/searchRecorder.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="searchTable_8h-source.html">osl/search/searchTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="realizationProbability_8h-source.html">osl/search/realizationProbability.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="simpleHashRecord_8h-source.html">osl/search/simpleHashRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="searchWindow_8h-source.html">osl/search/searchWindow.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="fixedEval_8h-source.html">osl/search/fixedEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hashCollision_8h-source.html">osl/hash/hashCollision.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hashKey_8h-source.html">osl/hash/hashKey.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &lt;cassert&gt;</code><br>
+
+<p>
+<div class="dynheader">
+searchBase.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="searchBase_8h__incl.gif" border="0" usemap="#searchBase.h_map" alt=""></center>
+<map name="searchBase.h_map">
+<area shape="rect" href="searchRecorder_8h.html" title="osl/search/searchRecorder.h" alt="" coords="67,548,267,575"><area shape="rect" href="searchTable_8h.html" title="osl/search/searchTable.h" alt="" coords="312,239,488,265"><area shape="rect" href="realizationProbability_8h.html" title="osl/search/realizationProbability.h" alt="" coords="1539,84,1771,111"><area shape="rect" href="simpleHashRecord_8h.html" title="osl/search/simpleHashRecord.h" alt="" coords="1409,161,1628,188"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1259,393,1451,420"><area shape="rect" href="searchWindow_8h.html" title="osl/search/searchWindow.h" alt="" coords="1795,84,1987,111"><area shape="rect" href="fixedEval_8h.html" title="osl/search/fixedEval.h" alt="" coords="1911,161,2068,188"><area shape="rect" href="hashCollision_8h.html" title="osl/hash/hashCollision.h" alt="" coords="2244,84,2417,111"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="2136,393,2277,420"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="819,780,912,807"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="801,625,892,652"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1729,703,1820,729"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1156,703,1260,729"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="1808,780,1901,807"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1197,780,1307,807"><area shape="rect" href="quiescenceRecord_8h.html" title="osl/search/quiescenceRecord.h" alt="" coords="1053,239,1269,265"><area shape="rect" href="oracleAges_8h.html" title="osl/checkmate/oracleAges.h" alt="" coords="1539,316,1739,343"><area shape="rect" href="searchMoveSet_8h.html" title="osl/search/searchMoveSet.h" alt="" coords="339,393,539,420"><area shape="rect" href="searchMove_8h.html" title="osl/search/searchMove.h" alt="" coords="409,471,588,497"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="1921,239,2065,265"><area shape="rect" href="categoryFlags_8h.html" title="osl/category/categoryFlags.h" alt="" coords="2737,703,2940,729"><area shape="rect" href="dualThreatmateState_8h.html" title="osl/search/dualThreatmateState.h" alt="" coords="613,393,853,420"><area shape="rect" href="king8Info_8h.html" title="osl/checkmate/king8Info.h" alt="" coords="848,316,1035,343"><area shape="rect" href="sendOffPosition_8h.html" title="osl/effect_util/sendOffPosition.h" alt="" coords="1245,316,1464,343"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="713,548,908,575"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="1059,316,1171,343"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1155,471,1347,497"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="1903,548,2105,575"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2433,703,2561,729"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1383,548,1551,575"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1596,703,1705,729"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1068,625,1156,652"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1841,625,1953,652"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1529,625,1652,652"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1180,625,1303,652"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="1385,703,1572,729"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1676,625,1817,652"><area shape="rect" href="linearMoveMap_8h.html" title="osl/container/linearMoveMap.h" alt="" coords="2244,548,2460,575"><area shape="rect" href="moveLogProb_8h.html" title="osl/moveLogProb.h" alt="" coords="444,548,588,575"><area shape="rect" href="boardKey_8h.html" title="osl/hash/boardKey.h" alt="" coords="2656,471,2803,497"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="2585,548,2713,575"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="searchBase_8h__dep__incl.gif" border="0" usemap="#searchBase.hdep_map" alt=""></center>
+<map name="searchBase.hdep_map">
+<area shape="rect" href="alphaBeta2_8h.html" title="alphaBeta2.h" alt="" coords="173,84,280,111"><area shape="rect" href="mtdf_8h.html" title="mtdf.h" alt="" coords="284,239,345,265"><area shape="rect" href="searchFramework_8h.html" title="searchFramework.h" alt="" coords="368,84,512,111"><area shape="rect" href="alphaBetaPlayer_8cc.html" title="alphaBetaPlayer.cc" alt="" coords="5,161,147,188"><area shape="rect" href="alphaBeta2_8cc.html" title="alphaBeta2.cc" alt="" coords="171,161,283,188"><area shape="rect" href="mtdf_8tcc.html" title="mtdf.tcc" alt="" coords="337,316,409,343"><area shape="rect" href="mtdf_8cc.html" title="mtdf.cc" alt="" coords="340,393,407,420"><area shape="rect" href="mtdfPlayer_8cc.html" title="mtdfPlayer.cc" alt="" coords="207,316,313,343"><area shape="rect" href="nullWindowSearch_8h.html" title="nullWindowSearch.h" alt="" coords="488,161,635,188"><area shape="rect" href="searchFramework_8tcc.html" title="searchFramework.tcc" alt="" coords="369,239,524,265"><area shape="rect" href="nullWindowSearch_8tcc.html" title="nullWindowSearch.tcc" alt="" coords="535,316,692,343"><area shape="rect" href="nullWindowSearch_8cc.html" title="nullWindowSearch.cc" alt="" coords="537,393,689,420"><area shape="rect" href="nullWindowSearchPolicy_8h.html" title="nullWindowSearchPolicy.h" alt="" coords="599,239,780,265"></map>
+</div>
+
+<p>
+<a href="searchBase_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1search.html">osl::search</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1SearchBase.html">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1search_1_1MTDF.html" title="MTDF">MTDF</a> と <a class="el" href="classosl_1_1search_1_1SearchFramework.html" title="実現確率を用いた 探索の骨組.">SearchFramework</a> に共通の 小物のメソッド.  <a href="structosl_1_1search_1_1SearchBase.html#_details">[詳細]</a><br></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

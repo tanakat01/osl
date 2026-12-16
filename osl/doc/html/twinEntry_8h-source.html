@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>twinEntry.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>twinEntry.h</h1><a href="twinEntry_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* twinEntry.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _TWINENTRY_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _TWINENTRY_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="checkMove_8h.html">osl/checkmate/checkMove.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="pathEncoding_8h.html">osl/pathEncoding.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>checkmate
+<a name="l00012"></a>00012   {
+<a name="l00013"></a>00013     <span class="keyword">class </span>CheckHashRecord;
+<a name="l00014"></a><a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">00014</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a><a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">00016</a>       <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a>;
+<a name="l00017"></a><a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#dc42727636af9956e3b4c16159766b51">00017</a>       <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#dc42727636af9956e3b4c16159766b51">move</a>;
+<a name="l00022"></a><a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#5e36a67d1c27f0d22057869f395c01b9">00022</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#5e36a67d1c27f0d22057869f395c01b9" title="一番浅いloop先のアドレス，複数あれば0.">loopTo</a>;
+<a name="l00023"></a><a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#b52aca152fcd5741ffbdecdf91acb769">00023</a>       <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#b52aca152fcd5741ffbdecdf91acb769">TwinEntry</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; p, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a>&amp; m,
+<a name="l00024"></a>00024                 <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *l=0)
+<a name="l00025"></a>00025         : <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a>(p), <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#dc42727636af9956e3b4c16159766b51">move</a>(m), <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#5e36a67d1c27f0d22057869f395c01b9" title="一番浅いloop先のアドレス，複数あれば0.">loopTo</a>(l)
+<a name="l00026"></a>00026       {
+<a name="l00027"></a>00027       }
+<a name="l00028"></a>00028     };
+<a name="l00029"></a>00029 
+<a name="l00035"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html">00035</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a>
+<a name="l00036"></a>00036     {
+<a name="l00037"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">00037</a>       <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>;
+<a name="l00041"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#6dec29f52eab717f6b3d6d333016bf5e">00041</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#6dec29f52eab717f6b3d6d333016bf5e" title="前回シミュレーションした時のtwinsの長さ">age</a>;
+<a name="l00045"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#2e5e914c347c1eb9258a4470e30c3750">00045</a>       <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#2e5e914c347c1eb9258a4470e30c3750" title="TwinEntry を作成">TwinAgeEntry</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; p, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a>&amp; m,
+<a name="l00046"></a>00046                    <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *l=0)
+<a name="l00047"></a>00047         : <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>(p, m, l), <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#6dec29f52eab717f6b3d6d333016bf5e" title="前回シミュレーションした時のtwinsの長さ">age</a>(-1)
+<a name="l00048"></a>00048       {
+<a name="l00049"></a>00049       }
+<a name="l00053"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#f6c39068a84f1298a865e2d8d8ce789e">00053</a>       <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#2e5e914c347c1eb9258a4470e30c3750" title="TwinEntry を作成">TwinAgeEntry</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path) : <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>(path, <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a>()), <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#6dec29f52eab717f6b3d6d333016bf5e" title="前回シミュレーションした時のtwinsの長さ">age</a>(0)
+<a name="l00054"></a>00054       {
+<a name="l00055"></a>00055       }
+<a name="l00056"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#1902f2260b19c634e43e78421fdf014f">00056</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#1902f2260b19c634e43e78421fdf014f">hasTwinEntry</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#6dec29f52eab717f6b3d6d333016bf5e" title="前回シミュレーションした時のtwinsの長さ">age</a> &lt; 0; }
+<a name="l00057"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#8c8ccb1275ada67ba65c8ac0abf7afa2">00057</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#8c8ccb1275ada67ba65c8ac0abf7afa2">setTwinEntry</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>&amp; e) 
+<a name="l00058"></a>00058       {
+<a name="l00059"></a>00059         assert(<a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a> == e.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a>);
+<a name="l00060"></a>00060         <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#dc42727636af9956e3b4c16159766b51">move</a> = e.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#dc42727636af9956e3b4c16159766b51">move</a>;
+<a name="l00061"></a>00061         <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#6dec29f52eab717f6b3d6d333016bf5e" title="前回シミュレーションした時のtwinsの長さ">age</a> = -1;
+<a name="l00062"></a>00062       }
+<a name="l00063"></a>00063     };
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065   } <span class="comment">// namespace checkmate</span>
+<a name="l00066"></a>00066 } <span class="comment">// namespace osl</span>
+<a name="l00067"></a>00067 
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="preprocessor">#endif </span><span class="comment">/* _TWINENTRY_H */</span>
+<a name="l00070"></a>00070 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00071"></a>00071 <span class="comment">// ;;; mode:c++</span>
+<a name="l00072"></a>00072 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00073"></a>00073 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

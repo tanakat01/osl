@@ -1,0 +1,521 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::stat::Histogram</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1stat.html">stat</a>      </li>
+      <li><a class="el" href="classosl_1_1stat_1_1Histogram.html">osl::stat::Histogram</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::stat::Histogram</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::stat::Histogram" -->
+<p>ヒストグラム  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="histogram_8h_source.html">histogram.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1stat_1_1Histogram-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#abef8e61d9efb3468e9600422ab56ecae">Histogram</a> (size_t w, size_t len, int start=0, bool <a class="el" href="classosl_1_1stat_1_1Histogram.html#a74eeac5f3b1942a67dd47303f859a8b5">show_on_destruct</a>=false)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a20a854e768ac2fece0ba9945853e1c7b">~Histogram</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#ad9b4f8b98a1493a7502a73474e753451">safeIndex</a> (size_t i) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">double &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a177c4ec851083dfbce8336b7bb97415d">frequency</a> (size_t i)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a4271bc23422ce322a634724951165a8c">add</a> (int value, double weight=1.0)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">double&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#ae252249db84d5e06334a3a8f4a212bbb">frequency</a> (size_t i) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a324c3aa0e20a49d9d52d8841e49e2e57">show</a> (std::ostream &amp;os) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a75a228ce48fe77fb2d578cd801f6e0fd">length</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a6b5a6fab1c5271c3978a86d4edf25ecd">width</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a70df70b5cb86223b182b4d942774c732">start</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#afd56c301a2c33453cf2046ad021070a3">merge</a> (const <a class="el" href="classosl_1_1stat_1_1Histogram.html">Histogram</a> &amp;)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">結果を合算する length や width が異なっていたら何もしない  <a href="#afd56c301a2c33453cf2046ad021070a3"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#af327222d02a6f2ddbc8c9c9491b57173">showRatio</a> (std::ostream &amp;os, const <a class="el" href="classosl_1_1stat_1_1Histogram.html">Histogram</a> &amp;numerator) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">{*this}{numerator} を表示 length や width が異なっていたら何もしない  <a href="#af327222d02a6f2ddbc8c9c9491b57173"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">boost::scoped_array&lt; double &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a6f87f347f5b989cf37277f3debee2ea0">data</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a32ed226f671f24a3ca6be455a1c0504b">length_</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a5e70ed6a3069a1cd408c331ea3e8197c">width_</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a61e9ac8db4f46e210dbac2031d54c5e9">start_</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1stat_1_1Histogram.html#a74eeac5f3b1942a67dd47303f859a8b5">show_on_destruct</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>ヒストグラム </p>
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00015">15</a> 行で定義されています。</p>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="abef8e61d9efb3468e9600422ab56ecae"></a><!-- doxytag: member="osl::stat::Histogram::Histogram" ref="abef8e61d9efb3468e9600422ab56ecae" args="(size_t w, size_t len, int start=0, bool show_on_destruct=false)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::stat::Histogram::Histogram </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>start</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>show_on_destruct</em> = <code>false</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8cc_source.html">histogram.cc</a> の <a class="el" href="histogram_8cc_source.html#l00008">8</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00017">data</a>, と <a class="el" href="histogram_8h_source.html#l00018">length_</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a20a854e768ac2fece0ba9945853e1c7b"></a><!-- doxytag: member="osl::stat::Histogram::~Histogram" ref="a20a854e768ac2fece0ba9945853e1c7b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::stat::Histogram::~Histogram </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8cc_source.html">histogram.cc</a> の <a class="el" href="histogram_8cc_source.html#l00015">15</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8cc_source.html#l00035">show()</a>, と <a class="el" href="histogram_8h_source.html#l00020">show_on_destruct</a>.</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a4271bc23422ce322a634724951165a8c"></a><!-- doxytag: member="osl::stat::Histogram::add" ref="a4271bc23422ce322a634724951165a8c" args="(int value, double weight=1.0)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::stat::Histogram::add </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&nbsp;</td>
+          <td class="paramname"> <em>weight</em> = <code>1.0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00029">29</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00028">frequency()</a>, <a class="el" href="histogram_8h_source.html#l00019">start_</a>, と <a class="el" href="histogram_8h_source.html#l00018">width_</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae252249db84d5e06334a3a8f4a212bbb"></a><!-- doxytag: member="osl::stat::Histogram::frequency" ref="ae252249db84d5e06334a3a8f4a212bbb" args="(size_t i) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double osl::stat::Histogram::frequency </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>i</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00037">37</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00017">data</a>, と <a class="el" href="histogram_8h_source.html#l00024">safeIndex()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a177c4ec851083dfbce8336b7bb97415d"></a><!-- doxytag: member="osl::stat::Histogram::frequency" ref="a177c4ec851083dfbce8336b7bb97415d" args="(size_t i)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double&amp; osl::stat::Histogram::frequency </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>i</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00017">data</a>, と <a class="el" href="histogram_8h_source.html#l00024">safeIndex()</a>.</p>
+
+<p>参照元 <a class="el" href="histogram_8h_source.html#l00029">add()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a75a228ce48fe77fb2d578cd801f6e0fd"></a><!-- doxytag: member="osl::stat::Histogram::length" ref="a75a228ce48fe77fb2d578cd801f6e0fd" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::stat::Histogram::length </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00040">40</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00018">length_</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afd56c301a2c33453cf2046ad021070a3"></a><!-- doxytag: member="osl::stat::Histogram::merge" ref="afd56c301a2c33453cf2046ad021070a3" args="(const Histogram &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::stat::Histogram::merge </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1stat_1_1Histogram.html">Histogram</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>o</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>結果を合算する length や width が異なっていたら何もしない </p>
+
+<p> <a class="el" href="histogram_8cc_source.html">histogram.cc</a> の <a class="el" href="histogram_8cc_source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00017">data</a>, <a class="el" href="histogram_8h_source.html#l00018">length_</a>, <a class="el" href="histogram_8h_source.html#l00019">start_</a>, と <a class="el" href="histogram_8h_source.html#l00018">width_</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad9b4f8b98a1493a7502a73474e753451"></a><!-- doxytag: member="osl::stat::Histogram::safeIndex" ref="ad9b4f8b98a1493a7502a73474e753451" args="(size_t i) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::stat::Histogram::safeIndex </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>i</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00018">length_</a>.</p>
+
+<p>参照元 <a class="el" href="histogram_8h_source.html#l00028">frequency()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a324c3aa0e20a49d9d52d8841e49e2e57"></a><!-- doxytag: member="osl::stat::Histogram::show" ref="a324c3aa0e20a49d9d52d8841e49e2e57" args="(std::ostream &amp;os) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::stat::Histogram::show </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8cc_source.html">histogram.cc</a> の <a class="el" href="histogram_8cc_source.html#l00035">35</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00017">data</a>, <a class="el" href="histogram_8h_source.html#l00018">length_</a>, <a class="el" href="histogram_8h_source.html#l00019">start_</a>, と <a class="el" href="histogram_8h_source.html#l00018">width_</a>.</p>
+
+<p>参照元 <a class="el" href="histogram_8cc_source.html#l00015">~Histogram()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af327222d02a6f2ddbc8c9c9491b57173"></a><!-- doxytag: member="osl::stat::Histogram::showRatio" ref="af327222d02a6f2ddbc8c9c9491b57173" args="(std::ostream &amp;os, const Histogram &amp;numerator) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::stat::Histogram::showRatio </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1stat_1_1Histogram.html">Histogram</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>numerator</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>{*this}{numerator} を表示 length や width が異なっていたら何もしない </p>
+
+<p> <a class="el" href="histogram_8cc_source.html">histogram.cc</a> の <a class="el" href="histogram_8cc_source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00017">data</a>, <a class="el" href="histogram_8h_source.html#l00018">length_</a>, <a class="el" href="histogram_8h_source.html#l00019">start_</a>, と <a class="el" href="histogram_8h_source.html#l00018">width_</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a70df70b5cb86223b182b4d942774c732"></a><!-- doxytag: member="osl::stat::Histogram::start" ref="a70df70b5cb86223b182b4d942774c732" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::stat::Histogram::start </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00019">start_</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6b5a6fab1c5271c3978a86d4edf25ecd"></a><!-- doxytag: member="osl::stat::Histogram::width" ref="a6b5a6fab1c5271c3978a86d4edf25ecd" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::stat::Histogram::width </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="histogram_8h_source.html#l00018">width_</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="a6f87f347f5b989cf37277f3debee2ea0"></a><!-- doxytag: member="osl::stat::Histogram::data" ref="a6f87f347f5b989cf37277f3debee2ea0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_array&lt;double&gt; <a class="el" href="classosl_1_1stat_1_1Histogram.html#a6f87f347f5b989cf37277f3debee2ea0">osl::stat::Histogram::data</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00017">17</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="histogram_8h_source.html#l00028">frequency()</a>, <a class="el" href="histogram_8cc_source.html#l00008">Histogram()</a>, <a class="el" href="histogram_8cc_source.html#l00021">merge()</a>, <a class="el" href="histogram_8cc_source.html#l00035">show()</a>, と <a class="el" href="histogram_8cc_source.html#l00047">showRatio()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a32ed226f671f24a3ca6be455a1c0504b"></a><!-- doxytag: member="osl::stat::Histogram::length_" ref="a32ed226f671f24a3ca6be455a1c0504b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1stat_1_1Histogram.html#a32ed226f671f24a3ca6be455a1c0504b">osl::stat::Histogram::length_</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00018">18</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="histogram_8cc_source.html#l00008">Histogram()</a>, <a class="el" href="histogram_8h_source.html#l00040">length()</a>, <a class="el" href="histogram_8cc_source.html#l00021">merge()</a>, <a class="el" href="histogram_8h_source.html#l00024">safeIndex()</a>, <a class="el" href="histogram_8cc_source.html#l00035">show()</a>, と <a class="el" href="histogram_8cc_source.html#l00047">showRatio()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a74eeac5f3b1942a67dd47303f859a8b5"></a><!-- doxytag: member="osl::stat::Histogram::show_on_destruct" ref="a74eeac5f3b1942a67dd47303f859a8b5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1stat_1_1Histogram.html#a74eeac5f3b1942a67dd47303f859a8b5">osl::stat::Histogram::show_on_destruct</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="histogram_8cc_source.html#l00015">~Histogram()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a61e9ac8db4f46e210dbac2031d54c5e9"></a><!-- doxytag: member="osl::stat::Histogram::start_" ref="a61e9ac8db4f46e210dbac2031d54c5e9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1stat_1_1Histogram.html#a61e9ac8db4f46e210dbac2031d54c5e9">osl::stat::Histogram::start_</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="histogram_8h_source.html#l00029">add()</a>, <a class="el" href="histogram_8cc_source.html#l00021">merge()</a>, <a class="el" href="histogram_8cc_source.html#l00035">show()</a>, <a class="el" href="histogram_8cc_source.html#l00047">showRatio()</a>, と <a class="el" href="histogram_8h_source.html#l00042">start()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5e70ed6a3069a1cd408c331ea3e8197c"></a><!-- doxytag: member="osl::stat::Histogram::width_" ref="a5e70ed6a3069a1cd408c331ea3e8197c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1stat_1_1Histogram.html#a5e70ed6a3069a1cd408c331ea3e8197c">osl::stat::Histogram::width_</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="histogram_8h_source.html">histogram.h</a> の <a class="el" href="histogram_8h_source.html#l00018">18</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="histogram_8h_source.html#l00029">add()</a>, <a class="el" href="histogram_8cc_source.html#l00021">merge()</a>, <a class="el" href="histogram_8cc_source.html#l00035">show()</a>, <a class="el" href="histogram_8cc_source.html#l00047">showRatio()</a>, と <a class="el" href="histogram_8h_source.html#l00041">width()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="histogram_8h_source.html">histogram.h</a></li>
+<li><a class="el" href="histogram_8cc_source.html">histogram.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:48に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

@@ -1,0 +1,1693 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::search::AlphaBeta2Tree</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html">AlphaBeta2Tree</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::search::AlphaBeta2Tree</h1><!-- doxytag: class="osl::search::AlphaBeta2Tree" --><!-- doxytag: inherits="osl::search::SearchBase,osl::search::SearchState2,osl::search::HasTimer,osl::search::AlphaBeta2Common" -->"tree" of <a class="el" href="classosl_1_1search_1_1AlphaBeta2.html" title="AlphaBeta の書き直し版">AlphaBeta2</a>, copied by split  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::AlphaBeta2Treeに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1AlphaBeta2Tree__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1AlphaBeta2Tree__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1AlphaBeta2Tree__inherit__map">
+<area shape="rect" href="classosl_1_1search_1_1AlphaBeta2.html" title="AlphaBeta の書き直し版" alt="" coords="1508,81,1679,108"><area shape="rect" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド." alt="" coords="271,5,1209,32"><area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="36,5,191,32"><area shape="rect" href="classosl_1_1search_1_1SearchState2.html" title="SearchFramework のうち，template parameter を含まない部分." alt="" coords="647,56,833,83"><area shape="rect" href="classosl_1_1search_1_1SearchState2Core.html" title="osl::search::SearchState2Core" alt="" coords="5,56,221,83"><area shape="rect" href="classosl_1_1search_1_1HasTimer.html" title="osl::search::HasTimer" alt="" coords="660,107,820,133"><area shape="rect" href="structosl_1_1search_1_1AlphaBeta2Common.html" title="AlphaBeta2Tree のデータメンバーでdefault copy constructor でcopy可能なもの。" alt="" coords="624,157,856,184"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::AlphaBeta2Treeのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1AlphaBeta2Tree__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1AlphaBeta2Tree__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1AlphaBeta2Tree__coll__map">
+<area shape="rect" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド." alt="" coords="689,57,1628,84"><area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="268,5,423,32"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="819,203,1499,229"><area shape="rect" href="classosl_1_1search_1_1SearchState2.html" title="SearchFramework のうち，template parameter を含まない部分." alt="" coords="3017,316,3204,343"><area shape="rect" href="classosl_1_1search_1_1SearchState2Core.html" title="osl::search::SearchState2Core" alt="" coords="2608,303,2824,329"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="osl::effect::NumSimpleEffect\&lt; PawnMaskState \&gt;" alt="" coords="1955,351,2285,377"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きonBoardMask (PieceMask) 盤上にある駒..." alt="" coords="1025,253,1292,280"><area shape="rect" href="classosl_1_1eval_1_1ProgressEvalGeneral.html" title="序盤と終盤の内分を使う評価関数." alt="" coords="1940,688,2300,715"><area shape="rect" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度." alt="" coords="1073,637,1244,664"><area shape="rect" href="structState.html" title="State" alt="" coords="317,253,373,280"><area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="1856,249,2384,276"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="2053,401,2187,428"><area shape="rect" href="classosl_1_1search_1_1RecordStack2.html" title="SimpleHashRecord* のstack." alt="" coords="2028,199,2212,225"><area shape="rect" href="classosl_1_1RepetitionCounter.html" title="千日手の検出." alt="" coords="2040,452,2200,479"><area shape="rect" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack." alt="" coords="2028,300,2212,327"><area shape="rect" href="classosl_1_1search_1_1HasTimer.html" title="osl::search::HasTimer" alt="" coords="3031,368,3191,395"><area shape="rect" href="classosl_1_1misc_1_1RealTime.html" title="osl::misc::RealTime" alt="" coords="2645,443,2787,469"><area shape="rect" href="structosl_1_1search_1_1AlphaBeta2Common.html" title="AlphaBeta2Tree のデータメンバーでdefault copy constructor でcopy可能なもの。" alt="" coords="2995,543,3227,569"><area shape="rect" href="classosl_1_1search_1_1PassCounter.html" title="osl::search::PassCounter" alt="" coords="1653,991,1832,1017"><area shape="rect" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html" title="max(AttackKing, DefenseKing)." alt="" coords="1037,739,1280,765"><area shape="rect" href="classosl_1_1eval_1_1MinorPieceBonus.html" title="歩切れなどの評価" alt="" coords="1064,847,1253,873"><area shape="rect" href="structosl_1_1progress_1_1Effect5x3d.html" title="玉の周囲5x3の領域の利きの数ら計算した自玉のまわりの利きの数。 5x3領域は盤面内になるように補正する．..." alt="" coords="1069,688,1248,715"><area shape="rect" href="classosl_1_1container_1_1MoveVector.html" title="osl::container::MoveVector" alt="" coords="2621,619,2811,645"><area shape="rect" href="classosl_1_1eval_1_1ProgressEval.html" title="osl::eval::ProgressEval" alt="" coords="2635,685,2797,712"><area shape="rect" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence" alt="" coords="3045,593,3176,620"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1AlphaBeta2Tree-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#10bda93e0736a0e27be8facd7ec8861a567b11c435fe657dae2eec535df1d796">MaxDepth</a> =  SearchState2Core::MaxDepth
+ }</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1eval_1_1ProgressEval.html">eval::ProgressEval</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#0f0780ca6c27a998b8aff34d043a1491">eval_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const AlarmSwitch&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#7a5ed848becefc38bf109cac1f70e8c6">alarmSwitch</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#7aa8f14a1fd80efb0e90bd57d9d0efaf">setTimeOut</a> (int seconds)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#f9735c1b4f77008d0998633c53bd1b5a">resetTimeOut</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#44e8586564923c41970e855cdf86499b">timerAvailable</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#19164efb96bfa37b02215d4e51e2f9e6">stopping</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#a314f5847bf5f86a645c832a7090dd5b">testStop</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#bd3ea84faba588cd991017e2c6119132">nodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#08c79b0529e061c1ffe1860aba1e4b01">showPV</a> (std::ostream &amp;, int, <a class="el" href="classosl_1_1Move.html">Move</a>) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#5dbc020ac8abd7fdeb379677396b7b67">nextMove</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Protected メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#b9bbc94058f756e2282aa81997eacf02">AlphaBeta2Tree</a> (const HashEffectState &amp;s, <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> &amp;checker, <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a> *t, <a class="el" href="classosl_1_1search_1_1CountRecorder.html">CountRecorder</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#061e73bcdb9ee5e313923f57377d142e">AlphaBeta2Tree</a> (const <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html">AlphaBeta2Tree</a> &amp;src, AlphaBeta2Parallel *)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#4d146eea442202b745b1379ee4ddbe6a">~AlphaBeta2Tree</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#eaade544a71a8c6542a3ea0afd2b0a1f">alphaBetaSearch</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;move, <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a> window, bool <a class="el" href="structosl_1_1search_1_1AlphaBeta2Common.html#d076d209805eb3fd0792562387f4bddb">in_pv</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">alphaBetaSearch (move)<ul>
+<li>makeMove(move)</li><li>=&gt; alphaBetaSearchAfterMove -- <a class="el" href="namespaceosl_1_1search.html" title="探索関係">search</a> extension etc. </li></ul>
+ <a href="#eaade544a71a8c6542a3ea0afd2b0a1f"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#1d6ac53e827b80be45712f6264a1cd08">alphaBetaSearchAfterMove</a> (const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;move, <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a> window, bool <a class="el" href="structosl_1_1search_1_1AlphaBeta2Common.html#d076d209805eb3fd0792562387f4bddb">in_pv</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#a66d508e3dabbce37b6a7bdae9b8e692">quiesce</a> (<a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#21c5d7c50f08fe3596c3e7e9b1e405f8">quiesceStable</a> (<a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#11308aaf2e3f90530271680cb0344edc">quiesceExp</a> (<a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#45afacfa555c5822391e28ca77df648f">searchAllMoves</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *, <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a> w)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#b5746b10984989a31ab73de2ad3cbfca">searchAllMoves</a> (<a class="el" href="classosl_1_1Move.html">Move</a> m, int limit_consumption, <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *, <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a> w)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#63658c1022d9a995eb69933a8a989582">tryCheckmate</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *record, bool <a class="el" href="structosl_1_1search_1_1AlphaBeta2Common.html#d076d209805eb3fd0792562387f4bddb">in_pv</a>, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;checkmate_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">初めの方で詰みを読む  <a href="#63658c1022d9a995eb69933a8a989582"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#9b9ae3b098ec4afeff1b599a57f40394">tryCheckmateAgain</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *record, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;checkmate_move, int <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#569b1aa648281bf6d0775ea91c164d6a">node_count</a>, int best_value)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">負けそうな時にさらに詰みを読む  <a href="#9b9ae3b098ec4afeff1b599a57f40394"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#2770f86b5c4bd17fcc7d8651af70628c">testThreatmate</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *record, bool <a class="el" href="structosl_1_1search_1_1AlphaBeta2Common.html#d076d209805eb3fd0792562387f4bddb">in_pv</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰めろの有無を確認  <a href="#2770f86b5c4bd17fcc7d8651af70628c"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#82867e2b67058ddd219b1869eccab052">examineMovesRoot</a> (const <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;, size_t, <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>, <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;, int &amp;)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">alpha値が求まった後で他の手を調べる  <a href="#82867e2b67058ddd219b1869eccab052"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#2a8f7ade0c404cd29414f148ed59bfb8">quiesceRoot</a> (<a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>, int depth_left, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#c1530cbd05a4a1175585689ee1047893">quiesce</a> (<a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>, int depth_left, <a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#94ee31cceed019d7aaca22cd13de2194">quiesceWithMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a>, <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a> &amp;, int, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;, int &amp;, const <a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#546b9c08edbcf76f226d9a55513e9bdd">updateCheckmateCount</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#88f5f8711b653a5e3d1b066204465bf8">tryPass</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *record, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#ed583ca615552a4ff4aa6ce92984eaf9">makeGenerator</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Protected メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#a0687564b4466703d302c41c00c8b55f">alloc</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#72514e6a817d20f0908bcde2cbffb40a">dealloc</a> (<a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a> *)</td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#569b1aa648281bf6d0775ea91c164d6a">node_count</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">静止探索も含めたノード数  <a href="#569b1aa648281bf6d0775ea91c164d6a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">FixedCapacityVector<br>
+&lt; <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a> *, MaxDepth &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#24843daaadeac4be99111e47265fd388">generators</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#545868b2bb719a7e3bc1bfaf9bd061d1">mpn</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#baf6ecd3e17ff1902c45048af4e02c4b">mpn_cut</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#23d658a21593e8fdc2d4c2bd3fd809bc">alpha_update</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#7b51fe4fd02d2f63091a2a16ce4bbf24">last_alpha_update</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#32841dd9acbfc4a80130fb59625978c2">ext</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#817f401e21724ea5b3085d207f02af8f">ext_limit</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr<br>
+&lt; AlphaBeta2Parallel &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#126426378e7b05a1adcb5a5019af56e9">shared</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static CArray&lt; int, MaxDepth &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#87813fd18176e6279e26d9c13ba54406">depth_node_count</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile int &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#1396c0a63c3fe3a6c01eb8ba52c56b8c">stopByAlarm</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const volatile int &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#f7386145ba5af2fa1749d82611e8abf9">stopByAlarm</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#7c3b255737181cce84dbb82161d2824f">throwStop</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#2bf5871b12315a6df90963a4ade085d5">stop_by_alarm</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">値によっては探索中止  <a href="#2bf5871b12315a6df90963a4ade085d5"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#5be477c72af0f53cf418aacacca7d74b">has_stop_alarm</a></td></tr>
+
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#c6ec92f8bdac70298459194c3ba5df4d">NextMove&lt; BLACK &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#a5fbfe37d19f10254ad32ba29d5db1d1">NextMove&lt; WHITE &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#96f02ebf4cad68feda01aa0a9980c06a">NextQMove&lt; BLACK &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#660824af10c99d3dd5520291c02d7027">NextQMove&lt; WHITE &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1BetaCut.html">BetaCut</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1NextMove.html">NextMove</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1NextQMove.html">NextQMove</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+"tree" of <a class="el" href="classosl_1_1search_1_1AlphaBeta2.html" title="AlphaBeta の書き直し版">AlphaBeta2</a>, copied by split 
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00063">63</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="0f0780ca6c27a998b8aff34d043a1491"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::eval_t" ref="0f0780ca6c27a998b8aff34d043a1491" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1eval_1_1ProgressEval.html">eval::ProgressEval</a> <a class="el" href="classosl_1_1eval_1_1ProgressEval.html">osl::search::AlphaBeta2Tree::eval_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="structosl_1_1search_1_1SearchBase.html#8738a8eaa910a6c089796757c3bfbb00">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;</a>を再定義しています。</p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00068">68</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="10bda93e0736a0e27be8facd7ec8861a"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::@19" ref="10bda93e0736a0e27be8facd7ec8861a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="10bda93e0736a0e27be8facd7ec8861a567b11c435fe657dae2eec535df1d796"></a><!-- doxytag: member="MaxDepth" ref="10bda93e0736a0e27be8facd7ec8861a567b11c435fe657dae2eec535df1d796" args="" -->MaxDepth</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="b9bbc94058f756e2282aa81997eacf02"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::AlphaBeta2Tree" ref="b9bbc94058f756e2282aa81997eacf02" args="(const HashEffectState &amp;s, checkmate_t &amp;checker, SimpleHashTable *t, CountRecorder &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::AlphaBeta2Tree::AlphaBeta2Tree           </td>
+          <td>(</td>
+          <td class="paramtype">const HashEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>checker</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">SimpleHashTable</a> *&nbsp;</td>
+          <td class="paramname"> <em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1CountRecorder.html">CountRecorder</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00087">osl::search::SearchState2Core::AlphaBeta2Parallel</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="061e73bcdb9ee5e313923f57377d142e"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::AlphaBeta2Tree" ref="061e73bcdb9ee5e313923f57377d142e" args="(const AlphaBeta2Tree &amp;src, AlphaBeta2Parallel *)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::AlphaBeta2Tree::AlphaBeta2Tree           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html">AlphaBeta2Tree</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AlphaBeta2Parallel *&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00065">65</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4d146eea442202b745b1379ee4ddbe6a"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::~AlphaBeta2Tree" ref="4d146eea442202b745b1379ee4ddbe6a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::AlphaBeta2Tree::~AlphaBeta2Tree           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8cc-source.html#l00098">dealloc()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00073">generators</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="1396c0a63c3fe3a6c01eb8ba52c56b8c"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::stopByAlarm" ref="1396c0a63c3fe3a6c01eb8ba52c56b8c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int &amp; osl::search::AlphaBeta2Tree::stopByAlarm           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00090">stop_by_alarm</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8h-source.html#l00095">alarmSwitch()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00149">resetTimeOut()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00134">setTimeOut()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00103">stopping()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00156">throwStop()</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00098">timerAvailable()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f7386145ba5af2fa1749d82611e8abf9"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::stopByAlarm" ref="f7386145ba5af2fa1749d82611e8abf9" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const volatile int &amp; osl::search::AlphaBeta2Tree::stopByAlarm           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00090">stop_by_alarm</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a5ed848becefc38bf109cac1f70e8c6"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::alarmSwitch" ref="7a5ed848becefc38bf109cac1f70e8c6" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const AlarmSwitch osl::search::AlphaBeta2Tree::alarmSwitch           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7aa8f14a1fd80efb0e90bd57d9d0efaf"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::setTimeOut" ref="7aa8f14a1fd80efb0e90bd57d9d0efaf" args="(int seconds)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::setTimeOut           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>seconds</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00134">134</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00091">has_stop_alarm</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f9735c1b4f77008d0998633c53bd1b5a"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::resetTimeOut" ref="f9735c1b4f77008d0998633c53bd1b5a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::resetTimeOut           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00149">149</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00091">has_stop_alarm</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00156">throwStop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="44e8586564923c41970e855cdf86499b"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::timerAvailable" ref="44e8586564923c41970e855cdf86499b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::AlphaBeta2Tree::timerAvailable           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01200">alphaBetaSearch()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7c3b255737181cce84dbb82161d2824f"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::throwStop" ref="7c3b255737181cce84dbb82161d2824f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::throwStop           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00156">156</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8cc-source.html#l00149">resetTimeOut()</a>, <a class="el" href="searchState2_8h-source.html#l00113">osl::search::SearchState2Core::stop</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8h-source.html#l00107">testStop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="19164efb96bfa37b02215d4e51e2f9e6"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::stopping" ref="19164efb96bfa37b02215d4e51e2f9e6" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::AlphaBeta2Tree::stopping           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00113">osl::search::SearchState2Core::stop</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8h-source.html#l00107">testStop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a314f5847bf5f86a645c832a7090dd5b"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::testStop" ref="a314f5847bf5f86a645c832a7090dd5b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::testStop           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00103">stopping()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00156">throwStop()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01278">examineMovesRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00876">quiesceExp()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00848">quiesceStable()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bd3ea84faba588cd991017e2c6119132"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::nodeCount" ref="bd3ea84faba588cd991017e2c6119132" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::search::AlphaBeta2Tree::nodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00146">146</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00072">node_count</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00876">quiesceExp()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="08c79b0529e061c1ffe1860aba1e4b01"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::showPV" ref="08c79b0529e061c1ffe1860aba1e4b01" args="(std::ostream &amp;, int, Move) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::showPV           </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l01142">1142</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="progressEval_8h-source.html#l00211">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::captureValue()</a>, <a class="el" href="searchState2_8h-source.html#l00286">osl::search::SearchState2Core::currentHash()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="searchState2_8h-source.html#l00109">osl::search::SearchState2Core::pv</a>, <a class="el" href="alphaBeta2_8h-source.html#l00051">osl::search::AlphaBeta2Common::root_ignore_moves</a>, <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01278">examineMovesRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5dbc020ac8abd7fdeb379677396b7b67"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::nextMove" ref="5dbc020ac8abd7fdeb379677396b7b67" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1MoveLogProb.html">osl::MoveLogProb</a> osl::search::AlphaBeta2Tree::nextMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00454">454</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::ALL</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00227">osl::search::SimpleHashRecord::bestMove()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00454">osl::search::SearchState2::curLimit()</a>, <a class="el" href="searchState2_8h-source.html#l00110">osl::search::SearchState2Core::CutNode</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::FINISH</a>, <a class="el" href="searchState2_8h-source.html#l00175">osl::search::SearchState2Core::getKillerMoves()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::HASH</a>, <a class="el" href="moveGenerator_8cc-source.html#l00147">osl::search::MoveGenerator::init()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::KILLER</a>, <a class="el" href="alphaBeta2_8h-source.html#l00049">osl::search::AlphaBeta2Common::killers</a>, <a class="el" href="searchState2_8h-source.html#l00131">osl::search::SearchState2Core::lastRecord()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00038">osl::search::AlphaBeta2Common::leaf_limit</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00103">makeGenerator()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00046">osl::search::AlphaBeta2Common::move_type</a>, <a class="el" href="searchMove_8h-source.html#l00029">osl::search::SearchMove::moveLogProb()</a>, <a class="el" href="moveGenerator_8h-source.html#l00095">osl::search::MoveGenerator::nextMove()</a>, <a class="el" href="moveGenerator_8h-source.html#l00085">osl::search::MoveGenerator::nextTacticalMove()</a>, <a class="el" href="searchState2_8h-source.html#l00111">osl::search::SearchState2Core::node_type</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::PASS</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::TACTICAL</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00446">tryPass()</a>, <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>, と <a class="el" href="searchBase_8h-source.html#l00055">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::validTableMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eaade544a71a8c6542a3ea0afd2b0a1f"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::alphaBetaSearch" ref="eaade544a71a8c6542a3ea0afd2b0a1f" args="(const MoveLogProb &amp;move, Window window, bool in_pv)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::alphaBetaSearch           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>in_pv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+alphaBetaSearch (move)<ul>
+<li>makeMove(move)</li><li>=&gt; alphaBetaSearchAfterMove -- <a class="el" href="namespaceosl_1_1search.html" title="探索関係">search</a> extension etc. </li></ul>
+
+<p>
+-- =&gt; searchAllMoves =&gt; alphaBetaSearch (child move)<ul>
+<li>unmakeMove(move) </li></ul>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l01200">1200</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="searchState2_8cc-source.html#l00162">osl::search::SearchState2::countSacrificeCheck2()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00286">osl::search::SearchState2Core::currentHash()</a>, <a class="el" href="passCounter_8h-source.html#l00023">osl::search::PassCounter::dec()</a>, <a class="el" href="dominanceCheck_8h-source.html#l00020">osl::search::DominanceCheck::detect()</a>, <a class="el" href="fixedEval_8h-source.html#l00025">osl::search::FixedEval::drawValue()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="sennichite_8h-source.html#l00028">osl::Sennichite::hasWinner()</a>, <a class="el" href="repetitionCounter_8h-source.html#l00098">osl::RepetitionCounter::history()</a>, <a class="el" href="passCounter_8h-source.html#l00018">osl::search::PassCounter::inc()</a>, <a class="el" href="repetitionCounter_8h-source.html#l00072">osl::RepetitionCounter::isAlmostSennichite()</a>, <a class="el" href="sennichite_8h-source.html#l00027">osl::Sennichite::isDraw()</a>, <a class="el" href="realTime_8h-source.html#l00042">osl::misc::RealTime::isInvalid()</a>, <a class="el" href="sennichite_8h-source.html#l00026">osl::Sennichite::isNormal()</a>, <a class="el" href="passCounter_8h-source.html#l00028">osl::search::PassCounter::loopByBothPass()</a>, <a class="el" href="dominanceCheck_8h-source.html#l00013">osl::search::DominanceCheck::LOSE</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00042">osl::search::AlphaBeta2Common::pass_count</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchState2_8h-source.html#l00106">osl::search::SearchState2Core::repetition_counter</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="realTime_8h-source.html#l00047">osl::misc::RealTime::timeLeft()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00043">osl::search::AlphaBeta2Common::timer</a>, <a class="el" href="alphaBeta2_8h-source.html#l00098">timerAvailable()</a>, <a class="el" href="dominanceCheck_8h-source.html#l00013">osl::search::DominanceCheck::WIN</a>, <a class="el" href="fixedEval_8h-source.html#l00031">osl::search::FixedEval::winByFoul()</a>, <a class="el" href="fixedEval_8h-source.html#l00039">osl::search::FixedEval::winByLoop()</a>, と <a class="el" href="sennichite_8cc-source.html#l00007">osl::Sennichite::winner()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1d6ac53e827b80be45712f6264a1cd08"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove" ref="1d6ac53e827b80be45712f6264a1cd08" args="(const MoveLogProb &amp;move, Window window, bool in_pv)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>in_pv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00177">177</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="average_8h-source.html#l00027">osl::stat::Average::add()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00080">osl::search::SimpleHashRecord::addNodeCount()</a>, <a class="el" href="searchState2_8h-source.html#l00110">osl::search::SearchState2Core::AllNode</a>, <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00227">osl::search::SimpleHashRecord::bestMove()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="threatmateState_8h-source.html#l00031">osl::search::ThreatmateState::CHECK_AFTER_THREATMATE</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00454">osl::search::SearchState2::curLimit()</a>, <a class="el" href="searchState2_8h-source.html#l00286">osl::search::SearchState2Core::currentHash()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="alphaBeta2_8h-source.html#l00075">ext</a>, <a class="el" href="alphaBeta2_8h-source.html#l00075">ext_limit</a>, <a class="el" href="moveLogProb_8h-source.html#l00041">osl::MoveLogProb::getLogProb()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searchState2_8h-source.html#l00131">osl::search::SearchState2Core::lastRecord()</a>, <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="passCounter_8h-source.html#l00028">osl::search::PassCounter::loopByBothPass()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00041">osl::search::DualThreatmateState::mayHaveCheckmate()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="fixedEval_8h-source.html#l00053">osl::search::FixedEval::minusInfty()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00072">node_count</a>, <a class="el" href="searchState2_8h-source.html#l00111">osl::search::SearchState2Core::node_type</a>, <a class="el" href="alphaBeta2_8h-source.html#l00146">nodeCount()</a>, <a class="el" href="evalTraits_8h-source.html#l00075">osl::eval::notLessThan()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00143">osl::search::AlphaBeta2Tree::Window::null()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00042">osl::search::AlphaBeta2Common::pass_count</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="searchState2_8h-source.html#l00109">osl::search::SearchState2Core::pv</a>, <a class="el" href="searchState2_8h-source.html#l00110">osl::search::SearchState2Core::PvNode</a>, <a class="el" href="searchState2_8h-source.html#l00143">osl::search::SearchState2Core::setCurrentRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="threatmateState_8h-source.html#l00058">osl::search::ThreatmateState::status()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00027">osl::search::DualThreatmateState::status()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a66d508e3dabbce37b6a7bdae9b8e692"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::quiesce" ref="a66d508e3dabbce37b6a7bdae9b8e692" args="(Window)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::quiesce           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00837">837</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="21c5d7c50f08fe3596c3e7e9b1e405f8"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::quiesceStable" ref="21c5d7c50f08fe3596c3e7e9b1e405f8" args="(Window)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::quiesceStable           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00848">848</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="searchState2_8h-source.html#l00282">osl::search::SearchState2Core::checkmateSearcher()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="searchState2_8h-source.html#l00386">osl::search::SearchState2Core::initPV()</a>, <a class="el" href="move_8h-source.html#l00195">osl::Move::isInvalid()</a>, <a class="el" href="searchState2_8h-source.html#l00277">osl::search::SearchState2Core::lastMove()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00072">node_count</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="alphaBeta2_8h-source.html#l00107">testStop()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="11308aaf2e3f90530271680cb0344edc"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::quiesceExp" ref="11308aaf2e3f90530271680cb0344edc" args="(Window)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::quiesceExp           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00876">876</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00131">osl::search::SearchState2Core::lastRecord()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00146">nodeCount()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00299">osl::search::QuiescenceRecord::setLowerBound()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00107">testStop()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="45afacfa555c5822391e28ca77df648f"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::searchAllMoves" ref="45afacfa555c5822391e28ca77df648f" args="(SimpleHashRecord *, Window w)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::searchAllMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00535">535</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="average_8h-source.html#l00027">osl::stat::Average::add()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::ALL</a>, <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00074">alpha_update</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="fixedEval_8h-source.html#l00076">osl::search::FixedEval::brinkmatePenalty()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00233">osl::search::QuiescenceRecord::checkmateNodesLeft()</a>, <a class="el" href="searchTable_8h-source.html#l00013">osl::search::SearchTable::CheckmateSpecialDepth</a>, <a class="el" href="searchState2_8cc-source.html#l00177">osl::search::SearchState2::checkPointSearchAllMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00454">osl::search::SearchState2::curLimit()</a>, <a class="el" href="move_8h-source.html#l00075">osl::Move::DeclareWin()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00078">depth_node_count</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="moveLogProb_8h-source.html#l00041">osl::MoveLogProb::getLogProb()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00270">osl::search::SimpleHashRecord::hasGreaterLowerBound()</a>, <a class="el" href="searchState2_8h-source.html#l00127">osl::search::SearchState2Core::hasLastRecord()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00283">osl::search::SimpleHashRecord::hasLesserUpperBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00240">osl::search::SimpleHashRecord::hasLowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00236">osl::search::SimpleHashRecord::hasUpperBound()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00047">osl::search::AlphaBeta2Common::in_pv</a>, <a class="el" href="alphaBeta2_8h-source.html#l00044">osl::search::AlphaBeta2Common::INITIAL</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="alphaBeta2_8h-source.html#l00140">osl::search::AlphaBeta2Tree::Window::isConsistent()</a>, <a class="el" href="evalTraits_8h-source.html#l00133">osl::eval::isConsistentValue()</a>, <a class="el" href="move_8cc-source.html#l00011">osl::Move::isValid()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00074">last_alpha_update</a>, <a class="el" href="searchState2_8h-source.html#l00277">osl::search::SearchState2Core::lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00131">osl::search::SearchState2Core::lastRecord()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00038">osl::search::AlphaBeta2Common::leaf_limit</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00223">osl::search::SimpleHashRecord::lowerBound()</a>, <a class="el" href="searchState2_8h-source.html#l00381">osl::search::SearchState2Core::makePV()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="fixedEval_8h-source.html#l00053">osl::search::FixedEval::minusInfty()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00046">osl::search::AlphaBeta2Common::move_type</a>, <a class="el" href="alphaBeta2_8h-source.html#l00074">mpn</a>, <a class="el" href="alphaBeta2_8h-source.html#l00074">mpn_cut</a>, <a class="el" href="alphaBeta2_8h-source.html#l00146">nodeCount()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00143">osl::search::AlphaBeta2Tree::Window::null()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchBase_8h-source.html#l00074">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordLowerBound()</a>, <a class="el" href="searchBase_8h-source.html#l00099">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordUpperBound()</a>, <a class="el" href="searchBase_8h-source.html#l00136">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordWinByCheckmate()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>, <a class="el" href="searchState2_8h-source.html#l00447">osl::search::SearchState2::setKillerMove()</a>, <a class="el" href="moveLogProb_8h-source.html#l00020">osl::MoveLogProb::setLogProb()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="realizationProbability_8h-source.html#l00016">osl::search::RealizationProbability::TableMove</a>, <a class="el" href="alphaBeta2_8h-source.html#l00107">testStop()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00265">osl::search::QuiescenceRecord::threatmateNodes()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00446">tryPass()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00219">osl::search::SimpleHashRecord::upperBound()</a>, <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>, <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::value()</a>, と <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b5746b10984989a31ab73de2ad3cbfca"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::searchAllMoves" ref="b5746b10984989a31ab73de2ad3cbfca" args="(Move m, int limit_consumption, SimpleHashRecord *, Window w)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player Turn&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::searchAllMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit_consumption</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00277">277</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00467">osl::search::SearchState2::addLimit()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00454">osl::search::SearchState2::curLimit()</a>, <a class="el" href="searchState2_8h-source.html#l00111">osl::search::SearchState2Core::node_type</a>, <a class="el" href="alphaBeta2_8h-source.html#l00143">osl::search::AlphaBeta2Tree::Window::null()</a>, <a class="el" href="searchState2_8h-source.html#l00110">osl::search::SearchState2Core::PvNode</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, と <a class="el" href="searchState2_8h-source.html#l00468">osl::search::SearchState2::subLimit()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="63658c1022d9a995eb69933a8a989582"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::tryCheckmate" ref="63658c1022d9a995eb69933a8a989582" args="(SimpleHashRecord *record, bool in_pv, Move &amp;checkmate_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::AlphaBeta2Tree::tryCheckmate           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>in_pv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>checkmate_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+初めの方で詰みを読む 
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00355">355</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00233">osl::search::QuiescenceRecord::checkmateNodesLeft()</a>, <a class="el" href="searchState2_8h-source.html#l00282">osl::search::SearchState2Core::checkmateSearcher()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00454">osl::search::SearchState2::curLimit()</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00027">depth</a>, <a class="el" href="searchState2_8h-source.html#l00131">osl::search::SearchState2Core::lastRecord()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00037">osl::checkmate::limitToCheckCount()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00041">osl::search::DualThreatmateState::mayHaveCheckmate()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchState2_8h-source.html#l00440">osl::search::SearchState2::root_limit</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9b9ae3b098ec4afeff1b599a57f40394"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::tryCheckmateAgain" ref="9b9ae3b098ec4afeff1b599a57f40394" args="(SimpleHashRecord *record, Move &amp;checkmate_move, int node_count, int best_value)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::AlphaBeta2Tree::tryCheckmateAgain           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>checkmate_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>best_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+負けそうな時にさらに詰みを読む 
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00415">415</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="progressEval_8h-source.html#l00211">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::captureValue()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00233">osl::search::QuiescenceRecord::checkmateNodesLeft()</a>, <a class="el" href="searchState2_8h-source.html#l00282">osl::search::SearchState2Core::checkmateSearcher()</a>, <a class="el" href="searchState2_8h-source.html#l00393">osl::search::SearchState2Core::countCheckAfterThreatmate()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00041">osl::search::DualThreatmateState::mayHaveCheckmate()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2770f86b5c4bd17fcc7d8651af70628c"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::testThreatmate" ref="2770f86b5c4bd17fcc7d8651af70628c" args="(SimpleHashRecord *record, bool in_pv)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::testThreatmate           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>in_pv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰めろの有無を確認 
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00298">298</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00282">osl::search::SearchState2Core::checkmateSearcher()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00454">osl::search::SearchState2::curLimit()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00035">osl::search::DualThreatmateState::isThreatmate()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchState2_8h-source.html#l00440">osl::search::SearchState2::root_limit</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00031">osl::search::DualThreatmateState::setThreatmate()</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::threatmate_oracle</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00250">osl::search::QuiescenceRecord::threatmateNodesLeft()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>, と <a class="el" href="searchState2_8h-source.html#l00368">osl::search::SearchState2Core::tryThreatmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="82867e2b67058ddd219b1869eccab052"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::examineMovesRoot" ref="82867e2b67058ddd219b1869eccab052" args="(const MoveLogProbVector &amp;, size_t, Window, MoveLogProb &amp;, int &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template void osl::search::AlphaBeta2Tree::examineMovesRoot&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+alpha値が求まった後で他の手を調べる 
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l01278">1278</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="searchState2_8h-source.html#l00381">osl::search::SearchState2Core::makePV()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01142">showPV()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00107">testStop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2a8f7ade0c404cd29414f148ed59bfb8"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::quiesceRoot" ref="2a8f7ade0c404cd29414f148ed59bfb8" args="(Window, int depth_left, Move &amp;best_move, DualThreatmateState)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::quiesceRoot           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a>&nbsp;</td>
+          <td class="paramname"> <em>threatmate</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00947">947</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00410">osl::search::QuiescenceRecord::bestMove()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="progress__perf_8cc-source.html#l00093">finish()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00147">osl::search::MoveGenerator::init()</a>, <a class="el" href="searchState2_8h-source.html#l00386">osl::search::SearchState2Core::initPV()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searchState2_8h-source.html#l00277">osl::search::SearchState2Core::lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00131">osl::search::SearchState2Core::lastRecord()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00103">makeGenerator()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="fixedEval_8h-source.html#l00053">osl::search::FixedEval::minusInfty()</a>, <a class="el" href="moveGenerator_8h-source.html#l00095">osl::search::MoveGenerator::nextMove()</a>, <a class="el" href="moveGenerator_8h-source.html#l00085">osl::search::MoveGenerator::nextTacticalMove()</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="fixedEval_8h-source.html#l00084">osl::search::FixedEval::threatmatePenalty()</a>, <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>, <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::value()</a>, <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>, と <a class="el" href="fixedEval_8h-source.html#l00031">osl::search::FixedEval::winByFoul()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c1530cbd05a4a1175585689ee1047893"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::quiesce" ref="c1530cbd05a4a1175585689ee1047893" args="(Window, int depth_left, DualThreatmateState)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::AlphaBeta2Tree::quiesce           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a>&nbsp;</td>
+          <td class="paramname"> <em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a>&nbsp;</td>
+          <td class="paramname"> <em>parent_threatmate</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l01022">1022</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="searchState2_8h-source.html#l00114">osl::search::SearchState2Core::depth_node_count_quiesce</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="progress__perf_8cc-source.html#l00093">finish()</a>, <a class="el" href="immediateCheckmate_8tcc-source.html#l00395">osl::checkmate::ImmediateCheckmate::hasCheckmateMove()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00147">osl::search::MoveGenerator::init()</a>, <a class="el" href="searchState2_8h-source.html#l00386">osl::search::SearchState2Core::initPV()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="searchState2_8h-source.html#l00277">osl::search::SearchState2Core::lastMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00103">makeGenerator()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00041">osl::search::DualThreatmateState::mayHaveCheckmate()</a>, <a class="el" href="fixedEval_8h-source.html#l00053">osl::search::FixedEval::minusInfty()</a>, <a class="el" href="moveGenerator_8h-source.html#l00095">osl::search::MoveGenerator::nextMove()</a>, <a class="el" href="moveGenerator_8h-source.html#l00085">osl::search::MoveGenerator::nextTacticalMove()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00072">node_count</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchState2_8h-source.html#l00281">osl::search::SearchState2Core::state()</a>, <a class="el" href="fixedEval_8h-source.html#l00084">osl::search::FixedEval::threatmatePenalty()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00047">osl::search::DualThreatmateState::update()</a>, <a class="el" href="moveLogProb_8h-source.html#l00042">osl::MoveLogProb::validMove()</a>, <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::value()</a>, <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>, と <a class="el" href="fixedEval_8h-source.html#l00031">osl::search::FixedEval::winByFoul()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="94ee31cceed019d7aaca22cd13de2194"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::quiesceWithMove" ref="94ee31cceed019d7aaca22cd13de2194" args="(Move, Window &amp;, int, Move &amp;, int &amp;, const DualThreatmateState &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::AlphaBeta2Tree::quiesceWithMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree_1_1Window.html">Window</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threatmate</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00916">916</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8h-source.html#l00127">osl::search::AlphaBeta2Tree::Window::alpha()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00130">osl::search::AlphaBeta2Tree::Window::beta()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="searchState2_8h-source.html#l00286">osl::search::SearchState2Core::currentHash()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00041">osl::search::AlphaBeta2Common::eval</a>, <a class="el" href="alphaBeta2_8h-source.html#l00047">osl::search::AlphaBeta2Common::in_pv</a>, <a class="el" href="searchState2_8h-source.html#l00381">osl::search::SearchState2Core::makePV()</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00143">osl::search::AlphaBeta2Tree::Window::null()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="546b9c08edbcf76f226d9a55513e9bdd"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::updateCheckmateCount" ref="546b9c08edbcf76f226d9a55513e9bdd" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::updateCheckmateCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l01129">1129</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00282">osl::search::SearchState2Core::checkmateSearcher()</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00076">shared</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="88f5f8711b653a5e3d1b066204465bf8"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::tryPass" ref="88f5f8711b653a5e3d1b066204465bf8" args="(SimpleHashRecord *record, Player P) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::AlphaBeta2Tree::tryPass           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00446">446</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="simpleHashRecord_8h-source.html#l00057">osl::search::SimpleHashRecord::is_king_in_check</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00038">osl::search::DualThreatmateState::maybeThreatmate()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00454">nextMove()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ed583ca615552a4ff4aa6ce92984eaf9"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::makeGenerator" ref="ed583ca615552a4ff4aa6ce92984eaf9" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1MoveGenerator.html">osl::search::MoveGenerator</a> &amp; osl::search::AlphaBeta2Tree::makeGenerator           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="alphaBeta2_8cc-source.html#l00084">alloc()</a>, <a class="el" href="searchState2_8h-source.html#l00117">osl::search::SearchState2Core::curDepth()</a>, と <a class="el" href="alphaBeta2_8h-source.html#l00073">generators</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">nextMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">quiesce()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00947">quiesceRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a0687564b4466703d302c41c00c8b55f"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::alloc" ref="a0687564b4466703d302c41c00c8b55f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1MoveGenerator.html">osl::search::MoveGenerator</a> * osl::search::AlphaBeta2Tree::alloc           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00103">makeGenerator()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="72514e6a817d20f0908bcde2cbffb40a"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::dealloc" ref="72514e6a817d20f0908bcde2cbffb40a" args="(MoveGenerator *)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::AlphaBeta2Tree::dealloc           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a> *&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a> の <a class="el" href="alphaBeta2_8cc-source.html#l00098">98</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00073">~AlphaBeta2Tree()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="c6ec92f8bdac70298459194c3ba5df4d"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::NextMove&lt; BLACK &gt;" ref="c6ec92f8bdac70298459194c3ba5df4d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1NextMove.html">NextMove</a>&lt; BLACK &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00152">152</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a5fbfe37d19f10254ad32ba29d5db1d1"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::NextMove&lt; WHITE &gt;" ref="a5fbfe37d19f10254ad32ba29d5db1d1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1NextMove.html">NextMove</a>&lt; WHITE &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00154">154</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96f02ebf4cad68feda01aa0a9980c06a"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::NextQMove&lt; BLACK &gt;" ref="96f02ebf4cad68feda01aa0a9980c06a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1NextQMove.html">NextQMove</a>&lt; BLACK &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00155">155</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="660824af10c99d3dd5520291c02d7027"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::NextQMove&lt; WHITE &gt;" ref="660824af10c99d3dd5520291c02d7027" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1search_1_1AlphaBeta2Tree_1_1NextQMove.html">NextQMove</a>&lt; WHITE &gt;<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00157">157</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="569b1aa648281bf6d0775ea91c164d6a"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::node_count" ref="569b1aa648281bf6d0775ea91c164d6a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#569b1aa648281bf6d0775ea91c164d6a">osl::search::AlphaBeta2Tree::node_count</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+静止探索も含めたノード数 
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8h-source.html#l00146">nodeCount()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">quiesce()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00848">quiesceStable()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="24843daaadeac4be99111e47265fd388"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::generators" ref="24843daaadeac4be99111e47265fd388" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FixedCapacityVector&lt;<a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>*, MaxDepth&gt; <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#24843daaadeac4be99111e47265fd388">osl::search::AlphaBeta2Tree::generators</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00103">makeGenerator()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00073">~AlphaBeta2Tree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="545868b2bb719a7e3bc1bfaf9bd061d1"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::mpn" ref="545868b2bb719a7e3bc1bfaf9bd061d1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#545868b2bb719a7e3bc1bfaf9bd061d1">osl::search::AlphaBeta2Tree::mpn</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="baf6ecd3e17ff1902c45048af4e02c4b"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::mpn_cut" ref="baf6ecd3e17ff1902c45048af4e02c4b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#baf6ecd3e17ff1902c45048af4e02c4b">osl::search::AlphaBeta2Tree::mpn_cut</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="23d658a21593e8fdc2d4c2bd3fd809bc"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::alpha_update" ref="23d658a21593e8fdc2d4c2bd3fd809bc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#23d658a21593e8fdc2d4c2bd3fd809bc">osl::search::AlphaBeta2Tree::alpha_update</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7b51fe4fd02d2f63091a2a16ce4bbf24"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::last_alpha_update" ref="7b51fe4fd02d2f63091a2a16ce4bbf24" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#7b51fe4fd02d2f63091a2a16ce4bbf24">osl::search::AlphaBeta2Tree::last_alpha_update</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="32841dd9acbfc4a80130fb59625978c2"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::ext" ref="32841dd9acbfc4a80130fb59625978c2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#32841dd9acbfc4a80130fb59625978c2">osl::search::AlphaBeta2Tree::ext</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00075">75</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">alphaBetaSearchAfterMove()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="817f401e21724ea5b3085d207f02af8f"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::ext_limit" ref="817f401e21724ea5b3085d207f02af8f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#817f401e21724ea5b3085d207f02af8f">osl::search::AlphaBeta2Tree::ext_limit</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00075">75</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">alphaBetaSearchAfterMove()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="126426378e7b05a1adcb5a5019af56e9"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::shared" ref="126426378e7b05a1adcb5a5019af56e9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt;AlphaBeta2Parallel&gt; <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#126426378e7b05a1adcb5a5019af56e9">osl::search::AlphaBeta2Tree::shared</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#5d35bcc007630f7d3ed2a21214f09b52">osl::search::SearchState2Core</a>を再定義しています。</p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00076">76</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00046">AlphaBeta2Tree()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01278">examineMovesRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01142">showPV()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01129">updateCheckmateCount()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00073">~AlphaBeta2Tree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="87813fd18176e6279e26d9c13ba54406"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::depth_node_count" ref="87813fd18176e6279e26d9c13ba54406" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::CArray&lt; int, osl::search::AlphaBeta2Tree::MaxDepth &gt; <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#87813fd18176e6279e26d9c13ba54406">osl::search::AlphaBeta2Tree::depth_node_count</a><code> [static, protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00078">78</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01801">osl::search::AlphaBeta2::clearNodeDepth()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">searchAllMoves()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01770">osl::search::AlphaBeta2::showNodeDepth()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2bf5871b12315a6df90963a4ade085d5"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::stop_by_alarm" ref="2bf5871b12315a6df90963a4ade085d5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#2bf5871b12315a6df90963a4ade085d5">osl::search::AlphaBeta2Tree::stop_by_alarm</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+値によっては探索中止 
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00090">90</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00114">stopByAlarm()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5be477c72af0f53cf418aacacca7d74b"></a><!-- doxytag: member="osl::search::AlphaBeta2Tree::has_stop_alarm" ref="5be477c72af0f53cf418aacacca7d74b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#5be477c72af0f53cf418aacacca7d74b">osl::search::AlphaBeta2Tree::has_stop_alarm</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a> の <a class="el" href="alphaBeta2_8h-source.html#l00091">91</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00149">resetTimeOut()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00134">setTimeOut()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="alphaBeta2_8h-source.html">alphaBeta2.h</a><li><a class="el" href="alphaBeta2_8cc-source.html">alphaBeta2.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

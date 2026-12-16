@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>showOpening.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>showOpening.cc</h1><a href="showOpening_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="winCountTracer_8h.html">osl/game_playing/winCountTracer.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="openingBook_8h.html">osl/record/opening/openingBook.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="psn_8h.html">osl/record/psn.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">using namespace </span>osl;
+<a name="l00010"></a>00010 <span class="keyword">using namespace </span>osl::game_playing;
+<a name="l00011"></a>00011 <span class="keyword">using namespace </span>osl::record;
+<a name="l00012"></a>00012 <span class="keyword">using namespace </span>osl::record::opening;
+<a name="l00013"></a>00013 
+<a name="l00014"></a><a class="code" href="showOpening_8cc.html#100e7112e92d49380c783adc26466592">00014</a> <span class="keywordtype">void</span> <a class="code" href="showOpening_8cc.html#100e7112e92d49380c783adc26466592">printStats</a>(<a class="code" href="classosl_1_1record_1_1opening_1_1WinCountBook.html" title="StateとOBMoveを保持する.">WinCountBook</a>&amp; <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>, <span class="keywordtype">int</span> index)
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   std::cout &lt;&lt; <span class="stringliteral">"Win: "</span> &lt;&lt; book.<a class="code" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#da5d6e2cec216bc0a1cdb724fac3d56c">getWinCount</a>(index)
+<a name="l00017"></a>00017             &lt;&lt; <span class="stringliteral">"\t"</span>
+<a name="l00018"></a>00018             &lt;&lt; <span class="stringliteral">"Lose: "</span> &lt;&lt; book.<a class="code" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#3ce9de47d050c11c125b3a1f1df8ec99">getLoseCount</a>(index)
+<a name="l00019"></a>00019             &lt;&lt; std::endl;
+<a name="l00020"></a>00020 }
+<a name="l00021"></a>00021 
+<a name="l00022"></a><a class="code" href="showOpening_8cc.html#511b7b71a43399b0e69c8e62ac4361a3">00022</a> <span class="keywordtype">void</span> <a class="code" href="showOpening_8cc.html#511b7b71a43399b0e69c8e62ac4361a3">printNextMoves</a>(<a class="code" href="classosl_1_1record_1_1opening_1_1WinCountBook.html" title="StateとOBMoveを保持する.">WinCountBook</a>&amp; <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>, <a class="code" href="classosl_1_1game__playing_1_1WinCountTracer.html" title="WinCountBookの追跡">WinCountTracer</a>&amp; tracer,
+<a name="l00023"></a>00023                     SimpleState* <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025   std::cout &lt;&lt; <span class="stringliteral">"&lt;moves&gt;"</span> &lt;&lt; std::endl;
+<a name="l00026"></a>00026   <a class="code" href="classstd_1_1vector.html">vector&lt;OBMove&gt;</a> <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a> = book.<a class="code" href="classosl_1_1record_1_1opening_1_1WinCountBook.html#cc2d44c6e6eb94e896f9f7f89b5f5c7a">getMoves</a>(tracer.<a class="code" href="classosl_1_1game__playing_1_1WinCountTracer.html#34affc2380e6a9bbe9f506d64e1b3c79">stateIndex</a>());
+<a name="l00027"></a>00027   <span class="keywordflow">if</span> (moves.size() == 0)
+<a name="l00028"></a>00028     {
+<a name="l00029"></a>00029       std::cout &lt;&lt; <span class="stringliteral">"No more moves in the book"</span> &lt;&lt; std::endl;
+<a name="l00030"></a>00030     }
+<a name="l00031"></a>00031 
+<a name="l00032"></a>00032   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; moves.size(); i++)
+<a name="l00033"></a>00033     {
+<a name="l00034"></a>00034       std::cout &lt;&lt; <span class="stringliteral">"&lt;move&gt;"</span> &lt;&lt; std::endl;
+<a name="l00035"></a>00035       std::cout &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">psn::show</a>(moves[i].getMove()) &lt;&lt; std::endl;
+<a name="l00036"></a>00036       <a class="code" href="showOpening_8cc.html#100e7112e92d49380c783adc26466592">printStats</a>(book, moves[i].getStateIndex());
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038       <span class="keywordflow">if</span> (state != NULL)
+<a name="l00039"></a>00039         {
+<a name="l00040"></a>00040           SimpleState newState = *state;
+<a name="l00041"></a>00041           ApplyMoveOfTurn::doMove(newState, moves[i].getMove());
+<a name="l00042"></a>00042           std::cout &lt;&lt; <span class="stringliteral">"&lt;board&gt;"</span> &lt;&lt; std::endl;
+<a name="l00043"></a>00043           std::cout &lt;&lt; newState &lt;&lt; std::endl;
+<a name="l00044"></a>00044           std::cout &lt;&lt; <span class="stringliteral">"&lt;/board&gt;"</span> &lt;&lt; std::endl;
+<a name="l00045"></a>00045         }
+<a name="l00046"></a>00046       std::cout &lt;&lt; <span class="stringliteral">"&lt;/move&gt;"</span> &lt;&lt; std::endl;
+<a name="l00047"></a>00047     }
+<a name="l00048"></a>00048   std::cout &lt;&lt; <span class="stringliteral">"&lt;/moves&gt;"</span> &lt;&lt; std::endl;
+<a name="l00049"></a>00049 }
+<a name="l00050"></a>00050 
+<a name="l00051"></a><a class="code" href="showOpening_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00051</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00052"></a>00052 {
+<a name="l00053"></a>00053   std::string bookFilename = <span class="stringliteral">"../data/joseki.dat"</span>;
+<a name="l00054"></a>00054   <a class="code" href="classosl_1_1record_1_1opening_1_1WinCountBook.html" title="StateとOBMoveを保持する.">WinCountBook</a> <a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>(bookFilename.c_str());
+<a name="l00055"></a>00055   <a class="code" href="classosl_1_1game__playing_1_1WinCountTracer.html" title="WinCountBookの追跡">WinCountTracer</a> tracer(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>);
+<a name="l00056"></a>00056   SimpleState <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(<a class="code" href="namespaceosl.html">HIRATE</a>);
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058   <span class="keywordtype">char</span> *programName = argv[0];
+<a name="l00059"></a>00059   <span class="keywordtype">bool</span> showNextMoves = <span class="keyword">false</span>;
+<a name="l00060"></a>00060   <span class="keywordtype">bool</span> showBoards = <span class="keyword">false</span>;
+<a name="l00061"></a>00061   <span class="keywordtype">bool</span> trace = <span class="keyword">false</span>;
+<a name="l00062"></a>00062   <span class="keywordtype">bool</span> unknownOption = <span class="keyword">false</span>;
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064   <span class="keywordtype">char</span> c;
+<a name="l00065"></a>00065   <span class="keywordflow">while</span> ((c = getopt(argc, argv, <span class="stringliteral">"nst"</span>)) != EOF)
+<a name="l00066"></a>00066     {
+<a name="l00067"></a>00067       <span class="keywordflow">switch</span>(c)
+<a name="l00068"></a>00068         {
+<a name="l00069"></a>00069         <span class="keywordflow">case</span> <span class="charliteral">'n'</span>:
+<a name="l00070"></a>00070           showNextMoves = <span class="keyword">true</span>;
+<a name="l00071"></a>00071           <span class="keywordflow">break</span>;
+<a name="l00072"></a>00072         <span class="keywordflow">case</span> <span class="charliteral">'s'</span>:
+<a name="l00073"></a>00073           showBoards = <span class="keyword">true</span>;
+<a name="l00074"></a>00074           <span class="keywordflow">break</span>;
+<a name="l00075"></a>00075         <span class="keywordflow">case</span> <span class="charliteral">'t'</span>:
+<a name="l00076"></a>00076           trace = <span class="keyword">true</span>;
+<a name="l00077"></a>00077           <span class="keywordflow">break</span>;
+<a name="l00078"></a>00078         <span class="keywordflow">default</span>:
+<a name="l00079"></a>00079           unknownOption = <span class="keyword">true</span>;
+<a name="l00080"></a>00080         }
+<a name="l00081"></a>00081     }
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   argc -= optind;
+<a name="l00084"></a>00084   argv += optind;
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086   <span class="keywordflow">if</span> (unknownOption)
+<a name="l00087"></a>00087     {
+<a name="l00088"></a>00088       std::cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; programName &lt;&lt; <span class="stringliteral">" [-n] [-s] [-t]"</span> &lt;&lt; std::endl
+<a name="l00089"></a>00089                 &lt;&lt; <span class="stringliteral">"[-n show next moves] "</span>
+<a name="l00090"></a>00090                 &lt;&lt; <span class="stringliteral">"[-s show boards] "</span>
+<a name="l00091"></a>00091                 &lt;&lt; <span class="stringliteral">"[-t show next moves for every move]"</span>
+<a name="l00092"></a>00092                 &lt;&lt; std::endl;
+<a name="l00093"></a>00093       <span class="keywordflow">return</span> 1;
+<a name="l00094"></a>00094     }
+<a name="l00095"></a>00095 
+<a name="l00096"></a>00096   std::string line;
+<a name="l00097"></a>00097 
+<a name="l00098"></a>00098   <span class="comment">// When in trace mode, show the candidates for the first move, too.</span>
+<a name="l00099"></a>00099   <span class="keywordflow">if</span> (trace)
+<a name="l00100"></a>00100     {
+<a name="l00101"></a>00101       <a class="code" href="showOpening_8cc.html#511b7b71a43399b0e69c8e62ac4361a3">printNextMoves</a>(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>, tracer, showBoards ? &amp;state : NULL);
+<a name="l00102"></a>00102     }
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104   <span class="keywordflow">while</span> (!std::getline(std::cin, line).eof())
+<a name="l00105"></a>00105     {
+<a name="l00106"></a>00106       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move = <a class="code" href="namespaceosl_1_1record_1_1usi.html#4e6aa7392f5a147e7f473b27805aab95">psn::strToMove</a>(line, state);
+<a name="l00107"></a>00107       tracer.update(move);
+<a name="l00108"></a>00108       ApplyMoveOfTurn::doMove(state, move);
+<a name="l00109"></a>00109 
+<a name="l00110"></a>00110       <span class="keywordflow">if</span> (trace)
+<a name="l00111"></a>00111         {
+<a name="l00112"></a>00112           <a class="code" href="showOpening_8cc.html#511b7b71a43399b0e69c8e62ac4361a3">printNextMoves</a>(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>, tracer, showBoards ? &amp;state : NULL);
+<a name="l00113"></a>00113         }
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115       <span class="keywordflow">if</span> (tracer.isOutOfBook())
+<a name="l00116"></a>00116         {
+<a name="l00117"></a>00117           std::cout &lt;&lt; <span class="stringliteral">"Out of Book"</span> &lt;&lt; std::endl;
+<a name="l00118"></a>00118           <span class="keywordflow">return</span> 0;
+<a name="l00119"></a>00119         }
+<a name="l00120"></a>00120     }
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122   std::cout &lt;&lt; <span class="stringliteral">"&lt;total&gt;"</span> &lt;&lt; std::endl;
+<a name="l00123"></a>00123   <a class="code" href="showOpening_8cc.html#100e7112e92d49380c783adc26466592">printStats</a>(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>, tracer.stateIndex());
+<a name="l00124"></a>00124   <span class="keywordflow">if</span> (showBoards)
+<a name="l00125"></a>00125     {
+<a name="l00126"></a>00126       std::cout &lt;&lt; <span class="stringliteral">"&lt;board&gt;"</span> &lt;&lt; std::endl;
+<a name="l00127"></a>00127       std::cout &lt;&lt; state &lt;&lt; std::endl;
+<a name="l00128"></a>00128       std::cout &lt;&lt; <span class="stringliteral">"&lt;/board&gt;"</span> &lt;&lt; std::endl;
+<a name="l00129"></a>00129     }
+<a name="l00130"></a>00130   std::cout &lt;&lt; <span class="stringliteral">"&lt;/total&gt;"</span> &lt;&lt; std::endl;
+<a name="l00131"></a>00131 
+<a name="l00132"></a>00132   <span class="keywordflow">if</span> (showNextMoves &amp;&amp; !trace)
+<a name="l00133"></a>00133     {
+<a name="l00134"></a>00134       <a class="code" href="showOpening_8cc.html#511b7b71a43399b0e69c8e62ac4361a3">printNextMoves</a>(<a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>, tracer, showBoards ? &amp;state : NULL);
+<a name="l00135"></a>00135     }
+<a name="l00136"></a>00136 
+<a name="l00137"></a>00137   <span class="keywordflow">return</span> 0;
+<a name="l00138"></a>00138 }
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

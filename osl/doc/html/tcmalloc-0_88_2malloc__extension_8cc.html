@@ -1,0 +1,397 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>malloc_extension.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>malloc_extension.cc</h1><code>#include &quot;<a class="el" href="lib_2third__party_2tcmalloc-0_88_2config_8h-source.html">config.h</a>&quot;</code><br>
+<code>#include &lt;assert.h&gt;</code><br>
+<code>#include &lt;string.h&gt;</code><br>
+<code>#include &lt;pthread.h&gt;</code><br>
+<code>#include &lt;stdio.h&gt;</code><br>
+<code>#include &lt;stdint.h&gt;</code><br>
+<code>#include &lt;string&gt;</code><br>
+<code>#include &quot;<a class="el" href="lib_2third__party_2tcmalloc-0_88_2google_2perftools_2hash__set_8h-source.html">google/perftools/hash_set.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="tcmalloc-0_88_2google_2malloc__extension_8h-source.html">google/malloc_extension.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="tcmalloc-0_88_2maybe__threads_8h-source.html">maybe_threads.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+tcmalloc-0.8/malloc_extension.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="tcmalloc-0_88_2malloc__extension_8cc__incl.gif" border="0" usemap="#malloc_extension.cc_map" alt=""></center>
+<map name="malloc_extension.cc_map">
+<area shape="rect" href="lib_2third__party_2tcmalloc-0_88_2config_8h.html" title="config.h" alt="" coords="5,84,77,111"><area shape="rect" href="lib_2third__party_2tcmalloc-0_88_2google_2perftools_2hash__set_8h.html" title="google/perftools/hash_set.h" alt="" coords="947,84,1144,111"><area shape="rect" href="tcmalloc-0_88_2google_2malloc__extension_8h.html" title="google/malloc_extension.h" alt="" coords="731,84,923,111"><area shape="rect" href="tcmalloc-0_88_2maybe__threads_8h.html" title="maybe_threads.h" alt="" coords="523,84,656,111"></map>
+</div>
+
+<p>
+<a href="tcmalloc-0_88_2malloc__extension_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>型定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <br>
+HASH_NAMESPACE::hash_set&lt; void <br>
+**, StackTraceHash, <br>
+StackTraceEqual &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#72d7dc3198de270c61474065f728628a">StackTraceTable</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#f7b139e7c350816d2b7ad8ff21be535a">InitModule</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">uintptr_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#6f15149428294fd0238fecad6be46233">Count</a> (void **entry)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">uintptr_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#951015ea11a0ddb40f0ad855dc59383d">Size</a> (void **entry)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">uintptr_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#af45408dd6d87f92e195f0954194c071">Depth</a> (void **entry)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#055acb242d47262bc6121f017eee48ee">PC</a> (void **entry, int i)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#4a262456bc8d8df3595df8252b683dc5">PrintHeader</a> (string *result, const char *label, void **entries)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#60b7a16e6741e944962dc95ade31e5b0">PrintStackEntry</a> (string *result, void **entry)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static pthread_once_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#9a68bb60c4cf2e1f5d1c31a0fffd5cf0">module_init</a> = PTHREAD_ONCE_INIT</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocExtension.html">MallocExtension</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#7765aed3a0ca0b66613aa36bcb431b5a">default_instance</a> = NULL</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classMallocExtension.html">MallocExtension</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_88_2malloc__extension_8cc.html#c0a15e97742409d5f1712d39e18ad0ec">current_instance</a> = NULL</td></tr>
+
+</table>
+<hr><h2>型定義</h2>
+<a class="anchor" name="72d7dc3198de270c61474065f728628a"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::StackTraceTable" ref="72d7dc3198de270c61474065f728628a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef HASH_NAMESPACE::hash_set&lt;void**, StackTraceHash, StackTraceEqual&gt; <a class="el" href="tcmalloc-0_893_2malloc__extension_8cc.html#72d7dc3198de270c61474065f728628a">StackTraceTable</a><code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00198">198</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="6f15149428294fd0238fecad6be46233"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::Count" ref="6f15149428294fd0238fecad6be46233" args="(void **entry)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uintptr_t @843::Count           </td>
+          <td>(</td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>entry</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00145">145</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00270">MallocExtension::GetHeapGrowthStacks()</a>, <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00200">PrintHeader()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00220">PrintStackEntry()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="af45408dd6d87f92e195f0954194c071"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::Depth" ref="af45408dd6d87f92e195f0954194c071" args="(void **entry)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uintptr_t @843::Depth           </td>
+          <td>(</td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>entry</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00151">151</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00270">MallocExtension::GetHeapGrowthStacks()</a>, <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00200">PrintHeader()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00220">PrintStackEntry()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f7b139e7c350816d2b7ad8ff21be535a"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::InitModule" ref="f7b139e7c350816d2b7ad8ff21be535a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void InitModule           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00123">123</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00128">MallocExtension::instance()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00133">MallocExtension::Register()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="055acb242d47262bc6121f017eee48ee"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::PC" ref="055acb242d47262bc6121f017eee48ee" args="(void **entry, int i)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* @843::PC           </td>
+          <td>(</td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>entry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>i</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00154">154</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00220">PrintStackEntry()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4a262456bc8d8df3595df8252b683dc5"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::PrintHeader" ref="4a262456bc8d8df3595df8252b683dc5" args="(string *result, const char *label, void **entries)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void @843::PrintHeader           </td>
+          <td>(</td>
+          <td class="paramtype">string *&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>label</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>entries</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00200">200</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00145">Count()</a>, <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00151">Depth()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00148">Size()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00270">MallocExtension::GetHeapGrowthStacks()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="60b7a16e6741e944962dc95ade31e5b0"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::PrintStackEntry" ref="60b7a16e6741e944962dc95ade31e5b0" args="(string *result, void **entry)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void @843::PrintStackEntry           </td>
+          <td>(</td>
+          <td class="paramtype">string *&nbsp;</td>
+          <td class="paramname"> <em>result</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>entry</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00220">220</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00145">Count()</a>, <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00151">Depth()</a>, <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00154">PC()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00148">Size()</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00270">MallocExtension::GetHeapGrowthStacks()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="951015ea11a0ddb40f0ad855dc59383d"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::Size" ref="951015ea11a0ddb40f0ad855dc59383d" args="(void **entry)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uintptr_t @843::Size           </td>
+          <td>(</td>
+          <td class="paramtype">void **&nbsp;</td>
+          <td class="paramname"> <em>entry</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00148">148</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00200">PrintHeader()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00220">PrintStackEntry()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="dc4fc3bf01ff15b2c265a25be13e8b1c"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::bucket_size" ref="dc4fc3bf01ff15b2c265a25be13e8b1c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="tcmalloc-0_893_2malloc__extension_8cc.html#dc4fc3bf01ff15b2c265a25be13e8b1c">bucket_size</a> = 4<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00182">182</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c0a15e97742409d5f1712d39e18ad0ec"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::current_instance" ref="c0a15e97742409d5f1712d39e18ad0ec" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocExtension.html">MallocExtension</a>* <a class="el" href="tcmalloc-0_893_2malloc__extension_8cc.html#c0a15e97742409d5f1712d39e18ad0ec">current_instance</a> = NULL<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00121">121</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7765aed3a0ca0b66613aa36bcb431b5a"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::default_instance" ref="7765aed3a0ca0b66613aa36bcb431b5a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classMallocExtension.html">MallocExtension</a>* <a class="el" href="tcmalloc-0_893_2malloc__extension_8cc.html#7765aed3a0ca0b66613aa36bcb431b5a">default_instance</a> = NULL<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00120">120</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="83e1373a12f3fcd875cf47965c769e79"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::min_buckets" ref="83e1373a12f3fcd875cf47965c769e79" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="tcmalloc-0_893_2malloc__extension_8cc.html#83e1373a12f3fcd875cf47965c769e79">min_buckets</a> = 8<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00183">183</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9a68bb60c4cf2e1f5d1c31a0fffd5cf0"></a><!-- doxytag: member="tcmalloc-0.8/malloc_extension.cc::module_init" ref="9a68bb60c4cf2e1f5d1c31a0fffd5cf0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_once_t <a class="el" href="tcmalloc-0_893_2malloc__extension_8cc.html#9a68bb60c4cf2e1f5d1c31a0fffd5cf0">module_init</a> = PTHREAD_ONCE_INIT<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html">tcmalloc-0.8/malloc_extension.cc</a> の <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00128">MallocExtension::instance()</a>, と <a class="el" href="tcmalloc-0_88_2malloc__extension_8cc-source.html#l00133">MallocExtension::Register()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

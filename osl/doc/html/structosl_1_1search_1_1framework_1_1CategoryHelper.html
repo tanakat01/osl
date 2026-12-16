@@ -1,0 +1,248 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::search::framework::CategoryHelper&lt; P, Policy &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="namespaceosl_1_1search_1_1framework.html">framework</a>::<a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">CategoryHelper</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::search::framework::CategoryHelper&lt; P, Policy &gt;</h1><!-- doxytag: class="osl::search::framework::CategoryHelper" --><a class="el" href="namespaceosl_1_1category.html" title="実現確率に基づく指手生成">category</a> 毎に手を生成し examineMoves を呼ぶためのhelper  
+<a href="#_details">[詳細]</a>
+<p>
+<div class="dynheader">
+osl::search::framework::CategoryHelper&lt; P, Policy &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1search_1_1framework_1_1CategoryHelper__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1framework_1_1CategoryHelper_3_01P_00_01Policy_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1framework_1_1CategoryHelper_3_01P_00_01Policy_01_4__coll__map">
+<area shape="rect" href="classosl_1_1search_1_1SearchMoveSet.html" title="osl::search::SearchMoveSet" alt="" coords="976,333,1176,360"><area shape="rect" href="structosl_1_1search_1_1SimpleHashRecordBase.html" title="SimpleHashRecord のデータのうちlock, public なデータ以外" alt="" coords="1368,261,1619,288"><area shape="rect" href="classosl_1_1container_1_1LinearMoveMap.html" title="Move と T のmap をvectorに詰めたもの．" alt="" coords="369,333,769,360"><area shape="rect" href="structosl_1_1search_1_1SearchMove.html" title="osl::search::SearchMove" alt="" coords="2028,237,2204,264"><area shape="rect" href="classosl_1_1MoveLogProb.html" title="osl::MoveLogProb" alt="" coords="795,5,928,32"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="104,49,184,76"><area shape="rect" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外" alt="" coords="952,111,1200,137"><area shape="rect" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手" alt="" coords="463,111,676,137"><area shape="rect" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ" alt="" coords="1717,207,1936,233"><area shape="rect" href="structosl_1_1category_1_1CategoryFlags.html" title="osl::category::CategoryFlags" alt="" coords="976,263,1176,289"><area shape="rect" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ" alt="" coords="1385,173,1601,200"><area shape="rect" href="structosl_1_1container_1_1Position8.html" title="osl::container::Position8" alt="" coords="483,161,656,188"><area shape="rect" href="structosl_1_1search_1_1QuiescenceFlags.html" title="osl::search::QuiescenceFlags" alt="" coords="467,212,672,239"><area shape="rect" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す." alt="" coords="477,263,661,289"><area shape="rect" href="structosl_1_1checkmate_1_1AttackOracleAges.html" title="osl::checkmate::AttackOracleAges" alt="" coords="956,161,1196,188"><area shape="rect" href="classosl_1_1search_1_1DualThreatmateState.html" title="osl::search::DualThreatmateState" alt="" coords="957,212,1195,239"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1search_1_1framework_1_1CategoryHelper-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#2e597aeb09b86aee5f8bb08c8cd6317e">CategoryHelper</a> (const Policy &amp;h, <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *b, int *m, <a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> *t=0)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;bool isKingEscape&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#7b304009994b05005204dac9fa0d839d">operator()</a> (const char *category_name, <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const Policy &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#3e4cf88997ab5bb47e4284c0c2a213f3">policy</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#52838be527d81c1d6f94ed63b1e94fcf">best_move</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#a49914776a922db076294cddeeec581d">max_val</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#8c2462565702efbac4a7ca824a126bf7">tried</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P, class Policy&gt;<br>
+ struct osl::search::framework::CategoryHelper&lt; P, Policy &gt;</h3>
+
+<a class="el" href="namespaceosl_1_1category.html" title="実現確率に基づく指手生成">category</a> 毎に手を生成し examineMoves を呼ぶためのhelper 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>Policy</em>&nbsp;</td><td>examineMoves の中で実行するコード </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00098">98</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="2e597aeb09b86aee5f8bb08c8cd6317e"></a><!-- doxytag: member="osl::search::framework::CategoryHelper::CategoryHelper" ref="2e597aeb09b86aee5f8bb08c8cd6317e" args="(const Policy &amp;h, SearchMove *b, int *m, SearchMoveSet *t=0)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Policy&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">osl::search::framework::CategoryHelper</a>&lt; P, Policy &gt;::<a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">CategoryHelper</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const Policy &amp;&nbsp;</td>
+          <td class="paramname"> <em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *&nbsp;</td>
+          <td class="paramname"> <em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> *&nbsp;</td>
+          <td class="paramname"> <em>t</em> = <code>0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00104">104</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="7b304009994b05005204dac9fa0d839d"></a><!-- doxytag: member="osl::search::framework::CategoryHelper::operator()" ref="7b304009994b05005204dac9fa0d839d" args="(const char *category_name, MoveLogProbVector &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Policy&gt; </div>
+<div class="memtemplate">
+template&lt;bool isKingEscape&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">osl::search::framework::CategoryHelper</a>&lt; P, Policy &gt;::operator()           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>category_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00110">110</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="3e4cf88997ab5bb47e4284c0c2a213f3"></a><!-- doxytag: member="osl::search::framework::CategoryHelper::policy" ref="3e4cf88997ab5bb47e4284c0c2a213f3" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Policy&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const Policy&amp; <a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">osl::search::framework::CategoryHelper</a>&lt; P, Policy &gt;::<a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#3e4cf88997ab5bb47e4284c0c2a213f3">policy</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00100">100</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="52838be527d81c1d6f94ed63b1e94fcf"></a><!-- doxytag: member="osl::search::framework::CategoryHelper::best_move" ref="52838be527d81c1d6f94ed63b1e94fcf" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Policy&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a>* <a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">osl::search::framework::CategoryHelper</a>&lt; P, Policy &gt;::<a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#52838be527d81c1d6f94ed63b1e94fcf">best_move</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00101">101</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a49914776a922db076294cddeeec581d"></a><!-- doxytag: member="osl::search::framework::CategoryHelper::max_val" ref="a49914776a922db076294cddeeec581d" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Policy&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int* <a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">osl::search::framework::CategoryHelper</a>&lt; P, Policy &gt;::<a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#a49914776a922db076294cddeeec581d">max_val</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00102">102</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8c2462565702efbac4a7ca824a126bf7"></a><!-- doxytag: member="osl::search::framework::CategoryHelper::tried" ref="8c2462565702efbac4a7ca824a126bf7" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Policy&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a>* <a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html">osl::search::framework::CategoryHelper</a>&lt; P, Policy &gt;::<a class="el" href="structosl_1_1search_1_1framework_1_1CategoryHelper.html#8c2462565702efbac4a7ca824a126bf7">tried</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a> の <a class="el" href="searchFramework_8tcc-source.html#l00103">103</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searchFramework_8tcc-source.html">searchFramework.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:19 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

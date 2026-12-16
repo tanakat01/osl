@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>boardTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>boardTable.cc</h1><a href="boardTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* directionTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="boardTable_8h.html">osl/boardTable.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="directionTraits_8h.html">osl/directionTraits.h</a>"</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a>00006 <span class="keyword">template</span> &lt;osl::Direction Dir&gt;
+<a name="l00007"></a><a class="code" href="classosl_1_1BoardTable.html#a9f3e38f17f5b4662c225dcd520f40cd6">00007</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1BoardTable.html#a9f3e38f17f5b4662c225dcd520f40cd6">osl::BoardTable::setDirections</a>(){
+<a name="l00008"></a>00008   <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::blackDx</a>,
+<a name="l00009"></a>00009                        <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::blackDy</a>);
+<a name="l00010"></a>00010   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=1;i&lt;=8;i++){
+<a name="l00011"></a>00011     <span class="keywordtype">int</span> dx=i*<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::blackDx</a>;
+<a name="l00012"></a>00012     <span class="keywordtype">int</span> dy=i*<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::blackDy</a>;
+<a name="l00013"></a>00013     <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx,dy);
+<a name="l00014"></a>00014     <a class="code" href="classosl_1_1BoardTable.html#a91c7dbfb711aaa0151ae4dcd21b034d4">directions</a>[offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=Dir;
+<a name="l00015"></a>00015     <a class="code" href="classosl_1_1BoardTable.html#a1f4e436a977aec751c5c941ff64ca109">short_offsets</a>[offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=offset;
+<a name="l00016"></a>00016     <a class="code" href="classosl_1_1BoardTable.html#a704ba1ad22bdab53a18e3e6a7351829f">short_offsets_not_knight</a>[offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=offset;
+<a name="l00017"></a>00017   }
+<a name="l00018"></a>00018 }
+<a name="l00019"></a>00019 <span class="keyword">template</span> &lt;osl::Direction Dir&gt;
+<a name="l00020"></a><a class="code" href="classosl_1_1BoardTable.html#ae541d4afdb1f425ee780d18b48b66e51">00020</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1BoardTable.html#ae541d4afdb1f425ee780d18b48b66e51">osl::BoardTable::setKnightDirections</a>(){
+<a name="l00021"></a>00021   <span class="keywordtype">int</span> dx=<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::blackDx</a>;
+<a name="l00022"></a>00022   <span class="keywordtype">int</span> dy=<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::blackDy</a>;
+<a name="l00023"></a>00023   <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx,dy);
+<a name="l00024"></a>00024   <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a>(dx,dy);
+<a name="l00025"></a>00025   <a class="code" href="classosl_1_1BoardTable.html#a1f4e436a977aec751c5c941ff64ca109">short_offsets</a>[offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=offset;
+<a name="l00026"></a>00026   <a class="code" href="classosl_1_1BoardTable.html#a1f4e436a977aec751c5c941ff64ca109">short_offsets</a>[(-offset32).index()]= -offset;
+<a name="l00027"></a>00027 }
+<a name="l00028"></a>00028 
+<a name="l00029"></a><a class="code" href="classosl_1_1BoardTable.html#ac4eb93cd7c8c683e480153d01eb26c7e">00029</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1BoardTable.html#ac4eb93cd7c8c683e480153d01eb26c7e">osl::BoardTable::init</a>(){
+<a name="l00030"></a>00030   <a class="code" href="classosl_1_1BoardTable.html#a91c7dbfb711aaa0151ae4dcd21b034d4">directions</a>.fill();
+<a name="l00031"></a>00031   <a class="code" href="classosl_1_1BoardTable.html#a704ba1ad22bdab53a18e3e6a7351829f">short_offsets_not_knight</a>.fill();
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033   setDirections&lt;LONG_UL&gt;();
+<a name="l00034"></a>00034   setDirections&lt;LONG_U&gt;();
+<a name="l00035"></a>00035   setDirections&lt;LONG_UR&gt;();
+<a name="l00036"></a>00036   setDirections&lt;LONG_L&gt;();
+<a name="l00037"></a>00037   setDirections&lt;LONG_R&gt;();
+<a name="l00038"></a>00038   setDirections&lt;LONG_DL&gt;();
+<a name="l00039"></a>00039   setDirections&lt;LONG_D&gt;();
+<a name="l00040"></a>00040   setDirections&lt;LONG_DR&gt;();
+<a name="l00041"></a>00041   setKnightDirections&lt;UUL&gt;();
+<a name="l00042"></a>00042   setKnightDirections&lt;UUR&gt;();
+<a name="l00043"></a>00043 }
+<a name="l00044"></a>00044 
+<a name="l00045"></a><a class="code" href="classosl_1_1BoardTable.html#a9bbd99ec339916fe5381b043827e3da1">00045</a> <a class="code" href="classosl_1_1BoardTable.html#a9bbd99ec339916fe5381b043827e3da1">osl::BoardTable::BoardTable</a>(){
+<a name="l00046"></a>00046   <a class="code" href="classosl_1_1BoardTable.html#ac4eb93cd7c8c683e480153d01eb26c7e">init</a>();
+<a name="l00047"></a>00047   assert(! <a class="code" href="classosl_1_1BoardTable.html#aab6db5ff1dc405f6b42bbe6bb77419ee">getOffset</a>(<a class="code" href="namespaceosl.html">BLACK</a>, <a class="code" href="namespaceosl.html">UL</a>).zero());
+<a name="l00048"></a>00048 }
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00051"></a>00051 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00052"></a>00052 <span class="comment">// ;;; mode:c++</span>
+<a name="l00053"></a>00053 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00054"></a>00054 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

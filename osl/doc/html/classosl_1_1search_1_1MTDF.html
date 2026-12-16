@@ -1,0 +1,1282 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1MTDF.html">MTDF</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;</h1><!-- doxytag: class="osl::search::MTDF" --><!-- doxytag: inherits="osl::search::SearchBase,osl::search::HasTimer" --><a class="el" href="classosl_1_1search_1_1MTDF.html" title="MTDF">MTDF</a>  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="mtdf_8h-source.html">mtdf.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1MTDF__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1MTDF_3_01Eval_00_01MoveGenerator_00_01Table_00_01Recorder_00_01Probabilities_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1MTDF_3_01Eval_00_01MoveGenerator_00_01Table_00_01Recorder_00_01Probabilities_01_4__inherit__map">
+<area shape="rect" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド." alt="" coords="212,5,631,32"><area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="7,5,161,32"><area shape="rect" href="classosl_1_1search_1_1HasTimer.html" title="osl::search::HasTimer" alt="" coords="341,56,501,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1MTDF__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1MTDF_3_01Eval_00_01MoveGenerator_00_01Table_00_01Recorder_00_01Probabilities_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1MTDF_3_01Eval_00_01MoveGenerator_00_01Table_00_01Recorder_00_01Probabilities_01_4__coll__map">
+<area shape="rect" href="structosl_1_1search_1_1SearchBase.html" title="MTDF と SearchFramework に共通の 小物のメソッド." alt="" coords="399,64,817,91"><area shape="rect" href="classosl_1_1search_1_1FixedEval.html" title="osl::search::FixedEval" alt="" coords="7,56,161,83"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="268,136,948,163"><area shape="rect" href="classosl_1_1search_1_1HasTimer.html" title="osl::search::HasTimer" alt="" coords="1275,205,1435,232"><area shape="rect" href="classosl_1_1misc_1_1RealTime.html" title="osl::misc::RealTime" alt="" coords="537,256,679,283"><area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="1091,145,1619,172"><area shape="rect" href="classosl_1_1container_1_1MoveVector.html" title="osl::container::MoveVector" alt="" coords="1260,339,1449,365"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1MTDF-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1search_1_1MTDF.html">MTDF</a>&lt; Eval, <br>
+<a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, <br>
+Probabilities &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#0782cb1b739475127419d853624edce7">mtdf_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>&lt; Eval, <br>
+<a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, <br>
+Probabilities &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#edcd81ade390f3321295f58726ea7c11">tester_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1search_1_1SearchBase.html#8738a8eaa910a6c089796757c3bfbb00">base_t::eval_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#0a7c51d4f80be5d446d40316a4698406">eval_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#78e8a54c20a46ff73068b9d17a76ff10">RealTime</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#03a9a03e017c79159e9609ce94860b99">checkmate_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#42c45e8aaeefc12cef670dd1c093e212">MTDF</a> (const HashEffectState &amp;s, <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>&lt;&gt; &amp;c, Table &amp;t, Recorder &amp;r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#ba0a58ba84253a609887fc14b5b15776">~MTDF</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#d8b074c0f9eb5ca1ae56a4daa2f678aa">setInitialGuess</a> (int guess)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">threshold の初期値を設定  <a href="#d8b074c0f9eb5ca1ae56a4daa2f678aa"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#858abad451d17fcde17e38c59ed9102e">setInitialGuess</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">threshold の初期値を推定  <a href="#858abad451d17fcde17e38c59ed9102e"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#5aaa72d70d60d7a742015b710048dff8">isReasonableMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move, int pawn_sacrifice=1)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#0e57c8589ec480b0157698243c52523a">setHistory</a> (const <a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> &amp;<a class="el" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">last_move を活用したい時はあらかじめ history にいれておく  <a href="#0e57c8589ec480b0157698243c52523a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#410cbca706b29b485819d20713cdee34">setRootIgnoreMoves</a> (const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> *rim)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#651d0780a160a79d6b4f684078276831">computeBestMove</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, const <a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a> &amp;<a class="el" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a>=<a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a>(60))</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">通常呼ばれるメソッド  <a href="#651d0780a160a79d6b4f684078276831"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#88149c1399a13a458452b88a98c6b17d">computeBestMoveIteratively</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, const int step=100, const int initialLimit=400, int nodeLimit=1600000, const <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> &amp;<a class="el" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a>=<a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>(60))</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">computeBestMove の iterative deepening version  <a href="#88149c1399a13a458452b88a98c6b17d"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const AlarmSwitch&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#1044091f8a111d3134ef0dc247843fc0">alarmSwitch</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#8462bd7c858316bfc88ff46a0ea0be90">bigramKillerMove</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#d5519ca01d919b50d85e64bdd16fce59">setBigramKillerMove</a> (const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a> &amp;killers)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#505365b167fc20b39778f976763dc230">examineMoves</a> (const char *category_name, int &amp;current_value, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, const <a class="el" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;lower_moves, <a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;higher_moves)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">トップレベル で moves の手を全部調べて lower_moves や higher_moves をメンテナンスする また threshold を適切に変更する  <a href="#505365b167fc20b39778f976763dc230"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#367f5f322f10d84fd95a2e7c9d85e24e">gatherMoves</a> (const <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> &amp;out)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">生成された moves を out に集める  <a href="#367f5f322f10d84fd95a2e7c9d85e24e"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#2ae0e47b08c06d07f1d67d9249f6e160">checkmateSearcher</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1HistoryTable.html">HistoryTable</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#7ab3e37056ff7d5ac9a8779196048511">historyTable</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1search_1_1SearchBase.html">SearchBase</a>&lt; Eval, <br>
+Table, Recorder, Probabilities &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#f5000d44556f31f9a01d26244e1e10f4">base_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#515731c8d05143503d9921705f950087">BOOST_CLASS_REQUIRE</a> (Eval, osl::eval, Concept)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#542478eb59b57c4c6c07d09a8b17688d">computeBestMoveOfPlayer</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">メインの探索  <a href="#542478eb59b57c4c6c07d09a8b17688d"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#d7e2ebd153b2b5516b3bfb72b3661151">retryByLowerF</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *record, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;lower_moves, <a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;higher_moves)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">一度すべての手を眺めた後  <a href="#d7e2ebd153b2b5516b3bfb72b3661151"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#e7d18781aab7e961da47e18740375cf8">selectBestMoveByHigherF</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *record, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;lower_moves, <a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;higher_moves)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">F を越える複数の手の中で最善手を選ぶ  <a href="#e7d18781aab7e961da47e18740375cf8"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#05f2f748e68bf1c693cffbe1e8d1d476">triageMovesSpeculatively</a> (<a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;higher_moves, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, int jump)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">新たな閾値を与えて higher_moves を絞る.  <a href="#05f2f748e68bf1c693cffbe1e8d1d476"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#deab16a4aabb7b3dc0a6d386aa3da606">testMove</a> (const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;move, int &amp;val, int &amp;max_value, int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">move を探索し，max_value を(可能なら)更新する  <a href="#deab16a4aabb7b3dc0a6d386aa3da606"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#4a00276eb6179e068edad9e352878cb3">threshold</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#a4e10e2b1189490942b88966446e7098">lower_bound</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#cc4c1faadfcf29440c48fd5d8fec7ad2">upper_bound</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#4b4d108f346a3233319269c72f813c49">checkmate_searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">tester_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#acb59a5a88a1ed81ca0579160cedbeec">memory_tester</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1MTDF.html#c8b5aff9c18c65b7981e219b42dbbe51">root_ignore_moves</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt;<br>
+ class osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;</h3>
+
+<a class="el" href="classosl_1_1search_1_1MTDF.html" title="MTDF">MTDF</a> 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a></em>&nbsp;</td><td>CategoryList 例えば全幅探索なら FWMoveGenerator 。 複数の generator を CategoryList&lt;A,CategoryList&lt;B,C&gt; &gt; などとリストを構成可能 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>Eval</em>&nbsp;</td><td>PieceEval or PiecePairEval </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>Probabilities</em>&nbsp;</td><td>fullwidth の場合は FullWidthProbability を使う </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>Recorder</em>&nbsp;</td><td>例えば NullMtdfRecorder</td></tr>
+  </table>
+</dl>
+null window 探索は AlphaBeta に任せ， ここにはroot ノード付近のメソッドだけ書く 
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00040">40</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="f5000d44556f31f9a01d26244e1e10f4"></a><!-- doxytag: member="osl::search::MTDF::base_t" ref="f5000d44556f31f9a01d26244e1e10f4" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1search_1_1SearchBase.html">SearchBase</a>&lt;Eval,Table,Recorder,Probabilities&gt; <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="structosl_1_1search_1_1SearchBase.html">base_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00045">45</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0782cb1b739475127419d853624edce7"></a><!-- doxytag: member="osl::search::MTDF::mtdf_t" ref="0782cb1b739475127419d853624edce7" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1search_1_1MTDF.html">MTDF</a>&lt;Eval,<a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>,Table,Recorder,Probabilities&gt; <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html">mtdf_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00047">47</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="edcd81ade390f3321295f58726ea7c11"></a><!-- doxytag: member="osl::search::MTDF::tester_t" ref="edcd81ade390f3321295f58726ea7c11" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">NullWindowSearch</a>&lt;Eval,<a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>,Table,Recorder,Probabilities&gt; <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">tester_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00048">48</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0a7c51d4f80be5d446d40316a4698406"></a><!-- doxytag: member="osl::search::MTDF::eval_t" ref="0a7c51d4f80be5d446d40316a4698406" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1search_1_1SearchBase.html#8738a8eaa910a6c089796757c3bfbb00">base_t::eval_t</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#0a7c51d4f80be5d446d40316a4698406">eval_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="structosl_1_1search_1_1SearchBase.html#8738a8eaa910a6c089796757c3bfbb00">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;</a>を再定義しています。</p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00049">49</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="78e8a54c20a46ff73068b9d17a76ff10"></a><!-- doxytag: member="osl::search::MTDF::RealTime" ref="78e8a54c20a46ff73068b9d17a76ff10" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="03a9a03e017c79159e9609ce94860b99"></a><!-- doxytag: member="osl::search::MTDF::checkmate_t" ref="03a9a03e017c79159e9609ce94860b99" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00051">51</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="42c45e8aaeefc12cef670dd1c093e212"></a><!-- doxytag: member="osl::search::MTDF::MTDF" ref="42c45e8aaeefc12cef670dd1c093e212" args="(const HashEffectState &amp;s, DualCheckmateSearcher&lt;&gt; &amp;c, Table &amp;t, Recorder &amp;r)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html">MTDF</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const HashEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>&lt;&gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Table &amp;&nbsp;</td>
+          <td class="paramname"> <em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Recorder &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="ba0a58ba84253a609887fc14b5b15776"></a><!-- doxytag: member="osl::search::MTDF::~MTDF" ref="ba0a58ba84253a609887fc14b5b15776" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::~<a class="el" href="classosl_1_1search_1_1MTDF.html">MTDF</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00037">37</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="515731c8d05143503d9921705f950087"></a><!-- doxytag: member="osl::search::MTDF::BOOST_CLASS_REQUIRE" ref="515731c8d05143503d9921705f950087" args="(Eval, osl::eval, Concept)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::BOOST_CLASS_REQUIRE           </td>
+          <td>(</td>
+          <td class="paramtype">Eval&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">osl::eval&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Concept&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="d8b074c0f9eb5ca1ae56a4daa2f678aa"></a><!-- doxytag: member="osl::search::MTDF::setInitialGuess" ref="d8b074c0f9eb5ca1ae56a4daa2f678aa" args="(int guess)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::setInitialGuess           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>guess</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+threshold の初期値を設定 
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00043">43</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, と <a class="el" href="mtdf_8h-source.html#l00056">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::threshold</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="858abad451d17fcde17e38c59ed9102e"></a><!-- doxytag: member="osl::search::MTDF::setInitialGuess" ref="858abad451d17fcde17e38c59ed9102e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::setInitialGuess           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+threshold の初期値を推定 
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00052">52</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, と <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5aaa72d70d60d7a742015b710048dff8"></a><!-- doxytag: member="osl::search::MTDF::isReasonableMove" ref="5aaa72d70d60d7a742015b710048dff8" args="(Move move, int pawn_sacrifice=1)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::isReasonableMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pawn_sacrifice</em> = <code>1</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00070">70</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchFramework_8tcc-source.html#l00948">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::isReasonableMove()</a>, と <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0e57c8589ec480b0157698243c52523a"></a><!-- doxytag: member="osl::search::MTDF::setHistory" ref="0e57c8589ec480b0157698243c52523a" args="(const MoveStack &amp;history)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::setHistory           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>history</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+last_move を活用したい時はあらかじめ history にいれておく 
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00081">81</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, と <a class="el" href="searchState_8cc-source.html#l00086">osl::search::SearchStateCore::setHistory()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="410cbca706b29b485819d20713cdee34"></a><!-- doxytag: member="osl::search::MTDF::setRootIgnoreMoves" ref="410cbca706b29b485819d20713cdee34" args="(const MoveVector *rim)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::setRootIgnoreMoves           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> *&nbsp;</td>
+          <td class="paramname"> <em>rim</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8h-source.html#l00061">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::root_ignore_moves</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="651d0780a160a79d6b4f684078276831"></a><!-- doxytag: member="osl::search::MTDF::computeBestMove" ref="651d0780a160a79d6b4f684078276831" args="(int limit, const RealTime &amp;timer=RealTime(60))" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::computeBestMove           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>timer</em> = <code><a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a>(60)</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+通常呼ばれるメソッド 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>limit</em>&nbsp;</td><td>1400で最大14手先まで読む </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8tcc-source.html#l00078">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::alarmSwitch()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="realTime_8h-source.html#l00058">osl::misc::RealTime::getTimeLeftInSeconds()</a>, <a class="el" href="realTime_8h-source.html#l00042">osl::misc::RealTime::isInvalid()</a>, <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, <a class="el" href="parallelSearch_8cc-source.html#l00016">osl::search::parallelSearch</a>, <a class="el" href="searchState_8cc-source.html#l00057">osl::search::SearchStateCore::resetTimeOut()</a>, <a class="el" href="parallelSearch_8h-source.html#l00373">osl::search::ParallelSearch::setMasterAlarm()</a>, <a class="el" href="searchState_8cc-source.html#l00042">osl::search::SearchStateCore::setTimeOut()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="mtdf_8h-source.html#l00060">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::timer</a>, と <a class="el" href="parallelSearch_8cc-source.html#l00400">osl::search::ParallelSearch::waitAll()</a>.</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00145">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="88149c1399a13a458452b88a98c6b17d"></a><!-- doxytag: member="osl::search::MTDF::computeBestMoveIteratively" ref="88149c1399a13a458452b88a98c6b17d" args="(int limit, const int step=100, const int initialLimit=400, int nodeLimit=1600000, const misc::RealTime &amp;timer=misc::RealTime(60))" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::computeBestMoveIteratively           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>step</em> = <code>100</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>initialLimit</em> = <code>400</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>nodeLimit</em> = <code>1600000</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>timer</em> = <code><a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>(60)</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+computeBestMove の iterative deepening version 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>limit</em>&nbsp;</td><td>controls <a class="el" href="namespaceosl_1_1search.html" title="探索関係">search</a> depth </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>nodeLimit</em>&nbsp;</td><td>maximum number of nodes </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>step</em>&nbsp;</td><td>iteration step. </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00145">145</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8tcc-source.html#l00103">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMove()</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00038">osl::search::SimpleHashRecord::dumpNodeCount()</a>, <a class="el" href="realTime_8h-source.html#l00072">osl::misc::RealTime::getConsumedInDouble()</a>, <a class="el" href="realTime_8h-source.html#l00062">osl::misc::RealTime::getTimeLeftInDouble()</a>, <a class="el" href="hasTimer_8h-source.html#l00029">osl::search::HasTimer::hasSchedule()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, <a class="el" href="hasTimer_8h-source.html#l00041">osl::search::HasTimer::nextIterationCoefficient()</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="hasTimer_8h-source.html#l00025">osl::search::HasTimer::setStopSchedule()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00084">osl::search::SimpleHashRecord::setSumNodeCountOfChildren()</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, <a class="el" href="hasTimer_8h-source.html#l00033">osl::search::HasTimer::stopSchedule()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="searchState_8h-source.html#l00089">osl::search::SearchStateCore::testTimeOut()</a>, と <a class="el" href="mtdf_8h-source.html#l00060">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::timer</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1044091f8a111d3134ef0dc247843fc0"></a><!-- doxytag: member="osl::search::MTDF::alarmSwitch" ref="1044091f8a111d3134ef0dc247843fc0" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1misc_1_1AlarmSwitch.html">osl::misc::AlarmSwitch</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::alarmSwitch           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00078">78</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8h-source.html#l00082">osl::search::SearchStateCore::alarmSwitch()</a>, と <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>.</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00103">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8462bd7c858316bfc88ff46a0ea0be90"></a><!-- doxytag: member="osl::search::MTDF::bigramKillerMove" ref="8462bd7c858316bfc88ff46a0ea0be90" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">osl::search::BigramKillerMove</a> &amp; <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::bigramKillerMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8h-source.html#l00153">osl::search::SearchStateCore::bigramKillerMove()</a>, と <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d5519ca01d919b50d85e64bdd16fce59"></a><!-- doxytag: member="osl::search::MTDF::setBigramKillerMove" ref="d5519ca01d919b50d85e64bdd16fce59" args="(const BigramKillerMove &amp;killers)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::setBigramKillerMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>killers</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00092">92</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, と <a class="el" href="searchState_8cc-source.html#l00094">osl::search::SearchStateCore::setBigramKillerMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="542478eb59b57c4c6c07d09a8b17688d"></a><!-- doxytag: member="osl::search::MTDF::computeBestMoveOfPlayer" ref="542478eb59b57c4c6c07d09a8b17688d" args="(int limit)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+メインの探索 
+<p>
+メインの探索.<p>
+最初に low/high fail を判定し専用関数に後を任せる 
+<p>
+threshold を越えた手と越えなかった手を入れる場所<p>
+現在の最善手の評価値 threshold によって upperbound だったり lower bound だったりするので threshold を変更する時は注意 
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00279">279</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="searchMoveSet_8h-source.html#l00051">osl::search::SearchMoveSet::assignIfBetter()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::attack_oracle</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00410">osl::search::QuiescenceRecord::bestMove()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00227">osl::search::SimpleHashRecord::bestMove()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="shouldPromoteCut_8h-source.html#l00042">osl::search::ShouldPromoteCut::canIgnoreAndNotDrop()</a>, <a class="el" href="mtdf_8h-source.html#l00058">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::checkmate_searcher</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00233">osl::search::QuiescenceRecord::checkmateNodesLeft()</a>, <a class="el" href="searchState_8h-source.html#l00257">osl::search::SearchStateCore::currentHash()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="searchMoveSet_8h-source.html#l00032">osl::search::SearchMoveSet::find()</a>, <a class="el" href="searchMoveSet_8h-source.html#l00111">osl::search::SearchMoveSet::range::first</a>, <a class="el" href="searchMoveSet_8h-source.html#l00082">osl::search::SearchMoveSet::front()</a>, <a class="el" href="realTime_8h-source.html#l00072">osl::misc::RealTime::getConsumedInDouble()</a>, <a class="el" href="searchFramework_8h-source.html#l00098">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::getEval()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="searchState_8h-source.html#l00249">osl::search::SearchStateCore::history()</a>, <a class="el" href="searchState_8h-source.html#l00157">osl::search::SearchStateCore::historyTable()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00021">osl::search::SearchMoveSorter&lt; P &gt;::insert()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00035">osl::search::DualThreatmateState::isThreatmate()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="searchMoveSet_8h-source.html#l00111">osl::search::SearchMoveSet::range::last</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00037">osl::checkmate::limitToCheckCount()</a>, <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::lower_bound</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, <a class="el" href="fixedEval_8h-source.html#l00053">osl::search::FixedEval::minusInfty()</a>, <a class="el" href="searchMove_8h-source.html#l00029">osl::search::SearchMove::moveLogProb()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00233">osl::search::SimpleHashRecord::moves()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="searchState_8h-source.html#l00251">osl::search::SearchStateCore::path()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="searchMoveVector_8h-source.html#l00020">osl::search::SearchMoveVector::push_back()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00056">osl::search::SimpleHashRecord::qrecord</a>, <a class="el" href="searchMove_8h-source.html#l00015">osl::search::SearchMove::record</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchBase_8h-source.html#l00143">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordLoseByCheckmate()</a>, <a class="el" href="searchBase_8h-source.html#l00136">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordWinByCheckmate()</a>, <a class="el" href="mtdf_8h-source.html#l00061">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::root_ignore_moves</a>, <a class="el" href="searchState_8h-source.html#l00117">osl::search::SearchStateCore::rootRecord()</a>, <a class="el" href="moveLogProb_8h-source.html#l00034">osl::MoveLogProb::setLogProbAtMost()</a>, <a class="el" href="searchState_8h-source.html#l00122">osl::search::SearchStateCore::setRootRecord()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00031">osl::search::DualThreatmateState::setThreatmate()</a>, <a class="el" href="searchMoveVector_8cc-source.html#l00138">osl::search::SearchMoveVector::sortByValue()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00160">osl::search::QuiescenceRecord::threatmate_oracle</a>, <a class="el" href="mtdf_8h-source.html#l00056">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::threshold</a>, <a class="el" href="mtdf_8h-source.html#l00060">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::timer</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>, <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::upper_bound</a>, <a class="el" href="searchBase_8h-source.html#l00055">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::validTableMove()</a>, <a class="el" href="fixedEval_8h-source.html#l00067">osl::search::FixedEval::windowMax()</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d7e2ebd153b2b5516b3bfb72b3661151"></a><!-- doxytag: member="osl::search::MTDF::retryByLowerF" ref="d7e2ebd153b2b5516b3bfb72b3661151" args="(SimpleHashRecord *record, int limit, SearchMoveSorter&lt; P &gt; &amp;lower_moves, SearchMoveSorter&lt; P &gt; &amp;higher_moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::retryByLowerF           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>lower_moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>higher_moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+一度すべての手を眺めた後 
+<p>
+トップレベル ループ (一度 low fail した後)<p>
+threshold を下げながら探索し，threshold を越える候補手ができたら selectBestMoveByHigherF へ 
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00828">828</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00053">osl::search::SearchMoveSorter&lt; P &gt;::clear()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00112">osl::search::SearchMoveSorter&lt; P &gt;::isValidAll()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="fixedEval_8h-source.html#l00053">osl::search::FixedEval::minusInfty()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchBase_8h-source.html#l00074">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordLowerBound()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::upper_bound</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e7d18781aab7e961da47e18740375cf8"></a><!-- doxytag: member="osl::search::MTDF::selectBestMoveByHigherF" ref="e7d18781aab7e961da47e18740375cf8" args="(SimpleHashRecord *record, int limit, SearchMoveSorter&lt; P &gt; &amp;lower_moves, SearchMoveSorter&lt; P &gt; &amp;higher_moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>lower_moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>higher_moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+F を越える複数の手の中で最善手を選ぶ 
+<p>
+下限値の高い順に候補手を並べ，上から2番目以降を順に探索し、 1番良い手の下限値+delta を越えないことを確認する。 越えなければ1番目の手が最善手、越えるものがなければ並べ直してやり直し。<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>lower_moves</em>&nbsp;</td><td>F が高い状態で探索したので，現在の threshold を越える可能性が一応ある手の集合 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>higher_moves</em>&nbsp;</td><td>とあるF を越えた手の集合 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00877">877</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00227">osl::search::SimpleHashRecord::bestMove()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00021">osl::search::SearchMoveSorter&lt; P &gt;::insert()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00112">osl::search::SearchMoveSorter&lt; P &gt;::isValidAll()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00223">osl::search::SimpleHashRecord::lowerBound()</a>, <a class="el" href="simpleHashRecord_8h-source.html#l00221">osl::search::SimpleHashRecord::lowerLimit()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="searchMoveVector_8h-source.html#l00020">osl::search::SearchMoveVector::push_back()</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchBase_8h-source.html#l00074">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recordLowerBound()</a>, <a class="el" href="moveLogProb_8h-source.html#l00034">osl::MoveLogProb::setLogProbAtMost()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::upper_bound</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00217">osl::search::SimpleHashRecord::upperLimit()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="05f2f748e68bf1c693cffbe1e8d1d476"></a><!-- doxytag: member="osl::search::MTDF::triageMovesSpeculatively" ref="05f2f748e68bf1c693cffbe1e8d1d476" args="(SearchMoveSorter&lt; P &gt; &amp;higher_moves, int limit, int jump)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::triageMovesSpeculatively           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>higher_moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>jump</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+新たな閾値を与えて higher_moves を絞る. 
+<p>
+ちまちま選別すると遅いので大雑把に閾値をあげていき， upperbound が定まってから真面目に選別 
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00978">978</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00021">osl::search::SearchMoveSorter&lt; P &gt;::insert()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="moveLogProb_8h-source.html#l00034">osl::MoveLogProb::setLogProbAtMost()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00083">osl::search::SearchMoveSorter&lt; P &gt;::summary()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00105">osl::search::SearchMoveSorter&lt; P &gt;::swap()</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, と <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::upper_bound</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="505365b167fc20b39778f976763dc230"></a><!-- doxytag: member="osl::search::MTDF::examineMoves" ref="505365b167fc20b39778f976763dc230" args="(const char *category_name, int &amp;current_value, int limit, const SearchMoveVector &amp;moves, SearchMoveSorter&lt; P &gt; &amp;lower_moves, SearchMoveSorter&lt; P &gt; &amp;higher_moves)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::examineMoves           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>category_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>current_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>lower_moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1search_1_1SearchMoveSorter.html">SearchMoveSorter</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>higher_moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+トップレベル で moves の手を全部調べて lower_moves や higher_moves をメンテナンスする また threshold を適切に変更する 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>current_value</em>&nbsp;</td><td>現在の最善手の値 betterThan&lt;P&gt;(threshold, current_value) が前提 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>lower_moves</em>&nbsp;</td><td>threshold を上回る手がなかったときに全ての手を良い順に保存する場所 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>higher_moves</em>&nbsp;</td><td>threshold を上回る手のみを良い順に保存する場所 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l00777">777</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00021">osl::search::SearchMoveSorter&lt; P &gt;::insert()</a>, <a class="el" href="searchMoveSorter_8cc-source.html#l00112">osl::search::SearchMoveSorter&lt; P &gt;::isValidAll()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="searchBase_8h-source.html#l00035">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::recorder</a>, <a class="el" href="searchBase_8h-source.html#l00036">osl::search::SearchBase&lt; Eval, Table, Recorder, Probabilities &gt;::table</a>, と <a class="el" href="fixedEval_8h-source.html#l00060">osl::search::FixedEval::winThreshold()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="367f5f322f10d84fd95a2e7c9d85e24e"></a><!-- doxytag: member="osl::search::MTDF::gatherMoves" ref="367f5f322f10d84fd95a2e7c9d85e24e" args="(const MoveLogProbVector &amp;moves, SearchMoveSet &amp;out)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::gatherMoves           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SearchMoveSet.html">SearchMoveSet</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+生成された moves を out に集める 
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="deab16a4aabb7b3dc0a6d386aa3da606"></a><!-- doxytag: member="osl::search::MTDF::testMove" ref="deab16a4aabb7b3dc0a6d386aa3da606" args="(const SearchMove &amp;move, int &amp;val, int &amp;max_value, int limit)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Eval, typename MoveGenerator, typename Table, typename Recorder, typename Probabilities&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::testMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>val</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>max_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+move を探索し，max_value を(可能なら)更新する 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>cut できるか </dd></dl>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>val</em>&nbsp;</td><td>その move の val </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>max_value</em>&nbsp;</td><td>max(val,max_value) に更新される </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a> の <a class="el" href="mtdf_8tcc-source.html#l01023">1023</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="parallelSearch_8cc-source.html#l00308">osl::search::ParallelSearch::checkStop()</a>, <a class="el" href="moveLogProb_8h-source.html#l00041">osl::MoveLogProb::getLogProb()</a>, <a class="el" href="moveLogProb_8h-source.html#l00040">osl::MoveLogProb::getMove()</a>, <a class="el" href="searchState_8h-source.html#l00157">osl::search::SearchStateCore::historyTable()</a>, <a class="el" href="realTime_8h-source.html#l00042">osl::misc::RealTime::isInvalid()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="fixedEval_8h-source.html#l00091">osl::search::FixedEval::isWinValue()</a>, <a class="el" href="historyTable_8cc-source.html#l00110">osl::search::HistoryTable::logp()</a>, <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::lower_bound</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="parallelSearch_8cc-source.html#l00016">osl::search::parallelSearch</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="searchMove_8h-source.html#l00015">osl::search::SearchMove::record</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="searchState_8h-source.html#l00369">osl::search::SearchState::setKillerMove()</a>, <a class="el" href="nullWindowSearch_8h-source.html#l00053">osl::search::NullWindowSearch&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::setRootBounds()</a>, <a class="el" href="searchState_8h-source.html#l00252">osl::search::SearchStateCore::state()</a>, <a class="el" href="realTime_8h-source.html#l00047">osl::misc::RealTime::timeLeft()</a>, <a class="el" href="mtdf_8h-source.html#l00060">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::timer</a>, <a class="el" href="searchState_8h-source.html#l00085">osl::search::SearchStateCore::timerAvailable()</a>, <a class="el" href="mtdf_8h-source.html#l00057">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::upper_bound</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2ae0e47b08c06d07f1d67d9249f6e160"></a><!-- doxytag: member="osl::search::MTDF::checkmateSearcher" ref="2ae0e47b08c06d07f1d67d9249f6e160" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>* <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::checkmateSearcher           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00173">173</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mtdf_8h-source.html#l00058">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::checkmate_searcher</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7ab3e37056ff7d5ac9a8779196048511"></a><!-- doxytag: member="osl::search::MTDF::historyTable" ref="7ab3e37056ff7d5ac9a8779196048511" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1HistoryTable.html">HistoryTable</a>&amp; <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::historyTable           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00174">174</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState_8h-source.html#l00157">osl::search::SearchStateCore::historyTable()</a>, と <a class="el" href="mtdf_8h-source.html#l00059">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::memory_tester</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="4a00276eb6179e068edad9e352878cb3"></a><!-- doxytag: member="osl::search::MTDF::threshold" ref="4a00276eb6179e068edad9e352878cb3" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#4a00276eb6179e068edad9e352878cb3">threshold</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, と <a class="el" href="mtdf_8tcc-source.html#l00043">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::setInitialGuess()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a4e10e2b1189490942b88966446e7098"></a><!-- doxytag: member="osl::search::MTDF::lower_bound" ref="a4e10e2b1189490942b88966446e7098" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#a4e10e2b1189490942b88966446e7098">lower_bound</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, と <a class="el" href="mtdf_8tcc-source.html#l01023">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::testMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cc4c1faadfcf29440c48fd5d8fec7ad2"></a><!-- doxytag: member="osl::search::MTDF::upper_bound" ref="cc4c1faadfcf29440c48fd5d8fec7ad2" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#cc4c1faadfcf29440c48fd5d8fec7ad2">upper_bound</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="mtdf_8tcc-source.html#l00828">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::retryByLowerF()</a>, <a class="el" href="mtdf_8tcc-source.html#l00877">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF()</a>, <a class="el" href="mtdf_8tcc-source.html#l01023">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::testMove()</a>, と <a class="el" href="mtdf_8tcc-source.html#l00978">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::triageMovesSpeculatively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4b4d108f346a3233319269c72f813c49"></a><!-- doxytag: member="osl::search::MTDF::checkmate_searcher" ref="4b4d108f346a3233319269c72f813c49" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a>* <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#4b4d108f346a3233319269c72f813c49">checkmate_searcher</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8h-source.html#l00173">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::checkmateSearcher()</a>, と <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="acb59a5a88a1ed81ca0579160cedbeec"></a><!-- doxytag: member="osl::search::MTDF::memory_tester" ref="acb59a5a88a1ed81ca0579160cedbeec" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1NullWindowSearch.html">tester_t</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#acb59a5a88a1ed81ca0579160cedbeec">memory_tester</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00078">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::alarmSwitch()</a>, <a class="el" href="mtdf_8tcc-source.html#l00085">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::bigramKillerMove()</a>, <a class="el" href="mtdf_8tcc-source.html#l00103">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMove()</a>, <a class="el" href="mtdf_8tcc-source.html#l00145">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveIteratively()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="mtdf_8h-source.html#l00174">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::historyTable()</a>, <a class="el" href="mtdf_8tcc-source.html#l00070">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::isReasonableMove()</a>, <a class="el" href="mtdf_8tcc-source.html#l00092">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::setBigramKillerMove()</a>, <a class="el" href="mtdf_8h-source.html#l00081">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::setHistory()</a>, <a class="el" href="mtdf_8tcc-source.html#l00043">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::setInitialGuess()</a>, と <a class="el" href="mtdf_8tcc-source.html#l01023">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::testMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="23c74a53cfe9e5ddbfe98e1690b143bf"></a><!-- doxytag: member="osl::search::MTDF::timer" ref="23c74a53cfe9e5ddbfe98e1690b143bf" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1RealTime.html">RealTime</a> <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#23c74a53cfe9e5ddbfe98e1690b143bf">timer</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00103">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMove()</a>, <a class="el" href="mtdf_8tcc-source.html#l00145">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveIteratively()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, と <a class="el" href="mtdf_8tcc-source.html#l01023">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::testMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c8b5aff9c18c65b7981e219b42dbbe51"></a><!-- doxytag: member="osl::search::MTDF::root_ignore_moves" ref="c8b5aff9c18c65b7981e219b42dbbe51" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Eval, typename MoveGenerator, typename Table = SimpleHashTable, typename Recorder = CountRecorder, typename Probabilities = RealizationProbability&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>* <a class="el" href="classosl_1_1search_1_1MTDF.html">osl::search::MTDF</a>&lt; Eval, <a class="el" href="classosl_1_1search_1_1MoveGenerator.html">MoveGenerator</a>, Table, Recorder, Probabilities &gt;::<a class="el" href="classosl_1_1search_1_1MTDF.html#c8b5aff9c18c65b7981e219b42dbbe51">root_ignore_moves</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="mtdf_8h-source.html">mtdf.h</a> の <a class="el" href="mtdf_8h-source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, と <a class="el" href="mtdf_8h-source.html#l00085">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::setRootIgnoreMoves()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="mtdf_8h-source.html">mtdf.h</a><li><a class="el" href="mtdf_8tcc-source.html">mtdf.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>arrayCheckHashTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>arrayCheckHashTable.cc</h1><a href="arrayCheckHashTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="arrayCheckHashTable_8h.html">osl/checkmate/arrayCheckHashTable.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a><a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#5c97c6f2febf93c4e90690fdadbddd31">00004</a> <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#5c97c6f2febf93c4e90690fdadbddd31">osl::checkmate::ArrayCheckHashTable::ArrayCheckHashTable</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> a)
+<a name="l00005"></a>00005   : buckets(new <a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html">ElementList</a>[bucketSize]), numElements(0), attacker(a)
+<a name="l00006"></a>00006 {
+<a name="l00007"></a>00007 }
+<a name="l00008"></a><a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#ca7fb59aabdb5c51356a2df2fcfc0bb0">00008</a> <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#ca7fb59aabdb5c51356a2df2fcfc0bb0">osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable</a>()
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00011"></a>00011 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7646ad092e1d2cadcaf407e6c7bab23a">confirmNoVisitedRecords</a>();
+<a name="l00012"></a>00012 <span class="preprocessor">#endif</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span>}
+<a name="l00014"></a>00014 
+<a name="l00015"></a><a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#0a47041434d5abba57674f8fad64b78f">00015</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#0a47041434d5abba57674f8fad64b78f">osl::checkmate::ArrayCheckHashTable::clear</a>()
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017   <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">TwinTableHolder::clear</a>();
+<a name="l00018"></a>00018   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#27d6e7331fbc458da62190082ab318b7">bucketSize</a>; ++i)
+<a name="l00019"></a>00019   {
+<a name="l00020"></a>00020     <a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html">ElementList</a>&amp; e = <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7a6760206058a6b7eec0b54308764cf5">buckets</a>[i];
+<a name="l00021"></a>00021     e.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html#435bca0ec40e79a6cc4dbb4418ee8541">elem</a>.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html#674bb0c7f3f339cf21b5b3e0f3590c5c">colleagues</a>.<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7d680656dbf67646ac090084aba81a5c">clear</a>();
+<a name="l00022"></a>00022     e.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html#10b4de6bac8a52fb74ef5dc2b833da0b">list</a>.clear();
+<a name="l00023"></a>00023   }
+<a name="l00024"></a>00024   <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#8b9835759b4c24aed5a2fb90dadc0abb">numElements</a> = 0;
+<a name="l00025"></a>00025 }
+<a name="l00026"></a>00026 
+<a name="l00027"></a><a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7646ad092e1d2cadcaf407e6c7bab23a">00027</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7646ad092e1d2cadcaf407e6c7bab23a">osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords</a>()<span class="keyword"> const</span>
+<a name="l00028"></a>00028 <span class="keyword"></span>{
+<a name="l00029"></a>00029   <span class="keywordtype">int</span> visited = 0;
+<a name="l00030"></a>00030   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#27d6e7331fbc458da62190082ab318b7">bucketSize</a>; ++i)
+<a name="l00031"></a>00031   {
+<a name="l00032"></a>00032     <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html">ElementList</a>&amp; e = <a class="code" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7a6760206058a6b7eec0b54308764cf5">buckets</a>[i];
+<a name="l00033"></a>00033     visited += e.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html#435bca0ec40e79a6cc4dbb4418ee8541">elem</a>.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html#674bb0c7f3f339cf21b5b3e0f3590c5c">colleagues</a>.<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#1466e213b8e1982e62fb8e1b083b5d95">confirmNoVisitedRecords</a>();
+<a name="l00034"></a>00034     <span class="keywordflow">for</span> (list_t::const_iterator p=e.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html#10b4de6bac8a52fb74ef5dc2b833da0b">list</a>.begin(); p!=e.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html#10b4de6bac8a52fb74ef5dc2b833da0b">list</a>.end(); ++p)
+<a name="l00035"></a>00035     {
+<a name="l00036"></a>00036       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html">BoardEntry</a>&amp; b = *p;
+<a name="l00037"></a>00037       <span class="keywordtype">int</span> curVisited = b.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html#674bb0c7f3f339cf21b5b3e0f3590c5c">colleagues</a>.<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#1466e213b8e1982e62fb8e1b083b5d95">confirmNoVisitedRecords</a>();
+<a name="l00038"></a>00038       <span class="keywordflow">if</span> (curVisited)
+<a name="l00039"></a>00039         std::cerr &lt;&lt; b.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html#1f216244e36ba5ef2f1b3d70fff212fc">board_key</a>[0]
+<a name="l00040"></a>00040                   &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; b.<a class="code" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html#1f216244e36ba5ef2f1b3d70fff212fc">board_key</a>[1]
+<a name="l00041"></a>00041                   &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00042"></a>00042       visited += curVisited;
+<a name="l00043"></a>00043     }
+<a name="l00044"></a>00044   }
+<a name="l00045"></a>00045   <span class="keywordflow">if</span> (visited)
+<a name="l00046"></a>00046   {
+<a name="l00047"></a>00047     std::cerr &lt;&lt; <span class="stringliteral">"ArrayCheckHashTable::confirmNoVisitedRecords "</span> 
+<a name="l00048"></a>00048               &lt;&lt; visited &lt;&lt; <span class="stringliteral">" visited nodes found\n"</span>;
+<a name="l00049"></a>00049   }
+<a name="l00050"></a>00050 }
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00053"></a>00053 <span class="comment">// ;;; mode:c++</span>
+<a name="l00054"></a>00054 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00055"></a>00055 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

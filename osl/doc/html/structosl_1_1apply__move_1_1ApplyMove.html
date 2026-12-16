@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::apply_move::ApplyMove&lt; P &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1apply__move.html">apply_move</a>::<a class="el" href="structosl_1_1apply__move_1_1ApplyMove.html">ApplyMove</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::apply_move::ApplyMove&lt; P &gt;</h1><!-- doxytag: class="osl::apply_move::ApplyMove" -->doUndoMove を呼ぶためのインターフェース  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="applyMove_8h-source.html">applyMove.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1apply__move_1_1ApplyMove-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, class Func&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1apply__move_1_1ApplyMove.html#186079acca078917fbf51a4e58a08f3a">doUndoMoveOrPass</a> (<a class="el" href="structState.html">State</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> move, Func &amp;f)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, class Func&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1apply__move_1_1ApplyMove.html#c7ada87969f5a746ad6919a61cb0c5ae">doUndoMove</a> (<a class="el" href="structState.html">State</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> move, Func &amp;f)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P&gt;<br>
+ struct osl::apply_move::ApplyMove&lt; P &gt;</h3>
+
+doUndoMove を呼ぶためのインターフェース 
+<p>
+ApplyMove&lt;BLACK&gt;::doUndoMove(state, move, function); のように使う。 各State は ApplyDoUndoXXXMove&lt;State&gt; の特殊化版を実装する 
+<p> <a class="el" href="applyMove_8h-source.html">applyMove.h</a> の <a class="el" href="applyMove_8h-source.html#l00039">39</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="186079acca078917fbf51a4e58a08f3a"></a><!-- doxytag: member="osl::apply_move::ApplyMove::doUndoMoveOrPass" ref="186079acca078917fbf51a4e58a08f3a" args="(State &amp;state, Move move, Func &amp;f)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+<div class="memtemplate">
+template&lt;class State, class Func&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="structosl_1_1apply__move_1_1ApplyMove.html">osl::apply_move::ApplyMove</a>&lt; P &gt;::doUndoMoveOrPass           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Func &amp;&nbsp;</td>
+          <td class="paramname"> <em>f</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="applyMove_8h-source.html">applyMove.h</a> の <a class="el" href="applyMove_8h-source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="applyMove_8h-source.html#l00053">osl::apply_move::ApplyMove&lt; P &gt;::doUndoMove()</a>, <a class="el" href="applyMove_8h-source.html#l00022">osl::apply_move::ApplyPass::doUndoPass()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, と <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c7ada87969f5a746ad6919a61cb0c5ae"></a><!-- doxytag: member="osl::apply_move::ApplyMove::doUndoMove" ref="c7ada87969f5a746ad6919a61cb0c5ae" args="(State &amp;state, Move move, Func &amp;f)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+<div class="memtemplate">
+template&lt;class State, class Func&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="structosl_1_1apply__move_1_1ApplyMove.html">osl::apply_move::ApplyMove</a>&lt; P &gt;::doUndoMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Func &amp;&nbsp;</td>
+          <td class="paramname"> <em>f</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="applyMove_8h-source.html">applyMove.h</a> の <a class="el" href="applyMove_8h-source.html#l00053">53</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="ptype_8h-source.html#l00198">osl::captured()</a>, <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="move_8cc-source.html#l00011">osl::Move::isValid()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="move_8h-source.html#l00115">osl::Move::promoteMask()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+<p>参照元 <a class="el" href="applyMove_8h-source.html#l00042">osl::apply_move::ApplyMove&lt; P &gt;::doUndoMoveOrPass()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="applyMove_8h-source.html">applyMove.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypePtypeProbTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ptypePtypeProbTable.cc</h1><a href="ptypePtypeProbTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ptypePtypeProbTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="ptypePtypeProbTable_8h.html">osl/category/ptypePtypeProbTable.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="probTable_8tcc.html">osl/category/probTable.tcc</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#58d8444648cd9e5fa33b500e0188b278">osl::category::</a>
+<a name="l00008"></a><a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#58d8444648cd9e5fa33b500e0188b278">00008</a> <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#58d8444648cd9e5fa33b500e0188b278">PtypePtypeProbTable::PtypePtypeProbTable</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *h, <span class="keyword">const</span> <span class="keywordtype">char</span> *n)
+<a name="l00009"></a>00009   : <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>(h,n)
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011 }
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#8d7533212257132c86d40714ce67aefe">osl::category::</a>
+<a name="l00014"></a><a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#8d7533212257132c86d40714ce67aefe">00014</a> <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#8d7533212257132c86d40714ce67aefe">PtypePtypeProbTable::~PtypePtypeProbTable</a>()
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016 }
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#36f21f8a584f155603fcbc79d68d69ea">osl::category::</a>
+<a name="l00019"></a><a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#36f21f8a584f155603fcbc79d68d69ea">00019</a> <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#36f21f8a584f155603fcbc79d68d69ea">PtypePtypeProbTable::show</a>()
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021   <span class="comment">// 後でまともにする</span>
+<a name="l00022"></a>00022   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=-<a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b3b97347ff8fdd160f2802bdbef97db4a97ac2c9c8d73ee3ca990e2ea7c4dd9a">PieceValueTable::RANGE</a>; i&lt;<a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b3b97347ff8fdd160f2802bdbef97db4a97ac2c9c8d73ee3ca990e2ea7c4dd9a">PieceValueTable::RANGE</a>; i+=64)
+<a name="l00023"></a>00023   {
+<a name="l00024"></a>00024     <span class="keyword">const</span> <span class="keywordtype">int</span> index = <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#c4fdbe7e07ee4bea440f9b0e78c22464">getIndex</a>(<a class="code" href="namespaceosl.html">PAWN</a>, <span class="keyword">false</span>, <a class="code" href="namespaceosl.html">ROOK</a>, i);
+<a name="l00025"></a>00025     std::cerr &lt;&lt; i &lt;&lt; <span class="stringliteral">"\t"</span> &lt;&lt; index &lt;&lt; <span class="stringliteral">"\t"</span> &lt;&lt; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[index] &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00026"></a>00026     std::cerr &lt;&lt; <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#c52c426b1227f58bc93a22d374eac0f8" title="-RANGE以上64ごとのprobを与える。">PieceValueTable::getIndex</a>(i) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00027"></a>00027   }
+<a name="l00028"></a>00028 }
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#0ffed928a32421b6de7e915c271606bd" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">osl::category::PtypePtypeProbTable::</a>
+<a name="l00031"></a><a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#0ffed928a32421b6de7e915c271606bd">00031</a> <a class="code" href="classosl_1_1category_1_1PtypePtypeProbTable.html#0ffed928a32421b6de7e915c271606bd" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">interpolate</a>()
+<a name="l00032"></a>00032 {
+<a name="l00033"></a>00033   <span class="keywordtype">int</span> lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00034"></a>00034   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">indexMax</a>(); ++i)
+<a name="l00035"></a>00035   {
+<a name="l00036"></a>00036     <span class="keywordflow">if</span> ((i % <a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">PieceValueTable::indexMax</a>()) == 0)
+<a name="l00037"></a>00037       lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00038"></a>00038     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] == 0)
+<a name="l00039"></a>00039     {
+<a name="l00040"></a>00040       <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] = lastVal;        <span class="comment">// 0 だったら前の値(より悪い取り返し値)で埋めておく</span>
+<a name="l00041"></a>00041     }
+<a name="l00042"></a>00042     <span class="keywordflow">else</span>
+<a name="l00043"></a>00043     {
+<a name="l00044"></a>00044       lastVal = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(<a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i], lastVal);
+<a name="l00045"></a>00045     }
+<a name="l00046"></a>00046   }
+<a name="l00047"></a>00047 }
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049 <a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#77989956c5e9b613065e239b11d4d7fc">osl::category::</a>
+<a name="l00050"></a><a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#77989956c5e9b613065e239b11d4d7fc">00050</a> <a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#77989956c5e9b613065e239b11d4d7fc">PtypePtype2ProbTable::PtypePtype2ProbTable</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *h, <span class="keyword">const</span> <span class="keywordtype">char</span> *n)
+<a name="l00051"></a>00051   : <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>(h,n)
+<a name="l00052"></a>00052 {
+<a name="l00053"></a>00053 }
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055 <a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#50940a731929105e005a38f6c1fb5985">osl::category::</a>
+<a name="l00056"></a><a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#50940a731929105e005a38f6c1fb5985">00056</a> <a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#50940a731929105e005a38f6c1fb5985">PtypePtype2ProbTable::~PtypePtype2ProbTable</a>()
+<a name="l00057"></a>00057 {
+<a name="l00058"></a>00058 }
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#9838c59bd19e559f3b29d25a3776e1ce" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">osl::category::PtypePtype2ProbTable::</a>
+<a name="l00061"></a><a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#9838c59bd19e559f3b29d25a3776e1ce">00061</a> <a class="code" href="classosl_1_1category_1_1PtypePtype2ProbTable.html#9838c59bd19e559f3b29d25a3776e1ce" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">interpolate</a>()
+<a name="l00062"></a>00062 {
+<a name="l00063"></a>00063   <span class="keywordtype">int</span> lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00064"></a>00064   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">indexMax</a>(); ++i)
+<a name="l00065"></a>00065   {
+<a name="l00066"></a>00066     <span class="keywordflow">if</span> ((i % <a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">PieceValueTable::indexMax</a>()) == 0)
+<a name="l00067"></a>00067       lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00068"></a>00068     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] == 0)
+<a name="l00069"></a>00069     {
+<a name="l00070"></a>00070       <span class="comment">// バグに弱い作りなので書き直し?</span>
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072       <span class="comment">// 0 だったら前の値(より悪い取り返し値)か，</span>
+<a name="l00073"></a>00073       <span class="comment">// 2番目の取りが空のもので埋める</span>
+<a name="l00074"></a>00074       <span class="comment">// 2*16*2*16*16*PieceValueTableLength</span>
+<a name="l00075"></a>00075       <span class="comment">//      ここ</span>
+<a name="l00076"></a>00076       <span class="keyword">const</span> <span class="keywordtype">size_t</span> ignored0 = ((i / <a class="code" href="namespaceosl_1_1category.html#df9f11bdc8c3ceb016e6e251d1b5572e">PieceValueTableLength</a>) &amp; (~(31*16)))
+<a name="l00077"></a>00077         *<a class="code" href="namespaceosl_1_1category.html#df9f11bdc8c3ceb016e6e251d1b5572e">PieceValueTableLength</a> + (i % <a class="code" href="namespaceosl_1_1category.html#df9f11bdc8c3ceb016e6e251d1b5572e">PieceValueTableLength</a>);
+<a name="l00078"></a>00078       <span class="keywordflow">if</span> ((i != ignored0) &amp;&amp; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[ignored0] &amp;&amp; (lastVal &gt; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[ignored0]))
+<a name="l00079"></a>00079       {
+<a name="l00080"></a>00080         lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[ignored0];
+<a name="l00081"></a>00081       }
+<a name="l00082"></a>00082       <span class="keyword">const</span> <span class="keywordtype">size_t</span> ignored1 = ((ignored0 / <a class="code" href="namespaceosl_1_1category.html#df9f11bdc8c3ceb016e6e251d1b5572e">PieceValueTableLength</a>) ^ (16*16))
+<a name="l00083"></a>00083         * <a class="code" href="namespaceosl_1_1category.html#df9f11bdc8c3ceb016e6e251d1b5572e">PieceValueTableLength</a> + (i % <a class="code" href="namespaceosl_1_1category.html#df9f11bdc8c3ceb016e6e251d1b5572e">PieceValueTableLength</a>);
+<a name="l00084"></a>00084       <span class="keywordflow">if</span> ((i != ignored1) &amp;&amp; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[ignored1] &amp;&amp; (lastVal &gt; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[ignored1]))
+<a name="l00085"></a>00085       {
+<a name="l00086"></a>00086         lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[ignored1];
+<a name="l00087"></a>00087       }
+<a name="l00088"></a>00088 <span class="preprocessor">#if 0      </span>
+<a name="l00089"></a>00089 <span class="preprocessor"></span>      <span class="comment">// promote 前の値で埋める</span>
+<a name="l00090"></a>00090       <span class="comment">// 2*16*2*16*16*PieceValueTableLength</span>
+<a name="l00091"></a>00091       <span class="comment">//  ここ</span>
+<a name="l00092"></a>00092       <span class="keyword">const</span> <span class="keywordtype">size_t</span> ptype1base = 2*16*16*PieceValueTableLength;
+<a name="l00093"></a>00093       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype1 = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>((ignored0 / ptype1base) &amp; 15);
+<a name="l00094"></a>00094       <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html" title="ptypeが空白やEDGEでないかのチェック">isPiece</a>(ptype1))
+<a name="l00095"></a>00095       {
+<a name="l00096"></a>00096         <span class="keyword">const</span> <span class="keywordtype">size_t</span> unpromote0 = <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(ptype1) * ptype1base 
+<a name="l00097"></a>00097           + (ignored0 % ptype1base);
+<a name="l00098"></a>00098         <span class="keywordflow">if</span> ((i != unpromote0) &amp;&amp; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[unpromote0] &amp;&amp; (lastVal &gt; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[unpromote0]))
+<a name="l00099"></a>00099         {
+<a name="l00100"></a>00100           lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[unpromote0];
+<a name="l00101"></a>00101         }
+<a name="l00102"></a>00102         <span class="keyword">const</span> <span class="keywordtype">size_t</span> unpromote1 = unpromote0 + 16*ptype1base;
+<a name="l00103"></a>00103         <span class="keywordflow">if</span> ((i != unpromote1) &amp;&amp; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[unpromote1] &amp;&amp; (lastVal &gt; <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[unpromote1]))
+<a name="l00104"></a>00104         {
+<a name="l00105"></a>00105           lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[unpromote1];
+<a name="l00106"></a>00106         }
+<a name="l00107"></a>00107       }
+<a name="l00108"></a>00108 <span class="preprocessor">#endif</span>
+<a name="l00109"></a>00109 <span class="preprocessor"></span>      <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] = lastVal;
+<a name="l00110"></a>00110     }
+<a name="l00111"></a>00111     <span class="keywordflow">else</span>
+<a name="l00112"></a>00112     {
+<a name="l00113"></a>00113       lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i];
+<a name="l00114"></a>00114     }
+<a name="l00115"></a>00115   }
+<a name="l00116"></a>00116 }
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118 <a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#f2b775cdf3a285e44cd10371c6832c2c">osl::category::</a>
+<a name="l00119"></a><a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#f2b775cdf3a285e44cd10371c6832c2c">00119</a> <a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#f2b775cdf3a285e44cd10371c6832c2c">PtypeValueTable::PtypeValueTable</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *h, <span class="keyword">const</span> <span class="keywordtype">char</span> *n)
+<a name="l00120"></a>00120   : <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>(h,n)
+<a name="l00121"></a>00121 {
+<a name="l00122"></a>00122 }
+<a name="l00123"></a>00123 
+<a name="l00124"></a>00124 <a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#117620e73619f37df9b789e6fa0bb025">osl::category::</a>
+<a name="l00125"></a><a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#117620e73619f37df9b789e6fa0bb025">00125</a> <a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#117620e73619f37df9b789e6fa0bb025">PtypeValueTable::~PtypeValueTable</a>()
+<a name="l00126"></a>00126 {
+<a name="l00127"></a>00127 }
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129 <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#1cef29d869fae9e23fbf1c2ebcb9918c" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">osl::category::PtypeValueTable::</a>
+<a name="l00130"></a><a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#1cef29d869fae9e23fbf1c2ebcb9918c">00130</a> <a class="code" href="structosl_1_1category_1_1PtypeValueTable.html#1cef29d869fae9e23fbf1c2ebcb9918c" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">interpolate</a>()
+<a name="l00131"></a>00131 {
+<a name="l00132"></a>00132   <span class="keywordtype">int</span> lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00133"></a>00133   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">indexMax</a>(); ++i)
+<a name="l00134"></a>00134   {
+<a name="l00135"></a>00135     <span class="keywordflow">if</span> ((i % <a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">PieceValueTable::indexMax</a>()) == 0)
+<a name="l00136"></a>00136       lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00137"></a>00137     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] == 0)
+<a name="l00138"></a>00138     {
+<a name="l00139"></a>00139       <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] = lastVal;        <span class="comment">// 0 だったら前の値(より悪い取り返し値)で埋めておく</span>
+<a name="l00140"></a>00140     }
+<a name="l00141"></a>00141     <span class="keywordflow">else</span>
+<a name="l00142"></a>00142     {
+<a name="l00143"></a>00143       lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i];
+<a name="l00144"></a>00144     }
+<a name="l00145"></a>00145   }
+<a name="l00146"></a>00146 }
+<a name="l00147"></a>00147 
+<a name="l00148"></a>00148 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00150"></a>00150 <span class="comment">// ;;; mode:c++</span>
+<a name="l00151"></a>00151 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00152"></a>00152 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

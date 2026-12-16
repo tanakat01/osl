@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>countEffect2.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>countEffect2.h</h1><a href="countEffect2_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* countEffect2.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _COUNTEFFECT2_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _COUNTEFFECT2_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="ratingEnv_8h.html">osl/rating/ratingEnv.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="additionalEffect_8h.html">osl/effect_util/additionalEffect.h</a>"</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>rating
+<a name="l00013"></a>00013   {
+<a name="l00014"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html">00014</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1CountEffect2.html">CountEffect2</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">00016</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">Max</a> = 2;
+<a name="l00017"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">00017</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ab9aaf2b65c1279733d80adffa60f0a94">attack</a>, <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a>;
+<a name="l00018"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html#a46c0d5c267b77510dfd20e3a4f155429">00018</a>       <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#a46c0d5c267b77510dfd20e3a4f155429">CountEffect2</a>(<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> d) : <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ab9aaf2b65c1279733d80adffa60f0a94">attack</a>(a), <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a>(d)
+<a name="l00019"></a>00019       {
+<a name="l00020"></a>00020       }
+<a name="l00021"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html">00021</a>       <span class="keyword">static</span> std::pair&lt;int,int&gt; <a class="code" href="structosl_1_1rating_1_1CountEffect2.html">count</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> position,
+<a name="l00022"></a>00022                                       <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env) 
+<a name="l00023"></a>00023       {
+<a name="l00024"></a>00024         <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ab9aaf2b65c1279733d80adffa60f0a94">attack</a> = 0, <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a> = 0;
+<a name="l00025"></a>00025         <span class="keywordflow">if</span> (position.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>()) {
+<a name="l00026"></a>00026           assert(position.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00027"></a>00027           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn = state.getTurn();
+<a name="l00028"></a>00028           attack = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(<a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">Max</a>, state.countEffect(turn, position, env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#a7ee91bf5df121f2791cccee977ba3fa">my_pin</a>));
+<a name="l00029"></a>00029           <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a> = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(<a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">Max</a>, state.countEffect(<a class="code" href="namespaceosl.html">alt</a>(turn), position, env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#6ce09f65bf25ad17f6c21e4e57e83644">op_pin</a>));
+<a name="l00030"></a>00030           <span class="keywordflow">if</span> (attack &amp;&amp; (attack &lt; <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">Max</a>))
+<a name="l00031"></a>00031             attack += <a class="code" href="namespaceosl.html">AdditionalEffect::hasEffect</a>(state, position, turn);
+<a name="l00032"></a>00032           <span class="keywordflow">if</span> (defense &amp;&amp; (defense &lt; <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">Max</a>))
+<a name="l00033"></a>00033             defense += <a class="code" href="namespaceosl.html">AdditionalEffect::hasEffect</a>(state, position, <a class="code" href="namespaceosl.html">alt</a>(turn));
+<a name="l00034"></a>00034         }
+<a name="l00035"></a>00035         <span class="keywordflow">return</span> std::make_pair(attack, <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a>);
+<a name="l00036"></a>00036       }
+<a name="l00037"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html">00037</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html">match</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> position, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00038"></a>00038 <span class="keyword">      </span>{
+<a name="l00039"></a>00039         std::pair&lt;int,int&gt; ad = <a class="code" href="structosl_1_1rating_1_1CountEffect2.html">count</a>(state, position, env);
+<a name="l00040"></a>00040         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ab9aaf2b65c1279733d80adffa60f0a94">attack</a> == ad.first &amp;&amp; <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a> == ad.second;
+<a name="l00041"></a>00041       }
+<a name="l00042"></a>00042       <span class="keyword">static</span> std::string <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae1591649ea2e39d23f09186f341d82e7">name</a>(<span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ab9aaf2b65c1279733d80adffa60f0a94">attack</a>, <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html#ae782bd6c153865e9c5bb0f0922b682a1">defense</a>);
+<a name="l00043"></a><a class="code" href="structosl_1_1rating_1_1CountEffect2.html">00043</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1CountEffect2.html">index</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> position, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env) 
+<a name="l00044"></a>00044       {
+<a name="l00045"></a>00045         <span class="keywordflow">if</span> (! position.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>())
+<a name="l00046"></a>00046           <span class="keywordflow">return</span> 0;
+<a name="l00047"></a>00047         <span class="keywordflow">if</span> (env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#6b08f021c58ee7668b5d5a006faaf861">counteffect2_cache</a>[position.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()] &lt; 0) 
+<a name="l00048"></a>00048         {
+<a name="l00049"></a>00049           std::pair&lt;int,int&gt; ad = <a class="code" href="structosl_1_1rating_1_1CountEffect2.html">count</a>(state, position, env);
+<a name="l00050"></a>00050           env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#6b08f021c58ee7668b5d5a006faaf861">counteffect2_cache</a>[position.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()] = ad.first*(<a class="code" href="structosl_1_1rating_1_1CountEffect2.html#accc2d25fe38b69ffc374402384922322">Max</a>+1)+ad.second;
+<a name="l00051"></a>00051         }
+<a name="l00052"></a>00052         <span class="keywordflow">return</span> env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#6b08f021c58ee7668b5d5a006faaf861">counteffect2_cache</a>[position.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()];
+<a name="l00053"></a>00053       }
+<a name="l00054"></a>00054     };
+<a name="l00055"></a>00055   }
+<a name="l00056"></a>00056 }
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058 <span class="preprocessor">#endif </span><span class="comment">/* _COUNTEFFECT2_H */</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; mode:c++</span>
+<a name="l00061"></a>00061 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00062"></a>00062 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

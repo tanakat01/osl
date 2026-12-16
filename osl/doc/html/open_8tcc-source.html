@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>open.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>open.tcc</h1><a href="open_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _GENERATE_OPEN_MOVES_TCC</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _GENERATE_OPEN_MOVES_TCC</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="open_8h.html">osl/move_generator/open.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="pieceOnBoard_8tcc.html">osl/move_generator/pieceOnBoard.tcc</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="noAddEffectFilter_8h.html">osl/move_action/noAddEffectFilter.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>move_generator
+<a name="l00011"></a>00011   {
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013     <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00014"></a>00014     <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action,Ptype Type,PromoteType CanP,Direction Dir&gt;
+<a name="l00015"></a>00015     <span class="comment">// inline</span>
+<a name="l00016"></a>00016     <span class="keywordtype">void</span> Open&lt;P&gt;::
+<a name="l00017"></a><a class="code" href="classosl_1_1move__generator_1_1Open.html">00017</a>     generateMoveNotDir3(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>,<a class="code" href="classosl_1_1Position.html">Position</a> to,Int2Type&lt;true&gt;){
+<a name="l00018"></a>00018       <span class="comment">// </span>
+<a name="l00019"></a>00019       <span class="comment">// DirによるPromote方向のチェックが必要</span>
+<a name="l00020"></a>00020       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html" title="posに利きをつける手をフィルタ">move_action::NoAddEffectFilter&lt;Action&gt;</a> action_t;
+<a name="l00021"></a>00021       action_t newAction(state,action,to);
+<a name="l00022"></a>00022       
+<a name="l00023"></a>00023       <span class="comment">// toを今は捨てている</span>
+<a name="l00024"></a>00024       <a class="code" href="structosl_1_1move__generator_1_1bits_1_1PieceOnBoardDirUnsafe.html" title="PieceOnBoard の一部で Dir 専用の動き.">bits::PieceOnBoardDirUnsafe&lt;P,Type,CanP,Dir&gt;::</a>
+<a name="l00025"></a>00025 <a class="code" href="structosl_1_1move__generator_1_1bits_1_1PieceOnBoardDirUnsafe.html" title="PieceOnBoard の一部で Dir 専用の動き.">	generate</a>(state,p.<a class="code" href="classosl_1_1Piece.html">position</a>(),newAction);
+<a name="l00026"></a>00026     }
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 
+<a name="l00030"></a>00030     <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00031"></a>00031     <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action,Ptype Type,Direction Dir&gt;
+<a name="l00032"></a>00032     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1Open.html" title="長い利きを止めている駒を動かして, 利きを伸ばす.">Open&lt;P&gt;::</a>
+<a name="l00033"></a><a class="code" href="classosl_1_1move__generator_1_1Open.html">00033</a> <a class="code" href="classosl_1_1move__generator_1_1Open.html" title="長い利きを止めている駒を動かして, 利きを伸ばす.">    generateMoveNotDir</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>,<a class="code" href="classosl_1_1Position.html">Position</a> to){
+<a name="l00034"></a>00034       generateMoveNotDirSub&lt;Action,Type,Dir&gt;(state,p,action,to,<a class="code" href="namespaceosl.html#afc0dbb976e01595e25a1ecbb5fe446f1">Int2Type&lt;PtypeTraits&lt;Type&gt;::canPromote</a>&gt;());
+<a name="l00035"></a>00035     }
+<a name="l00036"></a>00036 
+<a name="l00037"></a>00037     <span class="keyword">template</span> &lt;Player P&gt; 
+<a name="l00038"></a>00038     <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action,Direction Dir&gt;
+<a name="l00039"></a>00039     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1Open.html" title="長い利きを止めている駒を動かして, 利きを伸ばす.">Open&lt;P&gt;::</a>
+<a name="l00040"></a><a class="code" href="classosl_1_1move__generator_1_1Open.html">00040</a> <a class="code" href="classosl_1_1move__generator_1_1Open.html" title="長い利きを止めている駒を動かして, 利きを伸ばす.">    generateOpenAttack</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>,<a class="code" href="classosl_1_1Position.html">Position</a> to){
+<a name="l00041"></a>00041       <span class="comment">// </span>
+<a name="l00042"></a>00042       assert(p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()==P);
+<a name="l00043"></a>00043       <span class="keywordflow">switch</span>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()){
+<a name="l00044"></a>00044       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PAWN</a>: generateMoveNotDir&lt;Action,PAWN,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00045"></a>00045       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">LANCE</a>: generateMoveNotDir&lt;Action,LANCE,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00046"></a>00046       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">KNIGHT</a>: generateMoveNotDir&lt;Action,KNIGHT,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00047"></a>00047       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">SILVER</a>: generateMoveNotDir&lt;Action,SILVER,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">GOLD</a>:     generateMoveNotDir&lt;Action,GOLD,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00050"></a>00050       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PPAWN</a>:    generateMoveNotDir&lt;Action,PPAWN,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00051"></a>00051       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PLANCE</a>:   generateMoveNotDir&lt;Action,PLANCE,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00052"></a>00052       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PKNIGHT</a>:  generateMoveNotDir&lt;Action,PKNIGHT,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00053"></a>00053       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PSILVER</a>:  generateMoveNotDir&lt;Action,PSILVER,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">BISHOP</a>:  generateMoveNotDir&lt;Action,BISHOP,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00056"></a>00056       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PBISHOP</a>:  generateMoveNotDir&lt;Action,PBISHOP,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00057"></a>00057       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">ROOK</a>:  generateMoveNotDir&lt;Action,ROOK,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00058"></a>00058       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">PROOK</a>:  generateMoveNotDir&lt;Action,PROOK,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00059"></a>00059       <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">KING</a>:  generateMoveNotDir&lt;Action,KING,Dir&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00060"></a>00060       <span class="keywordflow">default</span>: abort();
+<a name="l00061"></a>00061       }
+<a name="l00062"></a>00062     }
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064   } <span class="comment">// namespace move_generator</span>
+<a name="l00065"></a>00065 } <span class="comment">// namespace osl</span>
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067 <span class="keyword">template</span>&lt;osl::Player P&gt;
+<a name="l00068"></a>00068 <span class="keyword">template</span>&lt;<span class="keyword">class</span> Action&gt;
+<a name="l00069"></a>00069 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1Open.html">osl::move_generator::Open&lt;P&gt;::</a>
+<a name="l00070"></a><a class="code" href="classosl_1_1move__generator_1_1Open.html">00070</a> <a class="code" href="classosl_1_1move__generator_1_1Open.html">generate</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>,<a class="code" href="classosl_1_1Position.html">Position</a> to,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir)
+<a name="l00071"></a>00071 {
+<a name="l00072"></a>00072   <span class="keywordflow">switch</span>(dir){
+<a name="l00073"></a>00073   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">UL</a>: generateOpenAttack&lt;Action,UL&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00074"></a>00074   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">U</a>: generateOpenAttack&lt;Action,U&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00075"></a>00075   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">UR</a>: generateOpenAttack&lt;Action,UR&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00076"></a>00076   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">L</a>: generateOpenAttack&lt;Action,L&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00077"></a>00077   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">R</a>: generateOpenAttack&lt;Action,L&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00078"></a>00078   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">DL</a>: generateOpenAttack&lt;Action,UR&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00079"></a>00079   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">D</a>: generateOpenAttack&lt;Action,U&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00080"></a>00080   <span class="keywordflow">case</span> <a class="code" href="namespaceosl.html">DR</a>: generateOpenAttack&lt;Action,UL&gt;(state,p,action,to); <span class="keywordflow">break</span>;
+<a name="l00081"></a>00081   <span class="keywordflow">default</span>: assert(0);
+<a name="l00082"></a>00082   }
+<a name="l00083"></a>00083 }
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085 <span class="preprocessor">#endif </span><span class="comment">/* _GENERATE_OPEN_MOVES_TCC */</span>
+<a name="l00086"></a>00086 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00087"></a>00087 <span class="comment">// ;;; mode:c++</span>
+<a name="l00088"></a>00088 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00089"></a>00089 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

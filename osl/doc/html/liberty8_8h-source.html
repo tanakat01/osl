@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>liberty8.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>liberty8.h</h1><a href="liberty8_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* liberty8.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _LIBERTY8_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _LIBERTY8_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="liberty8Table_8h.html">osl/effect/liberty8Table.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="direction_8h.html">osl/direction.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="piece_8h.html">osl/piece.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="ptypeList_8h.html">osl/ptypeList.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="nearMask_8h.html">osl/container/nearMask.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;boost/type_traits.hpp&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00013"></a>00013 <span class="keyword">namespace </span>osl
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015   <span class="keyword">namespace </span>effect
+<a name="l00016"></a>00016   {
+<a name="l00021"></a>00021     <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Liberty,<span class="keyword">typename</span> State,Player P,Ptype T&gt;
+<a name="l00022"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html">00022</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html" title="Liberty8で使われるHelper.">AddMaskAction</a>{
+<a name="l00023"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">00023</a>       Liberty &amp; <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>;
+<a name="l00024"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#309bdedec4bac30e6ca26a47781afc3f">00024</a>       <a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#309bdedec4bac30e6ca26a47781afc3f">state</a>;
+<a name="l00025"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">00025</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>;
+<a name="l00026"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#7770d8a3599beafedb14cbda2002de22">00026</a>       <span class="keyword">const</span> NearMask <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#7770d8a3599beafedb14cbda2002de22">nearMask</a>;
+<a name="l00027"></a>00027     <span class="keyword">public</span>:
+<a name="l00028"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#af799315df07359819736ff039314266">00028</a>       <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#af799315df07359819736ff039314266">AddMaskAction</a>(Liberty&amp; l,<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; s,<a class="code" href="classosl_1_1Position.html">Position</a> t,NearMask n) 
+<a name="l00029"></a>00029         : <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>(l), <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#309bdedec4bac30e6ca26a47781afc3f">state</a>(s), <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>(t), <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#7770d8a3599beafedb14cbda2002de22">nearMask</a>(n)
+<a name="l00030"></a>00030       {
+<a name="l00031"></a>00031       }
+<a name="l00032"></a><a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#8846b8baa39eba10390a0376422863c8">00032</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#8846b8baa39eba10390a0376422863c8">operator()</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p){
+<a name="l00033"></a>00033 <span class="preprocessor">#if 1</span>
+<a name="l00034"></a>00034 <span class="preprocessor"></span>        <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> from=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00035"></a>00035         <span class="keyword">const</span> NearMask shortMask = <a class="code" href="namespaceosl_1_1effect.html">Liberty8_Table</a>.
+<a name="l00036"></a>00036           getShortMask&lt;PlayerTraits&lt;P&gt;::opponent&gt;(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(), from, <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>);
+<a name="l00037"></a>00037         <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(shortMask);
+<a name="l00038"></a>00038         <span class="keywordflow">if</span>(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::hasLongMove</a> &amp;&amp;
+<a name="l00039"></a>00039            (T!=<a class="code" href="namespaceosl.html">LANCE</a> || !p.<a class="code" href="classosl_1_1Piece.html#ae8e067b09d7aa8747e17bd19fc39be21" title="promote可能な種類の駒がpromoteしているかどうかをチェックする">isPromotedNotKingGold</a>())){
+<a name="l00040"></a>00040           <a class="code" href="structosl_1_1effect_1_1LongEffect8.html" title="8近傍のどこに長い利きを持つか.">LongEffect8</a> longEffect8=
+<a name="l00041"></a>00041             <a class="code" href="namespaceosl_1_1effect.html">Liberty8_Table</a>.
+<a name="l00042"></a>00042             getLongEffect&lt;PlayerTraits&lt;P&gt;::opponent&gt;(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(),
+<a name="l00043"></a>00043                                                      p.<a class="code" href="classosl_1_1Piece.html">position</a>(),
+<a name="l00044"></a>00044                                                      <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>);
+<a name="l00045"></a>00045           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=longEffect8.<a class="code" href="structosl_1_1effect_1_1LongEffect8.html#56182f769b105b96ede856cd1cd8c834">getOffset</a>();
+<a name="l00046"></a>00046           <span class="keywordflow">if</span>(offset.zero()) <span class="keywordflow">return</span>;
+<a name="l00047"></a>00047           <span class="comment">// これが引き算で良いかどうかまだ気になる</span>
+<a name="l00048"></a>00048           <span class="keywordflow">if</span>(<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#309bdedec4bac30e6ca26a47781afc3f">state</a>.isEmptyBetween(from,<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>-offset.blackOffset&lt;P&gt;())){
+<a name="l00049"></a>00049             <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nearMaskSpace=<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#7770d8a3599beafedb14cbda2002de22">nearMask</a>.spaceMask();
+<a name="l00050"></a>00050             <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask0=longEffect8.<a class="code" href="structosl_1_1effect_1_1LongEffect8.html#962ba5ca7645863414212fa9df7a3f28">getMask</a>(0);
+<a name="l00051"></a>00051             <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(NearMask::makeDirect(~mask0));
+<a name="l00052"></a>00052             <span class="keywordflow">if</span>((mask0&amp;nearMaskSpace)!=0){
+<a name="l00053"></a>00053               <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask1=longEffect8.<a class="code" href="structosl_1_1effect_1_1LongEffect8.html#962ba5ca7645863414212fa9df7a3f28">getMask</a>(1);
+<a name="l00054"></a>00054               <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(NearMask::makeDirect(~mask1));
+<a name="l00055"></a>00055               <span class="keywordflow">if</span>( T!=<a class="code" href="namespaceosl.html">BISHOP</a> &amp;&amp; (mask1&amp;nearMaskSpace)!=0){
+<a name="l00056"></a>00056                 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask2=longEffect8.<a class="code" href="structosl_1_1effect_1_1LongEffect8.html#962ba5ca7645863414212fa9df7a3f28">getMask</a>(2);
+<a name="l00057"></a>00057                 <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(NearMask::makeDirect(~mask2));
+<a name="l00058"></a>00058               }
+<a name="l00059"></a>00059             }
+<a name="l00060"></a>00060           }
+<a name="l00061"></a>00061         }
+<a name="l00062"></a>00062         <span class="keywordflow">if</span>(T==<a class="code" href="namespaceosl.html">ROOK</a>){
+<a name="l00063"></a>00063           <a class="code" href="structosl_1_1effect_1_1LongEffect8.html" title="8近傍のどこに長い利きを持つか.">LongEffect8</a> longEffect8=
+<a name="l00064"></a>00064             <a class="code" href="namespaceosl_1_1effect.html">Liberty8_Table</a>.
+<a name="l00065"></a>00065             getLongEffect2&lt;PlayerTraits&lt;P&gt;::opponent&gt;(p.<a class="code" href="classosl_1_1Piece.html">position</a>(),
+<a name="l00066"></a>00066                                                       <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>);
+<a name="l00067"></a>00067           <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask0=longEffect8.<a class="code" href="structosl_1_1effect_1_1LongEffect8.html#962ba5ca7645863414212fa9df7a3f28">getMask</a>(0);
+<a name="l00068"></a>00068           <span class="keywordflow">if</span>(mask0==0) <span class="keywordflow">return</span>;
+<a name="l00069"></a>00069           <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> nearMaskSpace=<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#7770d8a3599beafedb14cbda2002de22">nearMask</a>.spaceMask();
+<a name="l00070"></a>00070           <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(NearMask::makeDirect(~mask0));
+<a name="l00071"></a>00071           <span class="keywordflow">if</span>((mask0&amp;nearMaskSpace)==0) <span class="keywordflow">return</span>;
+<a name="l00072"></a>00072           <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask1=longEffect8.<a class="code" href="structosl_1_1effect_1_1LongEffect8.html#962ba5ca7645863414212fa9df7a3f28">getMask</a>(1);
+<a name="l00073"></a>00073           <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(NearMask::makeDirect(~mask1));
+<a name="l00074"></a>00074         }
+<a name="l00075"></a>00075 <span class="preprocessor">#else</span>
+<a name="l00076"></a>00076 <span class="preprocessor"></span>
+<a name="l00079"></a>00079         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;8;i++){
+<a name="l00080"></a>00080           <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(i);
+<a name="l00081"></a>00081           <a class="code" href="classosl_1_1Position.html">Position</a> to=<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>-<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#aab6db5ff1dc405f6b42bbe6bb77419ee">getOffset</a>&lt;P&gt;(dir);
+<a name="l00082"></a>00082           <span class="keywordflow">if</span>(to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; 
+<a name="l00083"></a>00083              <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#309bdedec4bac30e6ca26a47781afc3f">state</a>.hasEffectTo(p,to))
+<a name="l00084"></a>00084             <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(~(1&lt;&lt;i));
+<a name="l00085"></a>00085         }
+<a name="l00086"></a>00086         <span class="keywordflow">if</span>(<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#309bdedec4bac30e6ca26a47781afc3f">state</a>.hasEffectTo(p,<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>)){
+<a name="l00087"></a>00087           <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> longDirection=
+<a name="l00088"></a>00088             <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a15ac80dc69803143026149fcaebeb6e6">getLongDirection</a>&lt;P&gt;(<a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#e2c8ce9dcd7331352d35d06263315660">target</a>,p.<a class="code" href="classosl_1_1Piece.html">position</a>());
+<a name="l00089"></a>00089           <span class="comment">// 駒がある方向に長い利きをもっていて</span>
+<a name="l00090"></a>00090           <span class="comment">// かつ逆方向に短い利きを持っていることはないので，</span>
+<a name="l00091"></a>00091           <span class="comment">// これで良いことにする</span>
+<a name="l00092"></a>00092           <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>())&amp;<a class="code" href="namespaceosl.html">dirToMask</a>(longDirection)){
+<a name="l00093"></a>00093             <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html#c4bc9a69867c9d245aeeb9459219527c">liberty</a>.andMask(~(1&lt;&lt;<a class="code" href="namespaceosl.html">longToShort</a>(longDirection)));
+<a name="l00094"></a>00094           }
+<a name="l00095"></a>00095         }
+<a name="l00096"></a>00096 <span class="preprocessor">#endif      </span>
+<a name="l00097"></a>00097 <span class="preprocessor"></span>      }
+<a name="l00098"></a>00098     };
+<a name="l00099"></a>00099 
+<a name="l00108"></a>00108     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00109"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html">00109</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1effect_1_1Liberty8.html" title="自分の駒があるマスの8近傍の敵の利きの状態を得る.">Liberty8</a>
+<a name="l00110"></a>00110     {
+<a name="l00113"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#cd94a8fdbbe4dd5efbe3102e042e8ea9">00113</a>       NearMask <a class="code" href="classosl_1_1effect_1_1Liberty8.html#cd94a8fdbbe4dd5efbe3102e042e8ea9">mask</a>;
+<a name="l00114"></a>00114     
+<a name="l00115"></a>00115       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State,Ptype T&gt;
+<a name="l00116"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#878ea7f50ff39d6f9d12632d74b1d5e0">00116</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#878ea7f50ff39d6f9d12632d74b1d5e0">addMaskPtype</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,NearMask nearMask){
+<a name="l00117"></a>00117         <span class="keyword">typedef</span> <a class="code" href="classosl_1_1effect_1_1AddMaskAction.html" title="Liberty8で使われるHelper.">AddMaskAction&lt;Liberty8&lt;P&gt;</a>,<a class="code" href="structState.html">State</a>,P,T&gt; action_t;
+<a name="l00118"></a>00118         action_t <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>(*<span class="keyword">this</span>,state,target,nearMask);
+<a name="l00119"></a>00119         state.template
+<a name="l00120"></a>00120           forEachOnBoard&lt;PlayerTraits&lt;P&gt;::opponent,T,action_t&gt;(action);
+<a name="l00121"></a>00121       }
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State,<span class="keyword">typename</span> U&gt;
+<a name="l00124"></a>00124       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#71adba9348a9925254998d359eac94a6">addMask</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,NearMask nearMask,<a class="code" href="namespaceosl.html">U</a>);
+<a name="l00125"></a>00125 
+<a name="l00126"></a>00126       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State&gt;
+<a name="l00127"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#cfe6557a6cec3b48e8ca42db0762aff0">00127</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#71adba9348a9925254998d359eac94a6">addMask</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp;, <a class="code" href="classosl_1_1Position.html">Position</a>, NearMask, <a class="code" href="classosl_1_1ptl_1_1NullPtype.html">ptl::NullPtype</a>){}
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State,Ptype T,<span class="keyword">typename</span> Tail&gt;
+<a name="l00130"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#3d5536e1d72a9d0b3e7ce72585f4b362">00130</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#71adba9348a9925254998d359eac94a6">addMask</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,NearMask nearMask,<a class="code" href="structosl_1_1ptl_1_1PtypeList.html">ptl::PtypeList&lt;T,Tail&gt;</a>){
+<a name="l00131"></a>00131         addMaskPtype&lt;State,T&gt;(state,target,nearMask);
+<a name="l00132"></a>00132         <a class="code" href="classosl_1_1effect_1_1Liberty8.html#71adba9348a9925254998d359eac94a6">addMask</a>(state,target,nearMask,Tail());
+<a name="l00133"></a>00133       }
+<a name="l00134"></a>00134 
+<a name="l00135"></a>00135     <span class="keyword">public</span>:
+<a name="l00136"></a>00136       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State&gt;
+<a name="l00137"></a>00137       <a class="code" href="classosl_1_1effect_1_1Liberty8.html#ff06ddfe2dd11d4c51da952f7e746e79">Liberty8</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>);
+<a name="l00138"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#83e4a7e361dd751d2c2e27163a46bf6e">00138</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#83e4a7e361dd751d2c2e27163a46bf6e">andMask</a>(NearMask m){
+<a name="l00139"></a>00139         <a class="code" href="classosl_1_1effect_1_1Liberty8.html#cd94a8fdbbe4dd5efbe3102e042e8ea9">mask</a>&amp;=m;
+<a name="l00140"></a>00140       }
+<a name="l00141"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#f9d3bf4351cd85854181a4e0ef899b41">00141</a>       NearMask <a class="code" href="classosl_1_1effect_1_1Liberty8.html#f9d3bf4351cd85854181a4e0ef899b41">getMask</a>()<span class="keyword"> const</span>{
+<a name="l00142"></a>00142         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#cd94a8fdbbe4dd5efbe3102e042e8ea9">mask</a>;
+<a name="l00143"></a>00143       }
+<a name="l00147"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#47ab1a683dc8d8fb021952aaf4859fe0">00147</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#47ab1a683dc8d8fb021952aaf4859fe0" title="8 bit のテーブルを使って速く計算できるが">count</a>()<span class="keyword"> const</span>{
+<a name="l00148"></a>00148         <span class="keywordtype">int</span> ret=0;
+<a name="l00149"></a>00149         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0;i&lt;8;i++)
+<a name="l00150"></a>00150           <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1effect_1_1Liberty8.html#cd94a8fdbbe4dd5efbe3102e042e8ea9">mask</a>.isSet(i))
+<a name="l00151"></a>00151             ret++;
+<a name="l00152"></a>00152         <span class="keywordflow">return</span> ret;
+<a name="l00153"></a>00153       }
+<a name="l00154"></a>00154     };
+<a name="l00155"></a>00155     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00156"></a>00156     std::ostream&amp; operator&lt;&lt;(std::ostream&amp; os,Liberty8&lt;P&gt; <span class="keyword">const</span>&amp; liberty);
+<a name="l00157"></a>00157   } <span class="comment">// namespace effect</span>
+<a name="l00158"></a>00158 } <span class="comment">// namespace osl</span>
+<a name="l00159"></a>00159 
+<a name="l00160"></a>00160 <span class="keyword">template</span>&lt;osl::Player P&gt;
+<a name="l00161"></a>00161 <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State&gt;
+<a name="l00162"></a>00162 <a class="code" href="classosl_1_1effect_1_1Liberty8.html#ff06ddfe2dd11d4c51da952f7e746e79">osl::effect::</a>
+<a name="l00163"></a><a class="code" href="classosl_1_1effect_1_1Liberty8.html#ff06ddfe2dd11d4c51da952f7e746e79">00163</a> <a class="code" href="classosl_1_1effect_1_1Liberty8.html#ff06ddfe2dd11d4c51da952f7e746e79">Liberty8&lt;P&gt;::Liberty8</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>)
+<a name="l00164"></a>00164 {
+<a name="l00165"></a>00165   <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>(! boost::is_pointer&lt;State&gt;::value);
+<a name="l00169"></a>00169   assert(state.getPieceAt(target).template isOnBoardByOwner&lt;P&gt;());
+<a name="l00174"></a>00174   NearMask nearMask=NearMask::make&lt;State,P&gt;(state,target);
+<a name="l00179"></a>00179   <a class="code" href="classosl_1_1effect_1_1Liberty8.html#cd94a8fdbbe4dd5efbe3102e042e8ea9">mask</a> = NearMask::makeDirect(nearMask.uintValue() &amp; 0xff);
+<a name="l00180"></a>00180   <a class="code" href="classosl_1_1effect_1_1Liberty8.html#71adba9348a9925254998d359eac94a6">addMask</a>(state,target,nearMask,<a class="code" href="namespaceosl_1_1ptl.html#6ee6e796573f9c10a31e63f713aaa596">ptl::PtypeListIsBasic</a>());
+<a name="l00181"></a>00181 }
+<a name="l00182"></a>00182 
+<a name="l00183"></a>00183 <span class="preprocessor">#endif </span><span class="comment">/* _LIBERTY8_H */</span>
+<a name="l00184"></a>00184 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00185"></a>00185 <span class="comment">// ;;; mode:c++</span>
+<a name="l00186"></a>00186 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00187"></a>00187 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

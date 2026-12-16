@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkMove.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>checkMove.h</h1><a href="checkMove_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* checkMove.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _CHECKMOVE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _CHECKMOVE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="proofDisproof_8h.html">osl/checkmate/proofDisproof.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="pathEncoding_8h.html">osl/pathEncoding.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>checkmate
+<a name="l00013"></a>00013   {
+<a name="l00014"></a>00014     <span class="keyword">class </span>CheckHashRecord;
+<a name="l00015"></a>00015     <span class="keyword">class </span>TwinEntry;
+<a name="l00016"></a>00016     <span class="keyword">class </span>TwinTable;
+<a name="l00017"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html">00017</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html">MoveFlags</a>
+<a name="l00018"></a>00018     {
+<a name="l00019"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">00019</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a>;
+<a name="l00020"></a>00020     <span class="keyword">public</span>:
+<a name="l00021"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">00021</a>       <span class="keyword">enum</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">Constant</a> {
+<a name="l00023"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57ef9f290ac95ed2e9e7fa732dcb65ab2ae">00023</a>         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57ef9f290ac95ed2e9e7fa732dcb65ab2ae" title="手番に*否定的*な結果が判明した指手">Solved</a>=1,
+<a name="l00025"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57eba5de695fb07a0ee4bbc230b37df6ed5">00025</a>         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57eba5de695fb07a0ee4bbc230b37df6ed5" title="歩以外の中合いリスト.">BlockingBySacrifice</a>=2,
+<a name="l00027"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e621afb51f51fb47dbe03b6a04a8a1e48">00027</a>         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e621afb51f51fb47dbe03b6a04a8a1e48" title="歩飛角の不成の指手.">NoPromote</a>=4,
+<a name="l00029"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e02900e269a10d4d7121565f40b7fed75">00029</a>         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e02900e269a10d4d7121565f40b7fed75" title="捨駒の攻撃 最初は読まない">SacrificeAttack</a>=8,
+<a name="l00032"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e590c8d9915e078927b69f30cb6320c9e">00032</a>         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e590c8d9915e078927b69f30cb6320c9e" title="深さの浅い子供へのリンク.">Upward</a>=16,
+<a name="l00034"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd">00034</a>         <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html">ImmediateCheckmate</a>=32,
+<a name="l00035"></a>00035       };
+<a name="l00036"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#f32f19dd5e4842f7237a3d020ff72538">00036</a>       <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#f32f19dd5e4842f7237a3d020ff72538">MoveFlags</a>() : <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a>(0) {}
+<a name="l00037"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#68891ded17341822c61000cd7be3a089">00037</a>       <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html">MoveFlags</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#68891ded17341822c61000cd7be3a089">operator=</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">Constant</a> flag)
+<a name="l00038"></a>00038       {
+<a name="l00039"></a>00039         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(flag);
+<a name="l00040"></a>00040         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00041"></a>00041       }
+<a name="l00042"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#535472f937bdbc6893e89354adeb6bdf">00042</a>       <span class="keywordtype">void</span> <span class="keyword">set</span>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">Constant</a> flag)
+<a name="l00043"></a>00043       {
+<a name="l00044"></a>00044         assert((<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a> &amp; flag) == 0);
+<a name="l00045"></a>00045         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a> |= flag;
+<a name="l00046"></a>00046       }
+<a name="l00047"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#730bba6f6ea6107f8d8fd317d3f76aed">00047</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#730bba6f6ea6107f8d8fd317d3f76aed">unset</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">Constant</a> flag)
+<a name="l00048"></a>00048       {
+<a name="l00049"></a>00049         assert(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a> &amp; flag);
+<a name="l00050"></a>00050         <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a> ^= flag;
+<a name="l00051"></a>00051       }
+<a name="l00052"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">00052</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">isSet</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">Constant</a> flag)<span class="keyword"> const</span>
+<a name="l00053"></a>00053 <span class="keyword">      </span>{
+<a name="l00054"></a>00054         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a> &amp; flag;
+<a name="l00055"></a>00055       }
+<a name="l00056"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#005d58e423a806c5194da979fcb3e571">00056</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#005d58e423a806c5194da979fcb3e571">getFlags</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#b5c16ecc2dd085bd5f64b348f4aa1447">flags</a>; }
+<a name="l00057"></a>00057     };
+<a name="l00058"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html">00058</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html">MoveFilter</a>
+<a name="l00059"></a>00059     {
+<a name="l00060"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">00060</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">mask</a>;
+<a name="l00061"></a>00061     <span class="keyword">public</span>:
+<a name="l00062"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#b38cccdae9858b76a117f8e65501c7ed">00062</a>       <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#b38cccdae9858b76a117f8e65501c7ed">MoveFilter</a>() : <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">mask</a>(31)
+<a name="l00063"></a>00063       {
+<a name="l00064"></a>00064       }
+<a name="l00065"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">00065</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html">MoveFlags</a> flags)<span class="keyword"> const</span>
+<a name="l00066"></a>00066 <span class="keyword">      </span>{
+<a name="l00067"></a>00067         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">mask</a> &amp; flags.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#005d58e423a806c5194da979fcb3e571">getFlags</a>()) == 0;
+<a name="l00068"></a>00068       }
+<a name="l00069"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#2fc3d2316e19fca8987ad2100860097e">00069</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#2fc3d2316e19fca8987ad2100860097e">addTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">MoveFlags::Constant</a> flag)
+<a name="l00070"></a>00070       {
+<a name="l00071"></a>00071         assert(! <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(flag));
+<a name="l00072"></a>00072         <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">mask</a> ^= flag;
+<a name="l00073"></a>00073       }
+<a name="l00074"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#206fa057a26715752cdfeb97a84958de">00074</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e">MoveFlags::Constant</a> flag)<span class="keyword"> const</span>
+<a name="l00075"></a>00075 <span class="keyword">      </span>{
+<a name="l00076"></a>00076         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">mask</a> &amp; flag) == 0;
+<a name="l00077"></a>00077       }
+<a name="l00078"></a><a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#f34944ca12d1b610f9efa77f2b6654b2">00078</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#f34944ca12d1b610f9efa77f2b6654b2">getMask</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#e9778195acb9ab25ae3ed6d048eeaf16">mask</a>; }
+<a name="l00079"></a>00079     };
+<a name="l00080"></a>00080     std::ostream&amp; <a class="code" href="namespaceosl_1_1checkmate.html">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html">MoveFlags</a>);
+<a name="l00081"></a>00081     std::ostream&amp; <a class="code" href="namespaceosl_1_1checkmate.html">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html">MoveFilter</a>);
+<a name="l00085"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html">00085</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a>
+<a name="l00086"></a>00086     {
+<a name="l00088"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2">00088</a>       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>;  <span class="comment">// 8 byte</span>
+<a name="l00089"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">00089</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>;                <span class="comment">// 4 byte</span>
+<a name="l00090"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#0e13535d0e891ae75134c78a28c3fbb6">00090</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#0e13535d0e891ae75134c78a28c3fbb6">CheckMoveCore</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>(), <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *r=0) 
+<a name="l00091"></a>00091         : <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>(r), <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>(m)
+<a name="l00092"></a>00092       {
+<a name="l00093"></a>00093       }
+<a name="l00094"></a>00094     };
+<a name="l00098"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html">00098</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a>
+<a name="l00099"></a>00099     {
+<a name="l00100"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">00100</a>       <a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html">MoveFlags</a> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>;          <span class="comment">// 1 byte</span>
+<a name="l00102"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#77199b1d19a80f3c695a6acb3a27724a">00102</a> <span class="comment"></span>      <span class="keywordtype">signed</span> <span class="keywordtype">char</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#77199b1d19a80f3c695a6acb3a27724a" title="cost">cost_proof</a>, <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#8feab19672a6c48e26498561c8634d90">cost_disproof</a>; <span class="comment">// 2 byte</span>
+<a name="l00104"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#57d14737322cbd9500f6ba4fd18569f4">00104</a> <span class="comment"></span>      <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#57d14737322cbd9500f6ba4fd18569f4" title="H.">h_proof</a>, <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#3c7711110b01159233e43e201b3daef7">h_disproof</a>;       <span class="comment">// 4 byte</span>
+<a name="l00105"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#46881a25c592d5589fbd898213eaeb94">00105</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#46881a25c592d5589fbd898213eaeb94">CheckMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>(), <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *r=0) 
+<a name="l00106"></a>00106         : <a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手">CheckMoveCore</a>(m, r),
+<a name="l00107"></a>00107           <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#77199b1d19a80f3c695a6acb3a27724a" title="cost">cost_proof</a>(0), <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#8feab19672a6c48e26498561c8634d90">cost_disproof</a>(0), <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#57d14737322cbd9500f6ba4fd18569f4" title="H.">h_proof</a>(1), <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#3c7711110b01159233e43e201b3daef7">h_disproof</a>(1)
+<a name="l00108"></a>00108       {
+<a name="l00109"></a>00109       }
+<a name="l00110"></a><a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#afd37865da6e500a3fe60e80afbd7ced">00110</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#afd37865da6e500a3fe60e80afbd7ced">addCost</a>(<span class="keywordtype">unsigned</span>&amp; proof, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; disproof)<span class="keyword"> const</span>
+<a name="l00111"></a>00111 <span class="keyword">      </span>{
+<a name="l00112"></a>00112         assert(proof &amp;&amp; disproof);
+<a name="l00113"></a>00113         assert(<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#77199b1d19a80f3c695a6acb3a27724a" title="cost">cost_proof</a> &gt;= 0);
+<a name="l00114"></a>00114         assert(<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#8feab19672a6c48e26498561c8634d90">cost_disproof</a> &gt;= 0);
+<a name="l00115"></a>00115         proof += <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#77199b1d19a80f3c695a6acb3a27724a" title="cost">cost_proof</a>;
+<a name="l00116"></a>00116         disproof += <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#8feab19672a6c48e26498561c8634d90">cost_disproof</a>;
+<a name="l00117"></a>00117         assert(proof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の証明数の上限">ProofDisproof::PROOF_LIMIT</a>);
+<a name="l00118"></a>00118         assert(disproof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の反証数の上限">ProofDisproof::DISPROOF_LIMIT</a>);
+<a name="l00119"></a>00119       }
+<a name="l00125"></a>00125       <span class="keyword">inline</span> <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>* <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#5ea8ed7cb70a4804daff17d03c815d76" title="path の後に this を指した後に LoopDetection かどうか CheckHashRecord.h で定義">findLoop</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00126"></a>00126                                        <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル.">TwinTable</a>&amp; table) <span class="keyword">const</span>;
+<a name="l00127"></a>00127       <span class="keyword">inline</span> <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>* <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#6c4d7b8c48a5b837fb4837cc92d92b7b">findLoopInList</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path) <span class="keyword">const</span>;
+<a name="l00128"></a>00128     };
+<a name="l00129"></a><a class="code" href="namespaceosl_1_1checkmate.html">00129</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1checkmate.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; r)
+<a name="l00130"></a>00130     {
+<a name="l00131"></a>00131       <span class="keywordflow">if</span> (l.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a> == r.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>)
+<a name="l00132"></a>00132       {
+<a name="l00133"></a>00133         assert(l.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> == r.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>);
+<a name="l00134"></a>00134         <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00135"></a>00135       }
+<a name="l00136"></a>00136       assert(l.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> != r.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> || (l.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> == 0 &amp;&amp; r.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> == 0));
+<a name="l00137"></a>00137       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00138"></a>00138     }
+<a name="l00139"></a>00139   } <span class="comment">// namespace checkmate</span>
+<a name="l00140"></a>00140 } <span class="comment">// namespace osl</span>
+<a name="l00141"></a>00141 
+<a name="l00142"></a>00142 
+<a name="l00143"></a>00143 <span class="preprocessor">#endif </span><span class="comment">/* _CHECKMOVE_H */</span>
+<a name="l00144"></a>00144 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00145"></a>00145 <span class="comment">// ;;; mode:c++</span>
+<a name="l00146"></a>00146 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

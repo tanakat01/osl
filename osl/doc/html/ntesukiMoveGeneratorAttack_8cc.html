@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ntesukiMoveGeneratorAttack.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>ntesukiMoveGeneratorAttack.cc</h1><code>#include &quot;<a class="el" href="ntesukiMoveGenerator_8h-source.html">osl/ntesuki/ntesukiMoveGenerator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="neighboring8Direct_8h-source.html">osl/effect_util/neighboring8Direct.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="neighboring25Direct_8h-source.html">osl/effect_util/neighboring25Direct.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="canAttackInNMoves_8h-source.html">osl/move_classifier/canAttackInNMoves.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveAdaptor_8h-source.html">osl/move_classifier/moveAdaptor.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="safeMove_8h-source.html">osl/move_classifier/safeMove.h</a>&quot;</code><br>
+<code>#include &quot;osl/move_classifier/check.h&quot;</code><br>
+<code>#include &quot;osl/move_generator/escape.h&quot;</code><br>
+<code>#include &quot;<a class="el" href="legalMoves_8h-source.html">osl/move_generator/legalMoves.h</a>&quot;</code><br>
+<code>#include &quot;osl/move_generator/addEffect.h&quot;</code><br>
+<code>#include &quot;osl/move_generator/addEffect.tcc&quot;</code><br>
+<code>#include &quot;<a class="el" href="addEffect8_8h-source.html">osl/move_generator/addEffect8.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="kingWalk_8h-source.html">osl/move_generator/kingWalk.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="drop_8h-source.html">osl/move_generator/drop.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="dropAroundKing8_8h-source.html">osl/move_generator/dropAroundKing8.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="openKingRoad_8h-source.html">osl/move_generator/openKingRoad.h</a>&quot;</code><br>
+<code>#include &quot;osl/move_generator/capture.h&quot;</code><br>
+<code>#include &quot;osl/move_generator/capture.tcc&quot;</code><br>
+<code>#include &quot;<a class="el" href="captureEffectToAroundKing8_8h-source.html">osl/move_generator/captureEffectToAroundKing8.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="store_8h-source.html">osl/move_action/store.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="safeFilter_8h-source.html">osl/move_action/safeFilter.h</a>&quot;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+
+<p>
+<div class="dynheader">
+ntesukiMoveGeneratorAttack.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="ntesukiMoveGeneratorAttack_8cc__incl.gif" border="0" usemap="#ntesukiMoveGeneratorAttack.cc_map" alt=""></center>
+<map name="ntesukiMoveGeneratorAttack.cc_map">
+<area shape="rect" href="ntesukiMoveGenerator_8h.html" title="osl/ntesuki/ntesukiMoveGenerator.h" alt="" coords="1424,84,1672,111"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="2527,239,2719,265"><area shape="rect" href="moveAdaptor_8h.html" title="osl/move_classifier/moveAdaptor.h" alt="" coords="783,393,1025,420"><area shape="rect" href="neighboring8Direct_8h.html" title="osl/effect_util/neighboring8Direct.h" alt="" coords="3123,316,3365,343"><area shape="rect" href="neighboring25Direct_8h.html" title="osl/effect_util/neighboring25Direct.h" alt="" coords="3072,239,3323,265"><area shape="rect" href="canAttackInNMoves_8h.html" title="osl/move_classifier/canAttackInNMoves.h" alt="" coords="2737,393,3020,420"><area shape="rect" href="safeMove_8h.html" title="osl/move_classifier/safeMove.h" alt="" coords="185,393,404,420"><area shape="rect" href="legalMoves_8h.html" title="osl/move_generator/legalMoves.h" alt="" coords="2499,161,2733,188"><area shape="rect" href="addEffect8_8h.html" title="osl/move_generator/addEffect8.h" alt="" coords="3169,161,3401,188"><area shape="rect" href="store_8h.html" title="osl/move_action/store.h" alt="" coords="2824,239,2997,265"><area shape="rect" href="kingWalk_8h.html" title="osl/move_generator/kingWalk.h" alt="" coords="1323,161,1541,188"><area shape="rect" href="drop_8h.html" title="osl/move_generator/drop.h" alt="" coords="1171,316,1365,343"><area shape="rect" href="dropAroundKing8_8h.html" title="osl/move_generator/dropAroundKing8.h" alt="" coords="955,161,1229,188"><area shape="rect" href="openKingRoad_8h.html" title="osl/move_generator/openKingRoad.h" alt="" coords="1565,161,1821,188"><area shape="rect" href="captureEffectToAroundKing8_8h.html" title="osl/move_generator/captureEffectToAroundKing8.h" alt="" coords="2077,161,2421,188"><area shape="rect" href="safeFilter_8h.html" title="osl/move_action/safeFilter.h" alt="" coords="343,316,540,343"><area shape="rect" href="ntesukiMoveList_8h.html" title="osl/ntesuki/ntesukiMoveList.h" alt="" coords="1845,161,2053,188"><area shape="rect" href="ntesukiMove_8h.html" title="osl/ntesuki/ntesukiMove.h" alt="" coords="1981,239,2165,265"><area shape="rect" href="ntesukiExceptions_8h.html" title="osl/ntesuki/ntesukiExceptions.h" alt="" coords="1720,316,1939,343"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="2309,316,2504,343"><area shape="rect" href="check___8h.html" title="osl/move_classifier/check_.h" alt="" coords="1605,239,1805,265"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2291,471,2381,497"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="2036,625,2129,652"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2037,548,2128,575"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1267,548,1371,575"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="3348,625,3457,652"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="2755,316,2947,343"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="2528,316,2731,343"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="1825,393,2004,420"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="3145,393,3313,420"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="3053,471,3163,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2605,471,2693,497"><area shape="rect" href="classifierTraits_8h.html" title="osl/move_classifier/classifierTraits.h" alt="" coords="52,548,297,575"><area shape="rect" href="kingOpenMove_8h.html" title="osl/move_classifier/kingOpenMove.h" alt="" coords="204,471,455,497"><area shape="rect" href="pieceOnBoard_8h.html" title="osl/move_generator/pieceOnBoard.h" alt="" coords="1389,316,1645,343"><area shape="rect" href="move__action_2concept_8h.html" title="osl/move_action/concept.h" alt="" coords="1049,393,1241,420"><area shape="rect" href="pieceOnBoard_8tcc.html" title="osl/move_generator/pieceOnBoard.tcc" alt="" coords="1112,239,1379,265"><area shape="rect" href="drop_8tcc.html" title="osl/move_generator/drop.tcc" alt="" coords="832,239,1037,265"><area shape="rect" href="toAroundKing8Filter_8h.html" title="osl/move_action/toAroundKing8Filter.h" alt="" coords="564,316,828,343"><area shape="rect" href="centering3x3_8h.html" title="osl/centering3x3.h" alt="" coords="1316,393,1455,420"><area shape="rect" href="captureFrom_8h.html" title="osl/move_action/captureFrom.h" alt="" coords="2013,316,2235,343"></map>
+</div>
+
+<p>
+<a href="ntesukiMoveGeneratorAttack_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ntesuki.html">osl::ntesuki</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1CaptureHelper.html">osl::ntesuki::CaptureHelper&lt; P &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ntesuki.html#fdc548aa50db78a34d00a028557041d5">osl::ntesuki::hasEffectByBigPieces</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const Player player, const Position pos)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ntesuki.html#87f7b56cf2c1cfe1f27833965d9b26ad">osl::ntesuki::getCheckMoves</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, MoveVector &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ntesuki.html#bafd087e828b3c2c9cf7953840528765">osl::ntesuki::capture</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, move_action::Store <a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

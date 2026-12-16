@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ncores.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ncores.cc</h1><a href="ncores_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="ncores_8h.html">osl/misc/ncores.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a>00004 <span class="preprocessor">#if defined(__linux)</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#   include &lt;unistd.h&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#elif defined(__APPLE__)</span>
+<a name="l00007"></a>00007 <span class="preprocessor"></span><span class="preprocessor">#   include &lt;mach/mach.h&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#   include &lt;mach/machine.h&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#elif defined(__FreeBSD__)</span>
+<a name="l00010"></a>00010 <span class="preprocessor"></span><span class="preprocessor">#   include &lt;sys/types.h&gt;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#   include &lt;sys/sysctl.h&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#   include &lt;unistd.h&gt;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#endif</span>
+<a name="l00014"></a>00014 <span class="preprocessor"></span>
+<a name="l00015"></a>00015 <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1misc.html" title="Returns number of logical processors (i.e.">osl::misc::</a>
+<a name="l00016"></a><a class="code" href="namespaceosl_1_1misc.html">00016</a> <a class="code" href="namespaceosl_1_1misc.html" title="Returns number of logical processors (i.e.">ncores</a>() {
+<a name="l00017"></a>00017   <span class="keywordtype">int</span> cpuCount = 1;
+<a name="l00018"></a>00018 
+<a name="l00019"></a>00019 <span class="preprocessor">#if defined(__linux)</span>
+<a name="l00020"></a>00020 <span class="preprocessor"></span>  cpuCount = sysconf(_SC_NPROCESSORS_ONLN);
+<a name="l00021"></a>00021 <span class="preprocessor">#elif defined(__APPLE__)</span>
+<a name="l00022"></a>00022 <span class="preprocessor"></span>  kern_return_t kr;
+<a name="l00023"></a>00023   <span class="keyword">struct </span>host_basic_info hostinfo;
+<a name="l00024"></a>00024   mach_msg_type_number_t count = HOST_BASIC_INFO_COUNT;
+<a name="l00025"></a>00025   kr = host_info(mach_host_self(), HOST_BASIC_INFO, (host_info_t)&amp;hostinfo, &amp;count);
+<a name="l00026"></a>00026   <span class="keywordflow">if</span>(kr == KERN_SUCCESS) {
+<a name="l00027"></a>00027     cpuCount = hostinfo.avail_cpus;
+<a name="l00028"></a>00028   }
+<a name="l00029"></a>00029 <span class="preprocessor">#endif</span>
+<a name="l00030"></a>00030 <span class="preprocessor"></span>
+<a name="l00031"></a>00031 <span class="preprocessor">#if 0</span>
+<a name="l00032"></a>00032 <span class="preprocessor"></span><span class="preprocessor">#if defined(__WIN32) || defined(__WIN64)</span>
+<a name="l00033"></a>00033 <span class="preprocessor"></span>  {
+<a name="l00034"></a>00034     SYSTEM_INFO    si;
+<a name="l00035"></a>00035     GetSystemInfo(&amp;si);
+<a name="l00036"></a>00036     cpuCount = si.dwNumberOfProcessors;
+<a name="l00037"></a>00037   }
+<a name="l00038"></a>00038 <span class="preprocessor">#endif</span>
+<a name="l00039"></a>00039 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00040"></a>00040 <span class="preprocessor"></span>
+<a name="l00041"></a>00041 <span class="preprocessor">#ifdef __FreeBSD__</span>
+<a name="l00042"></a>00042 <span class="preprocessor"></span>  cpuCount = sysconf(_SC_NPROCESSORS_ONLN);
+<a name="l00043"></a>00043 <span class="preprocessor">#endif</span>
+<a name="l00044"></a>00044 <span class="preprocessor"></span>
+<a name="l00045"></a>00045   assert(cpuCount &gt; 0);
+<a name="l00046"></a>00046   <span class="keywordflow">return</span> cpuCount;
+<a name="l00047"></a>00047 }
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049 <span class="comment">/*</span>
+<a name="l00050"></a>00050 <span class="comment"> * Alternative is</span>
+<a name="l00051"></a>00051 <span class="comment"> *   &lt;sched.h&gt;</span>
+<a name="l00052"></a>00052 <span class="comment"> *   CPU_COUNT (cpusetp)</span>
+<a name="l00053"></a>00053 <span class="comment"> * It is available for glibc 2.6</span>
+<a name="l00054"></a>00054 <span class="comment"> * See http://www.nabble.com/-gomp--Speed-up-and-improve-CPU-number-checking-t3681303.html</span>
+<a name="l00055"></a>00055 <span class="comment"> *</span>
+<a name="l00056"></a>00056 <span class="comment"> */</span>
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; mode:c++</span>
+<a name="l00061"></a>00061 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00062"></a>00062 <span class="comment">// ;;; End:</span>
+<a name="l00063"></a>00063 
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::checkmate::FixedDepthSolverExt</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>      </li>
+      <li><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html">osl::checkmate::FixedDepthSolverExt</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#pub-methods">Public メソッド</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::checkmate::FixedDepthSolverExt</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::checkmate::FixedDepthSolverExt" --><!-- doxytag: inherits="osl::checkmate::FixedDepthSearcher" -->
+<p><code>#include &lt;<a class="el" href="fixedDepthSolverExt_8h_source.html">fixedDepthSolverExt.h</a>&gt;</code></p>
+<div class="dynheader">
+osl::checkmate::FixedDepthSolverExtに対する継承グラフ</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1checkmate_1_1FixedDepthSolverExt__inherit__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1FixedDepthSolverExt_inherit__map" alt="Inheritance graph"/></div>
+<map name="osl_1_1checkmate_1_1FixedDepthSolverExt_inherit__map" id="osl_1_1checkmate_1_1FixedDepthSolverExt_inherit__map">
+<area shape="rect" id="node2" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋." alt="" coords="7,5,263,35"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+<div class="dynheader">
+osl::checkmate::FixedDepthSolverExtのコラボレーション図</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1checkmate_1_1FixedDepthSolverExt__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1FixedDepthSolverExt_coll__map" alt="Collaboration graph"/></div>
+<map name="osl_1_1checkmate_1_1FixedDepthSolverExt_coll__map" id="osl_1_1checkmate_1_1FixedDepthSolverExt_coll__map">
+<area shape="rect" id="node2" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋." alt="" coords="2464,248,2720,277"/><area shape="rect" id="node4" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒" alt="" coords="2231,248,2380,277"/><area shape="rect" id="node6" href="classosl_1_1SimpleState.html" title="osl::SimpleState" alt="" coords="1457,221,1583,251"/><area shape="rect" id="node8" href="classosl_1_1CArray.html" title="osl::CArray\&lt; Piece, Piece::SIZE \&gt;" alt="" coords="701,261,936,291"/><area shape="rect" id="node10" href="classosl_1_1CArray.html" title="osl::CArray\&lt; T, Capacity \&gt;" alt="" coords="7,343,196,372"/><area shape="rect" id="node12" href="classosl_1_1CArray.html" title="osl::CArray\&lt; BitXmask, 2 \&gt;" alt="" coords="720,316,917,345"/><area shape="rect" id="node19" href="classosl_1_1CArray.html" title="osl::CArray\&lt; Piece, Square::SIZE \&gt;" alt="" coords="696,155,941,184"/><area shape="rect" id="node22" href="classosl_1_1CArray.html" title="osl::CArray\&lt; CArray\&lt; char, PTYPE_SIZE&#45;PTYPE_BASIC_MIN \&gt;, 2 \&gt;" alt="" coords="599,208,1039,237"/><area shape="rect" id="node25" href="classosl_1_1CArray.html" title="osl::CArray\&lt; PieceMask, 2 \&gt;" alt="" coords="717,371,920,400"/><area shape="rect" id="node34" href="classosl_1_1CArray.html" title="osl::CArray\&lt; EffectedNum, 40 \&gt;" alt="" coords="705,556,932,585"/><area shape="rect" id="node37" href="classosl_1_1CArray.html" title="osl::CArray\&lt; BoardMask, 2 \&gt;" alt="" coords="1124,641,1332,671"/><area shape="rect" id="node45" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MobilityContent, 8 \&gt;" alt="" coords="701,428,936,457"/><area shape="rect" id="node49" href="classosl_1_1CArray.html" title="osl::CArray\&lt; NumBitmapEffect, Square::SIZE \&gt;" alt="" coords="1065,532,1391,561"/><area shape="rect" id="node53" href="classosl_1_1CArray.html" title="osl::CArray\&lt; uint64_t, 2 \&gt;" alt="" coords="1648,112,1837,141"/><area shape="rect" id="node15" href="classosl_1_1PieceMask.html" title="駒番号のビットセット." alt="" coords="761,13,876,43"/><area shape="rect" id="node40" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0&#45;39 : 0&#45;39の利き40&#45;47 : 32&#45;39の長い利き48&#45;53 : 黒の利きの数(sentinelを合わせて6bit)54&#45;59 : 白の利きの数(sen..." alt="" coords="1417,141,1623,171"/><area shape="rect" id="node30" href="classosl_1_1effect_1_1NumSimpleEffectTable.html" title="局面全体の利きデータ." alt="" coords="1861,487,2096,516"/><area shape="rect" id="node32" href="classosl_1_1effect_1_1EffectedNumTable.html" title="osl::effect::EffectedNumTable" alt="" coords="1417,605,1623,635"/><area shape="rect" id="node43" href="classosl_1_1mobility_1_1MobilityTable.html" title="駒番号からMobilityContentを得る" alt="" coords="1428,487,1612,516"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+
+<p><a href="classosl_1_1checkmate_1_1FixedDepthSolverExt-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1FixedDepthSolverExt_1_1SetProofPieces.html">SetProofPieces</a></td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#aca65bc89de6114c65a2cc683ab1824b3">FixedDepthSolverExt</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#af4ad06ac3a7aefc3549624cc94aa693c">FixedDepthSolverExt</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;s)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#adb2416049157860350e8bc56cfe9edae">hasCheckmateMove</a> (int depth, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">stateがPから詰む局面かを返す.  <a href="#adb2416049157860350e8bc56cfe9edae"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#a1c6f2ebc72e3b5e87ef68edd3e46688f">hasCheckmateWithGuide</a> (int depth, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;guide, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">guide を最初に試す． guide.isNormal() である必要はあるが，その局面でvalid でなくても良い  <a href="#a1c6f2ebc72e3b5e87ef68edd3e46688f"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#ae74312defe0d02f3140db3ff3f298aad">hasEscapeMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> last_move, int depth, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">stateがPによって詰んでいる局面かを返す.  <a href="#ae74312defe0d02f3140db3ff3f298aad"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#a34b0c152def09a72a92b9049936aec94">hasEscapeByMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> next_move, int depth, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;check_move, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">next_move を指して逃げられるかどうかを調べる  <a href="#a34b0c152def09a72a92b9049936aec94"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#a8a22ad0f91fcc496df47f2a3d7676b1b">hasCheckmateMoveOfTurn</a> (int depth, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#ad572957a13363a165601235d5a4a8522">hasCheckmateWithGuideOfTurn</a> (int depth, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;guide, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSolverExt.html#a754aaca8b94bc8dafc068740017cd9ac">hasEscapeByMoveOfTurn</a> (<a class="el" href="classosl_1_1Move.html">Move</a> next_move, int depth, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;check_move, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;proof_pieces)</td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="fixedDepthSolverExt_8h_source.html">fixedDepthSolverExt.h</a> の <a class="el" href="fixedDepthSolverExt_8h_source.html#l00011">11</a> 行で定義されています。</p>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="aca65bc89de6114c65a2cc683ab1824b3"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::FixedDepthSolverExt" ref="aca65bc89de6114c65a2cc683ab1824b3" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::FixedDepthSolverExt::FixedDepthSolverExt </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00037">37</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="af4ad06ac3a7aefc3549624cc94aa693c"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::FixedDepthSolverExt" ref="af4ad06ac3a7aefc3549624cc94aa693c" args="(NumEffectState &amp;s)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::FixedDepthSolverExt::FixedDepthSolverExt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00042">42</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="adb2416049157860350e8bc56cfe9edae"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasCheckmateMove" ref="adb2416049157860350e8bc56cfe9edae" args="(int depth, Move &amp;best_move, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasCheckmateMove&lt; WHITE &gt; </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>stateがPから詰む局面かを返す. </p>
+<p>stateの手番はPと一致しているという前提 </p>
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02746">osl::checkmate::Dfpn::proofOracleAttack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8a22ad0f91fcc496df47f2a3d7676b1b"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasCheckmateMoveOfTurn" ref="a8a22ad0f91fcc496df47f2a3d7676b1b" args="(int depth, Move &amp;best_move, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasCheckmateMoveOfTurn </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00063">63</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedDepthSearcher_8h_source.html#l00043">osl::checkmate::FixedDepthSearcher::state</a>, と <a class="el" href="simpleState_8h_source.html#l00220">osl::SimpleState::turn()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1c6f2ebc72e3b5e87ef68edd3e46688f"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasCheckmateWithGuide" ref="a1c6f2ebc72e3b5e87ef68edd3e46688f" args="(int depth, Move &amp;guide, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasCheckmateWithGuide </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>guide</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>guide を最初に試す． guide.isNormal() である必要はあるが，その局面でvalid でなくても良い </p>
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l01125">osl::Move::from()</a>, <a class="el" href="basic__type_8h_source.html#l01150">osl::Move::isDrop()</a>, <a class="el" href="basic__type_8h_source.html#l01088">osl::Move::isNormal()</a>, <a class="el" href="basic__type_8h_source.html#l00929">osl::Piece::isPtype()</a>, <a class="el" href="basic__type_8h_source.html#l00093">osl::KING</a>, <a class="el" href="basic__type_8h_source.html#l01231">osl::Move::newCapture()</a>, <a class="el" href="simpleState_8h_source.html#l00170">osl::SimpleState::pieceOnBoard()</a>, <a class="el" href="basic__type_8h_source.html#l01155">osl::Move::ptype()</a>, <a class="el" href="fixedDepthSearcher_8h_source.html#l00043">osl::checkmate::FixedDepthSearcher::state</a>, と <a class="el" href="basic__type_8h_source.html#l01132">osl::Move::to()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad572957a13363a165601235d5a4a8522"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasCheckmateWithGuideOfTurn" ref="ad572957a13363a165601235d5a4a8522" args="(int depth, Move &amp;guide, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasCheckmateWithGuideOfTurn </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>guide</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedDepthSearcher_8h_source.html#l00043">osl::checkmate::FixedDepthSearcher::state</a>, と <a class="el" href="simpleState_8h_source.html#l00220">osl::SimpleState::turn()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a34b0c152def09a72a92b9049936aec94"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasEscapeByMove" ref="a34b0c152def09a72a92b9049936aec94" args="(Move next_move, int depth, Move &amp;check_move, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasEscapeByMove&lt; WHITE &gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>next_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>check_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>next_move を指して逃げられるかどうかを調べる </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>check_move</em>&nbsp;</td><td>詰の場合の攻撃側の指手 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>depth</em>&nbsp;</td><td>next_move を指した後からカウント </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00049">49</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="numEffectState_8h_source.html#l00683">osl::NumEffectState::makeUnmakeMove()</a>, と <a class="el" href="fixedDepthSearcher_8h_source.html#l00043">osl::checkmate::FixedDepthSearcher::state</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, と <a class="el" href="dfpn_8cc_source.html#l02872">osl::checkmate::Dfpn::proofOracleDefense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a754aaca8b94bc8dafc068740017cd9ac"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasEscapeByMoveOfTurn" ref="a754aaca8b94bc8dafc068740017cd9ac" args="(Move next_move, int depth, Move &amp;check_move, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasEscapeByMoveOfTurn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>next_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>check_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00083">83</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedDepthSearcher_8h_source.html#l00043">osl::checkmate::FixedDepthSearcher::state</a>, と <a class="el" href="simpleState_8h_source.html#l00220">osl::SimpleState::turn()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae74312defe0d02f3140db3ff3f298aad"></a><!-- doxytag: member="osl::checkmate::FixedDepthSolverExt::hasEscapeMove" ref="ae74312defe0d02f3140db3ff3f298aad" args="(Move last_move, int depth, PieceStand &amp;proof_pieces)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">checkmate::ProofDisproof</a> osl::checkmate::FixedDepthSolverExt::hasEscapeMove&lt; WHITE &gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>proof_pieces</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>stateがPによって詰んでいる局面かを返す. </p>
+<p>王手がかかっていない時には呼ばない stateの手番はalt(P)と一致しているという前提 stateはPによって王手がかかっているという前提 </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>last_move</em>&nbsp;</td><td>打ち歩詰めの判定に必要 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a> の <a class="el" href="fixedDepthSolverExt_8cc_source.html#l00120">120</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="fixedDepthSolverExt_8h_source.html">fixedDepthSolverExt.h</a></li>
+<li><a class="el" href="fixedDepthSolverExt_8cc_source.html">fixedDepthSolverExt.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

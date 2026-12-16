@@ -1,0 +1,284 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>simpleState.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>simpleState.tcc</h1><a href="simpleState_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* simpleState.tcc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _SIMPLE_STATE_TCC</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _SIMPLE_STATE_TCC</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a><a class="code" href="namespaceosl_1_1simple__state__detail.html">00010</a>   <span class="keyword">namespace </span>simple_state_detail
+<a name="l00011"></a>00011   {
+<a name="l00012"></a>00012     <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> checkDone&gt; <span class="keyword">struct </span>CheckDoneIf;
+<a name="l00013"></a><a class="code" href="structosl_1_1simple__state__detail_1_1CheckDoneIf_3_01true_01_4.html">00013</a>     <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span>CheckDoneIf&lt;true&gt;
+<a name="l00014"></a>00014     {
+<a name="l00015"></a>00015       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Action&gt;
+<a name="l00016"></a><a class="code" href="structosl_1_1simple__state__detail_1_1CheckDoneIf_3_01true_01_4.html#c5ea481db0aae5fa23f95a242b8364d1">00016</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> done(Action&amp; a) { <span class="keywordflow">return</span> a.done(); }
+<a name="l00017"></a>00017     };
+<a name="l00018"></a><a class="code" href="structosl_1_1simple__state__detail_1_1CheckDoneIf_3_01false_01_4.html">00018</a>     <span class="keyword">template</span> &lt;&gt; <span class="keyword">struct </span>CheckDoneIf&lt;false&gt;
+<a name="l00019"></a>00019     {
+<a name="l00020"></a>00020       <span class="keyword">template</span> &lt;<span class="keyword">class</span> Action&gt;
+<a name="l00021"></a><a class="code" href="structosl_1_1simple__state__detail_1_1CheckDoneIf_3_01false_01_4.html#490cff72e7ec529c91bb31816b9712c7">00021</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> done(Action&amp;) { <span class="keywordflow">return</span> <span class="keyword">false</span>; }
+<a name="l00022"></a>00022     };
+<a name="l00023"></a>00023   } <span class="comment">// simple_state_detail namespace</span>
+<a name="l00024"></a>00024 }
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Action&gt;
+<a name="l00027"></a><a class="code" href="classosl_1_1state_1_1SimpleState.html#8cbf9a0f3590f6c329708b954f8768fc">00027</a> <span class="keywordtype">void</span> osl::SimpleState::forEachEffectOfPiece(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece,Action &amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)<span class="keyword"> const </span>
+<a name="l00028"></a>00028 <span class="keyword"></span>{
+<a name="l00029"></a>00029   <a class="code" href="classosl_1_1Position.html">Position</a> piecePosition = piece.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00030"></a>00030   <span class="keywordflow">switch</span> (piece.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>()) {
+<a name="l00031"></a>00031   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PAWN</a>): forEachEffectOfPiece&lt;WHITE,PAWN,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00032"></a>00032   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">LANCE</a>): forEachEffectOfPiece&lt;WHITE,LANCE,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00033"></a>00033   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">KNIGHT</a>): forEachEffectOfPiece&lt;WHITE,KNIGHT,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00034"></a>00034   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">SILVER</a>): forEachEffectOfPiece&lt;WHITE,SILVER,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00035"></a>00035   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PPAWN</a>): forEachEffectOfPiece&lt;WHITE,PPAWN,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00036"></a>00036   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PLANCE</a>): forEachEffectOfPiece&lt;WHITE,PLANCE,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00037"></a>00037   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PKNIGHT</a>): forEachEffectOfPiece&lt;WHITE,PKNIGHT,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00038"></a>00038   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PSILVER</a>): forEachEffectOfPiece&lt;WHITE,PSILVER,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00039"></a>00039   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">GOLD</a>): forEachEffectOfPiece&lt;WHITE,GOLD,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00040"></a>00040   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">BISHOP</a>): forEachEffectOfPiece&lt;WHITE,BISHOP,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00041"></a>00041   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PBISHOP</a>): forEachEffectOfPiece&lt;WHITE,PBISHOP,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00042"></a>00042   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">ROOK</a>): forEachEffectOfPiece&lt;WHITE,ROOK,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00043"></a>00043   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PROOK</a>): forEachEffectOfPiece&lt;WHITE,PROOK,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00044"></a>00044   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">KING</a>): forEachEffectOfPiece&lt;WHITE,KING,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00045"></a>00045   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PAWN</a>): forEachEffectOfPiece&lt;BLACK,PAWN,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00046"></a>00046   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">LANCE</a>): forEachEffectOfPiece&lt;BLACK,LANCE,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00047"></a>00047   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">KNIGHT</a>): forEachEffectOfPiece&lt;BLACK,KNIGHT,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00048"></a>00048   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">SILVER</a>): forEachEffectOfPiece&lt;BLACK,SILVER,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00049"></a>00049   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PPAWN</a>): forEachEffectOfPiece&lt;BLACK,PPAWN,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00050"></a>00050   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PLANCE</a>): forEachEffectOfPiece&lt;BLACK,PLANCE,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00051"></a>00051   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PKNIGHT</a>): forEachEffectOfPiece&lt;BLACK,PKNIGHT,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00052"></a>00052   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PSILVER</a>): forEachEffectOfPiece&lt;BLACK,PSILVER,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00053"></a>00053   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">GOLD</a>): forEachEffectOfPiece&lt;BLACK,GOLD,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00054"></a>00054   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">BISHOP</a>): forEachEffectOfPiece&lt;BLACK,BISHOP,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00055"></a>00055   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PBISHOP</a>): forEachEffectOfPiece&lt;BLACK,PBISHOP,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00056"></a>00056   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">ROOK</a>): forEachEffectOfPiece&lt;BLACK,ROOK,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00057"></a>00057   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PROOK</a>): forEachEffectOfPiece&lt;BLACK,PROOK,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00058"></a>00058   <span class="keywordflow">case</span> <a class="code" href="ptype_8h.html#85c93ced54d11c64b0dc9f0541516d10">NEW_PTYPEO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">KING</a>): forEachEffectOfPiece&lt;BLACK,KING,Action&gt;(piecePosition,action); <span class="keywordflow">break</span>;
+<a name="l00059"></a>00059   <span class="keywordflow">default</span>: assert(0);
+<a name="l00060"></a>00060   }
+<a name="l00061"></a>00061 }
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063 <span class="keyword">template</span> &lt;osl::Player P, osl::Ptype Type, <span class="keyword">class</span> Action&gt;
+<a name="l00064"></a><a class="code" href="classosl_1_1state_1_1SimpleState.html#e1bf022b1c2c6d1e5e6b6942fdf9e6fa">00064</a> <span class="keywordtype">void</span> osl::SimpleState::forEachEffectPtype(<a class="code" href="classosl_1_1Position.html">Position</a> pos,Action &amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)<span class="keyword"> const</span>
+<a name="l00065"></a>00065 <span class="keyword"></span>{
+<a name="l00066"></a>00066   forEachEffectPtypeDirection&lt;P,Type,UL,Action&gt;(pos,action);
+<a name="l00067"></a>00067   forEachEffectPtypeDirection&lt;P,Type,UR,Action&gt;(pos,action);
+<a name="l00068"></a>00068   forEachEffectPtypeDirection&lt;P,Type,L,Action&gt;(pos,action);
+<a name="l00069"></a>00069   forEachEffectPtypeDirection&lt;P,Type,R,Action&gt;(pos,action);
+<a name="l00070"></a>00070   forEachEffectPtypeDirection&lt;P,Type,DL,Action&gt;(pos,action);
+<a name="l00071"></a>00071   forEachEffectPtypeDirection&lt;P,Type,D,Action&gt;(pos,action);
+<a name="l00072"></a>00072   forEachEffectPtypeDirection&lt;P,Type,DR,Action&gt;(pos,action);
+<a name="l00073"></a>00073   forEachEffectPtypeDirection&lt;P,Type,UUL,Action&gt;(pos,action);
+<a name="l00074"></a>00074   forEachEffectPtypeDirection&lt;P,Type,UUR,Action&gt;(pos,action);
+<a name="l00075"></a>00075   <span class="comment">// U</span>
+<a name="l00076"></a>00076   <span class="keywordflow">if</span> (Type!=<a class="code" href="namespaceosl.html">LANCE</a> &amp;&amp; Type!=<a class="code" href="namespaceosl.html">ROOK</a>) {
+<a name="l00077"></a>00077     forEachEffectPtypeDirection&lt;P,Type,U,Action&gt;(pos,action);
+<a name="l00078"></a>00078   }
+<a name="l00079"></a>00079   <span class="keywordflow">else</span>{
+<a name="l00080"></a>00080     <a class="code" href="classosl_1_1Position.html">Position</a> pos1=pos-DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00081"></a>00081     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos1);
+<a name="l00082"></a>00082     <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()) {
+<a name="l00083"></a>00083       pos1-=DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00084"></a>00084       <span class="keywordflow">while</span>((p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos1)).isEmpty()) {
+<a name="l00085"></a>00085         pos1-=DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00086"></a>00086       }
+<a name="l00087"></a>00087       <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo=p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>();
+<a name="l00088"></a>00088       <span class="keywordtype">int</span> moveMask=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(<a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo))&amp;
+<a name="l00089"></a>00089         <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>;
+<a name="l00090"></a>00090       <span class="keywordtype">int</span> playerMask= (~(<span class="keyword">static_cast&lt;</span><span class="keywordtype">signed</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(ptypeo)&gt;&gt;31)) ^
+<a name="l00091"></a>00091         PlayerTraits&lt;P&gt;::mask;
+<a name="l00092"></a>00092       <span class="keywordflow">if</span> ((moveMask&amp;playerMask)!=0 &amp;&amp; <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(<a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo))==Type ) {
+<a name="l00093"></a>00093         action.template doAction&lt;P&gt;(p,pos);
+<a name="l00094"></a>00094       }
+<a name="l00095"></a>00095     }
+<a name="l00096"></a>00096     <span class="keywordflow">else</span>{
+<a name="l00097"></a>00097       <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo=p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>();
+<a name="l00098"></a>00098       <span class="keywordtype">int</span> moveMask=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(<a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo))&amp;
+<a name="l00099"></a>00099         (<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>);
+<a name="l00100"></a>00100       <span class="keywordtype">int</span> playerMask= (~(<span class="keyword">static_cast&lt;</span><span class="keywordtype">signed</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(ptypeo)&gt;&gt;31)) ^
+<a name="l00101"></a>00101         PlayerTraits&lt;P&gt;::mask;
+<a name="l00102"></a>00102       <span class="keywordflow">if</span> ((moveMask&amp;playerMask)!=0 &amp;&amp; <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(<a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo))==Type) {
+<a name="l00103"></a>00103         action.template doAction&lt;P&gt;(p,pos);
+<a name="l00104"></a>00104       }
+<a name="l00105"></a>00105     }
+<a name="l00106"></a>00106   }
+<a name="l00107"></a>00107   <span class="keywordflow">if</span> (Type==<a class="code" href="namespaceosl.html">BISHOP</a>) {
+<a name="l00108"></a>00108     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> num=36;num&lt;=37;num++) {
+<a name="l00109"></a>00109       <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#5b2792f103a6b43003a4c7c36653a961">getPieceOf</a>(num);
+<a name="l00110"></a>00110       <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;()) {
+<a name="l00111"></a>00111         <a class="code" href="classosl_1_1Position.html">Position</a> pos1=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00112"></a>00112         <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> effect=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="ptypeo が，自分から offset のところに効きを持つか? U除く">getEffectNotLongU</a>(p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(),pos,pos1);
+<a name="l00113"></a>00113         <span class="keywordflow">if</span> (effect.<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>()) {
+<a name="l00114"></a>00114           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=effect.<a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>();
+<a name="l00115"></a>00115           <a class="code" href="classosl_1_1Position.html">Position</a> pos2=pos1+offset;
+<a name="l00116"></a>00116           <span class="keywordflow">do</span>{
+<a name="l00117"></a>00117             <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos2).isEmpty()) <span class="keywordflow">goto</span> retryBIshop;
+<a name="l00118"></a>00118             pos2+=offset;
+<a name="l00119"></a>00119           } <span class="keywordflow">while</span>(pos2!=pos);
+<a name="l00120"></a>00120           action.template doAction&lt;P&gt;(p,pos);
+<a name="l00121"></a>00121         }
+<a name="l00122"></a>00122       retryBIshop:;
+<a name="l00123"></a>00123       }
+<a name="l00124"></a>00124     }
+<a name="l00125"></a>00125   }
+<a name="l00126"></a>00126   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (Type==<a class="code" href="namespaceosl.html">ROOK</a>) {
+<a name="l00127"></a>00127     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> num=38;num&lt;=39;num++) {
+<a name="l00128"></a>00128       <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#5b2792f103a6b43003a4c7c36653a961">getPieceOf</a>(num);
+<a name="l00129"></a>00129       <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;()) {
+<a name="l00130"></a>00130         <a class="code" href="classosl_1_1Position.html">Position</a> pos1=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00131"></a>00131         <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> effect=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="ptypeo が，自分から offset のところに効きを持つか? U除く">getEffectNotLongU</a>(p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(),pos,pos1);
+<a name="l00132"></a>00132         <span class="keywordflow">if</span> (effect.<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>()) {
+<a name="l00133"></a>00133           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=effect.<a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>();
+<a name="l00134"></a>00134           <a class="code" href="classosl_1_1Position.html">Position</a> pos2=pos1+offset;
+<a name="l00135"></a>00135           <span class="keywordflow">do</span>{
+<a name="l00136"></a>00136             <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos2).isEmpty()) <span class="keywordflow">goto</span> retryRook;
+<a name="l00137"></a>00137             pos2+=offset;
+<a name="l00138"></a>00138           } <span class="keywordflow">while</span>(pos2!=pos);
+<a name="l00139"></a>00139           action.template doAction&lt;P&gt;(p,pos);
+<a name="l00140"></a>00140         }
+<a name="l00141"></a>00141       retryRook:;
+<a name="l00142"></a>00142       }
+<a name="l00143"></a>00143     }
+<a name="l00144"></a>00144   }
+<a name="l00145"></a>00145 }
+<a name="l00146"></a>00146 
+<a name="l00147"></a>00147 
+<a name="l00148"></a>00148 <span class="keyword">template</span> &lt;osl::Player P, <span class="keyword">class</span> Action,<span class="keywordtype">bool</span> checkDone, <span class="keyword">class</span> PositionCheck&gt;
+<a name="l00149"></a>00149 <span class="keyword">inline</span>
+<a name="l00150"></a>00150 <span class="keywordtype">void</span> osl::SimpleState::
+<a name="l00151"></a><a class="code" href="classosl_1_1state_1_1SimpleState.html#22c1c13fb46c190b00baa5bcd34343b9">00151</a> forEachEffectWithCheck(<a class="code" href="classosl_1_1Position.html">Position</a> pos,Action &amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>,PositionCheck <span class="keyword">const</span>&amp; positionCheck)<span class="keyword"> const </span>
+<a name="l00152"></a>00152 <span class="keyword"></span>{
+<a name="l00153"></a>00153   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0;i&lt;<a class="code" href="namespaceosl.html">U</a>;i++) {
+<a name="l00154"></a>00154     <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(i);
+<a name="l00155"></a>00155     <a class="code" href="classosl_1_1Position.html">Position</a> pos1=pos-<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.template getOffset&lt;P&gt;(dir);
+<a name="l00156"></a>00156     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos1);
+<a name="l00157"></a>00157     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo=p.ptypeO();
+<a name="l00158"></a>00158     <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a832d7327a7bf47df8e9201af51920276">getShortMoveMask</a>(P,ptypeo,dir)!=0) {
+<a name="l00159"></a>00159       action.template doAction&lt;P&gt;(p,pos);
+<a name="l00160"></a>00160       <span class="keywordflow">if</span> (simple_state_detail::CheckDoneIf&lt;checkDone&gt;::done(action)) <span class="keywordflow">return</span>;
+<a name="l00161"></a>00161     }
+<a name="l00162"></a>00162   }
+<a name="l00163"></a>00163   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=U+1;i&lt;=<a class="code" href="namespaceosl.html">SHORT_DIRECTION_MAX</a>;i++) {
+<a name="l00164"></a>00164     <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(i);
+<a name="l00165"></a>00165     <a class="code" href="classosl_1_1Position.html">Position</a> pos1=pos-<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.template getOffset&lt;P&gt;(dir);
+<a name="l00166"></a>00166     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos1);
+<a name="l00167"></a>00167     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo=p.ptypeO();
+<a name="l00168"></a>00168     <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a832d7327a7bf47df8e9201af51920276">getShortMoveMask</a>(P,ptypeo,dir)!=0) {
+<a name="l00169"></a>00169       action.template doAction&lt;P&gt;(p,pos);
+<a name="l00170"></a>00170       <span class="keywordflow">if</span> (simple_state_detail::CheckDoneIf&lt;checkDone&gt;::done(action)) <span class="keywordflow">return</span>;
+<a name="l00171"></a>00171     }
+<a name="l00172"></a>00172   }
+<a name="l00173"></a>00173   <span class="comment">// U</span>
+<a name="l00174"></a>00174   {
+<a name="l00175"></a>00175     <a class="code" href="classosl_1_1Position.html">Position</a> pos1=pos-DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00176"></a>00176     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos1);
+<a name="l00177"></a>00177     <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>() || positionCheck(pos1)) {
+<a name="l00178"></a>00178       pos1-=DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00179"></a>00179       <span class="keywordflow">while</span>((p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos1), p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()) || positionCheck(pos1)) {
+<a name="l00180"></a>00180         pos1-=DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00181"></a>00181       }
+<a name="l00182"></a>00182       <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo=p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>();
+<a name="l00183"></a>00183       <span class="keywordtype">int</span> moveMask=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(<a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo))&amp;
+<a name="l00184"></a>00184         <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>;
+<a name="l00185"></a>00185       <span class="keywordtype">int</span> playerMask= (~(<span class="keyword">static_cast&lt;</span><span class="keywordtype">signed</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(ptypeo)&gt;&gt;31)) ^
+<a name="l00186"></a>00186         PlayerTraits&lt;P&gt;::mask;
+<a name="l00187"></a>00187       <span class="keywordflow">if</span> ((moveMask&amp;playerMask)!=0) {
+<a name="l00188"></a>00188         action.template doAction&lt;P&gt;(p,pos);
+<a name="l00189"></a>00189         <span class="keywordflow">if</span> (simple_state_detail::CheckDoneIf&lt;checkDone&gt;::done(action)) <span class="keywordflow">return</span>;
+<a name="l00190"></a>00190       }
+<a name="l00191"></a>00191     }
+<a name="l00192"></a>00192     <span class="keywordflow">else</span>{
+<a name="l00193"></a>00193       <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo=p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>();
+<a name="l00194"></a>00194       <span class="keywordtype">int</span> moveMask=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(<a class="code" href="namespaceosl.html#a15ad83346829c33eb39e1ad70aa6214c">getPtype</a>(ptypeo))&amp;
+<a name="l00195"></a>00195         (<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;U&gt;::mask</a>|<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;LONG_U&gt;::mask</a>);
+<a name="l00196"></a>00196       <span class="keywordtype">int</span> playerMask= (~(<span class="keyword">static_cast&lt;</span><span class="keywordtype">signed</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(ptypeo)&gt;&gt;31)) ^
+<a name="l00197"></a>00197         PlayerTraits&lt;P&gt;::mask;
+<a name="l00198"></a>00198       <span class="keywordflow">if</span> ((moveMask&amp;playerMask)!=0) {
+<a name="l00199"></a>00199         action.template doAction&lt;P&gt;(p,pos);
+<a name="l00200"></a>00200         <span class="keywordflow">if</span> (simple_state_detail::CheckDoneIf&lt;checkDone&gt;::done(action)) <span class="keywordflow">return</span>;
+<a name="l00201"></a>00201       }
+<a name="l00202"></a>00202     }
+<a name="l00203"></a>00203   }
+<a name="l00204"></a>00204   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> num=36;num&lt;=39;num++) {
+<a name="l00205"></a>00205     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=<a class="code" href="classosl_1_1state_1_1SimpleState.html#5b2792f103a6b43003a4c7c36653a961">getPieceOf</a>(num);
+<a name="l00206"></a>00206     <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>&lt;P&gt;()) {
+<a name="l00207"></a>00207       <a class="code" href="classosl_1_1Position.html">Position</a> pos1=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00208"></a>00208       <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> effect=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="ptypeo が，自分から offset のところに効きを持つか? U除く">getEffectNotLongU</a>(p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(),pos1,pos);
+<a name="l00209"></a>00209       <span class="keywordflow">if</span> (effect.<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>()) {
+<a name="l00210"></a>00210         <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=effect.<a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>();
+<a name="l00211"></a>00211         <a class="code" href="classosl_1_1Position.html">Position</a> pos2=pos1+offset;
+<a name="l00212"></a>00212         <span class="keywordflow">do</span>{
+<a name="l00213"></a>00213           <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1state_1_1SimpleState.html#c1a47217d00b9ce9c4f48eed587c8b9c">getPieceAt</a>(pos2).isEmpty() &amp;&amp; !positionCheck(pos2)) <span class="keywordflow">goto</span> retry;
+<a name="l00214"></a>00214           pos2+=offset;
+<a name="l00215"></a>00215         } <span class="keywordflow">while</span>(pos2!=pos);
+<a name="l00216"></a>00216         action.template doAction&lt;P&gt;(p,pos);
+<a name="l00217"></a>00217         <span class="keywordflow">if</span> (simple_state_detail::CheckDoneIf&lt;checkDone&gt;::done(action)) <span class="keywordflow">return</span>;
+<a name="l00218"></a>00218       }
+<a name="l00219"></a>00219     retry:;
+<a name="l00220"></a>00220     }
+<a name="l00221"></a>00221   }
+<a name="l00222"></a>00222 }
+<a name="l00223"></a>00223 
+<a name="l00224"></a>00224 <span class="keyword">template</span> &lt;osl::Player P, osl::Ptype Type, <span class="keyword">class</span> Action&gt;
+<a name="l00225"></a>00225 <span class="keywordtype">void</span> osl::SimpleState::
+<a name="l00226"></a><a class="code" href="classosl_1_1state_1_1SimpleState.html#2a89e011b20d2dcad17096b2d0348480">00226</a> forEachEffectOfPiece(<a class="code" href="classosl_1_1Position.html">Position</a> piecePosition,Action &amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)<span class="keyword"> const </span>
+<a name="l00227"></a>00227 <span class="keyword"></span>{
+<a name="l00228"></a>00228   forEachEffectOfPieceDir&lt;P,Type,Action,UL&gt;(piecePosition,action);
+<a name="l00229"></a>00229   forEachEffectOfPieceDir&lt;P,Type,Action,U&gt;(piecePosition,action);
+<a name="l00230"></a>00230   forEachEffectOfPieceDir&lt;P,Type,Action,UR&gt;(piecePosition,action);
+<a name="l00231"></a>00231   forEachEffectOfPieceDir&lt;P,Type,Action,L&gt;(piecePosition,action);
+<a name="l00232"></a>00232   forEachEffectOfPieceDir&lt;P,Type,Action,R&gt;(piecePosition,action);
+<a name="l00233"></a>00233   forEachEffectOfPieceDir&lt;P,Type,Action,DL&gt;(piecePosition,action);
+<a name="l00234"></a>00234   forEachEffectOfPieceDir&lt;P,Type,Action,D&gt;(piecePosition,action);
+<a name="l00235"></a>00235   forEachEffectOfPieceDir&lt;P,Type,Action,DR&gt;(piecePosition,action);
+<a name="l00236"></a>00236   forEachEffectOfPieceDir&lt;P,Type,Action,UUL&gt;(piecePosition,action);
+<a name="l00237"></a>00237   forEachEffectOfPieceDir&lt;P,Type,Action,UUR&gt;(piecePosition,action);
+<a name="l00238"></a>00238   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_UL&gt;(piecePosition,action);
+<a name="l00239"></a>00239   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_U&gt;(piecePosition,action);
+<a name="l00240"></a>00240   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_UR&gt;(piecePosition,action);
+<a name="l00241"></a>00241   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_L&gt;(piecePosition,action);
+<a name="l00242"></a>00242   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_R&gt;(piecePosition,action);
+<a name="l00243"></a>00243   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_DL&gt;(piecePosition,action);
+<a name="l00244"></a>00244   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_D&gt;(piecePosition,action);
+<a name="l00245"></a>00245   forEachEffectOfPieceLongDir&lt;P,Type,Action,LONG_DR&gt;(piecePosition,action);
+<a name="l00246"></a>00246 }
+<a name="l00247"></a>00247 
+<a name="l00248"></a>00248 <span class="preprocessor">#endif </span><span class="comment">/* _SIMPLE_STATE_TCC */</span>
+<a name="l00249"></a>00249 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00250"></a>00250 <span class="comment">// ;;; mode:c++</span>
+<a name="l00251"></a>00251 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00252"></a>00252 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

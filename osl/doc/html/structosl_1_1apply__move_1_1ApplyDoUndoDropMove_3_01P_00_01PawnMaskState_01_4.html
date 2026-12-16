@@ -1,0 +1,264 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1apply__move.html">apply_move</a>::<a class="el" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4.html">ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;</h1><!-- doxytag: class="osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;" --><code>#include &lt;<a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef PawnMaskState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4.html#0b439b47e057ddb1fc1f4dc2966ad766">state_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4.html#a9ae4dba6c3db872258bce2c5968fd8d">prologue</a> (PawnMaskState &amp;s, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;oldPiece, int &amp;num, int &amp;numIndex, int &amp;numLow)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4.html#c997fcd968958e3a8773e39ae8f1ced9">epilogue</a> (PawnMaskState &amp;s, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="classosl_1_1Piece.html">Piece</a> oldPiece, int num, int numIndex, int numLow)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;typename F&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4.html#9e794481ffd2b8974da8151378a38bea">doUndoDropMove</a> (PawnMaskState &amp;s, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, F &amp;func)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P&gt;<br>
+ struct osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;</h3>
+
+
+<p> <a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a> の <a class="el" href="pawnMaskState_8h-source.html#l00158">158</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="0b439b47e057ddb1fc1f4dc2966ad766"></a><!-- doxytag: member="osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::state_t" ref="0b439b47e057ddb1fc1f4dc2966ad766" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef PawnMaskState osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::<a class="el" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01PawnMaskState_01_4.html#0b439b47e057ddb1fc1f4dc2966ad766">state_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a> の <a class="el" href="pawnMaskState_8h-source.html#l00160">160</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="a9ae4dba6c3db872258bce2c5968fd8d"></a><!-- doxytag: member="osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::prologue" ref="a9ae4dba6c3db872258bce2c5968fd8d" args="(PawnMaskState &amp;s, Ptype ptype, Position to, Piece &amp;oldPiece, int &amp;num, int &amp;numIndex, int &amp;numLow)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::prologue           </td>
+          <td>(</td>
+          <td class="paramtype">PawnMaskState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>oldPiece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>num</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>numIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>numLow</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a> の <a class="el" href="pawnMaskState_8h-source.html#l00162">162</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h-source.html#l00049">osl::PtypeTable::getMaskLow()</a>, <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>, と <a class="el" href="position_8h-source.html#l00056">osl::Position::STAND()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c997fcd968958e3a8773e39ae8f1ced9"></a><!-- doxytag: member="osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::epilogue" ref="c997fcd968958e3a8773e39ae8f1ced9" args="(PawnMaskState &amp;s, Position to, Piece oldPiece, int num, int numIndex, int numLow)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::epilogue           </td>
+          <td>(</td>
+          <td class="paramtype">PawnMaskState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>oldPiece</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>num</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>numIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>numLow</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a> の <a class="el" href="pawnMaskState_8h-source.html#l00179">179</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9e794481ffd2b8974da8151378a38bea"></a><!-- doxytag: member="osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::doUndoDropMove" ref="9e794481ffd2b8974da8151378a38bea" args="(PawnMaskState &amp;s, Position to, Ptype ptype, F &amp;func)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+<div class="memtemplate">
+template&lt;typename F&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::apply_move::ApplyDoUndoDropMove&lt; P, PawnMaskState &gt;::doUndoDropMove           </td>
+          <td>(</td>
+          <td class="paramtype">PawnMaskState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&nbsp;</td>
+          <td class="paramname"> <em>func</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a> の <a class="el" href="pawnMaskState_8h-source.html#l00196">196</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="pawnMaskState_8h-source.html">pawnMaskState.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

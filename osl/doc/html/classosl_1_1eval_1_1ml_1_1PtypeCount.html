@@ -1,0 +1,1023 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::eval::ml::PtypeCount</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1eval.html">eval</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1eval_1_1ml.html">ml</a>      </li>
+      <li><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html">osl::eval::ml::PtypeCount</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-static-methods">Static Private メソッド</a> &#124;
+<a href="#pri-static-attribs">Static Private 変数</a> &#124;
+<a href="#friends">フレンド</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::eval::ml::PtypeCount</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::eval::ml::PtypeCount" -->
+<p><code>#include &lt;<a class="el" href="minorPiece_8h_source.html">minorPiece.h</a>&gt;</code></p>
+<div class="dynheader">
+osl::eval::ml::PtypeCountのコラボレーション図</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1eval_1_1ml_1_1PtypeCount__coll__graph.gif" border="0" usemap="#osl_1_1eval_1_1ml_1_1PtypeCount_coll__map" alt="Collaboration graph"/></div>
+<map name="osl_1_1eval_1_1ml_1_1PtypeCount_coll__map" id="osl_1_1eval_1_1ml_1_1PtypeCount_coll__map">
+<area shape="rect" id="node2" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 160 \&gt;" alt="" coords="5,101,203,131"/><area shape="rect" id="node4" href="classosl_1_1CArray.html" title="osl::CArray\&lt; T, Capacity \&gt;" alt="" coords="132,5,321,35"/><area shape="rect" id="node6" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 2240 \&gt;" alt="" coords="227,101,432,131"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+
+<p><a href="classosl_1_1eval_1_1ml_1_1PtypeCount-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ad994ec9df7859375d2c01ba650688f5baf9b34b930f45dbb42263a2a317e3a201">ONE_DIM</a> =  160, 
+<a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ad994ec9df7859375d2c01ba650688f5ba147fcba2124b9fc10d9e6c69fadb3623">DIM</a> =  ONE_DIM * EvalStages
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;osl::Player P, osl::Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a274e0a9bb796565c1b164f368df81f33">evalPlayerPtype</a> (const osl::CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">osl::PTYPE_SIZE</a> &gt; &amp;ptype_count, const osl::CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">osl::PTYPE_SIZE</a> &gt; &amp;ptype_board_count, const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;kings_x, const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;kings_y)</td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a40c114939b6506d1570803a5ddc94acf">setUp</a> (const <a class="el" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;osl::Player P, osl::Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a48e496006af3915b19e9bcbca44eb06e">evalPlayerPtype</a> (const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;ptype_count, const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;ptype_board_count, const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;kings_x, const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;kings_y)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a89965fe6eae526f02389cd6d2d3e1793">eval</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;ptype_count, const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;ptype_board_count, <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;out)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a19995a63f39b99d75d2ea15764442155">evalWithUpdateBang</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;ptype_count, CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;ptype_board_count, <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;last_value_and_out, unsigned int &amp;ptypeo_mask)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-methods"></a>
+Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aa6e42fd0fc492a352ff3571188ca4e13">indexCount</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ac1a3a033fc89c13fb5a10b163174864d">indexBoardCount</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a0ca6037768efe17291e0d5c175c81bb3">indexCountX</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count, int x)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ab3b84c7466c1e9e7fcf82462c4c3defd">indexCountY</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count, int y)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a16830a5fb6c51f7760b583e45d65c00e">indexBoardCountX</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count, int x)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a6895e64fddb79a45908f5bb923de3336">indexBoardCountY</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count, int y)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#acd62f890d03746ff2556d95dc0208708">indexCount</a> (int count)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aba86218528ec4ffd66cfb9cb81985682">indexBoardCount</a> (int count)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#accce12808a9e04f12a1826b426d2e7a2">indexCountX</a> (int count, int x)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a5b51f0e7104024ca0c77a053293721f7">indexCountY</a> (int count, int y)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a565d197ff90f0fd87a4e4d07bada2ed0">indexBoardCountX</a> (int count, int x)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Ptype T&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aa12f0b6650851c3cc418df6170f10741">indexBoardCountY</a> (int count, int y)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ad1a821ea909d0b99ba20109269faf84e">valueAll</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count, int my_king_x, int my_king_y, int op_king_x, int op_king_y)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a67ac57ec936f85b9d8ea7e688ede69f9">valueBoardAll</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, int count, int my_king_x, int my_king_y, int op_king_x, int op_king_y)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-attribs"></a>
+Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 160 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aab385d763502deb9b0fd1cb1b89ef075">table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ac1ac514bde4fca0e200a5bfc7f1bd4fe">xy_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a16a14859c3979f0c68c01f18371b076d">xy_attack_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a4625114601d42846292958f0be744448">xy_table_diff</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aed24b660241585f541c1d80859d2e94c">xy_attack_table_diff</a></td></tr>
+<tr><td colspan="2"><h2><a name="friends"></a>
+フレンド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ab9118d2e9f03b34919af20a4e378a2a4">PtypeCountXY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a3a2ffec9d6e64545e58f63a60d1ad70c">PtypeCountXYAttack</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01374">1374</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="ad994ec9df7859375d2c01ba650688f5b"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::@122" ref="ad994ec9df7859375d2c01ba650688f5b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="ad994ec9df7859375d2c01ba650688f5baf9b34b930f45dbb42263a2a317e3a201"></a><!-- doxytag: member="ONE_DIM" ref="ad994ec9df7859375d2c01ba650688f5baf9b34b930f45dbb42263a2a317e3a201" args="" -->ONE_DIM</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="ad994ec9df7859375d2c01ba650688f5ba147fcba2124b9fc10d9e6c69fadb3623"></a><!-- doxytag: member="DIM" ref="ad994ec9df7859375d2c01ba650688f5ba147fcba2124b9fc10d9e6c69fadb3623" args="" -->DIM</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01379">1379</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a89965fe6eae526f02389cd6d2d3e1793"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::eval" ref="a89965fe6eae526f02389cd6d2d3e1793" args="(const NumEffectState &amp;state, const CArray2d&lt; int, 2, PTYPE_SIZE &gt; &amp;ptype_count, const CArray2d&lt; int, 2, PTYPE_SIZE &gt; &amp;ptype_board_count, MultiInt &amp;out)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::eval::ml::PtypeCount::eval </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_board_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8cc_source.html">minorPiece.cc</a> の <a class="el" href="minorPiece_8cc_source.html#l01843">1843</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>, と <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01888">evalWithUpdateBang()</a>, と <a class="el" href="openMidEndingEval_8cc_source.html#l00499">osl::eval::ml::OpenMidEndingEval::OpenMidEndingEval()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a274e0a9bb796565c1b164f368df81f33"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::evalPlayerPtype" ref="a274e0a9bb796565c1b164f368df81f33" args="(const osl::CArray2d&lt; int, 2, osl::PTYPE_SIZE &gt; &amp;ptype_count, const osl::CArray2d&lt; int, 2, osl::PTYPE_SIZE &gt; &amp;ptype_board_count, const osl::CArray&lt; int, 2 &gt; &amp;kings_x, const osl::CArray&lt; int, 2 &gt; &amp;kings_y)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> osl::eval::ml::PtypeCount::evalPlayerPtype </td>
+          <td>(</td>
+          <td class="paramtype">const osl::CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">osl::PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const osl::CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">osl::PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_board_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>kings_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>kings_y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8cc_source.html">minorPiece.cc</a> の <a class="el" href="minorPiece_8cc_source.html#l01784">1784</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="basic__type_8h_source.html#l00016">osl::playerToIndex()</a>, <a class="el" href="minorPiece_8h_source.html#l01498">xy_attack_table</a>, と <a class="el" href="minorPiece_8h_source.html#l01497">xy_table</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a48e496006af3915b19e9bcbca44eb06e"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::evalPlayerPtype" ref="a48e496006af3915b19e9bcbca44eb06e" args="(const CArray2d&lt; int, 2, PTYPE_SIZE &gt; &amp;ptype_count, const CArray2d&lt; int, 2, PTYPE_SIZE &gt; &amp;ptype_board_count, const osl::CArray&lt; int, 2 &gt; &amp;kings_x, const osl::CArray&lt; int, 2 &gt; &amp;kings_y)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> osl::eval::ml::PtypeCount::evalPlayerPtype </td>
+          <td>(</td>
+          <td class="paramtype">const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_board_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>kings_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 2 &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>kings_y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a19995a63f39b99d75d2ea15764442155"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::evalWithUpdateBang" ref="a19995a63f39b99d75d2ea15764442155" args="(const NumEffectState &amp;state, Move last_move, CArray2d&lt; int, 2, PTYPE_SIZE &gt; &amp;ptype_count, CArray2d&lt; int, 2, PTYPE_SIZE &gt; &amp;ptype_board_count, MultiInt &amp;last_value_and_out, unsigned int &amp;ptypeo_mask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template void osl::eval::ml::PtypeCount::evalWithUpdateBang&lt; WHITE &gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CArray2d&lt; int, 2, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptype_board_count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>last_value_and_out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int &amp;&nbsp;</td>
+          <td class="paramname"> <em>ptypeo_mask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8cc_source.html">minorPiece.cc</a> の <a class="el" href="minorPiece_8cc_source.html#l01888">1888</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="basic__type_8h_source.html#l00264">osl::captured()</a>, <a class="el" href="basic__type_8h_source.html#l01180">osl::Move::capturePtype()</a>, <a class="el" href="basic__type_8h_source.html#l01185">osl::Move::capturePtypeO()</a>, <a class="el" href="minorPiece_8cc_source.html#l01843">eval()</a>, <a class="el" href="basic__type_8h_source.html#l01150">osl::Move::isDrop()</a>, <a class="el" href="basic__type_8h_source.html#l01147">osl::Move::isPromotion()</a>, <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>, <a class="el" href="basic__type_8h_source.html#l01174">osl::Move::oldPtype()</a>, <a class="el" href="basic__type_8h_source.html#l01168">osl::Move::oldPtypeO()</a>, <a class="el" href="basic__type_8h_source.html#l01195">osl::Move::player()</a>, <a class="el" href="basic__type_8h_source.html#l01155">osl::Move::ptype()</a>, <a class="el" href="basic__type_8h_source.html#l00085">osl::PTYPE_EMPTY</a>, <a class="el" href="basic__type_8h_source.html#l01162">osl::Move::ptypeO()</a>, <a class="el" href="basic__type_8h_source.html#l00200">osl::PTYPEO_MIN</a>, <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>, <a class="el" href="minorPiece_8h_source.html#l01478">valueAll()</a>, <a class="el" href="minorPiece_8h_source.html#l01487">valueBoardAll()</a>, と <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac1a3a033fc89c13fb5a10b163174864d"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexBoardCount" ref="ac1a3a033fc89c13fb5a10b163174864d" args="(Ptype ptype, int count)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexBoardCount </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01404">1404</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h_source.html#l00088">osl::PtypeTable::getIndexMin()</a>, <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>, <a class="el" href="tables_8cc_source.html#l00097">osl::Ptype_Table</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aba86218528ec4ffd66cfb9cb81985682"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexBoardCount" ref="aba86218528ec4ffd66cfb9cb81985682" args="(int count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexBoardCount </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01445">1445</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a16830a5fb6c51f7760b583e45d65c00e"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexBoardCountX" ref="a16830a5fb6c51f7760b583e45d65c00e" args="(Ptype ptype, int count, int x)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexBoardCountX </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01424">1424</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h_source.html#l00088">osl::PtypeTable::getIndexMin()</a>, <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>, <a class="el" href="tables_8cc_source.html#l00097">osl::Ptype_Table</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8h_source.html#l01487">valueBoardAll()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a565d197ff90f0fd87a4e4d07bada2ed0"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexBoardCountX" ref="a565d197ff90f0fd87a4e4d07bada2ed0" args="(int count, int x)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexBoardCountX </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01465">1465</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa12f0b6650851c3cc418df6170f10741"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexBoardCountY" ref="aa12f0b6650851c3cc418df6170f10741" args="(int count, int y)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexBoardCountY </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01472">1472</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6895e64fddb79a45908f5bb923de3336"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexBoardCountY" ref="a6895e64fddb79a45908f5bb923de3336" args="(Ptype ptype, int count, int y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexBoardCountY </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01431">1431</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h_source.html#l00088">osl::PtypeTable::getIndexMin()</a>, <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>, <a class="el" href="tables_8cc_source.html#l00097">osl::Ptype_Table</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8h_source.html#l01487">valueBoardAll()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acd62f890d03746ff2556d95dc0208708"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexCount" ref="acd62f890d03746ff2556d95dc0208708" args="(int count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexCount </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01439">1439</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa6e42fd0fc492a352ff3571188ca4e13"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexCount" ref="aa6e42fd0fc492a352ff3571188ca4e13" args="(Ptype ptype, int count)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexCount </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01398">1398</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h_source.html#l00088">osl::PtypeTable::getIndexMin()</a>, <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>, <a class="el" href="tables_8cc_source.html#l00097">osl::Ptype_Table</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="accce12808a9e04f12a1826b426d2e7a2"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexCountX" ref="accce12808a9e04f12a1826b426d2e7a2" args="(int count, int x)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexCountX </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01451">1451</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0ca6037768efe17291e0d5c175c81bb3"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexCountX" ref="a0ca6037768efe17291e0d5c175c81bb3" args="(Ptype ptype, int count, int x)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexCountX </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01410">1410</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h_source.html#l00088">osl::PtypeTable::getIndexMin()</a>, <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>, <a class="el" href="tables_8cc_source.html#l00097">osl::Ptype_Table</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8h_source.html#l01478">valueAll()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab3b84c7466c1e9e7fcf82462c4c3defd"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexCountY" ref="ab3b84c7466c1e9e7fcf82462c4c3defd" args="(Ptype ptype, int count, int y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexCountY </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01417">1417</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptypeTable_8h_source.html#l00088">osl::PtypeTable::getIndexMin()</a>, <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>, <a class="el" href="tables_8cc_source.html#l00097">osl::Ptype_Table</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8h_source.html#l01478">valueAll()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5b51f0e7104024ca0c77a053293721f7"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::indexCountY" ref="a5b51f0e7104024ca0c77a053293721f7" args="(int count, int y)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::PtypeCount::indexCountY </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01458">1458</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00137">osl::isPromoted()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a40c114939b6506d1570803a5ddc94acf"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::setUp" ref="a40c114939b6506d1570803a5ddc94acf" args="(const Weights &amp;weights)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::eval::ml::PtypeCount::setUp </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8cc_source.html">minorPiece.cc</a> の <a class="el" href="minorPiece_8cc_source.html#l01701">1701</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="midgame_8h_source.html#l00011">osl::NStages</a>, <a class="el" href="minorPiece_8h_source.html#l01496">table</a>, と <a class="el" href="weights_8h_source.html#l00027">osl::eval::ml::Weights::value()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad1a821ea909d0b99ba20109269faf84e"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::valueAll" ref="ad1a821ea909d0b99ba20109269faf84e" args="(Ptype ptype, int count, int my_king_x, int my_king_y, int op_king_x, int op_king_y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> osl::eval::ml::PtypeCount::valueAll </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>my_king_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>my_king_y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>op_king_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>op_king_y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01478">1478</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="minorPiece_8h_source.html#l01410">indexCountX()</a>, <a class="el" href="minorPiece_8h_source.html#l01417">indexCountY()</a>, <a class="el" href="minorPiece_8h_source.html#l01500">xy_attack_table_diff</a>, と <a class="el" href="minorPiece_8h_source.html#l01499">xy_table_diff</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01888">evalWithUpdateBang()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a67ac57ec936f85b9d8ea7e688ede69f9"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::valueBoardAll" ref="a67ac57ec936f85b9d8ea7e688ede69f9" args="(Ptype ptype, int count, int my_king_x, int my_king_y, int op_king_x, int op_king_y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> osl::eval::ml::PtypeCount::valueBoardAll </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>my_king_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>my_king_y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>op_king_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>op_king_y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01487">1487</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="minorPiece_8h_source.html#l01424">indexBoardCountX()</a>, <a class="el" href="minorPiece_8h_source.html#l01431">indexBoardCountY()</a>, <a class="el" href="minorPiece_8h_source.html#l01500">xy_attack_table_diff</a>, と <a class="el" href="minorPiece_8h_source.html#l01499">xy_table_diff</a>.</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01888">evalWithUpdateBang()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>フレンドと関連する関数</h2>
+<a class="anchor" id="ab9118d2e9f03b34919af20a4e378a2a4"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::PtypeCountXY" ref="ab9118d2e9f03b34919af20a4e378a2a4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCountXY.html">PtypeCountXY</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01376">1376</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a3a2ffec9d6e64545e58f63a60d1ad70c"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::PtypeCountXYAttack" ref="a3a2ffec9d6e64545e58f63a60d1ad70c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCountXYAttack.html">PtypeCountXYAttack</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01377">1377</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="aab385d763502deb9b0fd1cb1b89ef075"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::table" ref="aab385d763502deb9b0fd1cb1b89ef075" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 160 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aab385d763502deb9b0fd1cb1b89ef075">osl::eval::ml::PtypeCount::table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01496">1496</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01710">osl::eval::ml::PtypeCountXY::setUp()</a>, と <a class="el" href="minorPiece_8cc_source.html#l01701">setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a16a14859c3979f0c68c01f18371b076d"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::xy_attack_table" ref="a16a14859c3979f0c68c01f18371b076d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a16a14859c3979f0c68c01f18371b076d">osl::eval::ml::PtypeCount::xy_attack_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01498">1498</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01784">evalPlayerPtype()</a>, と <a class="el" href="minorPiece_8cc_source.html#l01752">osl::eval::ml::PtypeCountXYAttack::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aed24b660241585f541c1d80859d2e94c"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::xy_attack_table_diff" ref="aed24b660241585f541c1d80859d2e94c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#aed24b660241585f541c1d80859d2e94c">osl::eval::ml::PtypeCount::xy_attack_table_diff</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01500">1500</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01752">osl::eval::ml::PtypeCountXYAttack::setUp()</a>, <a class="el" href="minorPiece_8h_source.html#l01478">valueAll()</a>, と <a class="el" href="minorPiece_8h_source.html#l01487">valueBoardAll()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac1ac514bde4fca0e200a5bfc7f1bd4fe"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::xy_table" ref="ac1ac514bde4fca0e200a5bfc7f1bd4fe" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#ac1ac514bde4fca0e200a5bfc7f1bd4fe">osl::eval::ml::PtypeCount::xy_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01497">1497</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01784">evalPlayerPtype()</a>, と <a class="el" href="minorPiece_8cc_source.html#l01710">osl::eval::ml::PtypeCountXY::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4625114601d42846292958f0be744448"></a><!-- doxytag: member="osl::eval::ml::PtypeCount::xy_table_diff" ref="a4625114601d42846292958f0be744448" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 2240 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1PtypeCount.html#a4625114601d42846292958f0be744448">osl::eval::ml::PtypeCount::xy_table_diff</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="minorPiece_8h_source.html">minorPiece.h</a> の <a class="el" href="minorPiece_8h_source.html#l01499">1499</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l01710">osl::eval::ml::PtypeCountXY::setUp()</a>, <a class="el" href="minorPiece_8h_source.html#l01478">valueAll()</a>, と <a class="el" href="minorPiece_8h_source.html#l01487">valueBoardAll()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="minorPiece_8h_source.html">minorPiece.h</a></li>
+<li><a class="el" href="minorPiece_8cc_source.html">minorPiece.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:46に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

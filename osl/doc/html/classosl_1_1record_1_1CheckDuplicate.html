@@ -1,0 +1,487 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::record::CheckDuplicate</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1record.html">record</a>      </li>
+      <li><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html">osl::record::CheckDuplicate</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-types">Private 型</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::record::CheckDuplicate</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::record::CheckDuplicate" -->
+<p>Container of moves to check duplicated games.  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1record_1_1CheckDuplicate-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">DUPLICATE_RESULT</a> { <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8a7dff97e7472bb01d164c26742c4ac704">NO_DUPLICATE</a> =  0, 
+<a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8a38ef82b32f4ab73165cd595e35164e2f">HASH_DUPLICATE</a> =  1, 
+<a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8ae45a239e50611a09b93c7840c6c6188e">MOVES_DUPLICATE</a> =  2
+ }</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><p>Result type of checking duplicates. </p>
+ <a href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">[詳細]</a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#aec4d37b2ec1fab260bce7f73438f90ae">CheckDuplicate</a> ()</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Constructor.  <a href="#aec4d37b2ec1fab260bce7f73438f90ae"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">DUPLICATE_RESULT</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a885e47b57a8294df053875596b2ad7cb">regist</a> (const std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt; &amp;moves)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Insert a key if the key is new.  <a href="#a885e47b57a8294df053875596b2ad7cb"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a62319290b7d8de7d3eeedfb1dd5971c6">print</a> (std::ostream &amp;out) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Output the result.  <a href="#a62319290b7d8de7d3eeedfb1dd5971c6"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#aa60877c5ac15193a31560c185e0ac292">getRegists</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Return a couter of registings (trials).  <a href="#aa60877c5ac15193a31560c185e0ac292"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a1050e1d4842e1c2a9a1b6fbcaf1366ea">getDuplicatedHash</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Return a counter of duplicated ending states.  <a href="#a1050e1d4842e1c2a9a1b6fbcaf1366ea"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a610db01e7cc2376cc4b73140e9f618e7">getDuplicatedMoves</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Return a counter of duplicated moves.  <a href="#a610db01e7cc2376cc4b73140e9f618e7"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static std::pair&lt; HashKey, <br class="typebreak"/>
+<a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a66fe70489a6fa2fb4d30ff8b1f20fe2c">getLastState</a> (const std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt; &amp;moves)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-types"></a>
+Private 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef std::unordered_map<br class="typebreak"/>
+&lt; HashKey, std::vector<br class="typebreak"/>
+&lt; <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &gt;, std::hash<br class="typebreak"/>
+&lt; HashKey &gt; &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#ac3c5276b2216a658806d9bd9b3dadaff">keymap_t</a></td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">DUPLICATE_RESULT</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a93925dfdb8bf94caefb31de1c78ef0d4">regist</a> (const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;moves)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Insert a key if the key is new.  <a href="#a93925dfdb8bf94caefb31de1c78ef0d4"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#ac3c5276b2216a658806d9bd9b3dadaff">keymap_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a59a1c7f450a067e7bbe8fc33117df870">keys</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">container of moves  <a href="#a59a1c7f450a067e7bbe8fc33117df870"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#ac25c5bdc1dff3933a1238de570bf61a9">regist_counter</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">couter for registing (trials)  <a href="#ac25c5bdc1dff3933a1238de570bf61a9"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a5a790d91f68d60b3749fb97eb6693b40">duplicated_hash_counter</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">counter for hash matches with different moves  <a href="#a5a790d91f68d60b3749fb97eb6693b40"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a677270ff6c40689f4a65319e98ce4938">duplicated_moves_counter</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">counter for exact matches of moves  <a href="#a677270ff6c40689f4a65319e98ce4938"></a><br/></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>Container of moves to check duplicated games. </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00019">19</a> 行で定義されています。</p>
+<hr/><h2>型定義</h2>
+<a class="anchor" id="ac3c5276b2216a658806d9bd9b3dadaff"></a><!-- doxytag: member="osl::record::CheckDuplicate::keymap_t" ref="ac3c5276b2216a658806d9bd9b3dadaff" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::unordered_map&lt;HashKey, std::vector&lt;<a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&gt;, std::hash&lt;HashKey&gt; &gt; <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#ac3c5276b2216a658806d9bd9b3dadaff">osl::record::CheckDuplicate::keymap_t</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00021">21</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="a079c8cc4fb1b6907048b7fd10b31bbc8"></a><!-- doxytag: member="osl::record::CheckDuplicate::DUPLICATE_RESULT" ref="a079c8cc4fb1b6907048b7fd10b31bbc8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">osl::record::CheckDuplicate::DUPLICATE_RESULT</a></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Result type of checking duplicates. </p>
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a079c8cc4fb1b6907048b7fd10b31bbc8a7dff97e7472bb01d164c26742c4ac704"></a><!-- doxytag: member="NO_DUPLICATE" ref="a079c8cc4fb1b6907048b7fd10b31bbc8a7dff97e7472bb01d164c26742c4ac704" args="" -->NO_DUPLICATE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a079c8cc4fb1b6907048b7fd10b31bbc8a38ef82b32f4ab73165cd595e35164e2f"></a><!-- doxytag: member="HASH_DUPLICATE" ref="a079c8cc4fb1b6907048b7fd10b31bbc8a38ef82b32f4ab73165cd595e35164e2f" args="" -->HASH_DUPLICATE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a079c8cc4fb1b6907048b7fd10b31bbc8ae45a239e50611a09b93c7840c6c6188e"></a><!-- doxytag: member="MOVES_DUPLICATE" ref="a079c8cc4fb1b6907048b7fd10b31bbc8ae45a239e50611a09b93c7840c6c6188e" args="" -->MOVES_DUPLICATE</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00037">37</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="aec4d37b2ec1fab260bce7f73438f90ae"></a><!-- doxytag: member="osl::record::CheckDuplicate::CheckDuplicate" ref="aec4d37b2ec1fab260bce7f73438f90ae" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::record::CheckDuplicate::CheckDuplicate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Constructor. </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00047">47</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a1050e1d4842e1c2a9a1b6fbcaf1366ea"></a><!-- doxytag: member="osl::record::CheckDuplicate::getDuplicatedHash" ref="a1050e1d4842e1c2a9a1b6fbcaf1366ea" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::record::CheckDuplicate::getDuplicatedHash </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Return a counter of duplicated ending states. </p>
+<p>The moves may or may not match. </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00079">79</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkDuplicate_8h_source.html#l00027">duplicated_hash_counter</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a610db01e7cc2376cc4b73140e9f618e7"></a><!-- doxytag: member="osl::record::CheckDuplicate::getDuplicatedMoves" ref="a610db01e7cc2376cc4b73140e9f618e7" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::record::CheckDuplicate::getDuplicatedMoves </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Return a counter of duplicated moves. </p>
+<p>The moves are exactly same. </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkDuplicate_8h_source.html#l00029">duplicated_moves_counter</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a66fe70489a6fa2fb4d30ff8b1f20fe2c"></a><!-- doxytag: member="osl::record::CheckDuplicate::getLastState" ref="a66fe70489a6fa2fb4d30ff8b1f20fe2c" args="(const std::vector&lt; Move &gt; &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; osl::HashKey, <a class="el" href="classosl_1_1PathEncoding.html">osl::PathEncoding</a> &gt; osl::record::CheckDuplicate::getLastState </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="checkDuplicate_8cc_source.html">checkDuplicate.cc</a> の <a class="el" href="checkDuplicate_8cc_source.html#l00007">7</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="numEffectState_8cc_source.html#l00663">osl::NumEffectState::isConsistent()</a>, <a class="el" href="numEffectState_8cc_source.html#l00201">osl::NumEffectState::makeMove()</a>, と <a class="el" href="pathEncoding_8h_source.html#l00057">osl::PathEncoding::pushMove()</a>.</p>
+
+<p>参照元 <a class="el" href="checkDuplicate_8cc_source.html#l00021">regist()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa60877c5ac15193a31560c185e0ac292"></a><!-- doxytag: member="osl::record::CheckDuplicate::getRegists" ref="aa60877c5ac15193a31560c185e0ac292" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::record::CheckDuplicate::getRegists </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Return a couter of registings (trials). </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkDuplicate_8h_source.html#l00025">regist_counter</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a62319290b7d8de7d3eeedfb1dd5971c6"></a><!-- doxytag: member="osl::record::CheckDuplicate::print" ref="a62319290b7d8de7d3eeedfb1dd5971c6" args="(std::ostream &amp;out) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::record::CheckDuplicate::print </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Output the result. </p>
+
+<p> <a class="el" href="checkDuplicate_8cc_source.html">checkDuplicate.cc</a> の <a class="el" href="checkDuplicate_8cc_source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkDuplicate_8h_source.html#l00027">duplicated_hash_counter</a>, <a class="el" href="checkDuplicate_8h_source.html#l00029">duplicated_moves_counter</a>, <a class="el" href="checkDuplicate_8h_source.html#l00023">keys</a>, と <a class="el" href="checkDuplicate_8h_source.html#l00025">regist_counter</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a885e47b57a8294df053875596b2ad7cb"></a><!-- doxytag: member="osl::record::CheckDuplicate::regist" ref="a885e47b57a8294df053875596b2ad7cb" args="(const std::vector&lt; Move &gt; &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">osl::record::CheckDuplicate::DUPLICATE_RESULT</a> osl::record::CheckDuplicate::regist </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Insert a key if the key is new. </p>
+<p>The key is the last state of the moves.</p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>moves</em>&nbsp;</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>戻り値:</b></dt><dd>false if (i) the key is new or (ii) duplicated with different moves; true if the moves are exactly found in this container. </dd></dl>
+
+<p> <a class="el" href="checkDuplicate_8cc_source.html">checkDuplicate.cc</a> の <a class="el" href="checkDuplicate_8cc_source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkDuplicate_8cc_source.html#l00007">getLastState()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a93925dfdb8bf94caefb31de1c78ef0d4"></a><!-- doxytag: member="osl::record::CheckDuplicate::regist" ref="a93925dfdb8bf94caefb31de1c78ef0d4" args="(const HashKey &amp;key, const PathEncoding &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a079c8cc4fb1b6907048b7fd10b31bbc8">osl::record::CheckDuplicate::DUPLICATE_RESULT</a> osl::record::CheckDuplicate::regist </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Insert a key if the key is new. </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>key</em>&nbsp;</td><td>a hash key of the last state of the moves </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>moves</em>&nbsp;</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>戻り値:</b></dt><dd>false if (i) the key is new or (ii) duplicated with different moves; true if the moves are exactly found in this container. </dd></dl>
+
+<p> <a class="el" href="checkDuplicate_8cc_source.html">checkDuplicate.cc</a> の <a class="el" href="checkDuplicate_8cc_source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkDuplicate_8h_source.html#l00027">duplicated_hash_counter</a>, <a class="el" href="checkDuplicate_8h_source.html#l00029">duplicated_moves_counter</a>, <a class="el" href="checkDuplicate_8h_source.html#l00023">keys</a>, と <a class="el" href="checkDuplicate_8h_source.html#l00025">regist_counter</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="a5a790d91f68d60b3749fb97eb6693b40"></a><!-- doxytag: member="osl::record::CheckDuplicate::duplicated_hash_counter" ref="a5a790d91f68d60b3749fb97eb6693b40" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a5a790d91f68d60b3749fb97eb6693b40">osl::record::CheckDuplicate::duplicated_hash_counter</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>counter for hash matches with different moves </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkDuplicate_8h_source.html#l00079">getDuplicatedHash()</a>, <a class="el" href="checkDuplicate_8cc_source.html#l00060">print()</a>, と <a class="el" href="checkDuplicate_8cc_source.html#l00028">regist()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a677270ff6c40689f4a65319e98ce4938"></a><!-- doxytag: member="osl::record::CheckDuplicate::duplicated_moves_counter" ref="a677270ff6c40689f4a65319e98ce4938" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a677270ff6c40689f4a65319e98ce4938">osl::record::CheckDuplicate::duplicated_moves_counter</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>counter for exact matches of moves </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00029">29</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkDuplicate_8h_source.html#l00085">getDuplicatedMoves()</a>, <a class="el" href="checkDuplicate_8cc_source.html#l00060">print()</a>, と <a class="el" href="checkDuplicate_8cc_source.html#l00028">regist()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a59a1c7f450a067e7bbe8fc33117df870"></a><!-- doxytag: member="osl::record::CheckDuplicate::keys" ref="a59a1c7f450a067e7bbe8fc33117df870" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#ac3c5276b2216a658806d9bd9b3dadaff">keymap_t</a> <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#a59a1c7f450a067e7bbe8fc33117df870">osl::record::CheckDuplicate::keys</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>container of moves </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkDuplicate_8cc_source.html#l00060">print()</a>, と <a class="el" href="checkDuplicate_8cc_source.html#l00028">regist()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac25c5bdc1dff3933a1238de570bf61a9"></a><!-- doxytag: member="osl::record::CheckDuplicate::regist_counter" ref="ac25c5bdc1dff3933a1238de570bf61a9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1record_1_1CheckDuplicate.html#ac25c5bdc1dff3933a1238de570bf61a9">osl::record::CheckDuplicate::regist_counter</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>couter for registing (trials) </p>
+
+<p> <a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a> の <a class="el" href="checkDuplicate_8h_source.html#l00025">25</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkDuplicate_8h_source.html#l00072">getRegists()</a>, <a class="el" href="checkDuplicate_8cc_source.html#l00060">print()</a>, と <a class="el" href="checkDuplicate_8cc_source.html#l00028">regist()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="checkDuplicate_8h_source.html">checkDuplicate.h</a></li>
+<li><a class="el" href="checkDuplicate_8cc_source.html">checkDuplicate.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:48に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

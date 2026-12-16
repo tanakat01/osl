@@ -1,0 +1,307 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>boardKey.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>boardKey.h</h1><a href="boardKey_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* boardKey.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _BOARD_KEY_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _BOARD_KEY_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="pieceStand_8h.html">osl/pieceStand.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011 <span class="keyword">namespace </span><a class="code" href="structhash.html">hash</a>
+<a name="l00012"></a>00012 {
+<a name="l00022"></a>00022   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Integer,<span class="keywordtype">size_t</span> SIZE&gt;
+<a name="l00023"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html">00023</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey</a>
+<a name="l00024"></a>00024   {
+<a name="l00025"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">00025</a>     CArray&lt;Integer,SIZE&gt; <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>;
+<a name="l00026"></a>00026   <span class="keyword">public</span>:
+<a name="l00027"></a>00027     <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#cf47a05e263b4ab3e91c9cb6e806fc34">GeneralBoardKey</a>();
+<a name="l00028"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#2f35717541df15d1b5be32608dfe7959">00028</a>     <span class="keyword">typedef</span> Integer <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#2f35717541df15d1b5be32608dfe7959">int_t</a>;
+<a name="l00029"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#b73c0db03078a116948f0d6377231bbf">00029</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#b73c0db03078a116948f0d6377231bbf">size</a>()<span class="keyword"> const</span>{ 
+<a name="l00030"></a>00030       <span class="keywordflow">return</span> SIZE; 
+<a name="l00031"></a>00031     }
+<a name="l00032"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#0eb80f0adb327e35171dd069686c1f94">00032</a>     <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#2f35717541df15d1b5be32608dfe7959">int_t</a> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#0eb80f0adb327e35171dd069686c1f94">operator[]</a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const</span>{
+<a name="l00033"></a>00033       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[i];
+<a name="l00034"></a>00034     }
+<a name="l00035"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#1c9f88ebde1c7ce343725165458c8c89">00035</a>     <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#2f35717541df15d1b5be32608dfe7959">int_t</a>&amp; <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#0eb80f0adb327e35171dd069686c1f94">operator[]</a>(<span class="keywordtype">size_t</span> i){
+<a name="l00036"></a>00036       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[i];
+<a name="l00037"></a>00037     }
+<a name="l00041"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#e55a64ccb98b6996dbd039f07aef5882">00041</a>     <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey</a>&amp; <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#e55a64ccb98b6996dbd039f07aef5882" title="メモリ破壊を検出するためにrのplayer bitが0であることを確認">operator+=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey</a>&amp; r)
+<a name="l00042"></a>00042     {
+<a name="l00043"></a>00043       assert(r.<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#6d7ebc02cc3c849a5614300d33c44d91">playerBit</a>() == 0);
+<a name="l00044"></a>00044       <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;SIZE;i++)
+<a name="l00045"></a>00045         <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[i]+=r.<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[i];
+<a name="l00046"></a>00046       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00047"></a>00047     }
+<a name="l00051"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#5cc590dbc351566ab2403ce3758f560e">00051</a>     <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey</a>&amp; <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#5cc590dbc351566ab2403ce3758f560e" title="メモリ破壊を検出するためにrのplayer bitが0であることを確認">operator-=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey</a>&amp; r)
+<a name="l00052"></a>00052     {
+<a name="l00053"></a>00053       assert(r.<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#6d7ebc02cc3c849a5614300d33c44d91">playerBit</a>() == 0);
+<a name="l00054"></a>00054       <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;SIZE;i++)
+<a name="l00055"></a>00055         <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[i]-=r.<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[i];
+<a name="l00056"></a>00056       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00057"></a>00057     }
+<a name="l00058"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#0b91025a9f019ac933f65cb07a4638b6">00058</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#0b91025a9f019ac933f65cb07a4638b6">changeTurn</a>()
+<a name="l00059"></a>00059     {
+<a name="l00060"></a>00060       <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[0]^=<span class="keyword">static_cast&lt;</span><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#2f35717541df15d1b5be32608dfe7959">int_t</a><span class="keyword">&gt;</span>(1);
+<a name="l00061"></a>00061     }
+<a name="l00065"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#86df82d037b92611665d1fda50aa618d">00065</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#86df82d037b92611665d1fda50aa618d" title="元々 whiteの時もblackにsetできるようにする">setPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) 
+<a name="l00066"></a>00066     { 
+<a name="l00067"></a>00067       <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[0]=(<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[0]&amp; ~static_cast&lt;<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#2f35717541df15d1b5be32608dfe7959">int_t</a>&gt;(1))|<a class="code" href="namespaceosl.html">playerToIndex</a>(p);
+<a name="l00068"></a>00068     }
+<a name="l00069"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#6d7ebc02cc3c849a5614300d33c44d91">00069</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#6d7ebc02cc3c849a5614300d33c44d91">playerBit</a>()<span class="keyword"> const</span>
+<a name="l00070"></a>00070 <span class="keyword">    </span>{
+<a name="l00071"></a>00071       <span class="keywordflow">return</span> (static_cast&lt;int&gt;(<a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#a3b584b7513456ffa2dcab781a4d5089">elements</a>[0]) &amp; 1);
+<a name="l00072"></a>00072     }
+<a name="l00073"></a><a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#77360366e93321c3c399f19906b05a67">00073</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#77360366e93321c3c399f19906b05a67">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00074"></a>00074 <span class="keyword">    </span>{
+<a name="l00075"></a>00075       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#6d7ebc02cc3c849a5614300d33c44d91">playerBit</a>() == <a class="code" href="namespaceosl.html">playerToIndex</a>(p);
+<a name="l00076"></a>00076     }
+<a name="l00080"></a>00080     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html#190d9aa52d7edd53064c29fa39dddbf7" title="elements[0]の最下位ビットは0にする">setRandom</a>();
+<a name="l00081"></a>00081   };
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Integer,<span class="keywordtype">size_t</span> SIZE&gt;
+<a name="l00084"></a><a class="code" href="namespaceosl_1_1hash.html">00084</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;Integer,SIZE&gt;</a>&amp; l,
+<a name="l00085"></a>00085                          <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;Integer,SIZE&gt;</a>&amp; r)
+<a name="l00086"></a>00086   {
+<a name="l00087"></a>00087     <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;SIZE;i++)
+<a name="l00088"></a>00088       <span class="keywordflow">if</span> (l[i]!=r[i]) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00089"></a>00089     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00090"></a>00090   }
+<a name="l00091"></a>00091   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Integer,<span class="keywordtype">size_t</span> SIZE&gt;
+<a name="l00092"></a><a class="code" href="namespaceosl_1_1hash.html">00092</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;Integer,SIZE&gt;</a>&amp; l,
+<a name="l00093"></a>00093                          <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;Integer,SIZE&gt;</a>&amp; r)
+<a name="l00094"></a>00094   {
+<a name="l00095"></a>00095     <span class="keywordflow">return</span> !(l==r);
+<a name="l00096"></a>00096   }
+<a name="l00101"></a>00101   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Integer,<span class="keywordtype">size_t</span> SIZE&gt;
+<a name="l00102"></a><a class="code" href="namespaceosl_1_1hash.html">00102</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> operator&lt;(const GeneralBoardKey&lt;Integer,SIZE&gt;&amp; l,
+<a name="l00103"></a>00103                          <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;Integer,SIZE&gt;</a>&amp; r)
+<a name="l00104"></a>00104   {
+<a name="l00105"></a>00105     <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;SIZE-1;i++)
+<a name="l00106"></a>00106       <span class="keywordflow">if</span> (l[i]!=r[i]) <span class="keywordflow">return</span> l[i]&lt;r[i];
+<a name="l00107"></a>00107     <span class="keywordflow">return</span> l[SIZE-1]&lt;r[SIZE-1];
+<a name="l00108"></a>00108   }
+<a name="l00109"></a>00109 
+<a name="l00113"></a>00113   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> BoardKeyBase&gt;
+<a name="l00114"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html">00114</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey</a>
+<a name="l00115"></a>00115   {
+<a name="l00116"></a>00116   <span class="keyword">public</span>:
+<a name="l00117"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#2e9b9d4d82ddf05fb3232dccfa97e4f6">00117</a>     <span class="keyword">typedef</span> BoardKeyBase <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#2e9b9d4d82ddf05fb3232dccfa97e4f6">base_t</a>;
+<a name="l00118"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#9542584e48f56088b5a03c51dd6e18b0">00118</a>     <span class="keyword">typedef</span> <span class="keyword">typename</span> BoardKeyBase::int_t <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#9542584e48f56088b5a03c51dd6e18b0">int_t</a>;
+<a name="l00119"></a>00119   <span class="keyword">private</span>:
+<a name="l00120"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">00120</a>     BoardKeyBase <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>;
+<a name="l00121"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">00121</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>;
+<a name="l00122"></a>00122   <span class="keyword">public</span>:
+<a name="l00123"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#b7c74da01cd8feceb498df5a2e2e5208">00123</a>     <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#b7c74da01cd8feceb498df5a2e2e5208">GeneralSignatureBoardKey</a>() : <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>(0)
+<a name="l00124"></a>00124     {
+<a name="l00125"></a>00125     }
+<a name="l00126"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#7fac2e7ee412a333dab3b75a9549937b">00126</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#7fac2e7ee412a333dab3b75a9549937b">getSignature</a>()<span class="keyword"> const</span>
+<a name="l00127"></a>00127 <span class="keyword">    </span>{
+<a name="l00128"></a>00128       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>;
+<a name="l00129"></a>00129     }
+<a name="l00130"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#553930befec2ab175554d008a5f47150">00130</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#553930befec2ab175554d008a5f47150">setSignature</a>(<span class="keywordtype">int</span> s)
+<a name="l00131"></a>00131     {
+<a name="l00132"></a>00132       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>=s;
+<a name="l00133"></a>00133     }
+<a name="l00134"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#1040964f9882785c11e57c9fb7f97444">00134</a>     <span class="keyword">const</span> BoardKeyBase&amp; <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#1040964f9882785c11e57c9fb7f97444">getBoardKey</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>; }
+<a name="l00135"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#d1414c7b953459c7f8c9ca0d857729a0">00135</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#d1414c7b953459c7f8c9ca0d857729a0">size</a>()<span class="keyword"> const</span>{ 
+<a name="l00136"></a>00136       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>.size(); 
+<a name="l00137"></a>00137     }
+<a name="l00138"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#051f64a1bcfc418484eda8eb6025b8b6">00138</a>     <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#9542584e48f56088b5a03c51dd6e18b0">int_t</a> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#051f64a1bcfc418484eda8eb6025b8b6">operator[]</a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const</span>{
+<a name="l00139"></a>00139       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>[i];
+<a name="l00140"></a>00140     }
+<a name="l00141"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#6ef1b38554c941116fca26dd8e3286fb">00141</a>     <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#9542584e48f56088b5a03c51dd6e18b0">int_t</a>&amp; <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#051f64a1bcfc418484eda8eb6025b8b6">operator[]</a>(<span class="keywordtype">size_t</span> i){
+<a name="l00142"></a>00142       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>[i];
+<a name="l00143"></a>00143     }
+<a name="l00144"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#3c9c1b30a11351aec59a9240f617a8bb">00144</a>     <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey</a>&amp; <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#3c9c1b30a11351aec59a9240f617a8bb">operator+=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey</a>&amp; r)
+<a name="l00145"></a>00145     {
+<a name="l00146"></a>00146       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>+=r.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>;
+<a name="l00147"></a>00147       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>+=r.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>;
+<a name="l00148"></a>00148       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00149"></a>00149     }
+<a name="l00150"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#9723bc2f2ab1b365add4c89afd2d39f1">00150</a>     <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey</a>&amp; <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#9723bc2f2ab1b365add4c89afd2d39f1">operator-=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey</a>&amp; r)
+<a name="l00151"></a>00151     {
+<a name="l00152"></a>00152       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>-=r.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>;
+<a name="l00153"></a>00153       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>-=r.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#e663275533c7d0ecfe43aeb8c96f8e26">signature</a>;
+<a name="l00154"></a>00154       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00155"></a>00155     }
+<a name="l00156"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#440b588cd25e39bbb4887b1d2dc4ce76">00156</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#440b588cd25e39bbb4887b1d2dc4ce76">changeTurn</a>()
+<a name="l00157"></a>00157     {
+<a name="l00158"></a>00158       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>.changeTurn();
+<a name="l00159"></a>00159     }
+<a name="l00160"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#7a2123cbdca35081452efa78ce8d6852">00160</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#7a2123cbdca35081452efa78ce8d6852">setPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) 
+<a name="l00161"></a>00161     { 
+<a name="l00162"></a>00162       <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>.setPlayer(p);
+<a name="l00163"></a>00163     }
+<a name="l00164"></a><a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#5597351aa43c22bdc2dadb237e81b205">00164</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#5597351aa43c22bdc2dadb237e81b205">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00165"></a>00165 <span class="keyword">    </span>{
+<a name="l00166"></a>00166       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#aea6bd5e509f2b2fe92b0e35fb7811bb">board_key</a>.isPlayerOfTurn(p);
+<a name="l00167"></a>00167     }
+<a name="l00168"></a>00168     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#cd81e9b0136176291655aaf2cac93882">setRandom</a>();
+<a name="l00169"></a>00169   };
+<a name="l00170"></a>00170 
+<a name="l00171"></a>00171   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;
+<a name="l00172"></a><a class="code" href="namespaceosl_1_1hash.html">00172</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;T&gt;</a>&amp; l,
+<a name="l00173"></a>00173                          <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;T&gt;</a>&amp; r)
+<a name="l00174"></a>00174   {
+<a name="l00178"></a>00178     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#7fac2e7ee412a333dab3b75a9549937b">getSignature</a>() == r.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#7fac2e7ee412a333dab3b75a9549937b">getSignature</a>() &amp;&amp;
+<a name="l00179"></a>00179       l.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#1040964f9882785c11e57c9fb7f97444">getBoardKey</a>() == r.<a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html#1040964f9882785c11e57c9fb7f97444">getBoardKey</a>();
+<a name="l00180"></a>00180   }
+<a name="l00181"></a>00181   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;
+<a name="l00182"></a><a class="code" href="namespaceosl_1_1hash.html">00182</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;T&gt;</a>&amp; l,
+<a name="l00183"></a>00183                          <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;T&gt;</a>&amp; r)
+<a name="l00184"></a>00184   {
+<a name="l00185"></a>00185     <span class="keywordflow">return</span> !(l==r);
+<a name="l00186"></a>00186   }
+<a name="l00191"></a>00191   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;
+<a name="l00192"></a><a class="code" href="namespaceosl_1_1hash.html">00192</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> operator&lt;(const GeneralSignatureBoardKey&lt;T&gt;&amp; l,
+<a name="l00193"></a>00193                         <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;T&gt;</a>&amp; r)
+<a name="l00194"></a>00194   {
+<a name="l00195"></a>00195     <span class="keywordflow">if</span> (l.getSignature() &lt; r.getSignature()) <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00196"></a>00196     <span class="keywordflow">else</span> <span class="keywordflow">if</span> (r.getSignature() &lt; l.getSignature()) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00197"></a>00197     <span class="keywordflow">return</span> l.getBoardKey() &lt; r.getBoardKey();
+<a name="l00198"></a>00198   }
+<a name="l00199"></a>00199 
+<a name="l00203"></a>00203   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> SignatureBoardKeyBase&gt;
+<a name="l00204"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html">00204</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey</a>
+<a name="l00205"></a>00205   {
+<a name="l00206"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#9fa8c63172a9fb7656ee6eb14aa9ef18">00206</a>     <span class="keyword">typedef</span> SignatureBoardKeyBase <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#9fa8c63172a9fb7656ee6eb14aa9ef18">base_t</a>;
+<a name="l00207"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">00207</a>     SignatureBoardKeyBase <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>;
+<a name="l00208"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">00208</a>     <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>;
+<a name="l00209"></a>00209 
+<a name="l00210"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4fd528309056221e4decc53386a4079d">00210</a>     <span class="keyword">typedef</span> <span class="keyword">typename</span> SignatureBoardKeyBase::int_t <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4fd528309056221e4decc53386a4079d">int_t</a>;
+<a name="l00211"></a>00211 
+<a name="l00212"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#7336b158b8dc526ce53a30d2674c0cbf">00212</a>     <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#7336b158b8dc526ce53a30d2674c0cbf">GeneralHashKey</a>()
+<a name="l00213"></a>00213     {
+<a name="l00214"></a>00214     }
+<a name="l00215"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#bd0025cc652908cfd3726609bd6395c9">00215</a>     <span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#9fa8c63172a9fb7656ee6eb14aa9ef18">base_t</a>&amp; <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#bd0025cc652908cfd3726609bd6395c9">getSignatureKey</a>()<span class="keyword"> const</span>{
+<a name="l00216"></a>00216       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>;
+<a name="l00217"></a>00217     }
+<a name="l00218"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#3a61f937bd62555c56bbd8e3f841305f">00218</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#3a61f937bd62555c56bbd8e3f841305f">getSignature</a>()<span class="keyword"> const</span>
+<a name="l00219"></a>00219 <span class="keyword">    </span>{
+<a name="l00220"></a>00220       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>.getSignature();
+<a name="l00221"></a>00221     }
+<a name="l00222"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#cca1a4bbaa03c7881ca2ea610503df19">00222</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#cca1a4bbaa03c7881ca2ea610503df19">setSignature</a>(<span class="keywordtype">int</span> s)
+<a name="l00223"></a>00223     {
+<a name="l00224"></a>00224       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>.setSignature(s);
+<a name="l00225"></a>00225     }
+<a name="l00226"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#1045fe68a9f8125dd59abe649ce95ac3">00226</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#1045fe68a9f8125dd59abe649ce95ac3">getPieceStand</a>()<span class="keyword"> const</span>{
+<a name="l00227"></a>00227       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>;
+<a name="l00228"></a>00228     }
+<a name="l00229"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#7e0183874a59bb0600536bf49613ee1a">00229</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#7e0183874a59bb0600536bf49613ee1a">setPieceStand</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; p){
+<a name="l00230"></a>00230       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>=p;
+<a name="l00231"></a>00231     }
+<a name="l00232"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#cddd71a051b3e58f0e9ef2aaf407c381">00232</a>     <span class="keywordtype">size_t</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#cddd71a051b3e58f0e9ef2aaf407c381">size</a>()<span class="keyword"> const</span>{ 
+<a name="l00233"></a>00233       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>.size(); 
+<a name="l00234"></a>00234     }
+<a name="l00235"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#1836aa046df1037cba7716505b1552bf">00235</a>     <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4fd528309056221e4decc53386a4079d">int_t</a> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#1836aa046df1037cba7716505b1552bf">operator[]</a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const</span>{
+<a name="l00236"></a>00236       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>[i];
+<a name="l00237"></a>00237     }
+<a name="l00238"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#a9f6745196e7e1a4b7e4632b2a031017">00238</a>     <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4fd528309056221e4decc53386a4079d">int_t</a>&amp; <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#1836aa046df1037cba7716505b1552bf">operator[]</a>(<span class="keywordtype">size_t</span> i){
+<a name="l00239"></a>00239       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>[i];
+<a name="l00240"></a>00240     }
+<a name="l00245"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#982a1567d7ddba47c125951d761b8170">00245</a>     <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#982a1567d7ddba47c125951d761b8170" title="駒台の情報を除いて同じかどうか.">isSameBoard</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey</a>&amp; key)<span class="keyword"> const</span>
+<a name="l00246"></a>00246 <span class="keyword">    </span>{
+<a name="l00247"></a>00247       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a> == key.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#bd0025cc652908cfd3726609bd6395c9">getSignatureKey</a>();
+<a name="l00248"></a>00248     }
+<a name="l00249"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#5526c77f4cac1e2f1d40eb5c04180142">00249</a>     <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey</a>&amp; <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#5526c77f4cac1e2f1d40eb5c04180142">operator+=</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey</a>&amp; r)
+<a name="l00250"></a>00250     {
+<a name="l00251"></a>00251       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>+=r.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>;
+<a name="l00252"></a>00252       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>.<a class="code" href="classosl_1_1PieceStand.html#abf64b253f0ab56f1bf3b37bf23802ffe" title="pieceStand同士の加算，減算.">addAtmostOnePiece</a>(r.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>);
+<a name="l00253"></a>00253       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00254"></a>00254     }
+<a name="l00255"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#8e06564edeb47ec719c2476135003b47">00255</a>     <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey</a>&amp; <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#8e06564edeb47ec719c2476135003b47">operator-=</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey</a>&amp; r)
+<a name="l00256"></a>00256     {
+<a name="l00257"></a>00257       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>-=r.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>;
+<a name="l00258"></a>00258       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>.<a class="code" href="classosl_1_1PieceStand.html#a5171819cd7c23e2881995ef3087e4d8d">subAtmostOnePiece</a>(r.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>);
+<a name="l00259"></a>00259       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00260"></a>00260     }
+<a name="l00261"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#9e1914f59d09689169c3b64cafac91eb">00261</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#9e1914f59d09689169c3b64cafac91eb">blackStand</a>()<span class="keyword"> const </span>
+<a name="l00262"></a>00262 <span class="keyword">    </span>{ 
+<a name="l00263"></a>00263       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>;
+<a name="l00264"></a>00264     }
+<a name="l00265"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#800238bd7873e92428754cef95f3a40d">00265</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#800238bd7873e92428754cef95f3a40d">changeTurn</a>()
+<a name="l00266"></a>00266     {
+<a name="l00267"></a>00267       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>.changeTurn();
+<a name="l00268"></a>00268     }
+<a name="l00269"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#0381b4e9512c7784fee974567fa25273">00269</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#0381b4e9512c7784fee974567fa25273">setPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) 
+<a name="l00270"></a>00270     { 
+<a name="l00271"></a>00271       <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>.setPlayer(p);
+<a name="l00272"></a>00272     }
+<a name="l00273"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#bd628f37dbabcc5ca2601801e5f626ea">00273</a>     <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#bd628f37dbabcc5ca2601801e5f626ea">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00274"></a>00274 <span class="keyword">    </span>{
+<a name="l00275"></a>00275       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a>.isPlayerOfTurn(p);
+<a name="l00276"></a>00276     }
+<a name="l00277"></a><a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#3152439c71ca539e31d1d3e077183914">00277</a>     <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#3152439c71ca539e31d1d3e077183914">turn</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#bd628f37dbabcc5ca2601801e5f626ea">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html">BLACK</a>) ? <a class="code" href="namespaceosl.html">BLACK</a> : <a class="code" href="namespaceosl.html">WHITE</a>; }
+<a name="l00281"></a>00281     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4f9ff2807f4b44c720680db121381e9d" title="pieceStandには触らない">setRandom</a>();
+<a name="l00282"></a>00282     
+<a name="l00283"></a>00283   };
+<a name="l00284"></a>00284   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;
+<a name="l00285"></a><a class="code" href="namespaceosl_1_1hash.html">00285</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;T&gt;</a>&amp; l,
+<a name="l00286"></a>00286                          <span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;T&gt;</a>&amp; r)
+<a name="l00287"></a>00287   {
+<a name="l00291"></a>00291     <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a> == r.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#4c54170563fd8608fb2306cbe0baf530">signatureKey</a> &amp;&amp;
+<a name="l00292"></a>00292       l.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a> == r.<a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html#42057e1cf524ea148a2466b56bcaa91c">pieceStand</a>;
+<a name="l00293"></a>00293   }
+<a name="l00294"></a>00294   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;
+<a name="l00295"></a><a class="code" href="namespaceosl_1_1hash.html">00295</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator!=</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;T&gt;</a>&amp; l,
+<a name="l00296"></a>00296                          <span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;T&gt;</a>&amp; r)
+<a name="l00297"></a>00297   {
+<a name="l00298"></a>00298     <span class="keywordflow">return</span> !(l==r);
+<a name="l00299"></a>00299   }
+<a name="l00304"></a>00304   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;
+<a name="l00305"></a><a class="code" href="namespaceosl_1_1hash.html">00305</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> operator&lt;(const GeneralHashKey&lt;T&gt;&amp; l,
+<a name="l00306"></a>00306                         <span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;T&gt;</a>&amp; r)
+<a name="l00307"></a>00307   {
+<a name="l00308"></a>00308     <span class="keywordflow">if</span> (l.pieceStand &lt; r.pieceStand) <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00309"></a>00309     <span class="keywordflow">else</span> <span class="keywordflow">if</span> (r.pieceStand &lt; l.pieceStand) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00310"></a>00310     <span class="keywordflow">return</span> l.signatureKey &lt; r.signatureKey;
+<a name="l00311"></a>00311   }
+<a name="l00312"></a>00312 
+<a name="l00313"></a><a class="code" href="namespaceosl_1_1hash.html">00313</a>   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;unsigned int,4&gt;</a> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">BoardKey32</a>;
+<a name="l00314"></a><a class="code" href="namespaceosl_1_1hash.html">00314</a>   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">GeneralBoardKey&lt;unsigned long long,2&gt;</a> <a class="code" href="classosl_1_1hash_1_1GeneralBoardKey.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">BoardKey64</a>;
+<a name="l00315"></a><a class="code" href="namespaceosl_1_1hash.html">00315</a>   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;BoardKey32&gt;</a> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">SignatureKey32</a>;
+<a name="l00316"></a><a class="code" href="namespaceosl_1_1hash.html">00316</a>   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">GeneralSignatureBoardKey&lt;BoardKey64&gt;</a> <a class="code" href="classosl_1_1hash_1_1GeneralSignatureBoardKey.html" title="BoardKey + hash table用のsignature">SignatureKey64</a>;
+<a name="l00317"></a><a class="code" href="namespaceosl_1_1hash.html">00317</a>   <span class="keyword">typedef</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;SignatureKey32&gt;</a> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">HashKey32</a>;
+<a name="l00318"></a><a class="code" href="namespaceosl_1_1hash.html">00318</a>   <span class="keyword">typedef</span> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">GeneralHashKey&lt;SignatureKey64&gt;</a> <a class="code" href="structosl_1_1hash_1_1GeneralHashKey.html" title="SignatureBoardKey + 駒台(piece stand)">HashKey64</a>;
+<a name="l00319"></a>00319 } <span class="comment">// namespace hash</span>
+<a name="l00320"></a>00320 } <span class="comment">// namespace osl</span>
+<a name="l00321"></a>00321 
+<a name="l00322"></a>00322 <span class="preprocessor">#endif </span><span class="comment">/* _BOARD_KEY_H */</span>
+<a name="l00323"></a>00323 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00324"></a>00324 <span class="comment">// ;;; mode:c++</span>
+<a name="l00325"></a>00325 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00326"></a>00326 <span class="comment">// ;;; End:</span>
+<a name="l00327"></a>00327 
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

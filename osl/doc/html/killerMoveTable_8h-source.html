@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>killerMoveTable.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>killerMoveTable.h</h1><a href="killerMoveTable_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* killerMoveTable.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _KILLERMOVETABLE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _KILLERMOVETABLE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="lRUMoves_8h.html">osl/search/lRUMoves.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00014"></a>00014   {
+<a name="l00022"></a><a class="code" href="classosl_1_1search_1_1KillerMoveTable.html">00022</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1search_1_1KillerMoveTable.html" title="単純なkiller move">KillerMoveTable</a>
+<a name="l00023"></a>00023     {
+<a name="l00024"></a>00024     <span class="keyword">public</span>:
+<a name="l00025"></a><a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#81d859f9036dc5035cedb762517962b8">00025</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#81d859f9036dc5035cedb762517962b8">KillerMoveMax</a> = 64;
+<a name="l00026"></a>00026     <span class="keyword">private</span>:
+<a name="l00027"></a><a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#2d7c5e5ac7c9243219bf1f13c9d77f61">00027</a>       CArray&lt;LRUMoves,KillerMoveMax&gt; <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#2d7c5e5ac7c9243219bf1f13c9d77f61">killer_moves</a>;
+<a name="l00028"></a>00028     <span class="keyword">public</span>:
+<a name="l00029"></a>00029       <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#2b21624032ca2d86002091f778b2333c">KillerMoveTable</a>();
+<a name="l00030"></a>00030       <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#63235814dff8c4afc2acc72331bdd6d0">~KillerMoveTable</a>();
+<a name="l00031"></a>00031       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#c875c5c14b318d5b3063d3957127e54d">clear</a>();
+<a name="l00032"></a><a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#b3a49d980a9a03f7056abfe70733b8a4">00032</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#b3a49d980a9a03f7056abfe70733b8a4">setMove</a>(<span class="keywordtype">size_t</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; move)
+<a name="l00033"></a>00033       {
+<a name="l00034"></a>00034         assert(move.<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>());
+<a name="l00035"></a>00035         <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#2d7c5e5ac7c9243219bf1f13c9d77f61">killer_moves</a>[depth].setMove(move);
+<a name="l00036"></a>00036       }
+<a name="l00037"></a><a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#8c714218ad20d90aedf4c229e0fa1960">00037</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#8c714218ad20d90aedf4c229e0fa1960">getMove</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keywordtype">size_t</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>,
+<a name="l00038"></a>00038                    <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; out)<span class="keyword"> const</span>
+<a name="l00039"></a>00039 <span class="keyword">      </span>{
+<a name="l00040"></a>00040         <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1LRUMoves.html">LRUMoves</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a> = <a class="code" href="classosl_1_1search_1_1KillerMoveTable.html#2d7c5e5ac7c9243219bf1f13c9d77f61">killer_moves</a>[depth];
+<a name="l00041"></a>00041         <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.<a class="code" href="classosl_1_1search_1_1LRUMoves.html#421701cb8fa79c4197e7409028c29c17">size</a>(); ++i)
+<a name="l00042"></a>00042         {
+<a name="l00043"></a>00043           <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m;
+<a name="l00044"></a>00044           {
+<a name="l00045"></a>00045             m = moves[i];
+<a name="l00046"></a>00046           }
+<a name="l00047"></a>00047           <span class="keywordflow">if</span> (! m.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>())
+<a name="l00048"></a>00048             <span class="keywordflow">return</span>;
+<a name="l00049"></a>00049           <span class="keywordflow">if</span> (state.isAlmostValidMove&lt;<span class="keyword">false</span>&gt;(m))
+<a name="l00050"></a>00050             out.push_back(m);
+<a name="l00051"></a>00051         }
+<a name="l00052"></a>00052       }
+<a name="l00053"></a>00053     };
+<a name="l00054"></a>00054   } <span class="comment">// namespace search</span>
+<a name="l00055"></a>00055 } <span class="comment">// namespace osl</span>
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 <span class="preprocessor">#endif </span><span class="comment">/* _KILLERMOVETABLE_H */</span>
+<a name="l00058"></a>00058 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; mode:c++</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00061"></a>00061 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

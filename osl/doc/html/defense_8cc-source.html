@@ -1,0 +1,224 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>defense.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>defense.cc</h1><a href="defense_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* defense.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="defense_8h.html">osl/category/defense.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="categoryEnv_8h.html">osl/category/categoryEnv.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="probTableDefine_8h.html">osl/category/probTableDefine.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="pieceEval_8h.html">osl/eval/pieceEval.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="effectUtil_8h.html">osl/effect_util/effectUtil.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="effectUtil_8tcc.html">osl/effect_util/effectUtil.tcc</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="simpleState_8tcc.html">osl/state/simpleState.tcc</a>"</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>category
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016 <a class="code" href="namespaceosl_1_1category.html#2ca267ab92ebcf55edb9d4e8cff0f7f8">DEF_CATEGORY_TABLE_IP</a>(PtypePtypeProbTable, AddSupport);
+<a name="l00017"></a>00017 <a class="code" href="namespaceosl_1_1category.html#2ca267ab92ebcf55edb9d4e8cff0f7f8">DEF_CATEGORY_TABLE_IP</a>(PieceValueTable, AntiPromotion);
+<a name="l00018"></a>00018 <a class="code" href="namespaceosl_1_1category.html#2ca267ab92ebcf55edb9d4e8cff0f7f8">DEF_CATEGORY_TABLE_IP</a>(PieceValueTable, AddEffectToLastEffect);
+<a name="l00019"></a>00019 <a class="code" href="namespaceosl_1_1category.html#2ca267ab92ebcf55edb9d4e8cff0f7f8">DEF_CATEGORY_TABLE_IP</a>(PieceValueTable, BlockLong);
+<a name="l00020"></a>00020   }
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html">00023</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html">osl::category::AddSupport::Test</a>
+<a name="l00024"></a>00024 {
+<a name="l00025"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ba05e78f6ca04a130ecab16e4cd4bbde">00025</a>   <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html#a927b9c3f535c1bd8baf89ff73e556d6">CategoryEnv::effect_state_t</a> *<a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ba05e78f6ca04a130ecab16e4cd4bbde">state</a>;
+<a name="l00026"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#8ea176b23783638f154f788a5fcc979f">00026</a>   <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#8ea176b23783638f154f788a5fcc979f">turn</a>;
+<a name="l00027"></a>00027 
+<a name="l00028"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#e47bdbdfa0924dbd1ee6beda288e8693">00028</a>   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#e47bdbdfa0924dbd1ee6beda288e8693">result</a>;
+<a name="l00029"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ebd6624864bd6dcf12727d60ad6f4f5a">00029</a>   <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ebd6624864bd6dcf12727d60ad6f4f5a">supported</a>;
+<a name="l00030"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#09af5c0ed2abb4fa102a9d4263b1e1f6">00030</a>   <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#09af5c0ed2abb4fa102a9d4263b1e1f6">value</a>;
+<a name="l00031"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#14ff92501257ee3804f83340375991b7">00031</a>   <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#14ff92501257ee3804f83340375991b7">Test</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html#a927b9c3f535c1bd8baf89ff73e556d6">CategoryEnv::effect_state_t</a> *s, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> t)
+<a name="l00032"></a>00032     : <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ba05e78f6ca04a130ecab16e4cd4bbde">state</a>(s), <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#8ea176b23783638f154f788a5fcc979f">turn</a>(t),
+<a name="l00033"></a>00033       <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#e47bdbdfa0924dbd1ee6beda288e8693">result</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>::EMPTY()), <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ebd6624864bd6dcf12727d60ad6f4f5a">supported</a>(1), <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#09af5c0ed2abb4fa102a9d4263b1e1f6">value</a>(0)
+<a name="l00034"></a>00034   {
+<a name="l00035"></a>00035   }
+<a name="l00039"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#e19ac1c555afcf0d00f2b760031035eb">00039</a>   <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#e19ac1c555afcf0d00f2b760031035eb">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos)
+<a name="l00040"></a>00040   {
+<a name="l00041"></a>00041     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a> = <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ba05e78f6ca04a130ecab16e4cd4bbde">state</a>-&gt;getPieceAt(pos);
+<a name="l00042"></a>00042     assert(target.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>());
+<a name="l00043"></a>00043     <span class="keywordflow">if</span> ((target.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>() == <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#8ea176b23783638f154f788a5fcc979f">turn</a>)
+<a name="l00044"></a>00044         &amp;&amp; <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ba05e78f6ca04a130ecab16e4cd4bbde">state</a>-&gt;hasEffectBy(<a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#8ea176b23783638f154f788a5fcc979f">turn</a>), pos))
+<a name="l00045"></a>00045     {
+<a name="l00046"></a>00046       <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ed0494bb15cc35238b98cd25101dad5e" title="複数の駒に利きをつける場合の選択:自分の利きがない駒優先価値が高い駒優先">update</a>(pos, target);
+<a name="l00047"></a>00047     }
+<a name="l00048"></a>00048   }
+<a name="l00054"></a><a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ed0494bb15cc35238b98cd25101dad5e">00054</a>   <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ed0494bb15cc35238b98cd25101dad5e" title="複数の駒に利きをつける場合の選択:自分の利きがない駒優先価値が高い駒優先">update</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>)
+<a name="l00055"></a>00055   {
+<a name="l00056"></a>00056     <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ebd6624864bd6dcf12727d60ad6f4f5a">supported</a> = <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#ba05e78f6ca04a130ecab16e4cd4bbde">state</a>-&gt;hasEffectBy(<a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#8ea176b23783638f154f788a5fcc979f">turn</a>, pos);
+<a name="l00057"></a>00057     <span class="keywordflow">if</span> ((! this-&gt;supported) &amp;&amp; supported)
+<a name="l00058"></a>00058       <span class="keywordflow">return</span>;
+<a name="l00059"></a>00059     <span class="keyword">const</span> <span class="keywordtype">int</span> targetVal = <a class="code" href="namespaceosl_1_1eval.html#a7089d57a861eb76252583d69cee57ead">eval::Ptype_Eval_Table</a>.value(target.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>());
+<a name="l00060"></a>00060     <span class="keywordflow">if</span> (((! supported) &amp;&amp; this-&gt;supported)
+<a name="l00061"></a>00061         || (targetVal &gt; <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#09af5c0ed2abb4fa102a9d4263b1e1f6">value</a>))
+<a name="l00062"></a>00062     {
+<a name="l00063"></a>00063       <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#e47bdbdfa0924dbd1ee6beda288e8693">result</a> = target;
+<a name="l00064"></a>00064       this-&gt;supported = supported;
+<a name="l00065"></a>00065       <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html#09af5c0ed2abb4fa102a9d4263b1e1f6">value</a> = targetVal;
+<a name="l00066"></a>00066     }
+<a name="l00067"></a>00067   }
+<a name="l00068"></a>00068 };
+<a name="l00069"></a>00069 
+<a name="l00074"></a>00074 std::pair&lt;bool,size_t&gt; <a class="code" href="structosl_1_1category_1_1AddSupport.html#bf6e08cc43bee1e0c938db92c65fe4b6" title="move が，敵の利きのある味方の駒に利きをつける fixme: open attack による守りもなんとかしないと...">osl::category::</a>
+<a name="l00075"></a><a class="code" href="structosl_1_1category_1_1AddSupport.html#bf6e08cc43bee1e0c938db92c65fe4b6">00075</a> <a class="code" href="structosl_1_1category_1_1AddSupport.html#bf6e08cc43bee1e0c938db92c65fe4b6" title="move が，敵の利きのある味方の駒に利きをつける fixme: open attack による守りもなんとかしないと...">AddSupport::getIndexIf</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pieceValue)
+<a name="l00076"></a>00076 {
+<a name="l00077"></a>00077   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn = move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>();
+<a name="l00078"></a>00078   assert(env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getTurn() == turn);
+<a name="l00079"></a>00079   <a class="code" href="structosl_1_1category_1_1AddSupport_1_1Test.html">Test</a> selector(env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, turn);
+<a name="l00080"></a>00080   EffectUtil::forEachEffectPieceOfMove(*env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, move, selector);
+<a name="l00081"></a>00081   <span class="keywordflow">if</span> (! selector.result.isPiece())
+<a name="l00082"></a>00082     <span class="keywordflow">return</span> std::make_pair(<span class="keyword">false</span>,0u);
+<a name="l00083"></a>00083     
+<a name="l00084"></a>00084   <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> attacker 
+<a name="l00085"></a>00085     = EffectUtil::cheapestPiece(<a class="code" href="namespaceosl.html">alt</a>(turn), *env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, 
+<a name="l00086"></a>00086                                 selector.result.position());
+<a name="l00087"></a>00087   <span class="keyword">const</span> <span class="keywordtype">size_t</span> index
+<a name="l00088"></a>00088     = <a class="code" href="structosl_1_1category_1_1AddSupport.html#0d74ef156afc4205705ee757cb58f5d4">probTable</a>.getIndex(selector.result.ptype(), selector.supported, 
+<a name="l00089"></a>00089                          attacker.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(), pieceValue);
+<a name="l00090"></a>00090   <span class="keywordflow">return</span> std::make_pair(<span class="keyword">true</span>, index);
+<a name="l00091"></a>00091 }
+<a name="l00092"></a>00092 
+<a name="l00093"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html">00093</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html">osl::category::AddEffectToLastEffect::CheckEffect</a>
+<a name="l00094"></a>00094 {
+<a name="l00095"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html#3d9aad089716d6d9b694c985c518958b">00095</a>   <span class="keywordtype">bool</span> *result;
+<a name="l00096"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html#801266950f90cfa02366c0e79e10ef3b">00096</a>   <span class="keyword">const</span> PawnMaskState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00097"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html#0550e453f817a845a721e3a99053b0a1">00097</a>   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move;
+<a name="l00098"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html#3736bb2edd540f75a5e8817ad53c0ef3">00098</a>   <a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html">CheckEffect</a>(<span class="keywordtype">bool</span> *r, <span class="keyword">const</span> PawnMaskState&amp; s, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m)
+<a name="l00099"></a>00099     : result(r), <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(s), move(m)
+<a name="l00100"></a>00100   {
+<a name="l00101"></a>00101   }
+<a name="l00102"></a>00102   <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00103"></a>00103   <span class="keywordtype">void</span>
+<a name="l00104"></a>00104 <span class="preprocessor">#ifdef __GNUC__</span>
+<a name="l00105"></a>00105 <span class="preprocessor"></span>__attribute__ ((noinline))
+<a name="l00106"></a>00106 <span class="preprocessor">#endif</span>
+<a name="l00107"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html#46c833b1c810118519d2ccdfe0ad3de4">00107</a> <span class="preprocessor"></span>    doAction(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <span class="comment">/*piece*/</span>, <a class="code" href="classosl_1_1Position.html">Position</a> lastAttack)
+<a name="l00108"></a>00108   {
+<a name="l00109"></a>00109     <span class="keywordflow">if</span> (! lastAttack.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>())
+<a name="l00110"></a>00110       <span class="keywordflow">return</span>;
+<a name="l00111"></a>00111     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> attacked = <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getPieceOnBoard(lastAttack);
+<a name="l00112"></a>00112     <span class="keywordflow">if</span> (((attacked == <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>()) <span class="comment">// 敵の駒を含める場合もあまり変わらないので後で追求</span>
+<a name="l00113"></a>00113          || (attacked.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>() == <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getTurn()))
+<a name="l00114"></a>00114         &amp;&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.hasEffectFromTo(move.ptypeO(), move.to(), lastAttack))
+<a name="l00115"></a>00115       *result = <span class="keyword">true</span>;
+<a name="l00116"></a>00116   }
+<a name="l00117"></a>00117 };
+<a name="l00118"></a>00118 <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect.html#3bce684b7cbf88cc16a7ae56526e9879">osl::category::AddEffectToLastEffect::</a>
+<a name="l00119"></a><a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect.html#3bce684b7cbf88cc16a7ae56526e9879">00119</a> <a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect.html#3bce684b7cbf88cc16a7ae56526e9879">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00120"></a>00120 {
+<a name="l00121"></a>00121   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#4cc4d50d2c3bcf2fb3b946f1add1d1f2" title="今までの指手．top() が last move">history</a>-&gt;<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>();
+<a name="l00122"></a>00122   <span class="keywordflow">if</span> (! last_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>()) 
+<a name="l00123"></a>00123     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00124"></a>00124   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> lastTo = last_move.<a class="code" href="classosl_1_1Move.html">to</a>();
+<a name="l00125"></a>00125   <span class="keywordflow">if</span> (lastTo==move.<a class="code" href="classosl_1_1Move.html">to</a>())
+<a name="l00126"></a>00126     <span class="keywordflow">return</span> <span class="keyword">false</span>;               <span class="comment">// TakeBack は除く</span>
+<a name="l00127"></a>00127   <span class="keywordtype">bool</span> result = <span class="keyword">false</span>;
+<a name="l00128"></a>00128   <a class="code" href="structosl_1_1category_1_1AddEffectToLastEffect_1_1CheckEffect.html">CheckEffect</a> <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>(&amp;result, *env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, move);
+<a name="l00129"></a>00129   env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;forEachEffectOfPiece(env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getPieceOnBoard(lastTo), action);
+<a name="l00130"></a>00130   <span class="keywordflow">return</span> result;
+<a name="l00131"></a>00131 }
+<a name="l00132"></a>00132 
+<a name="l00133"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html">00133</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html">osl::category::AntiPromotion::Test</a>
+<a name="l00134"></a>00134 {
+<a name="l00135"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html#712a4ae42d11e190368107d1e4478759">00135</a>   <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html#a927b9c3f535c1bd8baf89ff73e556d6">CategoryEnv::effect_state_t</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00136"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html#0f32fc4924bada848e87532579d3622d">00136</a>   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> opponent;
+<a name="l00137"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html#e710a9f6814f6cd6e4066a9621d1e74b">00137</a>   <span class="keywordtype">bool</span> result;
+<a name="l00138"></a>00138 
+<a name="l00139"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html#740ff1c2ccdb83ab3997e47fb088d6ff">00139</a>   <a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html">Test</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html#a927b9c3f535c1bd8baf89ff73e556d6">CategoryEnv::effect_state_t</a>&amp; s, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> o)
+<a name="l00140"></a>00140     : <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(s), opponent(o), result(false)
+<a name="l00141"></a>00141   {
+<a name="l00142"></a>00142   }
+<a name="l00143"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html#37a80e918f5b73327f878e6b7189eca7">00143</a>   <span class="keywordtype">void</span> operator()(<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="namespaceosl.html">focus</a>)
+<a name="l00144"></a>00144   {
+<a name="l00145"></a>00145     <span class="comment">// focus への成りを防ぐ</span>
+<a name="l00146"></a>00146     <span class="keywordflow">if</span> (! focus.<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>(opponent))
+<a name="l00147"></a>00147       <span class="keywordflow">return</span>;
+<a name="l00148"></a>00148       
+<a name="l00149"></a>00149     <span class="keywordflow">if</span> ((<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getPieceOnBoard(focus) == <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>())
+<a name="l00150"></a>00150         &amp;&amp; (! <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.hasEffectBy(<a class="code" href="namespaceosl.html">alt</a>(opponent), focus)))
+<a name="l00151"></a>00151     {
+<a name="l00152"></a>00152       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> promoter = 
+<a name="l00153"></a>00153         EffectUtil::promotablePiece(opponent, <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, focus); 
+<a name="l00154"></a>00154       <span class="keywordflow">if</span> (promoter.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>())
+<a name="l00155"></a>00155       {
+<a name="l00156"></a>00156         assert(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>(promoter.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()));
+<a name="l00157"></a>00157         result = <span class="keyword">true</span>;
+<a name="l00158"></a>00158       }
+<a name="l00159"></a>00159     }
+<a name="l00160"></a>00160   }
+<a name="l00161"></a>00161 };
+<a name="l00162"></a>00162 
+<a name="l00163"></a>00163 <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1AntiPromotion.html#6d0d9546669583234db7a7c5648bbef1">osl::category::AntiPromotion::</a>
+<a name="l00164"></a><a class="code" href="structosl_1_1category_1_1AntiPromotion.html#6d0d9546669583234db7a7c5648bbef1">00164</a> <a class="code" href="structosl_1_1category_1_1AntiPromotion.html#6d0d9546669583234db7a7c5648bbef1">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00165"></a>00165 {
+<a name="l00166"></a>00166   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> opponent = <a class="code" href="namespaceosl.html">alt</a>(env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getTurn());
+<a name="l00167"></a>00167   <span class="keywordtype">int</span> ymin, ymax;
+<a name="l00168"></a>00168   <span class="keywordflow">if</span> (opponent == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00169"></a>00169   {
+<a name="l00170"></a>00170     ymin = 1;
+<a name="l00171"></a>00171     ymax = 4;
+<a name="l00172"></a>00172   }
+<a name="l00173"></a>00173   <span class="keywordflow">else</span> 
+<a name="l00174"></a>00174   {
+<a name="l00175"></a>00175     ymin = 7;
+<a name="l00176"></a>00176     ymax = 10;
+<a name="l00177"></a>00177   }
+<a name="l00178"></a>00178   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>());
+<a name="l00179"></a>00179   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> to = move.<a class="code" href="classosl_1_1Move.html">to</a>();
+<a name="l00180"></a>00180   <span class="keywordflow">if</span> ((ptype != <a class="code" href="namespaceosl.html">BISHOP</a>) &amp;&amp; (ptype != <a class="code" href="namespaceosl.html">ROOK</a>))
+<a name="l00181"></a>00181   {
+<a name="l00182"></a>00182     <span class="keyword">const</span> <span class="keywordtype">int</span> toY = to.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00183"></a>00183     <span class="keywordflow">if</span> (opponent == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00184"></a>00184     {
+<a name="l00185"></a>00185       <span class="keywordflow">if</span> (toY &gt; ymax)           <span class="comment">// 5-9</span>
+<a name="l00186"></a>00186         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00187"></a>00187     }
+<a name="l00188"></a>00188     <span class="keywordflow">else</span>
+<a name="l00189"></a>00189     {
+<a name="l00190"></a>00190       <span class="keywordflow">if</span> (toY &lt; ymin-1)         <span class="comment">// 1-5</span>
+<a name="l00191"></a>00191         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00192"></a>00192     }
+<a name="l00193"></a>00193   }
+<a name="l00194"></a>00194 
+<a name="l00195"></a>00195   <a class="code" href="structosl_1_1category_1_1AntiPromotion_1_1Test.html">Test</a> checker(*env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, opponent);
+<a name="l00196"></a>00196   EffectUtil::forEachEffectPositionOfMove(*env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, move, checker);
+<a name="l00197"></a>00197   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00198"></a>00198 };
+<a name="l00199"></a>00199 
+<a name="l00200"></a>00200 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00201"></a>00201 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00202"></a>00202 <span class="comment">// ;;; mode:c++</span>
+<a name="l00203"></a>00203 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00204"></a>00204 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

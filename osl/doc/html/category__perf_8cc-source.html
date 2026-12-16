@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>category_perf.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>category_perf.cc</h1><a href="category__perf_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="standardMoveGenerator_8h.html">osl/category/standardMoveGenerator.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="categoryListUtil_8h.html">osl/category/categoryListUtil.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="categoryUtil_8h.html">osl/category/categoryUtil.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="histogram_8h.html">osl/stat/histogram.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="average_8h.html">osl/stat/average.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveLogProbSet_8h.html">osl/container/moveLogProbSet.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="progressEval_8h.html">osl/eval/progressEval.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="moveLogProb_8h.html">osl/moveLogProb.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="csaIOError_8h.html">osl/record/csaIOError.h</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="kanjiPrint_8h.html">osl/record/kanjiPrint.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include "<a class="code" href="perfmon_8h.html">osl/misc/perfmon.h</a>"</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <span class="preprocessor">#include &lt;vector&gt;</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;map&gt;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;boost/format.hpp&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;iomanip&gt;</span>
+<a name="l00024"></a>00024 <span class="keyword">using namespace </span>osl;
+<a name="l00025"></a>00025 <span class="keyword">using namespace </span>osl::category;
+<a name="l00026"></a>00026 
+<a name="l00032"></a><a class="code" href="category__perf_8cc.html#364112f4dc61f0649eec6b78e586509d">00032</a> <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *prog)
+<a name="l00033"></a>00033 {
+<a name="l00034"></a>00034   <span class="keyword">using namespace </span>std;
+<a name="l00035"></a>00035   cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; prog &lt;&lt; <span class="stringliteral">" [-va] [-l limit] [-O order-limit] [-f skip] csafiles\n"</span>
+<a name="l00036"></a>00036        &lt;&lt; <span class="stringliteral">"-v verbose output\n"</span>
+<a name="l00037"></a>00037        &lt;&lt; <span class="stringliteral">"-V very verbose output\n"</span>
+<a name="l00038"></a>00038        &lt;&lt; <span class="stringliteral">"-a analyze all legal moves\n"</span>
+<a name="l00039"></a>00039        &lt;&lt; endl;
+<a name="l00040"></a>00040   exit(1);
+<a name="l00041"></a>00041 }
+<a name="l00042"></a>00042 
+<a name="l00043"></a><a class="code" href="category__perf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">00043</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = 1200;
+<a name="l00044"></a><a class="code" href="category__perf_8cc.html#5da592809c0dfbe234c28841e91fd34f">00044</a> <span class="keywordtype">size_t</span> <a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f" title="skip first n moves">first_skip</a> = 0;
+<a name="l00045"></a><a class="code" href="category__perf_8cc.html#b3f078684998b83967d507d0f453f454">00045</a> <span class="keywordtype">bool</span> <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">false</span>;
+<a name="l00046"></a><a class="code" href="category__perf_8cc.html#fd3b426225520fe198d44d55191c7b3e">00046</a> <span class="keywordtype">bool</span> <a class="code" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a> = <span class="keyword">false</span>;
+<a name="l00047"></a><a class="code" href="category__perf_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">00047</a> <span class="keywordtype">bool</span> <a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a> = <span class="keyword">false</span>;
+<a name="l00048"></a>00048 
+<a name="l00049"></a><a class="code" href="category__perf_8cc.html#45a4cdd06299ce1a32d5dc8fdcf6cdb7">00049</a> <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, <a class="code" href="category__perf_8cc.html#b6dd25e0e3861bdee14143d17844713d">cycles</a>, <a class="code" href="category__perf_8cc.html#09f5bc9fd41e3ccadac6edebe383d9a9">cycles_per_move</a>, <a class="code" href="category__perf_8cc.html#45a4cdd06299ce1a32d5dc8fdcf6cdb7">probs</a>;
+<a name="l00050"></a>00050 <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> <a class="code" href="category__perf_8cc.html#041cb10ef0aa27bad46ffb35535512a3">moves_histogram</a>(2, 10);
+<a name="l00051"></a>00051 
+<a name="l00052"></a><a class="code" href="structCategoryStat.html">00052</a> <span class="keyword">struct </span><a class="code" href="structCategoryStat.html">CategoryStat</a>
+<a name="l00053"></a>00053 {
+<a name="l00054"></a><a class="code" href="structCategoryStat.html#b5b67ba7bdb952c0dc1882eb27f485da">00054</a>   <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> cycles_per_move;
+<a name="l00055"></a><a class="code" href="structCategoryStat.html#0062c778e52afee40431c34c30d37034">00055</a>   <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> moves;
+<a name="l00056"></a>00056 };
+<a name="l00057"></a><a class="code" href="category__perf_8cc.html#24ee423f2744adfe722f070b45866e3b">00057</a> <span class="keyword">typedef</span> std::map&lt;const char *,CategoryStat&gt; <a class="code" href="repetitionCounter_8cc.html">map_t</a>;
+<a name="l00058"></a><a class="code" href="category__perf_8cc.html#f560c96940c9eabccf91e42094844569">00058</a> <a class="code" href="repetitionCounter_8cc.html">map_t</a> <a class="code" href="category__perf_8cc.html#f560c96940c9eabccf91e42094844569">category_table</a>;
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060 <span class="keywordtype">void</span> <a class="code" href="category__perf_8cc.html#dabe342841c796e4b4fbf8c77f82beef">test_file</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00061"></a>00061 <span class="keywordtype">void</span> <a class="code" href="category__perf_8cc.html#f3d5a63298bcf02b642b2bfa722da9ed">show_table</a>(<span class="keyword">const</span> <a class="code" href="repetitionCounter_8cc.html">map_t</a>&amp;);
+<a name="l00062"></a>00062 
+<a name="l00063"></a><a class="code" href="category__perf_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00063</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00064"></a>00064 {
+<a name="l00065"></a>00065   <span class="keyword">const</span> <span class="keywordtype">char</span> *program_name = argv[0];
+<a name="l00066"></a>00066   <span class="keywordtype">bool</span> error_flag = <span class="keyword">false</span>;
+<a name="l00067"></a>00067   <span class="keyword">extern</span> <span class="keywordtype">char</span> *optarg;
+<a name="l00068"></a>00068   <span class="keyword">extern</span> <span class="keywordtype">int</span> optind;
+<a name="l00069"></a>00069     
+<a name="l00070"></a>00070   <span class="keywordtype">char</span> c;
+<a name="l00071"></a>00071   <span class="keywordflow">while</span> ((c = getopt(argc, argv, <span class="stringliteral">"l:f:Vvh"</span>)) != EOF)
+<a name="l00072"></a>00072   {
+<a name="l00073"></a>00073     <span class="keywordflow">switch</span>(c)
+<a name="l00074"></a>00074     {
+<a name="l00075"></a>00075     <span class="keywordflow">case</span> <span class="charliteral">'l'</span>:   <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = atoi(optarg);
+<a name="l00076"></a>00076       <span class="keywordflow">break</span>;
+<a name="l00077"></a>00077     <span class="keywordflow">case</span> <span class="charliteral">'f'</span>:   <a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f" title="skip first n moves">first_skip</a> = atoi(optarg);
+<a name="l00078"></a>00078       <span class="keywordflow">break</span>;
+<a name="l00079"></a>00079     <span class="keywordflow">case</span> <span class="charliteral">'V'</span>:   <a class="code" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a> = <span class="keyword">true</span>;
+<a name="l00080"></a>00080       <span class="comment">// fall through</span>
+<a name="l00081"></a>00081     <span class="keywordflow">case</span> <span class="charliteral">'v'</span>:   <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">true</span>;
+<a name="l00082"></a>00082       <span class="keywordflow">break</span>;
+<a name="l00083"></a>00083     <span class="keywordflow">default</span>:    error_flag = <span class="keyword">true</span>;
+<a name="l00084"></a>00084     }
+<a name="l00085"></a>00085   }
+<a name="l00086"></a>00086   argc -= optind;
+<a name="l00087"></a>00087   argv += optind;
+<a name="l00088"></a>00088 
+<a name="l00089"></a>00089   <span class="keywordflow">if</span> (error_flag || (argc &lt; 1))
+<a name="l00090"></a>00090     <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(program_name);
+<a name="l00091"></a>00091 
+<a name="l00092"></a>00092   eval::ProgressEval::setUp();
+<a name="l00093"></a>00093 
+<a name="l00094"></a>00094   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;argc; ++i)
+<a name="l00095"></a>00095   {
+<a name="l00096"></a>00096     <span class="keywordflow">if</span> (i % 128 == 0)
+<a name="l00097"></a>00097       std::cerr &lt;&lt; <span class="charliteral">'.'</span>;
+<a name="l00098"></a>00098     <a class="code" href="category__perf_8cc.html#dabe342841c796e4b4fbf8c77f82beef">test_file</a>(argv[i]);
+<a name="l00099"></a>00099   }
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101   std::cout &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00102"></a>00102             &lt;&lt; <span class="stringliteral">"average probability "</span> &lt;&lt; probs.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00103"></a>00103             &lt;&lt; <span class="stringliteral">"average moves/position "</span> &lt;&lt; moves.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00104"></a>00104   <span class="keywordflow">if</span> (<a class="code" href="oslConfig_8cc.html">verbose</a>) {
+<a name="l00105"></a>00105     <a class="code" href="category__perf_8cc.html#041cb10ef0aa27bad46ffb35535512a3">moves_histogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a324c3aa0e20a49d9d52d8841e49e2e57">show</a>(std::cout);
+<a name="l00106"></a>00106   }  
+<a name="l00107"></a>00107   std::cout &lt;&lt; <span class="stringliteral">"average cycles/position "</span> &lt;&lt; cycles.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00108"></a>00108             &lt;&lt; <span class="stringliteral">"average cycles/position/move "</span> &lt;&lt; cycles_per_move.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>()
+<a name="l00109"></a>00109             &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00110"></a>00110   <a class="code" href="category__perf_8cc.html#f3d5a63298bcf02b642b2bfa722da9ed">show_table</a>(<a class="code" href="category__perf_8cc.html#f560c96940c9eabccf91e42094844569">category_table</a>);
+<a name="l00111"></a>00111 }
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00114"></a>00114 
+<a name="l00115"></a><a class="code" href="structCategoryCount.html">00115</a> <span class="keyword">struct </span><a class="code" href="structCategoryCount.html">CategoryCount</a>
+<a name="l00116"></a>00116 {
+<a name="l00117"></a><a class="code" href="structCategoryCount.html#ba4407deaa355501ea822fa0408dd8d2">00117</a>   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structCategoryCount.html#ba4407deaa355501ea822fa0408dd8d2">the_move</a>;
+<a name="l00118"></a><a class="code" href="structCategoryCount.html#ddffa8f2f9527c0c055b76652386c098">00118</a>   <span class="keywordtype">size_t</span>&amp; <a class="code" href="structCategoryCount.html#ddffa8f2f9527c0c055b76652386c098">counter</a>;
+<a name="l00119"></a><a class="code" href="structCategoryCount.html#153b7c5ec95cc505b50ca821664c0a6d">00119</a>   <span class="keywordtype">int</span>&amp; <a class="code" href="structCategoryCount.html#153b7c5ec95cc505b50ca821664c0a6d">prob</a>;
+<a name="l00120"></a><a class="code" href="structCategoryCount.html#62e5474997758d54b58d36a37b82db70">00120</a>   <span class="keyword">const</span> <span class="keywordtype">char</span> *&amp; <a class="code" href="structCategoryCount.html#62e5474997758d54b58d36a37b82db70">last_category</a>;
+<a name="l00121"></a><a class="code" href="structCategoryCount.html#54bcacf3e533bc38303ec9476158c22a">00121</a>   <span class="keywordtype">size_t</span>&amp; <a class="code" href="structCategoryCount.html#54bcacf3e533bc38303ec9476158c22a">last_category_generated</a>;
+<a name="l00122"></a>00122   <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> is_king_escape&gt;
+<a name="l00123"></a><a class="code" href="structCategoryCount.html#9cad35c1fb5a3dca6baffac7d5bb2c38">00123</a>   <span class="keywordtype">bool</span> <a class="code" href="structCategoryCount.html#9cad35c1fb5a3dca6baffac7d5bb2c38">operator()</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *category_name, <a class="code" href="classosl_1_1container_1_1MoveLogProbVector.html">MoveLogProbVector</a>&amp; moves) 
+<a name="l00124"></a>00124   {
+<a name="l00125"></a>00125     <a class="code" href="structCategoryCount.html#62e5474997758d54b58d36a37b82db70">last_category</a> = category_name;
+<a name="l00126"></a>00126     <a class="code" href="structCategoryCount.html#54bcacf3e533bc38303ec9476158c22a">last_category_generated</a> = moves.size();
+<a name="l00127"></a>00127     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.size(); ++i,++<a class="code" href="structCategoryCount.html#ddffa8f2f9527c0c055b76652386c098">counter</a>) {
+<a name="l00128"></a>00128       <span class="keywordflow">if</span> (moves[i].getMove() == <a class="code" href="structCategoryCount.html#ba4407deaa355501ea822fa0408dd8d2">the_move</a>) {
+<a name="l00129"></a>00129         <a class="code" href="structCategoryCount.html#153b7c5ec95cc505b50ca821664c0a6d">prob</a> = moves[i].getLogProb();
+<a name="l00130"></a>00130         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00131"></a>00131       }
+<a name="l00132"></a>00132     }
+<a name="l00133"></a>00133     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00134"></a>00134   }
+<a name="l00135"></a>00135 };
+<a name="l00136"></a>00136 
+<a name="l00137"></a>00137 
+<a name="l00138"></a><a class="code" href="category__perf_8cc.html#71c0b2fff7e4762e99d683edecd525ef">00138</a> <span class="keywordtype">size_t</span> <a class="code" href="category__perf_8cc.html#71c0b2fff7e4762e99d683edecd525ef">num_positions</a> = 0;
+<a name="l00139"></a><a class="code" href="category__perf_8cc.html#77507ee6e8e636c5baa2e38b17440ffa">00139</a> <span class="keywordtype">void</span> <a class="code" href="category__perf_8cc.html#77507ee6e8e636c5baa2e38b17440ffa">test_position</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> next_move, 
+<a name="l00140"></a>00140                    <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a>&amp; <a class="code" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>)
+<a name="l00141"></a>00141 {
+<a name="l00142"></a>00142   <a class="code" href="classosl_1_1eval_1_1ProgressEval.html">eval::ProgressEval</a> eval(state);
+<a name="l00143"></a>00143   SimpleHashRecord record;
+<a name="l00144"></a>00144   <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">category::CategoryEnv</a> env(&amp;state, <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, &amp;history,
+<a name="l00145"></a>00145                                   eval.<a class="code" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1a8795979baa96432c6367743dafc324">progress32</a>(), &amp;record);
+<a name="l00146"></a>00146   <span class="keywordtype">size_t</span> count=0;
+<a name="l00147"></a>00147   <span class="keywordtype">int</span> prob = <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>;
+<a name="l00148"></a>00148   <span class="keyword">const</span> <span class="keywordtype">char</span> *last_category = 0;
+<a name="l00149"></a>00149   <span class="keywordtype">size_t</span> last_category_generated = 0;
+<a name="l00150"></a>00150   <a class="code" href="structCategoryCount.html">CategoryCount</a> counter
+<a name="l00151"></a>00151     = { next_move, count, prob, last_category, last_category_generated };
+<a name="l00152"></a>00152   <a class="code" href="classosl_1_1misc_1_1PerfMon.html">misc::PerfMon</a> clock;
+<a name="l00153"></a>00153   CategoryListUtil::forEachCategory(<a class="code" href="structosl_1_1category_1_1StandardMoveGenerator.html">StandardMoveGenerator</a>(), env, counter);
+<a name="l00154"></a>00154   <span class="keyword">const</span> <span class="keywordtype">size_t</span> consumed = clock.<a class="code" href="classosl_1_1misc_1_1PerfMon.html#9720f54c86c6fbbfa1098bfd70364879">stop</a>();
+<a name="l00155"></a>00155   <span class="keywordflow">if</span> (count) {
+<a name="l00156"></a>00156     moves.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(count);
+<a name="l00157"></a>00157     <a class="code" href="category__perf_8cc.html#041cb10ef0aa27bad46ffb35535512a3">moves_histogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a4271bc23422ce322a634724951165a8c">add</a>(count);
+<a name="l00158"></a>00158     cycles.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(consumed);
+<a name="l00159"></a>00159     cycles_per_move.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(consumed/count);
+<a name="l00160"></a>00160     probs.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(prob);
+<a name="l00161"></a>00161     assert(last_category);
+<a name="l00162"></a>00162     <a class="code" href="structCategoryStat.html">CategoryStat</a>&amp; stat = <a class="code" href="category__perf_8cc.html#f560c96940c9eabccf91e42094844569">category_table</a>[last_category];
+<a name="l00163"></a>00163     stat.<a class="code" href="structCategoryStat.html#b5b67ba7bdb952c0dc1882eb27f485da">cycles_per_move</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(consumed/count);
+<a name="l00164"></a>00164     stat.<a class="code" href="structCategoryStat.html#0062c778e52afee40431c34c30d37034">moves</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(last_category_generated);
+<a name="l00165"></a>00165     ++<a class="code" href="category__perf_8cc.html#71c0b2fff7e4762e99d683edecd525ef">num_positions</a>;
+<a name="l00166"></a>00166   }
+<a name="l00167"></a>00167 }
+<a name="l00168"></a>00168 
+<a name="l00169"></a><a class="code" href="category__perf_8cc.html#dabe342841c796e4b4fbf8c77f82beef">00169</a> <span class="keywordtype">void</span> <a class="code" href="category__perf_8cc.html#dabe342841c796e4b4fbf8c77f82beef">test_file</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00170"></a>00170 {
+<a name="l00171"></a>00171   Record rec;
+<a name="l00172"></a>00172   <span class="keywordflow">try</span> {
+<a name="l00173"></a>00173     rec = CsaFile(filename).getRecord();
+<a name="l00174"></a>00174   }
+<a name="l00175"></a>00175   <span class="keywordflow">catch</span> (CsaIOError&amp; e) {
+<a name="l00176"></a>00176     std::cerr &lt;&lt; <span class="stringliteral">"skip "</span> &lt;&lt; filename &lt;&lt;<span class="stringliteral">"\n"</span>;
+<a name="l00177"></a>00177     std::cerr &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00178"></a>00178     <span class="keywordflow">return</span>;
+<a name="l00179"></a>00179   }
+<a name="l00180"></a>00180   <span class="keywordflow">catch</span> (...) {
+<a name="l00181"></a>00181     <span class="keywordflow">throw</span>;
+<a name="l00182"></a>00182   }
+<a name="l00183"></a>00183   
+<a name="l00184"></a>00184   <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(rec.getInitialState());
+<a name="l00185"></a>00185   <span class="keyword">const</span> <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;osl::Move&gt;</a> moves=rec.getMoves();
+<a name="l00186"></a>00186 
+<a name="l00187"></a>00187   <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a> <a class="code" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>;
+<a name="l00188"></a>00188 
+<a name="l00189"></a>00189   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.size(); ++i) {
+<a name="l00190"></a>00190     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move = moves[i];
+<a name="l00191"></a>00191     assert(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.isValidMove(move));
+<a name="l00193"></a>00193     <span class="keywordflow">if</span> (i &gt;= <a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f" title="skip first n moves">first_skip</a>) {
+<a name="l00194"></a>00194       <a class="code" href="category__perf_8cc.html#77507ee6e8e636c5baa2e38b17440ffa">test_position</a>(moves[i], <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, history);
+<a name="l00195"></a>00195     }
+<a name="l00196"></a>00196     ApplyMoveOfTurn::doMove(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, move);
+<a name="l00197"></a>00197     history.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a791f388f71dcc024a97de81a4ba62741">push</a>(move);
+<a name="l00198"></a>00198   }
+<a name="l00199"></a>00199 }
+<a name="l00200"></a>00200 
+<a name="l00201"></a>00201 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00202"></a>00202 
+<a name="l00203"></a><a class="code" href="structOrder.html">00203</a> <span class="keyword">struct </span><a class="code" href="structOrder.html">Order</a> 
+<a name="l00204"></a>00204 {
+<a name="l00205"></a><a class="code" href="structOrder.html#974a1342d522b9895ad898a33af0abf0">00205</a>   <span class="keyword">const</span> std::string <a class="code" href="structOrder.html#974a1342d522b9895ad898a33af0abf0">name</a>;
+<a name="l00206"></a>00206   <span class="keyword">template</span> &lt;<span class="keyword">class</span> Head, <span class="keyword">class</span> Tail&gt;
+<a name="l00207"></a><a class="code" href="structOrder.html#759cca5273da71913623abdea42cbc50">00207</a>   <span class="keywordtype">int</span> <a class="code" href="structOrder.html#759cca5273da71913623abdea42cbc50">find</a>(<a class="code" href="structosl_1_1category_1_1CategoryList.html" title="基本は Loki の Typelist だが， 探索(MTDF, AlphaBeta)のMoveGenerator 用の チェックをしたいので具体Ū､...">CategoryList&lt;Head,Tail&gt;</a>, <span class="keywordtype">int</span> cur)
+<a name="l00208"></a>00208   {
+<a name="l00209"></a>00209     <span class="keywordflow">if</span> (Head::getName() == this-&gt;<a class="code" href="structOrder.html#974a1342d522b9895ad898a33af0abf0">name</a>)
+<a name="l00210"></a>00210       <span class="keywordflow">return</span> cur;
+<a name="l00211"></a>00211     <span class="keywordflow">return</span> <a class="code" href="structOrder.html#759cca5273da71913623abdea42cbc50">find</a>(Tail(), cur+1);
+<a name="l00212"></a>00212   }
+<a name="l00213"></a>00213   <span class="keyword">template</span> &lt;<span class="keyword">class</span> Head&gt;
+<a name="l00214"></a><a class="code" href="structOrder.html#c9688d5d9ddcf30fd61d679869a49a1f">00214</a>   <span class="keywordtype">int</span> <a class="code" href="structOrder.html#759cca5273da71913623abdea42cbc50">find</a> (<a class="code" href="structosl_1_1category_1_1CategoryList.html" title="基本は Loki の Typelist だが， 探索(MTDF, AlphaBeta)のMoveGenerator 用の チェックをしたいので具体Ū､...">CategoryList&lt;Head,NullCategory&gt;</a>, <span class="keywordtype">int</span> cur)
+<a name="l00215"></a>00215   {
+<a name="l00216"></a>00216     assert(Head::getName() == this-&gt;<a class="code" href="structOrder.html#974a1342d522b9895ad898a33af0abf0">name</a>);
+<a name="l00217"></a>00217     <span class="keywordflow">return</span> cur;
+<a name="l00218"></a>00218   }
+<a name="l00219"></a><a class="code" href="structOrder.html#d507bc2695849c27beceaa232fe0411d">00219</a>   <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structOrder.html#d507bc2695849c27beceaa232fe0411d">order</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structOrder.html#974a1342d522b9895ad898a33af0abf0">name</a>) 
+<a name="l00220"></a>00220   {
+<a name="l00221"></a>00221     <a class="code" href="structOrder.html">Order</a> work = { name };
+<a name="l00222"></a>00222     <span class="keywordflow">return</span> work.<a class="code" href="structOrder.html#759cca5273da71913623abdea42cbc50">find</a>(<a class="code" href="structosl_1_1category_1_1StandardMoveGenerator.html">StandardMoveGenerator</a>(), 0);
+<a name="l00223"></a>00223   }
+<a name="l00224"></a>00224 };
+<a name="l00225"></a>00225 
+<a name="l00226"></a><a class="code" href="category__perf_8cc.html#f3d5a63298bcf02b642b2bfa722da9ed">00226</a> <span class="keywordtype">void</span> <a class="code" href="category__perf_8cc.html#f3d5a63298bcf02b642b2bfa722da9ed">show_table</a>(<span class="keyword">const</span> <a class="code" href="repetitionCounter_8cc.html">map_t</a>&amp; table)
+<a name="l00227"></a>00227 {
+<a name="l00228"></a>00228   <span class="keyword">typedef</span> std::map&lt;int, std::pair&lt;const char*, CategoryStat&gt; &gt; sorter_t;
+<a name="l00229"></a>00229   sorter_t sorter;
+<a name="l00230"></a>00230   <span class="keywordflow">for</span> (map_t::const_iterator p=table.begin(); p != table.end(); ++p) {
+<a name="l00231"></a>00231     <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="rating-perf_8cc.html#309cd7c410a8a7bf611c0d6c33bc4a73">order</a> = <a class="code" href="structOrder.html#d507bc2695849c27beceaa232fe0411d">Order::order</a>(p-&gt;first);
+<a name="l00232"></a>00232     sorter[order] = *p;
+<a name="l00233"></a>00233   }
+<a name="l00234"></a>00234   std::cout &lt;&lt;(boost::format(<span class="stringliteral">"%22s  %12s %9s %9s\n"</span>)
+<a name="l00235"></a>00235                % <span class="stringliteral">"category caused cut"</span>
+<a name="l00236"></a>00236                % <span class="stringliteral">"cycles/move"</span>
+<a name="l00237"></a>00237                % <span class="stringliteral">"position%"</span> % <span class="stringliteral">"#moves"</span>);
+<a name="l00238"></a>00238   <span class="keywordflow">for</span> (sorter_t::const_iterator p=sorter.begin(); p!=sorter.end(); ++p) {
+<a name="l00239"></a>00239     <span class="keyword">const</span> <a class="code" href="structCategoryStat.html">CategoryStat</a>&amp; stat = p-&gt;second.second;
+<a name="l00240"></a>00240     std::cout &lt;&lt; (boost::format(<span class="stringliteral">"%22s  % 12.2f % 9.2f % 9.2f\n"</span>)
+<a name="l00241"></a>00241                   % p-&gt;second.first 
+<a name="l00242"></a>00242                   % stat.<a class="code" href="structCategoryStat.html#b5b67ba7bdb952c0dc1882eb27f485da">cycles_per_move</a>.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>()
+<a name="l00243"></a>00243                   % (stat.<a class="code" href="structCategoryStat.html#b5b67ba7bdb952c0dc1882eb27f485da">cycles_per_move</a>.<a class="code" href="classosl_1_1stat_1_1Average.html#a3cd129f645e3d56b1b23b00ff0fa1209">numElements</a>()*100.0/<a class="code" href="category__perf_8cc.html#71c0b2fff7e4762e99d683edecd525ef">num_positions</a>)
+<a name="l00244"></a>00244                   % stat.<a class="code" href="structCategoryStat.html#0062c778e52afee40431c34c30d37034">moves</a>.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>());
+<a name="l00245"></a>00245   }
+<a name="l00246"></a>00246 }
+<a name="l00247"></a>00247 
+<a name="l00248"></a>00248 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00249"></a>00249 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00250"></a>00250 <span class="comment">// ;;; mode:c++</span>
+<a name="l00251"></a>00251 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00252"></a>00252 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

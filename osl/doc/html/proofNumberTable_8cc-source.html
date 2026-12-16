@@ -1,0 +1,371 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>proofNumberTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>proofNumberTable.cc</h1><a href="proofNumberTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* proofNumberTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="proofNumberTable_8h.html">osl/checkmate/proofNumberTable.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="immediateCheckmate_8h.html">osl/checkmate/immediateCheckmate.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="neighboring8Direct_8h.html">osl/effect_util/neighboring8Direct.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="boardTable_8h.html">osl/boardTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="ptypeTable_8h.html">osl/ptypeTable.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace</span>
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">using namespace </span>osl;
+<a name="l00012"></a>00012   <span class="keyword">using namespace </span>osl::checkmate;
+<a name="l00016"></a>00016   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">osl::checkmate::ProofNumberTable::Liberty</a>
+<a name="l00017"></a><a class="code" href="proofNumberTable_8cc.html">00017</a>   <a class="code" href="proofNumberTable_8cc.html">effectiveCheckShort</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask)
+<a name="l00018"></a>00018   {
+<a name="l00019"></a>00019     assert(<a class="code" href="namespaceosl.html">isShort</a>(dir));
+<a name="l00020"></a>00020     <span class="comment">// 王は8近傍に移動できない</span>
+<a name="l00021"></a>00021     <span class="keywordflow">if</span> (ptype==<a class="code" href="namespaceosl.html">KING</a>) 
+<a name="l00022"></a>00022       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">ProofNumberTable::Liberty</a>(0,<span class="keyword">false</span>);
+<a name="l00023"></a>00023     <span class="comment">// ptypeがdir方向に利きを持たない場合も空王手の場合があるので作成</span>
+<a name="l00024"></a>00024     <span class="keyword">const</span> <span class="keywordtype">bool</span> has_effect 
+<a name="l00025"></a>00025       = (<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(ptype)
+<a name="l00026"></a>00026          &amp; (<a class="code" href="namespaceosl.html">dirToMask</a>(dir) | <a class="code" href="namespaceosl.html">dirToMask</a>(<a class="code" href="namespaceosl.html" title="引数に longDirを与えてはいけない">shortToLong</a>(dir))));
+<a name="l00027"></a>00027     <span class="keywordtype">int</span> dx=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir);
+<a name="l00028"></a>00028     <span class="keywordtype">int</span> dy=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir);
+<a name="l00029"></a>00029     <span class="keywordtype">int</span> count = 0;
+<a name="l00030"></a>00030     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l=0;l&lt;8;l++) {
+<a name="l00031"></a>00031       <span class="keywordflow">if</span> ((mask&amp;(1&lt;&lt;l))==0) 
+<a name="l00032"></a>00032         <span class="keywordflow">continue</span>;
+<a name="l00033"></a>00033       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir1=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(l);
+<a name="l00034"></a>00034       <span class="keywordtype">int</span> dx1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir1);
+<a name="l00035"></a>00035       <span class="keywordtype">int</span> dy1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir1);
+<a name="l00036"></a>00036       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32(dx-dx1,dy-dy1);
+<a name="l00037"></a>00037       <span class="keywordflow">if</span> ((dx != dx1 || dy != dy1)
+<a name="l00038"></a>00038           &amp;&amp; !<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,ptype),o32).<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>())
+<a name="l00039"></a>00039         ++count;
+<a name="l00040"></a>00040     }
+<a name="l00041"></a>00041     <span class="keywordflow">return</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">ProofNumberTable::Liberty</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(count,1), has_effect);
+<a name="l00042"></a>00042   }
+<a name="l00043"></a>00043   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">osl::checkmate::ProofNumberTable::Liberty</a>
+<a name="l00044"></a><a class="code" href="proofNumberTable_8cc.html">00044</a>   <a class="code" href="proofNumberTable_8cc.html">effectiveCheckLong</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask)
+<a name="l00045"></a>00045   {
+<a name="l00046"></a>00046     assert(<a class="code" href="namespaceosl.html">isLong</a>(dir));
+<a name="l00047"></a>00047     <span class="comment">// ptypeがdir方向に利きを持たなくても2マス離れた空王手で8近傍に</span>
+<a name="l00048"></a>00048     <span class="comment">// 利きが増える場合があるので作成</span>
+<a name="l00049"></a>00049     <span class="keyword">const</span> <span class="keywordtype">bool</span> has_effect 
+<a name="l00050"></a>00050       = (<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(ptype) &amp; <a class="code" href="namespaceosl.html">dirToMask</a>(dir));
+<a name="l00051"></a>00051     <span class="keywordtype">int</span> dx=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir)*2; <span class="comment">// 1マス遠くから</span>
+<a name="l00052"></a>00052     <span class="keywordtype">int</span> dy=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir)*2;
+<a name="l00053"></a>00053     <span class="keywordtype">int</span> count = 0;
+<a name="l00054"></a>00054     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l=0;l&lt;8;l++) {
+<a name="l00055"></a>00055       <span class="keywordflow">if</span> ((mask&amp;(1&lt;&lt;l))==0) 
+<a name="l00056"></a>00056         <span class="keywordflow">continue</span>;
+<a name="l00057"></a>00057       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir1=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(l);
+<a name="l00058"></a>00058       <span class="keywordtype">int</span> dx1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir1);
+<a name="l00059"></a>00059       <span class="keywordtype">int</span> dy1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir1);
+<a name="l00060"></a>00060       <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> o32(dx-dx1,dy-dy1);
+<a name="l00061"></a>00061       <span class="keywordflow">if</span> (!<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,ptype),o32).<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>())
+<a name="l00062"></a>00062         ++count;
+<a name="l00063"></a>00063     }
+<a name="l00064"></a>00064     <span class="keywordflow">return</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">ProofNumberTable::Liberty</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(count,1), has_effect);
+<a name="l00065"></a>00065   }
+<a name="l00066"></a>00066 }
+<a name="l00067"></a>00067 
+<a name="l00068"></a>00068 <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Table.html#394c8acbc92966becb809d58c534b7b4">osl::checkmate::</a>
+<a name="l00069"></a><a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Table.html#394c8acbc92966becb809d58c534b7b4">00069</a> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Table.html#394c8acbc92966becb809d58c534b7b4">ProofNumberTable::Table::Table</a>()
+<a name="l00070"></a>00070 {
+<a name="l00071"></a>00071 }
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">osl::checkmate::</a>
+<a name="l00074"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">00074</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">ProofNumberTable::ProofNumberTable</a>()
+<a name="l00075"></a>00075   : <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>(new <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Table.html">Table</a>())
+<a name="l00076"></a>00076 {
+<a name="l00077"></a>00077   <span class="comment">// liberties</span>
+<a name="l00078"></a>00078   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;0x100; i++) {
+<a name="l00079"></a>00079     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html">PTYPE_PIECE_MIN</a>; k&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>; k++) {
+<a name="l00080"></a>00080       <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00081"></a>00081       assert(<a class="code" href="namespaceosl.html" title="ptypeが空白やEDGEでないかのチェック">isPiece</a>(ptype));
+<a name="l00082"></a>00082       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=0; j&lt;8; j++) {
+<a name="l00083"></a>00083         <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00084"></a>00084         <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">Liberty</a> e = <a class="code" href="proofNumberTable_8cc.html">effectiveCheckShort</a>(ptype,dir,i);
+<a name="l00085"></a>00085         <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[i][k][j] = e;
+<a name="l00086"></a>00086       }
+<a name="l00087"></a>00087       <span class="keywordtype">int</span> longs = 0;
+<a name="l00088"></a>00088       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=<a class="code" href="namespaceosl.html">LONG_UL</a>; j&lt;=<a class="code" href="namespaceosl.html">LONG_DR</a>; ++j,++longs) {
+<a name="l00089"></a>00089         <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00090"></a>00090         <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">Liberty</a> e = <a class="code" href="proofNumberTable_8cc.html">effectiveCheckLong</a>(ptype,dir,i);
+<a name="l00091"></a>00091         <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[i][k][j] = e;
+<a name="l00092"></a>00092       }
+<a name="l00093"></a>00093       assert(longs == 8);
+<a name="l00094"></a>00094     }
+<a name="l00095"></a>00095   }
+<a name="l00096"></a>00096   <span class="comment">// drop_liberty</span>
+<a name="l00097"></a>00097   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;0x10000;i++){
+<a name="l00098"></a>00098     <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> liberty = (i&gt;&gt;8)&amp;0xff;
+<a name="l00099"></a>00099     <span class="keyword">const</span> <span class="keywordtype">int</span> liberty_count = <a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">misc::BitOp::countBit</a>(liberty);
+<a name="l00100"></a>00100     <span class="keywordflow">if</span> (liberty_count &lt;= 2)
+<a name="l00101"></a>00101       <span class="keywordflow">continue</span>;                 <span class="comment">// low enough</span>
+<a name="l00102"></a>00102     
+<a name="l00103"></a>00103     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>;k&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;k++) {
+<a name="l00104"></a>00104       <span class="keywordtype">int</span> minimum_liberty = liberty_count;
+<a name="l00105"></a>00105       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00106"></a>00106       <span class="keywordflow">if</span> (ptype == <a class="code" href="namespaceosl.html">KING</a>)
+<a name="l00107"></a>00107         <span class="keywordflow">continue</span>;
+<a name="l00108"></a>00108       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=0;j&lt;8;j++) {
+<a name="l00109"></a>00109         <span class="comment">// 有効王手でない</span>
+<a name="l00110"></a>00110         <span class="keywordflow">if</span> ((i&amp;(0x1&lt;&lt;j))==0) 
+<a name="l00111"></a>00111           <span class="keywordflow">continue</span>;
+<a name="l00112"></a>00112         <span class="keywordflow">if</span> ((i&amp;(0x100&lt;&lt;j))!=0)
+<a name="l00113"></a>00113           <span class="keywordflow">continue</span>;
+<a name="l00114"></a>00114         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00115"></a>00115         <span class="comment">// ptypeがdir方向に利きを持つか</span>
+<a name="l00116"></a>00116         <span class="keyword">const</span> <span class="keywordtype">bool</span> has_effect 
+<a name="l00117"></a>00117           = (<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(ptype)
+<a name="l00118"></a>00118              &amp; (<a class="code" href="namespaceosl.html">dirToMask</a>(dir) | <a class="code" href="namespaceosl.html">dirToMask</a>(<a class="code" href="namespaceosl.html" title="引数に longDirを与えてはいけない">shortToLong</a>(dir))));
+<a name="l00119"></a>00119         <span class="keywordflow">if</span> (! has_effect)
+<a name="l00120"></a>00120           <span class="keywordflow">continue</span>;
+<a name="l00121"></a>00121         <span class="keyword">const</span> <span class="keywordtype">int</span> e = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[liberty][k][j].liberty;
+<a name="l00122"></a>00122         assert(e);
+<a name="l00123"></a>00123         minimum_liberty = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(minimum_liberty, e);
+<a name="l00124"></a>00124       }
+<a name="l00125"></a>00125       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l=minimum_liberty; l&lt;liberty_count; ++l)
+<a name="l00126"></a>00126       {
+<a name="l00127"></a>00127         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a4c94a251f4f217ad74f7f449e844707e">getIndexMin</a>(ptype);
+<a name="l00128"></a>00128             num&lt;<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#ad1548795fd860143a8957f6e58cb88dc">getIndexLimit</a>(ptype);num++)
+<a name="l00129"></a>00129           <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;drop_liberty[i][l].set(num);
+<a name="l00130"></a>00130       }
+<a name="l00131"></a>00131     }
+<a name="l00132"></a>00132   }
+<a name="l00133"></a>00133   <span class="comment">// pmajor_liberty</span>
+<a name="l00134"></a>00134   <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;pmajor_liberty.fill(8);
+<a name="l00135"></a>00135   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l=0; l&lt;0x100; l++) { <span class="comment">// liberty</span>
+<a name="l00136"></a>00136     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> m=0; m&lt;0x100; m++) {       <span class="comment">// move_mask</span>
+<a name="l00137"></a>00137       <span class="keywordflow">if</span> (l &amp; m)
+<a name="l00138"></a>00138         <span class="keywordflow">continue</span>;
+<a name="l00139"></a>00139       <span class="keywordtype">int</span> min_liberty = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(2,<a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">misc::BitOp::countBit</a>(l))-1;
+<a name="l00140"></a>00140       <span class="keywordflow">if</span> (min_liberty &gt; 1)
+<a name="l00141"></a>00141       {
+<a name="l00142"></a>00142         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=0; j&lt;8; j++) {
+<a name="l00143"></a>00143           <span class="keywordflow">if</span> ((m&amp;(0x1&lt;&lt;j))==0)
+<a name="l00144"></a>00144             <span class="keywordflow">continue</span>;
+<a name="l00145"></a>00145           <span class="keyword">const</span> <span class="keywordtype">int</span> pr = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[l][<a class="code" href="namespaceosl.html">PROOK</a>][j].liberty;
+<a name="l00146"></a>00146           <span class="keyword">const</span> <span class="keywordtype">int</span> pb = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[l][<a class="code" href="namespaceosl.html">PBISHOP</a>][j].liberty;
+<a name="l00147"></a>00147           min_liberty = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(min_liberty, <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(pr,pb));
+<a name="l00148"></a>00148           assert(min_liberty);
+<a name="l00149"></a>00149         }
+<a name="l00150"></a>00150       }
+<a name="l00151"></a>00151       <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;pmajor_liberty[l][m] = min_liberty;
+<a name="l00152"></a>00152     }
+<a name="l00153"></a>00153   }
+<a name="l00154"></a>00154   <span class="comment">// promote_liberty</span>
+<a name="l00155"></a>00155   <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;promote_liberty.fill(8);
+<a name="l00156"></a>00156   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l=0; l&lt;0x100; l++) { <span class="comment">// liberty</span>
+<a name="l00157"></a>00157     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> m=0; m&lt;0x100; m++) {       <span class="comment">// move_mask</span>
+<a name="l00158"></a>00158       <span class="keywordflow">if</span> (l &amp; m)
+<a name="l00159"></a>00159         <span class="keywordflow">continue</span>;
+<a name="l00160"></a>00160       <span class="keywordtype">int</span> min_liberty = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(2,<a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">misc::BitOp::countBit</a>(l))-1;
+<a name="l00161"></a>00161       <span class="keywordflow">if</span> (min_liberty &gt; 1)
+<a name="l00162"></a>00162       {
+<a name="l00163"></a>00163         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=0; j&lt;8; j++) {
+<a name="l00164"></a>00164           <span class="keywordflow">if</span> ((m&amp;(0x1&lt;&lt;j))==0)
+<a name="l00165"></a>00165             <span class="keywordflow">continue</span>;
+<a name="l00166"></a>00166           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>;k&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;k++) {
+<a name="l00167"></a>00167             <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00168"></a>00168             <span class="keywordflow">if</span> (ptype == <a class="code" href="namespaceosl.html">KING</a> || ptype == <a class="code" href="namespaceosl.html">PROOK</a> || ptype == <a class="code" href="namespaceosl.html">PBISHOP</a>)
+<a name="l00169"></a>00169               <span class="keywordflow">continue</span>;
+<a name="l00170"></a>00170             <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">Liberty</a> e = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[l][k][j];
+<a name="l00171"></a>00171             <span class="keywordflow">if</span> (! e.<a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html#a9b794364cb93ea14577fba65249276f9" title="fale の場合は必ず空き王手">has_effect</a>)
+<a name="l00172"></a>00172               <span class="keywordflow">continue</span>;
+<a name="l00173"></a>00173             assert(e.<a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html#a24f8dde14e56baff28339cf07b498d85" title="玉の自由度の予測値.">liberty</a>); 
+<a name="l00174"></a>00174             min_liberty = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(min_liberty, (<span class="keywordtype">int</span>)e.<a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html#a24f8dde14e56baff28339cf07b498d85" title="玉の自由度の予測値.">liberty</a>);
+<a name="l00175"></a>00175             assert(min_liberty);
+<a name="l00176"></a>00176           }
+<a name="l00177"></a>00177         }
+<a name="l00178"></a>00178       }
+<a name="l00179"></a>00179       <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;promote_liberty[l][m] = min_liberty;
+<a name="l00180"></a>00180     }
+<a name="l00181"></a>00181   }
+<a name="l00182"></a>00182   <span class="comment">// other_move_liberty</span>
+<a name="l00183"></a>00183   <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;other_move_liberty.fill(8);
+<a name="l00184"></a>00184   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> l=0; l&lt;0x100; l++) { <span class="comment">// liberty</span>
+<a name="l00185"></a>00185     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> m=0; m&lt;0x100; m++) {       <span class="comment">// move_mask</span>
+<a name="l00186"></a>00186       <span class="keywordflow">if</span> (l &amp; m)
+<a name="l00187"></a>00187         <span class="keywordflow">continue</span>;
+<a name="l00188"></a>00188       <span class="keywordtype">int</span> min_liberty = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(2,<a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">misc::BitOp::countBit</a>(l))-1;
+<a name="l00189"></a>00189       <span class="keywordflow">if</span> (min_liberty &gt; 1)
+<a name="l00190"></a>00190       {
+<a name="l00191"></a>00191         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=0; j&lt;8; j++) {
+<a name="l00192"></a>00192           <span class="keywordflow">if</span> ((m&amp;(0x1&lt;&lt;j))==0)
+<a name="l00193"></a>00193             <span class="keywordflow">continue</span>;
+<a name="l00194"></a>00194           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html">PTYPE_BASIC_MIN</a>;k&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;k++) {
+<a name="l00195"></a>00195             <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00196"></a>00196             <span class="keywordflow">if</span> (ptype == <a class="code" href="namespaceosl.html">KING</a> || ptype == <a class="code" href="namespaceosl.html">PROOK</a> || ptype == <a class="code" href="namespaceosl.html">PBISHOP</a>)
+<a name="l00197"></a>00197               <span class="keywordflow">continue</span>;
+<a name="l00198"></a>00198             <span class="keywordflow">if</span> (j == <a class="code" href="namespaceosl.html">U</a> 
+<a name="l00199"></a>00199                 &amp;&amp; (ptype == <a class="code" href="namespaceosl.html">GOLD</a> || ptype == <a class="code" href="namespaceosl.html">PPAWN</a> || ptype == <a class="code" href="namespaceosl.html">PLANCE</a>
+<a name="l00200"></a>00200                     || ptype == <a class="code" href="namespaceosl.html">PKNIGHT</a> || ptype == <a class="code" href="namespaceosl.html">PSILVER</a>))
+<a name="l00201"></a>00201               <span class="keywordflow">continue</span>;
+<a name="l00202"></a>00202             <a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html">Liberty</a> e = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;liberties[l][k][j];
+<a name="l00203"></a>00203             <span class="keywordflow">if</span> (! e.<a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html#a9b794364cb93ea14577fba65249276f9" title="fale の場合は必ず空き王手">has_effect</a>)
+<a name="l00204"></a>00204               <span class="keywordflow">continue</span>;
+<a name="l00205"></a>00205             assert(e.<a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html#a24f8dde14e56baff28339cf07b498d85" title="玉の自由度の予測値.">liberty</a>); 
+<a name="l00206"></a>00206             min_liberty = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(min_liberty, (<span class="keywordtype">int</span>)e.<a class="code" href="structosl_1_1checkmate_1_1ProofNumberTable_1_1Liberty.html#a24f8dde14e56baff28339cf07b498d85" title="玉の自由度の予測値.">liberty</a>);
+<a name="l00207"></a>00207             assert(min_liberty);
+<a name="l00208"></a>00208           }
+<a name="l00209"></a>00209         }
+<a name="l00210"></a>00210       }
+<a name="l00211"></a>00211       <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;other_move_liberty[l][m] = min_liberty;
+<a name="l00212"></a>00212     }
+<a name="l00213"></a>00213   }
+<a name="l00214"></a>00214 }
+<a name="l00215"></a>00215 
+<a name="l00216"></a>00216 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4d49f0f5c360d7bf66c81a5fe55c89df" title="dir 方向からの王手をかけた時のlibertyの予想">osl::checkmate::</a>
+<a name="l00217"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4b2a6964d86352a25ddbf3dfa4d93ac7">00217</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4d49f0f5c360d7bf66c81a5fe55c89df" title="dir 方向からの王手をかけた時のlibertyの予想">ProofNumberTable::countLiberty</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00218"></a>00218 <span class="keyword"></span>{
+<a name="l00219"></a>00219   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack = move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>();
+<a name="l00220"></a>00220   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king = state.getKingPosition(<a class="code" href="namespaceosl.html">alt</a>(attack));
+<a name="l00221"></a>00221   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info = <a class="code" href="structosl_1_1checkmate_1_1King8Info.html#4f9dd45436b897a98a681659e70272d6">King8Info::make</a>(attack, state);
+<a name="l00222"></a>00222   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4d49f0f5c360d7bf66c81a5fe55c89df" title="dir 方向からの王手をかけた時のlibertyの予想">countLiberty</a>(state, info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#89266713380bb07c4a5c4f0a35d15de7">libertyCount</a>(), move, king, info);
+<a name="l00223"></a>00223 }
+<a name="l00224"></a>00224 
+<a name="l00225"></a>00225 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a77defbe45185caa4180ecb41610f0553" title="drop のみ">osl::checkmate::</a>
+<a name="l00226"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a77defbe45185caa4180ecb41610f0553">00226</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a77defbe45185caa4180ecb41610f0553" title="drop のみ">ProofNumberTable::libertyAfterAllDrop</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00227"></a>00227 <span class="keyword"></span>{
+<a name="l00228"></a>00228   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack = state.getTurn();
+<a name="l00229"></a>00229   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info = <a class="code" href="structosl_1_1checkmate_1_1King8Info.html#4f9dd45436b897a98a681659e70272d6">King8Info::make</a>(attack, state);
+<a name="l00230"></a>00230   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a77defbe45185caa4180ecb41610f0553" title="drop のみ">libertyAfterAllDrop</a>(state, attack, info);
+<a name="l00231"></a>00231 }
+<a name="l00232"></a>00232 
+<a name="l00233"></a>00233 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7" title="移動 のみ">osl::checkmate::</a>
+<a name="l00234"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">00234</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7" title="移動 のみ">ProofNumberTable::libertyAfterAllMove</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00235"></a>00235                                       <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack,
+<a name="l00236"></a>00236                                       <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info, <a class="code" href="classosl_1_1Position.html">Position</a> king)<span class="keyword"> const</span>
+<a name="l00237"></a>00237 <span class="keyword"></span>{
+<a name="l00238"></a>00238   <span class="keywordtype">bool</span> has_pmajor = <span class="keyword">false</span>;
+<a name="l00239"></a>00239   {
+<a name="l00240"></a>00240     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = <a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a0a3ce987e70dfa26b5d153ca44cdb43a">PtypeTraits&lt;BISHOP&gt;::indexMin</a>;
+<a name="l00241"></a>00241          i &lt; PtypeTraits&lt;ROOK&gt;::indexLimit; i++)
+<a name="l00242"></a>00242     {
+<a name="l00243"></a>00243       <span class="comment">// move maskを見て8マス調べる方が良いか?</span>
+<a name="l00244"></a>00244       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p = state.getPieceOf(i);
+<a name="l00245"></a>00245       assert(<a class="code" href="namespaceosl.html#aad0547f535cf220cf87a83d363ff34b1">isMajor</a>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()));
+<a name="l00246"></a>00246       <span class="keywordflow">if</span> (! p.<a class="code" href="classosl_1_1Piece.html">isOnBoardByOwner</a>(attack))
+<a name="l00247"></a>00247         <span class="keywordflow">continue</span>;
+<a name="l00248"></a>00248       <span class="keywordflow">if</span> (king.<a class="code" href="classosl_1_1Position.html#fea33d7ced6e472048f03e4f9892bc8f">positionForBlack</a>(attack).<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &gt; 3 <span class="comment">// 1段おまけ</span>
+<a name="l00249"></a>00249           &amp;&amp; ! <a class="code" href="namespaceosl.html#a8d82f791d88c22f18fd798b969a26c15" title="ptypeがpromote後の型かどうかのチェック">isPromoted</a>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()))
+<a name="l00250"></a>00250       {
+<a name="l00251"></a>00251         <span class="keywordflow">if</span> (! p.<a class="code" href="classosl_1_1Piece.html">position</a>().<a class="code" href="classosl_1_1Position.html#576d5ec02e1399b10bdff9f71845fad9">canPromote</a>(attack))
+<a name="l00252"></a>00252           <span class="keywordflow">continue</span>;
+<a name="l00253"></a>00253       }
+<a name="l00254"></a>00254       <span class="keywordflow">if</span> (<a class="code" href="namespaceosl.html">Neighboring8Direct::hasEffect</a>(state, p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(), p.<a class="code" href="classosl_1_1Piece.html">position</a>(),
+<a name="l00255"></a>00255                                         king))
+<a name="l00256"></a>00256       {
+<a name="l00257"></a>00257         <span class="comment">// 本当はそこにbitが立っているかを判定したい．</span>
+<a name="l00258"></a>00258         has_pmajor = <span class="keyword">true</span>;
+<a name="l00259"></a>00259         <span class="keywordflow">break</span>;
+<a name="l00260"></a>00260       }
+<a name="l00261"></a>00261     }
+<a name="l00262"></a>00262   }
+<a name="l00263"></a>00263   <span class="keywordflow">if</span> (has_pmajor)
+<a name="l00264"></a>00264   {
+<a name="l00265"></a>00265     <span class="keywordtype">int</span> result = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;pmajor_liberty[info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#0828d6296fbf0f2844c091e79820d968" title="8-15 bit 目を 0-7bitにshiftして返す">liberty</a>()][info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#947bfec55679435e389c08ac6bd0b09e" title="24-31 bit 目を 0-7bitにshiftして返す">moveCandidate</a>()];
+<a name="l00266"></a>00266     assert(result);
+<a name="l00267"></a>00267     <span class="keywordflow">return</span> result;
+<a name="l00268"></a>00268   }
+<a name="l00269"></a>00269   <span class="keywordtype">bool</span> promoted_area = king.<a class="code" href="classosl_1_1Position.html#fea33d7ced6e472048f03e4f9892bc8f">positionForBlack</a>(attack).<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() &lt; 3;
+<a name="l00270"></a>00270   <span class="keywordflow">if</span> (! promoted_area)
+<a name="l00271"></a>00271   {
+<a name="l00272"></a>00272     <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> u = king + <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#aab6db5ff1dc405f6b42bbe6bb77419ee">getOffset</a>(<a class="code" href="namespaceosl.html">alt</a>(attack), <a class="code" href="namespaceosl.html">U</a>);
+<a name="l00273"></a>00273     promoted_area = state.hasEffectByPtype&lt;<a class="code" href="namespaceosl.html">GOLD</a>&gt;(attack, u);
+<a name="l00274"></a>00274   }
+<a name="l00275"></a>00275   <span class="keywordflow">if</span> (promoted_area)
+<a name="l00276"></a>00276   {
+<a name="l00277"></a>00277     <span class="keywordtype">int</span> result = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;promote_liberty[info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#0828d6296fbf0f2844c091e79820d968" title="8-15 bit 目を 0-7bitにshiftして返す">liberty</a>()][info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#947bfec55679435e389c08ac6bd0b09e" title="24-31 bit 目を 0-7bitにshiftして返す">moveCandidate</a>()];
+<a name="l00278"></a>00278     assert(result);
+<a name="l00279"></a>00279     <span class="keywordflow">return</span> result;
+<a name="l00280"></a>00280   }
+<a name="l00281"></a>00281   <span class="keywordtype">int</span> result = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">table</a>-&gt;other_move_liberty[info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#0828d6296fbf0f2844c091e79820d968" title="8-15 bit 目を 0-7bitにshiftして返す">liberty</a>()][info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#947bfec55679435e389c08ac6bd0b09e" title="24-31 bit 目を 0-7bitにshiftして返す">moveCandidate</a>()];
+<a name="l00282"></a>00282   assert(result);
+<a name="l00283"></a>00283   <span class="keywordflow">return</span> result;
+<a name="l00284"></a>00284 }
+<a name="l00285"></a>00285 
+<a name="l00286"></a>00286 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7" title="移動 のみ">osl::checkmate::</a>
+<a name="l00287"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7">00287</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7" title="移動 のみ">ProofNumberTable::libertyAfterAllMove</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00288"></a>00288 <span class="keyword"></span>{
+<a name="l00289"></a>00289   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack = state.getTurn();
+<a name="l00290"></a>00290   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king = state.getKingPosition(<a class="code" href="namespaceosl.html">alt</a>(attack));
+<a name="l00291"></a>00291   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info = <a class="code" href="structosl_1_1checkmate_1_1King8Info.html#4f9dd45436b897a98a681659e70272d6">King8Info::make</a>(attack, state);
+<a name="l00292"></a>00292   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7" title="移動 のみ">libertyAfterAllMove</a>(state, attack, info, king);
+<a name="l00293"></a>00293 }
+<a name="l00294"></a>00294 
+<a name="l00295"></a>00295 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4a8e648c1b12f258c5763f2943ac1b53">osl::checkmate::</a>
+<a name="l00296"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4a8e648c1b12f258c5763f2943ac1b53">00296</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4a8e648c1b12f258c5763f2943ac1b53">ProofNumberTable::disproofAfterAllCheck</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00297"></a>00297                                         <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack,
+<a name="l00298"></a>00298                                         <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info)<span class="keyword"> const</span>
+<a name="l00299"></a>00299 <span class="keyword"></span>{
+<a name="l00300"></a>00300   <span class="keywordtype">int</span> num_checks = <a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">misc::BitOp::countBit</a>(info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#947bfec55679435e389c08ac6bd0b09e" title="24-31 bit 目を 0-7bitにshiftして返す">moveCandidate</a>());
+<a name="l00301"></a>00301   <span class="keywordtype">int</span> drop_scale = state.hasPieceOnStand(attack, <a class="code" href="namespaceosl.html">GOLD</a>) 
+<a name="l00302"></a>00302     + state.hasPieceOnStand(attack, <a class="code" href="namespaceosl.html">SILVER</a>);  
+<a name="l00303"></a>00303   <span class="keywordflow">if</span> (drop_scale)
+<a name="l00304"></a>00304     num_checks += <a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">misc::BitOp::countBit</a>(info.<a class="code" href="structosl_1_1checkmate_1_1King8Info.html#fec4b6cddc297909dc80c1ad45e15b50" title="0-7 bit 目を返す">dropCandidate</a>()) * drop_scale;
+<a name="l00305"></a>00305   <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(1, num_checks);
+<a name="l00306"></a>00306 }
+<a name="l00307"></a>00307 
+<a name="l00308"></a>00308 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::checkmate::ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15" title="全て">osl::checkmate::</a>
+<a name="l00309"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html">00309</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15" title="全て">ProofNumberTable::attackEstimation</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00310"></a>00310                                    <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack,
+<a name="l00311"></a>00311                                    <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info, <a class="code" href="classosl_1_1Position.html">Position</a> king)<span class="keyword"> const</span>
+<a name="l00312"></a>00312 <span class="keyword"></span>{
+<a name="l00313"></a>00313   <span class="keywordtype">int</span> p = <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a77defbe45185caa4180ecb41610f0553" title="drop のみ">libertyAfterAllDrop</a>(state, attack, info);
+<a name="l00314"></a>00314   <span class="keywordflow">if</span> (p &gt;= 2)
+<a name="l00315"></a>00315   {
+<a name="l00316"></a>00316     p = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(p, <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#aec725649b527f5e3a3bfa108c654eba7" title="移動 のみ">libertyAfterAllMove</a>(state, attack, info, king));
+<a name="l00317"></a>00317   }
+<a name="l00318"></a>00318   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>(p, <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a4a8e648c1b12f258c5763f2943ac1b53">disproofAfterAllCheck</a>(state, attack, info));
+<a name="l00319"></a>00319 }
+<a name="l00320"></a>00320 
+<a name="l00321"></a>00321 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::checkmate::ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15" title="全て">osl::checkmate::</a>
+<a name="l00322"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15">00322</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15" title="全て">ProofNumberTable::attackEstimation</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00323"></a>00323 <span class="keyword"></span>{
+<a name="l00324"></a>00324   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack = state.getTurn();
+<a name="l00325"></a>00325   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king = state.getKingPosition(<a class="code" href="namespaceosl.html">alt</a>(attack));
+<a name="l00326"></a>00326   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> info = <a class="code" href="structosl_1_1checkmate_1_1King8Info.html#4f9dd45436b897a98a681659e70272d6">King8Info::make</a>(attack, state);
+<a name="l00327"></a>00327   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15" title="全て">attackEstimation</a>(state, attack, info, king);
+<a name="l00328"></a>00328 }
+<a name="l00329"></a>00329 
+<a name="l00330"></a>00330 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a72f436e88193d1caca279be7102bda9f" title="全て">osl::checkmate::</a>
+<a name="l00331"></a><a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a72f436e88193d1caca279be7102bda9f">00331</a> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#a72f436e88193d1caca279be7102bda9f" title="全て"> ProofNumberTable::libertyAfterAllCheck</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00332"></a>00332 <span class="keyword"></span>{
+<a name="l00333"></a>00333   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofNumberTable.html#acbbb4d1f4c6b86d839f45ad7f1b1cc15" title="全て">attackEstimation</a>(state).<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>();
+<a name="l00334"></a>00334 }
+<a name="l00335"></a>00335 
+<a name="l00336"></a>00336 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00337"></a>00337 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00338"></a>00338 <span class="comment">// ;;; mode:c++</span>
+<a name="l00339"></a>00339 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00340"></a>00340 <span class="comment">// ;;; End:</span>
+<a name="l00341"></a>00341 
+<a name="l00342"></a>00342 
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

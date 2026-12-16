@@ -1,0 +1,400 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>malloc_hook.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>malloc_hook.cc</h1><a href="tcmalloc-0_893_2malloc__hook_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// Copyright (c) 2005, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment">// All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment">// </span>
+<a name="l00004"></a>00004 <span class="comment">// Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment">// modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment">// met:</span>
+<a name="l00007"></a>00007 <span class="comment">// </span>
+<a name="l00008"></a>00008 <span class="comment">//     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment">// notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment">//     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment">// copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment">// in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment">// distribution.</span>
+<a name="l00014"></a>00014 <span class="comment">//     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment">// contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment">// this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment">// </span>
+<a name="l00018"></a>00018 <span class="comment">// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment">// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment">// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment">// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment">// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment">// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment">// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment">// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment">// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment">// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment">// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="comment">// ---</span>
+<a name="l00031"></a>00031 <span class="comment">// Author: Sanjay Ghemawat &lt;opensource@google.com&gt;</span>
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <span class="preprocessor">#include "<a class="code" href="lib_2third__party_2tcmalloc-0_893_2config_8h.html">config.h</a>"</span>
+<a name="l00034"></a>00034 
+<a name="l00035"></a>00035 <span class="comment">// Disable the glibc prototype of mremap(), as older versions of the</span>
+<a name="l00036"></a>00036 <span class="comment">// system headers define this function with only four arguments,</span>
+<a name="l00037"></a>00037 <span class="comment">// whereas newer versions allow an optional fifth argument:</span>
+<a name="l00038"></a>00038 <span class="preprocessor">#ifdef HAVE_MMAP</span>
+<a name="l00039"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#d128f105a5db13896a1ee06f3e53e768">00039</a> <span class="preprocessor"></span><span class="preprocessor"># define mremap glibc_mremap</span>
+<a name="l00040"></a>00040 <span class="preprocessor"></span><span class="preprocessor"># include &lt;sys/mman.h&gt;</span>
+<a name="l00041"></a>00041 <span class="preprocessor"># undef mremap</span>
+<a name="l00042"></a>00042 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00043"></a>00043 <span class="preprocessor"></span>
+<a name="l00044"></a>00044 <span class="preprocessor">#include &lt;google/malloc_hook.h&gt;</span>
+<a name="l00045"></a>00045 <span class="preprocessor">#include "base/basictypes.h"</span>
+<a name="l00046"></a>00046 <span class="preprocessor">#include "<a class="code" href="logging_8h.html">base/logging.h</a>"</span>
+<a name="l00047"></a>00047 <span class="preprocessor">#include &lt;<a class="code" href="stacktrace_8h.html">google/stacktrace.h</a>&gt;</span>
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049 <span class="comment">// __THROW is defined in glibc systems.  It means, counter-intuitively,</span>
+<a name="l00050"></a>00050 <span class="comment">// "This function will never throw an exception."  It's an optional</span>
+<a name="l00051"></a>00051 <span class="comment">// optimization tool, but we may need to use it to match glibc prototypes.</span>
+<a name="l00052"></a>00052 <span class="preprocessor">#ifndef __THROW    // I guess we're not on a glibc system</span>
+<a name="l00053"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">00053</a> <span class="preprocessor"></span><span class="preprocessor"># define __THROW   // __THROW is just an optimization, so ok to make it ""</span>
+<a name="l00054"></a>00054 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00055"></a>00055 <span class="preprocessor"></span>
+<a name="l00056"></a>00056 <span class="comment">// Declarations of three default weak hook functions, that can be overridden by</span>
+<a name="l00057"></a>00057 <span class="comment">// linking-in a strong definition (as heap-checker.cc does)</span>
+<a name="l00058"></a>00058 <span class="comment">//</span>
+<a name="l00059"></a>00059 <span class="comment">// These default hooks let some other library we link in</span>
+<a name="l00060"></a>00060 <span class="comment">// to define strong versions of InitialMallocHook_New, InitialMallocHook_MMap,</span>
+<a name="l00061"></a>00061 <span class="comment">// and InitialMallocHook_Sbrk to have a chance to hook into the very</span>
+<a name="l00062"></a>00062 <span class="comment">// first invocation of an allocation function call, mmap, or sbrk.</span>
+<a name="l00063"></a>00063 <span class="comment">//</span>
+<a name="l00064"></a>00064 <span class="comment">// These functions are declared here as weak, and defined later, rather than a</span>
+<a name="l00065"></a>00065 <span class="comment">// more straightforward simple weak definition, as a workround for an icc</span>
+<a name="l00066"></a>00066 <span class="comment">// compiler issue ((Intel reference 290819).  This issue causes icc to resolve</span>
+<a name="l00067"></a>00067 <span class="comment">// weak symbols too early, at compile rather than link time.  By declaring it</span>
+<a name="l00068"></a>00068 <span class="comment">// (weak) here, then defining it below after its use, we can avoid the problem.</span>
+<a name="l00069"></a>00069 <span class="comment">//</span>
+<a name="l00070"></a>00070 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#452055b8368591a4087e95702da528be">ATTRIBUTE_WEAK</a>
+<a name="l00071"></a>00071 <span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#95893145255e2682387cc4cb4affeca1">InitialMallocHook_New</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* ptr, <span class="keywordtype">size_t</span> size);
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#452055b8368591a4087e95702da528be">ATTRIBUTE_WEAK</a>
+<a name="l00074"></a>00074 <span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#c69b69e79766ebab96b0ad1b13380d01">InitialMallocHook_MMap</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* result,
+<a name="l00075"></a>00075                                    <span class="keyword">const</span> <span class="keywordtype">void</span>* start,
+<a name="l00076"></a>00076                                    <span class="keywordtype">size_t</span> size,
+<a name="l00077"></a>00077                                    <span class="keywordtype">int</span> protection,
+<a name="l00078"></a>00078                                    <span class="keywordtype">int</span> flags,
+<a name="l00079"></a>00079                                    <span class="keywordtype">int</span> fd,
+<a name="l00080"></a>00080                                    off_t offset);
+<a name="l00081"></a>00081 
+<a name="l00082"></a>00082 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#452055b8368591a4087e95702da528be">ATTRIBUTE_WEAK</a>
+<a name="l00083"></a>00083 <span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#e407916949b82cdca613e040e97f518f">InitialMallocHook_Sbrk</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* result, ptrdiff_t increment);
+<a name="l00084"></a>00084 
+<a name="l00085"></a>00085 <a class="code" href="classMallocHook.html#c3fb591fab5cf3f3dad78dc523ff655d">MallocHook::NewHook</a>    <a class="code" href="classMallocHook.html#318589c4d2acd2232b2a5fb0480e92f7">MallocHook::new_hook_</a> = <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#95893145255e2682387cc4cb4affeca1">InitialMallocHook_New</a>;
+<a name="l00086"></a>00086 <a class="code" href="classMallocHook.html#0b888d3f087488ec5ce0add0a864f312">MallocHook::DeleteHook</a> <a class="code" href="classMallocHook.html#a732c541d8572cc7a21dd52db4405db5">MallocHook::delete_hook_</a> = NULL;
+<a name="l00087"></a>00087 <a class="code" href="classMallocHook.html#f008dd583cd9df5f458c0e805a7d1bea">MallocHook::MmapHook</a>   <a class="code" href="classMallocHook.html#02197a414eaa6588f3594b7f92b2e029">MallocHook::mmap_hook_</a> = <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#c69b69e79766ebab96b0ad1b13380d01">InitialMallocHook_MMap</a>;
+<a name="l00088"></a>00088 <a class="code" href="classMallocHook.html#19ab4b65ebefb07bc4d618964d10b867">MallocHook::MunmapHook</a> <a class="code" href="classMallocHook.html#ed27db7de63fb1d3107b9f2b0a2491bc">MallocHook::munmap_hook_</a> = NULL;
+<a name="l00089"></a>00089 <a class="code" href="classMallocHook.html#8b9d4a246a60067ace9ce807c729f413">MallocHook::MremapHook</a> <a class="code" href="classMallocHook.html#0ed9f5246adb4a1187387f9b36935ef7">MallocHook::mremap_hook_</a> = NULL;
+<a name="l00090"></a>00090 <a class="code" href="classMallocHook.html#ea207f5d733aaf819a3e8a7ba464d524">MallocHook::SbrkHook</a>   <a class="code" href="classMallocHook.html#c079a79d0d49e5d63b46aea62c76a2de">MallocHook::sbrk_hook_</a> = <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#e407916949b82cdca613e040e97f518f">InitialMallocHook_Sbrk</a>;
+<a name="l00091"></a>00091 
+<a name="l00092"></a>00092 <span class="comment">// The definitions of weak default malloc hooks (New, MMap, and Sbrk)</span>
+<a name="l00093"></a>00093 <span class="comment">// that self deinstall on their first call.  This is entirely for</span>
+<a name="l00094"></a>00094 <span class="comment">// efficiency: the default version of these functions will be called a</span>
+<a name="l00095"></a>00095 <span class="comment">// maximum of one time.  If these functions were a no-op instead, they'd</span>
+<a name="l00096"></a>00096 <span class="comment">// be called every time, costing an extra function call per malloc.</span>
+<a name="l00097"></a>00097 <span class="comment">//</span>
+<a name="l00098"></a>00098 <span class="comment">// However, this 'delete self' isn't safe in general -- it's possible</span>
+<a name="l00099"></a>00099 <span class="comment">// that this function will be called via a daisy chain.  That is,</span>
+<a name="l00100"></a>00100 <span class="comment">// someone else might do</span>
+<a name="l00101"></a>00101 <span class="comment">//    old_hook = MallocHook::SetNewHook(&amp;myhook);</span>
+<a name="l00102"></a>00102 <span class="comment">//    void myhook(void* ptr, size_t size) {</span>
+<a name="l00103"></a>00103 <span class="comment">//       do_my_stuff();</span>
+<a name="l00104"></a>00104 <span class="comment">//       old_hook(ptr, size);   // daisy-chain the hooks</span>
+<a name="l00105"></a>00105 <span class="comment">//    }</span>
+<a name="l00106"></a>00106 <span class="comment">// If old_hook is InitialMallocHook_New(), then this is broken code! --</span>
+<a name="l00107"></a>00107 <span class="comment">// after the first run it'll deregister not only InitialMallocHook_New()</span>
+<a name="l00108"></a>00108 <span class="comment">// but also myhook.  To protect against that, InitialMallocHook_New()</span>
+<a name="l00109"></a>00109 <span class="comment">// makes sure it's the 'top-level' hook before doing the deregistration.</span>
+<a name="l00110"></a>00110 <span class="comment">// This means the daisy-chain case will be less efficient because the</span>
+<a name="l00111"></a>00111 <span class="comment">// hook will be called, and do an if check, for every new.  Alas.</span>
+<a name="l00112"></a>00112 <span class="comment">// TODO(csilvers): add support for removing a hook from the middle of a chain.</span>
+<a name="l00113"></a>00113 
+<a name="l00114"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#95893145255e2682387cc4cb4affeca1">00114</a> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#95893145255e2682387cc4cb4affeca1">InitialMallocHook_New</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* ptr, <span class="keywordtype">size_t</span> size) {
+<a name="l00115"></a>00115    <span class="keywordflow">if</span> (<a class="code" href="classMallocHook.html#b9260667f7108677e5a7d28c8dcb39ea">MallocHook::GetNewHook</a>() == &amp;<a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#95893145255e2682387cc4cb4affeca1">InitialMallocHook_New</a>)
+<a name="l00116"></a>00116      <a class="code" href="classMallocHook.html#5dc124d055525e829abf977b12a29001">MallocHook::SetNewHook</a>(NULL);
+<a name="l00117"></a>00117 }
+<a name="l00118"></a>00118 
+<a name="l00119"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#c69b69e79766ebab96b0ad1b13380d01">00119</a> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#c69b69e79766ebab96b0ad1b13380d01">InitialMallocHook_MMap</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* result,
+<a name="l00120"></a>00120                             <span class="keyword">const</span> <span class="keywordtype">void</span>* start,
+<a name="l00121"></a>00121                             <span class="keywordtype">size_t</span> size,
+<a name="l00122"></a>00122                             <span class="keywordtype">int</span> protection,
+<a name="l00123"></a>00123                             <span class="keywordtype">int</span> flags,
+<a name="l00124"></a>00124                             <span class="keywordtype">int</span> fd,
+<a name="l00125"></a>00125                             off_t offset) {
+<a name="l00126"></a>00126   <span class="keywordflow">if</span> (<a class="code" href="classMallocHook.html#636f7448228ea6ae108068e82ddd4056">MallocHook::GetMmapHook</a>() == &amp;<a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#c69b69e79766ebab96b0ad1b13380d01">InitialMallocHook_MMap</a>)
+<a name="l00127"></a>00127     <a class="code" href="classMallocHook.html#383731cad7249934c714b2c4e88bc106">MallocHook::SetMmapHook</a>(NULL);
+<a name="l00128"></a>00128 }
+<a name="l00129"></a>00129 
+<a name="l00130"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#e407916949b82cdca613e040e97f518f">00130</a> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#e407916949b82cdca613e040e97f518f">InitialMallocHook_Sbrk</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* result, ptrdiff_t increment) {
+<a name="l00131"></a>00131   <span class="keywordflow">if</span> (<a class="code" href="classMallocHook.html#3b6bf8ea1a8326e4a268ec90a454c7c9">MallocHook::GetSbrkHook</a>() == &amp;<a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#e407916949b82cdca613e040e97f518f">InitialMallocHook_Sbrk</a>)
+<a name="l00132"></a>00132     <a class="code" href="classMallocHook.html#a9c0c04b3c130c01999f41b46af5d7f0">MallocHook::SetSbrkHook</a>(NULL);
+<a name="l00133"></a>00133 }
+<a name="l00134"></a>00134 
+<a name="l00135"></a>00135 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#3c57635b0fb044b1f1be9bf000a1b8e7">DEFINE_ATTRIBUTE_SECTION_VARS</a>(google_malloc);
+<a name="l00136"></a>00136 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#341b44c02593fa3c565b577aa36ff856">DECLARE_ATTRIBUTE_SECTION_VARS</a>(google_malloc);
+<a name="l00137"></a>00137   <span class="comment">// actual functions are in debugallocation.cc or tcmalloc.cc</span>
+<a name="l00138"></a>00138 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#3c57635b0fb044b1f1be9bf000a1b8e7">DEFINE_ATTRIBUTE_SECTION_VARS</a>(malloc_hook);
+<a name="l00139"></a>00139 <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#341b44c02593fa3c565b577aa36ff856">DECLARE_ATTRIBUTE_SECTION_VARS</a>(malloc_hook);
+<a name="l00140"></a>00140   <span class="comment">// actual functions are in this file, malloc_hook.cc, and low_level_alloc.cc</span>
+<a name="l00141"></a>00141 
+<a name="l00142"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#36353e2574e7fc2c826e6a58a79a0459">00142</a> <span class="preprocessor">#define ADDR_IN_ATTRIBUTE_SECTION(addr, name) \</span>
+<a name="l00143"></a>00143 <span class="preprocessor">  (reinterpret_cast&lt;uintptr_t&gt;(ATTRIBUTE_SECTION_START(name)) &lt;= \</span>
+<a name="l00144"></a>00144 <span class="preprocessor">     reinterpret_cast&lt;uintptr_t&gt;(addr) &amp;&amp; \</span>
+<a name="l00145"></a>00145 <span class="preprocessor">   reinterpret_cast&lt;uintptr_t&gt;(addr) &lt; \</span>
+<a name="l00146"></a>00146 <span class="preprocessor">     reinterpret_cast&lt;uintptr_t&gt;(ATTRIBUTE_SECTION_STOP(name)))</span>
+<a name="l00147"></a>00147 <span class="preprocessor"></span>
+<a name="l00148"></a>00148 <span class="comment">// Return true iff 'caller' is a return address within a function</span>
+<a name="l00149"></a>00149 <span class="comment">// that calls one of our hooks via MallocHook:Invoke*.</span>
+<a name="l00150"></a>00150 <span class="comment">// A helper for GetCallerStackTrace.</span>
+<a name="l00151"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#3ac3974329aadff8512608dd39ab0078">00151</a> <span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#3ac3974329aadff8512608dd39ab0078">InHookCaller</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* caller) {
+<a name="l00152"></a>00152   <span class="keywordflow">return</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#36353e2574e7fc2c826e6a58a79a0459">ADDR_IN_ATTRIBUTE_SECTION</a>(caller, google_malloc) ||
+<a name="l00153"></a>00153          <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#36353e2574e7fc2c826e6a58a79a0459">ADDR_IN_ATTRIBUTE_SECTION</a>(caller, malloc_hook);
+<a name="l00154"></a>00154   <span class="comment">// We can use one section for everything except tcmalloc_or_debug</span>
+<a name="l00155"></a>00155   <span class="comment">// due to its special linkage mode, which prevents merging of the sections.</span>
+<a name="l00156"></a>00156 }
+<a name="l00157"></a>00157 
+<a name="l00158"></a>00158 <span class="preprocessor">#undef ADDR_IN_ATTRIBUTE_SECTION</span>
+<a name="l00159"></a>00159 <span class="preprocessor"></span>
+<a name="l00160"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#584b60cc09831b0e0dc80e36b1bbd8e0">00160</a> <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#584b60cc09831b0e0dc80e36b1bbd8e0">checked_sections</a> = <span class="keyword">false</span>;
+<a name="l00161"></a>00161 
+<a name="l00162"></a><a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#710e866114d96106c1162822b329fa63">00162</a> <span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#710e866114d96106c1162822b329fa63">CheckInHookCaller</a>() {
+<a name="l00163"></a>00163   <span class="keywordflow">if</span> (!<a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#584b60cc09831b0e0dc80e36b1bbd8e0">checked_sections</a>) {
+<a name="l00164"></a>00164     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#6395d6126699f2493c5dfd7b6852a15a">INIT_ATTRIBUTE_SECTION_VARS</a>(google_malloc);
+<a name="l00165"></a>00165     <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#2fd7ed9eb1afe55f617e617717534db0">ATTRIBUTE_SECTION_START</a>(google_malloc) ==
+<a name="l00166"></a>00166         <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#e4ecc7c13e5218986c7e8c0e82b94bed">ATTRIBUTE_SECTION_STOP</a>(google_malloc)) {
+<a name="l00167"></a>00167       <a class="code" href="logging_8h.html#b3d40b9863338640874b3debac29a7f8">RAW_LOG</a>(<a class="code" href="logging_8h.html#77867ab4129f63159b37bca3b652a7982fd6f336d08340583bd620a7f5694c90">ERROR</a>, <span class="stringliteral">"google_malloc section is missing, "</span>
+<a name="l00168"></a>00168                      <span class="stringliteral">"thus InHookCaller is broken!"</span>);
+<a name="l00169"></a>00169     }
+<a name="l00170"></a>00170     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#6395d6126699f2493c5dfd7b6852a15a">INIT_ATTRIBUTE_SECTION_VARS</a>(malloc_hook);
+<a name="l00171"></a>00171     <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#2fd7ed9eb1afe55f617e617717534db0">ATTRIBUTE_SECTION_START</a>(malloc_hook) ==
+<a name="l00172"></a>00172         <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#e4ecc7c13e5218986c7e8c0e82b94bed">ATTRIBUTE_SECTION_STOP</a>(malloc_hook)) {
+<a name="l00173"></a>00173       <a class="code" href="logging_8h.html#b3d40b9863338640874b3debac29a7f8">RAW_LOG</a>(<a class="code" href="logging_8h.html#77867ab4129f63159b37bca3b652a7982fd6f336d08340583bd620a7f5694c90">ERROR</a>, <span class="stringliteral">"malloc_hook section is missing, "</span>
+<a name="l00174"></a>00174                      <span class="stringliteral">"thus InHookCaller is broken!"</span>);
+<a name="l00175"></a>00175     }
+<a name="l00176"></a>00176     <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#584b60cc09831b0e0dc80e36b1bbd8e0">checked_sections</a> = <span class="keyword">true</span>;
+<a name="l00177"></a>00177   }
+<a name="l00178"></a>00178 }
+<a name="l00179"></a>00179 
+<a name="l00180"></a>00180 <span class="comment">// We can improve behavior/compactness of this function</span>
+<a name="l00181"></a>00181 <span class="comment">// if we pass a generic test function (with a generic arg)</span>
+<a name="l00182"></a>00182 <span class="comment">// into the implementations for GetStackTrace instead of the skip_count.</span>
+<a name="l00183"></a><a class="code" href="classMallocHook.html#cc260ba451f5d4c5379f8ada0632302d">00183</a> <span class="keywordtype">int</span> <a class="code" href="classMallocHook.html#cc260ba451f5d4c5379f8ada0632302d">MallocHook::GetCallerStackTrace</a>(<span class="keywordtype">void</span>** result, <span class="keywordtype">int</span> <a class="code" href="openingStatistics_8cc.html#c1c5908eb40cf50e444c52cac89b6856">max_depth</a>,
+<a name="l00184"></a>00184                                     <span class="keywordtype">int</span> skip_count) {
+<a name="l00185"></a>00185 <span class="preprocessor">#ifndef HAVE_ATTRIBUTE_SECTION_START</span>
+<a name="l00186"></a>00186 <span class="preprocessor"></span>  <span class="comment">// Fall back to GetStackTrace and good old but fragile frame skip counts.</span>
+<a name="l00187"></a>00187   <span class="comment">// Note: this path is inaccurate when a hook is not called directly by an</span>
+<a name="l00188"></a>00188   <span class="comment">// allocation function but is daisy-chained through another hook,</span>
+<a name="l00189"></a>00189   <span class="comment">// search for MallocHook::(Get|Set|Invoke)* to find such cases.</span>
+<a name="l00190"></a>00190   <span class="keywordflow">return</span> <a class="code" href="stacktrace_8h.html#0392ad0fd945a60dc21495e3ea3de557">GetStackTrace</a>(result, max_depth, skip_count + <span class="keywordtype">int</span>(<a class="code" href="logging_8h.html#1f9aebf1de3ebbf4283a4dcf73308562224b1ac1c255111031af41d6c7ce01b6">DEBUG_MODE</a>));
+<a name="l00191"></a>00191   <span class="comment">// due to -foptimize-sibling-calls in opt mode</span>
+<a name="l00192"></a>00192   <span class="comment">// there's no need for extra frame skip here then</span>
+<a name="l00193"></a>00193 <span class="preprocessor">#endif</span>
+<a name="l00194"></a>00194 <span class="preprocessor"></span>  <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#710e866114d96106c1162822b329fa63">CheckInHookCaller</a>();
+<a name="l00195"></a>00195   <span class="comment">// MallocHook caller determination via InHookCaller works, use it:</span>
+<a name="l00196"></a>00196   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> kMaxSkip = 32 + 6 + 3;
+<a name="l00197"></a>00197     <span class="comment">// Constant tuned to do just one GetStackTrace call below in practice</span>
+<a name="l00198"></a>00198     <span class="comment">// and not get many frames that we don't actually need:</span>
+<a name="l00199"></a>00199     <span class="comment">// currently max passsed max_depth is 32,</span>
+<a name="l00200"></a>00200     <span class="comment">// max passed/needed skip_count is 6</span>
+<a name="l00201"></a>00201     <span class="comment">// and 3 is to account for some hook daisy chaining.</span>
+<a name="l00202"></a>00202   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> kStackSize = kMaxSkip + 1;
+<a name="l00203"></a>00203   <span class="keywordtype">void</span>* stack[kStackSize];
+<a name="l00204"></a>00204   <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a> = <a class="code" href="stacktrace_8h.html#0392ad0fd945a60dc21495e3ea3de557">GetStackTrace</a>(stack, kStackSize, 1);  <span class="comment">// skip this function frame</span>
+<a name="l00205"></a>00205   <span class="keywordflow">if</span> (depth == 0)   <span class="comment">// silenty propagate cases when GetStackTrace does not work</span>
+<a name="l00206"></a>00206     <span class="keywordflow">return</span> 0;
+<a name="l00207"></a>00207   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; depth; ++i) {  <span class="comment">// stack[0] is our immediate caller</span>
+<a name="l00208"></a>00208     <span class="keywordflow">if</span> (<a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#3ac3974329aadff8512608dd39ab0078">InHookCaller</a>(stack[i])) {
+<a name="l00209"></a>00209       <a class="code" href="logging_8h.html#dbbe808b97688758134368f19162129d">RAW_VLOG</a>(4, <span class="stringliteral">"Found hooked allocator at %d: %p &lt;- %p"</span>,
+<a name="l00210"></a>00210                   i, stack[i], stack[i+1]);
+<a name="l00211"></a>00211       i += 1;  <span class="comment">// skip hook caller frame</span>
+<a name="l00212"></a>00212       depth -= i;  <span class="comment">// correct depth</span>
+<a name="l00213"></a>00213       <span class="keywordflow">if</span> (depth &gt; max_depth) depth = max_depth;
+<a name="l00214"></a>00214       memcpy(result, stack+i, depth * <span class="keyword">sizeof</span>(stack[0]));
+<a name="l00215"></a>00215       <span class="keywordflow">if</span> (depth &lt; max_depth  &amp;&amp;  depth + i == kStackSize) {
+<a name="l00216"></a>00216         <span class="comment">// get frames for the missing depth</span>
+<a name="l00217"></a>00217         depth +=
+<a name="l00218"></a>00218           <a class="code" href="stacktrace_8h.html#0392ad0fd945a60dc21495e3ea3de557">GetStackTrace</a>(result + depth, max_depth - depth, 1 + kStackSize);
+<a name="l00219"></a>00219       }
+<a name="l00220"></a>00220       <span class="keywordflow">return</span> depth;
+<a name="l00221"></a>00221     }
+<a name="l00222"></a>00222   }
+<a name="l00223"></a>00223   <a class="code" href="logging_8h.html#b3d40b9863338640874b3debac29a7f8">RAW_LOG</a>(<a class="code" href="logging_8h.html#77867ab4129f63159b37bca3b652a798984de77c680eaff141ec910e25568a81">WARNING</a>, <span class="stringliteral">"Hooked allocator frame not found, returning empty trace"</span>);
+<a name="l00224"></a>00224     <span class="comment">// Try increasing kMaxSkip or else something must be wrong with InHookCaller</span>
+<a name="l00225"></a>00225   <span class="keywordflow">return</span> 0;
+<a name="l00226"></a>00226 }
+<a name="l00227"></a>00227 
+<a name="l00228"></a>00228 <span class="comment">// On Linux/x86, we override mmap/munmap/mremap/sbrk</span>
+<a name="l00229"></a>00229 <span class="comment">// and provide support for calling the related hooks.</span>
+<a name="l00230"></a>00230 <span class="comment">//</span>
+<a name="l00231"></a>00231 <span class="comment">// We define mmap() and mmap64(), which somewhat reimplements libc's mmap</span>
+<a name="l00232"></a>00232 <span class="comment">// syscall stubs.  Unfortunately libc only exports the stubs via weak symbols</span>
+<a name="l00233"></a>00233 <span class="comment">// (which we're overriding with our mmap64() and mmap() wrappers) so we can't</span>
+<a name="l00234"></a>00234 <span class="comment">// just call through to them.</span>
+<a name="l00235"></a>00235 
+<a name="l00236"></a>00236 
+<a name="l00237"></a>00237 <span class="preprocessor">#if defined(__linux) &amp;&amp; (defined(__i386__) || defined(__x86_64__))</span>
+<a name="l00238"></a>00238 <span class="preprocessor"></span><span class="preprocessor">#include &lt;unistd.h&gt;</span>
+<a name="l00239"></a>00239 <span class="preprocessor">#include &lt;syscall.h&gt;</span>
+<a name="l00240"></a>00240 <span class="preprocessor">#include &lt;sys/mman.h&gt;</span>
+<a name="l00241"></a>00241 <span class="preprocessor">#include &lt;errno.h&gt;</span>
+<a name="l00242"></a>00242 <span class="preprocessor">#include "<a class="code" href="linux__syscall__support_8h.html">base/linux_syscall_support.h</a>"</span>
+<a name="l00243"></a>00243 
+<a name="l00244"></a>00244 <span class="comment">// The x86-32 case and the x86-64 case differ:</span>
+<a name="l00245"></a>00245 <span class="comment">// 32b has a mmap2() syscall, 64b does not.</span>
+<a name="l00246"></a>00246 <span class="comment">// 64b and 32b have different calling conventions for mmap().</span>
+<a name="l00247"></a>00247 <span class="preprocessor">#if defined(__i386__)</span>
+<a name="l00248"></a>00248 <span class="preprocessor"></span>
+<a name="l00249"></a>00249 <span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span>* do_mmap64(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>,
+<a name="l00250"></a>00250                               <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags, 
+<a name="l00251"></a>00251                               <span class="keywordtype">int</span> fd, __off64_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00252"></a>00252   <span class="keywordtype">void</span> *result;
+<a name="l00253"></a>00253 
+<a name="l00254"></a>00254   <span class="comment">// Try mmap2() unless it's not supported</span>
+<a name="l00255"></a>00255   <span class="keyword">static</span> <span class="keywordtype">bool</span> have_mmap2 = <span class="keyword">true</span>;
+<a name="l00256"></a>00256   <span class="keywordflow">if</span> (have_mmap2) {
+<a name="l00257"></a>00257     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="tcmalloc-0_88_2system-alloc_8cc.html#cf2100606c2cc3ac23a92214e8018a2d">pagesize</a> = 0;
+<a name="l00258"></a>00258     <span class="keywordflow">if</span> (!pagesize) pagesize = getpagesize();
+<a name="l00259"></a>00259 
+<a name="l00260"></a>00260     <span class="comment">// Check that the offset is page aligned</span>
+<a name="l00261"></a>00261     <span class="keywordflow">if</span> (offset &amp; (pagesize - 1)) {
+<a name="l00262"></a>00262       result = MAP_FAILED;
+<a name="l00263"></a>00263       errno = EINVAL;
+<a name="l00264"></a>00264       <span class="keywordflow">goto</span> out;
+<a name="l00265"></a>00265     }
+<a name="l00266"></a>00266 
+<a name="l00267"></a>00267     result = (<span class="keywordtype">void</span> *)syscall(SYS_mmap2, 
+<a name="l00268"></a>00268                              start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset / pagesize);
+<a name="l00269"></a>00269     <span class="keywordflow">if</span> (result != MAP_FAILED || errno != ENOSYS)  <span class="keywordflow">goto</span> out;
+<a name="l00270"></a>00270 
+<a name="l00271"></a>00271     <span class="comment">// We don't have mmap2() after all - don't bother trying it in future</span>
+<a name="l00272"></a>00272     have_mmap2 = <span class="keyword">false</span>;
+<a name="l00273"></a>00273   }
+<a name="l00274"></a>00274 
+<a name="l00275"></a>00275   <span class="keywordflow">if</span> (((off_t)offset) != offset) {
+<a name="l00276"></a>00276     <span class="comment">// If we're trying to map a 64-bit offset, fail now since we don't</span>
+<a name="l00277"></a>00277     <span class="comment">// have 64-bit mmap() support.</span>
+<a name="l00278"></a>00278     result = MAP_FAILED;
+<a name="l00279"></a>00279     errno = EINVAL;
+<a name="l00280"></a>00280     <span class="keywordflow">goto</span> out;
+<a name="l00281"></a>00281   }
+<a name="l00282"></a>00282 
+<a name="l00283"></a>00283   {
+<a name="l00284"></a>00284     <span class="comment">// Fall back to old 32-bit offset mmap() call</span>
+<a name="l00285"></a>00285     <span class="comment">// Old syscall interface cannot handle six args, so pass in an array</span>
+<a name="l00286"></a>00286     <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a> args[6] = { (<a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, (off_t) offset };
+<a name="l00287"></a>00287     result = (<span class="keywordtype">void</span> *)syscall(SYS_mmap, args);
+<a name="l00288"></a>00288   }
+<a name="l00289"></a>00289  out:
+<a name="l00290"></a>00290   <span class="keywordflow">return</span> result;
+<a name="l00291"></a>00291 }
+<a name="l00292"></a>00292 
+<a name="l00293"></a>00293 <span class="preprocessor"># elif defined(__x86_64__)</span>
+<a name="l00294"></a>00294 <span class="preprocessor"></span>
+<a name="l00295"></a>00295 <span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span>* do_mmap64(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>,
+<a name="l00296"></a>00296                               <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags,
+<a name="l00297"></a>00297                               <span class="keywordtype">int</span> fd, __off64_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00298"></a>00298   <span class="keywordflow">return</span> (<span class="keywordtype">void</span> *)syscall(SYS_mmap, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset);
+<a name="l00299"></a>00299 }
+<a name="l00300"></a>00300 
+<a name="l00301"></a>00301 <span class="preprocessor"># endif</span>
+<a name="l00302"></a>00302 <span class="preprocessor"></span>
+<a name="l00303"></a>00303 <span class="comment">// We use do_mmap64 abstraction to put MallocHook::InvokeMmapHook</span>
+<a name="l00304"></a>00304 <span class="comment">// calls right into mmap and mmap64, so that the stack frames in the caller's</span>
+<a name="l00305"></a>00305 <span class="comment">// stack are at the same offsets for all the calls of memory allocating</span>
+<a name="l00306"></a>00306 <span class="comment">// functions.</span>
+<a name="l00307"></a>00307 
+<a name="l00308"></a>00308 <span class="comment">// Put all callers of MallocHook::Invoke* in this module into</span>
+<a name="l00309"></a>00309 <span class="comment">// malloc_hook section,</span>
+<a name="l00310"></a>00310 <span class="comment">// so that MallocHook::GetCallerStackTrace can function accurately:</span>
+<a name="l00311"></a>00311 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> {
+<a name="l00312"></a>00312   <span class="keywordtype">void</span>* mmap64(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags,
+<a name="l00313"></a>00313                <span class="keywordtype">int</span> fd, __off64_t offset  ) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a>
+<a name="l00314"></a>00314     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d0fa94fd1b61132ff1859357688b768">ATTRIBUTE_SECTION</a>(malloc_hook);
+<a name="l00315"></a>00315   <span class="keywordtype">void</span>* mmap(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>,<span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags,
+<a name="l00316"></a>00316              <span class="keywordtype">int</span> fd, off_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a>
+<a name="l00317"></a>00317     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d0fa94fd1b61132ff1859357688b768">ATTRIBUTE_SECTION</a>(malloc_hook);
+<a name="l00318"></a>00318   <span class="keywordtype">int</span> munmap(<span class="keywordtype">void</span>* start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a>
+<a name="l00319"></a>00319     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d0fa94fd1b61132ff1859357688b768">ATTRIBUTE_SECTION</a>(malloc_hook);
+<a name="l00320"></a>00320   <span class="keywordtype">void</span>* <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#d128f105a5db13896a1ee06f3e53e768">mremap</a>(<span class="keywordtype">void</span>* old_addr, <span class="keywordtype">size_t</span> old_size, <span class="keywordtype">size_t</span> new_size,
+<a name="l00321"></a>00321                <span class="keywordtype">int</span> flags, ...) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a>
+<a name="l00322"></a>00322     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d0fa94fd1b61132ff1859357688b768">ATTRIBUTE_SECTION</a>(malloc_hook);
+<a name="l00323"></a>00323   <span class="keywordtype">void</span>* sbrk(ptrdiff_t increment) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a>
+<a name="l00324"></a>00324     <a class="code" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d0fa94fd1b61132ff1859357688b768">ATTRIBUTE_SECTION</a>(malloc_hook);
+<a name="l00325"></a>00325 }
+<a name="l00326"></a>00326 
+<a name="l00327"></a>00327 extern "C" <span class="keywordtype">void</span>* mmap64(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags,
+<a name="l00328"></a>00328                         <span class="keywordtype">int</span> fd, __off64_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00329"></a>00329   <span class="keywordtype">void</span> *result = do_mmap64(start, length, prot, flags, fd, offset);
+<a name="l00330"></a>00330   <a class="code" href="classMallocHook.html#5830dd13ecb8ec1d387dad280564eae3">MallocHook::InvokeMmapHook</a>(result, start, length, prot, flags, fd, offset);
+<a name="l00331"></a>00331   <span class="keywordflow">return</span> result;
+<a name="l00332"></a>00332 }
+<a name="l00333"></a>00333 
+<a name="l00334"></a>00334 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* mmap(<span class="keywordtype">void</span> *start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, <span class="keywordtype">int</span> prot, <span class="keywordtype">int</span> flags,
+<a name="l00335"></a>00335                       <span class="keywordtype">int</span> fd, off_t offset) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00336"></a>00336   <span class="keywordtype">void</span> *result = do_mmap64(start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd,
+<a name="l00337"></a>00337                            static_cast&lt;size_t&gt;(offset)); <span class="comment">// avoid sign extension</span>
+<a name="l00338"></a>00338   <a class="code" href="classMallocHook.html#5830dd13ecb8ec1d387dad280564eae3">MallocHook::InvokeMmapHook</a>(result, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>, prot, flags, fd, offset);
+<a name="l00339"></a>00339   <span class="keywordflow">return</span> result;
+<a name="l00340"></a>00340 }
+<a name="l00341"></a>00341 
+<a name="l00342"></a>00342 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">int</span> munmap(<span class="keywordtype">void</span>* start, <span class="keywordtype">size_t</span> <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00343"></a>00343   <a class="code" href="classMallocHook.html#cce2b6e9003d9c4f35224164596319ab">MallocHook::InvokeMunmapHook</a>(start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>);
+<a name="l00344"></a>00344   <span class="keywordflow">return</span> syscall(SYS_munmap, start, <a class="code" href="ratingstat_8cc.html#303fc8528ea342f95772280e66d46cb0">length</a>);
+<a name="l00345"></a>00345 }
+<a name="l00346"></a>00346 
+<a name="l00347"></a>00347 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#d128f105a5db13896a1ee06f3e53e768">mremap</a>(<span class="keywordtype">void</span>* old_addr, <span class="keywordtype">size_t</span> old_size, <span class="keywordtype">size_t</span> new_size,
+<a name="l00348"></a>00348                         <span class="keywordtype">int</span> flags, ...) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00349"></a>00349   va_list ap;
+<a name="l00350"></a>00350   va_start(ap, flags);
+<a name="l00351"></a>00351   <span class="keywordtype">void</span> *new_address = va_arg(ap, <span class="keywordtype">void</span> *);
+<a name="l00352"></a>00352   va_end(ap);
+<a name="l00353"></a>00353   <span class="keywordtype">void</span>* result = sys_mremap(old_addr, old_size, new_size, flags, new_address);
+<a name="l00354"></a>00354   <a class="code" href="classMallocHook.html#01f3e2d9827f89bd4da4871bc9f27611">MallocHook::InvokeMremapHook</a>(result, old_addr, old_size, new_size, flags,
+<a name="l00355"></a>00355                                new_address);
+<a name="l00356"></a>00356   <span class="keywordflow">return</span> result;
+<a name="l00357"></a>00357 }
+<a name="l00358"></a>00358 
+<a name="l00359"></a>00359 <span class="comment">// libc's version:</span>
+<a name="l00360"></a>00360 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* __sbrk(ptrdiff_t increment);
+<a name="l00361"></a>00361 
+<a name="l00362"></a>00362 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> <span class="keywordtype">void</span>* sbrk(ptrdiff_t increment) <a class="code" href="tcmalloc-0_893_2malloc__hook_8cc.html#826f90ea7631d4e162918be090a3a596">__THROW</a> {
+<a name="l00363"></a>00363   <span class="keywordtype">void</span> *result = __sbrk(increment);
+<a name="l00364"></a>00364   <a class="code" href="classMallocHook.html#d8e500e7b3acfc9dc5956500bb23b719">MallocHook::InvokeSbrkHook</a>(result, increment);
+<a name="l00365"></a>00365   <span class="keywordflow">return</span> result;
+<a name="l00366"></a>00366 }
+<a name="l00367"></a>00367 
+<a name="l00368"></a>00368 <span class="preprocessor">#endif</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

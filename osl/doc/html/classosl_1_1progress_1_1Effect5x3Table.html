@@ -1,0 +1,699 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::progress::Effect5x3Table</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1progress.html">progress</a>      </li>
+      <li><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html">osl::progress::Effect5x3Table</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::progress::Effect5x3Table</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::progress::Effect5x3Table" -->
+<p>Effect5x3の差分計算で使うテーブル.  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a>&gt;</code></p>
+<div class="dynheader">
+osl::progress::Effect5x3Tableのコラボレーション図</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1progress_1_1Effect5x3Table__coll__graph.gif" border="0" usemap="#osl_1_1progress_1_1Effect5x3Table_coll__map" alt="Collaboration graph"/></div>
+<map name="osl_1_1progress_1_1Effect5x3Table_coll__map" id="osl_1_1progress_1_1Effect5x3Table_coll__map">
+<area shape="rect" id="node16" href="classosl_1_1CArray.html" title="osl::CArray\&lt; unsigned int, PTYPE_SIZE \&gt;" alt="" coords="597,224,880,253"/><area shape="rect" id="node18" href="classosl_1_1CArray.html" title="osl::CArray\&lt; T, Capacity \&gt;" alt="" coords="7,224,196,253"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+
+<p><a href="classosl_1_1progress_1_1Effect5x3Table-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3a446d47b127c1a654ce873642bfedad4b">StandPAWN</a> = 1, 
+<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3ae1cee1f84305debcec046bba41c509fb">StandLANCE</a> = 4, 
+<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3ae500205c1a608d7274f28c33f632459e">StandKNIGHT</a> = 8, 
+<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3aa85dbdc0d89f5044cf8febfcffb8f626">StandSILVER</a> = 8, 
+<br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3aa9a11cc7a76eae73e5394c40c4e8e5a0">StandGOLD</a> = 8, 
+<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3aea79eb30457ef955017d5413ba597e81">StandBISHOP</a> = 12, 
+<a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a867a89115b6bb4e2cda6a6f8f9038eb3ab0694c0a6bfa8f435ae605a621f0f0c3">StandROOK</a> = 12
+<br/>
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a788904e70d2a9841ac3cca9fa04e429c">init</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a6b30d2a69da93530147c96dd4f5216fb">piecesOnStand</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">持駒のPtypeごとの寄与を表すテーブルの参照.  <a href="#a6b30d2a69da93530147c96dd4f5216fb"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#afd36dd88bf92b2876d67c845be6f9904">countShortEffect</a> (<a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeO, <a class="el" href="classosl_1_1Offset32Base.html">Offset32</a> offset32) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">5x3領域への短い利きの数の計算.  <a href="#afd36dd88bf92b2876d67c845be6f9904"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1CArray.html">LongEffect4</a> const &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a803ad921518e3ad50ac821113162a859">getLongEffect</a> (<a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeO, <a class="el" href="classosl_1_1Offset32Base.html">Offset32</a> offset32) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">5x3領域へのPtypeOを限定した長い利きの計算.  <a href="#a803ad921518e3ad50ac821113162a859"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="structosl_1_1progress_1_1LongEffect.html">LongEffect</a> const &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a78c1eaaefc80705e15c3375a1533be47">getBlockEffect</a> (<a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d, <a class="el" href="classosl_1_1Offset32Base.html">Offset32</a> offset32) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">5x3領域へのdirectionを限定した長い利きの計算.  <a href="#a78c1eaaefc80705e15c3375a1533be47"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a914e7e41ab113d576d5b5112dd288b23">getAttackEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="el" href="classosl_1_1Square.html">Square</a> pos, int x, int y) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a770bedf8271c48f368bc682084c3ce39">getDefenseEffect</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="el" href="classosl_1_1Square.html">Square</a> pos, int x, int y) const </td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a34fc60641d65030578c64758bfd4ac0c">setupOnStand</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#ad6cfccbd4e772c030e8be553ccc7cfe2">setupShortEffect</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a5e4062d2ffb01c0b6c895d9a836bdfad">setupLongEffect</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a0f1c23e8996c1af11741f1e13539903e">setupBlockEffect</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#aee580aeaa93c0d2ee138671b2e86312f">setupAttackEffect</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#af85bd5313a97ed9464561b5d3f12851a">setupDefenseEffect</a> ()</td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; unsigned int, <a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#aa23d26de0d62ffcb5154d14dc1f0cb7f">onStand</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">CArray2d&lt; unsigned int, <br class="typebreak"/>
+<a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>, <a class="el" href="classosl_1_1Offset32Base.html#aaf0fd1159132261c59b33aa575ef7569">Offset32::SIZE</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a3888e3e57143ab13e25ca6f8a55a1d75">shortEffect</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">CArray2d&lt; <a class="el" href="classosl_1_1CArray.html">LongEffect4</a>, <br class="typebreak"/>
+<a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>, <a class="el" href="classosl_1_1Offset32Base.html#aaf0fd1159132261c59b33aa575ef7569">Offset32::SIZE</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a31150a8fd211dac38c1701f647c8974e">longEffect</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">CArray2d&lt; <a class="el" href="structosl_1_1progress_1_1LongEffect.html">LongEffect</a>, <br class="typebreak"/>
+8, <a class="el" href="classosl_1_1Offset32Base.html#aaf0fd1159132261c59b33aa575ef7569">Offset32::SIZE</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a5169b2fd00c28ae8f780c74baf13732a">blockEffect</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">CArray3d&lt; unsigned int, <br class="typebreak"/>
+2, Square::SIZE, 5 *3 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a28776748337474ad4e688aeef5b76b71">attackEffect</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">CArray3d&lt; unsigned int, <br class="typebreak"/>
+2, Square::SIZE, 5 *3 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a768ec1130343533a2ab4074741b603d7">defenseEffect</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>Effect5x3の差分計算で使うテーブル. </p>
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00035">35</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3"></a><!-- doxytag: member="osl::progress::Effect5x3Table::@196" ref="a867a89115b6bb4e2cda6a6f8f9038eb3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3a446d47b127c1a654ce873642bfedad4b"></a><!-- doxytag: member="StandPAWN" ref="a867a89115b6bb4e2cda6a6f8f9038eb3a446d47b127c1a654ce873642bfedad4b" args="" -->StandPAWN</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3ae1cee1f84305debcec046bba41c509fb"></a><!-- doxytag: member="StandLANCE" ref="a867a89115b6bb4e2cda6a6f8f9038eb3ae1cee1f84305debcec046bba41c509fb" args="" -->StandLANCE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3ae500205c1a608d7274f28c33f632459e"></a><!-- doxytag: member="StandKNIGHT" ref="a867a89115b6bb4e2cda6a6f8f9038eb3ae500205c1a608d7274f28c33f632459e" args="" -->StandKNIGHT</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3aa85dbdc0d89f5044cf8febfcffb8f626"></a><!-- doxytag: member="StandSILVER" ref="a867a89115b6bb4e2cda6a6f8f9038eb3aa85dbdc0d89f5044cf8febfcffb8f626" args="" -->StandSILVER</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3aa9a11cc7a76eae73e5394c40c4e8e5a0"></a><!-- doxytag: member="StandGOLD" ref="a867a89115b6bb4e2cda6a6f8f9038eb3aa9a11cc7a76eae73e5394c40c4e8e5a0" args="" -->StandGOLD</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3aea79eb30457ef955017d5413ba597e81"></a><!-- doxytag: member="StandBISHOP" ref="a867a89115b6bb4e2cda6a6f8f9038eb3aea79eb30457ef955017d5413ba597e81" args="" -->StandBISHOP</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a867a89115b6bb4e2cda6a6f8f9038eb3ab0694c0a6bfa8f435ae605a621f0f0c3"></a><!-- doxytag: member="StandROOK" ref="a867a89115b6bb4e2cda6a6f8f9038eb3ab0694c0a6bfa8f435ae605a621f0f0c3" args="" -->StandROOK</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00038">38</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="afd36dd88bf92b2876d67c845be6f9904"></a><!-- doxytag: member="osl::progress::Effect5x3Table::countShortEffect" ref="afd36dd88bf92b2876d67c845be6f9904" args="(PtypeO ptypeO, Offset32 offset32) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::progress::Effect5x3Table::countShortEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeO</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset32Base.html">Offset32</a>&nbsp;</td>
+          <td class="paramname"> <em>offset32</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>5x3領域への短い利きの数の計算. </p>
+<p>ただし8倍したものを返す </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>ptypeO</em>&nbsp;</td><td>- 利きをつけようとする駒のptypeO </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>o32</em>&nbsp;</td><td>- (to - from)のOffset32版 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00081">81</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="offset32_8h_source.html#l00040">osl::Offset32Base&lt; Width, Width2 &gt;::index()</a>, と <a class="el" href="effect5x3Table_8h_source.html#l00049">shortEffect</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a914e7e41ab113d576d5b5112dd288b23"></a><!-- doxytag: member="osl::progress::Effect5x3Table::getAttackEffect" ref="a914e7e41ab113d576d5b5112dd288b23" args="(Player pl, Square pos, int x, int y) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::progress::Effect5x3Table::getAttackEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>pl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00105">105</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="effect5x3Table_8h_source.html#l00052">attackEffect</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::index()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::isOnBoard()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3_8cc_source.html#l00026">osl::progress::Effect5x3::makeProgressArea()</a>, と <a class="el" href="effect5x3_8cc_source.html#l00199">osl::progress::Effect5x3WithBonus::makeProgressAreaBonus()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a78c1eaaefc80705e15c3375a1533be47"></a><!-- doxytag: member="osl::progress::Effect5x3Table::getBlockEffect" ref="a78c1eaaefc80705e15c3375a1533be47" args="(Direction d, Offset32 offset32) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1progress_1_1LongEffect.html">LongEffect</a> const&amp; osl::progress::Effect5x3Table::getBlockEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset32Base.html">Offset32</a>&nbsp;</td>
+          <td class="paramname"> <em>offset32</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>5x3領域へのdirectionを限定した長い利きの計算. </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>d</em>&nbsp;</td><td>- 長い利きの方向 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>o32</em>&nbsp;</td><td>- (to - from)のOffset32版 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00100">100</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="effect5x3Table_8h_source.html#l00051">blockEffect</a>, と <a class="el" href="offset32_8h_source.html#l00040">osl::Offset32Base&lt; Width, Width2 &gt;::index()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a770bedf8271c48f368bc682084c3ce39"></a><!-- doxytag: member="osl::progress::Effect5x3Table::getDefenseEffect" ref="a770bedf8271c48f368bc682084c3ce39" args="(Player pl, Square pos, int x, int y) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::progress::Effect5x3Table::getDefenseEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>pl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00110">110</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="effect5x3Table_8h_source.html#l00053">defenseEffect</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::index()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::isOnBoard()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3d_8cc_source.html#l00008">osl::progress::Effect5x3d::makeProgress()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a803ad921518e3ad50ac821113162a859"></a><!-- doxytag: member="osl::progress::Effect5x3Table::getLongEffect" ref="a803ad921518e3ad50ac821113162a859" args="(PtypeO ptypeO, Offset32 offset32) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">LongEffect4</a> const&amp; osl::progress::Effect5x3Table::getLongEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeO</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset32Base.html">Offset32</a>&nbsp;</td>
+          <td class="paramname"> <em>offset32</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>5x3領域へのPtypeOを限定した長い利きの計算. </p>
+<p>ただし8倍したものを返す </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>ptypeO</em>&nbsp;</td><td>- 利きをつけようとする駒のptypeO </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>o32</em>&nbsp;</td><td>- (to - from)のOffset32版 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00091">91</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="offset32_8h_source.html#l00040">osl::Offset32Base&lt; Width, Width2 &gt;::index()</a>, と <a class="el" href="effect5x3Table_8h_source.html#l00050">longEffect</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a788904e70d2a9841ac3cca9fa04e429c"></a><!-- doxytag: member="osl::progress::Effect5x3Table::init" ref="a788904e70d2a9841ac3cca9fa04e429c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::init </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00236">236</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="effect5x3Table_8cc_source.html#l00177">setupAttackEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00146">setupBlockEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00206">setupDefenseEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00161">setupLongEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00114">setupOnStand()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00131">setupShortEffect()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6b30d2a69da93530147c96dd4f5216fb"></a><!-- doxytag: member="osl::progress::Effect5x3Table::piecesOnStand" ref="a6b30d2a69da93530147c96dd4f5216fb" args="(Ptype ptype) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::progress::Effect5x3Table::piecesOnStand </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>持駒のPtypeごとの寄与を表すテーブルの参照. </p>
+<p>以下の重みで計算 PAWN 1 LANCE 4 KNIGHT,SILVER,GOLD 8 BISHOP,ROOK 12 </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>ptype</em>&nbsp;</td><td>- 持駒のptype </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="effect5x3Table_8h_source.html#l00048">onStand</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3_8cc_source.html#l00065">osl::progress::Effect5x3::updateStand()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aee580aeaa93c0d2ee138671b2e86312f"></a><!-- doxytag: member="osl::progress::Effect5x3Table::setupAttackEffect" ref="aee580aeaa93c0d2ee138671b2e86312f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::setupAttackEffect </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00177">177</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="centering5x3_8h_source.html#l00023">osl::Centering5x3::adjustCenter()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00052">attackEffect</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::index()</a>, <a class="el" href="basic__type_8h_source.html#l00610">osl::Square::rotate180()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8cc_source.html#l00236">init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0f1c23e8996c1af11741f1e13539903e"></a><!-- doxytag: member="osl::progress::Effect5x3Table::setupBlockEffect" ref="a0f1c23e8996c1af11741f1e13539903e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::setupBlockEffect </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00146">146</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00051">blockEffect</a>, と <a class="el" href="offset32_8h_source.html#l00040">osl::Offset32Base&lt; Width, Width2 &gt;::index()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8cc_source.html#l00236">init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af85bd5313a97ed9464561b5d3f12851a"></a><!-- doxytag: member="osl::progress::Effect5x3Table::setupDefenseEffect" ref="af85bd5313a97ed9464561b5d3f12851a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::setupDefenseEffect </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00206">206</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="centering5x3_8h_source.html#l00023">osl::Centering5x3::adjustCenter()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00053">defenseEffect</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::index()</a>, <a class="el" href="basic__type_8h_source.html#l00610">osl::Square::rotate180()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8cc_source.html#l00236">init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5e4062d2ffb01c0b6c895d9a836bdfad"></a><!-- doxytag: member="osl::progress::Effect5x3Table::setupLongEffect" ref="a5e4062d2ffb01c0b6c895d9a836bdfad" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::setupLongEffect </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00161">161</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="offset32_8h_source.html#l00040">osl::Offset32Base&lt; Width, Width2 &gt;::index()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00050">longEffect</a>, <a class="el" href="basic__type_8h_source.html#l00211">osl::newPtypeO()</a>, <a class="el" href="basic__type_8h_source.html#l00104">osl::PTYPE_PIECE_MIN</a>, と <a class="el" href="basic__type_8h_source.html#l00205">osl::ptypeOIndex()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8cc_source.html#l00236">init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a34fc60641d65030578c64758bfd4ac0c"></a><!-- doxytag: member="osl::progress::Effect5x3Table::setupOnStand" ref="a34fc60641d65030578c64758bfd4ac0c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::setupOnStand </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="effect5x3Table_8h_source.html#l00048">onStand</a>, <a class="el" href="basic__type_8h_source.html#l00104">osl::PTYPE_PIECE_MIN</a>, と <a class="el" href="basic__type_8h_source.html#l00157">osl::unpromote()</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8cc_source.html#l00236">init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad6cfccbd4e772c030e8be553ccc7cfe2"></a><!-- doxytag: member="osl::progress::Effect5x3Table::setupShortEffect" ref="ad6cfccbd4e772c030e8be553ccc7cfe2" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::progress::Effect5x3Table::setupShortEffect </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a> の <a class="el" href="effect5x3Table_8cc_source.html#l00131">131</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="offset32_8h_source.html#l00040">osl::Offset32Base&lt; Width, Width2 &gt;::index()</a>, <a class="el" href="basic__type_8h_source.html#l00211">osl::newPtypeO()</a>, <a class="el" href="basic__type_8h_source.html#l00104">osl::PTYPE_PIECE_MIN</a>, <a class="el" href="basic__type_8h_source.html#l00205">osl::ptypeOIndex()</a>, と <a class="el" href="effect5x3Table_8h_source.html#l00049">shortEffect</a>.</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8cc_source.html#l00236">init()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="a28776748337474ad4e688aeef5b76b71"></a><!-- doxytag: member="osl::progress::Effect5x3Table::attackEffect" ref="a28776748337474ad4e688aeef5b76b71" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray3d&lt;unsigned int,2,Square::SIZE,5*3&gt; <a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a28776748337474ad4e688aeef5b76b71">osl::progress::Effect5x3Table::attackEffect</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00052">52</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8h_source.html#l00105">getAttackEffect()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00177">setupAttackEffect()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5169b2fd00c28ae8f780c74baf13732a"></a><!-- doxytag: member="osl::progress::Effect5x3Table::blockEffect" ref="a5169b2fd00c28ae8f780c74baf13732a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray2d&lt;<a class="el" href="structosl_1_1progress_1_1LongEffect.html">LongEffect</a>,8,<a class="el" href="classosl_1_1Offset32Base.html#aaf0fd1159132261c59b33aa575ef7569">Offset32::SIZE</a>&gt; <a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a5169b2fd00c28ae8f780c74baf13732a">osl::progress::Effect5x3Table::blockEffect</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8h_source.html#l00100">getBlockEffect()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00146">setupBlockEffect()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a768ec1130343533a2ab4074741b603d7"></a><!-- doxytag: member="osl::progress::Effect5x3Table::defenseEffect" ref="a768ec1130343533a2ab4074741b603d7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray3d&lt;unsigned int,2,Square::SIZE,5*3&gt; <a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a768ec1130343533a2ab4074741b603d7">osl::progress::Effect5x3Table::defenseEffect</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00053">53</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8h_source.html#l00110">getDefenseEffect()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00206">setupDefenseEffect()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a31150a8fd211dac38c1701f647c8974e"></a><!-- doxytag: member="osl::progress::Effect5x3Table::longEffect" ref="a31150a8fd211dac38c1701f647c8974e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray2d&lt;<a class="el" href="classosl_1_1CArray.html">LongEffect4</a>,<a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>,<a class="el" href="classosl_1_1Offset32Base.html#aaf0fd1159132261c59b33aa575ef7569">Offset32::SIZE</a>&gt; <a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a31150a8fd211dac38c1701f647c8974e">osl::progress::Effect5x3Table::longEffect</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00050">50</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8h_source.html#l00091">getLongEffect()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00161">setupLongEffect()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa23d26de0d62ffcb5154d14dc1f0cb7f"></a><!-- doxytag: member="osl::progress::Effect5x3Table::onStand" ref="aa23d26de0d62ffcb5154d14dc1f0cb7f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">CArray</a>&lt;unsigned int,<a class="el" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a>&gt; <a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#aa23d26de0d62ffcb5154d14dc1f0cb7f">osl::progress::Effect5x3Table::onStand</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00048">48</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8h_source.html#l00071">piecesOnStand()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00114">setupOnStand()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3888e3e57143ab13e25ca6f8a55a1d75"></a><!-- doxytag: member="osl::progress::Effect5x3Table::shortEffect" ref="a3888e3e57143ab13e25ca6f8a55a1d75" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray2d&lt;unsigned int,<a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>,<a class="el" href="classosl_1_1Offset32Base.html#aaf0fd1159132261c59b33aa575ef7569">Offset32::SIZE</a>&gt; <a class="el" href="classosl_1_1progress_1_1Effect5x3Table.html#a3888e3e57143ab13e25ca6f8a55a1d75">osl::progress::Effect5x3Table::shortEffect</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a> の <a class="el" href="effect5x3Table_8h_source.html#l00049">49</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="effect5x3Table_8h_source.html#l00081">countShortEffect()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00131">setupShortEffect()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="effect5x3Table_8h_source.html">effect5x3Table.h</a></li>
+<li><a class="el" href="effect5x3Table_8cc_source.html">effect5x3Table.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:47に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

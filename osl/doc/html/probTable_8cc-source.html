@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>probTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>probTable.cc</h1><a href="probTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* probTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="probTable_8h.html">osl/category/probTable.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="probTable_8tcc.html">osl/category/probTable.tcc</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="ptypeEvalTraits_8h.html">osl/eval/ptypeEvalTraits.h</a>"</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <span class="keyword">template</span> <span class="keyword">class </span><a class="code" href="classosl_1_1category_1_1ProbTable.html">osl::category::ProbTable&lt;172&gt;</a>;
+<a name="l00008"></a>00008 <span class="keyword">template</span> <span class="keyword">class </span><a class="code" href="classosl_1_1category_1_1ProbTable.html">osl::category::ProbTable&lt;1&gt;</a>;
+<a name="l00009"></a>00009 <span class="preprocessor">#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION</span>
+<a name="l00010"></a>00010 <span class="preprocessor"></span><span class="keyword">template</span> <span class="keyword">class </span><a class="code" href="classosl_1_1category_1_1ProbTable.html">osl::category::ProbTable&lt;86&gt;</a>;
+<a name="l00011"></a>00011 <span class="keyword">template</span> <span class="keyword">class </span><a class="code" href="classosl_1_1category_1_1ProbTable.html">osl::category::ProbTable&lt;44032&gt;</a>;
+<a name="l00012"></a>00012 <span class="preprocessor">#endif</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span>
+<a name="l00014"></a>00014 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00015"></a>00015 <a class="code" href="structosl_1_1category_1_1FixedValueTable.html#bdaf382de9f9898faf1fffe6de6b02b2">osl::category::</a>
+<a name="l00016"></a><a class="code" href="structosl_1_1category_1_1FixedValueTable.html#bdaf382de9f9898faf1fffe6de6b02b2">00016</a> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html#bdaf382de9f9898faf1fffe6de6b02b2">FixedValueTable::FixedValueTable</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *home, <span class="keyword">const</span> <span class="keywordtype">char</span> *name)
+<a name="l00017"></a>00017   : <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>(home, name)
+<a name="l00018"></a>00018 {
+<a name="l00019"></a>00019   assert(<a class="code" href="classosl_1_1category_1_1ProbTable.html#970a085ff924b3b43ebd76162799de4c">initialized</a>());
+<a name="l00020"></a>00020   assert(<a class="code" href="classosl_1_1category_1_1ProbTable.html#cf10caea7fad59b5e817e733b2278b65">min</a> == <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[0]);
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 <a class="code" href="structosl_1_1category_1_1FixedValueTable.html#bdaf382de9f9898faf1fffe6de6b02b2">osl::category::</a>
+<a name="l00023"></a><a class="code" href="structosl_1_1category_1_1FixedValueTable.html#7f6ca25bd2ff44fdd508200448f29f9c">00023</a> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html#bdaf382de9f9898faf1fffe6de6b02b2">FixedValueTable::FixedValueTable</a>(<span class="keywordtype">size_t</span> val)
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025   <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[0] = val;
+<a name="l00026"></a>00026   <a class="code" href="classosl_1_1category_1_1ProbTable.html#cf10caea7fad59b5e817e733b2278b65">min</a> = val;
+<a name="l00027"></a>00027   <a class="code" href="classosl_1_1category_1_1ProbTable.html#57e84c0335d31a8c0c400713632662e6">filename</a>[0] = <span class="charliteral">'f'</span>;
+<a name="l00028"></a>00028   assert(<a class="code" href="classosl_1_1category_1_1ProbTable.html#970a085ff924b3b43ebd76162799de4c">initialized</a>());
+<a name="l00029"></a>00029 }
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00032"></a>00032 <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b3d219b6de210b52c39dbd96ccbb4837">osl::category::PieceValueTable::</a>
+<a name="l00033"></a><a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b3d219b6de210b52c39dbd96ccbb4837">00033</a> <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b3d219b6de210b52c39dbd96ccbb4837">PieceValueTable</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *home, <span class="keyword">const</span> <span class="keywordtype">char</span> *name)
+<a name="l00034"></a>00034   : <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>(home, name)
+<a name="l00035"></a>00035 {
+<a name="l00036"></a>00036 }
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b75612fbf4217a7c1da59e6812e3c588">osl::category::PieceValueTable::</a>
+<a name="l00039"></a><a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b75612fbf4217a7c1da59e6812e3c588">00039</a> <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#b75612fbf4217a7c1da59e6812e3c588">~PieceValueTable</a>()
+<a name="l00040"></a>00040 {
+<a name="l00041"></a>00041 }
+<a name="l00042"></a>00042 
+<a name="l00043"></a>00043 <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#c82f0b0bbc51a51eb52226c2125d0720" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">osl::category::PieceValueTable::</a>
+<a name="l00044"></a><a class="code" href="structosl_1_1category_1_1PieceValueTable.html#c82f0b0bbc51a51eb52226c2125d0720">00044</a> <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#c82f0b0bbc51a51eb52226c2125d0720" title="コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと...">interpolate</a>()
+<a name="l00045"></a>00045 {
+<a name="l00046"></a>00046   <span class="keyword">const</span> <span class="keywordtype">size_t</span> capture_bonus_index = <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#c52c426b1227f58bc93a22d374eac0f8" title="-RANGE以上64ごとのprobを与える。">getIndex</a>(<a class="code" href="structosl_1_1eval_1_1PtypeEvalTraits_3_01LANCE_01_4.html#ad00f0bca5ddcdae4c040a2f0ec536414">eval::PtypeEvalTraits&lt;LANCE&gt;::val</a>*2);
+<a name="l00047"></a>00047   <span class="keywordtype">int</span> lastVal = <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">CategoryTraits::maxProb</a>();
+<a name="l00048"></a>00048   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">indexMax</a>(); ++i)
+<a name="l00049"></a>00049   {
+<a name="l00050"></a>00050     <span class="keywordflow">if</span> (i &gt;= capture_bonus_index)
+<a name="l00051"></a>00051       <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(300, <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i]);
+<a name="l00052"></a>00052     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] == 0)
+<a name="l00053"></a>00053     {
+<a name="l00054"></a>00054       <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i] = lastVal;        <span class="comment">// 0 だったら前の値(より悪い取り返し値)で埋めておく</span>
+<a name="l00055"></a>00055     }
+<a name="l00056"></a>00056     <span class="keywordflow">else</span>
+<a name="l00057"></a>00057     {
+<a name="l00058"></a>00058       lastVal = <a class="code" href="classosl_1_1category_1_1ProbTable.html#5249a5d66cd01edc96250f3346d893d8">prob</a>[i];
+<a name="l00059"></a>00059     }
+<a name="l00060"></a>00060   }
+<a name="l00061"></a>00061 }
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00064"></a>00064 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00065"></a>00065 <span class="comment">// ;;; mode:c++</span>
+<a name="l00066"></a>00066 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

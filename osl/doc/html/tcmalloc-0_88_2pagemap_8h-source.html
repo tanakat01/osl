@@ -1,0 +1,283 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pagemap.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>pagemap.h</h1><a href="tcmalloc-0_88_2pagemap_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// Copyright (c) 2005, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment">// All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment">// </span>
+<a name="l00004"></a>00004 <span class="comment">// Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment">// modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment">// met:</span>
+<a name="l00007"></a>00007 <span class="comment">// </span>
+<a name="l00008"></a>00008 <span class="comment">//     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment">// notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment">//     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment">// copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment">// in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment">// distribution.</span>
+<a name="l00014"></a>00014 <span class="comment">//     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment">// contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment">// this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment">// </span>
+<a name="l00018"></a>00018 <span class="comment">// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment">// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment">// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment">// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment">// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment">// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment">// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment">// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment">// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment">// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment">// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="comment">// ---</span>
+<a name="l00031"></a>00031 <span class="comment">// Author: Sanjay Ghemawat &lt;opensource@google.com&gt;</span>
+<a name="l00032"></a>00032 <span class="comment">//</span>
+<a name="l00033"></a>00033 <span class="comment">// A data structure used by the caching malloc.  It maps from page# to</span>
+<a name="l00034"></a>00034 <span class="comment">// a pointer that contains info about that page.  We use two</span>
+<a name="l00035"></a>00035 <span class="comment">// representations: one for 32-bit addresses, and another for 64 bit</span>
+<a name="l00036"></a>00036 <span class="comment">// addresses.  Both representations provide the same interface.  The</span>
+<a name="l00037"></a>00037 <span class="comment">// first representation is implemented as a flat array, the seconds as</span>
+<a name="l00038"></a>00038 <span class="comment">// a three-level radix tree that strips away approximately 1/3rd of</span>
+<a name="l00039"></a>00039 <span class="comment">// the bits every time.</span>
+<a name="l00040"></a>00040 <span class="comment">//</span>
+<a name="l00041"></a>00041 <span class="comment">// The BITS parameter should be the number of bits required to hold</span>
+<a name="l00042"></a>00042 <span class="comment">// a page number.  E.g., with 32 bit pointers and 4K pages (i.e.,</span>
+<a name="l00043"></a>00043 <span class="comment">// page offset fits in lower 12 bits), BITS == 20.</span>
+<a name="l00044"></a>00044 
+<a name="l00045"></a>00045 <span class="preprocessor">#ifndef TCMALLOC_PAGEMAP_H__</span>
+<a name="l00046"></a>00046 <span class="preprocessor"></span><span class="preprocessor">#define TCMALLOC_PAGEMAP_H__</span>
+<a name="l00047"></a>00047 <span class="preprocessor"></span>
+<a name="l00048"></a>00048 <span class="preprocessor">#include "<a class="code" href="lib_2third__party_2tcmalloc-0_88_2config_8h.html">config.h</a>"</span>
+<a name="l00049"></a>00049 <span class="preprocessor">#if defined HAVE_STDINT_H</span>
+<a name="l00050"></a>00050 <span class="preprocessor"></span><span class="preprocessor">#include &lt;stdint.h&gt;</span>
+<a name="l00051"></a>00051 <span class="preprocessor">#elif defined HAVE_INTTYPES_H</span>
+<a name="l00052"></a>00052 <span class="preprocessor"></span><span class="preprocessor">#include &lt;inttypes.h&gt;</span>
+<a name="l00053"></a>00053 <span class="preprocessor">#else</span>
+<a name="l00054"></a>00054 <span class="preprocessor"></span><span class="preprocessor">#include &lt;sys/types.h&gt;</span>
+<a name="l00055"></a>00055 <span class="preprocessor">#endif</span>
+<a name="l00056"></a>00056 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="tcmalloc-0_88_2internal__logging_8h.html">internal_logging.h</a>"</span>
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058 <span class="comment">// Single-level array</span>
+<a name="l00059"></a>00059 <span class="keyword">template</span> &lt;<span class="keywordtype">int</span> BITS&gt;
+<a name="l00060"></a><a class="code" href="classTCMalloc__PageMap1.html">00060</a> <span class="keyword">class </span><a class="code" href="classTCMalloc__PageMap1.html">TCMalloc_PageMap1</a> {
+<a name="l00061"></a>00061  <span class="keyword">private</span>:
+<a name="l00062"></a><a class="code" href="classTCMalloc__PageMap1.html#4c2a0d0ab67566f123c3ae18e133eb9f">00062</a>   <span class="keywordtype">void</span>** <a class="code" href="classTCMalloc__PageMap1.html#4c2a0d0ab67566f123c3ae18e133eb9f">array_</a>;
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064  <span class="keyword">public</span>:
+<a name="l00065"></a><a class="code" href="classTCMalloc__PageMap1.html#56c6a8a104c8bf63f3617fdd02e7228e">00065</a>   <span class="keyword">typedef</span> uintptr_t <a class="code" href="classTCMalloc__PageMap1.html#56c6a8a104c8bf63f3617fdd02e7228e">Number</a>;
+<a name="l00066"></a>00066 
+<a name="l00067"></a><a class="code" href="classTCMalloc__PageMap1.html#f7845394c00739688470c64851652cff">00067</a>   <span class="keyword">explicit</span> <a class="code" href="classTCMalloc__PageMap1.html#f7845394c00739688470c64851652cff">TCMalloc_PageMap1</a>(<span class="keywordtype">void</span>* (*allocator)(<span class="keywordtype">size_t</span>)) {
+<a name="l00068"></a>00068     <a class="code" href="classTCMalloc__PageMap1.html#4c2a0d0ab67566f123c3ae18e133eb9f">array_</a> = <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">void</span>**<span class="keyword">&gt;</span>((*allocator)(<span class="keyword">sizeof</span>(<span class="keywordtype">void</span>*) &lt;&lt; BITS));
+<a name="l00069"></a>00069     memset(<a class="code" href="classTCMalloc__PageMap1.html#4c2a0d0ab67566f123c3ae18e133eb9f">array_</a>, 0, <span class="keyword">sizeof</span>(<span class="keywordtype">void</span>*) &lt;&lt; BITS);
+<a name="l00070"></a>00070   }
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072   <span class="comment">// Ensure that the map contains initialized entries "x .. x+n-1".</span>
+<a name="l00073"></a>00073   <span class="comment">// Returns true if successful, false if we could not allocate memory.</span>
+<a name="l00074"></a><a class="code" href="classTCMalloc__PageMap1.html#e0b090f2ae0d9fe2a13c3efeb3e0059f">00074</a>   <span class="keywordtype">bool</span> <a class="code" href="classTCMalloc__PageMap1.html#e0b090f2ae0d9fe2a13c3efeb3e0059f">Ensure</a>(<a class="code" href="classTCMalloc__PageMap1.html#56c6a8a104c8bf63f3617fdd02e7228e">Number</a> x, <span class="keywordtype">size_t</span> n) {
+<a name="l00075"></a>00075     <span class="comment">// Nothing to do since flat array was allocate at start</span>
+<a name="l00076"></a>00076     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00077"></a>00077   }
+<a name="l00078"></a>00078 
+<a name="l00079"></a><a class="code" href="classTCMalloc__PageMap1.html#01e8877898cb842cc1f49086ec8ccbec">00079</a>   <span class="keywordtype">void</span> <a class="code" href="classTCMalloc__PageMap1.html#01e8877898cb842cc1f49086ec8ccbec">PreallocateMoreMemory</a>() {}
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081   <span class="comment">// REQUIRES "k" is in range "[0,2^BITS-1]".</span>
+<a name="l00082"></a>00082   <span class="comment">// REQUIRES "k" has been ensured before.</span>
+<a name="l00083"></a>00083   <span class="comment">//</span>
+<a name="l00084"></a>00084   <span class="comment">// Return the current value for KEY.  Returns "Value()" if not</span>
+<a name="l00085"></a>00085   <span class="comment">// yet set.</span>
+<a name="l00086"></a><a class="code" href="classTCMalloc__PageMap1.html#95a13af901a9fbe15b545f50cfe1f80d">00086</a>   <span class="keywordtype">void</span>* <span class="keyword">get</span>(<a class="code" href="classTCMalloc__PageMap1.html#56c6a8a104c8bf63f3617fdd02e7228e">Number</a> k) <span class="keyword">const</span> {
+<a name="l00087"></a>00087     <span class="keywordflow">return</span> <a class="code" href="classTCMalloc__PageMap1.html#4c2a0d0ab67566f123c3ae18e133eb9f">array_</a>[k];
+<a name="l00088"></a>00088   }
+<a name="l00089"></a>00089 
+<a name="l00090"></a>00090   <span class="comment">// REQUIRES "k" is in range "[0,2^BITS-1]".</span>
+<a name="l00091"></a>00091   <span class="comment">// REQUIRES "k" has been ensured before.</span>
+<a name="l00092"></a>00092   <span class="comment">//</span>
+<a name="l00093"></a>00093   <span class="comment">// Sets the value for KEY.</span>
+<a name="l00094"></a><a class="code" href="classTCMalloc__PageMap1.html#5dbbe11bfad64d5f03ca1eb1598cd733">00094</a>   <span class="keywordtype">void</span> <span class="keyword">set</span>(<a class="code" href="classTCMalloc__PageMap1.html#56c6a8a104c8bf63f3617fdd02e7228e">Number</a> k, <span class="keywordtype">void</span>* v) {
+<a name="l00095"></a>00095     <a class="code" href="classTCMalloc__PageMap1.html#4c2a0d0ab67566f123c3ae18e133eb9f">array_</a>[k] = v;
+<a name="l00096"></a>00096   }
+<a name="l00097"></a>00097 };
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099 <span class="comment">// Two-level radix tree</span>
+<a name="l00100"></a>00100 <span class="keyword">template</span> &lt;<span class="keywordtype">int</span> BITS&gt;
+<a name="l00101"></a><a class="code" href="classTCMalloc__PageMap2.html">00101</a> <span class="keyword">class </span><a class="code" href="classTCMalloc__PageMap2.html">TCMalloc_PageMap2</a> {
+<a name="l00102"></a>00102  <span class="keyword">private</span>:
+<a name="l00103"></a>00103   <span class="comment">// Put 32 entries in the root and (2^BITS)/32 entries in each leaf.</span>
+<a name="l00104"></a><a class="code" href="classTCMalloc__PageMap2.html#5f502676da5aec02152d68684ca493d6">00104</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap2.html#5f502676da5aec02152d68684ca493d6">ROOT_BITS</a> = 5;
+<a name="l00105"></a><a class="code" href="classTCMalloc__PageMap2.html#8452adcc8ecc39713cc7dd27798429b2">00105</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap2.html#8452adcc8ecc39713cc7dd27798429b2">ROOT_LENGTH</a> = 1 &lt;&lt; <a class="code" href="classTCMalloc__PageMap2.html#5f502676da5aec02152d68684ca493d6">ROOT_BITS</a>;
+<a name="l00106"></a>00106 
+<a name="l00107"></a><a class="code" href="classTCMalloc__PageMap2.html#b02a28528968e0fa09945495c7287872">00107</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap2.html#b02a28528968e0fa09945495c7287872">LEAF_BITS</a> = BITS - <a class="code" href="classTCMalloc__PageMap2.html#5f502676da5aec02152d68684ca493d6">ROOT_BITS</a>;
+<a name="l00108"></a><a class="code" href="classTCMalloc__PageMap2.html#886f7701982d03e88886632fff7836bd">00108</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap2.html#886f7701982d03e88886632fff7836bd">LEAF_LENGTH</a> = 1 &lt;&lt; <a class="code" href="classTCMalloc__PageMap2.html#b02a28528968e0fa09945495c7287872">LEAF_BITS</a>;
+<a name="l00109"></a>00109 
+<a name="l00110"></a>00110   <span class="comment">// Leaf node</span>
+<a name="l00111"></a><a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html">00111</a>   <span class="keyword">struct </span><a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html">Leaf</a> {
+<a name="l00112"></a><a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html#eaab443e048bfba5d449996b133964ed">00112</a>     <span class="keywordtype">void</span>* <a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html#eaab443e048bfba5d449996b133964ed">values</a>[<a class="code" href="classTCMalloc__PageMap2.html#886f7701982d03e88886632fff7836bd">LEAF_LENGTH</a>];
+<a name="l00113"></a>00113   };
+<a name="l00114"></a>00114 
+<a name="l00115"></a><a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">00115</a>   <a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html">Leaf</a>* <a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>[<a class="code" href="classTCMalloc__PageMap2.html#8452adcc8ecc39713cc7dd27798429b2">ROOT_LENGTH</a>];             <span class="comment">// Pointers to 32 child nodes</span>
+<a name="l00116"></a>00116   <span class="keywordtype">void</span>* (*allocator_)(size_t);          <span class="comment">// Memory allocator</span>
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118  <span class="keyword">public</span>:
+<a name="l00119"></a><a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">00119</a>   <span class="keyword">typedef</span> uintptr_t <a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a>;
+<a name="l00120"></a>00120 
+<a name="l00121"></a><a class="code" href="classTCMalloc__PageMap2.html#2b4706beceec45d9588be16150925437">00121</a>   <span class="keyword">explicit</span> <a class="code" href="classTCMalloc__PageMap2.html#2b4706beceec45d9588be16150925437">TCMalloc_PageMap2</a>(<span class="keywordtype">void</span>* (*allocator)(<span class="keywordtype">size_t</span>)) {
+<a name="l00122"></a>00122     <a class="code" href="classTCMalloc__PageMap2.html#387213daea465f27f3935e73bf2752f1">allocator_</a> = allocator;
+<a name="l00123"></a>00123     memset(<a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>, 0, <span class="keyword">sizeof</span>(<a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>));
+<a name="l00124"></a>00124   }
+<a name="l00125"></a>00125 
+<a name="l00126"></a><a class="code" href="classTCMalloc__PageMap2.html#3cf7fe4d11c3c7202b38a494bbddbc19">00126</a>   <span class="keywordtype">void</span>* <span class="keyword">get</span>(<a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> k) <span class="keyword">const</span> {
+<a name="l00127"></a>00127     <a class="code" href="tcmalloc-0_88_2internal__logging_8h.html#0966b817b229d48e5ffc7feab19a0be6">ASSERT</a>(k &gt;&gt; BITS == 0);
+<a name="l00128"></a>00128     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> i1 = k &gt;&gt; <a class="code" href="classTCMalloc__PageMap2.html#b02a28528968e0fa09945495c7287872">LEAF_BITS</a>;
+<a name="l00129"></a>00129     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> i2 = k &amp; (<a class="code" href="classTCMalloc__PageMap2.html#886f7701982d03e88886632fff7836bd">LEAF_LENGTH</a>-1);
+<a name="l00130"></a>00130     <span class="keywordflow">return</span> <a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>[i1]-&gt;<a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html#eaab443e048bfba5d449996b133964ed">values</a>[i2];
+<a name="l00131"></a>00131   }
+<a name="l00132"></a>00132 
+<a name="l00133"></a><a class="code" href="classTCMalloc__PageMap2.html#f451117ba5acc038c12667d9dd952e19">00133</a>   <span class="keywordtype">void</span> <span class="keyword">set</span>(<a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> k, <span class="keywordtype">void</span>* v) {
+<a name="l00134"></a>00134     <a class="code" href="tcmalloc-0_88_2internal__logging_8h.html#0966b817b229d48e5ffc7feab19a0be6">ASSERT</a>(k &gt;&gt; BITS == 0);
+<a name="l00135"></a>00135     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> i1 = k &gt;&gt; <a class="code" href="classTCMalloc__PageMap2.html#b02a28528968e0fa09945495c7287872">LEAF_BITS</a>;
+<a name="l00136"></a>00136     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> i2 = k &amp; (<a class="code" href="classTCMalloc__PageMap2.html#886f7701982d03e88886632fff7836bd">LEAF_LENGTH</a>-1);
+<a name="l00137"></a>00137     <a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>[i1]-&gt;<a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html#eaab443e048bfba5d449996b133964ed">values</a>[i2] = v;
+<a name="l00138"></a>00138   }
+<a name="l00139"></a>00139 
+<a name="l00140"></a><a class="code" href="classTCMalloc__PageMap2.html#3eeb4f1f53c3a222e10b2b2584327a73">00140</a>   <span class="keywordtype">bool</span> <a class="code" href="classTCMalloc__PageMap2.html#3eeb4f1f53c3a222e10b2b2584327a73">Ensure</a>(<a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> start, <span class="keywordtype">size_t</span> n) {
+<a name="l00141"></a>00141     <span class="keywordflow">for</span> (<a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> key = start; key &lt;= start + n - 1; ) {
+<a name="l00142"></a>00142       <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap2.html#86f6ddf8605565a66ce114bea745a35c">Number</a> i1 = key &gt;&gt; <a class="code" href="classTCMalloc__PageMap2.html#b02a28528968e0fa09945495c7287872">LEAF_BITS</a>;
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144       <span class="comment">// Make 2nd level node if necessary</span>
+<a name="l00145"></a>00145       <span class="keywordflow">if</span> (<a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>[i1] == NULL) {
+<a name="l00146"></a>00146         <a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html">Leaf</a>* leaf = <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html">Leaf</a>*<span class="keyword">&gt;</span>((*allocator_)(<span class="keyword">sizeof</span>(<a class="code" href="structTCMalloc__PageMap2_1_1Leaf.html">Leaf</a>)));
+<a name="l00147"></a>00147         <span class="keywordflow">if</span> (leaf == NULL) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00148"></a>00148         memset(leaf, 0, <span class="keyword">sizeof</span>(*leaf));
+<a name="l00149"></a>00149         <a class="code" href="classTCMalloc__PageMap2.html#18822c2afdd1256c1d988b251c69d9f6">root_</a>[i1] = leaf;
+<a name="l00150"></a>00150       }
+<a name="l00151"></a>00151 
+<a name="l00152"></a>00152       <span class="comment">// Advance key past whatever is covered by this leaf node</span>
+<a name="l00153"></a>00153       key = ((key &gt;&gt; LEAF_BITS) + 1) &lt;&lt; LEAF_BITS;
+<a name="l00154"></a>00154     }
+<a name="l00155"></a>00155     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00156"></a>00156   }
+<a name="l00157"></a>00157 
+<a name="l00158"></a><a class="code" href="classTCMalloc__PageMap2.html#d9cf595cee07c3441cbca37c606b28ba">00158</a>   <span class="keywordtype">void</span> <a class="code" href="classTCMalloc__PageMap2.html#d9cf595cee07c3441cbca37c606b28ba">PreallocateMoreMemory</a>() {
+<a name="l00159"></a>00159     <span class="comment">// Allocate enough to keep track of all possible pages</span>
+<a name="l00160"></a>00160     <a class="code" href="classTCMalloc__PageMap2.html#3eeb4f1f53c3a222e10b2b2584327a73">Ensure</a>(0, 1 &lt;&lt; BITS);
+<a name="l00161"></a>00161   }
+<a name="l00162"></a>00162 };
+<a name="l00163"></a>00163 
+<a name="l00164"></a>00164 <span class="comment">// Three-level radix tree</span>
+<a name="l00165"></a>00165 <span class="keyword">template</span> &lt;<span class="keywordtype">int</span> BITS&gt;
+<a name="l00166"></a><a class="code" href="classTCMalloc__PageMap3.html">00166</a> <span class="keyword">class </span><a class="code" href="classTCMalloc__PageMap3.html">TCMalloc_PageMap3</a> {
+<a name="l00167"></a>00167  <span class="keyword">private</span>:
+<a name="l00168"></a>00168   <span class="comment">// How many bits should we consume at each interior level</span>
+<a name="l00169"></a><a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">00169</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">INTERIOR_BITS</a> = (BITS + 2) / 3; <span class="comment">// Round-up</span>
+<a name="l00170"></a><a class="code" href="classTCMalloc__PageMap3.html#0cbee126c55c87a5cf16c30f9886bd33">00170</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap3.html#0cbee126c55c87a5cf16c30f9886bd33">INTERIOR_LENGTH</a> = 1 &lt;&lt; <a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">INTERIOR_BITS</a>;
+<a name="l00171"></a>00171 
+<a name="l00172"></a>00172   <span class="comment">// How many bits should we consume at leaf level</span>
+<a name="l00173"></a><a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">00173</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a> = BITS - 2*<a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">INTERIOR_BITS</a>;
+<a name="l00174"></a><a class="code" href="classTCMalloc__PageMap3.html#eeb94153a280e5996c683bb1132c7e6b">00174</a>   <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classTCMalloc__PageMap3.html#eeb94153a280e5996c683bb1132c7e6b">LEAF_LENGTH</a> = 1 &lt;&lt; <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a>;
+<a name="l00175"></a>00175 
+<a name="l00176"></a>00176   <span class="comment">// Interior node</span>
+<a name="l00177"></a><a class="code" href="structTCMalloc__PageMap3_1_1Node.html">00177</a>   <span class="keyword">struct </span><a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a> {
+<a name="l00178"></a><a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">00178</a>     <a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>* <a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[<a class="code" href="classTCMalloc__PageMap3.html#0cbee126c55c87a5cf16c30f9886bd33">INTERIOR_LENGTH</a>];
+<a name="l00179"></a>00179   };
+<a name="l00180"></a>00180 
+<a name="l00181"></a>00181   <span class="comment">// Leaf node</span>
+<a name="l00182"></a><a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">00182</a>   <span class="keyword">struct </span><a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">Leaf</a> {
+<a name="l00183"></a><a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html#2726ac57b7252b20945d68cff74c5812">00183</a>     <span class="keywordtype">void</span>* <a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html#2726ac57b7252b20945d68cff74c5812">values</a>[<a class="code" href="classTCMalloc__PageMap3.html#eeb94153a280e5996c683bb1132c7e6b">LEAF_LENGTH</a>];
+<a name="l00184"></a>00184   };
+<a name="l00185"></a>00185 
+<a name="l00186"></a><a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">00186</a>   <a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>* <a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>;                          <span class="comment">// Root of radix tree</span>
+<a name="l00187"></a>00187   <span class="keywordtype">void</span>* (*allocator_)(size_t);          <span class="comment">// Memory allocator</span>
+<a name="l00188"></a>00188 
+<a name="l00189"></a><a class="code" href="classTCMalloc__PageMap3.html#dd50029212dc5469cde0c90bb22bbd31">00189</a>   <a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>* <a class="code" href="classTCMalloc__PageMap3.html#dd50029212dc5469cde0c90bb22bbd31">NewNode</a>() {
+<a name="l00190"></a>00190     <a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>* result = <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>*<span class="keyword">&gt;</span>((*allocator_)(<span class="keyword">sizeof</span>(<a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>)));
+<a name="l00191"></a>00191     <span class="keywordflow">if</span> (result != NULL) {
+<a name="l00192"></a>00192       memset(result, 0, <span class="keyword">sizeof</span>(*result));
+<a name="l00193"></a>00193     }
+<a name="l00194"></a>00194     <span class="keywordflow">return</span> result;
+<a name="l00195"></a>00195   }
+<a name="l00196"></a>00196 
+<a name="l00197"></a>00197  <span class="keyword">public</span>:
+<a name="l00198"></a><a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">00198</a>   <span class="keyword">typedef</span> uintptr_t <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a>;
+<a name="l00199"></a>00199 
+<a name="l00200"></a><a class="code" href="classTCMalloc__PageMap3.html#41381166037360aefe50f84c96d05aae">00200</a>   <span class="keyword">explicit</span> <a class="code" href="classTCMalloc__PageMap3.html#41381166037360aefe50f84c96d05aae">TCMalloc_PageMap3</a>(<span class="keywordtype">void</span>* (*allocator)(<span class="keywordtype">size_t</span>)) {
+<a name="l00201"></a>00201     <a class="code" href="classTCMalloc__PageMap3.html#6ee720f33b1876c50e4800ab88f085b8">allocator_</a> = allocator;
+<a name="l00202"></a>00202     <a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a> = <a class="code" href="classTCMalloc__PageMap3.html#dd50029212dc5469cde0c90bb22bbd31">NewNode</a>();
+<a name="l00203"></a>00203   }
+<a name="l00204"></a>00204 
+<a name="l00205"></a><a class="code" href="classTCMalloc__PageMap3.html#04b1940c2b9bf8ce583ccd802be3caf7">00205</a>   <span class="keywordtype">void</span>* <span class="keyword">get</span>(<a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> k) <span class="keyword">const</span> {
+<a name="l00206"></a>00206     <a class="code" href="tcmalloc-0_88_2internal__logging_8h.html#0966b817b229d48e5ffc7feab19a0be6">ASSERT</a>(k &gt;&gt; BITS == 0);
+<a name="l00207"></a>00207     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i1 = k &gt;&gt; (<a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a> + <a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">INTERIOR_BITS</a>);
+<a name="l00208"></a>00208     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i2 = (k &gt;&gt; <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a>) &amp; (<a class="code" href="classTCMalloc__PageMap3.html#0cbee126c55c87a5cf16c30f9886bd33">INTERIOR_LENGTH</a>-1);
+<a name="l00209"></a>00209     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i3 = k &amp; (<a class="code" href="classTCMalloc__PageMap3.html#eeb94153a280e5996c683bb1132c7e6b">LEAF_LENGTH</a>-1);
+<a name="l00210"></a>00210     <span class="keywordflow">return</span> <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">Leaf</a>*<span class="keyword">&gt;</span>(<a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i1]-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i2])-&gt;values[i3];
+<a name="l00211"></a>00211   }
+<a name="l00212"></a>00212 
+<a name="l00213"></a><a class="code" href="classTCMalloc__PageMap3.html#0687620579b1c8c9bcbea4d281ab6f34">00213</a>   <span class="keywordtype">void</span> <span class="keyword">set</span>(<a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> k, <span class="keywordtype">void</span>* v) {
+<a name="l00214"></a>00214     <a class="code" href="tcmalloc-0_88_2internal__logging_8h.html#0966b817b229d48e5ffc7feab19a0be6">ASSERT</a>(k &gt;&gt; BITS == 0);
+<a name="l00215"></a>00215     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i1 = k &gt;&gt; (<a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a> + <a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">INTERIOR_BITS</a>);
+<a name="l00216"></a>00216     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i2 = (k &gt;&gt; <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a>) &amp; (<a class="code" href="classTCMalloc__PageMap3.html#0cbee126c55c87a5cf16c30f9886bd33">INTERIOR_LENGTH</a>-1);
+<a name="l00217"></a>00217     <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i3 = k &amp; (<a class="code" href="classTCMalloc__PageMap3.html#eeb94153a280e5996c683bb1132c7e6b">LEAF_LENGTH</a>-1);
+<a name="l00218"></a>00218     <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">Leaf</a>*<span class="keyword">&gt;</span>(<a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i1]-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i2])-&gt;values[i3] = v;
+<a name="l00219"></a>00219   }
+<a name="l00220"></a>00220 
+<a name="l00221"></a><a class="code" href="classTCMalloc__PageMap3.html#3cf7507f4880cdb986d43af142bdeb5f">00221</a>   <span class="keywordtype">bool</span> <a class="code" href="classTCMalloc__PageMap3.html#3cf7507f4880cdb986d43af142bdeb5f">Ensure</a>(<a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> start, <span class="keywordtype">size_t</span> n) {
+<a name="l00222"></a>00222     <span class="keywordflow">for</span> (<a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> key = start; key &lt;= start + n - 1; ) {
+<a name="l00223"></a>00223       <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i1 = key &gt;&gt; (<a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a> + <a class="code" href="classTCMalloc__PageMap3.html#532ae5b06f4ae56777d0954b2a364148">INTERIOR_BITS</a>);
+<a name="l00224"></a>00224       <span class="keyword">const</span> <a class="code" href="classTCMalloc__PageMap3.html#65ee2e918d5865e309ebbcf06bb1e181">Number</a> i2 = (key &gt;&gt; <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a>) &amp; (<a class="code" href="classTCMalloc__PageMap3.html#0cbee126c55c87a5cf16c30f9886bd33">INTERIOR_LENGTH</a>-1);
+<a name="l00225"></a>00225 
+<a name="l00226"></a>00226       <span class="comment">// Make 2nd level node if necessary</span>
+<a name="l00227"></a>00227       <span class="keywordflow">if</span> (<a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i1] == NULL) {
+<a name="l00228"></a>00228         <a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>* n = <a class="code" href="classTCMalloc__PageMap3.html#dd50029212dc5469cde0c90bb22bbd31">NewNode</a>();
+<a name="l00229"></a>00229         <span class="keywordflow">if</span> (n == NULL) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00230"></a>00230         <a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i1] = n;
+<a name="l00231"></a>00231       }
+<a name="l00232"></a>00232 
+<a name="l00233"></a>00233       <span class="comment">// Make leaf node if necessary</span>
+<a name="l00234"></a>00234       <span class="keywordflow">if</span> (<a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i1]-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i2] == NULL) {
+<a name="l00235"></a>00235         <a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">Leaf</a>* leaf = <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">Leaf</a>*<span class="keyword">&gt;</span>((*allocator_)(<span class="keyword">sizeof</span>(<a class="code" href="structTCMalloc__PageMap3_1_1Leaf.html">Leaf</a>)));
+<a name="l00236"></a>00236         <span class="keywordflow">if</span> (leaf == NULL) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00237"></a>00237         memset(leaf, 0, <span class="keyword">sizeof</span>(*leaf));
+<a name="l00238"></a>00238         <a class="code" href="classTCMalloc__PageMap3.html#ccbe3fd50eeee9f16503501688f8fabd">root_</a>-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i1]-&gt;<a class="code" href="structTCMalloc__PageMap3_1_1Node.html#65443fe5a40dfbc5d9683b8bc5848f04">ptrs</a>[i2] = <span class="keyword">reinterpret_cast&lt;</span><a class="code" href="structTCMalloc__PageMap3_1_1Node.html">Node</a>*<span class="keyword">&gt;</span>(leaf);
+<a name="l00239"></a>00239       }
+<a name="l00240"></a>00240 
+<a name="l00241"></a>00241       <span class="comment">// Advance key past whatever is covered by this leaf node</span>
+<a name="l00242"></a>00242       key = ((key &gt;&gt; <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a>) + 1) &lt;&lt; <a class="code" href="classTCMalloc__PageMap3.html#e894067fd1924fbb1d09d030efadf7aa">LEAF_BITS</a>;
+<a name="l00243"></a>00243     }
+<a name="l00244"></a>00244     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00245"></a>00245   }
+<a name="l00246"></a>00246 
+<a name="l00247"></a><a class="code" href="classTCMalloc__PageMap3.html#03e548aa6b3dbaefd2dd98565c8021a7">00247</a>   <span class="keywordtype">void</span> <a class="code" href="classTCMalloc__PageMap3.html#03e548aa6b3dbaefd2dd98565c8021a7">PreallocateMoreMemory</a>() {
+<a name="l00248"></a>00248   }
+<a name="l00249"></a>00249 };
+<a name="l00250"></a>00250 
+<a name="l00251"></a>00251 <span class="preprocessor">#endif  // TCMALLOC_PAGEMAP_H__</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

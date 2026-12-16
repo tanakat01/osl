@@ -1,0 +1,470 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkstat.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>checkstat.cc</h1><a href="checkstat_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="dualCheckmateSearcher_8h.html">osl/checkmate/dualCheckmateSearcher.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="dualCheckmateSearcher_8tcc.html">osl/checkmate/dualCheckmateSearcher.tcc</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="checkmateSearcher_8tcc.html">osl/checkmate/checkmateSearcher.tcc</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="fixedDepthSearcher_8tcc.html">osl/checkmate/fixedDepthSearcher.tcc</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="oracleProver_8tcc.html">osl/checkmate/oracleProver.tcc</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="oracleDisprover_8tcc.html">osl/checkmate/oracleDisprover.tcc</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="checkTableAnalyzer_8h.html">osl/checkmate/analyzer/checkTableAnalyzer.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="proofTreeDepth_8h.html">osl/checkmate/analyzer/proofTreeDepth.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="simpleCheckHashTable_8h.html">osl/checkmate/simpleCheckHashTable.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="dominanceTable_8h.html">osl/checkmate/dominanceTable.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="checkmateRecorder_8h.html">osl/checkmate/checkmateRecorder.h</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="libertyEstimator_8h.html">osl/checkmate/libertyEstimator.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include "<a class="code" href="nullEstimator_8h.html">osl/checkmate/nullEstimator.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include "<a class="code" href="pieceCost_8h.html">osl/checkmate/pieceCost.h</a>"</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#include "<a class="code" href="nullCost_8h.html">osl/checkmate/nullCost.h</a>"</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include "<a class="code" href="csaString_8h.html">osl/record/csaString.h</a>"</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include "<a class="code" href="hashEffectState_8h.html">osl/state/hashEffectState.h</a>"</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include "<a class="code" href="perfmon_8h.html">osl/misc/perfmon.h</a>"</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include "<a class="code" href="realTime_8h.html">osl/misc/realTime.h</a>"</span>
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00025"></a>00025 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00026"></a>00026 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00027"></a>00027 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00028"></a>00028 <span class="preprocessor">#include &lt;cstdlib&gt;</span>
+<a name="l00029"></a>00029 <span class="preprocessor">#include &lt;unistd.h&gt;</span>
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031 <span class="keyword">using namespace </span>osl;
+<a name="l00032"></a>00032 <span class="keyword">using namespace </span>osl::checkmate;
+<a name="l00033"></a>00033 <span class="keyword">using namespace </span>osl::misc;
+<a name="l00034"></a>00034 <span class="keyword">using</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeDepth.html" title="詰までの手数を数える.">osl::checkmate::analyzer::ProofTreeDepth</a>;
+<a name="l00035"></a><a class="code" href="checkstat_8cc.html#364112f4dc61f0649eec6b78e586509d">00035</a> <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *prog)
+<a name="l00036"></a>00036 {
+<a name="l00037"></a>00037   <span class="keyword">using namespace </span>std;
+<a name="l00038"></a>00038   cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; prog &lt;&lt; <span class="stringliteral">" [-vpPEOt] [-T tree-size-out] [-F FILES] [-l nodelimit] [-L loglimit] [-o tree-output-filename] [-d logdepth] [-A depth(&gt;0)] [-a depth(&gt;0)] csa-filenames "</span>
+<a name="l00039"></a>00039        &lt;&lt; endl
+<a name="l00040"></a>00040        &lt;&lt; <span class="stringliteral">"-v show result\n"</span>
+<a name="l00041"></a>00041        &lt;&lt; <span class="stringliteral">"-p show proof tree\n"</span>
+<a name="l00042"></a>00042        &lt;&lt; <span class="stringliteral">"-P (plain) don't use heuristics\n"</span>
+<a name="l00043"></a>00043        &lt;&lt; <span class="stringliteral">"-A depth  show all tree (expanding solved branch)\n"</span>
+<a name="l00044"></a>00044        &lt;&lt; <span class="stringliteral">"-a depth  show tree\n"</span>
+<a name="l00045"></a>00045        &lt;&lt; <span class="stringliteral">"-E show filnames that are solved and found to be 'escape'\n"</span>
+<a name="l00046"></a>00046        &lt;&lt; <span class="stringliteral">"-t force turn's player to attack even if he is in check\n"</span>
+<a name="l00047"></a>00047        &lt;&lt; <span class="stringliteral">"-O use outline format for dumping tree\n"</span>
+<a name="l00048"></a>00048        &lt;&lt; endl;
+<a name="l00049"></a>00049   exit(1);
+<a name="l00050"></a>00050 }
+<a name="l00051"></a>00051 
+<a name="l00052"></a><a class="code" href="checkstat_8cc.html#b3f078684998b83967d507d0f453f454">00052</a> <span class="keywordtype">bool</span> <a class="code" href="oslConfig_8cc.html">verbose</a>=<span class="keyword">false</span>;
+<a name="l00053"></a><a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">00053</a> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a>=0;
+<a name="l00054"></a><a class="code" href="checkstat_8cc.html#bccf68b7cb494f01c3b32705841ec989">00054</a> <span class="keywordtype">size_t</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = 409600; <span class="comment">// 3900;</span>
+<a name="l00055"></a><a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">00055</a> <span class="keywordtype">bool</span> <a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">showProofTree</a> = <span class="keyword">false</span>;
+<a name="l00056"></a><a class="code" href="checkstat_8cc.html#cf8b1cdadfb2facf03f7d470c4dc8823">00056</a> <span class="keywordtype">int</span> <a class="code" href="checkstat_8cc.html#cf8b1cdadfb2facf03f7d470c4dc8823">showAllTreeDepth</a> = 0;
+<a name="l00057"></a><a class="code" href="checkstat_8cc.html#13f3546bfc46830d2467c0d7a4281880">00057</a> <span class="keywordtype">int</span> <a class="code" href="checkstat_8cc.html#13f3546bfc46830d2467c0d7a4281880">showTreeDepth</a> = 0;
+<a name="l00058"></a><a class="code" href="checkstat_8cc.html#38fdda810a3a88747a5391317362546f">00058</a> <span class="keywordtype">bool</span> <a class="code" href="checkstat_8cc.html#38fdda810a3a88747a5391317362546f">showEscapeFilename</a> = <span class="keyword">false</span>;
+<a name="l00059"></a><a class="code" href="checkstat_8cc.html#0a4ded8a55f9a002a91fa1e5bdeb0d42">00059</a> <span class="keywordtype">bool</span> <a class="code" href="checkstat_8cc.html#0a4ded8a55f9a002a91fa1e5bdeb0d42">force_attack</a> = <span class="keyword">false</span>;
+<a name="l00060"></a><a class="code" href="checkstat_8cc.html#6207c83b412b07c41d1f4b2c51b3f88e">00060</a> <span class="keywordtype">bool</span> <a class="code" href="checkstat_8cc.html#6207c83b412b07c41d1f4b2c51b3f88e">useDominanceRelation</a> = <span class="keyword">false</span>;
+<a name="l00061"></a><a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">00061</a> <span class="keywordtype">int</span> <a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a>=0, <a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>=0, <a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a>=0;
+<a name="l00062"></a><a class="code" href="checkstat_8cc.html#2191101e15ed7692f3c7ee4e3bdb70db">00062</a> <span class="keywordtype">double</span> <a class="code" href="checkstat_8cc.html#134ab5da50ec46b56b4f804ba7510f32">total_nodes</a>=0, <a class="code" href="checkstat_8cc.html#2191101e15ed7692f3c7ee4e3bdb70db">total_tables</a>=0;
+<a name="l00063"></a><a class="code" href="checkstat_8cc.html#d5e556f5124eb3c43ab6a105a687d50a">00063</a> <span class="keywordtype">bool</span> <a class="code" href="checkstat_8cc.html#d5e556f5124eb3c43ab6a105a687d50a">useOutlineFormat</a> = <span class="keyword">false</span>;
+<a name="l00064"></a><a class="code" href="checkstat_8cc.html#ebe46dfb31a30a4643091a50f70fb117">00064</a> <span class="keywordtype">size_t</span> <a class="code" href="checkstat_8cc.html#ebe46dfb31a30a4643091a50f70fb117">logThreshold</a> = 0;
+<a name="l00065"></a><a class="code" href="checkstat_8cc.html#40f66b97f6c50c87b80bf1d28e40e8b0">00065</a> <span class="keywordtype">bool</span> <a class="code" href="checkstat_8cc.html#40f66b97f6c50c87b80bf1d28e40e8b0">useHeuristics</a> = <span class="keyword">true</span>;
+<a name="l00066"></a>00066 
+<a name="l00067"></a><a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">00067</a> std::ostream *<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a> = 0;
+<a name="l00068"></a><a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">00068</a> std::ostream *<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> = 0;
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table, <span class="keyword">class</span> H, <span class="keyword">class</span> Cost&gt;
+<a name="l00071"></a>00071 <span class="keywordtype">void</span> <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00072"></a>00072 <span class="keywordtype">void</span> <a class="code" href="checkstat_8cc.html#aa23c36aab4b6713d9264ad0ec1638bd">searchFile</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00073"></a>00073 
+<a name="l00074"></a><a class="code" href="checkstat_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00074</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00075"></a>00075 {
+<a name="l00076"></a>00076   <span class="keyword">const</span> <span class="keywordtype">char</span> *program_name = argv[0];
+<a name="l00077"></a>00077   <span class="keywordtype">bool</span> error_flag = <span class="keyword">false</span>;
+<a name="l00078"></a>00078   <span class="keyword">extern</span> <span class="keywordtype">char</span> *optarg;
+<a name="l00079"></a>00079   <span class="keyword">extern</span> <span class="keywordtype">int</span> optind;
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081   <span class="keyword">const</span> <span class="keywordtype">char</span> *FILES = 0;
+<a name="l00082"></a>00082   <a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a> = &amp;std::cout;
+<a name="l00083"></a>00083   boost::scoped_ptr&lt;std::ofstream&gt; treefs, treesizefs;
+<a name="l00084"></a>00084     
+<a name="l00085"></a>00085   <span class="keywordtype">char</span> c;
+<a name="l00086"></a>00086   <span class="keywordflow">while</span> ((c = getopt(argc, argv, <span class="stringliteral">"A:a:Dd:F:EL:l:Oo:T:Pptvh"</span>)) != EOF)
+<a name="l00087"></a>00087   {
+<a name="l00088"></a>00088     <span class="keywordflow">switch</span>(c)
+<a name="l00089"></a>00089     {
+<a name="l00090"></a>00090     <span class="keywordflow">case</span> <span class="charliteral">'A'</span>:   <a class="code" href="checkstat_8cc.html#cf8b1cdadfb2facf03f7d470c4dc8823">showAllTreeDepth</a> = atoi(optarg);
+<a name="l00091"></a>00091       assert(<a class="code" href="checkstat_8cc.html#cf8b1cdadfb2facf03f7d470c4dc8823">showAllTreeDepth</a>);
+<a name="l00092"></a>00092       <span class="keywordflow">break</span>;
+<a name="l00093"></a>00093     <span class="keywordflow">case</span> <span class="charliteral">'a'</span>:   <a class="code" href="checkstat_8cc.html#13f3546bfc46830d2467c0d7a4281880">showTreeDepth</a> = atoi(optarg);
+<a name="l00094"></a>00094       assert(<a class="code" href="checkstat_8cc.html#13f3546bfc46830d2467c0d7a4281880">showTreeDepth</a>);
+<a name="l00095"></a>00095       <span class="keywordflow">break</span>;
+<a name="l00096"></a>00096     <span class="keywordflow">case</span> <span class="charliteral">'D'</span>:   <a class="code" href="checkstat_8cc.html#6207c83b412b07c41d1f4b2c51b3f88e">useDominanceRelation</a> = <span class="keyword">true</span>;
+<a name="l00097"></a>00097       <span class="keywordflow">break</span>;
+<a name="l00098"></a>00098     <span class="keywordflow">case</span> <span class="charliteral">'d'</span>:   checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth 
+<a name="l00099"></a>00099                                                              = atoi(optarg);
+<a name="l00100"></a>00100       <span class="keywordflow">break</span>;
+<a name="l00101"></a>00101     <span class="keywordflow">case</span> <span class="charliteral">'E'</span>:   <a class="code" href="checkstat_8cc.html#38fdda810a3a88747a5391317362546f">showEscapeFilename</a> = <span class="keyword">true</span>;
+<a name="l00102"></a>00102       <span class="keywordflow">break</span>;
+<a name="l00103"></a>00103     <span class="keywordflow">case</span> <span class="charliteral">'F'</span>:   FILES = optarg;
+<a name="l00104"></a>00104       <span class="keywordflow">break</span>;
+<a name="l00105"></a>00105     <span class="keywordflow">case</span> <span class="charliteral">'L'</span>:   <a class="code" href="checkstat_8cc.html#ebe46dfb31a30a4643091a50f70fb117">logThreshold</a> = atoi(optarg);
+<a name="l00106"></a>00106       assert(<a class="code" href="checkstat_8cc.html#ebe46dfb31a30a4643091a50f70fb117">logThreshold</a>);
+<a name="l00107"></a>00107       <span class="keywordflow">break</span>;
+<a name="l00108"></a>00108     <span class="keywordflow">case</span> <span class="charliteral">'l'</span>:   <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = atoi(optarg);
+<a name="l00109"></a>00109       assert(<a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>);
+<a name="l00110"></a>00110       <span class="keywordflow">break</span>;
+<a name="l00111"></a>00111     <span class="keywordflow">case</span> <span class="charliteral">'O'</span>:   <a class="code" href="checkstat_8cc.html#d5e556f5124eb3c43ab6a105a687d50a">useOutlineFormat</a> = <span class="keyword">true</span>;
+<a name="l00112"></a>00112       <span class="keywordflow">break</span>;
+<a name="l00113"></a>00113     <span class="keywordflow">case</span> <span class="charliteral">'o'</span>:   treefs.reset(<span class="keyword">new</span> std::ofstream(optarg));
+<a name="l00114"></a>00114       <a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a> = &amp;*treefs;
+<a name="l00115"></a>00115       <span class="keywordflow">break</span>;
+<a name="l00116"></a>00116     <span class="keywordflow">case</span> <span class="charliteral">'P'</span>:   <a class="code" href="checkstat_8cc.html#40f66b97f6c50c87b80bf1d28e40e8b0">useHeuristics</a> = <span class="keyword">false</span>;
+<a name="l00117"></a>00117       <span class="keywordflow">break</span>;
+<a name="l00118"></a>00118     <span class="keywordflow">case</span> <span class="charliteral">'p'</span>:   <a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">showProofTree</a> = <span class="keyword">true</span>;
+<a name="l00119"></a>00119       <span class="keywordflow">break</span>;
+<a name="l00120"></a>00120     <span class="keywordflow">case</span> <span class="charliteral">'t'</span>:   <a class="code" href="checkstat_8cc.html#0a4ded8a55f9a002a91fa1e5bdeb0d42">force_attack</a> = <span class="keyword">true</span>;
+<a name="l00121"></a>00121       <span class="keywordflow">break</span>;
+<a name="l00122"></a>00122     <span class="keywordflow">case</span> <span class="charliteral">'T'</span>:   treesizefs.reset(<span class="keyword">new</span> std::ofstream(optarg));
+<a name="l00123"></a>00123       <a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> = &amp;*treesizefs;
+<a name="l00124"></a>00124       <span class="keywordflow">break</span>;
+<a name="l00125"></a>00125     <span class="keywordflow">case</span> <span class="charliteral">'v'</span>:   <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">true</span>;
+<a name="l00126"></a>00126       <span class="keywordflow">break</span>;
+<a name="l00127"></a>00127     <span class="keywordflow">default</span>:    error_flag = <span class="keyword">true</span>;
+<a name="l00128"></a>00128     }
+<a name="l00129"></a>00129   }
+<a name="l00130"></a>00130   argc -= optind;
+<a name="l00131"></a>00131   argv += optind;
+<a name="l00132"></a>00132 
+<a name="l00133"></a>00133   <span class="keywordflow">if</span> (error_flag || ((argc &lt; 1) &amp;&amp; (! FILES)))
+<a name="l00134"></a>00134     <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(program_name);
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136   std::cerr &lt;&lt; <span class="stringliteral">"limit "</span> &lt;&lt; <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00137"></a>00137   <span class="keywordflow">try</span>
+<a name="l00138"></a>00138   {
+<a name="l00139"></a>00139     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;argc; ++i)
+<a name="l00140"></a>00140     {
+<a name="l00141"></a>00141       <a class="code" href="checkstat_8cc.html#aa23c36aab4b6713d9264ad0ec1638bd">searchFile</a>(argv[i]);
+<a name="l00142"></a>00142       <a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a> = 0;
+<a name="l00143"></a>00143     }
+<a name="l00144"></a>00144     <span class="keywordflow">if</span> (FILES)
+<a name="l00145"></a>00145     {
+<a name="l00146"></a>00146       std::ifstream is(FILES);
+<a name="l00147"></a>00147       std::string filename;
+<a name="l00148"></a>00148       <span class="keywordtype">size_t</span> count=0;
+<a name="l00149"></a>00149       <span class="keywordflow">while</span> (is &gt;&gt; filename)
+<a name="l00150"></a>00150       {
+<a name="l00151"></a>00151         <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> &amp;&amp; (++count % 512) == 0)
+<a name="l00152"></a>00152           *<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> &lt;&lt; std::flush;
+<a name="l00153"></a>00153         <a class="code" href="checkstat_8cc.html#aa23c36aab4b6713d9264ad0ec1638bd">searchFile</a>(filename.c_str());
+<a name="l00154"></a>00154         <a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a> = 0;
+<a name="l00155"></a>00155       }
+<a name="l00156"></a>00156     }
+<a name="l00157"></a>00157     std::cerr &lt;&lt; <span class="stringliteral">"check "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a> &lt;&lt; <span class="stringliteral">" escape "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>
+<a name="l00158"></a>00158               &lt;&lt; <span class="stringliteral">" unknown "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00159"></a>00159     std::cerr &lt;&lt; <span class="stringliteral">"total nodes "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#134ab5da50ec46b56b4f804ba7510f32">total_nodes</a> 
+<a name="l00160"></a>00160               &lt;&lt; <span class="stringliteral">" tables "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#2191101e15ed7692f3c7ee4e3bdb70db">total_tables</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00161"></a>00161   }
+<a name="l00162"></a>00162   <span class="keywordflow">catch</span> (std::exception&amp; e)
+<a name="l00163"></a>00163   {
+<a name="l00164"></a>00164     std::cerr &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00165"></a>00165     <span class="keywordflow">return</span> 1;
+<a name="l00166"></a>00166   }
+<a name="l00167"></a>00167 }
+<a name="l00168"></a>00168 
+<a name="l00169"></a><a class="code" href="checkstat_8cc.html#b4ddebb3def2840e40e618714f1d084a">00169</a> <span class="keywordtype">void</span> <a class="code" href="checkstat_8cc.html#b4ddebb3def2840e40e618714f1d084a">dumpTree</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1CheckTableAnalyzer.html" title="詰将棋探索後のテーブルの分析">CheckTableAnalyzer</a>&amp; <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>,
+<a name="l00170"></a>00170               <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record)
+<a name="l00171"></a>00171 {
+<a name="l00172"></a>00172   <span class="keywordflow">if</span> (! record)
+<a name="l00173"></a>00173     <span class="keywordflow">return</span>;
+<a name="l00174"></a>00174   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> debug_move;              <span class="comment">// place the first move for debug here</span>
+<a name="l00175"></a>00175   <span class="keywordflow">for</span> (CheckMoveList::const_iterator p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#6e1a028dce10344d3ad98928ff5a4326">begin</a>(); p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#31e314b78735b5985956f05640241f44">end</a>();
+<a name="l00176"></a>00176        ++p)
+<a name="l00177"></a>00177   {
+<a name="l00178"></a>00178     <span class="keywordflow">if</span> (p-&gt;move == debug_move)
+<a name="l00179"></a>00179     {
+<a name="l00180"></a>00180       <span class="keywordflow">if</span> (p-&gt;record)
+<a name="l00181"></a>00181       {
+<a name="l00182"></a>00182         p-&gt;record-&gt;dump();
+<a name="l00183"></a>00183         record = p-&gt;record;
+<a name="l00184"></a>00184       }
+<a name="l00185"></a>00185       <span class="keywordflow">break</span>;
+<a name="l00186"></a>00186     } 
+<a name="l00187"></a>00187   }
+<a name="l00188"></a>00188   
+<a name="l00189"></a>00189   <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#cf8b1cdadfb2facf03f7d470c4dc8823">showAllTreeDepth</a>)
+<a name="l00190"></a>00190   {
+<a name="l00191"></a>00191     analyzer.<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1CheckTableAnalyzer.html#3443ed4270e87edae4104cd08f1a370d" title="record を root とする木を書き出す">showTree</a>(record,*<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a>,<a class="code" href="checkstat_8cc.html#cf8b1cdadfb2facf03f7d470c4dc8823">showAllTreeDepth</a>,<span class="keyword">true</span>,<span class="keyword">false</span>,<a class="code" href="checkstat_8cc.html#ebe46dfb31a30a4643091a50f70fb117">logThreshold</a>);
+<a name="l00192"></a>00192   }
+<a name="l00193"></a>00193   <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#13f3546bfc46830d2467c0d7a4281880">showTreeDepth</a>)
+<a name="l00194"></a>00194   {
+<a name="l00195"></a>00195     analyzer.<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1CheckTableAnalyzer.html#3443ed4270e87edae4104cd08f1a370d" title="record を root とする木を書き出す">showTree</a>(record,*<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a>,<a class="code" href="checkstat_8cc.html#13f3546bfc46830d2467c0d7a4281880">showTreeDepth</a>,<span class="keyword">false</span>,<span class="keyword">false</span>,<a class="code" href="checkstat_8cc.html#ebe46dfb31a30a4643091a50f70fb117">logThreshold</a>);
+<a name="l00196"></a>00196   }
+<a name="l00197"></a>00197 }
+<a name="l00198"></a>00198 
+<a name="l00199"></a><a class="code" href="checkstat_8cc.html#aa23c36aab4b6713d9264ad0ec1638bd">00199</a> <span class="keywordtype">void</span> <a class="code" href="checkstat_8cc.html#aa23c36aab4b6713d9264ad0ec1638bd">searchFile</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00200"></a>00200 {
+<a name="l00201"></a>00201   <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#6207c83b412b07c41d1f4b2c51b3f88e">useDominanceRelation</a>)
+<a name="l00202"></a>00202   {
+<a name="l00203"></a>00203     <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#40f66b97f6c50c87b80bf1d28e40e8b0">useHeuristics</a>)
+<a name="l00204"></a>00204       search&lt;DominanceTable,LibertyEstimator,PieceCost&gt;(filename);
+<a name="l00205"></a>00205     <span class="keywordflow">else</span>
+<a name="l00206"></a>00206       search&lt;DominanceTable,PureLibertyEstimator,NullCost&gt;(filename);
+<a name="l00207"></a>00207   }
+<a name="l00208"></a>00208   <span class="keywordflow">else</span>
+<a name="l00209"></a>00209   {
+<a name="l00210"></a>00210     <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#40f66b97f6c50c87b80bf1d28e40e8b0">useHeuristics</a>)
+<a name="l00211"></a>00211       search&lt;SimpleCheckHashTable,LibertyEstimator,PieceCost&gt;(filename);
+<a name="l00212"></a>00212     <span class="keywordflow">else</span>
+<a name="l00213"></a>00213       search&lt;SimpleCheckHashTable,PureLibertyEstimator,NullCost&gt;(filename);
+<a name="l00214"></a>00214   }
+<a name="l00215"></a>00215 }
+<a name="l00216"></a>00216 
+<a name="l00220"></a><a class="code" href="checkstat_8cc.html#161ef6c505dc6db285d3a7cf81871671">00220</a> <span class="keywordtype">void</span> <a class="code" href="checkstat_8cc.html#161ef6c505dc6db285d3a7cf81871671" title="CSA 形式のファイルから stream から1局面(だけを)読む">readCsaState</a>(std::istream&amp; is, SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00221"></a>00221 {
+<a name="l00222"></a>00222   Record rec;
+<a name="l00223"></a>00223   <a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html">record::csa::InputStream</a> irs(is);
+<a name="l00224"></a>00224   irs.<a class="code" href="classosl_1_1record_1_1csa_1_1InputStream.html#3fe72e437baa08ecebe97b18a23998f0">load</a>(&amp;rec);
+<a name="l00225"></a>00225   state = rec.getInitialState();
+<a name="l00226"></a>00226 }
+<a name="l00227"></a>00227 
+<a name="l00228"></a><a class="code" href="checkstat_8cc.html#96631859b0c914ecb8b7fc27f8358360">00228</a> <span class="keywordtype">double</span> <a class="code" href="checkstat_8cc.html#96631859b0c914ecb8b7fc27f8358360">real_seconds</a> = 0.0;
+<a name="l00229"></a>00229 
+<a name="l00230"></a>00230 <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Searcher&gt;
+<a name="l00231"></a><a class="code" href="checkstat_8cc.html#a4a2ee36283f9c3bb86ba21148f44b02">00231</a> <span class="keywordtype">void</span> <a class="code" href="checkstat_8cc.html#a4a2ee36283f9c3bb86ba21148f44b02">testWinOrLose</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *curFilename,
+<a name="l00232"></a>00232                    <a class="code" href="classSearcher.html">Searcher</a>&amp; searcher,
+<a name="l00233"></a>00233                    <span class="keyword">const</span> SimpleState&amp; sstate, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>)
+<a name="l00234"></a>00234 {
+<a name="l00235"></a>00235   <span class="keyword">typedef</span> <span class="keyword">typename</span> Searcher::table_t table_t;
+<a name="l00236"></a>00236   <a class="code" href="namespaceosl_1_1state.html#351c5024a0c28f1dfb3e63f1eea93ad2">HashEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>((<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>(sstate)));
+<a name="l00237"></a>00237   <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> path(state.getTurn());
+<a name="l00238"></a>00238   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> my_king = state.template getKingPosition&lt;P&gt;();
+<a name="l00239"></a>00239   <span class="keywordflow">if</span> ((! <a class="code" href="checkstat_8cc.html#0a4ded8a55f9a002a91fa1e5bdeb0d42">force_attack</a>) 
+<a name="l00240"></a>00240       &amp;&amp; ! my_king.isPieceStand() &amp;&amp; state.hasEffectBy(<a class="code" href="namespaceosl.html">alt</a>(P), my_king))
+<a name="l00241"></a>00241   {
+<a name="l00242"></a>00242     <span class="comment">// 相手から王手がかかっている</span>
+<a name="l00243"></a>00243     <a class="code" href="classosl_1_1misc_1_1RealTime.html">RealTime</a> timer(0);
+<a name="l00244"></a>00244     <a class="code" href="classosl_1_1misc_1_1PerfMon.html">misc::PerfMon</a> clock;
+<a name="l00245"></a>00245     <span class="keyword">const</span> <span class="keywordtype">bool</span> lose
+<a name="l00246"></a>00246       = searcher.template isLosingState&lt;P&gt;(limit, state, state.getHash(), path);
+<a name="l00247"></a>00247     <a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a> += clock.<a class="code" href="classosl_1_1misc_1_1PerfMon.html#9720f54c86c6fbbfa1098bfd70364879">stop</a>();
+<a name="l00248"></a>00248     <a class="code" href="checkstat_8cc.html#96631859b0c914ecb8b7fc27f8358360">real_seconds</a> = timer.<a class="code" href="classosl_1_1misc_1_1RealTime.html#2f0411d1d0508dc5fc66ea81e3abbf9c">getConsumedInDouble</a>();
+<a name="l00249"></a>00249 
+<a name="l00250"></a>00250     <span class="keyword">const</span> HashKey&amp; key = state.getHash();
+<a name="l00251"></a>00251     <span class="keyword">const</span> table_t&amp; table = searcher.getTable(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00252"></a>00252     <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = table.find(key);
+<a name="l00253"></a>00253     <span class="keywordflow">if</span> (lose) {
+<a name="l00254"></a>00254       ++<a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a>;
+<a name="l00255"></a>00255     }
+<a name="l00256"></a>00256     <span class="keywordflow">else</span> {
+<a name="l00257"></a>00257       <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>()
+<a name="l00258"></a>00258           || record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(path, table.getTwinTable()))
+<a name="l00259"></a>00259         ++<a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>;
+<a name="l00260"></a>00260       <span class="keywordflow">else</span> {
+<a name="l00261"></a>00261         assert(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>());
+<a name="l00262"></a>00262         ++<a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a>;
+<a name="l00263"></a>00263       }
+<a name="l00264"></a>00264     }
+<a name="l00265"></a>00265       
+<a name="l00266"></a>00266     <span class="keywordflow">if</span> (! <a class="code" href="oslConfig_8cc.html">verbose</a>)
+<a name="l00267"></a>00267       <span class="keywordflow">return</span>;
+<a name="l00268"></a>00268 
+<a name="l00269"></a>00269     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1CheckTableAnalyzer.html" title="詰将棋探索後のテーブルの分析">CheckTableAnalyzer</a> <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>(table.getTwinTable(), <a class="code" href="checkstat_8cc.html#d5e556f5124eb3c43ab6a105a687d50a">useOutlineFormat</a>);
+<a name="l00270"></a>00270     <a class="code" href="checkstat_8cc.html#b4ddebb3def2840e40e618714f1d084a">dumpTree</a>(<a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>, record);
+<a name="l00271"></a>00271     <span class="keywordflow">if</span> (lose)
+<a name="l00272"></a>00272     {
+<a name="l00273"></a>00273       <span class="keywordtype">size_t</span> leaf_size;
+<a name="l00274"></a>00274       <span class="keyword">const</span> <span class="keywordtype">size_t</span> tree_size 
+<a name="l00275"></a>00275         = <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.proofTreeSize(record,key,path,<span class="keyword">false</span>,leaf_size);
+<a name="l00276"></a>00276       <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeDepth.html" title="詰までの手数を数える.">ProofTreeDepth</a> depth_analyzer;
+<a name="l00277"></a>00277       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a> = depth_analyzer.<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeDepth.html#64b39f1d061b4872721058f19c140dd5">depth</a>(record, <span class="keyword">false</span>);
+<a name="l00278"></a>00278       std::cerr &lt;&lt; <span class="stringliteral">"lose\n"</span>;
+<a name="l00279"></a>00279       std::cerr &lt;&lt; <span class="stringliteral">"proof tree "</span> &lt;&lt; tree_size 
+<a name="l00280"></a>00280                 &lt;&lt; <span class="stringliteral">" leaf "</span> &lt;&lt; leaf_size
+<a name="l00281"></a>00281                 &lt;&lt; <span class="stringliteral">" depth "</span> &lt;&lt; depth &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00282"></a>00282       <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a>)
+<a name="l00283"></a>00283       {
+<a name="l00284"></a>00284         *<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> &lt;&lt; tree_size &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; table.size() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00285"></a>00285       }
+<a name="l00286"></a>00286       <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">showProofTree</a>)
+<a name="l00287"></a>00287         <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.showProofTree(record,key,path,<span class="keyword">false</span>,*<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a>);
+<a name="l00288"></a>00288       <span class="keywordflow">return</span>;
+<a name="l00289"></a>00289     }
+<a name="l00290"></a>00290     <span class="keywordflow">else</span>
+<a name="l00291"></a>00291     {
+<a name="l00292"></a>00292       assert(record);
+<a name="l00293"></a>00293       <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#38fdda810a3a88747a5391317362546f">showEscapeFilename</a>)
+<a name="l00294"></a>00294         std::cerr &lt;&lt; curFilename &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00295"></a>00295       <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>()
+<a name="l00296"></a>00296           || record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(path, table.getTwinTable()))
+<a name="l00297"></a>00297       {
+<a name="l00298"></a>00298         <span class="keywordtype">size_t</span> leaf_size;
+<a name="l00299"></a>00299         <span class="keyword">const</span> <span class="keywordtype">size_t</span> tree_size 
+<a name="l00300"></a>00300           = <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.disproofTreeSize(record,key,path,<span class="keyword">true</span>, leaf_size);
+<a name="l00301"></a>00301         std::cerr &lt;&lt; <span class="stringliteral">"escape\n"</span>;
+<a name="l00302"></a>00302         std::cerr &lt;&lt; <span class="stringliteral">"disproof tree "</span> &lt;&lt; tree_size 
+<a name="l00303"></a>00303                   &lt;&lt; <span class="stringliteral">" leaf "</span> &lt;&lt; leaf_size &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00304"></a>00304         <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a>)
+<a name="l00305"></a>00305           *<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> &lt;&lt; tree_size &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; table.size() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00306"></a>00306 
+<a name="l00307"></a>00307         <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">showProofTree</a>)
+<a name="l00308"></a>00308           <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.showProofTree(record,key,path,<span class="keyword">true</span>,*<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a>);
+<a name="l00309"></a>00309         <span class="keywordflow">return</span>;
+<a name="l00310"></a>00310       }
+<a name="l00311"></a>00311       <span class="keywordflow">else</span>
+<a name="l00312"></a>00312       {
+<a name="l00313"></a>00313         assert(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>());
+<a name="l00314"></a>00314         std::cerr &lt;&lt; <span class="stringliteral">"unknown "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00315"></a>00315         <span class="keywordflow">return</span>;
+<a name="l00316"></a>00316       }
+<a name="l00317"></a>00317     }
+<a name="l00318"></a>00318   }
+<a name="l00319"></a>00319   <span class="keywordflow">else</span>
+<a name="l00320"></a>00320   {
+<a name="l00321"></a>00321     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> checkmateMove;
+<a name="l00322"></a>00322     <a class="code" href="classosl_1_1misc_1_1RealTime.html">RealTime</a> timer(0);
+<a name="l00323"></a>00323     <a class="code" href="classosl_1_1misc_1_1PerfMon.html">PerfMon</a> clock;
+<a name="l00324"></a>00324     <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> age;
+<a name="l00325"></a>00325     <span class="keyword">const</span> <span class="keywordtype">bool</span> win = searcher.
+<a name="l00326"></a>00326       <span class="keyword">template</span> isWinningState&lt;P&gt;(limit, state, state.getHash(), path, checkmateMove, age);
+<a name="l00327"></a>00327     <a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a> += clock.<a class="code" href="classosl_1_1misc_1_1PerfMon.html#9720f54c86c6fbbfa1098bfd70364879">stop</a>();
+<a name="l00328"></a>00328     <a class="code" href="checkstat_8cc.html#96631859b0c914ecb8b7fc27f8358360">real_seconds</a> = timer.<a class="code" href="classosl_1_1misc_1_1RealTime.html#2f0411d1d0508dc5fc66ea81e3abbf9c">getConsumedInDouble</a>();
+<a name="l00329"></a>00329 <span class="preprocessor">#if 0</span>
+<a name="l00330"></a>00330 <span class="preprocessor"></span>    std::cerr &lt;&lt; <span class="stringliteral">" done\n"</span>;
+<a name="l00331"></a>00331 <span class="preprocessor">#endif</span>
+<a name="l00332"></a>00332 <span class="preprocessor"></span>    <span class="keyword">const</span> HashKey&amp; key = state.getHash();
+<a name="l00333"></a>00333     <span class="keyword">const</span> table_t&amp; table = searcher.getTable(P);
+<a name="l00334"></a>00334     <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = table.find(state.getHash());
+<a name="l00335"></a>00335     <span class="keywordflow">if</span> (win) {
+<a name="l00336"></a>00336       ++<a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a>;
+<a name="l00337"></a>00337     }
+<a name="l00338"></a>00338     <span class="keywordflow">else</span> {
+<a name="l00339"></a>00339       assert(record);
+<a name="l00340"></a>00340       <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>()
+<a name="l00341"></a>00341           || record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(path, table.getTwinTable()))
+<a name="l00342"></a>00342         ++<a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>;
+<a name="l00343"></a>00343       <span class="keywordflow">else</span>
+<a name="l00344"></a>00344         ++<a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a>;
+<a name="l00345"></a>00345     }
+<a name="l00346"></a>00346     <span class="keywordflow">if</span> (! <a class="code" href="oslConfig_8cc.html">verbose</a>)
+<a name="l00347"></a>00347       <span class="keywordflow">return</span>;
+<a name="l00348"></a>00348 
+<a name="l00349"></a>00349     <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1CheckTableAnalyzer.html" title="詰将棋探索後のテーブルの分析">CheckTableAnalyzer</a> <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>(table.getTwinTable(), <a class="code" href="checkstat_8cc.html#d5e556f5124eb3c43ab6a105a687d50a">useOutlineFormat</a>);
+<a name="l00350"></a>00350     <span class="keywordflow">if</span> ((record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() != ProofDisproof::Checkmate())
+<a name="l00351"></a>00351         &amp;&amp; (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() != ProofDisproof::NoCheckmate()))
+<a name="l00352"></a>00352       std::cerr &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00353"></a>00353     <span class="comment">// std::cerr &lt;&lt; record-&gt;bestResultInSolved &lt;&lt; "\n";</span>
+<a name="l00354"></a>00354     <a class="code" href="checkstat_8cc.html#b4ddebb3def2840e40e618714f1d084a">dumpTree</a>(<a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>, record);
+<a name="l00355"></a>00355     <span class="keywordflow">if</span> (win)
+<a name="l00356"></a>00356     {
+<a name="l00357"></a>00357       <span class="keywordtype">size_t</span> leaf_size;
+<a name="l00358"></a>00358       <span class="keyword">const</span> <span class="keywordtype">size_t</span> tree_size = <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.proofTreeSize(record,key,path,<span class="keyword">true</span>,
+<a name="l00359"></a>00359                                                       leaf_size);
+<a name="l00360"></a>00360       <a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeDepth.html" title="詰までの手数を数える.">ProofTreeDepth</a> depth_analyzer;
+<a name="l00361"></a>00361       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a> = depth_analyzer.<a class="code" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeDepth.html#64b39f1d061b4872721058f19c140dd5">depth</a>(record, <span class="keyword">true</span>);
+<a name="l00362"></a>00362       std::cerr &lt;&lt; <span class="stringliteral">"win by "</span> &lt;&lt; checkmateMove &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00363"></a>00363       std::cerr &lt;&lt; <span class="stringliteral">"proof tree "</span> &lt;&lt; tree_size 
+<a name="l00364"></a>00364                 &lt;&lt; <span class="stringliteral">" leaf "</span> &lt;&lt; leaf_size 
+<a name="l00365"></a>00365                 &lt;&lt; <span class="stringliteral">" depth "</span> &lt;&lt; depth &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00366"></a>00366       <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a>)
+<a name="l00367"></a>00367         *<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> &lt;&lt; tree_size &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; table.size() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00368"></a>00368       <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">showProofTree</a>)
+<a name="l00369"></a>00369         <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.showProofTree(record,key,path,<span class="keyword">true</span>,*<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a>);
+<a name="l00370"></a>00370       <span class="keywordflow">return</span>;
+<a name="l00371"></a>00371     }
+<a name="l00372"></a>00372     <span class="keywordflow">else</span>
+<a name="l00373"></a>00373     {
+<a name="l00374"></a>00374       assert(record);
+<a name="l00375"></a>00375       <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>()
+<a name="l00376"></a>00376           || record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(path, table.getTwinTable()))
+<a name="l00377"></a>00377       {
+<a name="l00378"></a>00378         <span class="keywordtype">size_t</span> leaf_size;
+<a name="l00379"></a>00379         <span class="keyword">const</span> <span class="keywordtype">size_t</span> tree_size 
+<a name="l00380"></a>00380           = <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.disproofTreeSize(record,key,path,<span class="keyword">false</span>, leaf_size);
+<a name="l00381"></a>00381         std::cerr &lt;&lt; <span class="stringliteral">"no checkmate\n"</span>;
+<a name="l00382"></a>00382         std::cerr &lt;&lt; <span class="stringliteral">"disproof tree "</span> &lt;&lt; tree_size 
+<a name="l00383"></a>00383                   &lt;&lt; <span class="stringliteral">" leaf "</span> &lt;&lt; leaf_size &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00384"></a>00384         <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a>)
+<a name="l00385"></a>00385           *<a class="code" href="checkstat_8cc.html#2ffbb5086c84c04445181ed0a5ea601e">tree_size_out</a> &lt;&lt; tree_size &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; table.size() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00386"></a>00386         <span class="keywordflow">if</span> (<a class="code" href="checkstat_8cc.html#8a62e060d2672175e52596054937adf5">showProofTree</a>)
+<a name="l00387"></a>00387           <a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>.showProofTree(record,key,path,<span class="keyword">false</span>,*<a class="code" href="checkstat_8cc.html#ba55e959905828b4056739fa94be6f06">treeOut</a>);
+<a name="l00388"></a>00388         <span class="keywordflow">return</span>;
+<a name="l00389"></a>00389       }
+<a name="l00390"></a>00390       <span class="keywordflow">else</span>
+<a name="l00391"></a>00391       {
+<a name="l00392"></a>00392         std::cerr &lt;&lt; <span class="stringliteral">"unknown "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00393"></a>00393         <span class="keywordflow">return</span>;
+<a name="l00394"></a>00394       }
+<a name="l00395"></a>00395     }
+<a name="l00396"></a>00396   }
+<a name="l00397"></a>00397 }
+<a name="l00398"></a>00398 
+<a name="l00399"></a>00399 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table, <span class="keyword">class</span> H, <span class="keyword">class</span> Cost&gt;
+<a name="l00400"></a><a class="code" href="checkstat_8cc.html#b32f99010858d765860e35a436b98003">00400</a> <span class="keywordtype">void</span> <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00401"></a>00401 {
+<a name="l00402"></a>00402   std::ifstream is(filename);
+<a name="l00403"></a>00403   <span class="keywordflow">if</span> (! is) {
+<a name="l00404"></a>00404     std::cerr &lt;&lt; <span class="stringliteral">"\nskipping "</span> &lt;&lt; filename &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00405"></a>00405     <span class="keywordflow">return</span>;
+<a name="l00406"></a>00406   }
+<a name="l00407"></a>00407   <span class="keywordflow">if</span> (<a class="code" href="oslConfig_8cc.html">verbose</a>)
+<a name="l00408"></a>00408     std::cerr &lt;&lt; <span class="stringliteral">"\nsolving "</span> &lt;&lt; filename &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00409"></a>00409   
+<a name="l00410"></a>00410   <span class="keyword">typedef</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">DualCheckmateSearcher&lt;Table, H, Cost&gt;</a> searcher_t;
+<a name="l00411"></a>00411   searcher_t searcher(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, (<span class="keywordtype">size_t</span>)20000000));
+<a name="l00412"></a>00412   searcher.setVerbose(<a class="code" href="oslConfig_8cc.html">verbose</a>);
+<a name="l00413"></a>00413 
+<a name="l00414"></a>00414   SimpleState <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00415"></a>00415   <a class="code" href="checkstat_8cc.html#161ef6c505dc6db285d3a7cf81871671" title="CSA 形式のファイルから stream から1局面(だけを)読む">readCsaState</a>(is, state);
+<a name="l00416"></a>00416 
+<a name="l00417"></a>00417   <span class="keywordflow">if</span> (state.getTurn() == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00418"></a>00418     testWinOrLose&lt;BLACK,searcher_t&gt;(filename, searcher, state, <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>);
+<a name="l00419"></a>00419   <span class="keywordflow">else</span>
+<a name="l00420"></a>00420     testWinOrLose&lt;WHITE,searcher_t&gt;(filename, searcher, state, <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>);
+<a name="l00421"></a>00421 
+<a name="l00422"></a>00422   <span class="keyword">const</span> <span class="keywordtype">size_t</span> table_used = searcher.getTable(<a class="code" href="namespaceosl.html">BLACK</a>).size()
+<a name="l00423"></a>00423     + searcher.getTable(<a class="code" href="namespaceosl.html">WHITE</a>).size();
+<a name="l00424"></a>00424 
+<a name="l00425"></a>00425   <a class="code" href="checkstat_8cc.html#134ab5da50ec46b56b4f804ba7510f32">total_nodes</a> += searcher.totalNodeCount();
+<a name="l00426"></a>00426   <a class="code" href="checkstat_8cc.html#2191101e15ed7692f3c7ee4e3bdb70db">total_tables</a> += table_used;
+<a name="l00427"></a>00427 
+<a name="l00428"></a>00428   <span class="keywordflow">if</span> (<a class="code" href="oslConfig_8cc.html">verbose</a>) {
+<a name="l00429"></a>00429     PerfMon::message(<a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a>, <span class="stringliteral">"total "</span>, 
+<a name="l00430"></a>00430                      searcher.totalNodeCount());
+<a name="l00431"></a>00431     PerfMon::message(<a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a>, <span class="stringliteral">"unique"</span>, table_used);
+<a name="l00432"></a>00432     std::cerr &lt;&lt; <span class="stringliteral">"real "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#96631859b0c914ecb8b7fc27f8358360">real_seconds</a> &lt;&lt; <span class="stringliteral">" sec.\n"</span>;
+<a name="l00433"></a>00433   }
+<a name="l00434"></a>00434 }
+<a name="l00435"></a>00435 
+<a name="l00436"></a>00436 
+<a name="l00437"></a>00437 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00438"></a>00438 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00439"></a>00439 <span class="comment">// ;;; mode:c++</span>
+<a name="l00440"></a>00440 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00441"></a>00441 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

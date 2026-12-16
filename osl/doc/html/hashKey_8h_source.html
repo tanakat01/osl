@@ -1,0 +1,265 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>hashKey.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>hashKey.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="hashKey_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* hashKey.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_HASH_KEY_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_HASH_KEY_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="basic__type_8h.html">osl/basic_type.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="bits_2pieceStand_8h.html">osl/bits/pieceStand.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &quot;<a class="code" href="simpleState_8h.html">osl/simpleState.h</a>&quot;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a><a class="code" href="namespaceosl_1_1hash.html">00013</a>   <span class="keyword">namespace </span>hash
+<a name="l00014"></a>00014   {
+<a name="l00015"></a><a class="code" href="structosl_1_1hash_1_1BoardKey96.html">00015</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1hash_1_1BoardKey96.html">BoardKey96</a> : <span class="keyword">public</span> std::pair&lt;uint64_t,uint32_t&gt; 
+<a name="l00016"></a>00016     {
+<a name="l00017"></a><a class="code" href="structosl_1_1hash_1_1BoardKey96.html#a098bde72baf5837bdd4236ff974576b5">00017</a>       <a class="code" href="structosl_1_1hash_1_1BoardKey96.html#a098bde72baf5837bdd4236ff974576b5">BoardKey96</a>() {}
+<a name="l00018"></a><a class="code" href="structosl_1_1hash_1_1BoardKey96.html#ad27fcec2c4ac2dcd1b1e86d0e3fe1dab">00018</a>       <a class="code" href="structosl_1_1hash_1_1BoardKey96.html#a098bde72baf5837bdd4236ff974576b5">BoardKey96</a>(<span class="keyword">const</span> std::pair&lt;uint64_t,uint32_t&gt;&amp; src)
+<a name="l00019"></a>00019         : std::pair&lt;uint64_t,uint32_t&gt;(src)
+<a name="l00020"></a>00020       {
+<a name="l00021"></a>00021       }
+<a name="l00022"></a><a class="code" href="structosl_1_1hash_1_1BoardKey96.html#a76a97b0d925c74804c06b10a59a71d7b">00022</a>       uint32_t <a class="code" href="structosl_1_1hash_1_1BoardKey96.html#a76a97b0d925c74804c06b10a59a71d7b">signature</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> second; }
+<a name="l00023"></a><a class="code" href="structosl_1_1hash_1_1BoardKey96.html#ac7be87f441e71eb97d1fb0fd9fde843a">00023</a>       <span class="keywordtype">size_t</span> <a class="code" href="structosl_1_1hash_1_1BoardKey96.html#ac7be87f441e71eb97d1fb0fd9fde843a">size</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> 2; }
+<a name="l00024"></a><a class="code" href="structosl_1_1hash_1_1BoardKey96.html#aa61a6d97ef3abbcc8b695e6f3daab42f">00024</a>       uint64_t <a class="code" href="structosl_1_1hash_1_1BoardKey96.html#aa61a6d97ef3abbcc8b695e6f3daab42f">operator[]</a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> i ? first : second; }
+<a name="l00025"></a>00025     };
+<a name="l00026"></a>00026     <span class="keyword">class </span>HashGenTable;
+<a name="l00027"></a><a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html">00027</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html">HashKey128Layout</a>
+<a name="l00028"></a>00028     {
+<a name="l00029"></a><a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">00029</a>       uint64_t <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a>;
+<a name="l00030"></a><a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">00030</a>       uint32_t <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a>, <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a>;
+<a name="l00031"></a>00031     };
+<a name="l00036"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html">00036</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a> : <span class="keyword">private</span> <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html">HashKey128Layout</a>
+<a name="l00037"></a>00037     {
+<a name="l00038"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a8092ebee776b7ec11fea43bc4f9efaa0">00038</a>       <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1HashGenTable.html">HashGenTable</a>;
+<a name="l00039"></a>00039     <span class="keyword">public</span>:
+<a name="l00040"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#ac59f6178163d69c5db0eb1580b8984e4">00040</a>       <a class="code" href="classosl_1_1hash_1_1HashKey128.html#ac59f6178163d69c5db0eb1580b8984e4">HashKey128</a>() 
+<a name="l00041"></a>00041       {
+<a name="l00042"></a>00042         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> = <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a> = <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a> = 0;
+<a name="l00043"></a>00043       }
+<a name="l00044"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a7899491576218aebbcdc92fa1ee34071">00044</a>       <a class="code" href="classosl_1_1hash_1_1HashKey128.html#ac59f6178163d69c5db0eb1580b8984e4">HashKey128</a>(uint64_t h0, uint32_t h1, uint32_t s)
+<a name="l00045"></a>00045       {
+<a name="l00046"></a>00046         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> = h0;
+<a name="l00047"></a>00047         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a> = h1;
+<a name="l00048"></a>00048         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a> = s;
+<a name="l00049"></a>00049       }
+<a name="l00050"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a6f9b23db895db3d654a90a87f22d160b">00050</a>       <a class="code" href="classosl_1_1hash_1_1HashKey128.html#ac59f6178163d69c5db0eb1580b8984e4">HashKey128</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html">HashKey128Layout</a>&amp; src) : <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html">HashKey128Layout</a>(src)
+<a name="l00051"></a>00051       {
+<a name="l00052"></a>00052       }
+<a name="l00053"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">00053</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1BoardKey96.html">BoardKey96</a> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>()<span class="keyword"> const </span>{
+<a name="l00054"></a>00054         <span class="keywordflow">return</span> std::make_pair(<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a>, <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a>); 
+<a name="l00055"></a>00055       }
+<a name="l00056"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a480db5da5e5630d384e8765b7835280d">00056</a>       uint64_t <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a480db5da5e5630d384e8765b7835280d">boardKey64</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a>; }
+<a name="l00057"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a1b1b3712ba8b57b0673d134800a78bd1">00057</a>       uint64_t <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a1b1b3712ba8b57b0673d134800a78bd1">signature</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a>; }
+<a name="l00059"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a99fca9457b21a6c33927314d05c372ec">00059</a>       uint64_t <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a99fca9457b21a6c33927314d05c372ec" title="持駒も含んだ64bitのハッシュ">hash64</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> + <a class="code" href="classosl_1_1hash_1_1HashKey128.html#af5133ac889357e18a13371e49c773e49">pieceStand64</a>(); }
+<a name="l00060"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#af5133ac889357e18a13371e49c773e49">00060</a>       uint64_t <a class="code" href="classosl_1_1hash_1_1HashKey128.html#af5133ac889357e18a13371e49c773e49">pieceStand64</a>()<span class="keyword"> const </span>{
+<a name="l00061"></a>00061         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a510a996fd175966894e7c2727d756e95">Stand_Hash</a>.<a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#addfa65e7e69d2ff4ffb183f4afd39588">toUint64</a>(<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>());
+<a name="l00062"></a>00062       }
+<a name="l00063"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">00063</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>(<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a>); }
+<a name="l00064"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#adf77969bf90af16648a8ae463f824ef2">00064</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#adf77969bf90af16648a8ae463f824ef2">blackStand</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>(<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a>); }
+<a name="l00065"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a65bd69d0e4db27a40ead2a1791d50059">00065</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a65bd69d0e4db27a40ead2a1791d50059">setPieceStand</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; p) { <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a>=p.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>(); }
+<a name="l00066"></a>00066 
+<a name="l00071"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a4a18e3b8a9fbb8e6bfe342007c959b8a">00071</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a4a18e3b8a9fbb8e6bfe342007c959b8a" title="駒台の情報を除いて同じかどうか.">isSameBoard</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; key)<span class="keyword"> const</span>
+<a name="l00072"></a>00072 <span class="keyword">      </span>{
+<a name="l00073"></a>00073         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>() == key.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>();
+<a name="l00074"></a>00074       }
+<a name="l00075"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a9c7de42d10989791be06a8b558987909">00075</a>       <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a9c7de42d10989791be06a8b558987909">operator+=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; r)
+<a name="l00076"></a>00076       {
+<a name="l00077"></a>00077         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> += r.<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a>;
+<a name="l00078"></a>00078         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a> += r.<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a>;
+<a name="l00079"></a>00079         <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> new_stand(<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a>);
+<a name="l00080"></a>00080         new_stand.<a class="code" href="classosl_1_1PieceStand.html#abf64b253f0ab56f1bf3b37bf23802ffe" title="pieceStand同士の加算，減算.">addAtmostOnePiece</a>(r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>());
+<a name="l00081"></a>00081         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a> = new_stand.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>();
+<a name="l00082"></a>00082         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00083"></a>00083       }
+<a name="l00084"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a30d789831372d21d5e0dfaa6e5e79dc1">00084</a>       <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a30d789831372d21d5e0dfaa6e5e79dc1">operator-=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; r)
+<a name="l00085"></a>00085       {
+<a name="l00086"></a>00086         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> -= r.<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a>;
+<a name="l00087"></a>00087         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a> -= r.<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a>;
+<a name="l00088"></a>00088         <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> new_stand(<a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a>);
+<a name="l00089"></a>00089         new_stand.<a class="code" href="classosl_1_1PieceStand.html#a5171819cd7c23e2881995ef3087e4d8d">subAtmostOnePiece</a>(r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>());
+<a name="l00090"></a>00090         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#abc20e44d558dd5b78217f66331d59a04">piece_stand</a> = new_stand.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>();
+<a name="l00091"></a>00091         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00092"></a>00092       }
+<a name="l00093"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a30da9915700475bb6fce3a86c6d461fd">00093</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a30da9915700475bb6fce3a86c6d461fd">add</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) { <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> += move.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>(); }
+<a name="l00094"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a13433265d16e711a06d858c3705494d1">00094</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a13433265d16e711a06d858c3705494d1">changeTurn</a>() { <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> ^= <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(1); }
+<a name="l00095"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a07b3e58a52a2129a9a3044cdd3a71a89">00095</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a07b3e58a52a2129a9a3044cdd3a71a89">setPlayer</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) 
+<a name="l00096"></a>00096       { 
+<a name="l00097"></a>00097         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> &amp;= ~static_cast&lt;uint64_t&gt;(1);
+<a name="l00098"></a>00098         <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> |= <a class="code" href="namespaceosl.html#a571bdcc4ea99773cacb3777edd7405a0">playerToIndex</a>(p);
+<a name="l00099"></a>00099       }
+<a name="l00100"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a02e637d47432cabe58d25a586d17ae54">00100</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a02e637d47432cabe58d25a586d17ae54">playerBit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> &amp; 1; }
+<a name="l00101"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#abcf9823c4720a462438102a666794b0e">00101</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#abcf9823c4720a462438102a666794b0e">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00102"></a>00102 <span class="keyword">      </span>{
+<a name="l00103"></a>00103         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a02e637d47432cabe58d25a586d17ae54">playerBit</a>() == <a class="code" href="namespaceosl.html#a571bdcc4ea99773cacb3777edd7405a0">playerToIndex</a>(p);
+<a name="l00104"></a>00104       }
+<a name="l00105"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#acc10bf8211391c8bcbda5978f35154b7">00105</a>       <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#acc10bf8211391c8bcbda5978f35154b7">turn</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#abcf9823c4720a462438102a666794b0e">isPlayerOfTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>) ? <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> : WHITE; }
+<a name="l00110"></a>00110       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a217b90f31086fc74cc08bf981426f636" title="乱数で初期化.">setRandom</a>();    
+<a name="l00111"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a03a000fe27a622b5f6b9ad293b79340e">00111</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a03a000fe27a622b5f6b9ad293b79340e">size</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> 2; }
+<a name="l00112"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#add4a16553f2753a1941b561008b3e31e">00112</a>       uint64_t <a class="code" href="classosl_1_1hash_1_1HashKey128.html#add4a16553f2753a1941b561008b3e31e">operator[]</a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> i ? <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ad2a69f8e2c7eebaf615a2e47cd95d314">board64</a> : <a class="code" href="structosl_1_1hash_1_1HashKey128Layout.html#ae0fcf66e79a672fb03ae3347162e501f">board32</a>; }
+<a name="l00113"></a><a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html">00113</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html">StandHash</a>
+<a name="l00114"></a>00114       {
+<a name="l00115"></a><a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a089942651fb3aee58094853d53e46f2c">00115</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;uint64_t, 19*3*3&gt;</a> <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a089942651fb3aee58094853d53e46f2c">HashMajorPawn</a>;
+<a name="l00116"></a><a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a147fdda4dfbf182cf9e1d7a157358b33">00116</a>         <a class="code" href="classosl_1_1CArray.html">CArray&lt;uint64_t, 5*5*5*5&gt;</a> <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a147fdda4dfbf182cf9e1d7a157358b33">HashPiece</a>;
+<a name="l00117"></a>00117         <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a614339ed39c03ccddc7af19d8fb7991b">StandHash</a>();
+<a name="l00118"></a><a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#addfa65e7e69d2ff4ffb183f4afd39588">00118</a>         uint64_t <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#addfa65e7e69d2ff4ffb183f4afd39588">toUint64</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> stand)<span class="keyword"> const </span>
+<a name="l00119"></a>00119 <span class="keyword">        </span>{
+<a name="l00120"></a>00120           <span class="keywordtype">int</span> major_pawn = stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>)*9
+<a name="l00121"></a>00121             + stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>)*3 + stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>);
+<a name="l00122"></a>00122           <span class="keywordtype">int</span> pieces = stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ac2d875c23ac57cb33f08f0ca4c4f5f04">GOLD</a>)*125 + stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a>)*25
+<a name="l00123"></a>00123             + stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>)*5 + stand.<a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">get</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>);
+<a name="l00124"></a>00124           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a089942651fb3aee58094853d53e46f2c">HashMajorPawn</a>[major_pawn] + <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html#a147fdda4dfbf182cf9e1d7a157358b33">HashPiece</a>[pieces];
+<a name="l00125"></a>00125         }
+<a name="l00126"></a>00126       };
+<a name="l00127"></a><a class="code" href="classosl_1_1hash_1_1HashKey128.html#a510a996fd175966894e7c2727d756e95">00127</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="structosl_1_1hash_1_1HashKey128_1_1StandHash.html">StandHash</a> <a class="code" href="classosl_1_1hash_1_1HashKey128.html#a510a996fd175966894e7c2727d756e95">Stand_Hash</a>;
+<a name="l00128"></a>00128     };
+<a name="l00129"></a><a class="code" href="namespaceosl_1_1hash.html#a225cb2541e6bd0372504f3cab029175e">00129</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html#a225cb2541e6bd0372504f3cab029175e">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; r)
+<a name="l00130"></a>00130     {
+<a name="l00131"></a>00131       <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>() == r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>() &amp;&amp; l.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>() == r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>();
+<a name="l00132"></a>00132     }
+<a name="l00133"></a><a class="code" href="namespaceosl_1_1hash.html#a852c2c689349f73f9e3efcb52b887806">00133</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html#a852c2c689349f73f9e3efcb52b887806">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; r)
+<a name="l00134"></a>00134     {
+<a name="l00135"></a>00135       <span class="keywordflow">return</span> !(l==r);
+<a name="l00136"></a>00136     }
+<a name="l00141"></a><a class="code" href="namespaceosl_1_1hash.html#a80457ccbeb4b52390367deef7304c5c2">00141</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html#a80457ccbeb4b52390367deef7304c5c2" title="set等で使うためのみの不等号.">operator&lt;</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>&amp; r)
+<a name="l00142"></a>00142     {
+<a name="l00143"></a>00143       <span class="keywordflow">if</span> (l.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>() &lt; r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>())
+<a name="l00144"></a>00144         <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00145"></a>00145       <span class="keywordflow">else</span> <span class="keywordflow">if</span> (r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>() &lt; l.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abe22a53da3795b416ba470b80ff2e9c4">pieceStand</a>())
+<a name="l00146"></a>00146         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00147"></a>00147       <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>() &lt; r.<a class="code" href="classosl_1_1hash_1_1HashKey128.html#abfcc5034565b8faa6baedc075015b362">boardKey</a>();
+<a name="l00148"></a>00148     }
+<a name="l00149"></a>00149 
+<a name="l00150"></a><a class="code" href="namespaceosl_1_1hash.html#aa39a20ec30d5230d584bb3677e60dfd4">00150</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKeyBase</a>;
+<a name="l00151"></a><a class="code" href="namespaceosl_1_1hash.html#a42260781a076a57ace45814a9e5e5f95">00151</a>     <span class="keyword">typedef</span> <a class="code" href="structosl_1_1hash_1_1BoardKey96.html">BoardKey96</a> <a class="code" href="structosl_1_1hash_1_1BoardKey96.html">BoardKey</a>;
+<a name="l00152"></a><a class="code" href="classosl_1_1hash_1_1HashKey.html">00152</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKeyBase</a>
+<a name="l00153"></a>00153     {
+<a name="l00154"></a>00154     <span class="keyword">public</span>:
+<a name="l00155"></a><a class="code" href="classosl_1_1hash_1_1HashKey.html#acf404548e8849798dbb7be1c10b29649">00155</a>       <a class="code" href="classosl_1_1hash_1_1HashKey.html#acf404548e8849798dbb7be1c10b29649">HashKey</a>() :<a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKeyBase</a>(){}
+<a name="l00156"></a>00156       <a class="code" href="classosl_1_1hash_1_1HashKey.html#acf404548e8849798dbb7be1c10b29649">HashKey</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp;);
+<a name="l00157"></a>00157       <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="classosl_1_1hash_1_1HashKey.html#a4371207b841f47a42ee5f285ea28369e">newHashWithMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00158"></a>00158       <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="classosl_1_1hash_1_1HashKey.html#a1f05f06fec3d113f6cfea81214ce3300">newMakeMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00159"></a>00159       <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="classosl_1_1hash_1_1HashKey.html#acb7b74990b84d64a879af6c0c5de1b77">newUnmakeMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html#a0f26b34c2a2effd6753c5db8877b7f98">dumpContents</a>(std::ostream&amp; os) <span class="keyword">const</span>;
+<a name="l00162"></a>00162       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html#a6cdd932872332404423b298f62879b4e">dumpContentsCerr</a>() <span class="keyword">const</span>;
+<a name="l00163"></a>00163       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="classosl_1_1hash_1_1HashKey.html#a27f32f4435110d4fd9858240524f3d21">readFromDump</a>(<span class="keyword">const</span> std::string&amp;);
+<a name="l00164"></a>00164       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="classosl_1_1hash_1_1HashKey.html#a27f32f4435110d4fd9858240524f3d21">readFromDump</a>(std::istream&amp;);
+<a name="l00165"></a>00165     };
+<a name="l00166"></a>00166     std::ostream&amp; <a class="code" href="namespaceosl_1_1hash.html#a88b01e522f8912af4c985423c97b495f">operator&lt;&lt;</a>(std::ostream&amp; os,<span class="keyword">const</span> HashKey&amp; h);
+<a name="l00167"></a>00167 
+<a name="l00168"></a><a class="code" href="classosl_1_1hash_1_1HashGenTable.html">00168</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1HashGenTable.html">HashGenTable</a>
+<a name="l00169"></a>00169     {
+<a name="l00170"></a><a class="code" href="classosl_1_1hash_1_1HashGenTable.html#a5bb93f9b22e42480e436988e3c4a177e">00170</a>       <span class="keyword">static</span> <span class="keyword">const</span> CArray2d&lt;HashKey128Layout,Square::SIZE,PTYPEO_SIZE&gt; <a class="code" href="classosl_1_1hash_1_1HashGenTable.html#a5bb93f9b22e42480e436988e3c4a177e">key</a>;
+<a name="l00171"></a>00171     <span class="keyword">public</span>:
+<a name="l00172"></a><a class="code" href="classosl_1_1hash_1_1HashGenTable.html#aa9bc376d2845b812ea5e9c22f15c7173">00172</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashGenTable.html#aa9bc376d2845b812ea5e9c22f15c7173">addHashKey</a>(<a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; hk,<a class="code" href="classosl_1_1Square.html">Square</a> sq,<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeo) {
+<a name="l00173"></a>00173         assert(sq.<a class="code" href="classosl_1_1Square.html#a947677176a547c2a902439a6e0acf66c">isValid</a>() &amp;&amp; <a class="code" href="namespaceosl.html#a1f691dbe4da734c78117ddda11220f6d">isValidPtypeO</a>(ptypeo));
+<a name="l00174"></a>00174         hk += <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>(<a class="code" href="classosl_1_1hash_1_1HashGenTable.html#a5bb93f9b22e42480e436988e3c4a177e">key</a>[sq.<a class="code" href="classosl_1_1Square.html#ad37c7d7fa68739a209fc3dca703ee3e4">index</a>()][ptypeo-PTYPEO_MIN]);
+<a name="l00175"></a>00175       }
+<a name="l00176"></a><a class="code" href="classosl_1_1hash_1_1HashGenTable.html#a647e4dd758f6ba0e0f94e8f3815e067d">00176</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashGenTable.html#a647e4dd758f6ba0e0f94e8f3815e067d">subHashKey</a>(<a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; hk,<a class="code" href="classosl_1_1Square.html">Square</a> sq,<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeo) {
+<a name="l00177"></a>00177         assert(sq.<a class="code" href="classosl_1_1Square.html#a947677176a547c2a902439a6e0acf66c">isValid</a>() &amp;&amp; <a class="code" href="namespaceosl.html#a1f691dbe4da734c78117ddda11220f6d">isValidPtypeO</a>(ptypeo));
+<a name="l00178"></a>00178         hk -= <a class="code" href="classosl_1_1hash_1_1HashKey128.html" title="手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.">HashKey128</a>(<a class="code" href="classosl_1_1hash_1_1HashGenTable.html#a5bb93f9b22e42480e436988e3c4a177e">key</a>[sq.<a class="code" href="classosl_1_1Square.html#ad37c7d7fa68739a209fc3dca703ee3e4">index</a>()][ptypeo-PTYPEO_MIN]);
+<a name="l00179"></a>00179       }
+<a name="l00180"></a>00180     };
+<a name="l00181"></a>00181 
+<a name="l00182"></a>00182   } <span class="comment">// namespace hash</span>
+<a name="l00183"></a>00183   <span class="keyword">using</span> hash::HashKey;
+<a name="l00184"></a>00184   <span class="keyword">using</span> hash::HashGenTable;
+<a name="l00185"></a>00185   <span class="keyword">using</span> hash::BoardKey;
+<a name="l00186"></a>00186 } <span class="comment">// namespace osl</span>
+<a name="l00187"></a>00187 
+<a name="l00188"></a>00188 <span class="keyword">namespace </span>std
+<a name="l00189"></a>00189 {
+<a name="l00190"></a>00190   <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span>hash;
+<a name="l00191"></a>00191   <span class="keyword">template</span> &lt;&gt;
+<a name="l00192"></a><a class="code" href="structstd_1_1hash_3_01osl_1_1HashKey_01_4.html">00192</a>   <span class="keyword">struct </span>hash&lt;osl::HashKey&gt;{
+<a name="l00193"></a><a class="code" href="structstd_1_1hash_3_01osl_1_1HashKey_01_4.html#ab5597ee3485a6f9397c1d02043dd7c67">00193</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code" href="structstd_1_1hash_3_01osl_1_1HashKey_01_4.html#ab5597ee3485a6f9397c1d02043dd7c67">operator()</a>(<span class="keyword">const</span> osl::HashKey&amp; h)<span class="keyword"> const </span>{
+<a name="l00194"></a>00194       <span class="keywordflow">return</span> h.signature();
+<a name="l00195"></a>00195     }
+<a name="l00196"></a>00196   };
+<a name="l00197"></a>00197   <span class="keyword">template</span>&lt;&gt;
+<a name="l00198"></a><a class="code" href="structstd_1_1hash_3_01osl_1_1BoardKey_01_4.html">00198</a>   <span class="keyword">struct </span>hash&lt;osl::<a class="code" href="namespaceosl_1_1hash.html#a42260781a076a57ace45814a9e5e5f95">BoardKey</a>&gt;
+<a name="l00199"></a>00199   {
+<a name="l00200"></a><a class="code" href="structstd_1_1hash_3_01osl_1_1BoardKey_01_4.html#a19afe50b660e9a863254de273142c701">00200</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code" href="structstd_1_1hash_3_01osl_1_1BoardKey_01_4.html#a19afe50b660e9a863254de273142c701">operator()</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1hash.html#a42260781a076a57ace45814a9e5e5f95">osl::BoardKey</a>&amp; h)<span class="keyword"> const </span>{
+<a name="l00201"></a>00201       <span class="keywordflow">return</span> h.signature();
+<a name="l00202"></a>00202     }
+<a name="l00203"></a>00203   };
+<a name="l00204"></a>00204 } <span class="comment">// namespace stl</span>
+<a name="l00205"></a>00205 
+<a name="l00206"></a>00206 <span class="preprocessor">#endif </span><span class="comment">/* OSL_HASH_KEY_H */</span>
+<a name="l00207"></a>00207 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00208"></a>00208 <span class="comment">// ;;; mode:c++</span>
+<a name="l00209"></a>00209 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00210"></a>00210 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

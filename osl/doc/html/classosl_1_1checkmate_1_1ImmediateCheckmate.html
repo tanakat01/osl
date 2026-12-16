@@ -1,0 +1,624 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::checkmate::ImmediateCheckmate</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>      </li>
+      <li><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html">osl::checkmate::ImmediateCheckmate</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-static-methods">Static Private メソッド</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::checkmate::ImmediateCheckmate</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::checkmate::ImmediateCheckmate" -->
+<p><code>#include &lt;<a class="el" href="immediateCheckmate_8h_source.html">immediateCheckmate.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1checkmate_1_1ImmediateCheckmate-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, bool setBestMove&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#ac7ec6ff9ceaaff703aeeba55af8a6d9e">slowHasCheckmateMoveDirPiece</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a> mask, <a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d, <a class="el" href="classosl_1_1Square.html">Square</a> pos, <a class="el" href="classosl_1_1Piece.html">Piece</a> p, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, bool setBestMove&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a32d17fd2ef58aad23997b5b5d055e0e8">hasCheckmateMoveDirPiece</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a> mask, <a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d, <a class="el" href="classosl_1_1Square.html">Square</a> pos, <a class="el" href="classosl_1_1Piece.html">Piece</a> p, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, bool setBestMove&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a512673afcbf93f322f1117cc0a529619">hasCheckmateMoveDir</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a> mask, <a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, bool setBestMove&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a7ea81638f54e48abb86ab8778f11daff">hasCheckmateMove</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a> mask, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a9c9c30a13d364be2360676faa64312d2">hasCheckmateMove</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">一手詰めがある局面かどうか判定(move).  <a href="#a9c9c30a13d364be2360676faa64312d2"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a8cf61d12d6a3c32b044e96f825415458">hasCheckmateMove</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a53eeadbc8449382bed9c7287c2606af5">hasCheckmateMove</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">一手詰めがある局面かどうか判定(move).  <a href="#a53eeadbc8449382bed9c7287c2606af5"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a105e33e99a14ce63536cddf89b6cb65f">hasCheckmateMove</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a> canMoveMask, <a class="el" href="classosl_1_1Square.html">Square</a> king, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a63259ffd89f5973c5cc4d92d38ba58fc">hasCheckmateMove</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#a7150fa35c351a84ea618ba02e705e296">hasCheckmateMove</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-methods"></a>
+Static Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, bool setBestMove&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html#af252bcd5fc3d4df40459e975dc9f3cf9">hasCheckmateDrop</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target, <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a> mask, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;bestMove)</td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="immediateCheckmate_8h_source.html">immediateCheckmate.h</a> の <a class="el" href="immediateCheckmate_8h_source.html#l00011">11</a> 行で定義されています。</p>
+<hr/><h2>関数</h2>
+<a class="anchor" id="af252bcd5fc3d4df40459e975dc9f3cf9"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateDrop" ref="af252bcd5fc3d4df40459e975dc9f3cf9" args="(NumEffectState const &amp;state, Square target, King8Info mask, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool setBestMove&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateDrop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>mask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00196">196</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="immediateCheckmateTable_8h_source.html#l00025">osl::checkmate::ImmediateCheckmateTable::dropPtypeMask()</a>, <a class="el" href="simpleState_8h_source.html#l00191">osl::SimpleState::hasPieceOnStand()</a>, と <a class="el" href="tables_8cc_source.html#l00122">osl::checkmate::Immediate_Checkmate_Table</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7150fa35c351a84ea618ba02e705e296"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a7150fa35c351a84ea618ba02e705e296" args="(Player pl, NumEffectState const &amp;state, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>pl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8cc_source.html">immediateCheckmate.cc</a> の <a class="el" href="immediateCheckmate_8cc_source.html#l00043">43</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7ea81638f54e48abb86ab8778f11daff"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a7ea81638f54e48abb86ab8778f11daff" args="(NumEffectState const &amp;state, Square target, King8Info mask, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool setBestMove&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>mask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00382">382</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="numEffectState_8h_source.html#l00088">osl::NumEffectState::inCheck()</a>, と <a class="el" href="king8Info_8h_source.html#l00046">osl::checkmate::King8Info::uint64Value()</a>.</p>
+
+<p>参照元 <a class="el" href="bradleyTerry_8cc_source.html#l00099">osl::rating::BradleyTerry::accumulate()</a>, と <a class="el" href="checkmate_8cc_source.html#l00011">osl::rating::Threatmate::Helper::operator()()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a53eeadbc8449382bed9c7287c2606af5"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a53eeadbc8449382bed9c7287c2606af5" args="(NumEffectState const &amp;state, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>一手詰めがある局面かどうか判定(move). </p>
+<p>手番の側に王手がかかっている場合は除く 長い利きによる王手は生成しない． pinされている駒の利きがないために詰みになる例も扱わない． </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 攻撃側(手番側)のプレイヤー </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>state</em>&nbsp;</td><td>- 局面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>best_move</em>&nbsp;</td><td>- ある場合に詰めの手を返す </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00437">437</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="numEffectState_8h_source.html#l00078">osl::NumEffectState::Iking8Info()</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a105e33e99a14ce63536cddf89b6cb65f"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a105e33e99a14ce63536cddf89b6cb65f" args="(NumEffectState const &amp;state, King8Info canMoveMask, Square king, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>canMoveMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>king</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00424">424</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="numEffectState_8h_source.html#l00088">osl::NumEffectState::inCheck()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::isOnBoard()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8cf61d12d6a3c32b044e96f825415458"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a8cf61d12d6a3c32b044e96f825415458" args="(NumEffectState const &amp;state, King8Info)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>canMoveMask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00397">397</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::isOnBoard()</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a63259ffd89f5973c5cc4d92d38ba58fc"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a63259ffd89f5973c5cc4d92d38ba58fc" args="(Player pl, NumEffectState const &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>pl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8cc_source.html">immediateCheckmate.cc</a> の <a class="el" href="immediateCheckmate_8cc_source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9c9c30a13d364be2360676faa64312d2"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMove" ref="a9c9c30a13d364be2360676faa64312d2" args="(NumEffectState const &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>一手詰めがある局面かどうか判定(move). </p>
+<p>手番の側に王手がかかっている場合は除く 長い利きによる王手は生成しない． pinされている駒の利きがないために詰みになる例も扱わない． </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 攻撃側(手番側)のプレイヤー </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>state</em>&nbsp;</td><td>- 局面 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00411">411</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="numEffectState_8h_source.html#l00078">osl::NumEffectState::Iking8Info()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::isOnBoard()</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a512673afcbf93f322f1117cc0a529619"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDir" ref="a512673afcbf93f322f1117cc0a529619" args="(NumEffectState const &amp;state, Square target, King8Info mask, Direction d, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool setBestMove&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDir </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>mask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00360">360</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, <a class="el" href="numEffectState_8h_source.html#l00266">osl::NumEffectState::countEffect()</a>, <a class="el" href="numEffectState_8h_source.html#l00258">osl::NumEffectState::effectSetAt()</a>, <a class="el" href="pieceMask_8h_source.html#l00059">osl::PieceMask::getMask()</a>, <a class="el" href="boardTable_8h_source.html#l00047">osl::BoardTable::getOffset()</a>, <a class="el" href="additionalEffect_8cc_source.html#l00005">osl::effect_util::AdditionalEffect::hasEffect()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::isOnBoard()</a>, <a class="el" href="simpleState_8h_source.html#l00076">osl::SimpleState::pieceOf()</a>, <a class="el" href="numEffectState_8h_source.html#l00063">osl::NumEffectState::piecesOnBoard()</a>, と <a class="el" href="pieceMask_8h_source.html#l00054">osl::PieceMask::reset()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a32d17fd2ef58aad23997b5b5d055e0e8"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDirPiece" ref="a32d17fd2ef58aad23997b5b5d055e0e8" args="(NumEffectState const &amp;state, Square target, King8Info mask, Direction d, Square pos, Piece p, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool setBestMove&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDirPiece </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>mask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00327">327</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, <a class="el" href="basic__type_8h_source.html#l00656">osl::Square::canPromote()</a>, <a class="el" href="basic__type_8h_source.html#l00147">osl::canPromote()</a>, <a class="el" href="basic__type_8h_source.html#l00338">osl::DIRECTION_INVALID_VALUE</a>, <a class="el" href="basic__type_8h_source.html#l00777">osl::EMPTY_NUM</a>, <a class="el" href="boardTable_8h_source.html#l00134">osl::BoardTable::getShort8Unsafe()</a>, <a class="el" href="tables_8cc_source.html#l00122">osl::checkmate::Immediate_Checkmate_Table</a>, <a class="el" href="basic__type_8h_source.html#l00358">osl::inverse()</a>, <a class="el" href="basic__type_8h_source.html#l00181">osl::isMajorBasic()</a>, <a class="el" href="basic__type_8h_source.html#l00851">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="numEffectState_8h_source.html#l00124">osl::NumEffectState::longEffectNumTable()</a>, <a class="el" href="immediateCheckmateTable_8h_source.html#l00038">osl::checkmate::ImmediateCheckmateTable::noEffectMask()</a>, <a class="el" href="basic__type_8h_source.html#l00827">osl::Piece::number()</a>, <a class="el" href="basic__type_8h_source.html#l00095">osl::PAWN</a>, <a class="el" href="simpleState_8h_source.html#l00076">osl::SimpleState::pieceOf()</a>, <a class="el" href="basic__type_8h_source.html#l00173">osl::promote()</a>, <a class="el" href="basic__type_8h_source.html#l00820">osl::Piece::ptype()</a>, <a class="el" href="basic__type_8h_source.html#l00831">osl::Piece::square()</a>, と <a class="el" href="king8Info_8h_source.html#l00046">osl::checkmate::King8Info::uint64Value()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac7ec6ff9ceaaff703aeeba55af8a6d9e"></a><!-- doxytag: member="osl::checkmate::ImmediateCheckmate::slowHasCheckmateMoveDirPiece" ref="ac7ec6ff9ceaaff703aeeba55af8a6d9e" args="(NumEffectState const &amp;state, Square target, King8Info mask, Direction d, Square pos, Piece p, Ptype ptype, Move &amp;bestMove)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool setBestMove&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ImmediateCheckmate::slowHasCheckmateMoveDirPiece </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td>
+          <td class="paramname"> <em>mask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>bestMove</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a> の <a class="el" href="immediateCheckmate_8tcc_source.html#l00213">213</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, <a class="el" href="numEffectState_8h_source.html#l00258">osl::NumEffectState::effectSetAt()</a>, <a class="el" href="pieceMask_8h_source.html#l00059">osl::PieceMask::getMask()</a>, <a class="el" href="boardTable_8h_source.html#l00047">osl::BoardTable::getOffset()</a>, <a class="el" href="numEffectState_8h_source.html#l00450">osl::NumEffectState::hasEffectByPiece()</a>, <a class="el" href="tables_8cc_source.html#l00122">osl::checkmate::Immediate_Checkmate_Table</a>, <a class="el" href="boardTable_8h_source.html#l00172">osl::BoardTable::isBetween()</a>, <a class="el" href="basic__type_8h_source.html#l00912">osl::Piece::isEmpty()</a>, <a class="el" href="immediateCheckmateTable_8h_source.html#l00038">osl::checkmate::ImmediateCheckmateTable::noEffectMask()</a>, <a class="el" href="basic__type_8h_source.html#l00827">osl::Piece::number()</a>, <a class="el" href="simpleState_8h_source.html#l00167">osl::SimpleState::pieceAt()</a>, <a class="el" href="simpleState_8h_source.html#l00076">osl::SimpleState::pieceOf()</a>, <a class="el" href="numEffectState_8h_source.html#l00063">osl::NumEffectState::piecesOnBoard()</a>, <a class="el" href="basic__type_8h_source.html#l00092">osl::PROOK</a>, <a class="el" href="basic__type_8h_source.html#l00820">osl::Piece::ptype()</a>, <a class="el" href="basic__type_8h_source.html#l00831">osl::Piece::square()</a>, <a class="el" href="king8Info_8h_source.html#l00046">osl::checkmate::King8Info::uint64Value()</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="immediateCheckmate_8h_source.html">immediateCheckmate.h</a></li>
+<li><a class="el" href="immediateCheckmate_8cc_source.html">immediateCheckmate.cc</a></li>
+<li><a class="el" href="immediateCheckmate_8tcc_source.html">immediateCheckmate.tcc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

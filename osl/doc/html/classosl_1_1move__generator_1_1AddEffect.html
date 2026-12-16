@@ -1,0 +1,239 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1move__generator.html">move_generator</a>::<a class="el" href="classosl_1_1move__generator_1_1AddEffect.html">AddEffect</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;</h1><!-- doxytag: class="osl::move_generator::AddEffect" -->利きがないstateで使えるAddEffect.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="addEffect___8h-source.html">addEffect_.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1move__generator_1_1AddEffect-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1AddEffect.html#0228b2b1e0ee8611ae88d9e8e93ae23d">generateKing</a> (const <a class="el" href="structState.html">State</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, NearMask nearMask)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promoteとは関係ないやつ  <a href="#0228b2b1e0ee8611ae88d9e8e93ae23d"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1AddEffect.html#3bc533ee54fcf51791e474e66643fda8">generateGold</a> (const <a class="el" href="structState.html">State</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, NearMask nearMask)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1AddEffect.html#30f73efba1734e75ca3faa5dfbedb86a">generate</a> (const <a class="el" href="structState.html">State</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">対象とするマスに利きを付ける手を生成する  <a href="#30f73efba1734e75ca3faa5dfbedb86a"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P, bool isAttackToKing = false&gt;<br>
+ class osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;</h3>
+
+利きがないstateで使えるAddEffect. 
+<p>
+isAttackToKingがtrueの場合はKINGによる王手は自殺手なので生成しない 自分の手が自殺手かどうかのチェックをするか？ isAttackToKing がfalseの時は，影利き，追加利きも生成する 扱う影利き，追加利きは間に駒が1個まで isAttackToKingがfalseの時は，影利き，追加利きかつopen attackを重複生成してしまうことがある． アルゴリズム: <ul>
+<li>最初に利きをつけたいマスの10近傍(8近傍+桂馬)の状態(空白，敵駒)を調べる </li>
+<li>40個すべての駒に関して，盤上の自分の駒の場合は 利きをつけたいマスとの位置の差分(<a class="el" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>)を計算し，テーブルを参照する </li>
+<li>マスの10近傍の状態と比較することにより，その駒を使った利きを付ける手 が絞られる 特徴: </li>
+<li>平均的には利きのあるstateで使ってもAddEffectWithEffectより速い </li>
+<li>相手玉の自由度がほとんどない場合などはAddEffectWithEffectの方が速いこともある． </li>
+</ul>
+
+<p> <a class="el" href="addEffect___8h-source.html">addEffect_.h</a> の <a class="el" href="addEffect___8h-source.html#l00069">69</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="0228b2b1e0ee8611ae88d9e8e93ae23d"></a><!-- doxytag: member="osl::move_generator::AddEffect::generateKing" ref="0228b2b1e0ee8611ae88d9e8e93ae23d" args="(const State &amp;state, Position target, Action &amp;action, NearMask nearMask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool isAttackToKing&gt; </div>
+<div class="memtemplate">
+template&lt;class State, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1move__generator_1_1AddEffect.html">osl::move_generator::AddEffect</a>&lt; P, isAttackToKing &gt;::generateKing           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+promoteとは関係ないやつ 
+<p>
+
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00447">447</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffect___8tcc-source.html#l00472">osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;::generate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3bc533ee54fcf51791e474e66643fda8"></a><!-- doxytag: member="osl::move_generator::AddEffect::generateGold" ref="3bc533ee54fcf51791e474e66643fda8" args="(const State &amp;state, Position target, Action &amp;action, NearMask nearMask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool isAttackToKing&gt; </div>
+<div class="memtemplate">
+template&lt;class State, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1move__generator_1_1AddEffect.html">osl::move_generator::AddEffect</a>&lt; P, isAttackToKing &gt;::generateGold           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+drop move 
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00457">457</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffect___8tcc-source.html#l00472">osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;::generate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="30f73efba1734e75ca3faa5dfbedb86a"></a><!-- doxytag: member="osl::move_generator::AddEffect::generate" ref="30f73efba1734e75ca3faa5dfbedb86a" args="(const State &amp;state, Position target, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, bool isAttackToKing&gt; </div>
+<div class="memtemplate">
+template&lt;class State, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1move__generator_1_1AddEffect.html">osl::move_generator::AddEffect</a>&lt; P, isAttackToKing &gt;::generate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+対象とするマスに利きを付ける手を生成する 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 手番のプレイヤー </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>- 対象とする局面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>- 利きをつけたいマス </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>action</em>&nbsp;</td><td>- 手が存在した時に呼び出すコールバック関数 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00472">472</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="addEffect___8tcc-source.html#l00457">osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;::generateGold()</a>, と <a class="el" href="addEffect___8tcc-source.html#l00447">osl::move_generator::AddEffect&lt; P, isAttackToKing &gt;::generateKing()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="addEffect___8h-source.html">addEffect_.h</a><li><a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

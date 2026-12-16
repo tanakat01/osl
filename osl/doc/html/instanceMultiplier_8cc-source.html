@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>instanceMultiplier.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>instanceMultiplier.cc</h1><a href="instanceMultiplier_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="instanceMultiplier_8h.html">osl/stat/instanceMultiplier.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="activityCount_8h.html">osl/stat/activityCount.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00005"></a>00005 <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#8f1645ce966f5bc80fe47b643dd527d7">osl::stat::</a>
+<a name="l00006"></a>00006 <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#8f1645ce966f5bc80fe47b643dd527d7">InstanceMultiplier::</a>
+<a name="l00007"></a><a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#8f1645ce966f5bc80fe47b643dd527d7">00007</a> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#8f1645ce966f5bc80fe47b643dd527d7">InstanceMultiplier</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dim, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> r,
+<a name="l00008"></a>00008                    <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1stat.html">SparseInstanceVector</a>&amp; i, <span class="keyword">const</span> <a class="code" href="classosl_1_1stat_1_1ActivityCount.html">ActivityCount</a>&amp; a,
+<a name="l00009"></a>00009                    <a class="code" href="iterativeLinearSolver_8cc.html#eee339616dc948b8884875e1a77e4137">valarray_t</a>&amp; w, <span class="keywordtype">int</span> t, <span class="keyword">const</span> <span class="keywordtype">char</span> *f) 
+<a name="l00010"></a>00010     : <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html" title="incrementaly compute out=Ap where A = X^tX">SparseRegressionMultiplier</a>(dim), 
+<a name="l00011"></a>00011       instances(i), activity(a), cur(0), 
+<a name="l00012"></a>00012       <a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a>(t), weights(w), best_correlation(0.0),
+<a name="l00013"></a>00013       cur_iteration(0), best_iteration(0), reserve_for_validation(r),
+<a name="l00014"></a>00014       filename(f)
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   assert(w.size() == this-&gt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>());
+<a name="l00017"></a>00017 }
+<a name="l00018"></a>00018 <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#914c1429155d292030f7e911a1b8a439">osl::stat::</a>
+<a name="l00019"></a><a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#914c1429155d292030f7e911a1b8a439">00019</a> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#914c1429155d292030f7e911a1b8a439">InstanceMultiplier::~InstanceMultiplier</a>()
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#463ab5a27ad3395de1d37cbceb3d25a3">osl::stat::</a>
+<a name="l00023"></a><a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#463ab5a27ad3395de1d37cbceb3d25a3">00023</a> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#463ab5a27ad3395de1d37cbceb3d25a3">InstanceMultiplier::printCurrentDate</a>()<span class="keyword"> const</span>
+<a name="l00024"></a>00024 <span class="keyword"></span>{
+<a name="l00025"></a>00025   <span class="keyword">struct </span>tm *<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#09e9d5e6b0cffec20051da2927af57d1">cur</a>;
+<a name="l00026"></a>00026   time_t ct;
+<a name="l00027"></a>00027   time(&amp;ct);
+<a name="l00028"></a>00028   cur=localtime(&amp;ct);
+<a name="l00029"></a>00029   std::cerr &lt;&lt; cur-&gt;tm_hour &lt;&lt; <span class="stringliteral">":"</span> &lt;&lt; cur-&gt;tm_min &lt;&lt; <span class="stringliteral">":"</span> &lt;&lt; cur-&gt;tm_sec
+<a name="l00030"></a>00030             &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00031"></a>00031 }
+<a name="l00032"></a>00032 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#e06473c7af30e191a33da2185c8188f5">osl::stat::</a>
+<a name="l00033"></a><a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#e06473c7af30e191a33da2185c8188f5">00033</a> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#e06473c7af30e191a33da2185c8188f5">InstanceMultiplier::newIteration</a>()<span class="keyword"> const</span>
+<a name="l00034"></a>00034 <span class="keyword"></span>{
+<a name="l00035"></a>00035   ++<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#df024ced454842888544dedf08e581c0">cur_iteration</a>;
+<a name="l00036"></a>00036   <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#463ab5a27ad3395de1d37cbceb3d25a3">printCurrentDate</a>();
+<a name="l00037"></a>00037   <span class="keyword">const</span> <span class="keywordtype">double</span> correlation = <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#6e7e4c96aafd2a75d237207cb1161f50">validate</a>();
+<a name="l00038"></a>00038   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#24454791ac736bce18cbb6683c0b1327">best_correlation</a> &lt; correlation)
+<a name="l00039"></a>00039   {
+<a name="l00040"></a>00040     <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#24454791ac736bce18cbb6683c0b1327">best_correlation</a> = correlation;
+<a name="l00041"></a>00041     <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#a91c1aaf7172698d6ff3539259697d6e">best_iteration</a> = <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#df024ced454842888544dedf08e581c0">cur_iteration</a>;
+<a name="l00042"></a>00042     std::ofstream <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>(<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#8451be4a24ff6598014e48a608ae6c90">filename</a>);
+<a name="l00043"></a>00043     <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>(); ++i)
+<a name="l00044"></a>00044     {
+<a name="l00045"></a>00045       os &lt;&lt; <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#a6f1be91714439f0081b387f97cc5538">weights</a>[i] &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00046"></a>00046     }
+<a name="l00047"></a>00047   }
+<a name="l00048"></a>00048   std::cerr &lt;&lt; <span class="stringliteral">"best "</span> &lt;&lt; <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#a91c1aaf7172698d6ff3539259697d6e">best_iteration</a> &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#24454791ac736bce18cbb6683c0b1327">best_correlation</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00049"></a>00049 }
+<a name="l00050"></a>00050 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#764848bae526c6427bbe3c8f0b86209b">osl::stat::</a>
+<a name="l00051"></a><a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#764848bae526c6427bbe3c8f0b86209b">00051</a> <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#764848bae526c6427bbe3c8f0b86209b">InstanceMultiplier::getVectorX</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; num_elements,
+<a name="l00052"></a>00052                                <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *non_zero_indices, 
+<a name="l00053"></a>00053                                <span class="keywordtype">double</span> *non_zero_values)<span class="keyword"> const</span>
+<a name="l00054"></a>00054 <span class="keyword"></span>{
+<a name="l00055"></a>00055   num_elements = 0;
+<a name="l00056"></a>00056   <span class="keyword">const</span> <a class="code" href="structosl_1_1stat_1_1SparseInstance.html">SparseInstance</a>&amp; a = <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#b317dfd9238dd237443f1a789ad77280">instances</a>[<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#09e9d5e6b0cffec20051da2927af57d1">cur</a>];
+<a name="l00057"></a>00057   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a> = this-&gt;<a class="code" href="classosl_1_1stat_1_1SparseRegressionMultiplier.html#c1ba1ce8d09f946fb8de4e625de80b23">dim</a>();
+<a name="l00058"></a>00058   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;a.size(); ++i)
+<a name="l00059"></a>00059   {
+<a name="l00060"></a>00060     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#eed91fc24c9d9f0def968b4a8252d46f">activity</a>.<a class="code" href="classosl_1_1stat_1_1ActivityCount.html#e8b48b91bfe8b91847eba2b4df11fb88">isActive</a>(a[i].index))
+<a name="l00061"></a>00061     {
+<a name="l00062"></a>00062       assert(a[i].index &lt; dim-1);
+<a name="l00063"></a>00063       non_zero_indices[num_elements] = a[i].index;
+<a name="l00064"></a>00064       non_zero_values[num_elements] = a[i].value;
+<a name="l00065"></a>00065       ++num_elements;
+<a name="l00066"></a>00066     }
+<a name="l00067"></a>00067   }
+<a name="l00068"></a>00068   non_zero_indices[num_elements] = dim-1;
+<a name="l00069"></a>00069   non_zero_values[num_elements] = 1;
+<a name="l00070"></a>00070   ++num_elements;
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072   ++<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#09e9d5e6b0cffec20051da2927af57d1">cur</a>;
+<a name="l00073"></a>00073   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#09e9d5e6b0cffec20051da2927af57d1">cur</a> &gt;= <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#b317dfd9238dd237443f1a789ad77280">instances</a>.size())
+<a name="l00074"></a>00074   {
+<a name="l00075"></a>00075     <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#09e9d5e6b0cffec20051da2927af57d1">cur</a> = <a class="code" href="classosl_1_1stat_1_1InstanceMultiplier.html#af47ad521a561fbf08b3b9484277701e">reserve_for_validation</a>;
+<a name="l00076"></a>00076     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00077"></a>00077   }
+<a name="l00078"></a>00078   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00079"></a>00079 }
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00082"></a>00082 <span class="comment">// ;;; mode:c++</span>
+<a name="l00083"></a>00083 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00084"></a>00084 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>csaClient.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>csaClient.cc</h1><a href="csaClient_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* csaClient.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="csaClient_8h.html">osl/game_playing/csaClient.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="gnuShogiClient_8h.html">osl/game_playing/gnuShogiClient.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="gameState_8h.html">osl/game_playing/gameState.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="csaLogger_8h.html">osl/game_playing/csaLogger.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="csaStopwatch_8h.html">osl/game_playing/csaStopwatch.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveWithComment_8h.html">osl/game_playing/moveWithComment.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="csaIOError_8h.html">osl/record/csaIOError.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="sennichite_8h.html">osl/sennichite.h</a>"</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00014"></a>00014 
+<a name="l00015"></a>00015 <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#66b26700d7f4b12332b7b8f0a75e4458">osl::game_playing::</a>
+<a name="l00016"></a><a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#66b26700d7f4b12332b7b8f0a75e4458">00016</a> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#66b26700d7f4b12332b7b8f0a75e4458">CsaClient::CsaClient</a>(<a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a> *black, <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a> *white,
+<a name="l00017"></a>00017                      <a class="code" href="classosl_1_1game__playing_1_1CsaLogger.html" title="棋譜の記録">CsaLogger</a> *l, std::istream&amp; is, std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>)
+<a name="l00018"></a>00018   : <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html">CuiClient</a>(black, white, l, is, os),
+<a name="l00019"></a>00019     show_move_with_comment(false), silent(false), line(128,<span class="stringliteral">' '</span>)
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021   <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#a7ab7ffc983321a4b064f68d9819c5f3">setComputerPlayer</a>(<a class="code" href="namespaceosl.html">WHITE</a>, <span class="keyword">true</span>);
+<a name="l00022"></a>00022 }
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#fc33f87b5e2cb4b45a3ed4e6147f1a3f">osl::game_playing::</a>
+<a name="l00025"></a><a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#fc33f87b5e2cb4b45a3ed4e6147f1a3f">00025</a> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#fc33f87b5e2cb4b45a3ed4e6147f1a3f">CsaClient::~CsaClient</a>()
+<a name="l00026"></a>00026 {
+<a name="l00027"></a>00027 }
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#0fd7d5f7693f70564a626570c283c0ce">osl::game_playing::</a>
+<a name="l00030"></a><a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#0fd7d5f7693f70564a626570c283c0ce">00030</a> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#0fd7d5f7693f70564a626570c283c0ce">CsaClient::readAndProcessCommand</a>()
+<a name="l00031"></a>00031 {
+<a name="l00032"></a>00032   <span class="keywordtype">char</span> ctime_buf[64];
+<a name="l00033"></a>00033   <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#5bce4221994d6b3a1f4c20127f0e497a">silent</a>) {
+<a name="l00034"></a>00034     std::cerr &lt;&lt; <span class="stringliteral">"\nCsaClient start waiting "</span>;
+<a name="l00035"></a>00035     <span class="keyword">const</span> time_t now = time(0);
+<a name="l00036"></a>00036     std::cerr &lt;&lt; ctime_r(&amp;now, ctime_buf) 
+<a name="l00037"></a>00037               &lt;&lt; <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state() &lt;&lt; std::endl;
+<a name="l00038"></a>00038   }
+<a name="l00039"></a>00039   <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html">CsaStopwatch</a> timer;
+<a name="l00040"></a>00040   std::getline(<a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#ca2cb36823613ff3333751ff3de92583">is</a>, <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#dd2a6a0fc018f1f51839b030b3baa7ce">line</a>);
+<a name="l00041"></a>00041   <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#5bce4221994d6b3a1f4c20127f0e497a">silent</a>) {
+<a name="l00042"></a>00042     std::cerr &lt;&lt; <span class="stringliteral">"\nCsaClient read "</span> &lt;&lt; <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#dd2a6a0fc018f1f51839b030b3baa7ce">line</a> &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00043"></a>00043     <span class="keyword">const</span> time_t now = time(0);
+<a name="l00044"></a>00044     std::cerr &lt;&lt; ctime_r(&amp;now, ctime_buf) &lt;&lt; std::endl;
+<a name="l00045"></a>00045   }
+<a name="l00046"></a>00046   <span class="keyword">const</span> <span class="keywordtype">long</span> op_think_time = timer.<a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#58a68dbbb3468f3421e1e446421ce045">read</a>();
+<a name="l00047"></a>00047   <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#ca2cb36823613ff3333751ff3de92583">is</a>)
+<a name="l00048"></a>00048   {
+<a name="l00049"></a>00049     <span class="keyword">const</span> <span class="keywordtype">char</span> *message = <span class="stringliteral">"istream error (maybe closed)"</span>;
+<a name="l00050"></a>00050     std::cerr &lt;&lt; message &lt;&lt; std::cerr;
+<a name="l00051"></a>00051     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;writeComment(message);
+<a name="l00052"></a>00052     <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00053"></a>00053   }
+<a name="l00054"></a>00054   
+<a name="l00055"></a>00055   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#dd2a6a0fc018f1f51839b030b3baa7ce">line</a> == <span class="stringliteral">"%TORYO"</span>)
+<a name="l00056"></a>00056   {
+<a name="l00057"></a>00057     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;resign(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().getTurn());
+<a name="l00058"></a>00058     <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00059"></a>00059   }
+<a name="l00060"></a>00060 
+<a name="l00061"></a>00061   <span class="comment">// TODO: %MATTA, %CHUDAN</span>
+<a name="l00062"></a>00062   <span class="keywordflow">try</span>
+<a name="l00063"></a>00063   {
+<a name="l00064"></a>00064     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> op_move=<a class="code" href="namespaceosl_1_1record_1_1usi.html#4e6aa7392f5a147e7f473b27805aab95">record::csa::strToMove</a>(<a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#dd2a6a0fc018f1f51839b030b3baa7ce">line</a>, <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state());
+<a name="l00065"></a>00065     <span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427">GameState::MoveType</a> illegal_move = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;isIllegal(op_move);
+<a name="l00066"></a>00066     <span class="keywordflow">if</span> (illegal_move)
+<a name="l00067"></a>00067     {
+<a name="l00068"></a>00068       std::cerr &lt;&lt; <span class="stringliteral">"illegal move: "</span> &lt;&lt; <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#dd2a6a0fc018f1f51839b030b3baa7ce">line</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00069"></a>00069       <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;inputError(line.c_str());
+<a name="l00070"></a>00070       <span class="keywordflow">if</span> (illegal_move == <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427776a8fd9678fa3ad2204f081a24544d1">GameState::PAWN_DROP_FOUL</a>)
+<a name="l00071"></a>00071         <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;writeComment(<span class="stringliteral">"pawn drop foul"</span>);
+<a name="l00072"></a>00072       <span class="keywordflow">else</span> <span class="keywordflow">if</span> (illegal_move == <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa57427085d3f8d00e5f9684a2b3721ad5fd1b2">GameState::UNSAFE_KING</a>)
+<a name="l00073"></a>00073         <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;writeComment(<span class="stringliteral">"unsafe king"</span>);
+<a name="l00074"></a>00074       <span class="keywordflow">else</span> <span class="keywordflow">if</span> (illegal_move == <a class="code" href="classosl_1_1game__playing_1_1GameState.html#eb53d2b2891664365315424a7aa574277634b5c9f9fc6adb2ccf95d83461e718">GameState::OTHER_INVALID</a>)
+<a name="l00075"></a>00075         <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;writeComment(<span class="stringliteral">"other illegal move"</span>);
+<a name="l00076"></a>00076       <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00077"></a>00077     }
+<a name="l00078"></a>00078     <span class="keyword">const</span> <a class="code" href="classosl_1_1Sennichite.html">Sennichite</a> result = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#14339f9872c19187ec8969128274e993">pushMove</a>(<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>(op_move), op_think_time);
+<a name="l00079"></a>00079     <span class="keywordflow">if</span> (! result.<a class="code" href="classosl_1_1Sennichite.html#a283750965e37477ca60cb9c84e97e4f4">isNormal</a>())
+<a name="l00080"></a>00080     {
+<a name="l00081"></a>00081       <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <span class="stringliteral">"%SENNICHITE"</span> &lt;&lt; std::endl;
+<a name="l00082"></a>00082       <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;endByRepetition(result);
+<a name="l00083"></a>00083       <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00084"></a>00084     }
+<a name="l00085"></a>00085   }
+<a name="l00086"></a>00086   <span class="keywordflow">catch</span> (<a class="code" href="structosl_1_1record_1_1csa_1_1CsaIOError.html">record::csa::CsaIOError</a>&amp;)
+<a name="l00087"></a>00087   {
+<a name="l00088"></a>00088     std::cerr &lt;&lt; <span class="stringliteral">"bad input: "</span> &lt;&lt; <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#dd2a6a0fc018f1f51839b030b3baa7ce">line</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00089"></a>00089     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;inputError(line.c_str());
+<a name="l00090"></a>00090     <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00091"></a>00091   }
+<a name="l00092"></a>00092   <span class="keywordflow">return</span>;
+<a name="l00093"></a>00093 }
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#e5e89ea0efdb13909766e0434bda700b">osl::game_playing::</a>
+<a name="l00096"></a><a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#e5e89ea0efdb13909766e0434bda700b">00096</a> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#e5e89ea0efdb13909766e0434bda700b">CsaClient::setShowMoveWithComment</a>(<span class="keywordtype">bool</span> value)
+<a name="l00097"></a>00097 {
+<a name="l00098"></a>00098   <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#eb03b8fb4a12f69de99886d163194a9a">show_move_with_comment</a> = value;
+<a name="l00099"></a>00099 }
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#f62aa92b3075a66939efeec694e69c37">osl::game_playing::</a>
+<a name="l00102"></a><a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#f62aa92b3075a66939efeec694e69c37">00102</a> <a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#f62aa92b3075a66939efeec694e69c37">CsaClient::processComputerMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&amp; selected, 
+<a name="l00103"></a>00103                                <span class="keywordtype">int</span> my_think_time)
+<a name="l00104"></a>00104 {
+<a name="l00105"></a>00105   <span class="keyword">static</span> std::string reserved=<span class="stringliteral">"+7776FU"</span>;
+<a name="l00106"></a>00106   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move = selected.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#9423c7e83d734388bbdf4cb4dd5504e7">move</a>;
+<a name="l00107"></a>00107   <span class="keywordflow">if</span> ((! best_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>())
+<a name="l00108"></a>00108       || (<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;isIllegal(best_move)))
+<a name="l00109"></a>00109   {
+<a name="l00110"></a>00110     <span class="keywordflow">if</span> (best_move == <a class="code" href="classosl_1_1Move.html#a4e22441a4dd4051c43e47345aa3a8299">Move::DeclareWin</a>())
+<a name="l00111"></a>00111     {
+<a name="l00112"></a>00112       <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <span class="stringliteral">"%KACHI\n"</span>;
+<a name="l00113"></a>00113       <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;endByDeclaration(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().getTurn());
+<a name="l00114"></a>00114     }
+<a name="l00115"></a>00115     <span class="keywordflow">else</span>
+<a name="l00116"></a>00116     {
+<a name="l00117"></a>00117       <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <span class="stringliteral">"%TORYO\n"</span>;
+<a name="l00118"></a>00118       <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;resign(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().getTurn());
+<a name="l00119"></a>00119     }
+<a name="l00120"></a>00120     <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00121"></a>00121   }
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123   <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(best_move, reserved);
+<a name="l00124"></a>00124   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1game__playing_1_1CsaClient.html#eb03b8fb4a12f69de99886d163194a9a">show_move_with_comment</a>)
+<a name="l00125"></a>00125   {
+<a name="l00126"></a>00126     <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <span class="stringliteral">",'* "</span> &lt;&lt; selected.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#15b038d2bb7b3ea970a0a3953638a9a3">value</a>;
+<a name="l00127"></a>00127     <span class="keywordflow">for</span> (vector&lt;Move&gt;::const_iterator p=selected.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#4b3a63b3345551b17d58a4f0eddf5ed4">moves</a>.begin(); 
+<a name="l00128"></a>00128          p!=selected.<a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html#4b3a63b3345551b17d58a4f0eddf5ed4">moves</a>.end(); ++p)
+<a name="l00129"></a>00129     {
+<a name="l00130"></a>00130       <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00131"></a>00131       <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(*p, reserved);
+<a name="l00132"></a>00132     }    
+<a name="l00133"></a>00133   }
+<a name="l00134"></a>00134   <a class="code" href="classosl_1_1game__playing_1_1CuiClient.html#c435cd953094517fe6e92716afee8ae5">os</a> &lt;&lt; std::endl &lt;&lt; std::flush;
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136   assert(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fbc3168aa93419084345066d23c76447">isComputer</a>(<a class="code" href="classosl_1_1game__playing_1_1GameManager.html#57d7b560b371fa998a2d14080a796648">state</a>-&gt;state().getTurn()));
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138   <span class="keyword">const</span> <a class="code" href="classosl_1_1Sennichite.html">Sennichite</a> result = <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#14339f9872c19187ec8969128274e993">pushMove</a>(selected, my_think_time);
+<a name="l00139"></a>00139   <span class="keywordflow">if</span> (! result.<a class="code" href="classosl_1_1Sennichite.html#a283750965e37477ca60cb9c84e97e4f4">isNormal</a>())
+<a name="l00140"></a>00140   {
+<a name="l00141"></a>00141     <a class="code" href="classosl_1_1game__playing_1_1GameManager.html#fdf65d415b87b4412251c75322086f41">logger</a>-&gt;endByRepetition(result);
+<a name="l00142"></a>00142     <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1game__playing_1_1GameManager_1_1EndGame.html">EndGame</a>();
+<a name="l00143"></a>00143   }
+<a name="l00144"></a>00144 }
+<a name="l00145"></a>00145 
+<a name="l00146"></a>00146 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00148"></a>00148 <span class="comment">// ;;; mode:c++</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00150"></a>00150 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

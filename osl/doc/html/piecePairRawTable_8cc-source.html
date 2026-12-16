@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>piecePairRawTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>piecePairRawTable.cc</h1><a href="piecePairRawTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* piecePairRawTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="piecePairRawEval_8h.html">osl/eval/ppair/piecePairRawEval.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="piecePairEval_8tcc.html">osl/eval/ppair/piecePairEval.tcc</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="oslConfig_8h.html">osl/oslConfig.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;boost/static_assert.hpp&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>eval
+<a name="l00015"></a>00015   {
+<a name="l00016"></a>00016     <span class="keyword">namespace </span>ppair
+<a name="l00017"></a>00017     {
+<a name="l00018"></a>00018       <a class="code" href="namespaceosl_1_1eval_1_1ppair.html#e0390560e88c998eb49e2454bf7ab3ab">BOOST_STATIC_ASSERT</a>(<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#87e2db62f39bb335b0d716b32037c807">PiecePairIndex::maxPtypeOIndex</a> == 32);
+<a name="l00019"></a>00019       <span class="comment">// roundup が 2^n かつ 2 以上であることの確認</span>
+<a name="l00020"></a>00020       <a class="code" href="namespaceosl_1_1eval_1_1ppair.html#e0390560e88c998eb49e2454bf7ab3ab">BOOST_STATIC_ASSERT</a>((<a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html#d346b43b21dcc450121b759bf220cc27" title="roundup は 2^n であること">PiecePairEvalBase::ROUND_UP</a> 
+<a name="l00021"></a>00021                            &amp; (<a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html#d346b43b21dcc450121b759bf220cc27" title="roundup は 2^n であること">PiecePairEvalBase::ROUND_UP</a>-1))
+<a name="l00022"></a>00022                           == 0);
+<a name="l00023"></a>00023       <a class="code" href="namespaceosl_1_1eval_1_1ppair.html#e0390560e88c998eb49e2454bf7ab3ab">BOOST_STATIC_ASSERT</a>(<a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html#d346b43b21dcc450121b759bf220cc27" title="roundup は 2^n であること">PiecePairEvalBase::ROUND_UP</a> &gt;= 2);
+<a name="l00024"></a>00024 
+<a name="l00025"></a>00025       <span class="keyword">template</span> <span class="keyword">class </span>PiecePairEvalTableBase&lt;PiecePairRawTable&gt;;
+<a name="l00026"></a>00026       <span class="keyword">template</span> <span class="keyword">class </span>PiecePairEval&lt;PiecePairRawEval,PiecePairRawTable&gt;;
+<a name="l00027"></a>00027     } <span class="comment">// namespace ppair</span>
+<a name="l00028"></a>00028   } <span class="comment">// namespace eval</span>
+<a name="l00029"></a>00029 } <span class="comment">// namespace osl</span>
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031 <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#05d7a66499b737a06a84c068185cc627">osl::eval::ppair::</a>
+<a name="l00032"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#05d7a66499b737a06a84c068185cc627">00032</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#05d7a66499b737a06a84c068185cc627">PiecePairRawTable::PiecePairRawTable</a>()
+<a name="l00033"></a>00033 {
+<a name="l00034"></a>00034 }
+<a name="l00035"></a>00035 
+<a name="l00036"></a>00036 <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#23b7217709eb47fd4a9b5a6a37870ba1">osl::eval::ppair::</a>
+<a name="l00037"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#23b7217709eb47fd4a9b5a6a37870ba1">00037</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#23b7217709eb47fd4a9b5a6a37870ba1">PiecePairRawTable::~PiecePairRawTable</a>()
+<a name="l00038"></a>00038 {
+<a name="l00039"></a>00039 }
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#860965edc3a8e064ac66a78f5ffd2131" title="バイナリファイルに書き出す.">osl::eval::ppair::</a>
+<a name="l00042"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#860965edc3a8e064ac66a78f5ffd2131">00042</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#860965edc3a8e064ac66a78f5ffd2131" title="バイナリファイルに書き出す.">PiecePairRawTable::writeInBinaryFile</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)<span class="keyword"> const</span>
+<a name="l00043"></a>00043 <span class="keyword"></span>{
+<a name="l00044"></a>00044   std::ofstream <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>(filename);
+<a name="l00045"></a>00045   <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;signed char&gt;</a> buffer(82*<a class="code" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>*82*<a class="code" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>);
+<a name="l00046"></a>00046   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;82;i++){
+<a name="l00047"></a>00047     <a class="code" href="classosl_1_1Position.html">Position</a> pos0=<a class="code" href="structosl_1_1PositionCompressor.html#7fa40ac41a8688bf1868aa8cae8a9d97">PositionCompressor::melt</a>(i);
+<a name="l00048"></a>00048     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=0;j&lt;82;j++){
+<a name="l00049"></a>00049       <a class="code" href="classosl_1_1Position.html">Position</a> pos1=<a class="code" href="structosl_1_1PositionCompressor.html#7fa40ac41a8688bf1868aa8cae8a9d97">PositionCompressor::melt</a>(j);
+<a name="l00050"></a>00050       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> k=0;k&lt;PTYPEO_SIZE;k++)
+<a name="l00051"></a>00051         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> l=0;l&lt;PTYPEO_SIZE;l++){
+<a name="l00052"></a>00052           <span class="keywordtype">int</span> index0=<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#b92fecab31c04650542049d5af130b34">PiecePairIndex::indexOf</a>(pos0,static_cast&lt;PtypeO&gt;(k+<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>));
+<a name="l00053"></a>00053           <span class="keywordtype">int</span> index1=<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#b92fecab31c04650542049d5af130b34">PiecePairIndex::indexOf</a>(pos1,static_cast&lt;PtypeO&gt;(l+<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>));
+<a name="l00054"></a>00054           <span class="keywordtype">int</span> index=<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#b92fecab31c04650542049d5af130b34">PiecePairIndex::indexOf</a>(index0,index1);
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056           buffer[(i*32+k)*82*32+(j*32+l)]=<a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairTable.html#07c26a75537fbb66fa5bd7ef8ca8a3c8" title="const object に対して，データの変更は不可，読み込みは許可するために mutable にする．...">values</a>[index];
+<a name="l00057"></a>00057         }
+<a name="l00058"></a>00058     }
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060   }
+<a name="l00061"></a>00061   os.write(reinterpret_cast&lt;const char*&gt;(&amp;*buffer.begin()),buffer.size());
+<a name="l00062"></a>00062 }
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#192e17d3ab8bf1308880553115e19e09" title="バイナリファイルから読み込む.">osl::eval::ppair::</a>
+<a name="l00065"></a>00065 <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#192e17d3ab8bf1308880553115e19e09" title="バイナリファイルから読み込む.">PiecePairRawTable::</a>
+<a name="l00066"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#192e17d3ab8bf1308880553115e19e09">00066</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#192e17d3ab8bf1308880553115e19e09" title="バイナリファイルから読み込む.">loadFromBinaryFile</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)<span class="keyword"> const</span>
+<a name="l00067"></a>00067 <span class="keyword"></span>{
+<a name="l00068"></a>00068   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1OslConfig.html#a40dc7ea7ceee9c433d77726ab4379b9d">OslConfig::verbose</a>())
+<a name="l00069"></a>00069     std::cerr &lt;&lt; <span class="stringliteral">"PiecePairRawTable loading  "</span> &lt;&lt; filename &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00070"></a>00070   std::ifstream is(filename);
+<a name="l00071"></a>00071   <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;signed char&gt;</a> buffer(82*<a class="code" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>*82*<a class="code" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a>);
+<a name="l00072"></a>00072   is.read(reinterpret_cast&lt;char*&gt;(&amp;*buffer.begin()), buffer.size());
+<a name="l00073"></a>00073   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;82;i++){
+<a name="l00074"></a>00074     <a class="code" href="classosl_1_1Position.html">Position</a> pos0=<a class="code" href="structosl_1_1PositionCompressor.html#7fa40ac41a8688bf1868aa8cae8a9d97">PositionCompressor::melt</a>(i);
+<a name="l00075"></a>00075     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=0;j&lt;82;j++){
+<a name="l00076"></a>00076       <a class="code" href="classosl_1_1Position.html">Position</a> pos1=<a class="code" href="structosl_1_1PositionCompressor.html#7fa40ac41a8688bf1868aa8cae8a9d97">PositionCompressor::melt</a>(j);
+<a name="l00077"></a>00077       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> k=0;k&lt;PTYPEO_SIZE;k++)
+<a name="l00078"></a>00078         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> l=0;l&lt;PTYPEO_SIZE;l++){
+<a name="l00079"></a>00079           <span class="keywordtype">int</span> index0=<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#b92fecab31c04650542049d5af130b34">PiecePairIndex::indexOf</a>(pos0,static_cast&lt;PtypeO&gt;(k+<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>));
+<a name="l00080"></a>00080           <span class="keywordtype">int</span> index1=<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#b92fecab31c04650542049d5af130b34">PiecePairIndex::indexOf</a>(pos1,static_cast&lt;PtypeO&gt;(l+<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>));
+<a name="l00081"></a>00081           <span class="keywordtype">int</span> index=<a class="code" href="structosl_1_1eval_1_1ppair_1_1PiecePairIndex.html#b92fecab31c04650542049d5af130b34">PiecePairIndex::indexOf</a>(index0,index1);
+<a name="l00082"></a>00082           <span class="keywordflow">if</span>(!pos0.<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>() &amp;&amp; !pos1.<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>())
+<a name="l00083"></a>00083             <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairTable.html#07c26a75537fbb66fa5bd7ef8ca8a3c8" title="const object に対して，データの変更は不可，読み込みは許可するために mutable にする．...">values</a>[index]=buffer[(i*32+k)*82*32+(j*32+l)];
+<a name="l00084"></a>00084           <span class="keywordflow">else</span>
+<a name="l00085"></a>00085             <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairTable.html#07c26a75537fbb66fa5bd7ef8ca8a3c8" title="const object に対して，データの変更は不可，読み込みは許可するために mutable にする．...">values</a>[index]=0;
+<a name="l00086"></a>00086         }
+<a name="l00087"></a>00087     }
+<a name="l00088"></a>00088   }
+<a name="l00089"></a>00089   <span class="keywordflow">if</span> (! is)
+<a name="l00090"></a>00090     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00091"></a>00091 
+<a name="l00092"></a>00092   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00093"></a>00093 }
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#0d43f8345d616194e96015280a6e8748" title="一度だけ読み込む">osl::eval::ppair::</a>
+<a name="l00096"></a>00096 <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#0d43f8345d616194e96015280a6e8748" title="一度だけ読み込む">PiecePairRawTable::</a>
+<a name="l00097"></a><a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#0d43f8345d616194e96015280a6e8748">00097</a> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#0d43f8345d616194e96015280a6e8748" title="一度だけ読み込む">setUp</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)<span class="keyword"> const</span>
+<a name="l00098"></a>00098 <span class="keyword"></span>{
+<a name="l00099"></a>00099   <span class="keyword">static</span> std::string filename_memory;
+<a name="l00100"></a>00100   <span class="keywordflow">if</span> (! filename_memory.empty())
+<a name="l00101"></a>00101   {
+<a name="l00102"></a>00102     <span class="keywordflow">if</span> (filename_memory != filename)
+<a name="l00103"></a>00103     {
+<a name="l00104"></a>00104       std::cerr &lt;&lt; <span class="stringliteral">"PiecePairRawTable: don't load "</span> &lt;&lt; filename 
+<a name="l00105"></a>00105                 &lt;&lt; <span class="stringliteral">", since "</span> &lt;&lt; filename_memory
+<a name="l00106"></a>00106                 &lt;&lt; <span class="stringliteral">" already loaded \n"</span>;
+<a name="l00107"></a>00107       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00108"></a>00108     }
+<a name="l00109"></a>00109     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00110"></a>00110   }
+<a name="l00111"></a>00111   filename_memory = filename;
+<a name="l00112"></a>00112   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawTable.html#192e17d3ab8bf1308880553115e19e09" title="バイナリファイルから読み込む.">loadFromBinaryFile</a>(filename);
+<a name="l00113"></a>00113 }
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00116"></a>00116 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00117"></a>00117 <span class="comment">// ;;; mode:c++</span>
+<a name="l00118"></a>00118 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00119"></a>00119 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

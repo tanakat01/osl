@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>kingTable.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a> &#124;
+<a href="#enum-members">列挙型</a>  </div>
+  <div class="headertitle">
+<h1>kingTable.h</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="weights_8h_source.html">osl/eval/weights.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="midgame_8h_source.html">osl/eval/midgame.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="numEffectState_8h_source.html">osl/numEffectState.h</a>&quot;</code><br/>
+<code>#include &lt;cstdlib&gt;</code><br/>
+<div class="dynheader">
+kingTable.hのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="kingTable_8h__incl.gif" border="0" usemap="#kingTable_8h" alt=""/></div>
+<map name="kingTable_8h" id="kingTable_8h">
+<area shape="rect" id="node3" href="weights_8h.html" title="osl/eval/weights.h" alt="" coords="133,237,267,267"/><area shape="rect" id="node5" href="midgame_8h.html" title="osl/eval/midgame.h" alt="" coords="237,315,384,344"/><area shape="rect" id="node59" href="numEffectState_8h.html" title="osl/numEffectState.h" alt="" coords="383,83,537,112"/><area shape="rect" id="node7" href="quadInt_8h.html" title="osl/bits/quadInt.h" alt="" coords="509,392,640,421"/><area shape="rect" id="node9" href="config_8h.html" title="osl/config.h" alt="" coords="1465,624,1559,653"/><area shape="rect" id="node13" href="container_8h.html" title="osl/container.h" alt="" coords="808,469,923,499"/><area shape="rect" id="node49" href="align16New_8h.html" title="osl/bits/align16New.h" alt="" coords="427,469,581,499"/><area shape="rect" id="node15" href="basic__type_8h.html" title="osl/basic_type.h" alt="" coords="1451,547,1573,576"/><area shape="rect" id="node28" href="construct_8h.html" title="osl/bits/construct.h" alt="" coords="672,547,813,576"/><area shape="rect" id="node24" href="directionTraits_8h.html" title="bits/directionTraits.h" alt="" coords="1673,624,1823,653"/><area shape="rect" id="node61" href="numSimpleEffect_8h.html" title="osl/bits/numSimpleEffect.h" alt="" coords="1723,160,1915,189"/><area shape="rect" id="node129" href="kingMobility_8h.html" title="osl/mobility/kingMobility.h" alt="" coords="664,392,845,421"/><area shape="rect" id="node136" href="bits_2pieceStand_8h.html" title="osl/bits/pieceStand.h" alt="" coords="920,392,1075,421"/><area shape="rect" id="node63" href="simpleState_8h.html" title="osl/simpleState.h" alt="" coords="1624,315,1757,344"/><area shape="rect" id="node99" href="bitXmask_8h.html" title="osl/bits/bitXmask.h" alt="" coords="1704,469,1845,499"/><area shape="rect" id="node106" href="numBitmapEffect_8h.html" title="osl/bits/numBitmapEffect.h" alt="" coords="1877,315,2072,344"/><area shape="rect" id="node111" href="boardMask_8h.html" title="osl/bits/boardMask.h" alt="" coords="2079,392,2231,421"/><area shape="rect" id="node119" href="effectedNumTable_8h.html" title="osl/bits/effectedNumTable.h" alt="" coords="1907,237,2104,267"/><area shape="rect" id="node123" href="mobilityTable_8h.html" title="osl/mobility/mobilityTable.h" alt="" coords="1539,237,1731,267"/><area shape="rect" id="node66" href="ptypeTable_8h.html" title="osl/bits/ptypeTable.h" alt="" coords="1480,392,1629,421"/><area shape="rect" id="node69" href="ptypeTraits_8h.html" title="osl/bits/ptypeTraits.h" alt="" coords="1920,469,2072,499"/><area shape="rect" id="node73" href="effectContent_8h.html" title="osl/bits/effectContent.h" alt="" coords="1357,469,1528,499"/><area shape="rect" id="node85" href="boardTable_8h.html" title="osl/bits/boardTable.h" alt="" coords="1171,392,1323,421"/><area shape="rect" id="node91" href="pieceMask_8h.html" title="osl/bits/pieceMask.h" alt="" coords="2281,392,2431,421"/><area shape="rect" id="node77" href="offset32_8h.html" title="osl/bits/offset32.h" alt="" coords="1200,469,1333,499"/><area shape="rect" id="node80" href="mask_8h.html" title="osl/bits/mask.h" alt="" coords="1876,547,1993,576"/><area shape="rect" id="node95" href="pieceMask64_8h.html" title="osl/bits/pieceMask64.h" alt="" coords="2299,469,2464,499"/></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="kingTable_8h__dep__incl.gif" border="0" usemap="#kingTable_8hdep" alt=""/></div>
+<map name="kingTable_8hdep" id="kingTable_8hdep">
+<area shape="rect" id="node3" href="kingTable_8cc.html" title="kingTable.cc" alt="" coords="5,83,104,112"/><area shape="rect" id="node5" href="openMidEndingEval_8cc.html" title="openMidEndingEval.cc" alt="" coords="128,83,291,112"/></map>
+</div>
+
+<p><a href="kingTable_8h_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html">osl::eval::ml::KingPieceRelative</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html">osl::eval::ml::KingPieceRelativeNoSupport</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html">osl::eval::ml::PtypeYY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25Effect.html">osl::eval::ml::King25Effect</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html">osl::eval::ml::King25EffectBoth</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html">osl::eval::ml::King25EffectAttack</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html">osl::eval::ml::King25EffectDefense</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html">osl::eval::ml::King25EffectYAttack</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html">osl::eval::ml::King25EffectYDefense</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html">osl::eval::ml::King25EffectY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html">osl::eval::ml::King25Effect2</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html">osl::eval::ml::King25EffectY2</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html">osl::eval::ml::King25EffectSupported</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html">osl::eval::ml::King25EffectSupportedY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html">osl::eval::ml::King25EmptySquareNoEffect</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html">osl::eval::ml::King25EmptySquareNoEffectOpening</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html">osl::eval::ml::King25EmptySquareNoEffectEnding</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbsOpening.html">osl::eval::ml::King25EmptyAbsOpening</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbsEnding.html">osl::eval::ml::King25EmptyAbsEnding</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html">osl::eval::ml::King25EffectEach&lt; Stage &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachOpening.html">osl::eval::ml::King25EffectEachOpening</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachMidgame.html">osl::eval::ml::King25EffectEachMidgame</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachEnding.html">osl::eval::ml::King25EffectEachEnding</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothOpening.html">osl::eval::ml::King25EffectEachBothOpening</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame.html">osl::eval::ml::King25EffectEachBothMidgame</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame2.html">osl::eval::ml::King25EffectEachBothMidgame2</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothEnding.html">osl::eval::ml::King25EffectEachBothEnding</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html">osl::eval::ml::King25EffectEachBoth</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachXY.html">osl::eval::ml::King25EffectEachXY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectEachKXY.html">osl::eval::ml::King25EffectEachKXY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html">osl::eval::ml::King3Pieces</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html">osl::eval::ml::King3PiecesXY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1KingMobility.html">osl::eval::ml::KingMobility</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithRook.html">osl::eval::ml::KingMobilityWithRook</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithBishop.html">osl::eval::ml::KingMobilityWithBishop</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1KingMobilitySum.html">osl::eval::ml::KingMobilitySum</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html">osl::eval::ml::King25BothSide</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25BothSideX.html">osl::eval::ml::King25BothSideX</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25BothSideY.html">osl::eval::ml::King25BothSideY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html">osl::eval::ml::King25Mobility</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25MobilityX.html">osl::eval::ml::King25MobilityX</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25MobilityY.html">osl::eval::ml::King25MobilityY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html">osl::eval::ml::King25Effect3</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25Effect3Y.html">osl::eval::ml::King25Effect3Y</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html">osl::eval::ml::King25EffectCountCombination</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombinationY.html">osl::eval::ml::King25EffectCountCombinationY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html">osl::eval::ml::BishopExchangeSilverKing</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1EnterKingDefense.html">osl::eval::ml::EnterKingDefense</a></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval.html">osl::eval</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval_1_1ml.html">osl::eval::ml</a></td></tr>
+<tr><td colspan="2"><h2><a name="enum-members"></a>
+列挙型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004">osl::eval::ml::EffectState</a> { <br/>
+&nbsp;&nbsp;<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7cd6b9015c9125141bdb93047fd727b2">osl::eval::ml::NO_ATTACK_DEFENSE_0</a>, 
+<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7e8c2b024abd4eb9df8e33a7ea3c1375">osl::eval::ml::NO_ATTACK_DEFENSE_1</a>, 
+<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004aaa54c3061d0433081df03a315951de73">osl::eval::ml::NO_ATTACK_DEFENSE_2</a>, 
+<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004aa83e7bd230acc9008531b240cbacdc23">osl::eval::ml::ATTACK_DIFF_N2</a>, 
+<br/>
+&nbsp;&nbsp;<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f7de1d0a7c6bf64231e9645c2445f64">osl::eval::ml::ATTACK_DIFF_N1</a>, 
+<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004ab9f8093578c1ca3f5e53d3ef839584c3">osl::eval::ml::ATTACK_DIFF_0</a>, 
+<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a1f05c1a3db11ed6070b87504208dc1fb">osl::eval::ml::ATTACK_DIFF_1</a>, 
+<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004ae7046e2f2fb9a72f29ff6de14c45dece">osl::eval::ml::ATTACK_DIFF_2</a>, 
+<br/>
+&nbsp;&nbsp;<a class="el" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">osl::eval::ml::STATE_MAX</a>
+<br/>
+ }</td></tr>
+</table>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

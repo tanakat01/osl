@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pieceEval.tcc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>pieceEval.tcc</h1><code>#include &quot;<a class="el" href="storePtypeOPosition_8h-source.html">osl/effect_action/storePtypeOPosition.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="kingOpenMove_8h-source.html">osl/move_classifier/kingOpenMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceEval_8h-source.html">osl/eval/pieceEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceVector_8h-source.html">osl/container/pieceVector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMove_8h-source.html">osl/apply_move/applyMove.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+pieceEval.tccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="pieceEval_8tcc__incl.gif" border="0" usemap="#pieceEval.tcc_map" alt=""></center>
+<map name="pieceEval.tcc_map">
+<area shape="rect" href="storePtypeOPosition_8h.html" title="osl/effect_action/storePtypeOPosition.h" alt="" coords="505,84,775,111"><area shape="rect" href="kingOpenMove_8h.html" title="osl/move_classifier/kingOpenMove.h" alt="" coords="611,316,861,343"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="2493,84,2637,111"><area shape="rect" href="pieceVector_8h.html" title="osl/container/pieceVector.h" alt="" coords="296,161,488,188"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="893,239,1096,265"><area shape="rect" href="ptypeOPositionVector_8h.html" title="osl/container/ptypeOPositionVector.h" alt="" coords="512,161,768,188"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1000,316,1088,343"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="2155,239,2368,265"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1788,548,1897,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1341,548,1435,575"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1552,393,1656,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="876,393,967,420"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1603,471,1693,497"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="715,471,808,497"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2685,316,2813,343"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="144,316,275,343"><area shape="rect" href="classifierTraits_8h.html" title="osl/move_classifier/classifierTraits.h" alt="" coords="505,393,751,420"><area shape="rect" href="ptypeEvalTraits_8h.html" title="osl/eval/ptypeEvalTraits.h" alt="" coords="93,161,272,188"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="2248,316,2392,343"><area shape="rect" href="progress32_8h.html" title="osl/progress/progress32.h" alt="" coords="2931,471,3117,497"><area shape="rect" href="progress16_8h.html" title="osl/progress/progress16.h" alt="" coords="2981,548,3168,575"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1535,161,1703,188"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="2181,471,2291,497"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="2473,239,2596,265"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1603,316,1725,343"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="299,316,485,343"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1851,316,1992,343"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="885,316,976,343"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1448,239,1560,265"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="1171,239,1373,265"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1163,316,1427,343"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1584,239,1883,265"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="2008,239,2131,265"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="2016,316,2123,343"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="991,393,1113,420"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1731,393,1875,420"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="1101,471,1224,497"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="2467,316,2611,343"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="pieceEval_8tcc__dep__incl.gif" border="0" usemap="#pieceEval.tccdep_map" alt=""></center>
+<map name="pieceEval.tccdep_map">
+<area shape="rect" href="pieceEval_8cc.html" title="pieceEval.cc" alt="" coords="8,84,107,111"></map>
+</div>
+
+<p>
+<a href="pieceEval_8tcc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval.html">osl::eval</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1eval_1_1SelectSafePieces.html">osl::eval::SelectSafePieces&lt; P &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">安全な指手を選ぶ.  <a href="structosl_1_1eval_1_1SelectSafePieces.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1eval_1_1TakeBackValue.html">osl::eval::TakeBackValue</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval.html">osl::eval::captureVal</a> (Player P)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">P が PTYPE の駒を取った時の値  <a href="pieceEval_8tcc.html"></a><br></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>piece.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>piece.h</h1><a href="piece_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _PIECE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _PIECE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">class </span>Piece;
+<a name="l00012"></a>00012   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a70422d432ea203293983c215f392ca94">operator==</a>(Piece l, Piece r);
+<a name="l00019"></a><a class="code" href="classosl_1_1Piece.html">00019</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>
+<a name="l00020"></a>00020   {
+<a name="l00021"></a><a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">00021</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>;
+<a name="l00022"></a><a class="code" href="classosl_1_1Piece.html#a721c65210572515422b41d3d48e3ad01">00022</a>     <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<span class="keywordtype">int</span> p) : <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>(p)
+<a name="l00023"></a>00023     {
+<a name="l00024"></a>00024     }
+<a name="l00025"></a>00025   <span class="keyword">public</span>:
+<a name="l00026"></a><a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">00026</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">SIZE</a>=40;
+<a name="l00027"></a><a class="code" href="classosl_1_1Piece.html#a344a7b40527f2f3499099009b3070553">00027</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#a344a7b40527f2f3499099009b3070553">makeDirect</a>(<span class="keywordtype">int</span> value) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(value); }
+<a name="l00028"></a><a class="code" href="classosl_1_1Piece.html#a30eaa099a2023eea9bf114f974f9e9fb">00028</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Piece.html#a30eaa099a2023eea9bf114f974f9e9fb">intValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>; }
+<a name="l00029"></a><a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">00029</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">EMPTY</a>()  { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>,0,<a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>()); }
+<a name="l00030"></a><a class="code" href="classosl_1_1Piece.html#afa54223b872a4218a1fd2e7fe13a0559">00030</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#afa54223b872a4218a1fd2e7fe13a0559">EDGE</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">PTYPE_EDGE</a>,0,<a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>()); }
+<a name="l00031"></a>00031     
+<a name="l00032"></a><a class="code" href="classosl_1_1Piece.html">00032</a>     <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>, <span class="keywordtype">int</span> num, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Piece.html">position</a>)
+<a name="l00033"></a>00033       : <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>((static_cast&lt;int&gt;(owner)&lt;&lt;20)
+<a name="l00034"></a>00034               |(static_cast&lt;int&gt;(ptype)&lt;&lt;16)
+<a name="l00035"></a>00035               |((num)&lt;&lt;8)| position.uintValue())
+<a name="l00036"></a>00036     {
+<a name="l00037"></a>00037     }
+<a name="l00038"></a><a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">00038</a>     <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>() : <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>(<a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">EMPTY</a>().<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>)
+<a name="l00039"></a>00039     {
+<a name="l00040"></a>00040     }
+<a name="l00044"></a>00044     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html" title="玉を作る">makeKing</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>, <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Piece.html">position</a>);
+<a name="l00045"></a>00045 
+<a name="l00046"></a><a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">00046</a>     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()<span class="keyword"> const </span>{
+<a name="l00047"></a>00047       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&gt;&gt;16)&amp;0xf);
+<a name="l00048"></a>00048     }
+<a name="l00049"></a><a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">00049</a>     <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>()<span class="keyword"> const </span>{
+<a name="l00050"></a>00050       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&gt;&gt;16);
+<a name="l00051"></a>00051     }
+<a name="l00052"></a>00052 
+<a name="l00053"></a><a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">00053</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">number</a>()<span class="keyword"> const </span>{
+<a name="l00054"></a>00054       <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&gt;&gt;8)&amp;0xff;
+<a name="l00055"></a>00055     }
+<a name="l00056"></a>00056 
+<a name="l00057"></a><a class="code" href="classosl_1_1Piece.html">00057</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Piece.html">position</a>()<span class="keyword"> const </span>{
+<a name="l00058"></a>00058       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Position.html#dc20de0fed58977f69b2035df5b0f429">Position::makeDirect</a>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&amp;0xff);
+<a name="l00059"></a>00059     }
+<a name="l00060"></a>00060 
+<a name="l00061"></a><a class="code" href="classosl_1_1Piece.html#a6156855bd84515bb82defe29959f1950">00061</a>     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>&amp; <a class="code" href="classosl_1_1Piece.html#a6156855bd84515bb82defe29959f1950">operator+=</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset) {
+<a name="l00062"></a>00062       <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a> += offset.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>();
+<a name="l00063"></a>00063       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00064"></a>00064     }
+<a name="l00065"></a>00065 
+<a name="l00066"></a><a class="code" href="classosl_1_1Piece.html">00066</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1Piece.html">setPosition</a>(<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="classosl_1_1Piece.html">position</a>) {
+<a name="l00067"></a>00067       <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a> = (<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&amp;0xfffffe00)+position.<a class="code" href="classosl_1_1Position.html#52d0b7a3a6b06a20ee7c9c302d536e3a">uintValue</a>();
+<a name="l00068"></a>00068     }
+<a name="l00069"></a>00069   <span class="keyword">private</span>:
+<a name="l00070"></a><a class="code" href="classosl_1_1Piece.html">00070</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>(Int2Type&lt;BLACK&gt;)<span class="keyword"> const </span>{
+<a name="l00071"></a>00071       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>)&amp;0xfff000ff)&gt;0;
+<a name="l00072"></a>00072     }
+<a name="l00073"></a><a class="code" href="classosl_1_1Piece.html">00073</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>(Int2Type&lt;WHITE&gt;)<span class="keyword"> const </span>{
+<a name="l00074"></a>00074       <span class="keywordflow">return</span> (static_cast&lt;unsigned int&gt;(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>)&amp;0xfff000ff)&gt;0xfff00000;
+<a name="l00075"></a>00075     }
+<a name="l00076"></a>00076   <span class="keyword">public</span>:
+<a name="l00083"></a>00083     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00084"></a><a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15">00084</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>(Int2Type&lt;P&gt;()); }
+<a name="l00089"></a><a class="code" href="classosl_1_1Piece.html#af33de836c90fbe316b10d19251388edf">00089</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>)<span class="keyword"> const</span>
+<a name="l00090"></a>00090 <span class="keyword">    </span>{
+<a name="l00091"></a>00091       <span class="keywordflow">if</span> (owner == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00092"></a>00092         <span class="keywordflow">return</span> isOnBoardByOwner&lt;BLACK&gt;();
+<a name="l00093"></a>00093       <span class="keywordflow">else</span>
+<a name="l00094"></a>00094         <span class="keywordflow">return</span> isOnBoardByOwner&lt;WHITE&gt;();
+<a name="l00095"></a>00095     }
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097     <span class="comment">/* PROMOTE不可なpieceに適用不可 */</span>
+<a name="l00098"></a><a class="code" href="classosl_1_1Piece.html#a6d883e57a3bb552b6100394ae841487f">00098</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#a6d883e57a3bb552b6100394ae841487f">promote</a>()<span class="keyword"> const </span>{
+<a name="l00099"></a>00099       assert(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>(<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()));
+<a name="l00100"></a>00100       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>-0x80000);
+<a name="l00101"></a>00101     }
+<a name="l00102"></a>00102 
+<a name="l00103"></a>00103     <span class="comment">/* PROMOTE不可なpieceに適用可  */</span>
+<a name="l00104"></a><a class="code" href="classosl_1_1Piece.html#a744e85405f48a3cf3216ec1a504bd7e6">00104</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#a744e85405f48a3cf3216ec1a504bd7e6">unpromote</a>()<span class="keyword"> const </span>{
+<a name="l00105"></a>00105       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>((<span class="keywordtype">int</span>)<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>|0x80000);
+<a name="l00106"></a>00106     }
+<a name="l00107"></a>00107 
+<a name="l00112"></a><a class="code" href="classosl_1_1Piece.html#a5853d499cce8f949fa654f242b292a10">00112</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#a5853d499cce8f949fa654f242b292a10" title="取られたpieceを作成.">captured</a>()<span class="keyword"> const </span>{
+<a name="l00113"></a>00113       <span class="comment">// return (Piece)((((int)piece|0x80000)&amp;0xffffff00)^0xfff00000);</span>
+<a name="l00114"></a>00114       <span class="comment">// をoptimizeする</span>
+<a name="l00115"></a>00115       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>((<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&amp;0xfff7ff00)^0xfff80000);
+<a name="l00116"></a>00116     }
+<a name="l00117"></a>00117 
+<a name="l00118"></a><a class="code" href="classosl_1_1Piece.html#afefec7037c165166c7a13bb6e18d8568">00118</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#afefec7037c165166c7a13bb6e18d8568">promoteWithMask</a>(<span class="keywordtype">int</span> promote_mask)<span class="keyword"> const </span>{
+<a name="l00119"></a>00119       assert(! (<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>() &amp;&amp; promote_mask));
+<a name="l00120"></a>00120       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a> - promote_mask);
+<a name="l00121"></a>00121     }
+<a name="l00122"></a><a class="code" href="classosl_1_1Piece.html">00122</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html">unpromoteWithMask</a>(<span class="keywordtype">int</span> promote_mask)<span class="keyword"> const </span>{
+<a name="l00123"></a>00123       assert(<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>() || (promote_mask == 0));
+<a name="l00124"></a>00124       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7ba7d6d7b3a70444b1b1b28f1392b03b">Piece</a>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a> + promote_mask);
+<a name="l00125"></a>00125     }
+<a name="l00126"></a>00126 
+<a name="l00127"></a><a class="code" href="classosl_1_1Piece.html#a1e05c06ff00a8101c0cd449bf361b32f">00127</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#a1e05c06ff00a8101c0cd449bf361b32f">checkPromote</a>(<span class="keywordtype">bool</span> promotep)<span class="keyword"> const </span>{
+<a name="l00128"></a>00128       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#afefec7037c165166c7a13bb6e18d8568">promoteWithMask</a>(promotep&lt;&lt;19);
+<a name="l00129"></a>00129     }
+<a name="l00130"></a><a class="code" href="classosl_1_1Piece.html">00130</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html">checkUnpromote</a>(<span class="keywordtype">bool</span> promotep)<span class="keyword"> const </span>{
+<a name="l00131"></a>00131       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html">unpromoteWithMask</a>(promotep&lt;&lt;19);
+<a name="l00132"></a>00132     }
+<a name="l00133"></a>00133 
+<a name="l00137"></a><a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92">00137</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&amp;(1&lt;&lt;19))==0; }
+<a name="l00138"></a>00138 
+<a name="l00143"></a><a class="code" href="classosl_1_1Piece.html#ae8e067b09d7aa8747e17bd19fc39be21">00143</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#ae8e067b09d7aa8747e17bd19fc39be21" title="promote可能な種類の駒がpromoteしているかどうかをチェックする">isPromotedNotKingGold</a>()<span class="keyword"> const </span>{
+<a name="l00144"></a>00144       assert(<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()!=<a class="code" href="namespaceosl.html">KING</a> &amp;&amp; <a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()!=<a class="code" href="namespaceosl.html">GOLD</a>);
+<a name="l00145"></a>00145       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>();
+<a name="l00146"></a>00146     }
+<a name="l00147"></a>00147 
+<a name="l00148"></a>00148     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>() <span class="keyword">const</span>;
+<a name="l00149"></a>00149     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">isEdge</a>() <span class="keyword">const</span>;
+<a name="l00150"></a>00150     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>() <span class="keyword">const</span>;
+<a name="l00151"></a>00151     <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>() <span class="keyword">const</span>;
+<a name="l00152"></a>00152 
+<a name="l00153"></a>00153   <span class="keyword">private</span>:
+<a name="l00164"></a><a class="code" href="classosl_1_1Piece.html">00164</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか?">canMoveOn</a>(Int2Type&lt;BLACK&gt;)<span class="keyword"> const </span>{
+<a name="l00165"></a>00165       <span class="keywordflow">return</span> (static_cast&lt;unsigned int&gt;(<a class="code" href="classosl_1_1Piece.html#afa54223b872a4218a1fd2e7fe13a0559">EDGE</a>().<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>)
+<a name="l00166"></a>00166               &lt; (static_cast&lt;unsigned int&gt;(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>)-1));
+<a name="l00167"></a>00167     }
+<a name="l00174"></a><a class="code" href="classosl_1_1Piece.html">00174</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか?">canMoveOn</a>(Int2Type&lt;WHITE&gt;)<span class="keyword"> const </span>{
+<a name="l00175"></a>00175       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">EMPTY</a>().<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a> &lt;= <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>;
+<a name="l00176"></a>00176     }
+<a name="l00177"></a>00177   <span class="keyword">public</span>:
+<a name="l00182"></a>00182     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00183"></a><a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27">00183</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか?">canMoveOn</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか?">canMoveOn</a>(Int2Type&lt;P&gt;()); }
+<a name="l00184"></a>00184 
+<a name="l00185"></a><a class="code" href="classosl_1_1Piece.html#ac37e0660b30916a1418962ccfea88755">00185</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか?">canMoveOn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl)<span class="keyword"> const</span>{
+<a name="l00186"></a>00186       <span class="keywordflow">if</span>(pl==<a class="code" href="namespaceosl.html">BLACK</a>) 
+<a name="l00187"></a>00187         <span class="keywordflow">return</span> canMoveOn&lt;BLACK&gt;();
+<a name="l00188"></a>00188       <span class="keywordflow">else</span> 
+<a name="l00189"></a>00189         <span class="keywordflow">return</span> canMoveOn&lt;WHITE&gt;();
+<a name="l00190"></a>00190     }
+<a name="l00191"></a>00191 
+<a name="l00192"></a><a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">00192</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a83cad658cb1cf6e5fcb95f1e7e1b5f1b">isOnBoard</a>()<span class="keyword"> const </span>{
+<a name="l00193"></a>00193       assert(<a class="code" href="classosl_1_1Piece.html">position</a>().<a class="code" href="namespaceosl.html#a63ab7834f1c22ef9ce63a4ade2584e99">isValid</a>());
+<a name="l00194"></a>00194       <span class="keywordflow">return</span> ! <a class="code" href="classosl_1_1Piece.html">position</a>().<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>();
+<a name="l00195"></a>00195     }
+<a name="l00200"></a><a class="code" href="classosl_1_1Piece.html">00200</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1Piece.html" title="pのgetPtypeOがptypeOと一致していたら0を 一致していなかった負の値を返す">ptypeOMask</a>(<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> <a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>)<span class="keyword"> const </span>{
+<a name="l00201"></a>00201       <span class="keyword">const</span> <span class="keywordtype">int</span> ret= -((<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&amp;0x00ff0000)^
+<a name="l00202"></a>00202                        ((static_cast&lt;int&gt;(ptypeO)&lt;&lt;16)&amp;0x00ff0000));
+<a name="l00203"></a>00203       assert( (this-&gt;<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>()==ptypeO &amp;&amp; ret==0) ||
+<a name="l00204"></a>00204               (this-&gt;<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>()!=ptypeO &amp;&amp; ret&lt;0));
+<a name="l00205"></a>00205       <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(ret);
+<a name="l00206"></a>00206     }
+<a name="l00207"></a>00207   };
+<a name="l00208"></a>00208 
+<a name="l00209"></a><a class="code" href="namespaceosl.html#a4e9811dde3687fd43b63041448804d58">00209</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a51efc781e222e1b769630d1eaf6a40e3">operator&lt;</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> l, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> r)
+<a name="l00210"></a>00210   {
+<a name="l00211"></a>00211     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1Piece.html#a30eaa099a2023eea9bf114f974f9e9fb">intValue</a>() &lt; r.<a class="code" href="classosl_1_1Piece.html#a30eaa099a2023eea9bf114f974f9e9fb">intValue</a>();
+<a name="l00212"></a>00212   }
+<a name="l00213"></a><a class="code" href="namespaceosl.html#a916210aca112c62a7d6713f598fae178">00213</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a70422d432ea203293983c215f392ca94">operator==</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> l, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> r)
+<a name="l00214"></a>00214   {
+<a name="l00215"></a>00215     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1Piece.html#a30eaa099a2023eea9bf114f974f9e9fb">intValue</a>() == r.<a class="code" href="classosl_1_1Piece.html#a30eaa099a2023eea9bf114f974f9e9fb">intValue</a>();
+<a name="l00216"></a>00216   }
+<a name="l00217"></a><a class="code" href="namespaceosl.html#af246aa730377aae27e03aa04940d2006">00217</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a6c9d63268b3baf0225f14dcbc1ff1daa">operator!=</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> l, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> r)
+<a name="l00218"></a>00218   {
+<a name="l00219"></a>00219     <span class="keywordflow">return</span> ! (l == r);
+<a name="l00220"></a>00220   }
+<a name="l00221"></a>00221 
+<a name="l00222"></a><a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">00222</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">Piece::isEmpty</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<span class="keyword">this</span> == <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">EMPTY</a>(); }
+<a name="l00223"></a><a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">00223</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> Piece::isEdge()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<span class="keyword">this</span> == <a class="code" href="classosl_1_1Piece.html#afa54223b872a4218a1fd2e7fe13a0559">EDGE</a>(); }
+<a name="l00224"></a><a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">00224</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#ae1c9ab3a67f7d425af2c3a910207c831" title="EMPTY, EDGEではない">Piece::isPiece</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>() &amp;&amp; !<a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">isEdge</a>(); }
+<a name="l00225"></a><a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">00225</a>   <span class="keyword">inline</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">Piece::owner</a>()<span class="keyword"> const</span>
+<a name="l00226"></a>00226 <span class="keyword">  </span>{
+<a name="l00227"></a>00227     assert(<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>());
+<a name="l00228"></a>00228     <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a><span class="keyword">&gt;</span>(<a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>&gt;&gt;20);
+<a name="l00229"></a>00229   }
+<a name="l00230"></a>00230 
+<a name="l00231"></a>00231 
+<a name="l00232"></a>00232   std::ostream&amp; <a class="code" href="namespaceosl.html#ade332bb9130536a94fe4286a42701626">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="classosl_1_1Piece.html#a44a5424d6226b547651eb2b279f010cf">piece</a>);
+<a name="l00233"></a>00233 }
+<a name="l00234"></a>00234 
+<a name="l00235"></a>00235 <span class="preprocessor">#endif </span><span class="comment">/* _PIECE_H */</span>
+<a name="l00236"></a>00236 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00237"></a>00237 <span class="comment">// ;;; mode:c++</span>
+<a name="l00238"></a>00238 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00239"></a>00239 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

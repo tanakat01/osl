@@ -1,0 +1,1872 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::search::SearchState2Core</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1SearchState2Core.html">SearchState2Core</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::search::SearchState2Core</h1><!-- doxytag: class="osl::search::SearchState2Core" --><code>#include &lt;<a class="el" href="searchState2_8h-source.html">searchState2.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::SearchState2Coreに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SearchState2Core__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1SearchState2Core__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1SearchState2Core__inherit__map">
+<area shape="rect" href="classosl_1_1search_1_1SearchState2.html" title="SearchFramework のうち，template parameter を含まない部分." alt="" coords="20,84,207,111"><area shape="rect" href="classosl_1_1search_1_1AlphaBeta2Tree.html" title="&quot;tree&quot; of AlphaBeta2, copied by split" alt="" coords="15,161,212,188"><area shape="rect" href="classosl_1_1search_1_1AlphaBeta2.html" title="AlphaBeta の書き直し版" alt="" coords="28,239,199,265"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::SearchState2Coreのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SearchState2Core__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1SearchState2Core__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1search_1_1SearchState2Core__coll__map">
+<area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="osl::effect::NumSimpleEffect\&lt; PawnMaskState \&gt;" alt="" coords="1653,85,1984,112"><area shape="rect" href="classosl_1_1effect_1_1NumSimpleEffect.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きonBoardMask (PieceMask) 盤上にある駒..." alt="" coords="856,56,1123,83"><area shape="rect" href="structState.html" title="State" alt="" coords="299,29,355,56"><area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="1555,223,2083,249"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="649,237,1329,264"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="1752,273,1885,300"><area shape="rect" href="classosl_1_1search_1_1RecordStack2.html" title="SimpleHashRecord* のstack." alt="" coords="1727,324,1911,351"><area shape="rect" href="classosl_1_1RepetitionCounter.html" title="千日手の検出." alt="" coords="1739,375,1899,401"><area shape="rect" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack." alt="" coords="1727,425,1911,452"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1SearchState2Core-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#e8275f54ce2d067d8f895cd31cf4a0b2cd01b5b77aa0663882b04db81aa99ede">MaxDepth</a> =  64
+ }</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#ae40d1fa3bc99dfeee6590ba95c60ed3">checkmate_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#8a210e019d8be8e808f90ee28c225efb">SearchState2Core</a> (const NumEffectState &amp;s, <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> &amp;checker)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#185db520fa11eb7d6e3ec77763e868cc">~SearchState2Core</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#c4423d8d55f0114c2a12b68d11c1273b">curDepth</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b9e44cd356fb4593490b22980608df2c">setState</a> (const NumEffectState &amp;s)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> のコピーを行う.  <a href="#b9e44cd356fb4593490b22980608df2c"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#32b8fa245506f5c7647e90b440bfb552">setHistory</a> (const <a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> &amp;h)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#d28ffe743d08821b9237ee6d2c8018ef">hasLastRecord</a> (unsigned int n=0) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#9920185d969d8a4729c3cb238c7ce5f3">lastRecord</a> (unsigned int n=0)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#865650aacb315adc4619a898fcf7f1ef">lastRecord</a> (unsigned int n=0) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#c2c8a2890907a50d83c3574796fd74a7">rootRecord</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3b7c6d368509aec279b5393d242cef48">setCurrentRecord</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#bb31ab9e994823761fcb22c2c5cc63a0">setRootRecord</a> (<a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *root)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#dbcef3aa358e7ea458b527a0a051a436">setKillerMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> best_move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#05f2b44bb147e7cb14b65046da2a6adb">getBigramKillerMoves</a> (<a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#bfe2f320e9241f1a28110b31542e584e">getKillerMoves</a> (<a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#9da7e5743d692440c2b8768016f2c32a">bigramKillerMove</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#152e40f5f0dd39891c281dcdd3de4b85">setBigramKillerMove</a> (const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a> &amp;killers)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#d7b16e60def9c50d13cbea3ed82ec4c2">pushPass</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b144b04d247af2809c780ea107f049bb">popPass</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, class Function&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#dff59af7c73904fb71af78b15cf27794">doUndoMoveOrPass</a> (const HashKey &amp;new_hash, <a class="el" href="classosl_1_1Move.html">Move</a> move, Function &amp;f)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">まともなdoUndo  <a href="#dff59af7c73904fb71af78b15cf27794"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3eac0250363a52b0abff0856ad8295bb">makeMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#2bb8c1b80836d823b6e984faadb13e82">lastMove</a> (int i=1) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#9ca4386f68723a8dc29807de4673c1c2">history</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1RecordStack2.html">RecordStack2</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#ded51d12b913a3cf8c4a4e2d336c35b7">recordHistory</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#18ada560a359b04a06691a6fcc26484c">path</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const NumEffectState &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#2c141e3f433a55b32281a089b55e085e">state</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#349d311f65dc6c210cc2b04fe00251da">checkmateSearcher</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#69aa9f8610ffbe3b3b7ef98464a72b2f">repetitionCounter</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const HashKey &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#20f9cccd3be1d103746208ce98124e02">currentHash</a> () const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, class Function&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#35b48f587858bd86bf00e63c3cf973d8">doUndoMoveLight</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move, Function &amp;f)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">軽量化版 doUndo 千日手情報や, <a class="el" href="namespaceosl_1_1hash.html" title="ハッシュ">hash</a> を更新しない  <a href="#35b48f587858bd86bf00e63c3cf973d8"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#29362c62db9eb5e4e6dde697d7a81f78">isLosingState</a> (int node_limit)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#76e2cf42c91f741a2e09f6be5c5a4570">isWinningState</a> (int node_limit, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;checkmate_move, <a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;age)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#f11525e29645b278eb2e897abe7d01a7">isWinningStateShort</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;checkmate_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">FixedDepthSearcher を呼ぶ  <a href="#f11525e29645b278eb2e897abe7d01a7"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#4c84a73af21398be9a99278b59fbe730">isThreatmateState</a> (int node_limit, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;threatmate_move, <a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;age)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">P の手番でPの玉に詰めろがかかっているかどうか  <a href="#4c84a73af21398be9a99278b59fbe730"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#e3063dee6dade844e0d0fef3ebbcf58f">isThreatmateStateShort</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;threatmate_move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#7ae6495564f4bac6bff41bafbebfe6e7">abort</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#fb5753c5afd1eee38023e196e849c21b">abort</a> (<a class="el" href="classosl_1_1Move.html">Move</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#c8befea51c5cedc5ed5e65ca1e267080">tryThreatmate</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#9ceab1237cc26ddcdb11cdd5a76e8b09">makePV</a> (<a class="el" href="classosl_1_1Move.html">Move</a> m)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#5152edb8975f21f65273ce1eb5f597b7">initPV</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b5dcb1601db2321adefc2a4d2f17a62d">countCheckAfterThreatmate</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn, int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>=1) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">turn の側が連続王手で詰ろを逃れている回数  <a href="#b5dcb1601db2321adefc2a4d2f17a62d"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#ba67a80355bfc243cf8fa6f170e15dac">countCheckAfterThreatmateSacrifice</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn, int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>=1) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#aa7ad599e5bcdeb4afd9537c17df8a81">makePV</a> (<a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a> &amp;parent, <a class="el" href="classosl_1_1Move.html">Move</a> m, <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a> &amp;<a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f0a81c2346962e7dea53d42434b9e90">pv</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#9df72a723e7ecbe936304bec36b47c74">stop</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static CArray&lt; int, MaxDepth &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b0152e7345c2bcfa0b862056e96832f1">depth_node_count_quiesce</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a6">NodeType</a> { <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a6cfe6405b1747a90a3871d69d9fbaff02">PvNode</a> =  0, 
+<a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a67ed606a8f199141343c6d574a5146f59">AllNode</a> =  1, 
+<a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a634fd67e8e1b593782a20aaa965467400">CutNode</a> =  -1
+ }</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef FixedCapacityVector<br>
+&lt; <a class="el" href="classosl_1_1Move.html">Move</a>, MaxDepth &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1RecordStack2.html">RecordStack2</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#854030ee207363ca7c85843e99f7af4c">record_stack</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#f522b15305561530169bf953822adef0">repetition_counter</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr<br>
+&lt; <a class="el" href="structosl_1_1search_1_1SearchState2Shared.html">SearchState2Shared</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#5d35bcc007630f7d3ed2a21214f09b52">shared</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">CArray&lt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a>, MaxDepth &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f0a81c2346962e7dea53d42434b9e90">pv</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">CArray&lt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a6">NodeType</a>, MaxDepth &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#de6fda1dee2272c1f425edd49a8911c3">node_type</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#44f00f861ab6677a88056aa902e31e33">pushBeforeApply</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ApplyMoveの前に行うこと  <a href="#44f00f861ab6677a88056aa902e31e33"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#90e553e7f4088a07e0e7d29b953b75ee">updateRepetitionCounterAfterMove</a> (const HashKey &amp;new_hash)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる  <a href="#90e553e7f4088a07e0e7d29b953b75ee"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b1c82977d5781e3e998e13817ecea872">popAfterApply</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">ApplyMoveの後に行うこと  <a href="#b1c82977d5781e3e998e13817ecea872"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">NumEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b09fbba47a44dd1129d7995b3c893a96">current_state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#178ceb6696c7e7f22d89f1f2652abac8">checkmate_searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3fc58894fddad04c28c988290476432a">current_path</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#5c427b427c7c6ec0520227861197cf71">move_history</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#65dd65871c1694253f397dc8fb9a6bce">root_depth</a></td></tr>
+
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#4d2ca7709650825d9a1c90917c84ecf7">AlphaBeta2Parallel</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b55818275eba300d5ef960f251977ea4">Updator</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1SearchState2Core_1_1UpdateWrapper.html">UpdateWrapper</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1SearchState2Core_1_1Updator.html">Updator</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00085">85</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="ae40d1fa3bc99dfeee6590ba95c60ed3"></a><!-- doxytag: member="osl::search::SearchState2Core::checkmate_t" ref="ae40d1fa3bc99dfeee6590ba95c60ed3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a> <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::search::SearchState2Core::checkmate_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00090">90</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0f955f0f9b325978836510ab053dcee4"></a><!-- doxytag: member="osl::search::SearchState2Core::PVVector" ref="0f955f0f9b325978836510ab053dcee4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef FixedCapacityVector&lt;<a class="el" href="classosl_1_1Move.html">Move</a>,MaxDepth&gt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">osl::search::SearchState2Core::PVVector</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00108">108</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="e8275f54ce2d067d8f895cd31cf4a0b2"></a><!-- doxytag: member="osl::search::SearchState2Core::@35" ref="e8275f54ce2d067d8f895cd31cf4a0b2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="e8275f54ce2d067d8f895cd31cf4a0b2cd01b5b77aa0663882b04db81aa99ede"></a><!-- doxytag: member="MaxDepth" ref="e8275f54ce2d067d8f895cd31cf4a0b2cd01b5b77aa0663882b04db81aa99ede" args="" -->MaxDepth</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00089">89</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c36b746dd867ecfed26ddb060f4f1a6"></a><!-- doxytag: member="osl::search::SearchState2Core::NodeType" ref="3c36b746dd867ecfed26ddb060f4f1a6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a6">osl::search::SearchState2Core::NodeType</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="3c36b746dd867ecfed26ddb060f4f1a6cfe6405b1747a90a3871d69d9fbaff02"></a><!-- doxytag: member="PvNode" ref="3c36b746dd867ecfed26ddb060f4f1a6cfe6405b1747a90a3871d69d9fbaff02" args="" -->PvNode</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="3c36b746dd867ecfed26ddb060f4f1a67ed606a8f199141343c6d574a5146f59"></a><!-- doxytag: member="AllNode" ref="3c36b746dd867ecfed26ddb060f4f1a67ed606a8f199141343c6d574a5146f59" args="" -->AllNode</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="3c36b746dd867ecfed26ddb060f4f1a634fd67e8e1b593782a20aaa965467400"></a><!-- doxytag: member="CutNode" ref="3c36b746dd867ecfed26ddb060f4f1a634fd67e8e1b593782a20aaa965467400" args="" -->CutNode</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00110">110</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="8a210e019d8be8e808f90ee28c225efb"></a><!-- doxytag: member="osl::search::SearchState2Core::SearchState2Core" ref="8a210e019d8be8e808f90ee28c225efb" args="(const NumEffectState &amp;s, checkmate_t &amp;checker)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::SearchState2Core::SearchState2Core           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>checker</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00127">hasLastRecord()</a>, と <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="185db520fa11eb7d6e3ec77763e868cc"></a><!-- doxytag: member="osl::search::SearchState2Core::~SearchState2Core" ref="185db520fa11eb7d6e3ec77763e868cc" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::search::SearchState2Core::~SearchState2Core           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="c4423d8d55f0114c2a12b68d11c1273b"></a><!-- doxytag: member="osl::search::SearchState2Core::curDepth" ref="c4423d8d55f0114c2a12b68d11c1273b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SearchState2Core::curDepth           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00278">history()</a>, <a class="el" href="searchState2_8h-source.html#l00103">root_depth</a>, と <a class="el" href="moveStack_8h-source.html#l00034">osl::container::MoveStack::size()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01200">osl::search::AlphaBeta2Tree::alphaBetaSearch()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="searchState2_8h-source.html#l00175">getKillerMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00386">initPV()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00103">osl::search::AlphaBeta2Tree::makeGenerator()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>, <a class="el" href="searchState2_8h-source.html#l00381">makePV()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="searchState2_8h-source.html#l00204">pushBeforeApply()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00665">osl::search::QuiescenceSearch2&lt; EvalT &gt;::recordGeneration()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00277">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="searchState2_8h-source.html#l00143">setCurrentRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00156">setKillerMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01739">osl::search::AlphaBeta2::setRoot()</a>, <a class="el" href="searchState2_8h-source.html#l00148">setRootRecord()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>, と <a class="el" href="searchState2_8h-source.html#l00368">tryThreatmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b9e44cd356fb4593490b22980608df2c"></a><!-- doxytag: member="osl::search::SearchState2Core::setState" ref="b9e44cd356fb4593490b22980608df2c" args="(const NumEffectState &amp;s)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::setState           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> のコピーを行う. 
+<p>
+this-&gt;<a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> は探索終了後も保存されるが，探索中に exception が起こると 破壊されている 
+<p><a class="el" href="classosl_1_1search_1_1SearchState2.html#55b28d185fb535271edfa1659c39ceec">osl::search::SearchState2</a>で再定義されています。</p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8cc-source.html#l00018">osl::search::RecordStack2::clear()</a>, <a class="el" href="classosl_1_1container_1_1MoveStack.html#a1675319781ca58cfa0fe89bdde4219b8">osl::container::MoveStack::clear()</a>, <a class="el" href="repetitionCounter_8cc-source.html#l00026">osl::RepetitionCounter::clear()</a>, <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="repetitionCounter_8cc-source.html#l00080">osl::RepetitionCounter::push()</a>, <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>, <a class="el" href="searchState2_8h-source.html#l00106">repetition_counter</a>, <a class="el" href="searchState2_8h-source.html#l00103">root_depth</a>, <a class="el" href="searchState2_8h-source.html#l00107">shared</a>, と <a class="el" href="moveStack_8h-source.html#l00034">osl::container::MoveStack::size()</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00051">SearchState2Core()</a>, と <a class="el" href="searchState2_8cc-source.html#l00155">osl::search::SearchState2::setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="32b8fa245506f5c7647e90b440bfb552"></a><!-- doxytag: member="osl::search::SearchState2Core::setHistory" ref="32b8fa245506f5c7647e90b440bfb552" args="(const MoveStack &amp;h)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::setHistory           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>h</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>, <a class="el" href="searchState2_8h-source.html#l00278">history()</a>, <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="searchState2_8h-source.html#l00103">root_depth</a>, <a class="el" href="moveStack_8h-source.html#l00034">osl::container::MoveStack::size()</a>, と <a class="el" href="pathEncoding_8h-source.html#l00058">osl::PathEncoding::turn()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d28ffe743d08821b9237ee6d2c8018ef"></a><!-- doxytag: member="osl::search::SearchState2Core::hasLastRecord" ref="d28ffe743d08821b9237ee6d2c8018ef" args="(unsigned int n=0) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::hasLastRecord           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>n</em> = <code>0</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00127">127</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00060">osl::search::RecordStack2::hasLastRecord()</a>, と <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="searchState2_8h-source.html#l00393">countCheckAfterThreatmate()</a>, <a class="el" href="searchState2_8h-source.html#l00408">countCheckAfterThreatmateSacrifice()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="searchState2_8cc-source.html#l00051">SearchState2Core()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9920185d969d8a4729c3cb238c7ce5f3"></a><!-- doxytag: member="osl::search::SearchState2Core::lastRecord" ref="9920185d969d8a4729c3cb238c7ce5f3" args="(unsigned int n=0)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a>* osl::search::SearchState2Core::lastRecord           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>n</em> = <code>0</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00131">131</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00042">osl::search::RecordStack2::lastRecord()</a>, と <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="searchState2_8h-source.html#l00393">countCheckAfterThreatmate()</a>, <a class="el" href="searchState2_8h-source.html#l00408">countCheckAfterThreatmateSacrifice()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00876">osl::search::AlphaBeta2Tree::quiesceExp()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="865650aacb315adc4619a898fcf7f1ef"></a><!-- doxytag: member="osl::search::SearchState2Core::lastRecord" ref="865650aacb315adc4619a898fcf7f1ef" args="(unsigned int n=0) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a>* osl::search::SearchState2Core::lastRecord           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>n</em> = <code>0</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00135">135</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00042">osl::search::RecordStack2::lastRecord()</a>, と <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c2c8a2890907a50d83c3574796fd74a7"></a><!-- doxytag: member="osl::search::SearchState2Core::rootRecord" ref="c2c8a2890907a50d83c3574796fd74a7" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a>* osl::search::SearchState2Core::rootRecord           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00139">139</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>, と <a class="el" href="searchState2_8h-source.html#l00047">osl::search::RecordStack2::rootRecord()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3b7c6d368509aec279b5393d242cef48"></a><!-- doxytag: member="osl::search::SearchState2Core::setCurrentRecord" ref="3b7c6d368509aec279b5393d242cef48" args="(SimpleHashRecord *r)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::setCurrentRecord           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>r</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00143">143</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>, <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>, <a class="el" href="searchState2_8h-source.html#l00053">osl::search::RecordStack2::setLastRecord()</a>, と <a class="el" href="searchState2_8h-source.html#l00058">osl::search::RecordStack2::size()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00451">osl::search::qallocate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bb31ab9e994823761fcb22c2c5cc63a0"></a><!-- doxytag: member="osl::search::SearchState2Core::setRootRecord" ref="bb31ab9e994823761fcb22c2c5cc63a0" args="(SimpleHashRecord *root)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::setRootRecord           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashRecord.html">SimpleHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>root</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00148">148</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>, <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>, <a class="el" href="searchState2_8h-source.html#l00052">osl::search::RecordStack2::setRootRecord()</a>, と <a class="el" href="searchState2_8h-source.html#l00058">osl::search::RecordStack2::size()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01739">osl::search::AlphaBeta2::setRoot()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dbcef3aa358e7ea458b527a0a051a436"></a><!-- doxytag: member="osl::search::SearchState2Core::setKillerMove" ref="dbcef3aa358e7ea458b527a0a051a436" args="(Move best_move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::setKillerMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1SearchState2.html#a5293b41349e125c20f4747e8d10f515">osl::search::SearchState2</a>で再定義されています。</p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00156">156</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="move_8h-source.html#l00195">osl::Move::isInvalid()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>, と <a class="el" href="searchState2_8h-source.html#l00107">shared</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>, と <a class="el" href="searchState2_8h-source.html#l00447">osl::search::SearchState2::setKillerMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="05f2b44bb147e7cb14b65046da2a6adb"></a><!-- doxytag: member="osl::search::SearchState2Core::getBigramKillerMoves" ref="05f2b44bb147e7cb14b65046da2a6adb" args="(MoveVector &amp;moves) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::getBigramKillerMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00167">167</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="moveStack_8h-source.html#l00027">osl::container::MoveStack::hasLastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="searchState2_8h-source.html#l00107">shared</a>, と <a class="el" href="searchState2_8h-source.html#l00281">state()</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00175">getKillerMoves()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bfe2f320e9241f1a28110b31542e584e"></a><!-- doxytag: member="osl::search::SearchState2Core::getKillerMoves" ref="bfe2f320e9241f1a28110b31542e584e" args="(MoveVector &amp;moves) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::getKillerMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00175">175</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00167">getBigramKillerMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00107">shared</a>, と <a class="el" href="searchState2_8h-source.html#l00281">state()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9da7e5743d692440c2b8768016f2c32a"></a><!-- doxytag: member="osl::search::SearchState2Core::bigramKillerMove" ref="9da7e5743d692440c2b8768016f2c32a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a>&amp; osl::search::SearchState2Core::bigramKillerMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00180">180</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00107">shared</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="152e40f5f0dd39891c281dcdd3de4b85"></a><!-- doxytag: member="osl::search::SearchState2Core::setBigramKillerMove" ref="152e40f5f0dd39891c281dcdd3de4b85" args="(const BigramKillerMove &amp;killers)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::setBigramKillerMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">BigramKillerMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>killers</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00096">96</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00107">shared</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d7b16e60def9c50d13cbea3ed82ec4c2"></a><!-- doxytag: member="osl::search::SearchState2Core::pushPass" ref="d7b16e60def9c50d13cbea3ed82ec4c2" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::pushPass           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00186">186</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="moveStack_8h-source.html#l00024">osl::container::MoveStack::push()</a>, と <a class="el" href="pathEncoding_8h-source.html#l00059">osl::PathEncoding::pushMove()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l01488">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack2()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l01764">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValueWithThreat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b144b04d247af2809c780ea107f049bb"></a><!-- doxytag: member="osl::search::SearchState2Core::popPass" ref="b144b04d247af2809c780ea107f049bb" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::popPass           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00193">193</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="move_8h-source.html#l00073">osl::Move::PASS()</a>, <a class="el" href="moveStack_8h-source.html#l00025">osl::container::MoveStack::pop()</a>, と <a class="el" href="pathEncoding_8h-source.html#l00065">osl::PathEncoding::popMove()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l01488">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack2()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l01764">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValueWithThreat()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="44f00f861ab6677a88056aa902e31e33"></a><!-- doxytag: member="osl::search::SearchState2Core::pushBeforeApply" ref="44f00f861ab6677a88056aa902e31e33" args="(Move move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::pushBeforeApply           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ApplyMoveの前に行うこと 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00204">204</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="searchState2_8h-source.html#l00111">node_type</a>, <a class="el" href="searchState2_8h-source.html#l00039">osl::search::RecordStack2::push()</a>, <a class="el" href="moveStack_8h-source.html#l00024">osl::container::MoveStack::push()</a>, と <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00260">doUndoMoveOrPass()</a>, と <a class="el" href="searchState2_8h-source.html#l00269">makeMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="90e553e7f4088a07e0e7d29b953b75ee"></a><!-- doxytag: member="osl::search::SearchState2Core::updateRepetitionCounterAfterMove" ref="90e553e7f4088a07e0e7d29b953b75ee" args="(const HashKey &amp;new_hash)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::updateRepetitionCounterAfterMove           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_hash</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00242">242</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="repetitionCounter_8cc-source.html#l00080">osl::RepetitionCounter::push()</a>, と <a class="el" href="searchState2_8h-source.html#l00106">repetition_counter</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00269">makeMove()</a>, と <a class="el" href="searchState2_8h-source.html#l00219">osl::search::SearchState2Core::Updator::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b1c82977d5781e3e998e13817ecea872"></a><!-- doxytag: member="osl::search::SearchState2Core::popAfterApply" ref="b1c82977d5781e3e998e13817ecea872" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::popAfterApply           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+ApplyMoveの後に行うこと 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00249">249</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>, <a class="el" href="moveStack_8h-source.html#l00025">osl::container::MoveStack::pop()</a>, <a class="el" href="repetitionCounter_8cc-source.html#l00136">osl::RepetitionCounter::pop()</a>, <a class="el" href="searchState2_8h-source.html#l00040">osl::search::RecordStack2::pop()</a>, <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>, と <a class="el" href="searchState2_8h-source.html#l00106">repetition_counter</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00260">doUndoMoveOrPass()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dff59af7c73904fb71af78b15cf27794"></a><!-- doxytag: member="osl::search::SearchState2Core::doUndoMoveOrPass" ref="dff59af7c73904fb71af78b15cf27794" args="(const HashKey &amp;new_hash, Move move, Function &amp;f)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Function&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::doUndoMoveOrPass           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_hash</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function &amp;&nbsp;</td>
+          <td class="paramname"> <em>f</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+まともなdoUndo 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00260">260</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00249">popAfterApply()</a>, と <a class="el" href="searchState2_8h-source.html#l00204">pushBeforeApply()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00719">osl::search::QuiescenceSearch2&lt; EvalT &gt;::passValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3eac0250363a52b0abff0856ad8295bb"></a><!-- doxytag: member="osl::search::SearchState2Core::makeMove" ref="3eac0250363a52b0abff0856ad8295bb" args="(Move move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::makeMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1AlphaBeta2.html#f0131939b958f0ae632030112e4cf94c">osl::search::AlphaBeta2</a>で再定義されています。</p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00269">269</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00286">currentHash()</a>, <a class="el" href="searchState2_8h-source.html#l00204">pushBeforeApply()</a>, と <a class="el" href="searchState2_8h-source.html#l00242">updateRepetitionCounterAfterMove()</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2bb8c1b80836d823b6e984faadb13e82"></a><!-- doxytag: member="osl::search::SearchState2Core::lastMove" ref="2bb8c1b80836d823b6e984faadb13e82" args="(int i=1) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">Move</a> osl::search::SearchState2Core::lastMove           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>i</em> = <code>1</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00277">277</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="moveStack_8h-source.html#l00028">osl::container::MoveStack::lastMove()</a>, と <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00408">countCheckAfterThreatmateSacrifice()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01488">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack2()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00265">osl::search::MoveGenerator::generateTakeBack()</a>, <a class="el" href="searchState2_8h-source.html#l00167">getBigramKillerMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00303">isLosingState()</a>, <a class="el" href="searchState2_8h-source.html#l00313">isWinningState()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00848">osl::search::AlphaBeta2Tree::quiesceStable()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="searchState2_8h-source.html#l00156">setKillerMove()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01764">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValueWithThreat()</a>, と <a class="el" href="searchState2_8h-source.html#l00368">tryThreatmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9ca4386f68723a8dc29807de4673c1c2"></a><!-- doxytag: member="osl::search::SearchState2Core::history" ref="9ca4386f68723a8dc29807de4673c1c2" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a>&amp; osl::search::SearchState2Core::history           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00278">278</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00102">move_history</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00117">abort()</a>, <a class="el" href="searchState2_8cc-source.html#l00162">osl::search::SearchState2::countSacrificeCheck2()</a>, <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00253">osl::search::MoveGenerator::generateBreakThreatmate()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00223">osl::search::MoveGenerator::generateKingEscape()</a>, と <a class="el" href="searchState2_8cc-source.html#l00088">setHistory()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ded51d12b913a3cf8c4a4e2d336c35b7"></a><!-- doxytag: member="osl::search::SearchState2Core::recordHistory" ref="ded51d12b913a3cf8c4a4e2d336c35b7" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1RecordStack2.html">RecordStack2</a>&amp; osl::search::SearchState2Core::recordHistory           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00279">279</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00162">osl::search::SearchState2::countSacrificeCheck2()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="18ada560a359b04a06691a6fcc26484c"></a><!-- doxytag: member="osl::search::SearchState2Core::path" ref="18ada560a359b04a06691a6fcc26484c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; osl::search::SearchState2Core::path           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00280">280</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8h-source.html#l00053">osl::search::QuiescenceSearch2&lt; EvalT &gt;::depthFromRoot()</a>, <a class="el" href="searchState2_8h-source.html#l00303">isLosingState()</a>, <a class="el" href="searchState2_8h-source.html#l00334">isThreatmateState()</a>, <a class="el" href="searchState2_8h-source.html#l00351">isThreatmateStateShort()</a>, と <a class="el" href="searchState2_8h-source.html#l00313">isWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2c141e3f433a55b32281a089b55e085e"></a><!-- doxytag: member="osl::search::SearchState2Core::state" ref="2c141e3f433a55b32281a089b55e085e" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const NumEffectState&amp; osl::search::SearchState2Core::state           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00281">281</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>.</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00117">abort()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01200">osl::search::AlphaBeta2Tree::alphaBetaSearch()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="searchState2_8h-source.html#l00393">countCheckAfterThreatmate()</a>, <a class="el" href="searchState2_8h-source.html#l00408">countCheckAfterThreatmateSacrifice()</a>, <a class="el" href="quiescenceSearch2_8h-source.html#l00243">osl::search::QuiescenceSearch2&lt; EvalT &gt;::currentState()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00676">osl::search::QuiescenceSearch2&lt; EvalT &gt;::currentValueWithLastThreat()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00268">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineCapture()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01443">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01488">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack2()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00401">osl::search::MoveGenerator::generateAll()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00237">osl::search::QuiescenceSearch2&lt; EvalT &gt;::generateAndExamineTakeBack2()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00253">osl::search::MoveGenerator::generateBreakThreatmate()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00352">osl::search::MoveGenerator::generateCapture()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00223">osl::search::MoveGenerator::generateKingEscape()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00265">osl::search::MoveGenerator::generateTakeBack()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00368">osl::search::MoveGenerator::generateTesuji()</a>, <a class="el" href="searchState2_8h-source.html#l00167">getBigramKillerMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00175">getKillerMoves()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="quiescenceSearch2_8h-source.html#l00075">osl::search::QuiescenceSearch2&lt; EvalT &gt;::search()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch2_8h-source.html#l00094">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchIteratively()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>, <a class="el" href="quiescenceSearch2_8h-source.html#l00235">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValueWithThreat()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01665">osl::search::QuiescenceSearch2&lt; EvalT &gt;::takeBackOrChase()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01704">osl::search::QuiescenceSearch2&lt; EvalT &gt;::takeBackValue()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>, と <a class="el" href="searchState2_8h-source.html#l00368">tryThreatmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="349d311f65dc6c210cc2b04fe00251da"></a><!-- doxytag: member="osl::search::SearchState2Core::checkmateSearcher" ref="349d311f65dc6c210cc2b04fe00251da" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a>&amp; osl::search::SearchState2Core::checkmateSearcher           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00282">282</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00093">checkmate_searcher</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00848">osl::search::AlphaBeta2Tree::quiesceStable()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01129">osl::search::AlphaBeta2Tree::updateCheckmateCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="69aa9f8610ffbe3b3b7ef98464a72b2f"></a><!-- doxytag: member="osl::search::SearchState2Core::repetitionCounter" ref="69aa9f8610ffbe3b3b7ef98464a72b2f" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a>&amp; osl::search::SearchState2Core::repetitionCounter           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00283">283</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00106">repetition_counter</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="20f9cccd3be1d103746208ce98124e02"></a><!-- doxytag: member="osl::search::SearchState2Core::currentHash" ref="20f9cccd3be1d103746208ce98124e02" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const HashKey&amp; osl::search::SearchState2Core::currentHash           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00286">286</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="repetitionCounter_8h-source.html#l00098">osl::RepetitionCounter::history()</a>, と <a class="el" href="searchState2_8h-source.html#l00106">repetition_counter</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01200">osl::search::AlphaBeta2Tree::alphaBetaSearch()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00303">isLosingState()</a>, <a class="el" href="searchState2_8h-source.html#l00334">isThreatmateState()</a>, <a class="el" href="searchState2_8h-source.html#l00313">isWinningState()</a>, <a class="el" href="searchState2_8h-source.html#l00269">makeMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00719">osl::search::QuiescenceSearch2&lt; EvalT &gt;::passValue()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00916">osl::search::AlphaBeta2Tree::quiesceWithMove()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01739">osl::search::AlphaBeta2::setRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01142">osl::search::AlphaBeta2Tree::showPV()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="35b48f587858bd86bf00e63c3cf973d8"></a><!-- doxytag: member="osl::search::SearchState2Core::doUndoMoveLight" ref="35b48f587858bd86bf00e63c3cf973d8" args="(Move move, Function &amp;f)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class Function&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::doUndoMoveLight           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function &amp;&nbsp;</td>
+          <td class="paramname"> <em>f</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+軽量化版 doUndo 千日手情報や, <a class="el" href="namespaceosl_1_1hash.html" title="ハッシュ">hash</a> を更新しない 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00295">295</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00101">current_path</a>, と <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l01443">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01488">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack2()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l01665">osl::search::QuiescenceSearch2&lt; EvalT &gt;::takeBackOrChase()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="29362c62db9eb5e4e6dde697d7a81f78"></a><!-- doxytag: member="osl::search::SearchState2Core::isLosingState" ref="29362c62db9eb5e4e6dde697d7a81f78" args="(int node_limit)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::isLosingState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00303">303</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00093">checkmate_searcher</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00286">currentHash()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00280">path()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="76e2cf42c91f741a2e09f6be5c5a4570"></a><!-- doxytag: member="osl::search::SearchState2Core::isWinningState" ref="76e2cf42c91f741a2e09f6be5c5a4570" args="(int node_limit, Move &amp;checkmate_move, AttackOracleAges &amp;age)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::isWinningState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>checkmate_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>age</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00313">313</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00093">checkmate_searcher</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00286">currentHash()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00280">path()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f11525e29645b278eb2e897abe7d01a7"></a><!-- doxytag: member="osl::search::SearchState2Core::isWinningStateShort" ref="f11525e29645b278eb2e897abe7d01a7" args="(int depth, Move &amp;checkmate_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::isWinningStateShort           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>checkmate_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+FixedDepthSearcher を呼ぶ 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00324">324</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00081">osl::checkmate::FixedDepthSearcher::hasCheckmateMove()</a>, と <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4c84a73af21398be9a99278b59fbe730"></a><!-- doxytag: member="osl::search::SearchState2Core::isThreatmateState" ref="4c84a73af21398be9a99278b59fbe730" args="(int node_limit, Move &amp;threatmate_move, AttackOracleAges &amp;age)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::isThreatmateState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threatmate_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>age</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+P の手番でPの玉に詰めろがかかっているかどうか 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00334">334</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00093">checkmate_searcher</a>, <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="searchState2_8h-source.html#l00286">currentHash()</a>, <a class="el" href="searchState2_8h-source.html#l00280">path()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e3063dee6dade844e0d0fef3ebbcf58f"></a><!-- doxytag: member="osl::search::SearchState2Core::isThreatmateStateShort" ref="e3063dee6dade844e0d0fef3ebbcf58f" args="(int depth, Move &amp;threatmate_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::isThreatmateStateShort           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>threatmate_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00351">351</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00092">current_state</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00081">osl::checkmate::FixedDepthSearcher::hasCheckmateMove()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="searchState2_8h-source.html#l00280">path()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00030">search_assert</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7ae6495564f4bac6bff41bafbebfe6e7"></a><!-- doxytag: member="osl::search::SearchState2Core::abort" ref="7ae6495564f4bac6bff41bafbebfe6e7" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::abort           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00168">osl::search::SearchState2::abort()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fb5753c5afd1eee38023e196e849c21b"></a><!-- doxytag: member="osl::search::SearchState2Core::abort" ref="fb5753c5afd1eee38023e196e849c21b" args="(Move) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::abort           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1SearchState2.html#ffac829c6fcc37dc3ed2e3e26aaf1e78">osl::search::SearchState2</a>で再定義されています。</p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8cc-source.html#l00025">osl::search::RecordStack2::dump()</a>, <a class="el" href="simpleHashRecord_8cc-source.html#l00010">osl::search::SimpleHashRecord::dump()</a>, <a class="el" href="classosl_1_1container_1_1MoveStack.html#a00087c5bad6823a40ca535d958ab0dec">osl::container::MoveStack::dump()</a>, <a class="el" href="repetitionCounter_8h-source.html#l00098">osl::RepetitionCounter::history()</a>, <a class="el" href="searchState2_8h-source.html#l00278">history()</a>, <a class="el" href="searchState2_8h-source.html#l00042">osl::search::RecordStack2::lastRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00105">record_stack</a>, <a class="el" href="searchState2_8h-source.html#l00106">repetition_counter</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, と <a class="el" href="searchState2_8h-source.html#l00281">state()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c8befea51c5cedc5ed5e65ca1e267080"></a><!-- doxytag: member="osl::search::SearchState2Core::tryThreatmate" ref="c8befea51c5cedc5ed5e65ca1e267080" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::SearchState2Core::tryThreatmate           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00368">368</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="addEffect8Table_8cc-source.html#l00028">osl::hasEffect()</a>, <a class="el" href="firstMoveThreatmate_8h-source.html#l00016">osl::search::FirstMoveThreatmate::isMember()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="move_8h-source.html#l00132">osl::Move::ptypeO()</a>, <a class="el" href="searchState2_8h-source.html#l00281">state()</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00472">osl::search::QuiescenceSearch2&lt; EvalT &gt;::staticValue()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9ceab1237cc26ddcdb11cdd5a76e8b09"></a><!-- doxytag: member="osl::search::SearchState2Core::makePV" ref="9ceab1237cc26ddcdb11cdd5a76e8b09" args="(Move m)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::makePV           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00381">381</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00027">depth</a>, と <a class="el" href="searchState2_8h-source.html#l00109">pv</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01278">osl::search::AlphaBeta2Tree::examineMovesRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00916">osl::search::AlphaBeta2Tree::quiesceWithMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5152edb8975f21f65273ce1eb5f597b7"></a><!-- doxytag: member="osl::search::SearchState2Core::initPV" ref="5152edb8975f21f65273ce1eb5f597b7" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::initPV           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00386">386</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00027">depth</a>, と <a class="el" href="searchState2_8h-source.html#l00109">pv</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00848">osl::search::AlphaBeta2Tree::quiesceStable()</a>, と <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="aa7ad599e5bcdeb4afd9537c17df8a81"></a><!-- doxytag: member="osl::search::SearchState2Core::makePV" ref="aa7ad599e5bcdeb4afd9537c17df8a81" args="(PVVector &amp;parent, Move m, PVVector &amp;pv)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchState2Core::makePV           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>parent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>pv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8cc-source.html">searchState2.cc</a> の <a class="el" href="searchState2_8cc-source.html#l00134">134</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b5dcb1601db2321adefc2a4d2f17a62d"></a><!-- doxytag: member="osl::search::SearchState2Core::countCheckAfterThreatmate" ref="b5dcb1601db2321adefc2a4d2f17a62d" args="(Player turn, int depth=1) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SearchState2Core::countCheckAfterThreatmate           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>turn</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>1</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+turn の側が連続王手で詰ろを逃れている回数 
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00393">393</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="threatmateState_8h-source.html#l00031">osl::search::ThreatmateState::CHECK_AFTER_THREATMATE</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00027">depth</a>, <a class="el" href="searchState2_8h-source.html#l00127">hasLastRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00131">lastRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00281">state()</a>, <a class="el" href="threatmateState_8h-source.html#l00058">osl::search::ThreatmateState::status()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00027">osl::search::DualThreatmateState::status()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ba67a80355bfc243cf8fa6f170e15dac"></a><!-- doxytag: member="osl::search::SearchState2Core::countCheckAfterThreatmateSacrifice" ref="ba67a80355bfc243cf8fa6f170e15dac" args="(Player turn, int depth=1) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::SearchState2Core::countCheckAfterThreatmateSacrifice           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>turn</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>1</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00408">408</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="threatmateState_8h-source.html#l00031">osl::search::ThreatmateState::CHECK_AFTER_THREATMATE</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00027">depth</a>, <a class="el" href="searchState2_8h-source.html#l00127">hasLastRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00131">lastRecord()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="searchState2_8h-source.html#l00281">state()</a>, <a class="el" href="threatmateState_8h-source.html#l00058">osl::search::ThreatmateState::status()</a>, <a class="el" href="dualThreatmateState_8h-source.html#l00027">osl::search::DualThreatmateState::status()</a>, と <a class="el" href="simpleHashRecord_8h-source.html#l00295">osl::search::SimpleHashRecord::threatmate()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="4d2ca7709650825d9a1c90917c84ecf7"></a><!-- doxytag: member="osl::search::SearchState2Core::AlphaBeta2Parallel" ref="4d2ca7709650825d9a1c90917c84ecf7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class AlphaBeta2Parallel<code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00087">87</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00046">osl::search::AlphaBeta2Tree::AlphaBeta2Tree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b55818275eba300d5ef960f251977ea4"></a><!-- doxytag: member="osl::search::SearchState2Core::Updator" ref="b55818275eba300d5ef960f251977ea4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1search_1_1SearchState2Core_1_1Updator.html">Updator</a><code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00238">238</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="b09fbba47a44dd1129d7995b3c893a96"></a><!-- doxytag: member="osl::search::SearchState2Core::current_state" ref="b09fbba47a44dd1129d7995b3c893a96" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">NumEffectState <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b09fbba47a44dd1129d7995b3c893a96">osl::search::SearchState2Core::current_state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00092">92</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00295">doUndoMoveLight()</a>, <a class="el" href="searchState2_8h-source.html#l00260">doUndoMoveOrPass()</a>, <a class="el" href="searchState2_8h-source.html#l00303">isLosingState()</a>, <a class="el" href="searchState2_8h-source.html#l00334">isThreatmateState()</a>, <a class="el" href="searchState2_8h-source.html#l00351">isThreatmateStateShort()</a>, <a class="el" href="searchState2_8h-source.html#l00313">isWinningState()</a>, <a class="el" href="searchState2_8h-source.html#l00324">isWinningStateShort()</a>, <a class="el" href="searchState2_8h-source.html#l00269">makeMove()</a>, <a class="el" href="searchState2_8h-source.html#l00193">popPass()</a>, <a class="el" href="searchState2_8h-source.html#l00186">pushPass()</a>, <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>, <a class="el" href="searchState2_8h-source.html#l00281">state()</a>, と <a class="el" href="searchState2_8h-source.html#l00242">updateRepetitionCounterAfterMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="178ceb6696c7e7f22d89f1f2652abac8"></a><!-- doxytag: member="osl::search::SearchState2Core::checkmate_searcher" ref="178ceb6696c7e7f22d89f1f2652abac8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">checkmate_t</a>* <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#178ceb6696c7e7f22d89f1f2652abac8">osl::search::SearchState2Core::checkmate_searcher</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00093">93</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00282">checkmateSearcher()</a>, <a class="el" href="searchState2_8h-source.html#l00303">isLosingState()</a>, <a class="el" href="searchState2_8h-source.html#l00334">isThreatmateState()</a>, と <a class="el" href="searchState2_8h-source.html#l00313">isWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3fc58894fddad04c28c988290476432a"></a><!-- doxytag: member="osl::search::SearchState2Core::current_path" ref="3fc58894fddad04c28c988290476432a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3fc58894fddad04c28c988290476432a">osl::search::SearchState2Core::current_path</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00295">doUndoMoveLight()</a>, <a class="el" href="searchState2_8h-source.html#l00260">doUndoMoveOrPass()</a>, <a class="el" href="searchState2_8h-source.html#l00280">path()</a>, <a class="el" href="searchState2_8h-source.html#l00193">popPass()</a>, <a class="el" href="searchState2_8h-source.html#l00186">pushPass()</a>, <a class="el" href="searchState2_8cc-source.html#l00088">setHistory()</a>, と <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5c427b427c7c6ec0520227861197cf71"></a><!-- doxytag: member="osl::search::SearchState2Core::move_history" ref="5c427b427c7c6ec0520227861197cf71" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1container_1_1MoveStack.html">MoveStack</a> <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#5c427b427c7c6ec0520227861197cf71">osl::search::SearchState2Core::move_history</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00167">getBigramKillerMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00278">history()</a>, <a class="el" href="searchState2_8h-source.html#l00277">lastMove()</a>, <a class="el" href="searchState2_8h-source.html#l00249">popAfterApply()</a>, <a class="el" href="searchState2_8h-source.html#l00193">popPass()</a>, <a class="el" href="searchState2_8h-source.html#l00204">pushBeforeApply()</a>, <a class="el" href="searchState2_8h-source.html#l00186">pushPass()</a>, <a class="el" href="searchState2_8cc-source.html#l00088">setHistory()</a>, と <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="65dd65871c1694253f397dc8fb9a6bce"></a><!-- doxytag: member="osl::search::SearchState2Core::root_depth" ref="65dd65871c1694253f397dc8fb9a6bce" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#65dd65871c1694253f397dc8fb9a6bce">osl::search::SearchState2Core::root_depth</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00117">curDepth()</a>, <a class="el" href="searchState2_8cc-source.html#l00088">setHistory()</a>, と <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="854030ee207363ca7c85843e99f7af4c"></a><!-- doxytag: member="osl::search::SearchState2Core::record_stack" ref="854030ee207363ca7c85843e99f7af4c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1RecordStack2.html">RecordStack2</a> <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#854030ee207363ca7c85843e99f7af4c">osl::search::SearchState2Core::record_stack</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00105">105</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00117">abort()</a>, <a class="el" href="searchState2_8h-source.html#l00127">hasLastRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00131">lastRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00249">popAfterApply()</a>, <a class="el" href="searchState2_8h-source.html#l00204">pushBeforeApply()</a>, <a class="el" href="searchState2_8h-source.html#l00279">recordHistory()</a>, <a class="el" href="searchState2_8h-source.html#l00139">rootRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00143">setCurrentRecord()</a>, <a class="el" href="searchState2_8h-source.html#l00148">setRootRecord()</a>, と <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f522b15305561530169bf953822adef0"></a><!-- doxytag: member="osl::search::SearchState2Core::repetition_counter" ref="f522b15305561530169bf953822adef0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#f522b15305561530169bf953822adef0">osl::search::SearchState2Core::repetition_counter</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00106">106</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8cc-source.html#l00117">abort()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01200">osl::search::AlphaBeta2Tree::alphaBetaSearch()</a>, <a class="el" href="searchState2_8h-source.html#l00286">currentHash()</a>, <a class="el" href="searchState2_8h-source.html#l00249">popAfterApply()</a>, <a class="el" href="searchState2_8h-source.html#l00283">repetitionCounter()</a>, <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>, と <a class="el" href="searchState2_8h-source.html#l00242">updateRepetitionCounterAfterMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5d35bcc007630f7d3ed2a21214f09b52"></a><!-- doxytag: member="osl::search::SearchState2Core::shared" ref="5d35bcc007630f7d3ed2a21214f09b52" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt;<a class="el" href="structosl_1_1search_1_1SearchState2Shared.html">SearchState2Shared</a>&gt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#5d35bcc007630f7d3ed2a21214f09b52">osl::search::SearchState2Core::shared</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1search_1_1AlphaBeta2Tree.html#126426378e7b05a1adcb5a5019af56e9">osl::search::AlphaBeta2Tree</a>で再定義されています。</p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchState2_8h-source.html#l00180">bigramKillerMove()</a>, <a class="el" href="searchState2_8h-source.html#l00167">getBigramKillerMoves()</a>, <a class="el" href="searchState2_8h-source.html#l00175">getKillerMoves()</a>, <a class="el" href="searchState2_8cc-source.html#l00096">setBigramKillerMove()</a>, <a class="el" href="searchState2_8h-source.html#l00156">setKillerMove()</a>, と <a class="el" href="searchState2_8cc-source.html#l00065">setState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0f0a81c2346962e7dea53d42434b9e90"></a><!-- doxytag: member="osl::search::SearchState2Core::pv" ref="0f0a81c2346962e7dea53d42434b9e90" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray&lt;<a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f955f0f9b325978836510ab053dcee4">PVVector</a>,MaxDepth&gt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#0f0a81c2346962e7dea53d42434b9e90">osl::search::SearchState2Core::pv</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00109">109</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="searchState2_8h-source.html#l00386">initPV()</a>, <a class="el" href="searchState2_8h-source.html#l00381">makePV()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01142">osl::search::AlphaBeta2Tree::showPV()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="de6fda1dee2272c1f425edd49a8911c3"></a><!-- doxytag: member="osl::search::SearchState2Core::node_type" ref="de6fda1dee2272c1f425edd49a8911c3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray&lt;<a class="el" href="classosl_1_1search_1_1SearchState2Core.html#3c36b746dd867ecfed26ddb060f4f1a6">NodeType</a>,MaxDepth&gt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#de6fda1dee2272c1f425edd49a8911c3">osl::search::SearchState2Core::node_type</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00454">osl::search::AlphaBeta2Tree::nextMove()</a>, <a class="el" href="searchState2_8h-source.html#l00204">pushBeforeApply()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00277">osl::search::AlphaBeta2Tree::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9df72a723e7ecbe936304bec36b47c74"></a><!-- doxytag: member="osl::search::SearchState2Core::stop" ref="9df72a723e7ecbe936304bec36b47c74" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#9df72a723e7ecbe936304bec36b47c74">osl::search::SearchState2Core::stop</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8h-source.html#l00103">osl::search::AlphaBeta2Tree::stopping()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00156">osl::search::AlphaBeta2Tree::throwStop()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b0152e7345c2bcfa0b862056e96832f1"></a><!-- doxytag: member="osl::search::SearchState2Core::depth_node_count_quiesce" ref="b0152e7345c2bcfa0b862056e96832f1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::CArray&lt; int, osl::search::SearchState2Core::MaxDepth &gt; <a class="el" href="classosl_1_1search_1_1SearchState2Core.html#b0152e7345c2bcfa0b862056e96832f1">osl::search::SearchState2Core::depth_node_count_quiesce</a><code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchState2_8h-source.html">searchState2.h</a> の <a class="el" href="searchState2_8h-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01801">osl::search::AlphaBeta2::clearNodeDepth()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l01770">osl::search::AlphaBeta2::showNodeDepth()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searchState2_8h-source.html">searchState2.h</a><li><a class="el" href="searchState2_8cc-source.html">searchState2.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:19 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

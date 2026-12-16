@@ -1,0 +1,234 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>openingBook.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>openingBook.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="openingBook_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _OPENING_BOOK_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _OPENING_BOOK_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include &quot;<a class="code" href="compactBoard_8h.html">osl/book/compactBoard.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="basic__type_8h.html">osl/basic_type.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &quot;<a class="code" href="numEffectState_8h.html">osl/numEffectState.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;functional&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>book
+<a name="l00012"></a>00012   {
+<a name="l00013"></a><a class="code" href="classosl_1_1book_1_1OMove.html">00013</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1book_1_1OMove.html">OMove</a>
+<a name="l00014"></a>00014     {
+<a name="l00015"></a>00015     <span class="keyword">public</span>:
+<a name="l00016"></a><a class="code" href="classosl_1_1book_1_1OMove.html#addd20ee78be73e67c07c941a8f27917b">00016</a>       <a class="code" href="classosl_1_1book_1_1OMove.html#addd20ee78be73e67c07c941a8f27917b">OMove</a>(<span class="keywordtype">int</span> i) { <a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> = i; }
+<a name="l00017"></a><a class="code" href="classosl_1_1book_1_1OMove.html#ae4fab5336c9ac844ef1723f90f999b56">00017</a>       <a class="code" href="classosl_1_1book_1_1OMove.html#ae4fab5336c9ac844ef1723f90f999b56">OMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m) { 
+<a name="l00018"></a>00018         <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1book_1_1OMove.html#a5270a690ae0278435335600b164f7e80">from</a> = m.<a class="code" href="classosl_1_1Move.html#a2bbd61475f8e79692b7790d579a24960">from</a>();
+<a name="l00019"></a>00019         <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1book_1_1OMove.html#a450e5ee5d47288fe1afd67ab9db1eff3">to</a> = m.<a class="code" href="classosl_1_1Move.html#a7e6a1b644c7be009704f8d809f6ade24">to</a>();
+<a name="l00020"></a>00020         <span class="keyword">const</span> <span class="keywordtype">int</span> bitFrom = (from.<a class="code" href="classosl_1_1Square.html#a565b393b775f8807d9fd8cc73964f095">isPieceStand</a>() ? 0 : 
+<a name="l00021"></a>00021                              (from.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt;&lt; 4 | from.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()));
+<a name="l00022"></a>00022         <span class="keyword">const</span> <span class="keywordtype">int</span> bitTo = (to.<a class="code" href="classosl_1_1Square.html#a565b393b775f8807d9fd8cc73964f095">isPieceStand</a>() ? 0 : 
+<a name="l00023"></a>00023                            (to.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt;&lt; 12 | to.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() &lt;&lt; 8));
+<a name="l00024"></a>00024         <a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> = (bitFrom | bitTo |
+<a name="l00025"></a>00025                  <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(m.<a class="code" href="classosl_1_1Move.html#acdc48ea1926991561a0672b5015c9c4d">isPromotion</a>()) &lt;&lt; 19 |
+<a name="l00026"></a>00026                  static_cast&lt;unsigned int&gt;(m.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>()) &lt;&lt; 20 |
+<a name="l00027"></a>00027                  static_cast&lt;unsigned int&gt;(m.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>()) &lt;&lt; 24 |
+<a name="l00028"></a>00028                  static_cast&lt;int&gt;(m.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>()) &lt;&lt; 28);
+<a name="l00029"></a>00029       }
+<a name="l00030"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a5270a690ae0278435335600b164f7e80">00030</a>       <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1book_1_1OMove.html#a5270a690ae0278435335600b164f7e80">from</a>() {
+<a name="l00031"></a>00031         <span class="keywordflow">if</span> ((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &amp; 0xff) == 0)
+<a name="l00032"></a>00032           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Square.html#a67475a057200a724175a599daadb848a">Square::STAND</a>();
+<a name="l00033"></a>00033         <span class="keywordflow">else</span>
+<a name="l00034"></a>00034           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Square.html">Square</a>((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 4) &amp; 0xf, <a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &amp; 0xf);
+<a name="l00035"></a>00035       }
+<a name="l00036"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a450e5ee5d47288fe1afd67ab9db1eff3">00036</a>       <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1book_1_1OMove.html#a450e5ee5d47288fe1afd67ab9db1eff3">to</a>() {
+<a name="l00037"></a>00037         <span class="keywordflow">if</span> (((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 8) &amp; 0xff) == 0)
+<a name="l00038"></a>00038           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Square.html#a67475a057200a724175a599daadb848a">Square::STAND</a>();
+<a name="l00039"></a>00039         <span class="keywordflow">else</span>
+<a name="l00040"></a>00040           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Square.html">Square</a>((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 12) &amp; 0xf, (<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 8) &amp; 0xf);
+<a name="l00041"></a>00041       }
+<a name="l00042"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a386ffcfee67f0556c97d97cf21576279">00042</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1book_1_1OMove.html#a386ffcfee67f0556c97d97cf21576279">isPromotion</a>() { <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 19) &amp; 1; }
+<a name="l00043"></a><a class="code" href="classosl_1_1book_1_1OMove.html#abe19135427824598641b703b3dd48c3f">00043</a>       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1book_1_1OMove.html#abe19135427824598641b703b3dd48c3f">capturePtype</a>() {
+<a name="l00044"></a>00044         <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 20) &amp; 0xf);
+<a name="l00045"></a>00045       }
+<a name="l00046"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a4e08721f6243a928490ffed699a2b595">00046</a>       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1book_1_1OMove.html#a4e08721f6243a928490ffed699a2b595">ptype</a>() {
+<a name="l00047"></a>00047         <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a> &gt;&gt; 24) &amp; 0xf);
+<a name="l00048"></a>00048       }
+<a name="l00049"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a1d25e0dad467bab128522d4a99a2aa21">00049</a>       <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1book_1_1OMove.html#a1d25e0dad467bab128522d4a99a2aa21">player</a>() {
+<a name="l00050"></a>00050         <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a><span class="keyword">&gt;</span>((<a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a>) &gt;&gt; 28);
+<a name="l00051"></a>00051       }
+<a name="l00052"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a1616f24039f56416f94a77f9d613c904">00052</a>       <a class="code" href="classosl_1_1book_1_1OMove.html#a1616f24039f56416f94a77f9d613c904">operator Move</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(<a class="code" href="classosl_1_1book_1_1OMove.html#a5270a690ae0278435335600b164f7e80">from</a>(), <a class="code" href="classosl_1_1book_1_1OMove.html#a450e5ee5d47288fe1afd67ab9db1eff3">to</a>(), <a class="code" href="classosl_1_1book_1_1OMove.html#a4e08721f6243a928490ffed699a2b595">ptype</a>(),
+<a name="l00053"></a>00053                                     <a class="code" href="classosl_1_1book_1_1OMove.html#abe19135427824598641b703b3dd48c3f">capturePtype</a>(), <a class="code" href="classosl_1_1book_1_1OMove.html#a386ffcfee67f0556c97d97cf21576279">isPromotion</a>(),
+<a name="l00054"></a>00054                                     <a class="code" href="classosl_1_1book_1_1OMove.html#a1d25e0dad467bab128522d4a99a2aa21">player</a>()); }
+<a name="l00055"></a><a class="code" href="classosl_1_1book_1_1OMove.html#a36e13ff4a806d01d4fc43702a508d571">00055</a>       <a class="code" href="classosl_1_1book_1_1OMove.html#a36e13ff4a806d01d4fc43702a508d571">operator int</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a>; }
+<a name="l00056"></a>00056     <span class="keyword">private</span>:
+<a name="l00057"></a><a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">00057</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1OMove.html#af5c7ab7102555c725ffc160fda30852d">value</a>;
+<a name="l00058"></a>00058     };
+<a name="l00059"></a>00059 
+<a name="l00060"></a><a class="code" href="structosl_1_1book_1_1OBMove.html">00060</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1book_1_1OBMove.html">OBMove</a>
+<a name="l00061"></a>00061     {
+<a name="l00062"></a><a class="code" href="structosl_1_1book_1_1OBMove.html#a9f2a9211a03190234dc1a3704461fbf2">00062</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1book_1_1OBMove.html#a9f2a9211a03190234dc1a3704461fbf2">move</a>;
+<a name="l00063"></a><a class="code" href="structosl_1_1book_1_1OBMove.html#aead7d02ed0e1581cfbe0dc335788d22d">00063</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1book_1_1OBMove.html#aead7d02ed0e1581cfbe0dc335788d22d">state_index</a>;
+<a name="l00064"></a><a class="code" href="structosl_1_1book_1_1OBMove.html#a983f529797bb391e3e001ab71260d935">00064</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1book_1_1OBMove.html#a983f529797bb391e3e001ab71260d935">stateIndex</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1book_1_1OBMove.html#aead7d02ed0e1581cfbe0dc335788d22d">state_index</a>; }
+<a name="l00065"></a>00065     };
+<a name="l00066"></a>00066 
+<a name="l00082"></a><a class="code" href="classosl_1_1book_1_1WinCountBook.html">00082</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1book_1_1WinCountBook.html" title="StateとOBMoveを保持する.">WinCountBook</a>
+<a name="l00083"></a>00083     {
+<a name="l00084"></a><a class="code" href="classosl_1_1book_1_1WinCountBook.html#ac1a9154d54dd5c7676dc5841b85fb445">00084</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WinCountBook.html#ac1a9154d54dd5c7676dc5841b85fb445">nStates</a>;
+<a name="l00085"></a><a class="code" href="classosl_1_1book_1_1WinCountBook.html#adc2a28311f75152a99d471cb83bff10a">00085</a>       std::ifstream <a class="code" href="classosl_1_1book_1_1WinCountBook.html#adc2a28311f75152a99d471cb83bff10a">ifs</a>;
+<a name="l00086"></a>00086     <span class="keyword">public</span>:
+<a name="l00087"></a>00087       <a class="code" href="classosl_1_1book_1_1WinCountBook.html#a879841112646038625228752dce6be2a">WinCountBook</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00088"></a>00088       <a class="code" href="classosl_1_1book_1_1WinCountBook.html#a8670db585a8b9b4647cf493f1d4f7ff0">~WinCountBook</a>();
+<a name="l00089"></a>00089       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WinCountBook.html#a6901cd07bdaab5c33357f108a4fce7cf">winCount</a>(<span class="keywordtype">int</span> stateIndex);
+<a name="l00090"></a>00090       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WinCountBook.html#a7d5a66f2d96e65ac7504ea20d63a12ab">loseCount</a>(<span class="keywordtype">int</span> stateIndex);
+<a name="l00091"></a>00091       std::vector&lt;OBMove&gt; <a class="code" href="classosl_1_1book_1_1WinCountBook.html#a7b384f2ea94f78e6f94579836f396bcc">moves</a>(<span class="keywordtype">int</span> stateIndex);
+<a name="l00092"></a>00092     <span class="keyword">private</span>:
+<a name="l00093"></a>00093       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WinCountBook.html#adbc249274774bb885edd9a4a53e6b92d">readInt</a>();
+<a name="l00094"></a>00094       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1book_1_1WinCountBook.html#a4904194310f54d5a33ed142c5ce2f3c3">seek</a>(<span class="keywordtype">int</span> offset);
+<a name="l00095"></a>00095     };
+<a name="l00096"></a>00096 
+<a name="l00097"></a><a class="code" href="structosl_1_1book_1_1WMove.html">00097</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>
+<a name="l00098"></a>00098     {
+<a name="l00099"></a><a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">00099</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a>;
+<a name="l00100"></a><a class="code" href="structosl_1_1book_1_1WMove.html#a68e6168e3ad8da53eef2529c37f70a32">00100</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1book_1_1WMove.html#a68e6168e3ad8da53eef2529c37f70a32">state_index</a>;
+<a name="l00101"></a><a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">00101</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a>;
+<a name="l00102"></a>00102 
+<a name="l00103"></a><a class="code" href="structosl_1_1book_1_1WMove.html#a477b224e08c9c4b7b8238a47ef189fd3">00103</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1book_1_1WMove.html#a477b224e08c9c4b7b8238a47ef189fd3">stateIndex</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1book_1_1WMove.html#a68e6168e3ad8da53eef2529c37f70a32">state_index</a>; }
+<a name="l00104"></a><a class="code" href="structosl_1_1book_1_1WMove.html#ab774f0a4c0a8bb43981c7dd05eaf8470">00104</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1book_1_1WMove.html#ab774f0a4c0a8bb43981c7dd05eaf8470">setWeight</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> w) { <a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a> = w; };
+<a name="l00105"></a>00105     };
+<a name="l00106"></a>00106     std::ostream&amp; <a class="code" href="namespaceosl_1_1book.html#a6e2bfa9b7a6109c5c2f10b1ac376bcce">operator&lt;&lt;</a>(std::ostream&amp;, <span class="keyword">const</span> WMove&amp; w);
+<a name="l00107"></a>00107     std::istream&amp; <a class="code" href="namespaceosl_1_1book.html#a7f55392d0dc9e4992094f6f419d83c05">operator&gt;&gt;</a>(std::istream&amp;, WMove&amp; w);
+<a name="l00108"></a>00108 
+<a name="l00109"></a><a class="code" href="namespaceosl_1_1book.html#accbca5f9abab85a675c9cf711f75ad0b">00109</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1book.html#a64184ce437a187acaa5124d3eaa76a44" title="局面を比較する.">operator==</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; r) 
+<a name="l00110"></a>00110     {
+<a name="l00111"></a>00111       <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a> == r.<a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a> &amp;&amp; l.<a class="code" href="structosl_1_1book_1_1WMove.html#a477b224e08c9c4b7b8238a47ef189fd3">stateIndex</a>() == r.<a class="code" href="structosl_1_1book_1_1WMove.html#a477b224e08c9c4b7b8238a47ef189fd3">stateIndex</a>()
+<a name="l00112"></a>00112         &amp;&amp; l.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a> == r.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a>;
+<a name="l00113"></a>00113     }
+<a name="l00114"></a>00114 
+<a name="l00118"></a><a class="code" href="structosl_1_1book_1_1WMoveSort.html">00118</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1book_1_1WMoveSort.html" title="WMoveのWeightによるsort.">WMoveSort</a> : <span class="keyword">public</span> std::binary_function&lt;WMove, WMove, bool&gt;
+<a name="l00119"></a>00119     {
+<a name="l00120"></a><a class="code" href="structosl_1_1book_1_1WMoveSort.html#ab4eebcd2dfd5b6b5e7afeb8add420a7b">00120</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1book_1_1WMoveSort.html#ab4eebcd2dfd5b6b5e7afeb8add420a7b">operator()</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; r)<span class="keyword"> const </span>{
+<a name="l00121"></a>00121         <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a> &gt; r.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a>;
+<a name="l00122"></a>00122       }
+<a name="l00123"></a>00123     };
+<a name="l00124"></a>00124 
+<a name="l00128"></a><a class="code" href="structosl_1_1book_1_1WMoveMoveSort.html">00128</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1book_1_1WMoveMoveSort.html" title="WMoveのMoveによるsort.">WMoveMoveSort</a> : <span class="keyword">public</span> std::binary_function&lt;WMove, WMove, bool&gt;
+<a name="l00129"></a>00129     {
+<a name="l00130"></a><a class="code" href="structosl_1_1book_1_1WMoveMoveSort.html#a9ac30a316a598a20ae96c6a9f97e1473">00130</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1book_1_1WMoveMoveSort.html#a9ac30a316a598a20ae96c6a9f97e1473">operator()</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; r)<span class="keyword"> const  </span>{
+<a name="l00131"></a>00131         <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a>.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>() &lt; r.<a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a>.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>();
+<a name="l00132"></a>00132       }
+<a name="l00133"></a>00133     };
+<a name="l00134"></a>00134 
+<a name="l00138"></a><a class="code" href="structosl_1_1book_1_1WMoveWeightMoveSort.html">00138</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1book_1_1WMoveWeightMoveSort.html" title="WMoveのWeightとMoveによるsort.">WMoveWeightMoveSort</a> : <span class="keyword">public</span> std::binary_function&lt;WMove, WMove, bool&gt;
+<a name="l00139"></a>00139     {
+<a name="l00140"></a><a class="code" href="structosl_1_1book_1_1WMoveWeightMoveSort.html#ab35d2369836b43cccdecff95b9f57ad7">00140</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1book_1_1WMoveWeightMoveSort.html#ab35d2369836b43cccdecff95b9f57ad7">operator()</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1book_1_1WMove.html">WMove</a>&amp; r)<span class="keyword"> const </span>{
+<a name="l00141"></a>00141         <span class="keywordflow">if</span> (l.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a> != r.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a>)
+<a name="l00142"></a>00142           <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a> &gt; r.<a class="code" href="structosl_1_1book_1_1WMove.html#a29e3db0a41dd48f992d300055717a3a6">weight</a>;
+<a name="l00143"></a>00143         <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a>.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>() &lt; r.<a class="code" href="structosl_1_1book_1_1WMove.html#a8b689037e8e7ef77b4c1f8a43da7285f">move</a>.<a class="code" href="classosl_1_1Move.html#aa61c28c9ca0f70a3a12f08ee7eab5a76">intValue</a>();
+<a name="l00144"></a>00144       }
+<a name="l00145"></a>00145     };
+<a name="l00146"></a>00146 
+<a name="l00168"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html">00168</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1book_1_1WeightedBook.html" title="StateとWMoveを保持する.">WeightedBook</a>
+<a name="l00169"></a>00169     {
+<a name="l00170"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a91ec502714b1f61a673ec9b844e5d5a7">00170</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a91ec502714b1f61a673ec9b844e5d5a7">n_states</a>;
+<a name="l00171"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#ae43fa570933da7f9b977133cd0ad75fe">00171</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ae43fa570933da7f9b977133cd0ad75fe">n_moves</a>;
+<a name="l00172"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a0079ffb5544b050d5786abee02fa1101">00172</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a0079ffb5544b050d5786abee02fa1101">start_state</a>;
+<a name="l00173"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a7fc425812146514fc34e46260494b690">00173</a>       std::ifstream <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a7fc425812146514fc34e46260494b690">ifs</a>;
+<a name="l00174"></a>00174     <span class="keyword">public</span>:
+<a name="l00175"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a8764291c739ea58a7103bd462c28f4a4">00175</a>       <span class="keyword">typedef</span> std::vector&lt;WMove&gt; WMoveContainer;
+<a name="l00176"></a>00176 
+<a name="l00177"></a>00177       <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ad8842437e39ebf5ab40ad3dd03003263">WeightedBook</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00178"></a>00178       <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ae674517857323b92c5740cb06b7c2608">~WeightedBook</a>();
+<a name="l00184"></a>00184       <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a8764291c739ea58a7103bd462c28f4a4">WMoveContainer</a> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a761f3484edb2bb82f1b45a4e4e07efbe" title="Return moves from the state of the stateIndex.">moves</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>, <span class="keyword">const</span> <span class="keywordtype">bool</span> zero_include = <span class="keyword">true</span>);
+<a name="l00185"></a>00185       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#aba377f9058fe0fb2eb11b185e95ac04d">whiteWinCount</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>);
+<a name="l00186"></a>00186       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a3d40d8339576a27c212f123a58dd9989">blackWinCount</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>);
+<a name="l00187"></a>00187       <a class="code" href="classosl_1_1book_1_1CompactBoard.html" title="SimpleStateよりcompactな局面の表現.">CompactBoard</a> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a8cc983fb76729112d910a18ada5f13e0">compactBoard</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>);
+<a name="l00188"></a>00188       <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a643a6fff38248eb410cf86f9e5caa014">board</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>);
+<a name="l00189"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a3e1d24915b7e89813ea142f2374872a1">00189</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a3e1d24915b7e89813ea142f2374872a1">totalState</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a91ec502714b1f61a673ec9b844e5d5a7">n_states</a>; }
+<a name="l00190"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#af91ce48c3f103f70bd9238c0e671ad5f">00190</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#af91ce48c3f103f70bd9238c0e671ad5f">startState</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a0079ffb5544b050d5786abee02fa1101">start_state</a>; }
+<a name="l00191"></a>00191       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a25a600e639dba68d663c155578eb74fe">validate</a>();
+<a name="l00197"></a>00197       std::vector&lt;int&gt; <a class="code" href="classosl_1_1book_1_1WeightedBook.html#acd4700dc265d841ad4c8e5acb8f9d43a" title="As traversing the &amp;#39;tree&amp;#39;, return all state indices of the state&amp;#39;s parents.">parents</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>);
+<a name="l00209"></a>00209       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp; state, 
+<a name="l00210"></a>00210                         <span class="keyword">const</span> <span class="keywordtype">bool</span> visit_zero = <span class="keyword">true</span>, 
+<a name="l00211"></a>00211                         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player = <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>);
+<a name="l00220"></a>00220       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe" title="As traversing the &amp;#39;tree&amp;#39;, find a state index of the state.">stateIndex</a>(<span class="keyword">const</span> std::vector&lt;Move&gt;&amp; <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a761f3484edb2bb82f1b45a4e4e07efbe" title="Return moves from the state of the stateIndex.">moves</a>);
+<a name="l00221"></a>00221     <span class="keyword">private</span>:
+<a name="l00222"></a>00222       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#ac45d85340aad82238424483b820cfd27">seek</a>(<span class="keywordtype">int</span> offset);
+<a name="l00223"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a4402f066fa9b0b0b5256f3c85b898905">00223</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a4402f066fa9b0b0b5256f3c85b898905">HEADER_SIZE</a> = 16;
+<a name="l00224"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a07fd55a7a5e3c461c4687786efea6f54">00224</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a07fd55a7a5e3c461c4687786efea6f54">STATE_SIZE</a> = 16;
+<a name="l00225"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#a2a00fa2ec356db2004e28c6d60d88bee">00225</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#a2a00fa2ec356db2004e28c6d60d88bee">MOVE_SIZE</a> = 12;
+<a name="l00226"></a><a class="code" href="classosl_1_1book_1_1WeightedBook.html#aab13553f55940c650725580ac9cba8cd">00226</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html#aab13553f55940c650725580ac9cba8cd">BOARD_SIZE</a> = 41 * 4;
+<a name="l00227"></a>00227     };
+<a name="l00228"></a>00228   } <span class="comment">// book</span>
+<a name="l00229"></a>00229   <span class="keyword">using</span> <a class="code" href="classosl_1_1book_1_1CompactBoard.html" title="SimpleStateよりcompactな局面の表現.">book::CompactBoard</a>;
+<a name="l00230"></a>00230   <span class="keyword">using</span> <a class="code" href="classosl_1_1book_1_1WeightedBook.html" title="StateとWMoveを保持する.">book::WeightedBook</a>;
+<a name="l00231"></a>00231 } <span class="comment">// namespace osl</span>
+<a name="l00232"></a>00232 <span class="preprocessor">#endif // _OPENING_BOOK_H</span>
+<a name="l00233"></a>00233 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00234"></a>00234 <span class="comment">// ;;; mode:c++</span>
+<a name="l00235"></a>00235 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00236"></a>00236 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

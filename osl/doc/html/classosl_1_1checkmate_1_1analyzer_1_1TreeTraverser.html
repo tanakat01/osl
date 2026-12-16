@@ -1,0 +1,593 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::checkmate::analyzer::TreeTraverser</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="namespaceosl_1_1checkmate_1_1analyzer.html">analyzer</a>::<a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html">TreeTraverser</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::checkmate::analyzer::TreeTraverser</h1><!-- doxytag: class="osl::checkmate::analyzer::TreeTraverser" --><code>#include &lt;<a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::analyzer::TreeTraverserに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser__inherit__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1analyzer_1_1TreeTraverser__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1checkmate_1_1analyzer_1_1TreeTraverser__inherit__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1analyzer_1_1DisproofTreeTraverser.html" title="disproof tree を検証" alt="" coords="325,5,651,32"><area shape="rect" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeTraverser.html" title="proof tree を検証" alt="" coords="336,56,640,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::checkmate::analyzer::TreeTraverserのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1analyzer_1_1TreeTraverser__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1analyzer_1_1TreeTraverser__coll__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html" title="CheckTableAnalyzer で探索木を出力" alt="" coords="1935,5,2185,32"><area shape="rect" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル." alt="" coords="1968,56,2152,83"><area shape="rect" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html" title="osl::checkmate::analyzer::RecordSet" alt="" coords="1933,120,2187,147"><area shape="rect" href="structosl_1_1container_1_1PointerSet.html" title="osl::container::PointerSet\&lt; osl::checkmate::CheckHashRecord \&gt;" alt="" coords="1435,120,1867,147"><area shape="rect" href="structosl_1_1stl_1_1hash__set.html" title="osl::stl::hash_set\&lt; const T *, osl::stl::hash\&lt; T * \&gt; \&gt;" alt="" coords="1016,120,1368,147"><area shape="rect" href="class____gnu__cxx_1_1hash__set.html" title="__gnu_cxx::hash_set\&lt;const T * , osl::stl::hash\&lt; T * \&gt; , std::equal_to\&lt;const T * \&gt; , pool_allocator\&lt;const T * \&gt; \&gt;" alt="" coords="5,95,744,121"><area shape="rect" href="structosl_1_1stl_1_1hash__set.html" title="osl::stl::hash_set\&lt; Value, HashFun, Equal \&gt;" alt="" coords="225,145,524,172"><area shape="rect" href="classosl_1_1checkmate_1_1CheckStack.html" title="osl::checkmate::CheckStack" alt="" coords="1960,171,2160,197"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#6846409b9e2218b907c32ecf79ee2f1a">TreeTraverser</a> (<a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html">TreeWriter</a> &amp;, const <a class="el" href="classosl_1_1checkmate_1_1TwinTable.html">TwinTable</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#21cee05f6c5420ef8f33145710360219">getVisited</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#502cd2b60e8d3aa4aa79fd298b85199c">getLeaveSet</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#25d5fa9918f5e98ed284ad4ffc1eb539">getLeaves</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#15d50bda50a320b53e51670b69e1f67b">traverseOrNode</a> (<a class="el" href="classosl_1_1Move.html">Move</a> last_move, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#a90d128a18168d507063aa1ede0c42da">traverseAndNode</a> (<a class="el" href="classosl_1_1Move.html">Move</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#0394e9f42e61d78d2dc513572154eb8f">findLoopToStackByTwins</a> (const <a class="el" href="classosl_1_1checkmate_1_1TwinList.html">TwinList</a> &amp;l) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#a1c167ce25e8a2ddf65ffd65f7f3c5df">findLoopToStackByStack</a> (const <a class="el" href="classosl_1_1checkmate_1_1TwinList.html">TwinList</a> &amp;l) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#2c58c964b94fc67feba02f6d3e61b48e">findLoopToStack</a> (const <a class="el" href="classosl_1_1checkmate_1_1TwinList.html">TwinList</a> &amp;l) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Protected メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#eebe8cfddce5a40b9382497c59abc540">~TreeTraverser</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#847d0f3948843d64ac3764fe302dc9ce">orNode</a> (<a class="el" href="classosl_1_1Move.html">Move</a> m, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path)=0</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#50fedb7faed04b5b0fea45c73378f26b">andNode</a> (<a class="el" href="classosl_1_1Move.html">Move</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path)=0</td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html">TreeWriter</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#eaf9af0f07daacdb160d442060ff8639">writer</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#7e989f634ce276942b55a9d3fac37bb1">visited</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1CheckStack.html">CheckStack</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#eac2854f6bd250ee32ac5742c9d6e4e8">analyzerStack</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#3d9d773899e25604b3dba201886221e0">leaves</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1TwinTable.html">TwinTable</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#edf92eb141a811ea437b00aca8ae3924">table</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00025">25</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="6846409b9e2218b907c32ecf79ee2f1a"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::TreeTraverser" ref="6846409b9e2218b907c32ecf79ee2f1a" args="(TreeWriter &amp;, const TwinTable &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::analyzer::TreeTraverser::TreeTraverser           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html">TreeWriter</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1TwinTable.html">TwinTable</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>t</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="see" compact><dt><b>参照:</b></dt><dd><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1CheckTableAnalyzer.html#3a4249538ddd4f19f6dfeeb94b34cf61" title="record の証明するのに必要な局面の数を調べる">CheckTableAnalyzer::proofTreeSize</a> </dd></dl>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00008">8</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eebe8cfddce5a40b9382497c59abc540"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::~TreeTraverser" ref="eebe8cfddce5a40b9382497c59abc540" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::analyzer::TreeTraverser::~TreeTraverser           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [protected, virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00014">14</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00030">analyzerStack</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="21cee05f6c5420ef8f33145710360219"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::getVisited" ref="21cee05f6c5420ef8f33145710360219" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a>&amp; osl::checkmate::analyzer::TreeTraverser::getVisited           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00039">39</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00029">visited</a>.</p>
+
+<p>参照元 <a class="el" href="checkTableAnalyzer_8cc-source.html#l00057">osl::checkmate::examineDisproofTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="502cd2b60e8d3aa4aa79fd298b85199c"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::getLeaveSet" ref="502cd2b60e8d3aa4aa79fd298b85199c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a>&amp; osl::checkmate::analyzer::TreeTraverser::getLeaveSet           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00040">40</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00031">leaves</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="25d5fa9918f5e98ed284ad4ffc1eb539"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::getLeaves" ref="25d5fa9918f5e98ed284ad4ffc1eb539" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::analyzer::TreeTraverser::getLeaves           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00031">leaves</a>.</p>
+
+<p>参照元 <a class="el" href="checkTableAnalyzer_8cc-source.html#l00057">osl::checkmate::examineDisproofTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="15d50bda50a320b53e51670b69e1f67b"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::traverseOrNode" ref="15d50bda50a320b53e51670b69e1f67b" args="(Move last_move, const CheckHashRecord *record, const HashKey &amp;key, const PathEncoding &amp;path)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::analyzer::TreeTraverser::traverseOrNode           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00030">analyzerStack</a>, と <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#847d0f3948843d64ac3764fe302dc9ce">orNode()</a>.</p>
+
+<p>参照元 <a class="el" href="checkTableAnalyzer_8cc-source.html#l00057">osl::checkmate::examineDisproofTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a90d128a18168d507063aa1ede0c42da"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::traverseAndNode" ref="a90d128a18168d507063aa1ede0c42da" args="(Move, const CheckHashRecord *record, const HashKey &amp;key, const PathEncoding &amp;path)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::analyzer::TreeTraverser::traverseAndNode           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>lastMove</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00030">analyzerStack</a>, と <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#50fedb7faed04b5b0fea45c73378f26b">andNode()</a>.</p>
+
+<p>参照元 <a class="el" href="checkTableAnalyzer_8cc-source.html#l00057">osl::checkmate::examineDisproofTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0394e9f42e61d78d2dc513572154eb8f"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::findLoopToStackByTwins" ref="0394e9f42e61d78d2dc513572154eb8f" args="(const TwinList &amp;l) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::analyzer::TreeTraverser::findLoopToStackByTwins           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1TwinList.html">TwinList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>l</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00030">analyzerStack</a>, と <a class="el" href="checkStack_8cc-source.html#l00026">osl::checkmate::CheckStack::findLoop()</a>.</p>
+
+<p>参照元 <a class="el" href="treeTraverser_8cc-source.html#l00051">findLoopToStack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a1c167ce25e8a2ddf65ffd65f7f3c5df"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::findLoopToStackByStack" ref="a1c167ce25e8a2ddf65ffd65f7f3c5df" args="(const TwinList &amp;l) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::analyzer::TreeTraverser::findLoopToStackByStack           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1TwinList.html">TwinList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>l</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00037">37</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8h-source.html#l00030">analyzerStack</a>, と <a class="el" href="twinList_8h-source.html#l00037">osl::checkmate::TwinList::findLoopTo()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2c58c964b94fc67feba02f6d3e61b48e"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::findLoopToStack" ref="2c58c964b94fc67feba02f6d3e61b48e" args="(const TwinList &amp;l) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::analyzer::TreeTraverser::findLoopToStack           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1TwinList.html">TwinList</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>l</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a> の <a class="el" href="treeTraverser_8cc-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="treeTraverser_8cc-source.html#l00024">findLoopToStackByTwins()</a>.</p>
+
+<p>参照元 <a class="el" href="proofTreeTraverser_8cc-source.html#l00091">osl::checkmate::analyzer::ProofTreeTraverser::andNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00107">osl::checkmate::analyzer::DisproofTreeTraverser::andNode()</a>, と <a class="el" href="disproofTreeTraverser_8cc-source.html#l00023">osl::checkmate::analyzer::DisproofTreeTraverser::orNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="847d0f3948843d64ac3764fe302dc9ce"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::orNode" ref="847d0f3948843d64ac3764fe302dc9ce" args="(Move m, const CheckHashRecord *record, const HashKey &amp;key, const PathEncoding &amp;path)=0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void osl::checkmate::analyzer::TreeTraverser::orNode           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [protected, pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1DisproofTreeTraverser.html#e1e8441e2832ad357331191467645ac2">osl::checkmate::analyzer::DisproofTreeTraverser</a>, と <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeTraverser.html#7a65461163ab6066d374e385a5895e9f">osl::checkmate::analyzer::ProofTreeTraverser</a>で実装されています。</p>
+
+<p>参照元 <a class="el" href="treeTraverser_8cc-source.html#l00059">traverseOrNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="50fedb7faed04b5b0fea45c73378f26b"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::andNode" ref="50fedb7faed04b5b0fea45c73378f26b" args="(Move, const CheckHashRecord *record, const HashKey &amp;key, const PathEncoding &amp;path)=0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void osl::checkmate::analyzer::TreeTraverser::andNode           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [protected, pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1DisproofTreeTraverser.html#1066b17db85b10f19b58bc366cbf8e4e">osl::checkmate::analyzer::DisproofTreeTraverser</a>, と <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1ProofTreeTraverser.html#a0228ac9f62dea8d64193795e1d5f625">osl::checkmate::analyzer::ProofTreeTraverser</a>で実装されています。</p>
+
+<p>参照元 <a class="el" href="treeTraverser_8cc-source.html#l00069">traverseAndNode()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="eaf9af0f07daacdb160d442060ff8639"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::writer" ref="eaf9af0f07daacdb160d442060ff8639" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeWriter.html">TreeWriter</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#eaf9af0f07daacdb160d442060ff8639">osl::checkmate::analyzer::TreeTraverser::writer</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofTreeTraverser_8cc-source.html#l00091">osl::checkmate::analyzer::ProofTreeTraverser::andNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00107">osl::checkmate::analyzer::DisproofTreeTraverser::andNode()</a>, <a class="el" href="proofTreeTraverser_8cc-source.html#l00021">osl::checkmate::analyzer::ProofTreeTraverser::orNode()</a>, と <a class="el" href="disproofTreeTraverser_8cc-source.html#l00023">osl::checkmate::analyzer::DisproofTreeTraverser::orNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7e989f634ce276942b55a9d3fac37bb1"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::visited" ref="7e989f634ce276942b55a9d3fac37bb1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a> <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#7e989f634ce276942b55a9d3fac37bb1">osl::checkmate::analyzer::TreeTraverser::visited</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00029">29</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofTreeTraverser_8cc-source.html#l00091">osl::checkmate::analyzer::ProofTreeTraverser::andNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00107">osl::checkmate::analyzer::DisproofTreeTraverser::andNode()</a>, <a class="el" href="treeTraverser_8h-source.html#l00039">getVisited()</a>, <a class="el" href="proofTreeTraverser_8cc-source.html#l00021">osl::checkmate::analyzer::ProofTreeTraverser::orNode()</a>, と <a class="el" href="disproofTreeTraverser_8cc-source.html#l00023">osl::checkmate::analyzer::DisproofTreeTraverser::orNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eac2854f6bd250ee32ac5742c9d6e4e8"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::analyzerStack" ref="eac2854f6bd250ee32ac5742c9d6e4e8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1CheckStack.html">CheckStack</a> <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#eac2854f6bd250ee32ac5742c9d6e4e8">osl::checkmate::analyzer::TreeTraverser::analyzerStack</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00030">30</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofTreeTraverser_8cc-source.html#l00091">osl::checkmate::analyzer::ProofTreeTraverser::andNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00107">osl::checkmate::analyzer::DisproofTreeTraverser::andNode()</a>, <a class="el" href="treeTraverser_8cc-source.html#l00037">findLoopToStackByStack()</a>, <a class="el" href="treeTraverser_8cc-source.html#l00024">findLoopToStackByTwins()</a>, <a class="el" href="proofTreeTraverser_8cc-source.html#l00021">osl::checkmate::analyzer::ProofTreeTraverser::orNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00023">osl::checkmate::analyzer::DisproofTreeTraverser::orNode()</a>, <a class="el" href="treeTraverser_8cc-source.html#l00069">traverseAndNode()</a>, <a class="el" href="treeTraverser_8cc-source.html#l00059">traverseOrNode()</a>, と <a class="el" href="treeTraverser_8cc-source.html#l00014">~TreeTraverser()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3d9d773899e25604b3dba201886221e0"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::leaves" ref="3d9d773899e25604b3dba201886221e0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1analyzer_1_1RecordSet.html">RecordSet</a> <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#3d9d773899e25604b3dba201886221e0">osl::checkmate::analyzer::TreeTraverser::leaves</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofTreeTraverser_8cc-source.html#l00091">osl::checkmate::analyzer::ProofTreeTraverser::andNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00107">osl::checkmate::analyzer::DisproofTreeTraverser::andNode()</a>, <a class="el" href="treeTraverser_8h-source.html#l00041">getLeaves()</a>, <a class="el" href="treeTraverser_8h-source.html#l00040">getLeaveSet()</a>, <a class="el" href="proofTreeTraverser_8cc-source.html#l00021">osl::checkmate::analyzer::ProofTreeTraverser::orNode()</a>, と <a class="el" href="disproofTreeTraverser_8cc-source.html#l00023">osl::checkmate::analyzer::DisproofTreeTraverser::orNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="edf92eb141a811ea437b00aca8ae3924"></a><!-- doxytag: member="osl::checkmate::analyzer::TreeTraverser::table" ref="edf92eb141a811ea437b00aca8ae3924" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1TwinTable.html">TwinTable</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1analyzer_1_1TreeTraverser.html#edf92eb141a811ea437b00aca8ae3924">osl::checkmate::analyzer::TreeTraverser::table</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a> の <a class="el" href="treeTraverser_8h-source.html#l00032">32</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofTreeTraverser_8cc-source.html#l00091">osl::checkmate::analyzer::ProofTreeTraverser::andNode()</a>, <a class="el" href="disproofTreeTraverser_8cc-source.html#l00107">osl::checkmate::analyzer::DisproofTreeTraverser::andNode()</a>, と <a class="el" href="disproofTreeTraverser_8cc-source.html#l00023">osl::checkmate::analyzer::DisproofTreeTraverser::orNode()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="treeTraverser_8h-source.html">treeTraverser.h</a><li><a class="el" href="treeTraverser_8cc-source.html">treeTraverser.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

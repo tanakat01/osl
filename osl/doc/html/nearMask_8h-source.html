@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>nearMask.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>nearMask.h</h1><a href="nearMask_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _NEARMASKE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _NEARMASKE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="bitOp_8h.html">osl/misc/bitOp.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="ptypeTraits_8h.html">osl/ptypeTraits.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="direction_8h.html">osl/direction.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="piece_8h.html">osl/piece.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>container
+<a name="l00012"></a>00012   {
+<a name="l00021"></a><a class="code" href="classosl_1_1container_1_1NearMask.html">00021</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a>
+<a name="l00022"></a>00022   {
+<a name="l00023"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">00023</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>;
+<a name="l00024"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#6f71edf881d6e8e8228b6aeb497198c8">00024</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> value) : <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>(value) {}
+<a name="l00025"></a>00025   <span class="keyword">public</span>:
+<a name="l00026"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">00026</a>     <a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a>() : <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>(0) {}
+<a name="l00027"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#772b3080cc7508ac95477f6357f344b0">00027</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> <a class="code" href="classosl_1_1container_1_1NearMask.html#772b3080cc7508ac95477f6357f344b0">makeDirect</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> value)
+<a name="l00028"></a>00028     {
+<a name="l00029"></a>00029       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a>(value);
+<a name="l00030"></a>00030     }
+<a name="l00040"></a>00040     <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State,Player P,Direction Dir&gt;
+<a name="l00041"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#c337c2ff6a7dd06d6ba46869a6521254">00041</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> <a class="code" href="classosl_1_1container_1_1NearMask.html#c337c2ff6a7dd06d6ba46869a6521254" title="あるマスに,利きをつけようとする場合に, 10近傍の状態を返す">make</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>) {
+<a name="l00043"></a>00043       <a class="code" href="classosl_1_1Position.html">Position</a> pos=target-DirectionPlayerTraits&lt;Dir,P&gt;::offset();
+<a name="l00044"></a>00044       <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.getPieceAt(pos);
+<a name="l00045"></a>00045       <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html" title="PIECE_EMPTY 0x00000000 BLACK_PIECE 0x000Xxxxx X&amp;gt;=2 PIECE_EDGE 0xfff00000 WHITE_PIECE...">canMoveOn</a>&lt;P&gt;()){
+<a name="l00046"></a>00046         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()) 
+<a name="l00047"></a>00047           <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a>(0x10001&lt;&lt;static_cast&lt;int&gt;(Dir));
+<a name="l00048"></a>00048         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a>(1&lt;&lt;static_cast&lt;int&gt;(Dir));
+<a name="l00049"></a>00049       }
+<a name="l00050"></a>00050       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#b880bed028d11b2c5070e2e8d13a38cf">NearMask</a>(0);
+<a name="l00051"></a>00051     }
+<a name="l00052"></a>00052     <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State,Player P&gt;
+<a name="l00053"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#c337c2ff6a7dd06d6ba46869a6521254">00053</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> <a class="code" href="classosl_1_1container_1_1NearMask.html#c337c2ff6a7dd06d6ba46869a6521254" title="あるマスに,利きをつけようとする場合に, 10近傍の状態を返す">make</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Position.html">Position</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>) {
+<a name="l00054"></a>00054       <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> nearMask;
+<a name="l00060"></a>00060       nearMask=NearMask::make&lt;State,P,U&gt;(state,target);
+<a name="l00061"></a>00061       nearMask|=NearMask::make&lt;State,P,UL&gt;(state,target);
+<a name="l00062"></a>00062       nearMask|=NearMask::make&lt;State,P,UR&gt;(state,target);
+<a name="l00063"></a>00063       nearMask|=NearMask::make&lt;State,P,L&gt;(state,target);
+<a name="l00064"></a>00064       nearMask|=NearMask::make&lt;State,P,R&gt;(state,target);
+<a name="l00065"></a>00065       nearMask|=NearMask::make&lt;State,P,DL&gt;(state,target);
+<a name="l00066"></a>00066       nearMask|=NearMask::make&lt;State,P,D&gt;(state,target);
+<a name="l00067"></a>00067       nearMask|=NearMask::make&lt;State,P,DR&gt;(state,target);
+<a name="l00068"></a>00068       nearMask|=NearMask::make&lt;State,P,UUL&gt;(state,target);
+<a name="l00069"></a>00069       nearMask|=NearMask::make&lt;State,P,UUR&gt;(state,target);
+<a name="l00070"></a>00070       <span class="keywordflow">return</span> nearMask;
+<a name="l00071"></a>00071     }
+<a name="l00072"></a>00072 
+<a name="l00073"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#57772cfb9528a983d2f2c323a30bb9ee">00073</a>     <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a>&amp; <a class="code" href="classosl_1_1container_1_1NearMask.html#57772cfb9528a983d2f2c323a30bb9ee">operator|=</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r) { <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a> |= r.<a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>; <span class="keywordflow">return</span> *<span class="keyword">this</span>; }
+<a name="l00074"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#2fc7e106e8234e214d8b2c6800f44f43">00074</a>     <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a>&amp; <a class="code" href="classosl_1_1container_1_1NearMask.html#2fc7e106e8234e214d8b2c6800f44f43">operator&amp;=</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r) { <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a> &amp;= r.<a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>; <span class="keywordflow">return</span> *<span class="keyword">this</span>; }
+<a name="l00075"></a>00075 
+<a name="l00076"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#618da85a8840ce82ec56a8cc66b6cd80">00076</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#618da85a8840ce82ec56a8cc66b6cd80">spaceMask</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a> &gt;&gt; 16; }
+<a name="l00077"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#81d72d8710df257e55e36c10a116eac2">00077</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#81d72d8710df257e55e36c10a116eac2">isSet</a>(<span class="keywordtype">int</span> n)<span class="keyword"> const</span>
+<a name="l00078"></a>00078 <span class="keyword">    </span>{
+<a name="l00079"></a>00079       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a> &amp; (1&lt;&lt;n);
+<a name="l00080"></a>00080     }
+<a name="l00084"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#50364edae0dc08c91cbd476e05761250">00084</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#50364edae0dc08c91cbd476e05761250" title="on の bit を一つoffにし，そのindexを返す">takeOneBit</a>()
+<a name="l00085"></a>00085     {
+<a name="l00086"></a>00086       <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#a4f71940c22bbd36e9d60c8695c38f815">misc::BitOp::takeOneBit</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>);
+<a name="l00087"></a>00087     }
+<a name="l00088"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#725a854b2311efdfece158407e50b156">00088</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#725a854b2311efdfece158407e50b156">any</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>; }
+<a name="l00089"></a><a class="code" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">00089</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">uintValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1NearMask.html#952e743cfb93cd150d694bb7fe421264">mask</a>; }
+<a name="l00090"></a>00090   };
+<a name="l00091"></a>00091 
+<a name="l00092"></a><a class="code" href="namespaceosl_1_1container.html">00092</a>   <span class="keyword">inline</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> <a class="code" href="namespaceosl_1_1container.html">operator|</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> l, <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r) { 
+<a name="l00093"></a>00093     <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> result = l;
+<a name="l00094"></a>00094     <span class="keywordflow">return</span> result |= r;
+<a name="l00095"></a>00095   }
+<a name="l00096"></a><a class="code" href="namespaceosl_1_1container.html">00096</a>   <span class="keyword">inline</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> <a class="code" href="namespaceosl_1_1container.html">operator&amp;</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> l, <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r) { 
+<a name="l00097"></a>00097     <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> result = l;
+<a name="l00098"></a>00098     <span class="keywordflow">return</span> result &amp;= r;
+<a name="l00099"></a>00099   }
+<a name="l00100"></a><a class="code" href="namespaceosl_1_1container.html">00100</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1container.html#a8650d12d32e528cb87052b4b50006a5f">operator==</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> l, <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r)
+<a name="l00101"></a>00101   {
+<a name="l00102"></a>00102     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">uintValue</a>() == r.<a class="code" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">uintValue</a>();
+<a name="l00103"></a>00103   }
+<a name="l00104"></a><a class="code" href="namespaceosl_1_1container.html">00104</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1container.html#a9d588f01de899326c5f29fccb4c4ed13">operator!=</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> l, <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r)
+<a name="l00105"></a>00105   {
+<a name="l00106"></a>00106     <span class="keywordflow">return</span> ! (l == r);
+<a name="l00107"></a>00107   }
+<a name="l00108"></a><a class="code" href="namespaceosl_1_1container.html">00108</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1container.html#af03f5b3623847ee745d67743425a4e9d">operator&lt;</a>(<a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> l, <a class="code" href="classosl_1_1container_1_1NearMask.html" title="あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表すbitset.">NearMask</a> r)
+<a name="l00109"></a>00109   {
+<a name="l00110"></a>00110     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">uintValue</a>() &lt; r.<a class="code" href="classosl_1_1container_1_1NearMask.html#a894b391b9fa1cb6a34ff3cf2727ae4f">uintValue</a>();
+<a name="l00111"></a>00111   }
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113   std::ostream&amp; <a class="code" href="namespaceosl_1_1container.html#aefa871c382fe80a81aa93876d13f5fa5">operator&lt;&lt;</a>(std::ostream&amp;, NearMask);
+<a name="l00114"></a>00114 } <span class="comment">// namespace container</span>
+<a name="l00115"></a>00115   <span class="keyword">using</span> container::NearMask;
+<a name="l00116"></a>00116 } <span class="comment">// namespace osl</span>
+<a name="l00117"></a>00117 <span class="preprocessor">#endif </span><span class="comment">/* _NEARMASK_H */</span>
+<a name="l00118"></a>00118 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00119"></a>00119 <span class="comment">// ;;; mode:c++</span>
+<a name="l00120"></a>00120 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00121"></a>00121 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

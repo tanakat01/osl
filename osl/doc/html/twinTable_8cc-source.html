@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>twinTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>twinTable.cc</h1><a href="twinTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="twinTable_8h.html">osl/checkmate/twinTable.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="twinList_8h.html">osl/checkmate/twinList.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="checkMoveListProvider_8h.html">osl/checkmate/checkMoveListProvider.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="include_2osl_2stl_2hash__set_8h.html">osl/stl/hash_set.h</a>"</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>osl
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keyword">namespace </span>checkmate
+<a name="l00009"></a>00009   {
+<a name="l00010"></a>00010 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00011"></a>00011 <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1checkmate.html">initial_capacity</a> = 0;
+<a name="l00012"></a>00012 <span class="preprocessor">#else</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1checkmate.html">initial_capacity</a> = 100;
+<a name="l00014"></a>00014 <span class="preprocessor">#endif</span>
+<a name="l00015"></a>00015 <span class="preprocessor"></span>
+<a name="l00022"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html">00022</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>
+<a name="l00023"></a>00023     {
+<a name="l00024"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#72572b124114bcebc7ad6f6edc1886dd">00024</a>       <span class="keyword">mutable</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#72572b124114bcebc7ad6f6edc1886dd">body</a>;
+<a name="l00025"></a><a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#dfb9883706227153aeec5f65e52c1cfc">00025</a>       <a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#dfb9883706227153aeec5f65e52c1cfc">TwinAgeMutable</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a>&amp; e) : <a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#72572b124114bcebc7ad6f6edc1886dd">body</a>(e)
+<a name="l00026"></a>00026       {
+<a name="l00027"></a>00027       }
+<a name="l00028"></a>00028     };
+<a name="l00029"></a>00029     
+<a name="l00030"></a><a class="code" href="structosl_1_1checkmate_1_1TwinPathHash.html">00030</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1TwinPathHash.html">TwinPathHash</a>
+<a name="l00031"></a>00031     {
+<a name="l00032"></a><a class="code" href="structosl_1_1checkmate_1_1TwinPathHash.html#6008eef9658aa053bf332898fd271d4e">00032</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code" href="structosl_1_1checkmate_1_1TwinPathHash.html#6008eef9658aa053bf332898fd271d4e">operator()</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>&amp; e)<span class="keyword"> const</span>
+<a name="l00033"></a>00033 <span class="keyword">      </span>{
+<a name="l00034"></a>00034         <span class="keywordflow">return</span> e.<a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#72572b124114bcebc7ad6f6edc1886dd">body</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a>.<a class="code" href="classosl_1_1PathEncoding.html#a132ee71cda00aa399966bd016ef9dc54">getPath</a>();
+<a name="l00035"></a>00035       }
+<a name="l00036"></a>00036     };
+<a name="l00037"></a><a class="code" href="structosl_1_1checkmate_1_1TwinPathEqual.html">00037</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1TwinPathEqual.html">TwinPathEqual</a>
+<a name="l00038"></a>00038     {
+<a name="l00039"></a><a class="code" href="structosl_1_1checkmate_1_1TwinPathEqual.html#42faec3ba0ce8834e528be891d05e811">00039</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1checkmate_1_1TwinPathEqual.html#42faec3ba0ce8834e528be891d05e811">operator()</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>&amp; l, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>&amp; r)<span class="keyword"> const</span>
+<a name="l00040"></a>00040 <span class="keyword">      </span>{
+<a name="l00041"></a>00041         <span class="keywordflow">return</span> l.<a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#72572b124114bcebc7ad6f6edc1886dd">body</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a> == r.<a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html#72572b124114bcebc7ad6f6edc1886dd">body</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html#e0f9c03c3df4108c0c26150f8d9b1a07">entry</a>.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a>;
+<a name="l00042"></a>00042       }
+<a name="l00043"></a>00043     };
+<a name="l00044"></a>00044 
+<a name="l00045"></a><a class="code" href="namespaceosl_1_1checkmate.html">00045</a>     <span class="keyword">typedef</span> hash_set&lt;TwinAgeMutable,TwinPathHash,TwinPathEqual&gt; <a class="code" href="namespaceosl_1_1checkmate.html">hash_set_t</a>;
+<a name="l00046"></a>00046 
+<a name="l00047"></a><a class="code" href="structosl_1_1checkmate_1_1TwinTable_1_1Table.html">00047</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1TwinTable_1_1Table.html">TwinTable::Table</a> : <span class="keyword">public</span> <a class="code" href="namespaceosl_1_1checkmate.html">hash_set_t</a>
+<a name="l00048"></a>00048     {
+<a name="l00049"></a><a class="code" href="structosl_1_1checkmate_1_1TwinTable_1_1Table.html#e8732a0724f21fcffdd5c059c8074eec">00049</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1checkmate_1_1TwinTable_1_1Table.html#e8732a0724f21fcffdd5c059c8074eec">Table</a>(<span class="keywordtype">size_t</span> capacity) : <a class="code" href="namespaceosl_1_1checkmate.html">hash_set_t</a>(capacity)
+<a name="l00050"></a>00050       {
+<a name="l00051"></a>00051       }
+<a name="l00052"></a>00052     };
+<a name="l00053"></a>00053   } <span class="comment">// namespace checkmate</span>
+<a name="l00054"></a>00054 } <span class="comment">// namespace osl</span>
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056 <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#62c52488bc4b5279c52f61ec6727c2b4">osl::checkmate::  </a>
+<a name="l00057"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#62c52488bc4b5279c52f61ec6727c2b4">00057</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#62c52488bc4b5279c52f61ec6727c2b4">TwinTable::TwinTable</a>() : table(new <a class="code" href="structosl_1_1checkmate_1_1TwinTable_1_1Table.html">Table</a>(<a class="code" href="repetitionCounter_8cc.html#af982fe3e2926b325e28e03b520b7cdd0">initial_capacity</a>))
+<a name="l00058"></a>00058 {
+<a name="l00059"></a>00059 }
+<a name="l00060"></a>00060 
+<a name="l00061"></a>00061 <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#e263b806b25a61f9790888ffce2cc631">osl::checkmate::  </a>
+<a name="l00062"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#e263b806b25a61f9790888ffce2cc631">00062</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#e263b806b25a61f9790888ffce2cc631">TwinTable::~TwinTable</a>()
+<a name="l00063"></a>00063 {
+<a name="l00064"></a>00064 }
+<a name="l00065"></a>00065 
+<a name="l00066"></a>00066 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">osl::checkmate::</a>
+<a name="l00067"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">00067</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">TwinTable::addTwin</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>&amp; e)
+<a name="l00068"></a>00068 {
+<a name="l00069"></a>00069   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a> ae(e.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#7185735d4cd42a040b7c14392fde606f">path</a>, e.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#dc42727636af9956e3b4c16159766b51">move</a>, e.<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html#5e36a67d1c27f0d22057869f395c01b9" title="一番浅いloop先のアドレス，複数あれば0.">loopTo</a>);
+<a name="l00070"></a>00070   std::pair&lt;Table::iterator,bool&gt; ib = <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>-&gt;insert(<a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>(ae));
+<a name="l00071"></a>00071   <span class="keywordflow">if</span> (! ib.second) 
+<a name="l00072"></a>00072   {
+<a name="l00073"></a>00073     ib.first-&gt;body.setTwinEntry(e);
+<a name="l00074"></a>00074   }
+<a name="l00075"></a>00075 }
+<a name="l00076"></a>00076 
+<a name="l00077"></a>00077 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a9abcc95e7e35ea61e2c7be3030eaca4">osl::checkmate::  </a>
+<a name="l00078"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a9abcc95e7e35ea61e2c7be3030eaca4">00078</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a9abcc95e7e35ea61e2c7be3030eaca4">TwinTable::clearTwins</a>()
+<a name="l00079"></a>00079 {
+<a name="l00080"></a>00080   <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>-&gt;clear();
+<a name="l00081"></a>00081 }
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083 <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">osl::checkmate::TwinEntry</a> * <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#631859ad7f74f17d6e2dbb18c14a09dc">osl::checkmate::  </a>
+<a name="l00084"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#631859ad7f74f17d6e2dbb18c14a09dc">00084</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#631859ad7f74f17d6e2dbb18c14a09dc">TwinTable::findTwin</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; key)<span class="keyword"> const</span>
+<a name="l00085"></a>00085 <span class="keyword"></span>{
+<a name="l00086"></a>00086   Table::const_iterator p=<a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>-&gt;find(<a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>(<a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a>(key))); 
+<a name="l00087"></a>00087   <span class="keywordflow">if</span> ((p == <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>-&gt;end()) 
+<a name="l00088"></a>00088       || (! p-&gt;body.hasTwinEntry()))
+<a name="l00089"></a>00089     <span class="keywordflow">return</span> 0;
+<a name="l00090"></a>00090   <span class="keywordflow">return</span> &amp;(p-&gt;body.entry);
+<a name="l00091"></a>00091 }
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093 <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">osl::checkmate::TwinAgeEntry</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#16dfe346be271675082147cbf330d680">osl::checkmate::  </a>
+<a name="l00094"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#16dfe346be271675082147cbf330d680">00094</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#16dfe346be271675082147cbf330d680">TwinTable::allocateTwin</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; key)
+<a name="l00095"></a>00095 {
+<a name="l00096"></a>00096   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>-&gt;insert(<a class="code" href="structosl_1_1checkmate_1_1TwinAgeMutable.html" title="set にいれたデータの一部を変更するための mutable wrapper.">TwinAgeMutable</a>(<a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a>((key)))).first-&gt;body;
+<a name="l00097"></a>00097 }
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099 <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a320a3b45424d9dac0c01436ff0a6244">osl::checkmate::  </a>
+<a name="l00100"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a320a3b45424d9dac0c01436ff0a6244">00100</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a320a3b45424d9dac0c01436ff0a6244">TwinTable::size</a>()<span class="keyword"> const</span>
+<a name="l00101"></a>00101 <span class="keyword"></span>{
+<a name="l00102"></a>00102   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>-&gt;size();
+<a name="l00103"></a>00103 }
+<a name="l00104"></a>00104 
+<a name="l00105"></a>00105 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00106"></a>00106 
+<a name="l00107"></a>00107 <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#2f749c4b26c6244baf8b93b75a2abe42">osl::checkmate::  </a>
+<a name="l00108"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#2f749c4b26c6244baf8b93b75a2abe42">00108</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#2f749c4b26c6244baf8b93b75a2abe42">TwinTableHolder::TwinTableHolder</a>() : list_provider(new <a class="code" href="classosl_1_1checkmate_1_1CheckMoveListProvider.html">CheckMoveListProvider</a>())
+<a name="l00109"></a>00109 {
+<a name="l00110"></a>00110 }
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112 <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#aa8e31bf850cb1e0395a3c99b9a6a261">osl::checkmate::  </a>
+<a name="l00113"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#aa8e31bf850cb1e0395a3c99b9a6a261">00113</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#aa8e31bf850cb1e0395a3c99b9a6a261">TwinTableHolder::~TwinTableHolder</a>()
+<a name="l00114"></a>00114 {
+<a name="l00115"></a>00115 }
+<a name="l00116"></a>00116 
+<a name="l00117"></a>00117 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">osl::checkmate::  </a>
+<a name="l00118"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">00118</a> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">TwinTableHolder::clear</a>()
+<a name="l00119"></a>00119 {
+<a name="l00120"></a>00120   <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#dded4518379171c7198c30bced0688f1">list_provider</a>-&gt;clear();
+<a name="l00121"></a>00121   <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a9abcc95e7e35ea61e2c7be3030eaca4">clearTwins</a>();
+<a name="l00122"></a>00122 }
+<a name="l00123"></a>00123 
+<a name="l00124"></a>00124 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; mode:c++</span>
+<a name="l00127"></a>00127 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00128"></a>00128 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

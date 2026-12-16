@@ -1,0 +1,380 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::checkmate::OraclePool</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="classosl_1_1checkmate_1_1OraclePool.html">OraclePool</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::checkmate::OraclePool</h1><!-- doxytag: class="osl::checkmate::OraclePool" --><code>#include &lt;<a class="el" href="oraclePool_8h-source.html">oraclePool.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1checkmate_1_1OraclePool-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#c037f6d627ca1959c9e0c84bc4375096">OraclePool</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#9d1142bc73615d87921596e692c04db7">~OraclePool</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#0958546b1475dca46dd6895ecca8fc77">addProofOracle</a> (const NumEffectState &amp;, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *, int node_count)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#9cfe5b5574d6bac2902c3be2d584feff">addDisproofOracle</a> (const NumEffectState &amp;, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *, int node_count)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#1f1e13a9321634940a570e46c7adc7d3">findProofOracle</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> black_stand, unsigned short &amp;oracle_age) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#1277c13d7a49c0e75f1bcf81b5660508">findDisproofOracle</a> (const NumEffectState &amp;, <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> black_stand, unsigned short &amp;oracle_age) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#697203e30771ea974164877615e8c542">totalSize</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#261504160e8e5b41b7ddd4a81d439464">keySize</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html">Table</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#a9cfc7566b8b5a8cad3c4170403da99a">proof_oracles</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html">Table</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#233f66a04eceef75d58440e815db82f0">disproof_oracles</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html">Table</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">とりあえず8近傍で判定してみる.  <a href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html#_details">[詳細]</a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="oraclePool_8h-source.html">oraclePool.h</a> の <a class="el" href="oraclePool_8h-source.html#l00017">17</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="c037f6d627ca1959c9e0c84bc4375096"></a><!-- doxytag: member="osl::checkmate::OraclePool::OraclePool" ref="c037f6d627ca1959c9e0c84bc4375096" args="(Player attacker)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::OraclePool::OraclePool           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00237">237</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9d1142bc73615d87921596e692c04db7"></a><!-- doxytag: member="osl::checkmate::OraclePool::~OraclePool" ref="9d1142bc73615d87921596e692c04db7" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::OraclePool::~OraclePool           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00243">243</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="0958546b1475dca46dd6895ecca8fc77"></a><!-- doxytag: member="osl::checkmate::OraclePool::addProofOracle" ref="0958546b1475dca46dd6895ecca8fc77" args="(const NumEffectState &amp;, const CheckHashRecord *, int node_count)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::OraclePool::addProofOracle           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00248">248</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkHashRecord_8h-source.html#l00228">osl::checkmate::CheckHashRecord::hasProofPieces()</a>, と <a class="el" href="oraclePool_8h-source.html#l00019">proof_oracles</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9cfe5b5574d6bac2902c3be2d584feff"></a><!-- doxytag: member="osl::checkmate::OraclePool::addDisproofOracle" ref="9cfe5b5574d6bac2902c3be2d584feff" args="(const NumEffectState &amp;, const CheckHashRecord *, int node_count)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::OraclePool::addDisproofOracle           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00256">256</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8h-source.html#l00021">disproof_oracles</a>, <a class="el" href="checkHashRecord_8h-source.html#l00229">osl::checkmate::CheckHashRecord::hasDisproofPieces()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, と <a class="el" href="checkHashRecord_8h-source.html#l00076">osl::checkmate::CheckHashRecord::twins</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1f1e13a9321634940a570e46c7adc7d3"></a><!-- doxytag: member="osl::checkmate::OraclePool::findProofOracle" ref="1f1e13a9321634940a570e46c7adc7d3" args="(const NumEffectState &amp;, PieceStand black_stand, unsigned short &amp;oracle_age) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">osl::checkmate::CheckHashRecord</a> * osl::checkmate::OraclePool::findProofOracle           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a>&nbsp;</td>
+          <td class="paramname"> <em>black_stand</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00267">267</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8h-source.html#l00019">proof_oracles</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00138">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1277c13d7a49c0e75f1bcf81b5660508"></a><!-- doxytag: member="osl::checkmate::OraclePool::findDisproofOracle" ref="1277c13d7a49c0e75f1bcf81b5660508" args="(const NumEffectState &amp;, PieceStand black_stand, unsigned short &amp;oracle_age) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">osl::checkmate::CheckHashRecord</a> * osl::checkmate::OraclePool::findDisproofOracle           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceStand.html">PieceStand</a>&nbsp;</td>
+          <td class="paramname"> <em>black_stand</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00277">277</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="oraclePool_8h-source.html#l00021">disproof_oracles</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00139">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::isNotWinningStateByOracle()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="697203e30771ea974164877615e8c542"></a><!-- doxytag: member="osl::checkmate::OraclePool::totalSize" ref="697203e30771ea974164877615e8c542" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::checkmate::OraclePool::totalSize           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00286">286</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8h-source.html#l00021">disproof_oracles</a>, と <a class="el" href="oraclePool_8h-source.html#l00019">proof_oracles</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8cc-source.html#l00043">osl::checkmate::SharedOracles::showStatus()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="261504160e8e5b41b7ddd4a81d439464"></a><!-- doxytag: member="osl::checkmate::OraclePool::keySize" ref="261504160e8e5b41b7ddd4a81d439464" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::checkmate::OraclePool::keySize           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a> の <a class="el" href="oraclePool_8cc-source.html#l00292">292</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8h-source.html#l00021">disproof_oracles</a>, と <a class="el" href="oraclePool_8h-source.html#l00019">proof_oracles</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8cc-source.html#l00043">osl::checkmate::SharedOracles::showStatus()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="a9cfc7566b8b5a8cad3c4170403da99a"></a><!-- doxytag: member="osl::checkmate::OraclePool::proof_oracles" ref="a9cfc7566b8b5a8cad3c4170403da99a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html">Table</a>&gt; <a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#a9cfc7566b8b5a8cad3c4170403da99a">osl::checkmate::OraclePool::proof_oracles</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8h-source.html">oraclePool.h</a> の <a class="el" href="oraclePool_8h-source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oraclePool_8cc-source.html#l00248">addProofOracle()</a>, <a class="el" href="oraclePool_8cc-source.html#l00267">findProofOracle()</a>, <a class="el" href="oraclePool_8cc-source.html#l00292">keySize()</a>, と <a class="el" href="oraclePool_8cc-source.html#l00286">totalSize()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="233f66a04eceef75d58440e815db82f0"></a><!-- doxytag: member="osl::checkmate::OraclePool::disproof_oracles" ref="233f66a04eceef75d58440e815db82f0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="structosl_1_1checkmate_1_1OraclePool_1_1Table.html">Table</a>&gt; <a class="el" href="classosl_1_1checkmate_1_1OraclePool.html#233f66a04eceef75d58440e815db82f0">osl::checkmate::OraclePool::disproof_oracles</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePool_8h-source.html">oraclePool.h</a> の <a class="el" href="oraclePool_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oraclePool_8cc-source.html#l00256">addDisproofOracle()</a>, <a class="el" href="oraclePool_8cc-source.html#l00277">findDisproofOracle()</a>, <a class="el" href="oraclePool_8cc-source.html#l00292">keySize()</a>, と <a class="el" href="oraclePool_8cc-source.html#l00286">totalSize()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="oraclePool_8h-source.html">oraclePool.h</a><li><a class="el" href="oraclePool_8cc-source.html">oraclePool.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

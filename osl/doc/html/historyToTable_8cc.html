@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>historyToTable.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>historyToTable.cc</h1><code>#include &quot;<a class="el" href="historyToTable_8h-source.html">osl/game_playing/historyToTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="gameState_8h-source.html">osl/game_playing/gameState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hashKeyStack_8h-source.html">osl/hash/hashKeyStack.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="repetitionCounter_8h-source.html">osl/repetitionCounter.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="simpleHashTable_8h-source.html">osl/search/simpleHashTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="simpleHashRecord_8h-source.html">osl/search/simpleHashRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveStack_8h-source.html">osl/container/moveStack.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+historyToTable.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="historyToTable_8cc__incl.gif" border="0" usemap="#historyToTable.cc_map" alt=""></center>
+<map name="historyToTable.cc_map">
+<area shape="rect" href="historyToTable_8h.html" title="osl/game_playing/historyToTable.h" alt="" coords="93,84,328,111"><area shape="rect" href="gameState_8h.html" title="osl/game_playing/gameState.h" alt="" coords="595,84,813,111"><area shape="rect" href="hashKeyStack_8h.html" title="osl/hash/hashKeyStack.h" alt="" coords="977,161,1156,188"><area shape="rect" href="repetitionCounter_8h.html" title="osl/repetitionCounter.h" alt="" coords="857,84,1023,111"><area shape="rect" href="simpleHashTable_8h.html" title="osl/search/simpleHashTable.h" alt="" coords="352,84,560,111"><area shape="rect" href="simpleHashRecord_8h.html" title="osl/search/simpleHashRecord.h" alt="" coords="2551,239,2769,265"><area shape="rect" href="moveStack_8h.html" title="osl/container/moveStack.h" alt="" coords="2053,316,2245,343"><area shape="rect" href="hashEffectState_8h.html" title="osl/state/hashEffectState.h" alt="" coords="657,161,852,188"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1921,471,2113,497"><area shape="rect" href="hashState_8h.html" title="osl/hash/hashState.h" alt="" coords="345,239,500,265"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="696,316,837,343"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="892,548,983,575"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="521,625,612,652"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="471,548,559,575"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="303,703,396,729"><area shape="rect" href="boardKey_8h.html" title="osl/hash/boardKey.h" alt="" coords="1428,393,1575,420"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1735,548,1863,575"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1380,471,1508,497"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="511,471,679,497"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="916,703,1009,729"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="687,625,791,652"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="1649,393,1761,420"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="1919,625,2081,652"><area shape="rect" href="slist_8h.html" title="osl/stl/slist.h" alt="" coords="1988,548,2087,575"><area shape="rect" href="sennichite_8h.html" title="osl/sennichite.h" alt="" coords="967,625,1087,652"><area shape="rect" href="generalSimpleHashTable_8h.html" title="osl/container/generalSimpleHashTable.h" alt="" coords="308,161,583,188"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="956,393,1151,420"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="2428,471,2641,497"><area shape="rect" href="quiescenceRecord_8h.html" title="osl/search/quiescenceRecord.h" alt="" coords="1743,316,1959,343"><area shape="rect" href="oracleAges_8h.html" title="osl/checkmate/oracleAges.h" alt="" coords="2289,393,2489,420"><area shape="rect" href="searchTable_8h.html" title="osl/search/searchTable.h" alt="" coords="2868,316,3044,343"><area shape="rect" href="searchMoveSet_8h.html" title="osl/search/searchMoveSet.h" alt="" coords="2441,316,2641,343"><area shape="rect" href="searchMove_8h.html" title="osl/search/searchMove.h" alt="" coords="1225,393,1404,420"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="2439,548,2583,575"><area shape="rect" href="categoryFlags_8h.html" title="osl/category/categoryFlags.h" alt="" coords="2111,548,2313,575"><area shape="rect" href="dualThreatmateState_8h.html" title="osl/search/dualThreatmateState.h" alt="" coords="1135,703,1375,729"><area shape="rect" href="king8Info_8h.html" title="osl/checkmate/king8Info.h" alt="" coords="1836,393,2023,420"><area shape="rect" href="sendOffPosition_8h.html" title="osl/effect_util/sendOffPosition.h" alt="" coords="2047,393,2265,420"><area shape="rect" href="linearMoveMap_8h.html" title="osl/container/linearMoveMap.h" alt="" coords="2188,471,2404,497"><area shape="rect" href="moveLogProb_8h.html" title="osl/moveLogProb.h" alt="" coords="1212,471,1356,497"></map>
+</div>
+
+<p>
+<a href="historyToTable_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

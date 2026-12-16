@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>featureSet.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>featureSet.h</h1><a href="featureSet_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* featureSet.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _FEATURESET_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _FEATURESET_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="range_8h.html">osl/rating/range.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="ratedMoveVector_8h.html">osl/rating/ratedMoveVector.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="moveLogProbVector_8h.html">osl/container/moveLogProbVector.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;boost/ptr_container/ptr_vector.hpp&gt;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &lt;boost/noncopyable.hpp&gt;</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <span class="keyword">namespace </span>osl
+<a name="l00018"></a>00018 {
+<a name="l00019"></a><a class="code" href="namespaceosl_1_1stat.html">00019</a>   <span class="keyword">namespace </span>stat
+<a name="l00020"></a>00020   {
+<a name="l00021"></a>00021     <span class="keyword">class </span><a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">Average</a>;
+<a name="l00022"></a>00022     <span class="keyword">class </span><a class="code" href="classosl_1_1stat_1_1Variance.html" title="incrementaly maintain average and variance of data sequence">Variance</a>;
+<a name="l00023"></a>00023   }
+<a name="l00024"></a>00024   <span class="keyword">namespace </span>rating
+<a name="l00025"></a>00025   {
+<a name="l00026"></a>00026     <span class="keyword">class </span>Group;
+<a name="l00027"></a>00027     <span class="keyword">class </span>Feature;
+<a name="l00028"></a>00028     <span class="keyword">class </span>RatingEnv;
+<a name="l00029"></a>00029     <span class="keyword">class </span>CheckmateIfCaptureGroup;
+<a name="l00030"></a>00030     <span class="keyword">class </span>CaptureGroup;
+<a name="l00031"></a>00031     <span class="keyword">class </span>SendOffGroup;
+<a name="l00032"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00032</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a> : boost::noncopyable
+<a name="l00033"></a>00033     {
+<a name="l00034"></a>00034       <span class="comment">// range は Groupのメンバーにした方が綺麗な気も</span>
+<a name="l00035"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">00035</a>       boost::ptr_vector&lt;Group&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>;
+<a name="l00036"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00036</a>       vector&lt;char&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">effective_in_check</a>;
+<a name="l00037"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00037</a>       vector&lt;Feature*&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">features</a>;        <span class="comment">// acquaintance</span>
+<a name="l00038"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00038</a>       vector&lt;range_t&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">ranges</a>;
+<a name="l00039"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00039</a>       vector&lt;double&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">weights</a>;
+<a name="l00040"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00040</a>       vector&lt;int&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">weightslog10</a>;
+<a name="l00042"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0661224316ac064a62d2bac5c1584cc9">00042</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1fe5ada321fc6175bbcf70a84c0e8e82" title="makeRateで特別扱いのgroup">capture_group</a>, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a715decf8543e632150de972d6f85a78d">checkmate_if_capture_group</a>, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0661224316ac064a62d2bac5c1584cc9">sendoff_group</a>;
+<a name="l00043"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00043</a>       vector&lt;char&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">normal_groups</a>;
+<a name="l00045"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00045</a>       <span class="keyword">mutable</span> vector&lt;CArray&lt;stat::Average,8&gt; &gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html" title="統計測定用">frequency</a>;
+<a name="l00046"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00046</a>       <span class="keyword">mutable</span> vector&lt;CArray&lt;stat::Variance,8&gt; &gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">variance_match</a>;
+<a name="l00047"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00047</a>       <span class="keyword">mutable</span> vector&lt;stat::Variance&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">variance_all</a>;
+<a name="l00048"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html">00048</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html">Statistics</a>;
+<a name="l00049"></a>00049       vector&lt;Statistics&gt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">statistics</a>;
+<a name="l00050"></a>00050     <span class="keyword">public</span>:
+<a name="l00051"></a>00051       <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a3ed0ecd8ceddd57927f2dd6fc7f49d91">FeatureSet</a>();
+<a name="l00052"></a>00052       <span class="keyword">virtual</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4697c13c93c610c9763883e5b6e9bfd0">~FeatureSet</a>();
+<a name="l00053"></a>00053       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ace2bf02b1e4df9ed4a4188de25a53861">tryLoad</a>(<span class="keyword">const</span> std::string&amp; input_directory);
+<a name="l00054"></a>00054       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aacacafdb8bb79ba96f3fa54ea807e090">setWeight</a>(<span class="keywordtype">size_t</span> feature_id, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; value);
+<a name="l00055"></a>00055 
+<a name="l00056"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">00056</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>&amp; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>(<span class="keywordtype">size_t</span> group_id)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[group_id]; }
+<a name="l00057"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">00057</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">effectiveInCheck</a>(<span class="keywordtype">size_t</span> group_id)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">effective_in_check</a>[group_id]; }
+<a name="l00058"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aa10ab5a6368ebf29f31ce9cd69b01671">00058</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>&amp; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aa10ab5a6368ebf29f31ce9cd69b01671">feature</a>(<span class="keywordtype">size_t</span> feature_id)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1rating_1_1FeatureSet.html">features</a>[feature_id]; }
+<a name="l00059"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">00059</a>       <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a>&amp; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">range</a>(<span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">ranges</a>[group]; }
+<a name="l00060"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">00060</a>       <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(<span class="keywordtype">size_t</span> feature_id)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">weights</a>[feature_id]; }
+<a name="l00061"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6201db105a633b5522dd2fba137d96b8">00061</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6201db105a633b5522dd2fba137d96b8">groupSize</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); }
+<a name="l00062"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a0bcb4e77135854c823405586d6e08">00062</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a0bcb4e77135854c823405586d6e08">featureSize</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">features</a>.size(); }
+<a name="l00063"></a>00063       <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">RatedMove</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">makeRate</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keywordtype">bool</span> in_check,
+<a name="l00064"></a>00064                                <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00065"></a>00065       <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">RatedMove</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0f1ead06890e3eebd23ed5ba3aac1084">makeRateWithCut</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keywordtype">bool</span> in_check, 
+<a name="l00066"></a>00066                                       <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00067"></a>00067       <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9217b6cc850ff1726d83b8001b0a5d69">annotate</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00068"></a>00068                                  <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move) <span class="keyword">const</span>;
+<a name="l00069"></a>00069       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1b342d7983098021476beb2ccb4950c1">generateRating</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env,
+<a name="l00070"></a>00070                           <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <a class="code" href="classosl_1_1rating_1_1RatedMoveVector.html">RatedMoveVector</a>&amp; out, <span class="keywordtype">bool</span> in_pv_or_all=<span class="keyword">true</span>) <span class="keyword">const</span>;
+<a name="l00071"></a>00071       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae5788e61bf36917c7b4bad3cc4f7872b">generateLogProb</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env,
+<a name="l00072"></a>00072                            <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, MoveLogProbVector&amp; out, <span class="keywordtype">bool</span> in_pv_or_all=<span class="keyword">true</span>) <span class="keyword">const</span>;
+<a name="l00073"></a>00073       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6015e8bb2e3061d4800d359c98325d52">logProbTakeBack</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00074"></a>00074       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a552ac226f55f960d443049738470675c">logProbSeePlus</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00075"></a>00075       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a229129aef9b702d064377ee68a03ac11">logProbKingEscape</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) <span class="keyword">const</span>;
+<a name="l00076"></a>00076 
+<a name="l00077"></a>00077       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a358c7e03251695856a1624d1972177a5">showGroup</a>(std::ostream&amp;, <span class="keywordtype">size_t</span> group_id) <span class="keyword">const</span>;
+<a name="l00078"></a>00078       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a48c884f88bbd51a428b50b80c94a2484">save</a>(<span class="keyword">const</span> std::string&amp; output_directory, <span class="keywordtype">size_t</span> group_id) <span class="keyword">const</span>;
+<a name="l00079"></a>00079 
+<a name="l00080"></a>00080       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9888bfc3dcb52b026906849ac7e7eaa3">showStatistics</a>(std::ostream&amp;) <span class="keyword">const</span>;
+<a name="l00081"></a>00081     <span class="keyword">protected</span>:
+<a name="l00082"></a>00082       <span class="keywordtype">void</span> <span class="keyword">add</span>(<a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a> *f);
+<a name="l00083"></a>00083       <span class="keywordtype">void</span> <span class="keyword">add</span>(<a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a> *g);
+<a name="l00084"></a>00084       <span class="keywordtype">void</span> <span class="keyword">add</span>(<a class="code" href="structosl_1_1rating_1_1CaptureGroup.html">CaptureGroup</a> *g);
+<a name="l00085"></a>00085       <span class="keywordtype">void</span> <span class="keyword">add</span>(<a class="code" href="structosl_1_1rating_1_1SendOffGroup.html">SendOffGroup</a> *g);
+<a name="l00086"></a>00086       <span class="keywordtype">void</span> <span class="keyword">add</span>(<a class="code" href="structosl_1_1rating_1_1CheckmateIfCaptureGroup.html">CheckmateIfCaptureGroup</a> *g);
+<a name="l00087"></a>00087       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">addCommon</a>(<a class="code" href="structosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a> *g);
+<a name="l00088"></a>00088       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4186d4ab9dc3aceb74218553401d2ad4">addFinished</a>();
+<a name="l00089"></a>00089     <span class="keyword">private</span>:
+<a name="l00090"></a>00090       <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af65d9dde2fde56749841239c414addb8">makeRange</a>(<span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>) <span class="keyword">const</span>;
+<a name="l00091"></a>00091       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00092"></a>00092                  <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">size_t</span> group_id) <span class="keyword">const</span>;
+<a name="l00093"></a>00093     };
+<a name="l00094"></a>00094     
+<a name="l00095"></a><a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html">00095</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html">StandardFeatureSet</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a>
+<a name="l00096"></a>00096     {
+<a name="l00097"></a>00097     <span class="keyword">public</span>:
+<a name="l00098"></a>00098       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a6c5e87a54bc91adcf38a346023dd3f71">StandardFeatureSet</a>(<span class="keywordtype">bool</span> allow_load_failure=<span class="keyword">false</span>);
+<a name="l00099"></a>00099     };
+<a name="l00100"></a>00100 
+<a name="l00102"></a><a class="code" href="classosl_1_1rating_1_1CaptureSet.html">00102</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1CaptureSet.html" title="駒得のみ">CaptureSet</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a>
+<a name="l00103"></a>00103     {
+<a name="l00104"></a>00104     <span class="keyword">public</span>:
+<a name="l00105"></a>00105       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1rating_1_1CaptureSet.html#a503f1da0738b5dd5f0d0b99224e6ff5a">CaptureSet</a>(<span class="keywordtype">bool</span> allow_load_failure=<span class="keyword">false</span>);
+<a name="l00106"></a>00106     };
+<a name="l00108"></a><a class="code" href="classosl_1_1rating_1_1TacticalSet.html">00108</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1TacticalSet.html" title="駒得のみ">TacticalSet</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a>
+<a name="l00109"></a>00109     {
+<a name="l00110"></a>00110     <span class="keyword">public</span>:
+<a name="l00111"></a>00111       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1rating_1_1TacticalSet.html#aa7ce51df8d07ee953b21f646a7d41abf">TacticalSet</a>(<span class="keywordtype">bool</span> allow_load_failure=<span class="keyword">false</span>);
+<a name="l00112"></a>00112     };
+<a name="l00113"></a>00113   }
+<a name="l00114"></a>00114   <span class="keyword">extern</span> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html">rating::StandardFeatureSet</a> <a class="code" href="namespaceosl.html">Standard_Feature_Set</a>;
+<a name="l00115"></a>00115 }
+<a name="l00116"></a>00116 
+<a name="l00117"></a>00117 <span class="preprocessor">#endif </span><span class="comment">/* _FEATURESET_H */</span>
+<a name="l00118"></a>00118 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00119"></a>00119 <span class="comment">// ;;; mode:c++</span>
+<a name="l00120"></a>00120 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00121"></a>00121 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

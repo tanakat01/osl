@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>categoryTraits.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>categoryTraits.h</h1><a href="categoryTraits_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* categoryTraits.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _CATEGORYTRAITS_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _CATEGORYTRAITS_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="probTable_8h.html">osl/category/probTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>category
+<a name="l00013"></a>00013   {
+<a name="l00014"></a><a class="code" href="structosl_1_1category_1_1CategoryTraits.html">00014</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1CategoryTraits.html">CategoryTraits</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a><a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">00016</a>       <span class="keyword">static</span> <span class="keywordtype">size_t</span> <a class="code" href="structosl_1_1category_1_1CategoryTraits.html#51b80e75596e53d793f59588c65f25af">maxProb</a>() { <span class="keywordflow">return</span> 2000; }
+<a name="l00017"></a>00017     };
+<a name="l00018"></a>00018     
+<a name="l00019"></a>00019     
+<a name="l00020"></a>00020     <span class="keyword">struct </span>CategoryEnv;
+<a name="l00021"></a>00021 
+<a name="l00027"></a><a class="code" href="structosl_1_1category_1_1CategoryRoot.html">00027</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計">CategoryRoot</a>
+<a name="l00028"></a>00028     {
+<a name="l00034"></a><a class="code" href="structosl_1_1category_1_1CategoryRoot.html#d095a28a2cb9eb0ac0ee112d1c053b55">00034</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html#d095a28a2cb9eb0ac0ee112d1c053b55" title="&amp;quot;このカテゴリが指し手を生成したら、以降のカテゴリは試す必要が 無い&amp;quot; と言うときに真...">IsKingEscape</a> = <span class="keyword">false</span>;
+<a name="l00039"></a><a class="code" href="structosl_1_1category_1_1CategoryRoot.html#f566a29c76621c18356f8214607d6fc7">00039</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html#f566a29c76621c18356f8214607d6fc7" title="先に使うカテゴリに当てはまっていたら使わない.">FirstMatchOnly</a> = <span class="keyword">false</span>;
+<a name="l00043"></a><a class="code" href="structosl_1_1category_1_1CategoryRoot.html#466f5ea5b61441023c98998dc434d4dc">00043</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html#466f5ea5b61441023c98998dc434d4dc" title="送り金補正.">AdjustSendOff</a> = <span class="keyword">false</span>;
+<a name="l00048"></a><a class="code" href="structosl_1_1category_1_1CategoryRoot.html#963b7b0abf4a1a5d7dc292160d4edfdb">00048</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html#963b7b0abf4a1a5d7dc292160d4edfdb" title="Classify のsub class であることを示す 真の場合、analyzerProbOfEachCategory が中を詳しくみる...">IsClassifier</a> = <span class="keyword">false</span>;
+<a name="l00049"></a>00049     };
+<a name="l00050"></a>00050     
+<a name="l00052"></a><a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f0">00052</a>     <span class="keyword">enum</span> <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f0" title="カテゴリの確率に関する種類">ProbabilityType</a> {
+<a name="l00054"></a><a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f07015240207c48f7369a9800c94926b9d">00054</a>       <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f07015240207c48f7369a9800c94926b9d" title="固定確率">FIXED</a>,
+<a name="l00058"></a><a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f03f77a42d76c4db7a2d6b889bd57c6ed9">00058</a>       <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f03f77a42d76c4db7a2d6b889bd57c6ed9" title="取り返し値の表 (PiceValueTable) と同じ表を使用する">STANDARD_TABLE</a>,
+<a name="l00063"></a><a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f076192834424a976fd6e3f311f9bd6123">00063</a>       <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f076192834424a976fd6e3f311f9bd6123" title="独自の表を使用する MoveVector を経由せずにいきなり MoveLogProbVector を作る方が効率がよいもの...">TABLE</a>,
+<a name="l00065"></a><a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f08a8933e9022ec7f951f2a09ce9ccd59d">00065</a>       <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f08a8933e9022ec7f951f2a09ce9ccd59d" title="自力で確率を付ける">SPECIAL</a>,
+<a name="l00066"></a>00066     };
+<a name="l00067"></a>00067 
+<a name="l00068"></a><a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">00068</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">FixedProbabilityCategory</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計">CategoryRoot</a>
+<a name="l00069"></a>00069     {
+<a name="l00070"></a><a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html#d1f8715d4afa39a58e2b149070e2d049">00070</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f0" title="カテゴリの確率に関する種類">ProbabilityType</a> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html#d1f8715d4afa39a58e2b149070e2d049">probType</a> = <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f07015240207c48f7369a9800c94926b9d" title="固定確率">FIXED</a>;
+<a name="l00071"></a><a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html#0161630cdd329087be8d19ddc88ce952">00071</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html#0161630cdd329087be8d19ddc88ce952">getIndex</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp;, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>, <span class="keywordtype">int</span>)
+<a name="l00072"></a>00072       {
+<a name="l00073"></a>00073         <span class="keywordflow">return</span> 0;
+<a name="l00074"></a>00074       }
+<a name="l00075"></a><a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html#2bc054aea7bcef9378df54ee64496872">00075</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html#2bc054aea7bcef9378df54ee64496872">indexMax</a>() { <span class="keywordflow">return</span> 1; }
+<a name="l00076"></a>00076     };
+<a name="l00077"></a><a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html">00077</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html">StandardProbabilityCategory</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計">CategoryRoot</a>
+<a name="l00078"></a>00078     {
+<a name="l00079"></a><a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html#b391f6e36fc62bb990a2f497aa6f9e97">00079</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f0" title="カテゴリの確率に関する種類">ProbabilityType</a> <a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html#b391f6e36fc62bb990a2f497aa6f9e97">probType</a> = <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f03f77a42d76c4db7a2d6b889bd57c6ed9" title="取り返し値の表 (PiceValueTable) と同じ表を使用する">STANDARD_TABLE</a>;
+<a name="l00080"></a><a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html#98586d4aeda970059730860d81f2bea5">00080</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html#98586d4aeda970059730860d81f2bea5">getIndex</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp;, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>, <span class="keywordtype">int</span> pieceValue)
+<a name="l00081"></a>00081       {
+<a name="l00082"></a>00082         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1category_1_1PieceValueTable.html#c52c426b1227f58bc93a22d374eac0f8" title="-RANGE以上64ごとのprobを与える。">PieceValueTable::getIndex</a>(pieceValue);
+<a name="l00083"></a>00083       }
+<a name="l00084"></a><a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html#18a8b38440eb0bc76431727a60704f28">00084</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html#18a8b38440eb0bc76431727a60704f28">indexMax</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1category_1_1ProbTable.html#e7814b65a82f3e4e3a86043ddbec0f16">PieceValueTable::indexMax</a>(); }
+<a name="l00085"></a>00085     };
+<a name="l00086"></a><a class="code" href="structosl_1_1category_1_1TableProbabilityCategory.html">00086</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1TableProbabilityCategory.html">TableProbabilityCategory</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計">CategoryRoot</a>
+<a name="l00087"></a>00087     {
+<a name="l00088"></a><a class="code" href="structosl_1_1category_1_1TableProbabilityCategory.html#d597e8b04a00e4b9bdc029e8e503121f">00088</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f0" title="カテゴリの確率に関する種類">ProbabilityType</a> <a class="code" href="structosl_1_1category_1_1TableProbabilityCategory.html#d597e8b04a00e4b9bdc029e8e503121f">probType</a> = <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f076192834424a976fd6e3f311f9bd6123" title="独自の表を使用する MoveVector を経由せずにいきなり MoveLogProbVector を作る方が効率がよいもの...">TABLE</a>;
+<a name="l00089"></a>00089       <span class="comment">// 以下を子クラスで定義</span>
+<a name="l00090"></a>00090       <span class="comment">// static int getIndex(const CategoryEnv&amp;, Move, int pieceValue);</span>
+<a name="l00091"></a>00091     };
+<a name="l00092"></a><a class="code" href="structosl_1_1category_1_1SpecialProbabilityCategory.html">00092</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1SpecialProbabilityCategory.html">SpecialProbabilityCategory</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1CategoryRoot.html" title="継承によりカテゴリの default 値/実装を与える設計">CategoryRoot</a>
+<a name="l00093"></a>00093     {
+<a name="l00094"></a><a class="code" href="structosl_1_1category_1_1SpecialProbabilityCategory.html#b3626dabc3fe516051439a1b5c68374d">00094</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f0" title="カテゴリの確率に関する種類">ProbabilityType</a> <a class="code" href="structosl_1_1category_1_1SpecialProbabilityCategory.html#b3626dabc3fe516051439a1b5c68374d">probType</a> = <a class="code" href="namespaceosl_1_1category.html#aefe8f5130efaa08b31c605fbffed6f08a8933e9022ec7f951f2a09ce9ccd59d" title="自力で確率を付ける">SPECIAL</a>;
+<a name="l00095"></a>00095     };
+<a name="l00096"></a>00096     
+<a name="l00100"></a>00100     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Category&gt; 
+<a name="l00101"></a><a class="code" href="structosl_1_1category_1_1MinProb.html">00101</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1MinProb.html" title="Category の最小(もっとも指されやすい)確率を調べる">MinProb</a>
+<a name="l00102"></a>00102     {
+<a name="l00103"></a>00103     <span class="keyword">private</span>:
+<a name="l00104"></a><a class="code" href="structosl_1_1category_1_1MinProb.html#054d66f7f297fc7c6a7064783b27fb1e">00104</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1MinProb.html#6976246beeadcc9aa5a45bdc3d4b6d79">minProb</a>(Int2Type&lt;true&gt;)
+<a name="l00105"></a>00105       {
+<a name="l00106"></a>00106         <span class="keywordflow">return</span> Category::probTable.minProb();
+<a name="l00107"></a>00107       }
+<a name="l00108"></a><a class="code" href="structosl_1_1category_1_1MinProb.html#3c80a1563ab3b5ea4323872acf2355a6">00108</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1MinProb.html#6976246beeadcc9aa5a45bdc3d4b6d79">minProb</a>(Int2Type&lt;false&gt;)
+<a name="l00109"></a>00109       {
+<a name="l00110"></a>00110         <span class="keywordflow">return</span> Category::minProb();
+<a name="l00111"></a>00111       }
+<a name="l00112"></a>00112     <span class="keyword">public</span>:
+<a name="l00113"></a><a class="code" href="structosl_1_1category_1_1MinProb.html#6976246beeadcc9aa5a45bdc3d4b6d79">00113</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1MinProb.html#6976246beeadcc9aa5a45bdc3d4b6d79">minProb</a>()
+<a name="l00114"></a>00114       {
+<a name="l00115"></a>00115         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1category_1_1MinProb.html#6976246beeadcc9aa5a45bdc3d4b6d79">minProb</a>(Int2Type&lt;Category::probType!=SPECIAL&gt;());
+<a name="l00116"></a>00116       }
+<a name="l00117"></a>00117     };
+<a name="l00118"></a>00118     
+<a name="l00119"></a>00119   } <span class="comment">// namespace category</span>
+<a name="l00120"></a>00120 } <span class="comment">// namespace osl</span>
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122 <span class="preprocessor">#endif </span><span class="comment">/* _CATEGORYTRAITS_H */</span>
+<a name="l00123"></a>00123 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00124"></a>00124 <span class="comment">// ;;; mode:c++</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

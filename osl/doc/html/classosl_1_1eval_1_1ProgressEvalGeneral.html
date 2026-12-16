@@ -1,0 +1,1787 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1eval.html">eval</a>::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">ProgressEvalGeneral</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;</h1><!-- doxytag: class="osl::eval::ProgressEvalGeneral" -->序盤と終盤の内分を使う評価関数.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="progressEval_8h-source.html">progressEval.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1eval_1_1ProgressEvalGeneral__inherit__graph.gif" border="0" usemap="#osl_1_1eval_1_1ProgressEvalGeneral_3_01OpeningEval_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1eval_1_1ProgressEvalGeneral_3_01OpeningEval_01_4__inherit__map">
+<area shape="rect" href="classosl_1_1eval_1_1ProgressEval.html" title="osl::eval::ProgressEval\&lt; PiecePairPieceEval \&gt;" alt="" coords="548,5,857,32"><area shape="rect" href="classosl_1_1eval_1_1ProgressEvalGeneral.html" title="osl::eval::ProgressEvalGeneral\&lt; PiecePairPieceEval \&gt;" alt="" coords="523,56,883,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1eval_1_1ProgressEvalGeneral__coll__graph.gif" border="0" usemap="#osl_1_1eval_1_1ProgressEvalGeneral_3_01OpeningEval_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1eval_1_1ProgressEvalGeneral_3_01OpeningEval_01_4__coll__map">
+<area shape="rect" href="structosl_1_1progress_1_1Effect5x3.html" title="玉の周囲5x3の領域の利きの数と持駒から計算した進行度." alt="" coords="725,168,896,195"><area shape="rect" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html" title="max(AttackKing, DefenseKing)." alt="" coords="689,219,932,245"><area shape="rect" href="classosl_1_1eval_1_1MinorPieceBonus.html" title="歩切れなどの評価" alt="" coords="716,269,905,296"><area shape="rect" href="structosl_1_1progress_1_1Effect5x3d.html" title="玉の周囲5x3の領域の利きの数ら計算した自玉のまわりの利きの数。 5x3領域は盤面内になるように補正する．..." alt="" coords="721,96,900,123"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1eval_1_1ProgressEvalGeneral-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef OpeningEval&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">opening_eval_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html">endgame::AttackDefense</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#edb3e3821ef90723606f7619d2289315">endgame_eval_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1progress_1_1Effect5x3.html">progress::Effect5x3</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#719486ff723a2b716d8b54cae7fc45a1">progress_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1progress_1_1Effect5x3d.html">progress::Effect5x3d</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#afa1de44645b28631bbc4f43914f9675">defense_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#58683e2ccab6340081123eb2134f55b3">ProgressEvalGeneral</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#428637cb9f17a7bf3f156ec90a36023e">changeTurn</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const Progress16&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9b8b1bc0ce8ddc5e5a7072cc31d676d7">progress16</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const Progress16&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#48827af15a176e91d93897860789ec15">progress16bonus</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#322323dea70eb6e0c2d5b39ce949d472">invalidateCache</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#aacea356b915751fc9550bddd5a527b1">value</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const Progress32&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1a8795979baa96432c6367743dafc324">progress32</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e1063614959ed239e7f2cb291d06ab6f">expect</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> move) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3870f07aa1dc40f6e21891abc2db76f4">update</a> (const NumEffectState &amp;new_state, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player p&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3cee28d51c6302e65e46fdca4007c895">calculateAttackBonusEach</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player Attack, Direction Dir&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#91252de5fb3471e4fa74f56ca58fdc01">calculateAttackBonusOne</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#511108d1246674f286281db4d78ea7ca">calculateKnightCheck</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;osl::Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#38b9935c39327f87457091322dcdfa32">calculateKnightCheckEach</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player p&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f2f85ade3c8b71ce54ba99e152643465">calculateEnterKingBonus</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player p&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3eb93ebc375b80853cb413a5d74cbe69">calculateMiddleKingBonus</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#eafa6d7e5cf640484934a6a2e7c4f99b">calculateRookRankBonus</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const PieceMask&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c3d0d9a01373aec3db87af6bc84b58b4">pins</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a6e482e38ef5a154c81398c37bfcbcaa">minorPieceValue</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f6cd8c362aef1022f56a6a620e40687b">openingValue</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7ac40b3bf753cfd96e50ddf506e1c6d3">endgameValue</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1eval_1_1ProgressDebugInfo.html">ProgressDebugInfo</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9d6a9c2b6f89b020a0f699553b0b293e">debugInfo</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2e513179de356111a82cc74d9b70680b">calculatePinBonus</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f592497c94814d65c28d5597bf52d232">calculateMobilityBonus</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8239e673eede1b3f6649f99f589b1fa4">calculateAttackRooks</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#153df64f537d796642df022dd739629f">calculateAttackBonus</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f337e4f15251520fbf5deed74515d20d">calculateSilverPenalty</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f86f96d59330ce391cc47a7f599ea369">calculateGoldPenalty</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#07a6fc03f50ca8c86bc753717d310142">attackDefenseBonus</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#5bfd318c6451dc0f0e8291fed3f7a6b0">initialized</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#639d3174e2f350146970da0a687dc7fa">setUp</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a39a5dc6ff9126d984d86e22359c3e46">setUp</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#a4330aa87ed967152900dadd6ab5892b">attackDefenseBonusT16</a> (Progress16 black, Progress16 white, Progress16 black_defense, Progress16 white_defense)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">危険度ペナルティの16倍  <a href="#a4330aa87ed967152900dadd6ab5892b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#e582b15b4d93c27aa6d90aba4a32f93e">composeValue</a> (int value_opening, int value_endgame, Progress16 progress16, Progress16 black, Progress16 white, Progress16 black_defense, Progress16 white_defense, int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a>, int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">progress_independent_bonus</a>, int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">progress_dependent_bonus</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d4f2a23b9c03e2cb80f73d2e15e0d6e6">setValues</a> (const SimpleState &amp;, Progress16 progress16, <a class="el" href="classosl_1_1container_1_1PieceValues.html">container::PieceValues</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#099ec0e3bce3c452009c03f59c7ace6a">setValues</a> (const SimpleState &amp;s, <a class="el" href="classosl_1_1container_1_1PieceValues.html">container::PieceValues</a> &amp;o)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#aa43121fe07d9f0ddc77e381fa5aa78b">infty</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#90b173ab89a3ba4c2e1a995c993ad6e0">captureValue</a> (<a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeO)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8a2b8e4a0e4b1cc9d088c91071d9ad25">seeScale</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#bf96b361d157f5480048cdbfe905a274">ROUND_UP</a> = 64</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">roundup は 2^n であること  <a href="#bf96b361d157f5480048cdbfe905a274"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754">INVALID</a> = EvalTraits&lt;BLACK&gt;::MAX_VALUE+1
+ }</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype PTYPE, Direction Dir, Direction LongDir&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#cfd265ff575d32d491ad9f8c89ecda53">initializeCheckPieceDir</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, int count)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P, Ptype PTYPE&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#8f8db64791041497ed0076bf6ce6baf4">initializeCheckPiece</a> (const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#1fcbc11addd4ae018d31307cd0dc4a8b">setUpInternal</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">opening_eval_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#0a4d8a4d6a7f3ef5056dfbd7ce6ddf30">opening_eval</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html">endgame_eval_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#68a3af6f478610167fe678d8b86e81b7">endgame_eval</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1progress_1_1Effect5x3.html">progress_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1progress_1_1Effect5x3d.html">defense_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1eval_1_1MinorPieceBonus.html">MinorPieceBonus</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">CArray&lt; PieceMask, 2 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#56a9dfcb1464e8eaf518cacbf590288c">pin_mask</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">CArray2d&lt; int, 2, DR+1 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7b02f9d64627b628026cdf1d625cc570">can_check_pieces</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">progress_independent_bonus</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">progress_dependent_bonus</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#06792c5e7faad703a1fab55a83c2d19d">major_pieces</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static CArray&lt; int, <a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">PTYPEO_SIZE</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#dae0aa0a0dff80a8aa49c664d84c5f26">capture_values</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class OpeningEval&gt;<br>
+ class osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;</h3>
+
+序盤と終盤の内分を使う評価関数. 
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00054">54</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="2aa6daefbf7f70dbcb2db9df0ae2be49"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::opening_eval_t" ref="2aa6daefbf7f70dbcb2db9df0ae2be49" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef OpeningEval <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">opening_eval_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00057">57</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="edb3e3821ef90723606f7619d2289315"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::endgame_eval_t" ref="edb3e3821ef90723606f7619d2289315" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html">endgame::AttackDefense</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html">endgame_eval_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="719486ff723a2b716d8b54cae7fc45a1"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::progress_t" ref="719486ff723a2b716d8b54cae7fc45a1" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1progress_1_1Effect5x3.html">progress::Effect5x3</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="structosl_1_1progress_1_1Effect5x3.html">progress_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="afa1de44645b28631bbc4f43914f9675"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::defense_t" ref="afa1de44645b28631bbc4f43914f9675" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1progress_1_1Effect5x3d.html">progress::Effect5x3d</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="structosl_1_1progress_1_1Effect5x3d.html">defense_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="f91e20cc82193ef32847c1a28bc1c294"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::@7" ref="f91e20cc82193ef32847c1a28bc1c294" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum<code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754"></a><!-- doxytag: member="INVALID" ref="f91e20cc82193ef32847c1a28bc1c29413bde6e9d1d375fd39aa4a5cfc927754" args="" -->INVALID</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="58683e2ccab6340081123eb2134f55b3"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::ProgressEvalGeneral" ref="58683e2ccab6340081123eb2134f55b3" args="(const NumEffectState &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">ProgressEvalGeneral</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00049">49</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8cc-source.html#l00370">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00343">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackRooks()</a>, <a class="el" href="progressEval_8cc-source.html#l00483">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateGoldPenalty()</a>, <a class="el" href="progressEval_8cc-source.html#l00515">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateKnightCheck()</a>, <a class="el" href="progressEval_8cc-source.html#l00128">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateMobilityBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00642">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateRookRankBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00445">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateSilverPenalty()</a>, <a class="el" href="progressEval_8h-source.html#l00070">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::can_check_pieces</a>, <a class="el" href="ptypeTraits_8h-source.html#l00196">osl::PtypeTraits&lt; BISHOP &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="progressEval_8h-source.html#l00089">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::initialized()</a>, <a class="el" href="progressEval_8h-source.html#l00073">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::major_pieces</a>, <a class="el" href="progressEval_8h-source.html#l00072">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_dependent_bonus</a>, と <a class="el" href="progressEval_8h-source.html#l00071">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_independent_bonus</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="cfd265ff575d32d491ad9f8c89ecda53"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::initializeCheckPieceDir" ref="cfd265ff575d32d491ad9f8c89ecda53" args="(const NumEffectState &amp;state, int count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Ptype PTYPE, osl::Direction Dir, osl::Direction LongDir&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::initializeCheckPieceDir           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="progressEval_8h-source.html#l00070">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::can_check_pieces</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8f8db64791041497ed0076bf6ce6baf4"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::initializeCheckPiece" ref="8f8db64791041497ed0076bf6ce6baf4" args="(const NumEffectState &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Ptype PTYPE&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::initializeCheckPiece           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00097">97</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1fcbc11addd4ae018d31307cd0dc4a8b"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::setUpInternal" ref="1fcbc11addd4ae018d31307cd0dc4a8b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::setUpInternal           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00036">36</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="progressEval_8h-source.html#l00079">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::capture_values</a>, <a class="el" href="progressEval_8h-source.html#l00116">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::composeValue()</a>, <a class="el" href="ptype_8h-source.html#l00122">osl::PTYPEO_MIN</a>, と <a class="el" href="ptype_8h-source.html#l00225">osl::PTYPEO_SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00093">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::setUp()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="428637cb9f17a7bf3f156ec90a36023e"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::changeTurn" ref="428637cb9f17a7bf3f156ec90a36023e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::changeTurn           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5bfd318c6451dc0f0e8291fed3f7a6b0"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::initialized" ref="5bfd318c6451dc0f0e8291fed3f7a6b0" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::initialized           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00089">89</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="639d3174e2f350146970da0a687dc7fa"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::setUp" ref="639d3174e2f350146970da0a687dc7fa" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::setUp           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00093">93</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a39a5dc6ff9126d984d86e22359c3e46"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::setUp" ref="a39a5dc6ff9126d984d86e22359c3e46" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::setUp           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a4330aa87ed967152900dadd6ab5892b"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::attackDefenseBonusT16" ref="a4330aa87ed967152900dadd6ab5892b" args="(Progress16 black, Progress16 white, Progress16 black_defense, Progress16 white_defense)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::attackDefenseBonusT16           </td>
+          <td>(</td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>black</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>white</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>black_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>white_defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+危険度ペナルティの16倍 
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00243">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::attackDefenseBonus()</a>, と <a class="el" href="progressEval_8h-source.html#l00116">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::composeValue()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e582b15b4d93c27aa6d90aba4a32f93e"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::composeValue" ref="e582b15b4d93c27aa6d90aba4a32f93e" args="(int value_opening, int value_endgame, Progress16 progress16, Progress16 black, Progress16 white, Progress16 black_defense, Progress16 white_defense, int minor_piece_bonus, int progress_independent_bonus, int progress_dependent_bonus)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::composeValue           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value_opening</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value_endgame</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>progress16</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>black</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>white</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>black_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>white_defense</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>minor_piece_bonus</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>progress_independent_bonus</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>progress_dependent_bonus</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00116">116</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8h-source.html#l00202">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::infty()</a>, <a class="el" href="progressEval_8cc-source.html#l00036">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::setUpInternal()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9b8b1bc0ce8ddc5e5a7072cc31d676d7"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::progress16" ref="9b8b1bc0ce8ddc5e5a7072cc31d676d7" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const Progress16 <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::progress16           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00151">151</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00243">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::attackDefenseBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="moveGenerator_8cc-source.html#l00147">osl::search::MoveGenerator::init()</a>, <a class="el" href="progressEval_8h-source.html#l00225">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::minorPieceValue()</a>, <a class="el" href="ratingstat_8cc-source.html#l00536">test_position()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="48827af15a176e91d93897860789ec15"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::progress16bonus" ref="48827af15a176e91d93897860789ec15" args="(Player p) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const Progress16 <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::progress16bonus           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00152">152</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8h-source.html#l00225">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::minorPieceValue()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="322323dea70eb6e0c2d5b39ce949d472"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::invalidateCache" ref="322323dea70eb6e0c2d5b39ce949d472" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::invalidateCache           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00155">155</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="aacea356b915751fc9550bddd5a527b1"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::value" ref="aacea356b915751fc9550bddd5a527b1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::value           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00158">158</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01022">osl::search::AlphaBeta2Tree::quiesce()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00947">osl::search::AlphaBeta2Tree::quiesceRoot()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00535">osl::search::AlphaBeta2Tree::searchAllMoves()</a>, と <a class="el" href="show-progresseval_8cc-source.html#l00060">show()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1a8795979baa96432c6367743dafc324"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::progress32" ref="1a8795979baa96432c6367743dafc324" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const Progress32 <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::progress32           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00178">178</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="moveGenerator_8cc-source.html#l00147">osl::search::MoveGenerator::init()</a>, と <a class="el" href="category__perf_8cc-source.html#l00139">test_position()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d4f2a23b9c03e2cb80f73d2e15e0d6e6"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::setValues" ref="d4f2a23b9c03e2cb80f73d2e15e0d6e6" args="(const SimpleState &amp;, Progress16 progress16, container::PieceValues &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::setValues           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Progress16&nbsp;</td>
+          <td class="paramname"> <em>progress16</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceValues.html">container::PieceValues</a> &amp;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="099ec0e3bce3c452009c03f59c7ace6a"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::setValues" ref="099ec0e3bce3c452009c03f59c7ace6a" args="(const SimpleState &amp;s, container::PieceValues &amp;o)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::setValues           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceValues.html">container::PieceValues</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>o</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="e1063614959ed239e7f2cb291d06ab6f"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::expect" ref="e1063614959ed239e7f2cb291d06ab6f" args="(const NumEffectState &amp;state, Move move) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::expect           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00016">16</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8h-source.html#l00116">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::composeValue()</a>, <a class="el" href="progressEval_8h-source.html#l00064">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::current_progress</a>, <a class="el" href="progressEval_8h-source.html#l00065">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::defense_effect</a>, <a class="el" href="progressEval_8h-source.html#l00063">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::endgame_eval</a>, <a class="el" href="attackDefense_8cc-source.html#l00133">osl::eval::endgame::AttackDefense::expect()</a>, <a class="el" href="effect5x3_8cc-source.html#l00285">osl::progress::Effect5x3::expect()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, <a class="el" href="progressEval_8h-source.html#l00066">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::minor_piece_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00062">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::opening_eval</a>, <a class="el" href="effect5x3d_8h-source.html#l00043">osl::progress::Effect5x3d::progress16()</a>, <a class="el" href="effect5x3_8h-source.html#l00061">osl::progress::Effect5x3::progress16()</a>, <a class="el" href="progressEval_8h-source.html#l00151">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress16()</a>, <a class="el" href="progressEval_8h-source.html#l00152">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress16bonus()</a>, <a class="el" href="progressEval_8h-source.html#l00072">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_dependent_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00071">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_independent_bonus</a>, <a class="el" href="minorPieceBonus_8h-source.html#l00162">osl::eval::MinorPieceBonus::value()</a>, <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::value()</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3870f07aa1dc40f6e21891abc2db76f4"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::update" ref="3870f07aa1dc40f6e21891abc2db76f4" args="(const NumEffectState &amp;new_state, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::update           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00196">196</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8cc-source.html#l00370">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00343">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackRooks()</a>, <a class="el" href="progressEval_8cc-source.html#l00483">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateGoldPenalty()</a>, <a class="el" href="progressEval_8cc-source.html#l00515">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateKnightCheck()</a>, <a class="el" href="progressEval_8cc-source.html#l00128">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateMobilityBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00642">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateRookRankBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00445">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateSilverPenalty()</a>, <a class="el" href="progressEval_8h-source.html#l00070">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::can_check_pieces</a>, <a class="el" href="ptype_8h-source.html#l00198">osl::captured()</a>, <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="progressEval_8h-source.html#l00064">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::current_progress</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="progressEval_8h-source.html#l00065">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::defense_effect</a>, <a class="el" href="direction_8h-source.html#l00014">osl::DL</a>, <a class="el" href="direction_8h-source.html#l00016">osl::DR</a>, <a class="el" href="progressEval_8h-source.html#l00063">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::endgame_eval</a>, <a class="el" href="ptype_8h-source.html#l00024">osl::GOLD</a>, <a class="el" href="progressEval_8h-source.html#l00155">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::invalidateCache()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="ptype_8h-source.html#l00111">osl::isMajor()</a>, <a class="el" href="move_8h-source.html#l00071">osl::Move::isPass()</a>, <a class="el" href="direction_8h-source.html#l00012">osl::L</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="progressEval_8h-source.html#l00073">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::major_pieces</a>, <a class="el" href="progressEval_8h-source.html#l00066">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::minor_piece_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00062">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::opening_eval</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="player_8h-source.html#l00017">osl::playerToIndex()</a>, <a class="el" href="progressEval_8h-source.html#l00072">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_dependent_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00071">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_independent_bonus</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="direction_8h-source.html#l00013">osl::R</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, <a class="el" href="direction_8h-source.html#l00010">osl::U</a>, <a class="el" href="direction_8h-source.html#l00009">osl::UL</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, <a class="el" href="minorPieceBonus_8h-source.html#l00170">osl::eval::MinorPieceBonus::update()</a>, <a class="el" href="effect5x3d_8cc-source.html#l00033">osl::progress::Effect5x3d::update()</a>, <a class="el" href="effect5x3_8cc-source.html#l00269">osl::progress::Effect5x3::update()</a>, <a class="el" href="attackDefense_8cc-source.html#l00033">osl::eval::endgame::AttackDefense::update()</a>, と <a class="el" href="direction_8h-source.html#l00011">osl::UR</a>.</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l00177">osl::search::AlphaBeta2Tree::alphaBetaSearchAfterMove()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01748">osl::search::AlphaBeta2::makeMove()</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00080">qsearch()</a>, と <a class="el" href="ratingstat_8cc-source.html#l00677">test_record()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3cee28d51c6302e65e46fdca4007c895"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateAttackBonusEach" ref="3cee28d51c6302e65e46fdca4007c895" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateAttackBonusEach           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00428">428</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="progressEval_8h-source.html#l00064">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::current_progress</a>, と <a class="el" href="effect5x3_8h-source.html#l00061">osl::progress::Effect5x3::progress16()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="91252de5fb3471e4fa74f56ca58fdc01"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateAttackBonusOne" ref="91252de5fb3471e4fa74f56ca58fdc01" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player Attack, osl::Direction Dir&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateAttackBonusOne           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00380">380</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8h-source.html#l00070">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::can_check_pieces</a>, <a class="el" href="ptype_8h-source.html#l00024">osl::GOLD</a>, <a class="el" href="piece_8h-source.html#l00223">osl::Piece::isEdge()</a>, <a class="el" href="piece_8h-source.html#l00222">osl::Piece::isEmpty()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="direction_8h-source.html#l00012">osl::L</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="direction_8h-source.html#l00013">osl::R</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>, <a class="el" href="direction_8h-source.html#l00010">osl::U</a>, <a class="el" href="direction_8h-source.html#l00009">osl::UL</a>, <a class="el" href="direction_8h-source.html#l00011">osl::UR</a>, <a class="el" href="direction_8h-source.html#l00018">osl::UUR</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="511108d1246674f286281db4d78ea7ca"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateKnightCheck" ref="511108d1246674f286281db4d78ea7ca" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateKnightCheck           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00515">515</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="38b9935c39327f87457091322dcdfa32"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateKnightCheckEach" ref="38b9935c39327f87457091322dcdfa32" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateKnightCheckEach           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00526">526</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="ptype_8h-source.html#l00024">osl::GOLD</a>, <a class="el" href="ptype_8h-source.html#l00027">osl::KNIGHT</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f2f85ade3c8b71ce54ba99e152643465"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateEnterKingBonus" ref="f2f85ade3c8b71ce54ba99e152643465" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateEnterKingBonus           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00572">572</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="piece_8h-source.html#l00222">osl::Piece::isEmpty()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>, <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>, <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3eb93ebc375b80853cb413a5d74cbe69"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateMiddleKingBonus" ref="3eb93ebc375b80853cb413a5d74cbe69" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateMiddleKingBonus           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00627">627</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8h-source.html#l00073">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::major_pieces</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>, <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eafa6d7e5cf640484934a6a2e7c4f99b"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateRookRankBonus" ref="eafa6d7e5cf640484934a6a2e7c4f99b" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateRookRankBonus           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00642">642</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00028">osl::SILVER</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>, と <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="aa43121fe07d9f0ddc77e381fa5aa78b"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::infty" ref="aa43121fe07d9f0ddc77e381fa5aa78b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::infty           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00202">202</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="90b173ab89a3ba4c2e1a995c993ad6e0"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::captureValue" ref="90b173ab89a3ba4c2e1a995c993ad6e0" args="(PtypeO ptypeO)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::captureValue           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeO</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00211">211</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00215">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::seeScale()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l01142">osl::search::AlphaBeta2Tree::showPV()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8a2b8e4a0e4b1cc9d088c91071d9ad25"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::seeScale" ref="8a2b8e4a0e4b1cc9d088c91071d9ad25" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::seeScale           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00215">215</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c3d0d9a01373aec3db87af6bc84b58b4"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::pins" ref="c3d0d9a01373aec3db87af6bc84b58b4" args="(Player player) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const PieceMask <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::pins           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00221">221</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="moveGenerator_8cc-source.html#l00147">osl::search::MoveGenerator::init()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a6e482e38ef5a154c81398c37bfcbcaa"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::minorPieceValue" ref="a6e482e38ef5a154c81398c37bfcbcaa" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::minorPieceValue           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00225">225</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, と <a class="el" href="show-progresseval_8cc-source.html#l00060">show()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f6cd8c362aef1022f56a6a620e40687b"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::openingValue" ref="f6cd8c362aef1022f56a6a620e40687b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::openingValue           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00230">230</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7ac40b3bf753cfd96e50ddf506e1c6d3"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::endgameValue" ref="7ac40b3bf753cfd96e50ddf506e1c6d3" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::endgameValue           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00231">231</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, と <a class="el" href="show-progresseval_8cc-source.html#l00060">show()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9d6a9c2b6f89b020a0f699553b0b293e"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::debugInfo" ref="9d6a9c2b6f89b020a0f699553b0b293e" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1eval_1_1ProgressDebugInfo.html">osl::eval::ProgressDebugInfo</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::debugInfo           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00745">745</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="progressEval_8h-source.html#l00243">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::attackDefenseBonus()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8h-source.html#l00040">osl::eval::ProgressDebugInfo::black_danger</a>, <a class="el" href="progressEval_8h-source.html#l00040">osl::eval::ProgressDebugInfo::black_defense</a>, <a class="el" href="progressEval_8cc-source.html#l00370">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00343">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackRooks()</a>, <a class="el" href="progressEval_8cc-source.html#l00483">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateGoldPenalty()</a>, <a class="el" href="progressEval_8cc-source.html#l00515">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateKnightCheck()</a>, <a class="el" href="progressEval_8cc-source.html#l00128">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateMobilityBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00642">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateRookRankBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00445">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateSilverPenalty()</a>, <a class="el" href="progressEval_8h-source.html#l00064">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::current_progress</a>, <a class="el" href="minorPieceBonus_8h-source.html#l00261">osl::eval::MinorPieceBonus::debugInfo()</a>, <a class="el" href="progressEval_8h-source.html#l00065">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::defense_effect</a>, <a class="el" href="progressEval_8h-source.html#l00034">osl::eval::ProgressDebugInfo::endgame</a>, <a class="el" href="progressEval_8h-source.html#l00231">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::endgameValue()</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::enter_king_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00034">osl::eval::ProgressDebugInfo::eval</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::gold_penalty</a>, <a class="el" href="progressEval_8h-source.html#l00045">osl::eval::ProgressDebugInfo::king8_attack_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::knight_check_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::middle_king_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00066">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::minor_piece_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00037">osl::eval::ProgressDebugInfo::minor_piece_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00047">osl::eval::ProgressDebugInfo::minor_piece_bonus_info</a>, <a class="el" href="progressEval_8h-source.html#l00225">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::minorPieceValue()</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::mobility_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00034">osl::eval::ProgressDebugInfo::opening</a>, <a class="el" href="progressEval_8h-source.html#l00230">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::openingValue()</a>, <a class="el" href="progressEval_8h-source.html#l00045">osl::eval::ProgressDebugInfo::pin_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00035">osl::eval::ProgressDebugInfo::progress</a>, <a class="el" href="progressEval_8h-source.html#l00151">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress16()</a>, <a class="el" href="effect5x3d_8h-source.html#l00043">osl::progress::Effect5x3d::progress16()</a>, <a class="el" href="effect5x3_8h-source.html#l00061">osl::progress::Effect5x3::progress16()</a>, <a class="el" href="progressEval_8h-source.html#l00152">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress16bonus()</a>, <a class="el" href="effect5x3_8h-source.html#l00095">osl::progress::Effect5x3::progress16bonus()</a>, <a class="el" href="progressEval_8h-source.html#l00035">osl::eval::ProgressDebugInfo::progress_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00072">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_dependent_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00036">osl::eval::ProgressDebugInfo::progress_dependent_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00071">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress_independent_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00036">osl::eval::ProgressDebugInfo::progress_independent_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::rook_rank_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::silver_penalty</a>, <a class="el" href="progressEval_8h-source.html#l00042">osl::eval::ProgressDebugInfo::two_rook_bonus</a>, <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::value()</a>, <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>, <a class="el" href="progressEval_8h-source.html#l00040">osl::eval::ProgressDebugInfo::white_danger</a>, と <a class="el" href="progressEval_8h-source.html#l00040">osl::eval::ProgressDebugInfo::white_defense</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2e513179de356111a82cc74d9b70680b"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculatePinBonus" ref="2e513179de356111a82cc74d9b70680b" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculatePinBonus           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00310">310</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pieceMask_8h-source.html#l00067">osl::container::PieceMask::any()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="progressEval_8h-source.html#l00063">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::endgame_eval</a>, <a class="el" href="pin_8h-source.html#l00143">osl::effect_util::Pin::make()</a>, <a class="el" href="progressEval_8h-source.html#l00069">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::pin_mask</a>, <a class="el" href="player_8h-source.html#l00017">osl::playerToIndex()</a>, <a class="el" href="progressEval_8h-source.html#l00151">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::progress16()</a>, <a class="el" href="attackDefense_8h-source.html#l00064">osl::eval::endgame::AttackDefense::valueOf()</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f592497c94814d65c28d5597bf52d232"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateMobilityBonus" ref="f592497c94814d65c28d5597bf52d232" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateMobilityBonus           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mobilityTable_8h-source.html#l00017">osl::eval::MobilityTable::bishop</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="ptypeTraits_8h-source.html#l00100">osl::PtypeTraits&lt; LANCE &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00196">osl::PtypeTraits&lt; BISHOP &gt;::indexMin</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00070">osl::Piece::isOnBoardByOwner()</a>, <a class="el" href="piece_8h-source.html#l00137">osl::Piece::isPromoted()</a>, <a class="el" href="mobilityTable_8h-source.html#l00019">osl::eval::MobilityTable::lance</a>, <a class="el" href="mobilityTable_8h-source.html#l00018">osl::eval::MobilityTable::pbishop</a>, <a class="el" href="mobilityTable_8h-source.html#l00016">osl::eval::MobilityTable::prookHorizontal</a>, <a class="el" href="mobilityTable_8h-source.html#l00015">osl::eval::MobilityTable::prookVertical</a>, <a class="el" href="mobilityTable_8h-source.html#l00014">osl::eval::MobilityTable::rookHorizontal</a>, <a class="el" href="mobilityTable_8h-source.html#l00013">osl::eval::MobilityTable::rookVertical</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8239e673eede1b3f6649f99f589b1fa4"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateAttackRooks" ref="8239e673eede1b3f6649f99f589b1fa4" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateAttackRooks           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00343">343</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="ptypeTraits_8h-source.html#l00234">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>, と <a class="el" href="ptypeEvalTraits_8h-source.html#l00036">osl::eval::PtypeEvalTraits&lt; KNIGHT &gt;::val</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="153df64f537d796642df022dd739629f"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateAttackBonus" ref="153df64f537d796642df022dd739629f" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateAttackBonus           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00370">370</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f337e4f15251520fbf5deed74515d20d"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateSilverPenalty" ref="f337e4f15251520fbf5deed74515d20d" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateSilverPenalty           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00445">445</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="direction_8h-source.html#l00014">osl::DL</a>, <a class="el" href="direction_8h-source.html#l00016">osl::DR</a>, <a class="el" href="ptypeTraits_8h-source.html#l00162">osl::PtypeTraits&lt; SILVER &gt;::indexMin</a>, <a class="el" href="position_8h-source.html#l00081">osl::Position::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00137">osl::Piece::isPromoted()</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f86f96d59330ce391cc47a7f599ea369"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::calculateGoldPenalty" ref="f86f96d59330ce391cc47a7f599ea369" args="(const NumEffectState &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Opening&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::calculateGoldPenalty           </td>
+          <td>(</td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8cc-source.html">progressEval.cc</a> の <a class="el" href="progressEval_8cc-source.html#l00483">483</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="ptypeTraits_8h-source.html#l00049">osl::PtypeTraits&lt; GOLD &gt;::indexMin</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="boardTable_8h-source.html#l00055">osl::BoardTable::nextPosition()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="ptypeEvalTraits_8h-source.html#l00016">osl::eval::PtypeEvalTraits&lt; PAWN &gt;::val</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="07a6fc03f50ca8c86bc753717d310142"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::attackDefenseBonus" ref="07a6fc03f50ca8c86bc753717d310142" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::attackDefenseBonus           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00243">243</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, と <a class="el" href="show-progresseval_8cc-source.html#l00060">show()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="0a4d8a4d6a7f3ef5056dfbd7ce6ddf30"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::opening_eval" ref="0a4d8a4d6a7f3ef5056dfbd7ce6ddf30" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#2aa6daefbf7f70dbcb2db9df0ae2be49">opening_eval_t</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#0a4d8a4d6a7f3ef5056dfbd7ce6ddf30">opening_eval</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00062">62</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8h-source.html#l00230">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::openingValue()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="68a3af6f478610167fe678d8b86e81b7"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::endgame_eval" ref="68a3af6f478610167fe678d8b86e81b7" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1eval_1_1endgame_1_1AttackDefense.html">endgame_eval_t</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#68a3af6f478610167fe678d8b86e81b7">endgame_eval</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00063">63</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, <a class="el" href="progressEval_8h-source.html#l00231">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::endgameValue()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="92538ed4d3dcd1d6a355e96ccb484f06"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::current_progress" ref="92538ed4d3dcd1d6a355e96ccb484f06" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1progress_1_1Effect5x3.html">progress_t</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#92538ed4d3dcd1d6a355e96ccb484f06">current_progress</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00243">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::attackDefenseBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00428">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackBonusEach()</a>, <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8h-source.html#l00151">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::progress16()</a>, <a class="el" href="progressEval_8h-source.html#l00152">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::progress16bonus()</a>, <a class="el" href="progressEval_8h-source.html#l00178">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::progress32()</a>, <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d9822a0180247c7ad7dd40e82d7d4771"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::defense_effect" ref="d9822a0180247c7ad7dd40e82d7d4771" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1progress_1_1Effect5x3d.html">defense_t</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#d9822a0180247c7ad7dd40e82d7d4771">defense_effect</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00243">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::attackDefenseBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c0fac1f3589d2c526766f344230ca13c"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::minor_piece_bonus" ref="c0fac1f3589d2c526766f344230ca13c" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1eval_1_1MinorPieceBonus.html">MinorPieceBonus</a> <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#c0fac1f3589d2c526766f344230ca13c">minor_piece_bonus</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00066">66</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8h-source.html#l00225">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::minorPieceValue()</a>, <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="56a9dfcb1464e8eaf518cacbf590288c"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::pin_mask" ref="56a9dfcb1464e8eaf518cacbf590288c" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray&lt;PieceMask, 2&gt; <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#56a9dfcb1464e8eaf518cacbf590288c">pin_mask</a><code> [mutable, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00310">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculatePinBonus()</a>, と <a class="el" href="progressEval_8h-source.html#l00221">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::pins()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7b02f9d64627b628026cdf1d625cc570"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::can_check_pieces" ref="7b02f9d64627b628026cdf1d625cc570" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray2d&lt;int, 2, DR+1&gt; <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#7b02f9d64627b628026cdf1d625cc570">can_check_pieces</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00380">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateAttackBonusOne()</a>, <a class="el" href="progressEval_8cc-source.html#l00117">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::initializeCheckPieceDir()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="84990889f9aff1ff389acb2a0d45c815"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::progress_independent_bonus" ref="84990889f9aff1ff389acb2a0d45c815" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#84990889f9aff1ff389acb2a0d45c815">progress_independent_bonus</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3ea815ae6c8e3befbb8000e338a452c9"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::progress_dependent_bonus" ref="3ea815ae6c8e3befbb8000e338a452c9" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#3ea815ae6c8e3befbb8000e338a452c9">progress_dependent_bonus</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00745">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::debugInfo()</a>, <a class="el" href="progressEval_8cc-source.html#l00016">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::expect()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="06792c5e7faad703a1fab55a83c2d19d"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::major_pieces" ref="06792c5e7faad703a1fab55a83c2d19d" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#06792c5e7faad703a1fab55a83c2d19d">major_pieces</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8cc-source.html#l00627">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::calculateMiddleKingBonus()</a>, <a class="el" href="progressEval_8cc-source.html#l00049">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::ProgressEvalGeneral()</a>, と <a class="el" href="progressEval_8cc-source.html#l00196">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::update()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9883672e941a6ab7dd59a775dc1adf84"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::cache" ref="9883672e941a6ab7dd59a775dc1adf84" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#9883672e941a6ab7dd59a775dc1adf84">cache</a><code> [mutable, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00077">77</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00155">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::invalidateCache()</a>, と <a class="el" href="progressEval_8h-source.html#l00158">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dae0aa0a0dff80a8aa49c664d84c5f26"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::capture_values" ref="dae0aa0a0dff80a8aa49c664d84c5f26" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::CArray&lt; int, <a class="el" href="namespaceosl.html#a1842abeb55e57577eb7c84a5243f1e61">osl::PTYPEO_SIZE</a> &gt; <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; Opening &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#dae0aa0a0dff80a8aa49c664d84c5f26">capture_values</a><code> [inline, static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00079">79</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00211">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::captureValue()</a>, と <a class="el" href="progressEval_8cc-source.html#l00036">osl::eval::ProgressEvalGeneral&lt; OpeningEval &gt;::setUpInternal()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bf96b361d157f5480048cdbfe905a274"></a><!-- doxytag: member="osl::eval::ProgressEvalGeneral::ROUND_UP" ref="bf96b361d157f5480048cdbfe905a274" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class OpeningEval&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html">osl::eval::ProgressEvalGeneral</a>&lt; OpeningEval &gt;::<a class="el" href="classosl_1_1eval_1_1ProgressEvalGeneral.html#bf96b361d157f5480048cdbfe905a274">ROUND_UP</a> = 64<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+roundup は 2^n であること 
+<p>
+
+<p> <a class="el" href="progressEval_8h-source.html">progressEval.h</a> の <a class="el" href="progressEval_8h-source.html#l00105">105</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="progressEval_8h-source.html#l00116">osl::eval::ProgressEvalGeneral&lt; PiecePairPieceEval &gt;::composeValue()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="progressEval_8h-source.html">progressEval.h</a><li><a class="el" href="progressEval_8cc-source.html">progressEval.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>fixedCapacityVector.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>fixedCapacityVector.h</h1><a href="fixedCapacityVector_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* fixedCapacityVector.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _FIXED_CAPACITY_VECTOR_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _FIXED_CAPACITY_VECTOR_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="cstdint_8h.html">osl/misc/cstdint.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;cstddef&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">namespace </span>misc
+<a name="l00014"></a>00014   {
+<a name="l00015"></a>00015   <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> Capacity&gt;
+<a name="l00016"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">00016</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>
+<a name="l00017"></a>00017   {
+<a name="l00018"></a>00018   <span class="keyword">protected</span>:
+<a name="l00019"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#58b3c752e406869d5ef7f8d663314f91">00019</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">CArray&lt;T, Capacity&gt;</a> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">array_t</a>;
+<a name="l00020"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#37ef3d16d21ce049d63133aaca464467">00020</a>     <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">CArray</a>&lt;int64_t, (<span class="keyword">sizeof</span>(T[Capacity])+<span class="keyword">sizeof</span>(int64_t)-1)/<span class="keyword">sizeof</span>(int64_t)&gt; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#37ef3d16d21ce049d63133aaca464467">relements</a>;
+<a name="l00021"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">00021</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>;
+<a name="l00022"></a>00022   <span class="keyword">private</span>:
+<a name="l00023"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">00023</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">array_t</a> &amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()<span class="keyword"> const</span>{
+<a name="l00024"></a>00024       <span class="keywordflow">return</span> *<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">array_t</a>*<span class="keyword">&gt;</span>(&amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#37ef3d16d21ce049d63133aaca464467">relements</a>);
+<a name="l00025"></a>00025     }
+<a name="l00026"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#ed09a9c308759eb9199cbae4eacccb19">00026</a>     <a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">array_t</a> &amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>(){
+<a name="l00027"></a>00027       <span class="keywordflow">return</span> *<span class="keyword">reinterpret_cast&lt;</span><a class="code" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">array_t</a>*<span class="keyword">&gt;</span>(&amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#37ef3d16d21ce049d63133aaca464467">relements</a>);
+<a name="l00028"></a>00028     }
+<a name="l00029"></a>00029   <span class="keyword">public</span>:
+<a name="l00030"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#37d1a0f17e620d64b104a50065576707">00030</a>     <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">array_t::iterator</a> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a>;
+<a name="l00031"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#5bc742cdff3bc8d8d758791144c04d1b">00031</a>     <span class="keyword">typedef</span> <span class="keyword">typename</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">array_t::const_iterator</a> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a>;
+<a name="l00032"></a>00032     
+<a name="l00033"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#436b30573f3deecc81b747a9953b3b0e">00033</a>     <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#436b30573f3deecc81b747a9953b3b0e">FixedCapacityVector</a>() : <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>(0) {}
+<a name="l00034"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#8c4fc99840c568d526dd9f43ba4aa5da">00034</a>     <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#8c4fc99840c568d526dd9f43ba4aa5da">~FixedCapacityVector</a>() 
+<a name="l00035"></a>00035     {
+<a name="l00036"></a>00036       std::_Destroy(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(),<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00037"></a>00037     }
+<a name="l00038"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#88d167803a30c03c5760046b08da102b">00038</a>     <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#436b30573f3deecc81b747a9953b3b0e">FixedCapacityVector</a>(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a> <span class="keyword">const</span>&amp; rhs){
+<a name="l00039"></a>00039       <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>=rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>();
+<a name="l00040"></a>00040       std::uninitialized_copy(rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(),rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>(),<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>());
+<a name="l00041"></a>00041     }
+<a name="l00042"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a09954ee856f54fb7e31690387472d21">00042</a>     <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a09954ee856f54fb7e31690387472d21">operator=</a>(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a> <span class="keyword">const</span>&amp; rhs){
+<a name="l00043"></a>00043       <span class="keywordflow">if</span> (<span class="keyword">this</span> == &amp;rhs)
+<a name="l00044"></a>00044         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00045"></a>00045       
+<a name="l00046"></a>00046       <span class="keywordflow">if</span>(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>()&gt;rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>()){
+<a name="l00047"></a>00047         <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> it=std::copy(rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(),rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>(),<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>());
+<a name="l00048"></a>00048         std::_Destroy(it,<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00049"></a>00049       }
+<a name="l00050"></a>00050       <span class="keywordflow">else</span>{
+<a name="l00051"></a>00051         <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> it=std::copy(&amp;(rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[0]),
+<a name="l00052"></a>00052                               &amp;(rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>()]),<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>());
+<a name="l00053"></a>00053         std::uninitialized_copy(&amp;(rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>()]),
+<a name="l00054"></a>00054                                 &amp;(rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>()]),it);
+<a name="l00055"></a>00055       }
+<a name="l00056"></a>00056       <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>=rhs.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>();
+<a name="l00057"></a>00057       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00058"></a>00058     }
+<a name="l00059"></a>00059 
+<a name="l00060"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f33f88d84be923cee51d13c4ba06d2ae">00060</a>     T&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f33f88d84be923cee51d13c4ba06d2ae">operator[] </a>(<span class="keywordtype">size_t</span> i)
+<a name="l00061"></a>00061     {
+<a name="l00062"></a>00062       assert(i &lt; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>());
+<a name="l00063"></a>00063       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[i];
+<a name="l00064"></a>00064     }
+<a name="l00065"></a>00065 
+<a name="l00066"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">00066</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>() {  <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[0]; }
+<a name="l00067"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">00067</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>() { <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[0]+<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>; }
+<a name="l00068"></a>00068 
+<a name="l00069"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#63ea6e1964ecb9c474e27398a281659d">00069</a>     T&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#63ea6e1964ecb9c474e27398a281659d">front</a>() { <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(); }
+<a name="l00070"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d4f2d776d2ab59ad677846301254e3ae">00070</a>     T&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d4f2d776d2ab59ad677846301254e3ae">back</a>() { <span class="keywordflow">return</span> *(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>() - 1); }
+<a name="l00071"></a>00071 
+<a name="l00072"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f20d56abf5ae65f2f9c8ac28d1d2fb4d">00072</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f20d56abf5ae65f2f9c8ac28d1d2fb4d">push_back</a>(<span class="keyword">const</span> T&amp; e)
+<a name="l00073"></a>00073     {
+<a name="l00074"></a>00074       assert(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a> &lt; Capacity);
+<a name="l00075"></a>00075       std::_Construct(&amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>++],e);
+<a name="l00076"></a>00076     }
+<a name="l00077"></a>00077     <span class="keyword">template</span> &lt;<span class="keyword">class</span> RangeIterator&gt;
+<a name="l00078"></a>00078     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f20d56abf5ae65f2f9c8ac28d1d2fb4d">push_back</a>(<span class="keyword">const</span> RangeIterator&amp; first, <span class="keyword">const</span> RangeIterator&amp; last);
+<a name="l00079"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#47453d1996bfe2dfc82ad835ff98e571">00079</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#47453d1996bfe2dfc82ad835ff98e571">pop_back</a>() { 
+<a name="l00080"></a>00080       std::_Destroy(&amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>().<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>[<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>]); <span class="comment">// work around for range over in &amp;elements[index]</span>
+<a name="l00081"></a>00081       --index; 
+<a name="l00082"></a>00082     }
+<a name="l00083"></a>00083     <span class="comment">// 該当する部分のdestructorを呼ぶ</span>
+<a name="l00084"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#c059bcc0b3ca9aa64e7d7f48619b6b17">00084</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#c059bcc0b3ca9aa64e7d7f48619b6b17">clear</a>() { 
+<a name="l00085"></a>00085       std::_Destroy(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(),<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00086"></a>00086       <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a> = 0; 
+<a name="l00087"></a>00087     }
+<a name="l00088"></a>00088 
+<a name="l00089"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#2f08fe1a1803a9a8697cf4c2747c2884">00089</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#2f08fe1a1803a9a8697cf4c2747c2884">erase</a>(<span class="keyword">const</span> T&amp; e)
+<a name="l00090"></a>00090     {
+<a name="l00091"></a>00091       <span class="keyword">const</span> <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> new_end = std::remove(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(), <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>(), e);
+<a name="l00092"></a>00092       std::_Destroy(new_end,<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00093"></a>00093       <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a> -= (<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>() - new_end);
+<a name="l00094"></a>00094     }
+<a name="l00095"></a>00095 
+<a name="l00097"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#1ca183499f2af6cafa87b4bc6ceda9e0">00097</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#1ca183499f2af6cafa87b4bc6ceda9e0" title="重複する要素を取り除く">unique</a>()
+<a name="l00098"></a>00098     {
+<a name="l00099"></a>00099       std::sort(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(),<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00100"></a>00100       <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> last = std::unique(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(), <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00101"></a>00101       std::_Destroy(last,<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00102"></a>00102       <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a> = (last - <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>());
+<a name="l00103"></a>00103     }
+<a name="l00104"></a>00104 
+<a name="l00105"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">00105</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>; }
+<a name="l00106"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#2ba1db029ab5c3d7454840db892ae1a1">00106</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#2ba1db029ab5c3d7454840db892ae1a1">empty</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>() == 0; }
+<a name="l00107"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#6c8169665d4c5ea3deba2c34d17d3748">00107</a>     <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#6c8169665d4c5ea3deba2c34d17d3748">capacity</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> Capacity; }
+<a name="l00108"></a>00108 
+<a name="l00109"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#2cce61d0b32336a835346031ac68619f">00109</a>     T <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f33f88d84be923cee51d13c4ba06d2ae">operator[] </a>(<span class="keywordtype">size_t</span> i)<span class="keyword"> const</span>
+<a name="l00110"></a>00110 <span class="keyword">    </span>{
+<a name="l00111"></a>00111       assert(i &lt; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>());
+<a name="l00112"></a>00112       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[i];
+<a name="l00113"></a>00113     }
+<a name="l00114"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#4b070ba4b73802f5bd88139ad005d63b">00114</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[0]; }
+<a name="l00115"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#66eac87c8c59fafbe8399e77b8bc5433">00115</a>     <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>()<span class="keyword">   const </span>{ <span class="keywordflow">return</span> &amp;<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a>()[0]+<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a>; }
+<a name="l00116"></a>00116 
+<a name="l00117"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#ee40b20d24a7782b782eba052774b7b1">00117</a>     <span class="keyword">const</span> T&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#63ea6e1964ecb9c474e27398a281659d">front</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(); }
+<a name="l00118"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#ada9f76ef175af69ea0f0e0c10089273">00118</a>     <span class="keyword">const</span> T&amp; <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d4f2d776d2ab59ad677846301254e3ae">back</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>() - 1); }
+<a name="l00119"></a>00119     
+<a name="l00120"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#1b2b22ff8ae1f7a04eb7ef1bd8e43cc7">00120</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#1b2b22ff8ae1f7a04eb7ef1bd8e43cc7">isMember</a>(<span class="keyword">const</span> T&amp; e, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a> first, <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">const_iterator</a> last)<span class="keyword"> const</span>
+<a name="l00121"></a>00121 <span class="keyword">    </span>{
+<a name="l00122"></a>00122       <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html">std::find</a>(first, last, e) != last;
+<a name="l00123"></a>00123     }
+<a name="l00124"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#079cb33f773513fd9fd8f7f5662eb4fa">00124</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#1b2b22ff8ae1f7a04eb7ef1bd8e43cc7">isMember</a>(<span class="keyword">const</span> T&amp; e)<span class="keyword"> const</span>
+<a name="l00125"></a>00125 <span class="keyword">    </span>{
+<a name="l00126"></a>00126       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#1b2b22ff8ae1f7a04eb7ef1bd8e43cc7">isMember</a>(e, <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(), <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>());
+<a name="l00127"></a>00127     }
+<a name="l00128"></a>00128   };
+<a name="l00129"></a>00129     <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> C&gt; <span class="keyword">inline</span>
+<a name="l00130"></a><a class="code" href="namespaceosl_1_1misc.html">00130</a>     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1misc.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector&lt;T,C&gt;</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector&lt;T,C&gt;</a>&amp; r) 
+<a name="l00131"></a>00131     {
+<a name="l00132"></a>00132       <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>() == r.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a>() &amp;&amp; std::equal(l.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>(), l.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>(), r.<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a>());
+<a name="l00133"></a>00133     }
+<a name="l00134"></a>00134   } <span class="comment">// namespace misc</span>
+<a name="l00135"></a>00135   <span class="keyword">using</span> misc::FixedCapacityVector;
+<a name="l00136"></a>00136 } <span class="comment">// namespace osl</span>
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> Capacity&gt;
+<a name="l00139"></a>00139 <span class="keyword">template</span> &lt;<span class="keyword">class</span> RangeIterator&gt;
+<a name="l00140"></a><a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#613b45ca16b6644dcec0f019553660cb">00140</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#f20d56abf5ae65f2f9c8ac28d1d2fb4d">osl::misc::FixedCapacityVector&lt;T,Capacity&gt;::push_back</a>(<span class="keyword">const</span> RangeIterator&amp; first, <span class="keyword">const</span> RangeIterator&amp; last)
+<a name="l00141"></a>00141 {
+<a name="l00142"></a>00142   <a class="code" href="structosl_1_1misc_1_1CArrayIterator.html" title="CArray の iterator.">iterator</a> insert_point = <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a>();
+<a name="l00143"></a>00143   <a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a> += (last - first);
+<a name="l00144"></a>00144   assert(<a class="code" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a> &lt;= Capacity);
+<a name="l00145"></a>00145   std::uninitialized_copy(first, last, insert_point);
+<a name="l00146"></a>00146 }
+<a name="l00147"></a>00147 
+<a name="l00148"></a>00148 
+<a name="l00149"></a>00149 <span class="preprocessor">#endif </span><span class="comment">/* _FIXED_CAPACITY_VECTOR_H */</span>
+<a name="l00150"></a>00150 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00151"></a>00151 <span class="comment">// ;;; mode:c++</span>
+<a name="l00152"></a>00152 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00153"></a>00153 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

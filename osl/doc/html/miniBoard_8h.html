@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>miniBoard.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a>  </div>
+  <div class="headertitle">
+<h1>miniBoard.h</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="compactBoard_8h_source.html">osl/book/compactBoard.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="simpleState_8h_source.html">osl/simpleState.h</a>&quot;</code><br/>
+<code>#include &quot;boost/dynamic_bitset.hpp&quot;</code><br/>
+<code>#include &lt;string&gt;</code><br/>
+<code>#include &lt;vector&gt;</code><br/>
+<div class="dynheader">
+miniBoard.hのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="miniBoard_8h__incl.gif" border="0" usemap="#miniBoard_8h" alt=""/></div>
+<map name="miniBoard_8h" id="miniBoard_8h">
+<area shape="rect" id="node3" href="compactBoard_8h.html" title="osl/book/compactBoard.h" alt="" coords="710,83,894,112"/><area shape="rect" id="node5" href="simpleState_8h.html" title="osl/simpleState.h" alt="" coords="568,160,702,189"/><area shape="rect" id="node7" href="basic__type_8h.html" title="osl/basic_type.h" alt="" coords="740,392,863,421"/><area shape="rect" id="node22" href="ptypeTable_8h.html" title="osl/bits/ptypeTable.h" alt="" coords="734,237,883,267"/><area shape="rect" id="node25" href="ptypeTraits_8h.html" title="osl/bits/ptypeTraits.h" alt="" coords="446,315,598,344"/><area shape="rect" id="node29" href="effectContent_8h.html" title="osl/bits/effectContent.h" alt="" coords="723,315,894,344"/><area shape="rect" id="node32" href="container_8h.html" title="osl/container.h" alt="" coords="1176,315,1291,344"/><area shape="rect" id="node65" href="boardTable_8h.html" title="osl/bits/boardTable.h" alt="" coords="980,237,1132,267"/><area shape="rect" id="node71" href="pieceMask_8h.html" title="osl/bits/pieceMask.h" alt="" coords="264,237,414,267"/><area shape="rect" id="node79" href="bitXmask_8h.html" title="osl/bits/bitXmask.h" alt="" coords="40,315,182,344"/><area shape="rect" id="node9" href="config_8h.html" title="osl/config.h" alt="" coords="504,469,598,499"/><area shape="rect" id="node19" href="directionTraits_8h.html" title="bits/directionTraits.h" alt="" coords="622,469,771,499"/><area shape="rect" id="node57" href="offset32_8h.html" title="osl/bits/offset32.h" alt="" coords="968,315,1102,344"/><area shape="rect" id="node60" href="mask_8h.html" title="osl/bits/mask.h" alt="" coords="492,392,610,421"/><area shape="rect" id="node36" href="construct_8h.html" title="osl/bits/construct.h" alt="" coords="1356,392,1498,421"/><area shape="rect" id="node75" href="pieceMask64_8h.html" title="osl/bits/pieceMask64.h" alt="" coords="256,315,422,344"/></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="miniBoard_8h__dep__incl.gif" border="0" usemap="#miniBoard_8hdep" alt=""/></div>
+<map name="miniBoard_8hdep" id="miniBoard_8hdep">
+<area shape="rect" id="node3" href="miniBoard_8cc.html" title="miniBoard.cc" alt="" coords="5,83,109,112"/></map>
+</div>
+
+<p><a href="miniBoard_8h_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1OSquare.html">osl::book::OSquare</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1Square.html">Square</a>, Owner: 9 bits.  <a href="classosl_1_1book_1_1OSquare.html#_details">[詳細]</a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1OPSquare.html">osl::book::OPSquare</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1Square.html">Square</a>, Owner, Promoted : 10 bits.  <a href="classosl_1_1book_1_1OPSquare.html#_details">[詳細]</a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1MiniBoard.html">osl::book::MiniBoard</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">More compact board than <a class="el" href="classosl_1_1book_1_1CompactBoard.html" title="SimpleStateよりcompactな局面の表現.">CompactBoard</a>.  <a href="classosl_1_1book_1_1MiniBoard.html#_details">[詳細]</a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1book.html">osl::book</a></td></tr>
+</table>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

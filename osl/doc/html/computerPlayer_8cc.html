@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>computerPlayer.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>computerPlayer.cc</h1><code>#include &quot;<a class="el" href="computerPlayer_8h-source.html">osl/game_playing/computerPlayer.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="gameState_8h-source.html">osl/game_playing/gameState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="openingBookTracer_8h-source.html">osl/game_playing/openingBookTracer.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="legalMoves_8h-source.html">osl/move_generator/legalMoves.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveVector_8h-source.html">osl/container/moveVector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="random_8h-source.html">osl/misc/random.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+computerPlayer.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="computerPlayer_8cc__incl.gif" border="0" usemap="#computerPlayer.cc_map" alt=""></center>
+<map name="computerPlayer.cc_map">
+<area shape="rect" href="computerPlayer_8h.html" title="osl/game_playing/computerPlayer.h" alt="" coords="2645,393,2893,420"><area shape="rect" href="gameState_8h.html" title="osl/game_playing/gameState.h" alt="" coords="2107,84,2325,111"><area shape="rect" href="openingBookTracer_8h.html" title="osl/game_playing/openingBookTracer.h" alt="" coords="2820,316,3087,343"><area shape="rect" href="legalMoves_8h.html" title="osl/move_generator/legalMoves.h" alt="" coords="2556,161,2791,188"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="3117,393,3312,420"><area shape="rect" href="random_8h.html" title="osl/misc/random.h" alt="" coords="3161,84,3300,111"><area shape="rect" href="moveWithComment_8h.html" title="osl/game_playing/moveWithComment.h" alt="" coords="2931,471,3205,497"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2563,548,2653,575"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1800,548,1928,575"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="2867,548,2979,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1427,780,1520,807"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="903,625,993,652"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2365,625,2469,652"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="600,703,693,729"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="2259,780,2368,807"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="2328,703,2419,729"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="2719,625,2881,652"><area shape="rect" href="hashEffectState_8h.html" title="osl/state/hashEffectState.h" alt="" coords="1816,161,2011,188"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1589,239,1781,265"><area shape="rect" href="hashState_8h.html" title="osl/hash/hashState.h" alt="" coords="1275,239,1429,265"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1292,393,1484,420"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="712,471,915,497"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="2189,471,2368,497"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="277,548,576,575"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="701,548,965,575"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1304,471,1472,497"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1003,703,1112,729"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2224,548,2312,575"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1309,548,1421,575"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="1440,703,1645,729"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="1587,316,1728,343"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="1141,548,1285,575"><area shape="rect" href="boardKey_8h.html" title="osl/hash/boardKey.h" alt="" coords="1629,393,1776,420"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1547,471,1675,497"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="1901,471,2115,497"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="3003,548,3133,575"></map>
+</div>
+
+<p>
+<a href="computerPlayer_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

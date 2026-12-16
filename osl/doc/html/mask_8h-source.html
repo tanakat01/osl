@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>mask.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>mask.h</h1><a href="mask_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _MASK_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _MASK_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="bitOp_8h.html">osl/misc/bitOp.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="include_2osl_2config_8h.html">osl/config.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;stdint.h&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>misc
+<a name="l00012"></a>00012   {
+<a name="l00013"></a>00013     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt;
+<a name="l00014"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html">00014</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>
+<a name="l00015"></a>00015     {
+<a name="l00016"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">00016</a>       Integer <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>;
+<a name="l00017"></a>00017     <span class="keyword">private</span>:
+<a name="l00018"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a251ca66934534c9729f819cdcda0b33e">00018</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af51e02d3b718b1fcc8de2389d54300ca">GeneralMask</a>(Integer <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a118380319b8952ff0b8080635e88cff1">value</a>) : <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>(value) {}
+<a name="l00019"></a>00019     <span class="keyword">public</span>:
+<a name="l00020"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af51e02d3b718b1fcc8de2389d54300ca">00020</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af51e02d3b718b1fcc8de2389d54300ca">GeneralMask</a>() : <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>(0) {}
+<a name="l00021"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a23053aa31c3bbe746039d97e306e619c">00021</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a23053aa31c3bbe746039d97e306e619c">makeDirect</a>(Integer <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a118380319b8952ff0b8080635e88cff1">value</a>) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af51e02d3b718b1fcc8de2389d54300ca">GeneralMask</a>(value); }
+<a name="l00022"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html">00022</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">operator&amp;=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; r)
+<a name="l00023"></a>00023       {
+<a name="l00024"></a>00024         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> &amp;= r.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>;
+<a name="l00025"></a>00025         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00026"></a>00026       }
+<a name="l00027"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af0ffcad76b57b2d83336dc3f4ee97448">00027</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af0ffcad76b57b2d83336dc3f4ee97448">operator|=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; r)
+<a name="l00028"></a>00028       {
+<a name="l00029"></a>00029         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> |= r.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>;
+<a name="l00030"></a>00030         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00031"></a>00031       }
+<a name="l00032"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#aaf136afb7a8d754ea79721ee8678d535">00032</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#aaf136afb7a8d754ea79721ee8678d535">operator^=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; r)
+<a name="l00033"></a>00033       {
+<a name="l00034"></a>00034         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> ^= r.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>;
+<a name="l00035"></a>00035         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00036"></a>00036       }
+<a name="l00037"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a8649968e753dd855b9fa74b873258fff">00037</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a8649968e753dd855b9fa74b873258fff">operator-=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; r)
+<a name="l00038"></a>00038       {
+<a name="l00039"></a>00039         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> -= r.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>;
+<a name="l00040"></a>00040         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00041"></a>00041       }
+<a name="l00042"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#aabe96a5394977b3dbf1ede7614b2cfa1">00042</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#aabe96a5394977b3dbf1ede7614b2cfa1">operator+=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; r)
+<a name="l00043"></a>00043       {
+<a name="l00044"></a>00044         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> += r.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>;
+<a name="l00045"></a>00045         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00046"></a>00046       }
+<a name="l00047"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a9ccd93fbd05ca9aa790113643ec10d5a">00047</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a9ccd93fbd05ca9aa790113643ec10d5a">operator&lt;&lt;=</a>(<span class="keywordtype">int</span> shift)
+<a name="l00048"></a>00048       {
+<a name="l00049"></a>00049         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> &lt;&lt;= shift;
+<a name="l00050"></a>00050         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00051"></a>00051       }
+<a name="l00052"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a1b573410e2a8e7a2c6a3dfa2bf38a8aa">00052</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a>&amp; <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a1b573410e2a8e7a2c6a3dfa2bf38a8aa">operator&gt;&gt;=</a>(<span class="keywordtype">int</span> shift)
+<a name="l00053"></a>00053       {
+<a name="l00054"></a>00054         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> &gt;&gt;= shift;
+<a name="l00055"></a>00055         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00056"></a>00056       }
+<a name="l00057"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a0de629178f4f92a580ab8a7228228aa2">00057</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a0de629178f4f92a580ab8a7228228aa2">operator~</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#af51e02d3b718b1fcc8de2389d54300ca">GeneralMask</a>(~<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>); }
+<a name="l00058"></a>00058 
+<a name="l00059"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#ae9a1782cedf5e0b4a8be99765c2390e7">00059</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#ae9a1782cedf5e0b4a8be99765c2390e7">bsf</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#aa0ecdfa0bbeddd5c4ce15c73f4ca2df0">BitOp::bsf</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>); }
+<a name="l00066"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#adb2a51e89724d3aada5bd035fa6d770f">00066</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#adb2a51e89724d3aada5bd035fa6d770f" title="non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す 副作用としてmaskの対応するビットを･...">takeOneBit</a>() { <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#a4f71940c22bbd36e9d60c8695c38f815">BitOp::takeOneBit</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>); }
+<a name="l00067"></a>00067   
+<a name="l00073"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a2d2dd27d808e07126d69d42eb1aa820a">00073</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a2d2dd27d808e07126d69d42eb1aa820a" title="non-zeroのmaskが複数ビットセットされているかどうかを返す.">hasMultipleBit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#ab733655b1d424a03c9bfae8da2669555">BitOp::hasMultipleBit</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>); }
+<a name="l00079"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#ab1076703c2a0685d6240f51d1832715d">00079</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#ab1076703c2a0685d6240f51d1832715d" title="non-zeroのmaskにセットされているビットの数を2まで数える．">countBit2</a>()<span class="keyword"> const </span>{
+<a name="l00080"></a>00080         assert(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>);
+<a name="l00081"></a>00081         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> &amp; (<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>-1)) ? 2 : 1;
+<a name="l00082"></a>00082       }
+<a name="l00087"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a2193666b9d4807e6a4985ba6149b7e3d">00087</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a2193666b9d4807e6a4985ba6149b7e3d" title="mask にセットされているビットの数を数える． あまり速くない．">countBit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#a49c0129c2b447be55c75c490f837b2e6">BitOp::countBit</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>); }
+<a name="l00093"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a2ae711a58891941605d4f5f2d43e74e4">00093</a>       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask</a> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a2ae711a58891941605d4f5f2d43e74e4" title="non-zeroのmaskのsetされているビットをLSBから探し，そのビットだけがsetされたmaskを返す...">lowestBit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1misc_1_1BitOp.html#a3d7c30d33cf697a6add989e251a06f0b" title="non-zeroのmaskのsetされているビットをLSBから探し，そのビットだけがsetされたmaskを返す...">BitOp::lowestBit</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>); }
+<a name="l00094"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a46a75a724dcb3354e11e8f121d820ea7">00094</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a46a75a724dcb3354e11e8f121d820ea7">none</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a> == 0; }
+<a name="l00095"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a1e8df4ec16a7eef8f9b5ccfed3af6449">00095</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a1e8df4ec16a7eef8f9b5ccfed3af6449">any</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> ! <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a46a75a724dcb3354e11e8f121d820ea7">none</a>(); }
+<a name="l00096"></a><a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a118380319b8952ff0b8080635e88cff1">00096</a>       Integer <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a118380319b8952ff0b8080635e88cff1">value</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a09997c00838fa0bcfaa7d137fba155b2">mask</a>; }
+<a name="l00097"></a>00097     };
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00100"></a><a class="code" href="namespaceosl_1_1misc.html#a3e43a2580061a96b3652247c989b17e7">00100</a>     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1misc.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a>&amp; r)
+<a name="l00101"></a>00101     {
+<a name="l00102"></a>00102       <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a118380319b8952ff0b8080635e88cff1">value</a>() == r.<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a118380319b8952ff0b8080635e88cff1">value</a>();
+<a name="l00103"></a>00103     }
+<a name="l00104"></a>00104     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00105"></a><a class="code" href="namespaceosl_1_1misc.html#a79efd31d485bf946bfc22e6eee162348">00105</a>     <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1misc.html">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a>&amp; r)
+<a name="l00106"></a>00106     {
+<a name="l00107"></a>00107       <span class="keywordflow">return</span> ! (l == r);
+<a name="l00108"></a>00108     }
+<a name="l00109"></a>00109     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00110"></a><a class="code" href="namespaceosl_1_1misc.html#a2849656a1305f253f626e5192fb64e11">00110</a>     <span class="keywordtype">bool</span> operator&lt;(const GeneralMask&lt;Integer&gt;&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a>&amp; r)
+<a name="l00111"></a>00111     {
+<a name="l00112"></a>00112       <span class="keywordflow">return</span> l.value() &lt; r.value();
+<a name="l00113"></a>00113     }
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00116"></a><a class="code" href="namespaceosl_1_1misc.html">00116</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> <a class="code" href="namespaceosl_1_1misc.html">operator&amp;</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> l,
+<a name="l00117"></a>00117                                         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> r) {
+<a name="l00118"></a>00118       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> result = l;
+<a name="l00119"></a>00119       <span class="keywordflow">return</span> result &amp;= r;
+<a name="l00120"></a>00120     }
+<a name="l00121"></a>00121     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00122"></a><a class="code" href="namespaceosl_1_1misc.html#ab761ba74dca374767258d446c532300f">00122</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> <a class="code" href="namespaceosl_1_1misc.html#ab761ba74dca374767258d446c532300f">operator|</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> l,
+<a name="l00123"></a>00123                                         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> r) {
+<a name="l00124"></a>00124       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> result = l;
+<a name="l00125"></a>00125       <span class="keywordflow">return</span> result |= r;
+<a name="l00126"></a>00126     }
+<a name="l00127"></a>00127     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00128"></a><a class="code" href="namespaceosl_1_1misc.html#ae783c8dd6d8ddd71aff797e8a7d215fa">00128</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> <a class="code" href="namespaceosl_1_1misc.html#ae783c8dd6d8ddd71aff797e8a7d215fa">operator^</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> l,
+<a name="l00129"></a>00129                                         <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> r) {
+<a name="l00130"></a>00130       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> result = l;
+<a name="l00131"></a>00131       <span class="keywordflow">return</span> result ^= r;
+<a name="l00132"></a>00132     }
+<a name="l00133"></a>00133     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00134"></a><a class="code" href="namespaceosl_1_1misc.html#a3224276eb617c183052481b34a4b1842">00134</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> operator&lt;&lt;(GeneralMask&lt;Integer&gt; m, <span class="keywordtype">int</span> shift) {
+<a name="l00135"></a>00135       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> result = m;
+<a name="l00136"></a>00136       <span class="keywordflow">return</span> result &lt;&lt;= shift;
+<a name="l00137"></a>00137     }
+<a name="l00138"></a>00138     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Integer&gt; <span class="keyword">inline</span>
+<a name="l00139"></a><a class="code" href="namespaceosl_1_1misc.html#af1fb27f102ede5681e200e1539cd34f5">00139</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> <a class="code" href="namespaceosl_1_1misc.html#af1fb27f102ede5681e200e1539cd34f5">operator&gt;&gt;</a>(<a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> m, <span class="keywordtype">int</span> shift) {
+<a name="l00140"></a>00140       <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;Integer&gt;</a> result = m;
+<a name="l00141"></a>00141       <span class="keywordflow">return</span> result &gt;&gt;= shift;
+<a name="l00142"></a>00142     }
+<a name="l00143"></a>00143   
+<a name="l00144"></a><a class="code" href="namespaceosl_1_1misc.html#a9a6ff1557daf60ec371b6c52d310eea6">00144</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;unsigned long long&gt;</a> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">Mask64</a>;
+<a name="l00145"></a><a class="code" href="namespaceosl_1_1misc.html">00145</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;unsigned int&gt;</a> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">Mask32</a>;
+<a name="l00146"></a>00146 
+<a name="l00147"></a>00147 
+<a name="l00148"></a>00148 <span class="preprocessor">#if OSL_WORDSIZE == 64</span>
+<a name="l00149"></a>00149 <span class="preprocessor"></span>    <span class="keyword">typedef</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> mask_int_t;
+<a name="l00150"></a>00150 <span class="preprocessor">#elif OSL_WORDSIZE == 32</span>
+<a name="l00151"></a>00151 <span class="preprocessor"></span>    <span class="keyword">typedef</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask_int_t;
+<a name="l00152"></a>00152 <span class="preprocessor">#endif</span>
+<a name="l00153"></a><a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">00153</a> <span class="preprocessor"></span>    <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">GeneralMask&lt;mask_int_t&gt;</a> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">mask_t</a>;
+<a name="l00154"></a>00154 
+<a name="l00155"></a>00155     std::ostream&amp; <a class="code" href="namespaceosl_1_1misc.html#a3224276eb617c183052481b34a4b1842">operator&lt;&lt;</a>(std::ostream&amp;, <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">mask_t</a>&amp;);
+<a name="l00156"></a>00156   } <span class="comment">// namespace misc</span>
+<a name="l00157"></a>00157   <span class="keyword">using</span> misc::mask_int_t;
+<a name="l00158"></a>00158   <span class="keyword">using</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">misc::mask_t</a>;
+<a name="l00159"></a>00159 } <span class="comment">// namespace osl</span>
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161 <span class="preprocessor">#endif</span>
+<a name="l00162"></a>00162 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00163"></a>00163 <span class="comment">// ;;; mode:c++</span>
+<a name="l00164"></a>00164 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00165"></a>00165 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

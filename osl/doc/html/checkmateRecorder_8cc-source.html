@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkmateRecorder.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>checkmateRecorder.cc</h1><a href="checkmateRecorder_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* checkmateRecorder.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="checkmateRecorder_8h.html">osl/checkmate/checkmateRecorder.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="checkMoveList_8h.html">osl/checkmate/checkMoveList.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="checkStack_8h.html">osl/checkmate/checkStack.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;signal.h&gt;</span>
+<a name="l00013"></a>00013 
+<a name="l00015"></a>00015 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#e1b0598d1943c39ecde9e7fe71164a2b" title="この値は必要に応じて編集する">osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth</a>=1;
+<a name="l00016"></a>00016 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#bb343ffab15f905ebd0863e5baea150f">osl::checkmate::CheckmateRecorder::DepthTracer::maxLogDepth</a>=1;
+<a name="l00018"></a>00018 <span class="keywordtype">int</span> <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#f355f0ece21621300253bb9ab8584787" title="depth の初期値は 0 に固定">osl::checkmate::CheckmateRecorder::DepthTracer::depth</a>=0;
+<a name="l00019"></a>00019 <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">osl::checkmate::CheckMove</a> *<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">osl::checkmate::CheckmateRecorder::nextMove</a>;
+<a name="l00020"></a>00020 <span class="keyword">const</span> <span class="keywordtype">char</span> * <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#64332bec403691f03f0653043ebaac6d">osl::checkmate::CheckmateRecorder::leaveReason</a>=0;
+<a name="l00021"></a>00021 <span class="keyword">const</span> osl::SimpleState* <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#a7bd2dcf7bc6b14e6c3f355680953095">osl::checkmate::CheckmateRecorder::currentState</a>=0;
+<a name="l00022"></a>00022 
+<a name="l00023"></a><a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#03cb547a603886e71600d38429b0d9e9">00023</a> std::ostream&amp; <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#03cb547a603886e71600d38429b0d9e9">osl::checkmate::CheckmateRecorder::DepthTracer::stream</a>()
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025   <span class="keyword">static</span> std::ofstream nullStream(<span class="stringliteral">"/dev/null"</span>);
+<a name="l00026"></a>00026   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#e1b0598d1943c39ecde9e7fe71164a2b" title="この値は必要に応じて編集する">DepthTracer::maxVerboseLogDepth</a> &lt;= <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#f355f0ece21621300253bb9ab8584787" title="depth の初期値は 0 に固定">depth</a>)
+<a name="l00027"></a>00027     <span class="keywordflow">return</span> nullStream;
+<a name="l00028"></a>00028   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">CheckmateRecorder::stream</a>();
+<a name="l00029"></a>00029 }
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031 <span class="keyword">namespace </span>osl
+<a name="l00032"></a>00032 {
+<a name="l00033"></a>00033   <span class="keyword">namespace </span>checkmate
+<a name="l00034"></a>00034   {
+<a name="l00035"></a><a class="code" href="namespaceosl_1_1checkmate.html">00035</a>     <span class="keyword">static</span> <a class="code" href="classosl_1_1checkmate_1_1CheckStack.html">CheckStack</a> <a class="code" href="namespaceosl_1_1checkmate.html">check_stack</a>;
+<a name="l00036"></a>00036 <span class="preprocessor">#ifdef CHECKMATE_DEBUG    </span>
+<a name="l00037"></a>00037 <span class="preprocessor"></span>    <span class="keywordtype">void</span> print_check_stack(<span class="keywordtype">int</span>)
+<a name="l00038"></a>00038     {
+<a name="l00039"></a>00039       printf(<span class="stringliteral">"oops\n"</span>);
+<a name="l00040"></a>00040       printf(<span class="stringliteral">"stack size %ld\n"</span>, (<span class="keywordtype">long</span> <span class="keywordtype">int</span>)<a class="code" href="namespaceosl_1_1checkmate.html">check_stack</a>.size());
+<a name="l00041"></a>00041       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4396ce63ac6e3c5112b84ef6c31413b0">CheckmateRecorder::dumpStack</a>();
+<a name="l00042"></a>00042     }
+<a name="l00043"></a>00043     <span class="keyword">class </span>CheckSignalInitializer
+<a name="l00044"></a>00044     {
+<a name="l00045"></a>00045     <span class="keyword">public</span>:
+<a name="l00046"></a>00046       CheckSignalInitializer()
+<a name="l00047"></a>00047       {
+<a name="l00048"></a>00048         signal(SIGINT, print_check_stack);
+<a name="l00049"></a>00049       }
+<a name="l00050"></a>00050     } initializer;
+<a name="l00051"></a>00051 <span class="preprocessor">#endif</span>
+<a name="l00052"></a>00052 <span class="preprocessor"></span>  } <span class="comment">// namespace checkmate</span>
+<a name="l00053"></a>00053 } <span class="comment">// namespace osl</span>
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055 <span class="keyword">namespace</span>
+<a name="l00056"></a>00056 {
+<a name="l00057"></a><a class="code" href="checkmateRecorder_8cc.html#78058cbf8c7f0050c36b5f210db66788">00057</a>   std::ostream&amp; <a class="code" href="checkmateRecorder_8cc.html#78058cbf8c7f0050c36b5f210db66788">makeOutlineStream</a>()
+<a name="l00058"></a>00058   {
+<a name="l00059"></a>00059     <span class="keyword">static</span> std::ofstream <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>(<span class="stringliteral">"checkmate.log"</span>);
+<a name="l00060"></a>00060     os &lt;&lt; <span class="stringliteral">";;; -*-mode:outline-*-\n"</span>
+<a name="l00061"></a>00061        &lt;&lt; <span class="stringliteral">"* root\n"</span>;
+<a name="l00062"></a>00062     <span class="keywordflow">return</span> os;
+<a name="l00063"></a>00063   }
+<a name="l00064"></a><a class="code" href="checkmateRecorder_8cc.html#692ee0598229cf5a39acd4365960c890">00064</a>   std::string <a class="code" href="checkmateRecorder_8cc.html#692ee0598229cf5a39acd4365960c890">makeHeader</a>(<span class="keywordtype">int</span> <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#f355f0ece21621300253bb9ab8584787" title="depth の初期値は 0 に固定">depth</a>)
+<a name="l00065"></a>00065   {
+<a name="l00066"></a>00066     assert(depth &gt;= 0);
+<a name="l00067"></a>00067     std::string header(depth+1, <span class="charliteral">'*'</span>);
+<a name="l00068"></a>00068     header += <span class="charliteral">' '</span>;
+<a name="l00069"></a>00069     <span class="keywordflow">return</span> header;
+<a name="l00070"></a>00070   }
+<a name="l00071"></a>00071 }
+<a name="l00072"></a>00072 
+<a name="l00073"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">00073</a> std::ostream&amp; <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">osl::checkmate::CheckmateRecorder::stream</a>()
+<a name="l00074"></a>00074 {
+<a name="l00075"></a>00075   <span class="keyword">static</span> std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a> = <a class="code" href="checkmateRecorder_8cc.html#78058cbf8c7f0050c36b5f210db66788">makeOutlineStream</a>();
+<a name="l00076"></a>00076   <span class="keywordflow">return</span> os;
+<a name="l00077"></a>00077 }
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079 
+<a name="l00080"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4396ce63ac6e3c5112b84ef6c31413b0">00080</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4396ce63ac6e3c5112b84ef6c31413b0">osl::checkmate::CheckmateRecorder::dumpStack</a>()
+<a name="l00081"></a>00081 {
+<a name="l00082"></a>00082   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#a7bd2dcf7bc6b14e6c3f355680953095">currentState</a>)
+<a name="l00083"></a>00083     std::cerr &lt;&lt; *<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#a7bd2dcf7bc6b14e6c3f355680953095">currentState</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00084"></a>00084   std::cerr &lt;&lt; <a class="code" href="namespaceosl_1_1checkmate.html">check_stack</a>;
+<a name="l00085"></a>00085   <span class="keywordflow">if</span> (! check_stack.empty())
+<a name="l00086"></a>00086     check_stack[check_stack.size()-1].record-&gt;dump(std::cerr, 3);
+<a name="l00087"></a>00087 }
+<a name="l00088"></a>00088 
+<a name="l00089"></a>00089 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#e0192329e5b2f3e2c6817a793b79de85">osl::checkmate::CheckmateRecorder::</a>
+<a name="l00090"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#e0192329e5b2f3e2c6817a793b79de85">00090</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#e0192329e5b2f3e2c6817a793b79de85">dumpRecord</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00091"></a>00091            <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, 
+<a name="l00092"></a>00092            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> proofLimit,
+<a name="l00093"></a>00093            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> disProofLimit,
+<a name="l00094"></a>00094            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> currentProofNumber,
+<a name="l00095"></a>00095            <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> currentDisProofNumber)
+<a name="l00096"></a>00096 {
+<a name="l00097"></a>00097   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">"CheckmateRecorder::dumpRecord\n"</span>;
+<a name="l00098"></a>00098   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">"proofLimit "</span> &lt;&lt; proofLimit &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00099"></a>00099            &lt;&lt; <span class="stringliteral">"disProofLimit "</span> &lt;&lt; disProofLimit &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00100"></a>00100            &lt;&lt; <span class="stringliteral">"cur proofNumber "</span> &lt;&lt; currentProofNumber &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00101"></a>00101            &lt;&lt; <span class="stringliteral">"cur disProofNumber "</span> &lt;&lt; currentDisProofNumber &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00102"></a>00102   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; state;
+<a name="l00103"></a>00103   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; record &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00104"></a>00104   <span class="keywordflow">if</span> (record)
+<a name="l00105"></a>00105   {
+<a name="l00106"></a>00106     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#8658099f1b3a856d4ce4c66ea8737f85">dump</a>(<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>(), 1);
+<a name="l00107"></a>00107   }
+<a name="l00108"></a>00108   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; std::flush;
+<a name="l00109"></a>00109 }
+<a name="l00110"></a>00110 
+<a name="l00111"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#7a4cd0161a86c81d0430e567c527ac35">00111</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#7a4cd0161a86c81d0430e567c527ac35">osl::checkmate::CheckmateRecorder::writeRootLog</a>(
+<a name="l00112"></a>00112 #ifdef CHECKMATE_DEBUG
+<a name="l00113"></a>00113   <span class="keyword">const</span> <span class="keywordtype">char</span> *msg, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> tableSize, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> continuousNoExpandLoop
+<a name="l00114"></a>00114 #<span class="keywordflow">else</span>
+<a name="l00115"></a>00115   <span class="keyword">const</span> <span class="keywordtype">char</span> *, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>
+<a name="l00116"></a>00116 #endif
+<a name="l00117"></a>00117   )
+<a name="l00118"></a>00118 {
+<a name="l00119"></a>00119 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00120"></a>00120 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#e1b0598d1943c39ecde9e7fe71164a2b" title="この値は必要に応じて編集する">DepthTracer::maxVerboseLogDepth</a> &lt;= 1)
+<a name="l00121"></a>00121     <span class="keywordflow">return</span>;
+<a name="l00122"></a>00122   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; msg &lt;&lt; <span class="stringliteral">" table "</span> &lt;&lt; tableSize
+<a name="l00123"></a>00123            &lt;&lt; <span class="stringliteral">" continuousNoExpandLoop "</span>&lt;&lt; continuousNoExpandLoop &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00124"></a>00124            &lt;&lt; std::flush;
+<a name="l00125"></a>00125 <span class="preprocessor">#endif</span>
+<a name="l00126"></a>00126 <span class="preprocessor"></span>}
+<a name="l00127"></a>00127 
+<a name="l00128"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#2e4e57d22ac6307635c16fb3f9a81c8f">00128</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#2e4e57d22ac6307635c16fb3f9a81c8f">osl::checkmate::CheckmateRecorder::stat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *msg, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P,
+<a name="l00129"></a>00129                              <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> tableSize,
+<a name="l00130"></a>00130                              <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> totalNodeCount, 
+<a name="l00131"></a>00131                              <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> totalNodeLimit)
+<a name="l00132"></a>00132 {
+<a name="l00133"></a>00133   std::cerr &lt;&lt; msg &lt;&lt; <span class="stringliteral">" ("</span> &lt;&lt; P &lt;&lt; <span class="stringliteral">") "</span>
+<a name="l00134"></a>00134             &lt;&lt; tableSize &lt;&lt; <span class="stringliteral">"/"</span>
+<a name="l00135"></a>00135             &lt;&lt; totalNodeCount &lt;&lt; <span class="stringliteral">"/"</span> &lt;&lt; totalNodeLimit &lt;&lt; std::endl;
+<a name="l00136"></a>00136 }
+<a name="l00137"></a>00137 
+<a name="l00138"></a>00138 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3446a179bea5ff6bd11fa000e8dd032a" title="attack/defense に入る時記録">osl::checkmate::</a>
+<a name="l00139"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3446a179bea5ff6bd11fa000e8dd032a">00139</a> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3446a179bea5ff6bd11fa000e8dd032a" title="attack/defense に入る時記録">CheckmateRecorder::enter</a>(<span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <span class="keyword">const</span> <span class="keywordtype">char</span> *name, 
+<a name="l00140"></a>00140                          <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, 
+<a name="l00141"></a>00141                          <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00142"></a>00142                          <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> proofLimit, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> disProofLimit)
+<a name="l00143"></a>00143 {
+<a name="l00144"></a>00144 <span class="preprocessor">#ifndef OSL_SMP</span>
+<a name="l00145"></a>00145 <span class="preprocessor"></span>  <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(depth &gt;= 0);
+<a name="l00146"></a>00146   <a class="code" href="namespaceosl_1_1checkmate.html">check_stack</a>.push_back(<a class="code" href="structosl_1_1checkmate_1_1CheckStackEntry.html">CheckStackEntry</a>(<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>, name, record, key, path,
+<a name="l00147"></a>00147                                        proofLimit, disProofLimit));
+<a name="l00148"></a>00148 
+<a name="l00149"></a>00149   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#e1b0598d1943c39ecde9e7fe71164a2b" title="この値は必要に応じて編集する">DepthTracer::maxVerboseLogDepth</a> &lt;= depth)
+<a name="l00150"></a>00150     <span class="keywordflow">return</span>;
+<a name="l00151"></a>00151 
+<a name="l00152"></a>00152   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <a class="code" href="checkmateRecorder_8cc.html#692ee0598229cf5a39acd4365960c890">makeHeader</a>(depth) &lt;&lt; <span class="stringliteral">"==&gt; "</span> &lt;&lt; name &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00153"></a>00153   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>)
+<a name="l00154"></a>00154   {
+<a name="l00155"></a>00155     <a class="code" href="namespaceosl.html">csaShow</a>(<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>(), <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00156"></a>00156     <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a> != record)
+<a name="l00157"></a>00157     {
+<a name="l00158"></a>00158       std::cerr &lt;&lt; <span class="stringliteral">"nextMove-&gt;record "</span> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>
+<a name="l00159"></a>00159                 &lt;&lt; <span class="stringliteral">" != record "</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00160"></a>00160       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">"nextMove-&gt;record "</span> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>
+<a name="l00161"></a>00161                &lt;&lt; <span class="stringliteral">" != record "</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00162"></a>00162     }
+<a name="l00163"></a>00163   }
+<a name="l00164"></a>00164   <span class="keywordflow">else</span>
+<a name="l00165"></a>00165     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">"root"</span>;
+<a name="l00166"></a>00166   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" limit("</span> &lt;&lt; proofLimit &lt;&lt; <span class="stringliteral">","</span> &lt;&lt; disProofLimit &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00167"></a>00167   <span class="keywordflow">if</span> (record)
+<a name="l00168"></a>00168   {
+<a name="l00169"></a>00169     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" depth "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9904e37af4684b09e1a69c0b70fdf38f" title="root からの最短パスの距離">distance</a>
+<a name="l00170"></a>00170              &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>()
+<a name="l00171"></a>00171              &lt;&lt; <span class="stringliteral">" #moves "</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#234945fd9df9d28554c3ee080d5a16e2">size</a>();
+<a name="l00172"></a>00172 <span class="preprocessor">#if 0</span>
+<a name="l00173"></a>00173 <span class="preprocessor"></span>    <span class="comment">// TODO: 内訳の表示</span>
+<a name="l00174"></a>00174     <span class="keywordflow">if</span> (! record-&gt;interposeMoves.empty())
+<a name="l00175"></a>00175       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" i "</span> &lt;&lt; record-&gt;interposeMoves.size();
+<a name="l00176"></a>00176     <span class="keywordflow">if</span> (! record-&gt;noPromoteMoves.empty())
+<a name="l00177"></a>00177       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" np "</span> &lt;&lt; record-&gt;noPromoteMoves.size();
+<a name="l00178"></a>00178     <span class="keywordflow">if</span> (! record-&gt;upwardMoves.empty())
+<a name="l00179"></a>00179       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" up "</span> &lt;&lt; record-&gt;upwardMoves.size();
+<a name="l00180"></a>00180 <span class="preprocessor">#endif</span>
+<a name="l00181"></a>00181 <span class="preprocessor"></span>    <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9e1bde888d2b86ce122049c5d83f77dc" title="自身で合流の場合真">isConfluence</a>)
+<a name="l00182"></a>00182       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" (c)"</span>;
+<a name="l00183"></a>00183     <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#d7c8467be3afb2e4e4632a8a11a6b5ec" title="真なら sum の代わりにmax を取る (loop/dag 対策)">useMaxInsteadOfSum</a>)
+<a name="l00184"></a>00184       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" (max)"</span>;
+<a name="l00185"></a>00185   }
+<a name="l00186"></a>00186   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; record &lt;&lt; <span class="charliteral">' '</span> &lt;&lt; path &lt;&lt; <span class="stringliteral">"\n"</span> &lt;&lt; std::flush;
+<a name="l00187"></a>00187 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00188"></a>00188 <span class="preprocessor"></span><span class="preprocessor">#  if 0</span>
+<a name="l00189"></a>00189 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (record)
+<a name="l00190"></a>00190     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#8658099f1b3a856d4ce4c66ea8737f85">dump</a>(<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>(), 1);
+<a name="l00191"></a>00191 <span class="preprocessor">#  endif</span>
+<a name="l00192"></a>00192 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00193"></a>00193 <span class="preprocessor"></span>
+<a name="l00194"></a>00194 <span class="preprocessor">#endif </span><span class="comment">/* OSL_SMP */</span>
+<a name="l00195"></a>00195 }
+<a name="l00196"></a>00196   
+<a name="l00197"></a><a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3c23d3d117a9bf26dbec39002e456b79">00197</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3c23d3d117a9bf26dbec39002e456b79" title="attack/defense から帰る時記録">osl::checkmate::CheckmateRecorder::leave</a>(<span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <span class="keyword">const</span> <span class="keywordtype">char</span> *name, 
+<a name="l00198"></a>00198                               <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record)
+<a name="l00199"></a>00199 {
+<a name="l00200"></a>00200 <span class="preprocessor">#ifndef OSL_SMP</span>
+<a name="l00201"></a>00201 <span class="preprocessor"></span>  <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(depth &gt;= 0);
+<a name="l00202"></a>00202   <a class="code" href="namespaceosl_1_1checkmate.html">check_stack</a>.pop_back();
+<a name="l00203"></a>00203 
+<a name="l00204"></a>00204   <span class="keywordflow">if</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html#e1b0598d1943c39ecde9e7fe71164a2b" title="この値は必要に応じて編集する">DepthTracer::maxVerboseLogDepth</a> &lt;= depth)
+<a name="l00205"></a>00205     <span class="keywordflow">return</span>;
+<a name="l00206"></a>00206   
+<a name="l00207"></a>00207   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <a class="code" href="checkmateRecorder_8cc.html#692ee0598229cf5a39acd4365960c890">makeHeader</a>(depth) &lt;&lt; <span class="stringliteral">"&lt;== "</span> &lt;&lt; name &lt;&lt; <span class="stringliteral">" "</span>
+<a name="l00208"></a>00208            &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9904e37af4684b09e1a69c0b70fdf38f" title="root からの最短パスの距離">distance</a> &lt;&lt; <span class="stringliteral">") "</span>
+<a name="l00209"></a>00209            &lt;&lt; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>();
+<a name="l00210"></a>00210   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#64332bec403691f03f0653043ebaac6d">leaveReason</a>)
+<a name="l00211"></a>00211   {
+<a name="l00212"></a>00212     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#64332bec403691f03f0653043ebaac6d">leaveReason</a>;
+<a name="l00213"></a>00213     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#64332bec403691f03f0653043ebaac6d">leaveReason</a> = 0;
+<a name="l00214"></a>00214   }
+<a name="l00215"></a>00215   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a>() &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">"\n"</span> &lt;&lt; std::flush;
+<a name="l00216"></a>00216 <span class="preprocessor">#endif</span>
+<a name="l00217"></a>00217 <span class="preprocessor"></span>}
+<a name="l00218"></a>00218 
+<a name="l00219"></a>00219 <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1checkmate.html">osl::checkmate::</a>
+<a name="l00220"></a><a class="code" href="namespaceosl_1_1checkmate.html">00220</a> <a class="code" href="namespaceosl_1_1checkmate.html">checkAbort</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *func, <span class="keyword">const</span> <span class="keywordtype">char</span> *file, <span class="keywordtype">int</span> line, <span class="keyword">const</span> <span class="keywordtype">char</span> *exp)
+<a name="l00221"></a>00221 {
+<a name="l00222"></a>00222   std::cerr &lt;&lt; <span class="stringliteral">"check_assert failed: ("</span> &lt;&lt; exp &lt;&lt; <span class="stringliteral">"), function "</span> &lt;&lt; func
+<a name="l00223"></a>00223             &lt;&lt; <span class="stringliteral">", file "</span> &lt;&lt; file &lt;&lt; <span class="stringliteral">", line "</span> &lt;&lt; line &lt;&lt; <span class="stringliteral">".\n"</span>;
+<a name="l00224"></a>00224   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4396ce63ac6e3c5112b84ef6c31413b0">CheckmateRecorder::dumpStack</a>();
+<a name="l00225"></a>00225 }
+<a name="l00226"></a>00226 
+<a name="l00227"></a>00227 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00228"></a>00228 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00229"></a>00229 <span class="comment">// ;;; mode:c++</span>
+<a name="l00230"></a>00230 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00231"></a>00231 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

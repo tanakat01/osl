@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>brinkmateState.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>brinkmateState.cc</h1><a href="brinkmateState_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* brinkmateState.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="brinkmateState_8h.html">osl/brinkmate/brinkmateState.h</a>"</span>
+<a name="l00004"></a>00004 
+<a name="l00005"></a>00005 <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#e32472f18c9763737c46e9d7c9a94d7b">osl::brinkmate::</a>
+<a name="l00006"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#e32472f18c9763737c46e9d7c9a94d7b">00006</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#e32472f18c9763737c46e9d7c9a94d7b">BrinkmateState::BrinkmateState</a>()
+<a name="l00007"></a>00007   : m_state(SimpleState(<a class="code" href="namespaceosl.html">HIRATE</a>)), checkmator(0)
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#97552767c94ffc7bfdee35b9ddba6799">defense_check</a>.push(0);
+<a name="l00010"></a>00010 }
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#9b82844044b874ac68342046ba8957be">osl::brinkmate::</a>
+<a name="l00013"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#9b82844044b874ac68342046ba8957be">00013</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#9b82844044b874ac68342046ba8957be">BrinkmateState::~BrinkmateState</a>()
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015 }
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#46b84629733cebbe0b36a57925d8a6cc">osl::brinkmate::</a>
+<a name="l00018"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#46b84629733cebbe0b36a57925d8a6cc">00018</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#46b84629733cebbe0b36a57925d8a6cc">BrinkmateState::init</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#351c5024a0c28f1dfb3e63f1eea93ad2">HashEffectState</a>&amp; s)
+<a name="l00019"></a>00019 {
+<a name="l00020"></a>00020   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a> = s;
+<a name="l00021"></a>00021   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#ac876123e403c51d06986ee82e158aa7">path</a> = <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>(s.getTurn());
+<a name="l00022"></a>00022 }
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#46b84629733cebbe0b36a57925d8a6cc">osl::brinkmate::</a>
+<a name="l00025"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#4d804f51c4b5a20aa6e65f296dc62f09">00025</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#46b84629733cebbe0b36a57925d8a6cc">BrinkmateState::init</a>(<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">checkmate_t</a>&amp; c)
+<a name="l00026"></a>00026 {
+<a name="l00027"></a>00027   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a> = &amp;c;
+<a name="l00028"></a>00028 }
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#eeaa961d7c42a043d4ae2de1a676aff6">osl::brinkmate::</a>
+<a name="l00031"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#eeaa961d7c42a043d4ae2de1a676aff6">00031</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#eeaa961d7c42a043d4ae2de1a676aff6">BrinkmateState::push</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> todo, <span class="keywordtype">bool</span> is_defense_check)
+<a name="l00032"></a>00032 {
+<a name="l00033"></a>00033   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#8fe0d6b114a68a897e7dc6b3bc099b56">move_stack</a>.push(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, todo);
+<a name="l00034"></a>00034   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#c51eff4af1be25ec98df9932c4f56929">moves</a>.push(todo);
+<a name="l00035"></a>00035   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#ac876123e403c51d06986ee82e158aa7">path</a>.<a class="code" href="classosl_1_1PathEncoding.html#aa56cfcfcd337607eead6193e6e09a57d">pushMove</a>(todo);
+<a name="l00036"></a>00036   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#97552767c94ffc7bfdee35b9ddba6799">defense_check</a>.push(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#97552767c94ffc7bfdee35b9ddba6799">defense_check</a>.top()+is_defense_check);
+<a name="l00037"></a>00037 }
+<a name="l00038"></a>00038 
+<a name="l00039"></a>00039 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#16bd311030513f2e06856dfd47912b5a">osl::brinkmate::</a>
+<a name="l00040"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#16bd311030513f2e06856dfd47912b5a">00040</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#16bd311030513f2e06856dfd47912b5a">BrinkmateState::pop</a>()
+<a name="l00041"></a>00041 {
+<a name="l00042"></a>00042   <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#c51eff4af1be25ec98df9932c4f56929">moves</a>.lastMove();
+<a name="l00043"></a>00043   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#8fe0d6b114a68a897e7dc6b3bc099b56">move_stack</a>.pop();
+<a name="l00044"></a>00044   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#c51eff4af1be25ec98df9932c4f56929">moves</a>.pop();
+<a name="l00045"></a>00045   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#ac876123e403c51d06986ee82e158aa7">path</a>.<a class="code" href="classosl_1_1PathEncoding.html#a1df85954b2862f677d3c71040b746797">popMove</a>(last_move);
+<a name="l00046"></a>00046   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#97552767c94ffc7bfdee35b9ddba6799">defense_check</a>.pop();
+<a name="l00047"></a>00047 }
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78742674f81ec56e3a1438d27a8589e5">osl::brinkmate::</a>
+<a name="l00050"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78742674f81ec56e3a1438d27a8589e5">00050</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78742674f81ec56e3a1438d27a8589e5">BrinkmateState::isEffectiveDefense</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00051"></a>00051 {
+<a name="l00052"></a>00052   <span class="keyword">using namespace </span>checkmate;
+<a name="l00053"></a>00053   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker = <a class="code" href="namespaceosl.html">alt</a>(move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>());
+<a name="l00054"></a>00054   <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">checkmate_t::table_t</a>&amp; table = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#c914b3e244400eb5047e98f8b916a32f">getTable</a>(attacker);
+<a name="l00055"></a>00055   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record 
+<a name="l00056"></a>00056     = table.find(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getHash().newHashWithMove(<a class="code" href="classosl_1_1Move.html#a08175b97496ebc066f31bda238e0bb0b">Move::PASS</a>(<a class="code" href="namespaceosl.html">alt</a>(attacker))));
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#eeaa961d7c42a043d4ae2de1a676aff6">push</a>(move, <span class="keyword">false</span>);
+<a name="l00059"></a>00059   <span class="keywordtype">bool</span> checkmate = <span class="keyword">false</span>;
+<a name="l00060"></a>00060   <span class="comment">// oracle だけで詰むか</span>
+<a name="l00061"></a>00061   checkmate = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#847106f73385de6b3efdab022c1dd8af">isWinningState</a>(0);
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063   <span class="comment">// 玉の8近傍が変化した場合はoracle が適用されないので手動で</span>
+<a name="l00064"></a>00064   <span class="keywordflow">if</span> ((! checkmate) &amp;&amp; (move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() != <a class="code" href="namespaceosl.html">KING</a>)
+<a name="l00065"></a>00065       &amp;&amp; record &amp;&amp; record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00066"></a>00066   {
+<a name="l00067"></a>00067     <span class="keywordflow">if</span> (attacker == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00068"></a>00068     {
+<a name="l00069"></a>00069       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move;
+<a name="l00070"></a>00070       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">checkmate::ProofOracleAttack&lt;BLACK&gt;</a> oracle(record);
+<a name="l00071"></a>00071       <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html" title="表を使わない OracleProver">OracleProverLight&lt;BLACK&gt;</a> prover;
+<a name="l00072"></a>00072       checkmate = prover.<a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#a25d10a36cead7398f157fc7b469d9f6" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, oracle, best_move);
+<a name="l00073"></a>00073     }
+<a name="l00074"></a>00074     <span class="keywordflow">else</span>
+<a name="l00075"></a>00075     {
+<a name="l00076"></a>00076       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move;
+<a name="l00077"></a>00077       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;WHITE&gt;</a> oracle(record);
+<a name="l00078"></a>00078       <a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html" title="表を使わない OracleProver">OracleProverLight&lt;WHITE&gt;</a> prover;
+<a name="l00079"></a>00079       checkmate = prover.<a class="code" href="classosl_1_1checkmate_1_1OracleProverLight.html#a25d10a36cead7398f157fc7b469d9f6" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, oracle, best_move);
+<a name="l00080"></a>00080     }
+<a name="l00081"></a>00081   }
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   <span class="comment">// 一手詰みはあるか</span>
+<a name="l00084"></a>00084   <span class="keywordflow">if</span> (! checkmate)
+<a name="l00085"></a>00085   {
+<a name="l00086"></a>00086     checkmate = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#847106f73385de6b3efdab022c1dd8af">isWinningState</a>(1);
+<a name="l00087"></a>00087   }
+<a name="l00088"></a>00088   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#16bd311030513f2e06856dfd47912b5a">pop</a>();
+<a name="l00089"></a>00089 
+<a name="l00090"></a>00090   <span class="keywordflow">return</span> ! checkmate;
+<a name="l00091"></a>00091 }
+<a name="l00092"></a>00092 
+<a name="l00093"></a>00093 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::checkmate::ProofDisproof</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#aa92db729cd982cc6d75b322403265eb">osl::brinkmate::</a>
+<a name="l00094"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#aa92db729cd982cc6d75b322403265eb">00094</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#aa92db729cd982cc6d75b322403265eb">BrinkmateState::testThreatmateState</a>(<span class="keywordtype">int</span> node)
+<a name="l00095"></a>00095 {
+<a name="l00096"></a>00096   <span class="keywordflow">if</span> ((<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78b021fd5e3408dfd8a75d92a15f9bd1">depth</a>() / 2) == 0)
+<a name="l00097"></a>00097     node *= 20;
+<a name="l00098"></a>00098   <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78b021fd5e3408dfd8a75d92a15f9bd1">depth</a>() / 2) == 1)
+<a name="l00099"></a>00099     node *= 2;
+<a name="l00100"></a>00100 
+<a name="l00101"></a>00101   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.changeTurn();
+<a name="l00102"></a>00102 
+<a name="l00103"></a>00103   <span class="keyword">const</span> HashKey&amp; threatmate_hash = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getHash();
+<a name="l00104"></a>00104   <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> threatmate_path(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getTurn());
+<a name="l00105"></a>00105 
+<a name="l00106"></a>00106   <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> age;
+<a name="l00107"></a>00107   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> threatmate_move;
+<a name="l00108"></a>00108   <span class="keyword">const</span> <span class="keywordtype">bool</span> threatmate0
+<a name="l00109"></a>00109     = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a>(0, <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, threatmate_hash, 
+<a name="l00110"></a>00110                                 threatmate_path, threatmate_move, age);
+<a name="l00111"></a>00111   <span class="keyword">const</span> <span class="keywordtype">bool</span> threatmate 
+<a name="l00112"></a>00112     = (threatmate0 
+<a name="l00113"></a>00113        || (<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a>(node, <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, threatmate_hash, 
+<a name="l00114"></a>00114                                      threatmate_path, threatmate_move, age)));
+<a name="l00115"></a>00115   <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">checkmate_t::table_t</a>&amp; table = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#c914b3e244400eb5047e98f8b916a32f">getTable</a>(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getTurn());
+<a name="l00116"></a>00116   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = table.find(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getHash());
+<a name="l00117"></a>00117   assert(threatmate || record);
+<a name="l00118"></a>00118   
+<a name="l00119"></a>00119   <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.changeTurn();
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121   <span class="keywordflow">if</span> (threatmate)
+<a name="l00122"></a>00122     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>();
+<a name="l00123"></a>00123   <span class="keywordflow">return</span> record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>();
+<a name="l00124"></a>00124 }
+<a name="l00125"></a>00125 
+<a name="l00126"></a>00126 <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">osl::checkmate::ProofDisproof</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#90618d5e5ba9b48d20ca8e05d9336792">osl::brinkmate::</a>
+<a name="l00127"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#90618d5e5ba9b48d20ca8e05d9336792">00127</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#90618d5e5ba9b48d20ca8e05d9336792">BrinkmateState::testWinningState</a>(<span class="keywordtype">int</span> node)
+<a name="l00128"></a>00128 {
+<a name="l00129"></a>00129   <span class="keywordflow">if</span> ((<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78b021fd5e3408dfd8a75d92a15f9bd1">depth</a>() / 2) == 0)
+<a name="l00130"></a>00130     node *= 8;
+<a name="l00131"></a>00131   <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#78b021fd5e3408dfd8a75d92a15f9bd1">depth</a>() / 2) == 1)
+<a name="l00132"></a>00132     node *= 2;
+<a name="l00133"></a>00133   
+<a name="l00134"></a>00134   <span class="keyword">const</span> HashKey&amp; <a class="code" href="structhash.html">hash</a> = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getHash();
+<a name="l00135"></a>00135   
+<a name="l00136"></a>00136   <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> age;
+<a name="l00137"></a>00137   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> checkmate_move;
+<a name="l00138"></a>00138   <span class="keyword">const</span> <span class="keywordtype">bool</span> checkmate0
+<a name="l00139"></a>00139     = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a>(0, <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, hash, <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#ac876123e403c51d06986ee82e158aa7">path</a>, checkmate_move, age);
+<a name="l00140"></a>00140   <span class="keyword">const</span> <span class="keywordtype">bool</span> checkmate 
+<a name="l00141"></a>00141     = (checkmate0 
+<a name="l00142"></a>00142        || (<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a>(node, <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>, hash, 
+<a name="l00143"></a>00143                                      <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#ac876123e403c51d06986ee82e158aa7">path</a>, checkmate_move, age)));
+<a name="l00144"></a>00144 
+<a name="l00145"></a>00145   <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">checkmate_t::table_t</a>&amp; table = <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#d12d5372f8934ff9c20b7184b11ef7b1">checkmator</a>-&gt;<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#c914b3e244400eb5047e98f8b916a32f">getTable</a>(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getTurn());
+<a name="l00146"></a>00146   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = table.find(<a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#b662ffd231404bf5388cf08227e2bb5b">m_state</a>.getHash());
+<a name="l00147"></a>00147   assert(checkmate || (node == 0) || record);
+<a name="l00148"></a>00148   <span class="keywordflow">if</span> (checkmate)
+<a name="l00149"></a>00149     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>();
+<a name="l00150"></a>00150   <span class="keywordflow">if</span> (node == 0)
+<a name="l00151"></a>00151     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">ProofDisproof::Unknown</a>();
+<a name="l00152"></a>00152   <span class="keywordflow">return</span> record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>();
+<a name="l00153"></a>00153 }
+<a name="l00154"></a>00154 
+<a name="l00155"></a>00155 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#81eadd0643fbc11d9c8ede88773981ac">osl::brinkmate::</a>
+<a name="l00156"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#81eadd0643fbc11d9c8ede88773981ac">00156</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#81eadd0643fbc11d9c8ede88773981ac">BrinkmateState::isThreatmateState</a>(<span class="keywordtype">int</span> node)
+<a name="l00157"></a>00157 {
+<a name="l00158"></a>00158   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#aa92db729cd982cc6d75b322403265eb">testThreatmateState</a>(node).<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>();
+<a name="l00159"></a>00159 }
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#847106f73385de6b3efdab022c1dd8af">osl::brinkmate::</a>
+<a name="l00162"></a><a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#847106f73385de6b3efdab022c1dd8af">00162</a> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#847106f73385de6b3efdab022c1dd8af">BrinkmateState::isWinningState</a>(<span class="keywordtype">int</span> node)
+<a name="l00163"></a>00163 {
+<a name="l00164"></a>00164   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1brinkmate_1_1BrinkmateState.html#90618d5e5ba9b48d20ca8e05d9336792">testWinningState</a>(node).<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>();
+<a name="l00165"></a>00165 }
+<a name="l00166"></a>00166 
+<a name="l00167"></a>00167 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00168"></a>00168 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00169"></a>00169 <span class="comment">// ;;; mode:c++</span>
+<a name="l00170"></a>00170 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00171"></a>00171 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

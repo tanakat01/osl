@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>mtdfPlayer.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>mtdfPlayer.cc</h1><a href="mtdfPlayer_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* mtdfPlayer.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="mtdfPlayer_8h.html">osl/game_playing/mtdfPlayer.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="searchPlayer_8tcc.html">osl/game_playing/searchPlayer.tcc</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="mtdf_8h.html">osl/search/mtdf.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="simpleHashTable_8h.html">osl/search/simpleHashTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="progressEval_8h.html">osl/eval/progressEval.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="pieceEval_8h.html">osl/eval/pieceEval.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="standardMoveGenerator_8h.html">osl/category/standardMoveGenerator.h</a>"</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#596136bb4c8ffd01b22f0deeff1bb522">osl::game_playing::</a>
+<a name="l00014"></a><a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#596136bb4c8ffd01b22f0deeff1bb522">00014</a> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#596136bb4c8ffd01b22f0deeff1bb522">PlainMtdfPlayer::PlainMtdfPlayer</a>()
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016 }
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#27a365b1a5144dfb7c772e2125ea0a86">osl::game_playing::</a>
+<a name="l00019"></a><a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#27a365b1a5144dfb7c772e2125ea0a86">00019</a> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#27a365b1a5144dfb7c772e2125ea0a86">PlainMtdfPlayer::~PlainMtdfPlayer</a>()
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">osl::game_playing::ComputerPlayer</a>* <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#26bc7aae501eab3ce5805fb48fd39434" title="new したものを返す">osl::game_playing::</a>
+<a name="l00024"></a><a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#26bc7aae501eab3ce5805fb48fd39434">00024</a> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#26bc7aae501eab3ce5805fb48fd39434" title="new したものを返す">PlainMtdfPlayer::clone</a>()<span class="keyword"> const </span>
+<a name="l00025"></a>00025 <span class="keyword"></span>{
+<a name="l00026"></a>00026   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#aff0c709763a10ed652ca58f610ecbaa">cloneIt</a>(*<span class="keyword">this</span>);
+<a name="l00027"></a>00027 }
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#aa458072062fe172a37c40d55d360d4a">osl::game_playing::</a>
+<a name="l00030"></a><a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#aa458072062fe172a37c40d55d360d4a">00030</a> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#aa458072062fe172a37c40d55d360d4a">PlainMtdfPlayer::searchWithSecondsForThisMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; gs, <span class="keywordtype">int</span> seconds)
+<a name="l00031"></a>00031 {
+<a name="l00032"></a>00032   <span class="keyword">typedef</span> MTDF&lt;PieceEval,StandardMoveGenerator,
+<a name="l00033"></a>00033     SimpleHashTable,CountRecorder,RealizationProbability&gt; mtdf_t;
+<a name="l00034"></a>00034 
+<a name="l00035"></a>00035   <span class="keyword">const</span> <span class="keywordtype">int</span> consumed = <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(gs, pawnValueOfTurn&lt;mtdf_t&gt;(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getTurn()));
+<a name="l00036"></a>00036   <span class="keywordflow">if</span> (seconds &gt; 0)
+<a name="l00037"></a>00037     seconds = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(1, seconds-consumed);
+<a name="l00038"></a>00038   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>.reset();
+<a name="l00039"></a>00039   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>.reset
+<a name="l00040"></a>00040     (<span class="keyword">new</span> mtdf_t(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>(), *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>));
+<a name="l00041"></a>00041   <span class="keywordflow">return</span> SearchPlayer::search&lt;mtdf_t&gt;(gs, seconds);
+<a name="l00042"></a>00042 }
+<a name="l00043"></a>00043 
+<a name="l00044"></a>00044 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#e13e8257663036ad7b6d088e44acc9bb">osl::game_playing::</a>
+<a name="l00045"></a><a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#e13e8257663036ad7b6d088e44acc9bb">00045</a> <a class="code" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#e13e8257663036ad7b6d088e44acc9bb">PlainMtdfPlayer::isReasonableMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; gs,
+<a name="l00046"></a>00046                                   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pawn_sacrifice)
+<a name="l00047"></a>00047 {
+<a name="l00048"></a>00048   <span class="keyword">typedef</span> MTDF&lt;PieceEval,StandardMoveGenerator,
+<a name="l00049"></a>00049     SimpleHashTable,CountRecorder,RealizationProbability&gt; mtdf_t;
+<a name="l00050"></a>00050   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(gs, pawnValueOfTurn&lt;mtdf_t&gt;(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getTurn()));
+<a name="l00051"></a>00051   mtdf_t <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>(), *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>);  
+<a name="l00052"></a>00052   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#77eb80677c50333094c64c1be5254ddd">isReasonableMoveBySearch</a>(<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>, move, pawn_sacrifice);
+<a name="l00053"></a>00053 }
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#55dd01570be74791a85be64d0301617b">osl::game_playing::</a>
+<a name="l00058"></a><a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#55dd01570be74791a85be64d0301617b">00058</a> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#55dd01570be74791a85be64d0301617b">ProgressMtdfPlayer::ProgressMtdfPlayer</a>()
+<a name="l00059"></a>00059 {
+<a name="l00060"></a>00060 }
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062 <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#0cadf416a0ddb6536856cbaab57ca87a">osl::game_playing::</a>
+<a name="l00063"></a><a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#0cadf416a0ddb6536856cbaab57ca87a">00063</a> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#0cadf416a0ddb6536856cbaab57ca87a">ProgressMtdfPlayer::~ProgressMtdfPlayer</a>()
+<a name="l00064"></a>00064 {
+<a name="l00065"></a>00065 }
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067 <a class="code" href="classosl_1_1game__playing_1_1ComputerPlayer.html">osl::game_playing::ComputerPlayer</a>* <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#b2b4f1909375deda32df23af05975d2a" title="new したものを返す">osl::game_playing::</a>
+<a name="l00068"></a><a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#b2b4f1909375deda32df23af05975d2a">00068</a> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#b2b4f1909375deda32df23af05975d2a" title="new したものを返す">ProgressMtdfPlayer::clone</a>()<span class="keyword"> const </span>
+<a name="l00069"></a>00069 <span class="keyword"></span>{
+<a name="l00070"></a>00070   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#aff0c709763a10ed652ca58f610ecbaa">cloneIt</a>(*<span class="keyword">this</span>);
+<a name="l00071"></a>00071 }
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#2b174f22949ecbe3734bb10f623c7236">osl::game_playing::</a>
+<a name="l00074"></a><a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#2b174f22949ecbe3734bb10f623c7236">00074</a> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#2b174f22949ecbe3734bb10f623c7236">ProgressMtdfPlayer::searchWithSecondsForThisMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; gs, <span class="keywordtype">int</span> seconds)
+<a name="l00075"></a>00075 {
+<a name="l00076"></a>00076   <span class="keyword">typedef</span> MTDF&lt;<a class="code" href="classosl_1_1eval_1_1ProgressEval.html">eval::ProgressEval</a>,StandardMoveGenerator,
+<a name="l00077"></a>00077     SimpleHashTable,CountRecorder,RealizationProbability&gt; mtdf_t;
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079   <span class="keyword">const</span> <span class="keywordtype">int</span> consumed = <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(gs, pawnValueOfTurn&lt;mtdf_t&gt;(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getTurn()));
+<a name="l00080"></a>00080   <span class="keywordflow">if</span> (seconds &gt; 0)
+<a name="l00081"></a>00081     seconds = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(1, seconds-consumed);
+<a name="l00082"></a>00082   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>.reset();
+<a name="l00083"></a>00083   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>.reset
+<a name="l00084"></a>00084     (<span class="keyword">new</span> mtdf_t(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>(), *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>));
+<a name="l00085"></a>00085   <span class="keywordflow">return</span> SearchPlayer::search&lt;mtdf_t&gt;(gs, seconds);
+<a name="l00086"></a>00086 }
+<a name="l00087"></a>00087 
+<a name="l00088"></a>00088 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#91af681df8397a29c4b919ac81a43b36">osl::game_playing::</a>
+<a name="l00089"></a><a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#91af681df8397a29c4b919ac81a43b36">00089</a> <a class="code" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#91af681df8397a29c4b919ac81a43b36">ProgressMtdfPlayer::isReasonableMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp; gs,
+<a name="l00090"></a>00090                                      <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">int</span> pawn_sacrifice)
+<a name="l00091"></a>00091 {
+<a name="l00092"></a>00092   <span class="keyword">typedef</span> MTDF&lt;PieceEval,StandardMoveGenerator,
+<a name="l00093"></a>00093     SimpleHashTable,CountRecorder,RealizationProbability&gt; mtdf_t;
+<a name="l00094"></a>00094   <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a>(gs, pawnValueOfTurn&lt;mtdf_t&gt;(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getTurn()));
+<a name="l00095"></a>00095   mtdf_t <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>(gs.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>(), *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a>, *<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a>);  
+<a name="l00096"></a>00096   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#77eb80677c50333094c64c1be5254ddd">isReasonableMoveBySearch</a>(<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a>, move, pawn_sacrifice);
+<a name="l00097"></a>00097 }
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00101"></a>00101 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00102"></a>00102 <span class="comment">// ;;; mode:c++</span>
+<a name="l00103"></a>00103 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00104"></a>00104 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

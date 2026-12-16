@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>csaStopwatch.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>csaStopwatch.h</h1><a href="csaStopwatch_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* csaStopwatch.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef GAME_PLAYING_CSASTOPWATCH_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define GAME_PLAYING_CSASTOPWATCH_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;sys/time.h&gt;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>game_playing
+<a name="l00011"></a>00011   {
+<a name="l00012"></a><a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html">00012</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html">CsaStopwatch</a>
+<a name="l00013"></a>00013     {
+<a name="l00014"></a><a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#718cfe926579a3bff572f2f3ce709148">00014</a>       timeval <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#718cfe926579a3bff572f2f3ce709148">start</a>;
+<a name="l00015"></a>00015     <span class="keyword">public</span>:
+<a name="l00016"></a><a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#e032830d35a5d3439187d5bb2180b290">00016</a>       <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#e032830d35a5d3439187d5bb2180b290">CsaStopwatch</a>()
+<a name="l00017"></a>00017       {
+<a name="l00018"></a>00018         gettimeofday(&amp;<a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#718cfe926579a3bff572f2f3ce709148">start</a>, 0);
+<a name="l00019"></a>00019       }
+<a name="l00020"></a><a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#58a68dbbb3468f3421e1e446421ce045">00020</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#58a68dbbb3468f3421e1e446421ce045">read</a>() {
+<a name="l00021"></a>00021         timeval current;
+<a name="l00022"></a>00022         gettimeofday(&amp;current, 0);
+<a name="l00023"></a>00023         <span class="keywordtype">int</span> ret = current.tv_sec - <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#718cfe926579a3bff572f2f3ce709148">start</a>.tv_sec;
+<a name="l00024"></a>00024         <span class="keywordflow">if</span> (current.tv_usec &lt; <a class="code" href="classosl_1_1game__playing_1_1CsaStopwatch.html#718cfe926579a3bff572f2f3ce709148">start</a>.tv_usec) 
+<a name="l00025"></a>00025           --ret;
+<a name="l00026"></a>00026         <span class="keywordflow">if</span> (ret == 0) 
+<a name="l00027"></a>00027           ret = 1;
+<a name="l00028"></a>00028         <span class="keywordflow">return</span> ret;
+<a name="l00029"></a>00029       }
+<a name="l00030"></a>00030     };
+<a name="l00031"></a>00031   } <span class="comment">// namespace game_playing</span>
+<a name="l00032"></a>00032 } <span class="comment">// namespace osl</span>
+<a name="l00033"></a>00033 
+<a name="l00034"></a>00034 
+<a name="l00035"></a>00035 <span class="preprocessor">#endif </span><span class="comment">/* GAME_PLAYING_CSASTOPWATCH_H */</span>
+<a name="l00036"></a>00036 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00037"></a>00037 <span class="comment">// ;;; mode:c++</span>
+<a name="l00038"></a>00038 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00039"></a>00039 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

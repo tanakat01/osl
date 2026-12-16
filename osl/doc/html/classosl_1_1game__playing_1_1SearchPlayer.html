@@ -1,0 +1,1406 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::game_playing::SearchPlayer</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1game__playing.html">game_playing</a>::<a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::game_playing::SearchPlayer</h1><!-- doxytag: class="osl::game_playing::SearchPlayer" --><!-- doxytag: inherits="osl::game_playing::ComputerPlayer" -->MtdfPlayer と AlphaBetaPlayer の共通部分  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::game_playing::SearchPlayerに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1game__playing_1_1SearchPlayer__inherit__graph.gif" border="0" usemap="#osl_1_1game__playing_1_1SearchPlayer__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1game__playing_1_1SearchPlayer__inherit__map">
+<area shape="rect" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html" title="osl::game_playing::AlphaBeta2Player" alt="" coords="585,5,841,32"><area shape="rect" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html" title="PieceEval を使うプレイヤ(駒得だけ)" alt="" coords="593,56,833,83"><area shape="rect" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html" title="ProgressEval を使うもの" alt="" coords="580,107,847,133"><area shape="rect" href="classosl_1_1game__playing_1_1ComputerPlayer.html" title="osl::game_playing::ComputerPlayer" alt="" coords="5,56,253,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::game_playing::SearchPlayerのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1game__playing_1_1SearchPlayer__coll__graph.gif" border="0" usemap="#osl_1_1game__playing_1_1SearchPlayer__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1game__playing_1_1SearchPlayer__coll__map">
+<area shape="rect" href="classosl_1_1game__playing_1_1ComputerPlayer.html" title="osl::game_playing::ComputerPlayer" alt="" coords="20,5,268,32"><area shape="rect" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html" title="osl::game_playing::SearchPlayer::Config" alt="" coords="7,56,281,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1game__playing_1_1SearchPlayer-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#286fc40a98e1d44e6618719164f52d08">SearchPlayer</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#4ca8fa438e94a9ce3c94d9950f2e7ffa">SearchPlayer</a> (const <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#2e19d73d272d898694e2366eb57895a3">~SearchPlayer</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#a669c0a706e028cc3a475d5adec062f7">setTotalCheckmateLimit</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰将棋探索合計の上限  <a href="#a669c0a706e028cc3a475d5adec062f7"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#fcb34caa497ccb3537f556d0d0884f91">setDepthLimit</a> (int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, int initial_limit, int deepening_step)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#364872493f4bb1e2a4e9d56ec83cd141">setNodeLimit</a> (int node_limit)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#0321e6743611513cba82af2103613e32">setTableLimit</a> (int size, int record_limit)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#cad4f0a6c99c0eac98032abb3a9e024d">setVerbose</a> (int <a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a>=1)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#c7571acf1ed7469b5763ec9ce851c1a9">setDrawCoef</a> (int new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#f0717682329799cc8b5216b6a3879deb">setNextIterationCoefficient</a> (double new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#bf48cbe9b922eb2c6b30a0bcd7b0ef7e">enableTableStack</a> (bool enable=true)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#1eabe77d84c6ed0e0dbb186d5728291e">resetRecorder</a> (<a class="el" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a> *new_recorder)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">所有権移転  <a href="#1eabe77d84c6ed0e0dbb186d5728291e"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#0b6c4212697e68b0fb1dc08722223d17">pushMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> m)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#982286a84c5d587dbf0d9c3e8fe5532a">popMove</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#50421cbe92a4a33e7956fd65f2697d46">swapTable</a> (<a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &amp;other)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">other の局面表と取り替える  <a href="#50421cbe92a4a33e7956fd65f2697d46"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#f17eca909a0405587ffbec8caec88dcf">table</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff2c081bd4dc417084b017c58bd6d04e">recorder</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#1c717b37814b0f6ca9fd22bdb5256109">stopSearchNow</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#97bc5c7361df50e67efef60192ce112e">canStopSearch</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#4cbff28dddd35ce64be6af9f1943f93f">selectBestMove</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, int, int)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">searchWithSecondsForThisMove を呼び出す  <a href="#4cbff28dddd35ce64be6af9f1943f93f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#583be130aa706f8294b27185b4ecc2d7">searchWithSecondsForThisMove</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, int)=0</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#a5d5da1828cf7760b59b846b6dc10238">setRootIgnoreMoves</a> (const MoveVector *rim)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#c91964de7f1eca8b16fa2d133f04a99f">pickUpBestMoves</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, MoveVector &amp;) const </td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> で有力な手をいくつか選ぶ  <a href="#c91964de7f1eca8b16fa2d133f04a99f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#a2cd86a21d25630b5563034768121f8e">getConfig</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const HistoryTable &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#165317cb446416c886a36c6e7c067a54">historyTable</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#6f47209197752f1eb2fc95c76632e833">setStopSchedule</a> (const <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> &amp;new_timer)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#838828f245babb69d2a748729446f1c3">secondsForThisMove</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, int total_seconds_left, int byoyomi)</td></tr>
+
+<tr><td colspan="2"><br><h2>Protected メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Searcher&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1game__playing_1_1ComputerPlayer.html">ComputerPlayer</a> *&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#aff0c709763a10ed652ca58f610ecbaa">cloneIt</a> (const <a class="el" href="classSearcher.html">Searcher</a> &amp;) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#72d96321b5ee80f9dcc7789cbb98b813">setUpTable</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, int pawn_value)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Searcher&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#1fa86e489ee5a2f8e2c6bf26fdab2425">search</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, int)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Searcher&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#77eb80677c50333094c64c1be5254ddd">isReasonableMoveBySearch</a> (<a class="el" href="classSearcher.html">Searcher</a> &amp;, <a class="el" href="classosl_1_1Move.html">Move</a> move, int pawn_sacrifice)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Protected メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Searcher&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#b41db89e5054ab56f91a8749e965e90d">pawnValue</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Searcher&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#b02bd0ec165d7c0c4f307f4775066b52">pawnValueOfTurn</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn)</td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#577c244056d8b3dad648eef7c6cf0db3">config</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr<br>
+&lt; <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">table_ptr</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr<br>
+&lt; <a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1CheckmateSearcher.html">CheckmateSearcher</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">checkmate_ptr</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr<br>
+&lt; <a class="el" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">recorder_ptr</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr<br>
+&lt; <a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">search::BigramKillerMove</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#cfad99c253ada4e1fbc0239f1990df0f">bigram_ptr</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="classosl_1_1game__playing_1_1TableStack.html">TableStack</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#325d576bd2d89525ad9a109d27a99193">table_stack_ptr</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1KeyOfMove.html">KeyOfMove</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#fe2cd63d36ad4084a0a49da8dafd9042">key_of_move</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">AlarmSwitch&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff3fa5f0059c47d85a0787d5192c6144">stop_flag</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">HistoryTable&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#9b8b8c9120598b470d2fb5eb3773c1b3">history_table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr<br>
+&lt; <a class="el" href="classosl_1_1search_1_1HasTimer.html">search::HasTimer</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#2b0699b75cc6ee07b2ef9f6fff147e54">plan_stop</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">探索に入る前に止める  <a href="#2b0699b75cc6ee07b2ef9f6fff147e54"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const MoveVector *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#6373568c1b52be1db68288a6f144e912">root_ignore_moves</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#a9a9f4546bedf68a8533dc2a05e18863">fillMoveComment</a> (<a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> &amp;, const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, const <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> *, int pawn_value)</td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1CheckmateSearcher.html">CheckmateSearcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1KeyOfMove.html">KeyOfMove</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+MtdfPlayer と AlphaBetaPlayer の共通部分 
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00032">32</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="286fc40a98e1d44e6618719164f52d08"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::SearchPlayer" ref="286fc40a98e1d44e6618719164f52d08" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::game_playing::SearchPlayer::SearchPlayer           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00050">50</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4ca8fa438e94a9ce3c94d9950f2e7ffa"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::SearchPlayer" ref="4ca8fa438e94a9ce3c94d9950f2e7ffa" args="(const SearchPlayer &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::game_playing::SearchPlayer::SearchPlayer           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>copy</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00060">table_stack_ptr</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2e19d73d272d898694e2366eb57895a3"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::~SearchPlayer" ref="2e19d73d272d898694e2366eb57895a3" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::game_playing::SearchPlayer::~SearchPlayer           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00075">75</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="a669c0a706e028cc3a475d5adec062f7"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setTotalCheckmateLimit" ref="a669c0a706e028cc3a475d5adec062f7" args="(int limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setTotalCheckmateLimit           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰将棋探索合計の上限 
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00122">122</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, と <a class="el" href="searchPlayer_8h-source.html#l00045">osl::game_playing::SearchPlayer::Config::total_checkmate_limit</a>.</p>
+
+<p>参照元 <a class="el" href="mtdfPerf_8cc-source.html#l00014">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fcb34caa497ccb3537f556d0d0884f91"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setDepthLimit" ref="fcb34caa497ccb3537f556d0d0884f91" args="(int limit, int initial_limit, int deepening_step)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setDepthLimit           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>initial_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>deepening_step</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00193">193</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="searchPlayer_8h-source.html#l00044">osl::game_playing::SearchPlayer::Config::deepening_step</a>, <a class="el" href="searchPlayer_8h-source.html#l00043">osl::game_playing::SearchPlayer::Config::initial_limit</a>, と <a class="el" href="searchPlayer_8h-source.html#l00039">osl::game_playing::SearchPlayer::Config::limit</a>.</p>
+
+<p>参照元 <a class="el" href="mtdfPerf_8cc-source.html#l00014">main()</a>, と <a class="el" href="facade_8cc-source.html#l00044">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="364872493f4bb1e2a4e9d56ec83cd141"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setNodeLimit" ref="364872493f4bb1e2a4e9d56ec83cd141" args="(int node_limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setNodeLimit           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00201">201</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, と <a class="el" href="searchPlayer_8h-source.html#l00040">osl::game_playing::SearchPlayer::Config::node_limit</a>.</p>
+
+<p>参照元 <a class="el" href="mtdfPerf_8cc-source.html#l00014">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0321e6743611513cba82af2103613e32"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setTableLimit" ref="0321e6743611513cba82af2103613e32" args="(int size, int record_limit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setTableLimit           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>record_limit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00207">207</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>, <a class="el" href="searchPlayer_8h-source.html#l00042">osl::game_playing::SearchPlayer::Config::table_record_limit</a>, と <a class="el" href="searchPlayer_8h-source.html#l00041">osl::game_playing::SearchPlayer::Config::table_size</a>.</p>
+
+<p>参照元 <a class="el" href="mtdfPerf_8cc-source.html#l00014">main()</a>, と <a class="el" href="facade_8cc-source.html#l00044">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cad4f0a6c99c0eac98032abb3a9e024d"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setVerbose" ref="cad4f0a6c99c0eac98032abb3a9e024d" args="(int verbose=1)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setVerbose           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>verbose</em> = <code>1</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00216">216</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>, と <a class="el" href="searchPlayer_8h-source.html#l00046">osl::game_playing::SearchPlayer::Config::verbose</a>.</p>
+
+<p>参照元 <a class="el" href="mtdfPerf_8cc-source.html#l00014">main()</a>, と <a class="el" href="facade_8cc-source.html#l00044">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c7571acf1ed7469b5763ec9ce851c1a9"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setDrawCoef" ref="c7571acf1ed7469b5763ec9ce851c1a9" args="(int new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setDrawCoef           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>new_value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00081">81</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, と <a class="el" href="searchPlayer_8h-source.html#l00050">osl::game_playing::SearchPlayer::Config::draw_coef</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f0717682329799cc8b5216b6a3879deb"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setNextIterationCoefficient" ref="f0717682329799cc8b5216b6a3879deb" args="(double new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setNextIterationCoefficient           </td>
+          <td>(</td>
+          <td class="paramtype">double&nbsp;</td>
+          <td class="paramname"> <em>new_value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00224">224</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="searchPlayer_8h-source.html#l00048">osl::game_playing::SearchPlayer::Config::next_iteration_coefficient</a>, と <a class="el" href="searchPlayer_8h-source.html#l00065">searcher</a>.</p>
+
+<p>参照元 <a class="el" href="facade_8cc-source.html#l00044">search()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00301">selectBestMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bf48cbe9b922eb2c6b30a0bcd7b0ef7e"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::enableTableStack" ref="bf48cbe9b922eb2c6b30a0bcd7b0ef7e" args="(bool enable=true)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::enableTableStack           </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>enable</em> = <code>true</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00080">80</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00060">table_stack_ptr</a>.</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00232">pushMove()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00134">setUpTable()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1eabe77d84c6ed0e0dbb186d5728291e"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::resetRecorder" ref="1eabe77d84c6ed0e0dbb186d5728291e" args="(search::SearchRecorder *new_recorder)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::resetRecorder           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a> *&nbsp;</td>
+          <td class="paramname"> <em>new_recorder</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+所有権移転 
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00058">recorder_ptr</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0b6c4212697e68b0fb1dc08722223d17"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::pushMove" ref="0b6c4212697e68b0fb1dc08722223d17" args="(Move m)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::pushMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1ComputerPlayer.html#af1ef92a4568690d570442e8f5682406">osl::game_playing::ComputerPlayer</a>を実装しています。</p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00232">232</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8cc-source.html#l00080">enableTableStack()</a>, <a class="el" href="searchPlayer_8h-source.html#l00061">key_of_move</a>, <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>, と <a class="el" href="searchPlayer_8h-source.html#l00060">table_stack_ptr</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="982286a84c5d587dbf0d9c3e8fe5532a"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::popMove" ref="982286a84c5d587dbf0d9c3e8fe5532a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::popMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1ComputerPlayer.html#1bf2cc6d09a26fb2c687daec17a3f882">osl::game_playing::ComputerPlayer</a>を実装しています。</p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00256">256</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00060">table_stack_ptr</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="50421cbe92a4a33e7956fd65f2697d46"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::swapTable" ref="50421cbe92a4a33e7956fd65f2697d46" args="(SearchPlayer &amp;other)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::swapTable           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>other</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+other の局面表と取り替える 
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00094">94</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>.</p>
+
+<p>参照元 <a class="el" href="threadForEachMove_8cc-source.html#l00266">osl::game_playing::ThreadForEachMove::waitResult()</a>, と <a class="el" href="speculativeAllMoves_8cc-source.html#l00378">osl::game_playing::SpeculativeAllMoves::waitResult()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f17eca909a0405587ffbec8caec88dcf"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::table" ref="f17eca909a0405587ffbec8caec88dcf" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a>* osl::game_playing::SearchPlayer::table           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00096">96</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>.</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>, と <a class="el" href="facade_8cc-source.html#l00044">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ff2c081bd4dc417084b017c58bd6d04e"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::recorder" ref="ff2c081bd4dc417084b017c58bd6d04e" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a>&amp; osl::game_playing::SearchPlayer::recorder           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00058">recorder_ptr</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1c717b37814b0f6ca9fd22bdb5256109"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::stopSearchNow" ref="1c717b37814b0f6ca9fd22bdb5256109" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::game_playing::SearchPlayer::stopSearchNow           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00106">106</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00067">plan_stop</a>, と <a class="el" href="searchPlayer_8h-source.html#l00063">stop_flag</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="97bc5c7361df50e67efef60192ce112e"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::canStopSearch" ref="97bc5c7361df50e67efef60192ce112e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::game_playing::SearchPlayer::canStopSearch           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00100">100</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00063">stop_flag</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4cbff28dddd35ce64be6af9f1943f93f"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::selectBestMove" ref="4cbff28dddd35ce64be6af9f1943f93f" args="(const GameState &amp;, int, int)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> osl::game_playing::SearchPlayer::selectBestMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>total_seconds_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>byoyomi</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+searchWithSecondsForThisMove を呼び出す 
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1ComputerPlayer.html#9294ed57bf8d19080efdfb3b38fed036">osl::game_playing::ComputerPlayer</a>を実装しています。</p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00301">301</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="move_8h-source.html#l00075">osl::Move::DeclareWin()</a>, <a class="el" href="searchPlayer_8h-source.html#l00048">osl::game_playing::SearchPlayer::Config::next_iteration_coefficient</a>, <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#583be130aa706f8294b27185b4ecc2d7">searchWithSecondsForThisMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00263">secondsForThisMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00224">setNextIterationCoefficient()</a>, と <a class="el" href="gameState_8cc-source.html#l00097">osl::game_playing::GameState::state()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="aff0c709763a10ed652ca58f610ecbaa"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::cloneIt" ref="aff0c709763a10ed652ca58f610ecbaa" args="(const Searcher &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Searcher&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1game__playing_1_1ComputerPlayer.html">osl::game_playing::ComputerPlayer</a> * osl::game_playing::SearchPlayer::cloneIt           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classSearcher.html">Searcher</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>copy</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8tcc-source.html">searchPlayer.tcc</a> の <a class="el" href="searchPlayer_8tcc-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00068">osl::game_playing::ProgressMtdfPlayer::clone()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00024">osl::game_playing::PlainMtdfPlayer::clone()</a>, と <a class="el" href="alphaBetaPlayer_8cc-source.html#l00023">osl::game_playing::AlphaBeta2Player::clone()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="72d96321b5ee80f9dcc7789cbb98b813"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setUpTable" ref="72d96321b5ee80f9dcc7789cbb98b813" args="(const GameState &amp;, int pawn_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::game_playing::SearchPlayer::setUpTable           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>gs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pawn_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>time consumed in seconds </dd></dl>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00134">134</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="structosl_1_1game__playing_1_1HistoryToTable.html#0a361ce5f7d608a1d241d8f03e8a63b8">osl::game_playing::HistoryToTable::adjustTable()</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="searchPlayer_8h-source.html#l00057">checkmate_ptr</a>, <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="gameState_8cc-source.html#l00121">osl::game_playing::GameState::counter()</a>, <a class="el" href="searchPlayer_8h-source.html#l00050">osl::game_playing::SearchPlayer::Config::draw_coef</a>, <a class="el" href="searchPlayer_8cc-source.html#l00080">enableTableStack()</a>, <a class="el" href="realTime_8h-source.html#l00072">osl::misc::RealTime::getConsumedInDouble()</a>, <a class="el" href="gameState_8cc-source.html#l00109">osl::game_playing::GameState::moveHistory()</a>, <a class="el" href="gameState_8cc-source.html#l00097">osl::game_playing::GameState::state()</a>, <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>, <a class="el" href="searchPlayer_8h-source.html#l00042">osl::game_playing::SearchPlayer::Config::table_record_limit</a>, <a class="el" href="searchPlayer_8h-source.html#l00041">osl::game_playing::SearchPlayer::Config::table_size</a>, <a class="el" href="searchPlayer_8h-source.html#l00060">table_stack_ptr</a>, <a class="el" href="searchPlayer_8h-source.html#l00045">osl::game_playing::SearchPlayer::Config::total_checkmate_limit</a>, <a class="el" href="searchPlayer_8h-source.html#l00046">osl::game_playing::SearchPlayer::Config::verbose</a>, <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>, と <a class="el" href="fixedEval_8h-source.html#l00039">osl::search::FixedEval::winByLoop()</a>.</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00089">osl::game_playing::ProgressMtdfPlayer::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00045">osl::game_playing::PlainMtdfPlayer::isReasonableMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00048">osl::game_playing::AlphaBeta2Player::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00074">osl::game_playing::ProgressMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00030">osl::game_playing::PlainMtdfPlayer::searchWithSecondsForThisMove()</a>, と <a class="el" href="alphaBetaPlayer_8cc-source.html#l00029">osl::game_playing::AlphaBeta2Player::searchWithSecondsForThisMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1fa86e489ee5a2f8e2c6bf26fdab2425"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::search" ref="1fa86e489ee5a2f8e2c6bf26fdab2425" args="(const GameState &amp;, int)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Searcher&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> osl::game_playing::SearchPlayer::search           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>seconds_for_this_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8tcc-source.html">searchPlayer.tcc</a> の <a class="el" href="searchPlayer_8tcc-source.html#l00078">78</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00059">bigram_ptr</a>, <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>, <a class="el" href="searchPlayer_8h-source.html#l00044">osl::game_playing::SearchPlayer::Config::deepening_step</a>, <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#a9a9f4546bedf68a8533dc2a05e18863">fillMoveComment()</a>, <a class="el" href="gameState_8cc-source.html#l00140">osl::game_playing::GameState::getInitialState()</a>, <a class="el" href="generatorPerf_8cc-source.html#l00020">history</a>, <a class="el" href="searchPlayer_8h-source.html#l00043">osl::game_playing::SearchPlayer::Config::initial_limit</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searchPlayer_8h-source.html#l00061">key_of_move</a>, <a class="el" href="searchPlayer_8h-source.html#l00039">osl::game_playing::SearchPlayer::Config::limit</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="moveWithComment_8h-source.html#l00014">osl::game_playing::MoveWithComment::move</a>, <a class="el" href="gameState_8cc-source.html#l00109">osl::game_playing::GameState::moveHistory()</a>, <a class="el" href="searchPlayer_8h-source.html#l00048">osl::game_playing::SearchPlayer::Config::next_iteration_coefficient</a>, <a class="el" href="searchPlayer_8h-source.html#l00040">osl::game_playing::SearchPlayer::Config::node_limit</a>, <a class="el" href="searchPlayer_8h-source.html#l00067">plan_stop</a>, <a class="el" href="searchPlayer_8h-source.html#l00068">root_ignore_moves</a>, <a class="el" href="searchPlayer_8h-source.html#l00065">searcher</a>, <a class="el" href="gameState_8cc-source.html#l00097">osl::game_playing::GameState::state()</a>, <a class="el" href="searchPlayer_8h-source.html#l00063">stop_flag</a>, と <a class="el" href="searchPlayer_8h-source.html#l00096">table()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="77eb80677c50333094c64c1be5254ddd"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::isReasonableMoveBySearch" ref="77eb80677c50333094c64c1be5254ddd" args="(Searcher &amp;, Move move, int pawn_sacrifice)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Searcher&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::game_playing::SearchPlayer::isReasonableMoveBySearch           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSearcher.html">Searcher</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>searcher</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pawn_sacrifice</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8tcc-source.html">searchPlayer.tcc</a> の <a class="el" href="searchPlayer_8tcc-source.html#l00157">157</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00089">osl::game_playing::ProgressMtdfPlayer::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00045">osl::game_playing::PlainMtdfPlayer::isReasonableMove()</a>, と <a class="el" href="alphaBetaPlayer_8cc-source.html#l00048">osl::game_playing::AlphaBeta2Player::isReasonableMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b41db89e5054ab56f91a8749e965e90d"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::pawnValue" ref="b41db89e5054ab56f91a8749e965e90d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Searcher&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::game_playing::SearchPlayer::pawnValue           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8tcc-source.html">searchPlayer.tcc</a> の <a class="el" href="searchPlayer_8tcc-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, と <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b02bd0ec165d7c0c4f307f4775066b52"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::pawnValueOfTurn" ref="b02bd0ec165d7c0c4f307f4775066b52" args="(Player turn)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Searcher&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::game_playing::SearchPlayer::pawnValueOfTurn           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>turn</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8tcc-source.html">searchPlayer.tcc</a> の <a class="el" href="searchPlayer_8tcc-source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00104">osl::eval::delta()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="583be130aa706f8294b27185b4ecc2d7"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::searchWithSecondsForThisMove" ref="583be130aa706f8294b27185b4ecc2d7" args="(const GameState &amp;, int)=0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> osl::game_playing::SearchPlayer::searchWithSecondsForThisMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#5e3c0f08820697cccdb80cd8f0cc1994">osl::game_playing::AlphaBeta2Player</a>, <a class="el" href="classosl_1_1game__playing_1_1PlainMtdfPlayer.html#aa458072062fe172a37c40d55d360d4a">osl::game_playing::PlainMtdfPlayer</a>, と <a class="el" href="classosl_1_1game__playing_1_1ProgressMtdfPlayer.html#2b174f22949ecbe3734bb10f623c7236">osl::game_playing::ProgressMtdfPlayer</a>で実装されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00301">selectBestMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a5d5da1828cf7760b59b846b6dc10238"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setRootIgnoreMoves" ref="a5d5da1828cf7760b59b846b6dc10238" args="(const MoveVector *rim)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setRootIgnoreMoves           </td>
+          <td>(</td>
+          <td class="paramtype">const MoveVector *&nbsp;</td>
+          <td class="paramname"> <em>rim</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00120">120</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00068">root_ignore_moves</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c91964de7f1eca8b16fa2d133f04a99f"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::pickUpBestMoves" ref="c91964de7f1eca8b16fa2d133f04a99f" args="(const GameState &amp;state, MoveVector &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::pickUpBestMoves           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MoveVector &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> で有力な手をいくつか選ぶ 
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00316">316</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="evalTraits_8h-source.html#l00067">osl::eval::betterThan()</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="gameState_8cc-source.html#l00097">osl::game_playing::GameState::state()</a>, <a class="el" href="searchPlayer_8h-source.html#l00056">table_ptr</a>, と <a class="el" href="fixedEval_8h-source.html#l00046">osl::search::FixedEval::winByCheckmate()</a>.</p>
+
+<p>参照元 <a class="el" href="threadForEachMove_8cc-source.html#l00210">osl::game_playing::ThreadForEachMove::startSpeculative()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a2cd86a21d25630b5563034768121f8e"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::getConfig" ref="a2cd86a21d25630b5563034768121f8e" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a>&amp; osl::game_playing::SearchPlayer::getConfig           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00126">126</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00055">config</a>.</p>
+
+<p>参照元 <a class="el" href="threadForEachMove_8cc-source.html#l00266">osl::game_playing::ThreadForEachMove::waitResult()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="838828f245babb69d2a748729446f1c3"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::secondsForThisMove" ref="838828f245babb69d2a748729446f1c3" args="(const GameState &amp;state, int total_seconds_left, int byoyomi)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::game_playing::SearchPlayer::secondsForThisMove           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>total_seconds_left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>byoyomi</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00263">263</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="gameState_8cc-source.html#l00109">osl::game_playing::GameState::moveHistory()</a>, <a class="el" href="timeControl_8cc-source.html#l00006">osl::search::TimeControl::secondsForThisMove()</a>, <a class="el" href="moveStack_8h-source.html#l00034">osl::container::MoveStack::size()</a>, <a class="el" href="gameState_8cc-source.html#l00097">osl::game_playing::GameState::state()</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00301">selectBestMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="165317cb446416c886a36c6e7c067a54"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::historyTable" ref="165317cb446416c886a36c6e7c067a54" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const HistoryTable&amp; osl::game_playing::SearchPlayer::historyTable           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00131">131</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00064">history_table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f47209197752f1eb2fc95c76632e833"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::setStopSchedule" ref="6f47209197752f1eb2fc95c76632e833" args="(const misc::RealTime &amp;new_timer)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::setStopSchedule           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_timer</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a> の <a class="el" href="searchPlayer_8cc-source.html#l00394">394</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searchPlayer_8h-source.html#l00065">searcher</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a9a9f4546bedf68a8533dc2a05e18863"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::fillMoveComment" ref="a9a9f4546bedf68a8533dc2a05e18863" args="(MoveWithComment &amp;, const GameState &amp;, const search::SimpleHashTable *, int pawn_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SearchPlayer::fillMoveComment           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> *&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>pawn_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="577c244056d8b3dad648eef7c6cf0db3"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::config" ref="577c244056d8b3dad648eef7c6cf0db3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1Config.html">Config</a> <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#577c244056d8b3dad648eef7c6cf0db3">osl::game_playing::SearchPlayer::config</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00055">55</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8h-source.html#l00126">getConfig()</a>, <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00301">selectBestMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00193">setDepthLimit()</a>, <a class="el" href="searchPlayer_8h-source.html#l00081">setDrawCoef()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00224">setNextIterationCoefficient()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00201">setNodeLimit()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00207">setTableLimit()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00122">setTotalCheckmateLimit()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00134">setUpTable()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00216">setVerbose()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c6fdedc31186db7c2557576a7cb4f0d2"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::table_ptr" ref="c6fdedc31186db7c2557576a7cb4f0d2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#c6fdedc31186db7c2557576a7cb4f0d2">osl::game_playing::SearchPlayer::table_ptr</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00089">osl::game_playing::ProgressMtdfPlayer::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00045">osl::game_playing::PlainMtdfPlayer::isReasonableMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00048">osl::game_playing::AlphaBeta2Player::isReasonableMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00316">pickUpBestMoves()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00232">pushMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00074">osl::game_playing::ProgressMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00030">osl::game_playing::PlainMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00029">osl::game_playing::AlphaBeta2Player::searchWithSecondsForThisMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00207">setTableLimit()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00134">setUpTable()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00216">setVerbose()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00094">swapTable()</a>, と <a class="el" href="searchPlayer_8h-source.html#l00096">table()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8ddf4b4add5959ad2813927bc7152eb9"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::checkmate_ptr" ref="8ddf4b4add5959ad2813927bc7152eb9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt;<a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1CheckmateSearcher.html">CheckmateSearcher</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#8ddf4b4add5959ad2813927bc7152eb9">osl::game_playing::SearchPlayer::checkmate_ptr</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00089">osl::game_playing::ProgressMtdfPlayer::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00045">osl::game_playing::PlainMtdfPlayer::isReasonableMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00048">osl::game_playing::AlphaBeta2Player::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00074">osl::game_playing::ProgressMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00030">osl::game_playing::PlainMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00029">osl::game_playing::AlphaBeta2Player::searchWithSecondsForThisMove()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00134">setUpTable()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4b3b4b211f441fa53b75b058b7aeade"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::recorder_ptr" ref="e4b3b4b211f441fa53b75b058b7aeade" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="classosl_1_1search_1_1SearchRecorder.html">search::SearchRecorder</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#e4b3b4b211f441fa53b75b058b7aeade">osl::game_playing::SearchPlayer::recorder_ptr</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00089">osl::game_playing::ProgressMtdfPlayer::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00045">osl::game_playing::PlainMtdfPlayer::isReasonableMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00048">osl::game_playing::AlphaBeta2Player::isReasonableMove()</a>, <a class="el" href="searchPlayer_8h-source.html#l00097">recorder()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00128">resetRecorder()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00074">osl::game_playing::ProgressMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00030">osl::game_playing::PlainMtdfPlayer::searchWithSecondsForThisMove()</a>, と <a class="el" href="alphaBetaPlayer_8cc-source.html#l00029">osl::game_playing::AlphaBeta2Player::searchWithSecondsForThisMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cfad99c253ada4e1fbc0239f1990df0f"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::bigram_ptr" ref="cfad99c253ada4e1fbc0239f1990df0f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">search::BigramKillerMove</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#cfad99c253ada4e1fbc0239f1990df0f">osl::game_playing::SearchPlayer::bigram_ptr</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="325d576bd2d89525ad9a109d27a99193"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::table_stack_ptr" ref="325d576bd2d89525ad9a109d27a99193" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="classosl_1_1game__playing_1_1TableStack.html">TableStack</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#325d576bd2d89525ad9a109d27a99193">osl::game_playing::SearchPlayer::table_stack_ptr</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00080">enableTableStack()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00256">popMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00232">pushMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00061">SearchPlayer()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00134">setUpTable()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fe2cd63d36ad4084a0a49da8dafd9042"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::key_of_move" ref="fe2cd63d36ad4084a0a49da8dafd9042" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="structosl_1_1game__playing_1_1SearchPlayer_1_1KeyOfMove.html">KeyOfMove</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#fe2cd63d36ad4084a0a49da8dafd9042">osl::game_playing::SearchPlayer::key_of_move</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00232">pushMove()</a>, と <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ff3fa5f0059c47d85a0787d5192c6144"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::stop_flag" ref="ff3fa5f0059c47d85a0787d5192c6144" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AlarmSwitch <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#ff3fa5f0059c47d85a0787d5192c6144">osl::game_playing::SearchPlayer::stop_flag</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00063">63</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00100">canStopSearch()</a>, <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00106">stopSearchNow()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9b8b8c9120598b470d2fb5eb3773c1b3"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::history_table" ref="9b8b8c9120598b470d2fb5eb3773c1b3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HistoryTable <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#9b8b8c9120598b470d2fb5eb3773c1b3">osl::game_playing::SearchPlayer::history_table</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8h-source.html#l00131">historyTable()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7dab676aa2cbeba7b802e13288f36b78"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::searcher" ref="7dab676aa2cbeba7b802e13288f36b78" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="classosl_1_1search_1_1HasTimer.html">search::HasTimer</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#7dab676aa2cbeba7b802e13288f36b78">osl::game_playing::SearchPlayer::searcher</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdfPlayer_8cc-source.html#l00089">osl::game_playing::ProgressMtdfPlayer::isReasonableMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00045">osl::game_playing::PlainMtdfPlayer::isReasonableMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00048">osl::game_playing::AlphaBeta2Player::isReasonableMove()</a>, <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00074">osl::game_playing::ProgressMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="mtdfPlayer_8cc-source.html#l00030">osl::game_playing::PlainMtdfPlayer::searchWithSecondsForThisMove()</a>, <a class="el" href="alphaBetaPlayer_8cc-source.html#l00029">osl::game_playing::AlphaBeta2Player::searchWithSecondsForThisMove()</a>, <a class="el" href="searchPlayer_8cc-source.html#l00224">setNextIterationCoefficient()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00394">setStopSchedule()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2b0699b75cc6ee07b2ef9f6fff147e54"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::plan_stop" ref="2b0699b75cc6ee07b2ef9f6fff147e54" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#2b0699b75cc6ee07b2ef9f6fff147e54">osl::game_playing::SearchPlayer::plan_stop</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+探索に入る前に止める 
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00067">67</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>, と <a class="el" href="searchPlayer_8cc-source.html#l00106">stopSearchNow()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6373568c1b52be1db68288a6f144e912"></a><!-- doxytag: member="osl::game_playing::SearchPlayer::root_ignore_moves" ref="6373568c1b52be1db68288a6f144e912" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const MoveVector* <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html#6373568c1b52be1db68288a6f144e912">osl::game_playing::SearchPlayer::root_ignore_moves</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a> の <a class="el" href="searchPlayer_8h-source.html#l00068">68</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searchPlayer_8tcc-source.html#l00078">search()</a>, と <a class="el" href="searchPlayer_8h-source.html#l00120">setRootIgnoreMoves()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searchPlayer_8h-source.html">searchPlayer.h</a><li><a class="el" href="searchPlayer_8tcc-source.html">searchPlayer.tcc</a><li><a class="el" href="searchPlayer_8cc-source.html">searchPlayer.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

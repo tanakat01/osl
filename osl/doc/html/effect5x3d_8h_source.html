@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>effect5x3d.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>effect5x3d.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="effect5x3d_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* effect5x3.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef PROGRESS_EFFECT5X3D_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define PROGRESS_EFFECT5X3D_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="progress_8h.html">osl/progress.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="numEffectState_8h.html">osl/numEffectState.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>progress
+<a name="l00012"></a>00012   {
+<a name="l00019"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html">00019</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html" title="玉の周囲5x3の領域の利きの数ら計算した自玉のまわりの利きの数。 5x3領域は盤面内になるように補正する． 黒と白の両方の進行度を持つ． Effect5x3 との違い持駒の重みなし">Effect5x3d</a>
+<a name="l00020"></a>00020     {
+<a name="l00029"></a>00029       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,
+<a name="l00030"></a>00030                               <a class="code" href="classosl_1_1Square.html">Square</a> king);
+<a name="l00031"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a2f4d79d4da9b8116d70d981b142ae951">00031</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a2f4d79d4da9b8116d70d981b142ae951">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> defense, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state){
+<a name="l00032"></a>00032         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(defense,state,state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>(defense));
+<a name="l00033"></a>00033       }
+<a name="l00034"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a6d906ffc2abed1df51a065ac44c5540e">00034</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state)
+<a name="l00035"></a>00035       {
+<a name="l00036"></a>00036         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>, state) + <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>, state);
+<a name="l00037"></a>00037       }
+<a name="l00041"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a59e18f0f107cf97e752e3effee76336d">00041</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1ProgressN.html">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#aacde6a71f1f3f8f14f53c0f47b0e7e9e">progress16</a>(<span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#acc85805c0b53556ce5852e0969d6a5ba">progress</a>)
+<a name="l00042"></a>00042       {
+<a name="l00043"></a>00043         assert(progress &gt;= 0);
+<a name="l00044"></a>00044         <span class="keyword">const</span> <span class="keywordtype">int</span> rank = progress / 8 - 16; <span class="comment">// 適当</span>
+<a name="l00045"></a>00045         <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1progress.html#aaa2e33e91625871a0931734c35a9c9e5">Progress16</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(rank, 15), 0));
+<a name="l00046"></a>00046       }
+<a name="l00051"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a45ef90633abdd224f53e2117005e8863">00051</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1ProgressN.html">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a45ef90633abdd224f53e2117005e8863" title="0-15 の値を返す.">progress16each</a>(<span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#acc85805c0b53556ce5852e0969d6a5ba">progress</a>)
+<a name="l00052"></a>00052       {
+<a name="l00053"></a>00053         assert(progress &gt;= 0);
+<a name="l00054"></a>00054         <span class="keyword">const</span> <span class="keywordtype">int</span> rank = progress / 8 - 8; <span class="comment">// 調整中</span>
+<a name="l00055"></a>00055         <span class="keywordflow">return</span> <a class="code" href="namespaceosl_1_1progress.html#aaa2e33e91625871a0931734c35a9c9e5">Progress16</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(rank, 15), 0));
+<a name="l00056"></a>00056       }
+<a name="l00057"></a>00057     <span class="keyword">private</span>:
+<a name="l00058"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">00058</a>       <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">progresses</a>;
+<a name="l00059"></a>00059     <span class="keyword">public</span>:
+<a name="l00060"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a091b3e407aa1585c1286785d8a5bab76">00060</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a091b3e407aa1585c1286785d8a5bab76">Effect5x3d</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state) 
+<a name="l00061"></a>00061       {
+<a name="l00062"></a>00062         <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">progresses</a>[BLACK]=<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>, state);
+<a name="l00063"></a>00063         <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">progresses</a>[WHITE]=<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a387e8212c3b25164d63e936e1cf97cf8" title="王の位置を指定したprogressの計算.">makeProgress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>, state);
+<a name="l00064"></a>00064       }
+<a name="l00065"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a4a7492a15780904b9d1aa587585d027b">00065</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a4a7492a15780904b9d1aa587585d027b">changeTurn</a>() {}
+<a name="l00066"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#acc85805c0b53556ce5852e0969d6a5ba">00066</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#acc85805c0b53556ce5852e0969d6a5ba">progress</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">progresses</a>[p]; }
+<a name="l00067"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#aacde6a71f1f3f8f14f53c0f47b0e7e9e">00067</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1ProgressN.html">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#aacde6a71f1f3f8f14f53c0f47b0e7e9e">progress16</a>()<span class="keyword"> const</span>
+<a name="l00068"></a>00068 <span class="keyword">      </span>{
+<a name="l00069"></a>00069         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#aacde6a71f1f3f8f14f53c0f47b0e7e9e">progress16</a>(<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">progresses</a>[0] + <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a53d395288ae84ef246547c5b908c389c">progresses</a>[1]);
+<a name="l00070"></a>00070       }
+<a name="l00071"></a><a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a35d83e05787fa9893d3e805ed17f2609">00071</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1ProgressN.html">Progress16</a> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#aacde6a71f1f3f8f14f53c0f47b0e7e9e">progress16</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)<span class="keyword"> const</span>
+<a name="l00072"></a>00072 <span class="keyword">      </span>{
+<a name="l00073"></a>00073         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#a45ef90633abdd224f53e2117005e8863" title="0-15 の値を返す.">progress16each</a>(<a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#acc85805c0b53556ce5852e0969d6a5ba">progress</a>(p));
+<a name="l00074"></a>00074       }
+<a name="l00075"></a>00075       <span class="comment">// 必要なもの</span>
+<a name="l00076"></a>00076       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1progress_1_1Effect5x3d.html#ae1dd9b48efd52eabef18343e04b2f28f">update</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; new_state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move);
+<a name="l00077"></a>00077     };
+<a name="l00078"></a>00078   } <span class="comment">// namespace progress</span>
+<a name="l00079"></a>00079 } <span class="comment">// namespace osl</span>
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081 <span class="preprocessor">#endif </span><span class="comment">/* PROGRESS_EFFECT5X3D_H */</span>
+<a name="l00082"></a>00082 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00083"></a>00083 <span class="comment">// ;;; mode:c++</span>
+<a name="l00084"></a>00084 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00085"></a>00085 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:39に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

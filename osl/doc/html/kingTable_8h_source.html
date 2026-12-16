@@ -1,0 +1,1096 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>kingTable.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>kingTable.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="kingTable_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* kingTable.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a>00004 <span class="preprocessor">#ifndef EVAL_ML_KINGTABLE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#define EVAL_ML_KINGTABLE_H</span>
+<a name="l00006"></a>00006 <span class="preprocessor"></span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="weights_8h.html">osl/eval/weights.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &quot;<a class="code" href="midgame_8h.html">osl/eval/midgame.h</a>&quot;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &quot;<a class="code" href="numEffectState_8h.html">osl/numEffectState.h</a>&quot;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;cstdlib&gt;</span>
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">namespace </span>eval
+<a name="l00014"></a>00014   {
+<a name="l00015"></a>00015     <span class="keyword">namespace </span>ml
+<a name="l00016"></a>00016     {
+<a name="l00017"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html">00017</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html">KingPieceRelative</a>
+<a name="l00018"></a>00018       {
+<a name="l00019"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a4a9ffdac7b21e17e532f0d6370d12a31">00019</a>         <span class="keyword">typedef</span> CArray2d&lt;MultiInt, PTYPE_SIZE, 17 * 9&gt; table_t;
+<a name="l00020"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">00020</a>         <span class="keyword">static</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a4a9ffdac7b21e17e532f0d6370d12a31">table_t</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>;
+<a name="l00021"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">00021</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;,
+<a name="l00022"></a>00022                          <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> owner,
+<a name="l00023"></a>00023                          <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> position,
+<a name="l00024"></a>00024                          <a class="code" href="classosl_1_1Square.html">Square</a> king)
+<a name="l00025"></a>00025         {
+<a name="l00026"></a>00026           <span class="keywordflow">return</span> std::abs(position.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() - king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) * 17 +
+<a name="l00027"></a>00027             (owner == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? (king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() - position.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) :
+<a name="l00028"></a>00028              (position.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() - king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>())) + 8;
+<a name="l00029"></a>00029         }
+<a name="l00030"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#aa5b9711b1d74a6ba15b64486109dfb43">00030</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00031"></a>00031                          <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> owner,
+<a name="l00032"></a>00032                          <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> position,
+<a name="l00033"></a>00033                          <span class="keywordtype">bool</span> same_king)
+<a name="l00034"></a>00034         {
+<a name="l00035"></a>00035           <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king = state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>(
+<a name="l00036"></a>00036             same_king ? owner : <a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(owner));
+<a name="l00037"></a>00037           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state, owner, position, king);
+<a name="l00038"></a>00038         }
+<a name="l00039"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ab98089308c902d2373332599c2d6a06d">00039</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00040"></a>00040                          <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeo,
+<a name="l00041"></a>00041                          <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> position,
+<a name="l00042"></a>00042                          <span class="keywordtype">bool</span> same_king)
+<a name="l00043"></a>00043         {
+<a name="l00044"></a>00044           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state, <a class="code" href="namespaceosl.html#a65d930639ed7ed3281dd224d4d50dca5">getOwner</a>(ptypeo), position, same_king);
+<a name="l00045"></a>00045         }
+<a name="l00046"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#aca8a5ac12eb5488b99b36cdc2b9dc9dd">00046</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00047"></a>00047                          <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece,
+<a name="l00048"></a>00048                          <span class="keywordtype">bool</span> same_king)
+<a name="l00049"></a>00049         {
+<a name="l00050"></a>00050           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state, piece.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>(), piece.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(), same_king);
+<a name="l00051"></a>00051         }
+<a name="l00052"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">00052</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ((<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a24a035095b733435b7d6915b1ed4d489">osl::PTYPE_MAX</a> - <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a0e20efb443f3cbe576e21ae50e5a55c9">osl::PTYPE_PIECE_MIN</a> + 1) *
+<a name="l00053"></a>00053                       (17 * 9)) * 2};
+<a name="l00054"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a40e8a3cbf2958d70b97679dc6c0dcd3fa3c055e047f611384c881b4dcc4d7d190">00054</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a40e8a3cbf2958d70b97679dc6c0dcd3fa3c055e047f611384c881b4dcc4d7d190">TABLE_DIM</a> = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> / 2};
+<a name="l00055"></a>00055         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights, <span class="keywordtype">int</span> stage);
+<a name="l00056"></a>00056         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00057"></a>00057         <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00058"></a>00058         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> moved, 
+<a name="l00059"></a>00059                                         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&amp; last_values);
+<a name="l00060"></a>00060 
+<a name="l00061"></a>00061       };
+<a name="l00062"></a>00062 
+<a name="l00063"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html">00063</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html">KingPieceRelativeNoSupport</a>
+<a name="l00064"></a>00064       {
+<a name="l00065"></a>00065       <span class="keyword">public</span>:
+<a name="l00066"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html#aed282877f2d43b2bbf9ba16b7d06d375aefe22a787e9bd844a30b6394cf0c61ab">00066</a>         <span class="keyword">enum</span> { ONE_DIM = 4284, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00067"></a>00067         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00068"></a>00068         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(
+<a name="l00069"></a>00069           <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00070"></a>00070           <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> moved,
+<a name="l00071"></a>00071           <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> &amp;effected_mask,
+<a name="l00072"></a>00072           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;last_values);
+<a name="l00073"></a>00073         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00074"></a>00074         <span class="keyword">template</span> &lt;<span class="keywordtype">int</span> Sign&gt;
+<a name="l00075"></a>00075         <span class="keyword">static</span> <span class="keywordtype">void</span> adjust(<span class="keywordtype">int</span> attack, <span class="keywordtype">int</span> defense, <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&amp; out);
+<a name="l00076"></a>00076       <span class="keyword">private</span>:
+<a name="l00077"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html#a50c8010b0a8147e1e25c72d5ab12712f">00077</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king,
+<a name="l00078"></a>00078                          <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> pos)
+<a name="l00079"></a>00079         {
+<a name="l00080"></a>00080           <span class="keyword">const</span> <span class="keywordtype">int</span> x = std::abs(pos.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() - king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>());
+<a name="l00081"></a>00081           <span class="keyword">const</span> <span class="keywordtype">int</span> y = (king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() - pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) *
+<a name="l00082"></a>00082             (player == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">osl::BLACK</a> ? 1 : -1) + 8;
+<a name="l00083"></a>00083           <span class="keywordflow">return</span> (ptype - <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a0e20efb443f3cbe576e21ae50e5a55c9">osl::PTYPE_PIECE_MIN</a>) * 17 * 9 + (x * 17 + y);
+<a name="l00084"></a>00084         }
+<a name="l00085"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html#a5e951bc9094df478413c06b1c0edbb12">00085</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king,
+<a name="l00086"></a>00086                          <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece)
+<a name="l00087"></a>00087         {
+<a name="l00088"></a>00088           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(player, king, piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(), piece.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>());
+<a name="l00089"></a>00089         }
+<a name="l00090"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingPieceRelativeNoSupport.html#a2ed845e600391afe945490bff6bdc731">00090</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, ONE_DIM&gt;</a> table;
+<a name="l00091"></a>00091       };
+<a name="l00092"></a>00092 
+<a name="l00093"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html">00093</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html">PtypeYY</a>
+<a name="l00094"></a>00094       {
+<a name="l00095"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html#aa088b4189ef0c0855e24929a1a84583fa9a2bc4a191e87822d5c33ee1d858cdd5">00095</a>         <span class="keyword">enum</span> { ONE_DIM = 2592, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a>};
+<a name="l00096"></a>00096         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00097"></a>00097         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00098"></a>00098         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(
+<a name="l00099"></a>00099           <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,
+<a name="l00100"></a>00100           <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> moved,
+<a name="l00101"></a>00101           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;last_values);
+<a name="l00102"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html#a9dbc67077e25a0c426bf3048f393498f">00102</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 2592&gt;</a> table;
+<a name="l00103"></a>00103         <span class="keyword">template</span> &lt;<span class="keywordtype">int</span> Sign&gt;
+<a name="l00104"></a>00104         <span class="keyword">static</span> <span class="keywordtype">void</span> adjust(<span class="keywordtype">int</span> black, <span class="keywordtype">int</span> white, <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;out);
+<a name="l00105"></a>00105       <span class="keyword">private</span>:
+<a name="l00106"></a>00106         <span class="keyword">template</span> &lt;Player KingPlayer&gt;
+<a name="l00107"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html#ac9d92c2d9ec4111a91af27fa7d55c71c">00107</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p, <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king)
+<a name="l00108"></a>00108         {
+<a name="l00109"></a>00109           <span class="keywordflow">return</span> index&lt;KingPlayer&gt;(p.<a class="code" href="classosl_1_1Piece.html#aec2dce0a52f5246c6193f4272c77103f">ptypeO</a>(), p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(), king);
+<a name="l00110"></a>00110         }
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112         <span class="keyword">template</span> &lt;Player KingPlayer&gt;
+<a name="l00113"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1PtypeYY.html#a1064cf55ee83d64b427aa74425ed0979">00113</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> ptypeO, <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> position,
+<a name="l00114"></a>00114                          <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king)
+<a name="l00115"></a>00115         {
+<a name="l00116"></a>00116           <span class="keyword">const</span> <span class="keywordtype">int</span> king_y = (KingPlayer == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() : 10 - king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>());
+<a name="l00117"></a>00117           <span class="keyword">const</span> <span class="keywordtype">int</span> piece_y = (KingPlayer == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? position.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() :
+<a name="l00118"></a>00118                                10 - position.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>());
+<a name="l00119"></a>00119           <span class="keywordflow">return</span> (king_y - 1) * 9 * 32 + (piece_y - 1) * 32 +
+<a name="l00120"></a>00120             (KingPlayer == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? ptypeO : <a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(ptypeO)) - <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267acbe5d214fea97390e46f27c724774d9d">PTYPEO_MIN</a>;
+<a name="l00121"></a>00121         }
+<a name="l00122"></a>00122       };
+<a name="l00123"></a>00123 
+<a name="l00124"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect.html">00124</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect.html">King25Effect</a>
+<a name="l00125"></a>00125       {
+<a name="l00126"></a>00126       <span class="keyword">private</span>:
+<a name="l00127"></a>00127         <span class="keyword">static</span> <span class="keywordtype">void</span> countEffectAndPieces(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00128"></a>00128                                          <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack,
+<a name="l00129"></a>00129                                          <span class="keywordtype">int</span> &amp;effect,
+<a name="l00130"></a>00130                                          <span class="keywordtype">int</span> &amp;piece);
+<a name="l00131"></a>00131         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count);
+<a name="l00132"></a>00132       <span class="keyword">public</span>:
+<a name="l00133"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect.html#ab97c63a525c9177d452bd12cd1b187acaa9217a012758983dfaa41d3f7c90af8c">00133</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128 };
+<a name="l00134"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect.html#ac4e85228530bf483f1e3f88f8e2822bd">00134</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, DIM&gt;</a> table;
+<a name="l00135"></a>00135         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00136"></a>00136         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00137"></a>00137       };
+<a name="l00138"></a>00138 
+<a name="l00139"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html">00139</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html">King25EffectBoth</a>
+<a name="l00140"></a>00140       {
+<a name="l00141"></a>00141       <span class="keyword">private</span>:
+<a name="l00142"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html#a7091a584c6867123416912ec8e4447c2">00142</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count)
+<a name="l00143"></a>00143         {
+<a name="l00144"></a>00144           <span class="keywordflow">return</span> effect + 128 * piece_count;
+<a name="l00145"></a>00145         }
+<a name="l00146"></a>00146       <span class="keyword">public</span>:
+<a name="l00147"></a>00147         <span class="keyword">template</span> &lt;Player Attack&gt;
+<a name="l00148"></a>00148         <span class="keyword">static</span> <span class="keywordtype">void</span> countEffectAndPiecesBoth(
+<a name="l00149"></a>00149           <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00150"></a>00150           <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a>&amp; effect25,
+<a name="l00151"></a>00151           <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a>&amp; effect_supported,
+<a name="l00152"></a>00152           <span class="keywordtype">int</span> &amp;attack_effect,
+<a name="l00153"></a>00153           <span class="keywordtype">int</span> &amp;attack_piece,
+<a name="l00154"></a>00154           <span class="keywordtype">int</span> &amp;defense_effect,
+<a name="l00155"></a>00155           <span class="keywordtype">int</span> &amp;defence_piece,
+<a name="l00156"></a>00156           <span class="keywordtype">int</span> &amp;attack_piece_supported,
+<a name="l00157"></a>00157           <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;effect_vertical,
+<a name="l00158"></a>00158           <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;king_vertical);
+<a name="l00159"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html#a6efd5fc616588eb3bcf288ac1c2e00feac405aa6cb51b751a4822cd2880864e50">00159</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128 * 2};
+<a name="l00160"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html#acb8fcdd8a4635e22ab1c9dca8c3b9b54">00160</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;int, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a>/2&gt; <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>;
+<a name="l00161"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html#adc3968d1ae8fac393b9065909420043c">00161</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;int, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a>/2&gt; <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>;
+<a name="l00162"></a>00162         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00163"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectBoth.html#afa34104d8622e27709cc9bf440923a19">00163</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;,
+<a name="l00164"></a>00164                         <span class="keywordtype">int</span> black_attack_effect, <span class="keywordtype">int</span> black_attack_piece,
+<a name="l00165"></a>00165                         <span class="keywordtype">int</span> white_attack_effect, <span class="keywordtype">int</span> white_attack_piece,
+<a name="l00166"></a>00166                         <span class="keywordtype">int</span> black_defense_effect, <span class="keywordtype">int</span> black_defense_piece,
+<a name="l00167"></a>00167                         <span class="keywordtype">int</span> white_defense_effect, <span class="keywordtype">int</span> white_defense_piece)
+<a name="l00168"></a>00168         {
+<a name="l00169"></a>00169           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_attack_effect, black_attack_piece)] -
+<a name="l00170"></a>00170             <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_attack_effect, white_attack_piece)] +
+<a name="l00171"></a>00171             <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_defense_effect, black_defense_piece)] -
+<a name="l00172"></a>00172             <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_defense_effect, white_defense_piece)];
+<a name="l00173"></a>00173         }
+<a name="l00174"></a>00174       };
+<a name="l00175"></a>00175 
+<a name="l00176"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html">00176</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html">King25EffectAttack</a> 
+<a name="l00177"></a>00177       {
+<a name="l00178"></a>00178       <span class="keyword">private</span>:
+<a name="l00179"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html#aa74b850df35ee4b3c4e9d8fb6eee9412">00179</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count)
+<a name="l00180"></a>00180         {
+<a name="l00181"></a>00181           <span class="keywordflow">return</span> effect + 128 * piece_count;
+<a name="l00182"></a>00182         }
+<a name="l00183"></a>00183       <span class="keyword">public</span>:
+<a name="l00184"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html#a54e4ba96e4622fe1da496236d0197e1ba3a78f13e042ba6b9045f01578e1c9c89">00184</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128};
+<a name="l00185"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html#adde1960a14d40a5e5b3dea77ef656b2d">00185</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 17 * 128&gt;</a> table;
+<a name="l00186"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html#a9bbfe59e302d7b51a1cd68c99659258f">00186</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights)
+<a name="l00187"></a>00187         {
+<a name="l00188"></a>00188           <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a8b78ad3a5b18a6a02970b4ca8c0dace2">dimension</a>(); ++i)
+<a name="l00189"></a>00189           {
+<a name="l00190"></a>00190             table[i] = weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a0e5c7874f7dbbe8ea2acdc1d230dc1ce">value</a>(i);
+<a name="l00191"></a>00191           }
+<a name="l00192"></a>00192         }
+<a name="l00193"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectAttack.html#a770dc82b28859b9391e67b0183ea20fe">00193</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;,
+<a name="l00194"></a>00194                         <span class="keywordtype">int</span> black_effect, <span class="keywordtype">int</span> black_piece,
+<a name="l00195"></a>00195                         <span class="keywordtype">int</span> white_effect, <span class="keywordtype">int</span> white_piece)
+<a name="l00196"></a>00196         {
+<a name="l00197"></a>00197           <span class="keywordflow">return</span> table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_effect, black_piece)] -
+<a name="l00198"></a>00198             table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_effect, white_piece)];
+<a name="l00199"></a>00199         }
+<a name="l00200"></a>00200       };
+<a name="l00201"></a>00201 
+<a name="l00202"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html">00202</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html">King25EffectDefense</a>
+<a name="l00203"></a>00203       {
+<a name="l00204"></a>00204       <span class="keyword">private</span>:
+<a name="l00205"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html#ad38547a96b76d85b23e15b7b4e4d209e">00205</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count)
+<a name="l00206"></a>00206         {
+<a name="l00207"></a>00207           <span class="keywordflow">return</span> effect + 128 * piece_count;
+<a name="l00208"></a>00208         }
+<a name="l00209"></a>00209       <span class="keyword">public</span>:
+<a name="l00210"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html#a6ff14b9efdf0fefebdb82e2ba9e41f13a94e4836562c02fee46dba1ef2ec7a57e">00210</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128};
+<a name="l00211"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html#a65fd944a37caa63db07080ff2877771c">00211</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 17 * 128&gt;</a> table;
+<a name="l00212"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html#a53aea3f7181f108151ceff66be822451">00212</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights,<span class="keywordtype">int</span> stage)
+<a name="l00213"></a>00213         {
+<a name="l00214"></a>00214           <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a8b78ad3a5b18a6a02970b4ca8c0dace2">dimension</a>(); ++i)
+<a name="l00215"></a>00215           {
+<a name="l00216"></a>00216             table[i][stage] = weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a0e5c7874f7dbbe8ea2acdc1d230dc1ce">value</a>(i);
+<a name="l00217"></a>00217           }
+<a name="l00218"></a>00218         }
+<a name="l00219"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectDefense.html#a92786433f82d7b9cfb6aea4af10467a1">00219</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;,
+<a name="l00220"></a>00220                         <span class="keywordtype">int</span> black_effect, <span class="keywordtype">int</span> black_piece,
+<a name="l00221"></a>00221                         <span class="keywordtype">int</span> white_effect, <span class="keywordtype">int</span> white_piece)
+<a name="l00222"></a>00222         {
+<a name="l00223"></a>00223           <span class="keywordflow">return</span> table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_effect, black_piece)] -
+<a name="l00224"></a>00224             table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_effect, white_piece)];
+<a name="l00225"></a>00225         }
+<a name="l00226"></a>00226       };
+<a name="l00227"></a>00227 
+<a name="l00228"></a>00228 
+<a name="l00229"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html">00229</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html">King25EffectYAttack</a>
+<a name="l00230"></a>00230       {
+<a name="l00231"></a>00231       <span class="keyword">private</span>:
+<a name="l00232"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html#afd1a8f59972f75b3f9cc827a966b2616">00232</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> king_y, <span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count)
+<a name="l00233"></a>00233         {
+<a name="l00234"></a>00234           <span class="keywordflow">return</span> effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+<a name="l00235"></a>00235         }
+<a name="l00236"></a>00236       <span class="keyword">public</span>:
+<a name="l00237"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html#a377629b59dd5c2e9e58da30bddd7ab29a5a7001a96b862a92b71b2e8bf7af2c82">00237</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128 * 9};
+<a name="l00238"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html#a0f38d2c3a9c170e4c2b90e1c19a5319f">00238</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 17 * 128 * 9&gt;</a> table;
+<a name="l00239"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html#a27170de4b647fd51c4c795152406e3e8">00239</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights)
+<a name="l00240"></a>00240         {
+<a name="l00241"></a>00241           <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a8b78ad3a5b18a6a02970b4ca8c0dace2">dimension</a>(); ++i)
+<a name="l00242"></a>00242           {
+<a name="l00243"></a>00243             table[i] = weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a0e5c7874f7dbbe8ea2acdc1d230dc1ce">value</a>(i);
+<a name="l00244"></a>00244           }
+<a name="l00245"></a>00245         }
+<a name="l00246"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYAttack.html#a70b12dc8472001319568bbeae80ccf38">00246</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00247"></a>00247                         <span class="keywordtype">int</span> black_effect, <span class="keywordtype">int</span> black_piece,
+<a name="l00248"></a>00248                         <span class="keywordtype">int</span> white_effect, <span class="keywordtype">int</span> white_piece)
+<a name="l00249"></a>00249         {
+<a name="l00250"></a>00250           <span class="comment">// ugly hack.  -1 is attack.  0 &gt;= is defense</span>
+<a name="l00251"></a>00251             <span class="keywordflow">return</span> table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(10 - state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>&gt;().y(),
+<a name="l00252"></a>00252                                black_effect, black_piece)] -
+<a name="l00253"></a>00253               table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>&gt;().y(),
+<a name="l00254"></a>00254                           white_effect, white_piece)];
+<a name="l00255"></a>00255         }
+<a name="l00256"></a>00256       };
+<a name="l00257"></a>00257 
+<a name="l00258"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html">00258</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html">King25EffectYDefense</a>
+<a name="l00259"></a>00259       {
+<a name="l00260"></a>00260       <span class="keyword">private</span>:
+<a name="l00261"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html#ad262437ffc575453a38f3857d450672d">00261</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> king_y, <span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count)
+<a name="l00262"></a>00262         {
+<a name="l00263"></a>00263           <span class="keywordflow">return</span> effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+<a name="l00264"></a>00264         }
+<a name="l00265"></a>00265       <span class="keyword">public</span>:
+<a name="l00266"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html#af8fa3363645017a41d0615f589ce09e9a01ac8f67b814d7624e7ad34cd6d4455e">00266</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128 * 9};
+<a name="l00267"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html#a170b944112bc91b99f74a420965ec6f8">00267</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 17 * 128 * 9&gt;</a> table;
+<a name="l00268"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html#a019f1c923b00f40829891726e2058c09">00268</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights,<span class="keywordtype">int</span> stage)
+<a name="l00269"></a>00269         {
+<a name="l00270"></a>00270           <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a8b78ad3a5b18a6a02970b4ca8c0dace2">dimension</a>(); ++i)
+<a name="l00271"></a>00271           {
+<a name="l00272"></a>00272             table[i][stage] = weights.<a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html#a0e5c7874f7dbbe8ea2acdc1d230dc1ce">value</a>(i);
+<a name="l00273"></a>00273           }
+<a name="l00274"></a>00274         }
+<a name="l00275"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectYDefense.html#a6bd19e78a8a948bc465a7f908af5fbaa">00275</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00276"></a>00276                         <span class="keywordtype">int</span> black_effect, <span class="keywordtype">int</span> black_piece,
+<a name="l00277"></a>00277                         <span class="keywordtype">int</span> white_effect, <span class="keywordtype">int</span> white_piece)
+<a name="l00278"></a>00278         {
+<a name="l00279"></a>00279           <span class="keywordflow">return</span> table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>&gt;().y(),
+<a name="l00280"></a>00280                              black_effect, black_piece)] -
+<a name="l00281"></a>00281             table[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(10 - state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>&gt;().y(),
+<a name="l00282"></a>00282                         white_effect, white_piece)];
+<a name="l00283"></a>00283         }
+<a name="l00284"></a>00284       };
+<a name="l00285"></a>00285 
+<a name="l00286"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html">00286</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html">King25EffectY</a>
+<a name="l00287"></a>00287       {
+<a name="l00288"></a>00288       <span class="keyword">public</span>:
+<a name="l00289"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html#a498cb75bf56e708c98197522ce23b25ca8d796555ae835bb1bbd63656d1144780">00289</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 17 * 128 * 2 * 9};
+<a name="l00290"></a>00290       <span class="keyword">private</span>:
+<a name="l00291"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html#a65240678c9dc18c93f01435e407728fc">00291</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> king_y, <span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count)
+<a name="l00292"></a>00292         {
+<a name="l00293"></a>00293           <span class="keywordflow">return</span> effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+<a name="l00294"></a>00294         }
+<a name="l00295"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html#a55bd354ff91c58bf6f03bf95570b0268">00295</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;int, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a>/2&gt; <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>;
+<a name="l00296"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html#ae3175cd893cd826bbb094e713ebbdfec">00296</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;int, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a>/2&gt; <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>;
+<a name="l00297"></a>00297       <span class="keyword">public</span>:
+<a name="l00298"></a>00298         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00299"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY.html#a88c785786ecb56f23cdffdcdc290fdb0">00299</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00300"></a>00300                         <span class="keywordtype">int</span> black_attack_effect, <span class="keywordtype">int</span> black_attack_piece,
+<a name="l00301"></a>00301                         <span class="keywordtype">int</span> white_attack_effect, <span class="keywordtype">int</span> white_attack_piece,
+<a name="l00302"></a>00302                         <span class="keywordtype">int</span> black_defense_effect, <span class="keywordtype">int</span> black_defense_piece,
+<a name="l00303"></a>00303                         <span class="keywordtype">int</span> white_defense_effect, <span class="keywordtype">int</span> white_defense_piece)
+<a name="l00304"></a>00304         {
+<a name="l00305"></a>00305           <span class="keywordflow">return</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(10 - state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>&gt;().y(),
+<a name="l00306"></a>00306                                     black_attack_effect, black_attack_piece)] -
+<a name="l00307"></a>00307             <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a3127f2dbff4611e910853795a5eccf2b">attack_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>&gt;().y(),
+<a name="l00308"></a>00308                                white_attack_effect, white_attack_piece)] +
+<a name="l00309"></a>00309             <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>&gt;().y(),
+<a name="l00310"></a>00310                                 black_defense_effect, black_defense_piece)] -
+<a name="l00311"></a>00311             <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#adc167ddc71550d48b58b7542e78c15d0">defense_table</a>[<a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(10 - state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>&gt;().y(),
+<a name="l00312"></a>00312                                 white_defense_effect, white_defense_piece)];
+<a name="l00313"></a>00313         }
+<a name="l00314"></a>00314       };
+<a name="l00315"></a>00315 
+<a name="l00316"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html">00316</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html">King25Effect2</a>
+<a name="l00317"></a>00317       {
+<a name="l00318"></a>00318       <span class="keyword">public</span>:
+<a name="l00319"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html#a0595bc66f94104b5e932c286258258caa5612adb6f01099cd115f02e446926c7e">00319</a>         <span class="keyword">enum</span> { ONE_DIM = 17 * 13 * 64, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00320"></a>00320       <span class="keyword">private</span>:
+<a name="l00321"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html#ad6df469f396998ef5c91d01f6dcdb49f">00321</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count,
+<a name="l00322"></a>00322                          <span class="keywordtype">int</span> stand_count)
+<a name="l00323"></a>00323         {
+<a name="l00324"></a>00324           <span class="keywordflow">return</span> (effect + 64 * piece_count) * 13 + stand_count;
+<a name="l00325"></a>00325         }
+<a name="l00326"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html#ace121064569ae29a3a7094d0eb132ab2">00326</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, ONE_DIM&gt;</a> table;
+<a name="l00327"></a>00327       <span class="keyword">public</span>:
+<a name="l00328"></a>00328         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00329"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect2.html#a90ad895c416e78de5d2d19b118f68ee0">00329</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(
+<a name="l00330"></a>00330           <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;,
+<a name="l00331"></a>00331           <span class="keywordtype">int</span> black_attack_effect, <span class="keywordtype">int</span> black_attack_piece,
+<a name="l00332"></a>00332           <span class="keywordtype">int</span> white_attack_effect, <span class="keywordtype">int</span> white_attack_piece,
+<a name="l00333"></a>00333           <span class="keywordtype">int</span> black_stand_count, <span class="keywordtype">int</span> white_stand_count)
+<a name="l00334"></a>00334         {
+<a name="l00335"></a>00335           <span class="keyword">const</span> <span class="keywordtype">int</span> black_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_attack_effect,
+<a name="l00336"></a>00336                                         black_attack_piece,
+<a name="l00337"></a>00337                                         black_stand_count);
+<a name="l00338"></a>00338           <span class="keyword">const</span> <span class="keywordtype">int</span> white_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_attack_effect,
+<a name="l00339"></a>00339                                         white_attack_piece,
+<a name="l00340"></a>00340                                         white_stand_count);
+<a name="l00341"></a>00341           <span class="keywordflow">return</span> table[black_index] - table[white_index];
+<a name="l00342"></a>00342         }
+<a name="l00343"></a>00343       };
+<a name="l00344"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html">00344</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html">King25EffectY2</a>
+<a name="l00345"></a>00345       {
+<a name="l00346"></a>00346       <span class="keyword">public</span>:
+<a name="l00347"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html#a4346ccc55e1aa5a266e3505f2c8688eba381decda9df56e40faac7e6de3d61167">00347</a>         <span class="keyword">enum</span> { ONE_DIM = 17 * 13 * 64 * 9, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00348"></a>00348       <span class="keyword">private</span>:
+<a name="l00349"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html#abb695afac9af330c306a21131aedc56c">00349</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> king_y, <span class="keywordtype">int</span> effect, <span class="keywordtype">int</span> piece_count,
+<a name="l00350"></a>00350                          <span class="keywordtype">int</span> stand_count)
+<a name="l00351"></a>00351         {
+<a name="l00352"></a>00352           <span class="keywordflow">return</span> ((effect + 64 * piece_count) * 13 + stand_count) * 9 +
+<a name="l00353"></a>00353             (king_y - 1);
+<a name="l00354"></a>00354         }
+<a name="l00355"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html#abd5924bd8dafde7e82ab5b88b0027a76">00355</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, ONE_DIM&gt;</a> table;
+<a name="l00356"></a>00356       <span class="keyword">public</span>:
+<a name="l00357"></a>00357         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00358"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectY2.html#a8161038f45db5871b1cfb056ef56c57c">00358</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(
+<a name="l00359"></a>00359           <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00360"></a>00360           <span class="keywordtype">int</span> black_attack_effect, <span class="keywordtype">int</span> black_attack_piece,
+<a name="l00361"></a>00361           <span class="keywordtype">int</span> white_attack_effect, <span class="keywordtype">int</span> white_attack_piece,
+<a name="l00362"></a>00362           <span class="keywordtype">int</span> black_stand_count, <span class="keywordtype">int</span> white_stand_count)
+<a name="l00363"></a>00363         {
+<a name="l00364"></a>00364           <span class="keyword">const</span> <span class="keywordtype">int</span> black_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(10 - state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>&gt;().y(),
+<a name="l00365"></a>00365                                         black_attack_effect, black_attack_piece,
+<a name="l00366"></a>00366                                         black_stand_count);
+<a name="l00367"></a>00367           <span class="keyword">const</span> <span class="keywordtype">int</span> white_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>&gt;().y(),
+<a name="l00368"></a>00368                                         white_attack_effect, white_attack_piece,
+<a name="l00369"></a>00369                                         white_stand_count);
+<a name="l00370"></a>00370           <span class="keywordflow">return</span> table[black_index] - table[white_index];
+<a name="l00371"></a>00371         }
+<a name="l00372"></a>00372       };
+<a name="l00373"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html">00373</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html">King25EffectSupported</a>
+<a name="l00374"></a>00374       {
+<a name="l00375"></a>00375       <span class="keyword">public</span>:
+<a name="l00376"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html#ae64f607abd92236a630117813b3bafa4aa91692a6932db4fbcade1906e208a041">00376</a>         <span class="keyword">enum</span> { ONE_DIM = 17 * 17, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00377"></a>00377       <span class="keyword">private</span>:
+<a name="l00378"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html#aa15fa46fe51f749bc14d348215567ee2">00378</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> piece_count, <span class="keywordtype">int</span> supported)
+<a name="l00379"></a>00379         {
+<a name="l00380"></a>00380           <span class="keywordflow">return</span> supported * 17 + piece_count;
+<a name="l00381"></a>00381         }
+<a name="l00382"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html#a4e1f7a75ea0428fe86b525ee7a7219bd">00382</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, ONE_DIM&gt;</a> table;
+<a name="l00383"></a>00383       <span class="keyword">public</span>:
+<a name="l00384"></a>00384         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00385"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupported.html#a7f9865ea98ea32a89f0772f028e197cf">00385</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(
+<a name="l00386"></a>00386           <span class="keywordtype">int</span> black_attack_piece,
+<a name="l00387"></a>00387           <span class="keywordtype">int</span> white_attack_piece,
+<a name="l00388"></a>00388           <span class="keywordtype">int</span> black_attack_supported_piece, <span class="keywordtype">int</span> white_attack_supported_piece)
+<a name="l00389"></a>00389         {
+<a name="l00390"></a>00390           <span class="keyword">const</span> <span class="keywordtype">int</span> black_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_attack_piece,
+<a name="l00391"></a>00391                                         black_attack_supported_piece);
+<a name="l00392"></a>00392           <span class="keyword">const</span> <span class="keywordtype">int</span> white_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_attack_piece,
+<a name="l00393"></a>00393                                         white_attack_supported_piece);
+<a name="l00394"></a>00394           <span class="keywordflow">return</span> table[black_index] - table[white_index];
+<a name="l00395"></a>00395         }
+<a name="l00396"></a>00396       };
+<a name="l00397"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html">00397</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html">King25EffectSupportedY</a>
+<a name="l00398"></a>00398       {
+<a name="l00399"></a>00399       <span class="keyword">public</span>:
+<a name="l00400"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html#ada9500be2b19fac926ac5750c8c13b0fac35addb51c7d3d456e606e5abf2c69e1">00400</a>         <span class="keyword">enum</span> { ONE_DIM = 17 * 17 * 9, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00401"></a>00401       <span class="keyword">private</span>:
+<a name="l00402"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html#a28b47a390025cd3ba2abfeb82dbbce8c">00402</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> piece_count, <span class="keywordtype">int</span> supported, <span class="keywordtype">int</span> y)
+<a name="l00403"></a>00403         {
+<a name="l00404"></a>00404           <span class="keywordflow">return</span> (supported * 17 + piece_count) * 9 + y - 1;
+<a name="l00405"></a>00405         }
+<a name="l00406"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html#a8a9186bdadd8ddfd90a9d2cde7761e43">00406</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, ONE_DIM&gt;</a> table;
+<a name="l00407"></a>00407       <span class="keyword">public</span>:
+<a name="l00408"></a>00408         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00409"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectSupportedY.html#a78cef37c70454786aa4ee12894331183">00409</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(
+<a name="l00410"></a>00410           <span class="keywordtype">int</span> black_attack_piece,
+<a name="l00411"></a>00411           <span class="keywordtype">int</span> white_attack_piece,
+<a name="l00412"></a>00412           <span class="keywordtype">int</span> black_attack_supported_piece, <span class="keywordtype">int</span> white_attack_supported_piece,
+<a name="l00413"></a>00413           <span class="keywordtype">int</span> black_king_y, <span class="keywordtype">int</span> white_king_y)
+<a name="l00414"></a>00414         {
+<a name="l00415"></a>00415           <span class="keyword">const</span> <span class="keywordtype">int</span> black_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(black_attack_piece,
+<a name="l00416"></a>00416                                         black_attack_supported_piece,
+<a name="l00417"></a>00417                                         10 - white_king_y);
+<a name="l00418"></a>00418           <span class="keyword">const</span> <span class="keywordtype">int</span> white_index = <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(white_attack_piece,
+<a name="l00419"></a>00419                                         white_attack_supported_piece,
+<a name="l00420"></a>00420                                         black_king_y);
+<a name="l00421"></a>00421           <span class="keywordflow">return</span> table[black_index] - table[white_index];
+<a name="l00422"></a>00422         }
+<a name="l00423"></a>00423       };
+<a name="l00424"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html">00424</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html">King25EmptySquareNoEffect</a>
+<a name="l00425"></a>00425       {
+<a name="l00426"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html#ab60ad7bbf643b0da5d8e8294622c5af2ac9e5cdbb3e87d6d33d3ae905bbf5113c">00426</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 3 * 5 };
+<a name="l00427"></a>00427         <span class="keyword">template</span> &lt;Player defense&gt;
+<a name="l00428"></a>00428         <span class="keyword">static</span> <span class="keywordtype">int</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; table);
+<a name="l00429"></a>00429         <span class="keyword">template</span> &lt;Player defense&gt;
+<a name="l00430"></a>00430         <span class="keyword">static</span> std::pair&lt;int,int&gt; evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; opening, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; ending);
+<a name="l00431"></a>00431         <span class="keyword">static</span> std::pair&lt;CArray&lt;int,2&gt;, <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a> &gt;
+<a name="l00432"></a>00432         <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; opening, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; ending);
+<a name="l00433"></a>00433         <span class="keyword">static</span> std::pair&lt;CArray&lt;int,2&gt;, <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a> &gt;
+<a name="l00434"></a>00434         <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move,
+<a name="l00435"></a>00435                        <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; opening, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; ending,
+<a name="l00436"></a>00436                        <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a>&amp; last_opening_value, <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a>&amp; last_ending_value);
+<a name="l00437"></a><a class="code" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html#ae9644809db222fe38a0dabe0d13814c3">00437</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> rel_x, <span class="keywordtype">int</span> rel_y)
+<a name="l00438"></a>00438         {
+<a name="l00439"></a>00439           <span class="keywordflow">return</span> (rel_y + 2) * 3 + std::abs(rel_x);
+<a name="l00440"></a>00440         }
+<a name="l00441"></a>00441         <span class="keyword">static</span> <span class="keywordtype">void</span> setUpBase(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths, <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; table);
+<a name="l00442"></a>00442       };
+<a name="l00443"></a>00443 
+<a name="l00444"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html">00444</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html">King25EmptySquareNoEffectOpening</a>
+<a name="l00445"></a>00445         : <span class="keyword">public</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html">King25EmptySquareNoEffect</a>
+<a name="l00446"></a>00446       {
+<a name="l00447"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html#ac9e07dd7b211836b7d5ec9ae26fc2d1d">00447</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a> table;
+<a name="l00448"></a>00448       <span class="keyword">public</span>:
+<a name="l00449"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html#af13030cf2a4435ce19e418238e9073b4">00449</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html#af13030cf2a4435ce19e418238e9073b4">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths) { setUpBase(weigths, table); }
+<a name="l00450"></a>00450         <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00451"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html#a64d23b58f10dc0965e98fb9f351bf9bb">00451</a>         <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectOpening.html#a64d23b58f10dc0965e98fb9f351bf9bb">weights</a>() { <span class="keywordflow">return</span> table; }
+<a name="l00452"></a>00452       };
+<a name="l00453"></a>00453 
+<a name="l00454"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html">00454</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html">King25EmptySquareNoEffectEnding</a>
+<a name="l00455"></a>00455         : <span class="keyword">public</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffect.html">King25EmptySquareNoEffect</a>
+<a name="l00456"></a>00456       {
+<a name="l00457"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html#a6b854d90687e3d31f19e41548fe2f958">00457</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a> table;
+<a name="l00458"></a>00458       <span class="keyword">public</span>:
+<a name="l00459"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html#aecc9a7f2bb6e6c2d51117bf0b211732e">00459</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html#aecc9a7f2bb6e6c2d51117bf0b211732e">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths) { setUpBase(weigths, table); }
+<a name="l00460"></a>00460         <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int,2&gt;</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00461"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html#a3229ec904e0d43e3ebf54cc1b81b6d10">00461</a>         <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 15&gt;</a>&amp; <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptySquareNoEffectEnding.html#a3229ec904e0d43e3ebf54cc1b81b6d10">weights</a>() { <span class="keywordflow">return</span> table; }
+<a name="l00462"></a>00462       };
+<a name="l00463"></a>00463 
+<a name="l00464"></a>00464       <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> Opening&gt;
+<a name="l00465"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html">00465</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html">King25EmptyAbs</a>
+<a name="l00466"></a>00466       {
+<a name="l00467"></a>00467       <span class="keyword">public</span>:
+<a name="l00468"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html#a5e3acc122636231b82fbb927a4e5a4efaf14c13a31f2a63d43ede27193787fbeb">00468</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 5 * 5 * 5 * 9 };
+<a name="l00469"></a>00469       <span class="keyword">private</span>:
+<a name="l00470"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html#ac3b61a6c8ab601399727faa5f8ea6599">00470</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 1125&gt;</a> table;
+<a name="l00471"></a>00471         <span class="keyword">template</span> &lt;Player player&gt;
+<a name="l00472"></a>00472         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<a class="code" href="classosl_1_1Square.html">Square</a> king,
+<a name="l00473"></a>00473                          <a class="code" href="classosl_1_1Square.html">Square</a> target);
+<a name="l00474"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html#ab3b38f2226d617fc61c942e983bad38d">00474</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<a class="code" href="classosl_1_1Square.html">Square</a> king,
+<a name="l00475"></a>00475                          <a class="code" href="classosl_1_1Square.html">Square</a> target, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player) {
+<a name="l00476"></a>00476           <span class="keywordflow">if</span> (player == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>)
+<a name="l00477"></a>00477             <span class="keywordflow">return</span> index&lt;BLACK&gt;(king, target);
+<a name="l00478"></a>00478           <span class="keywordflow">else</span>
+<a name="l00479"></a>00479             <span class="keywordflow">return</span> index&lt;WHITE&gt;(king, target);
+<a name="l00480"></a>00480         }
+<a name="l00481"></a>00481         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00482"></a>00482         <span class="keyword">static</span> <span class="keywordtype">int</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00483"></a>00483       <span class="keyword">public</span>:
+<a name="l00484"></a>00484         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(
+<a name="l00485"></a>00485           <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> moved,
+<a name="l00486"></a>00486           <span class="keywordtype">int</span> last_value);
+<a name="l00487"></a>00487         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00488"></a>00488         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00489"></a>00489       };
+<a name="l00490"></a>00490 
+<a name="l00491"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbsOpening.html">00491</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbsOpening.html">King25EmptyAbsOpening</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html">King25EmptyAbs</a>&lt;true&gt;
+<a name="l00492"></a>00492       {
+<a name="l00493"></a>00493       };
+<a name="l00494"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbsEnding.html">00494</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbsEnding.html">King25EmptyAbsEnding</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EmptyAbs.html">King25EmptyAbs</a>&lt;false&gt;
+<a name="l00495"></a>00495       {
+<a name="l00496"></a>00496       };
+<a name="l00497"></a>00497 
+<a name="l00498"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004">00498</a>       <span class="keyword">enum</span> <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004">EffectState</a>
+<a name="l00499"></a>00499       {
+<a name="l00500"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7cd6b9015c9125141bdb93047fd727b2">00500</a>         NO_ATTACK_DEFENSE_0,
+<a name="l00501"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7e8c2b024abd4eb9df8e33a7ea3c1375">00501</a>         NO_ATTACK_DEFENSE_1,
+<a name="l00502"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004aaa54c3061d0433081df03a315951de73">00502</a>         NO_ATTACK_DEFENSE_2,
+<a name="l00503"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004aa83e7bd230acc9008531b240cbacdc23">00503</a>         ATTACK_DIFF_N2,
+<a name="l00504"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f7de1d0a7c6bf64231e9645c2445f64">00504</a>         ATTACK_DIFF_N1,
+<a name="l00505"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004ab9f8093578c1ca3f5e53d3ef839584c3">00505</a>         ATTACK_DIFF_0,
+<a name="l00506"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a1f05c1a3db11ed6070b87504208dc1fb">00506</a>         ATTACK_DIFF_1,
+<a name="l00507"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004ae7046e2f2fb9a72f29ff6de14c45dece">00507</a>         ATTACK_DIFF_2,
+<a name="l00508"></a><a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">00508</a>         STATE_MAX, <span class="comment">// 8</span>
+<a name="l00509"></a>00509       };
+<a name="l00510"></a>00510       <span class="keyword">template</span> &lt;<span class="keywordtype">int</span> Stage&gt;
+<a name="l00511"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html">00511</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html">King25EffectEach</a>
+<a name="l00512"></a>00512       {
+<a name="l00513"></a>00513       <span class="keyword">public</span>:
+<a name="l00514"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html#a8385aac72e0c222648f764353348806aa9b0e907c5a129f6fcccce71aef863e8f">00514</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 5 * 3 * <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">STATE_MAX</a> * 3 };
+<a name="l00515"></a>00515       <span class="keyword">private</span>:
+<a name="l00516"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html#a9812755ff70f11d3cdb0502ee9ed88df">00516</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5 * 3 * 8 * 3&gt;</a> table;
+<a name="l00517"></a>00517         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00518"></a>00518         <span class="keyword">static</span> <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004">EffectState</a> effectState(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00519"></a>00519                                        <a class="code" href="classosl_1_1Square.html">Square</a> target);
+<a name="l00520"></a>00520         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00521"></a>00521         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <a class="code" href="classosl_1_1Square.html">Square</a> king,
+<a name="l00522"></a>00522                          <a class="code" href="classosl_1_1Square.html">Square</a> target);
+<a name="l00523"></a>00523         <span class="keyword">template</span> &lt;osl::Player Defense&gt;
+<a name="l00524"></a>00524         <span class="keyword">static</span> <span class="keywordtype">int</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00525"></a>00525       <span class="keyword">public</span>:
+<a name="l00526"></a>00526         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00527"></a>00527         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00528"></a>00528       };
+<a name="l00529"></a>00529 
+<a name="l00530"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachOpening.html">00530</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachOpening.html">King25EffectEachOpening</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html">King25EffectEach</a>&lt;0&gt;
+<a name="l00531"></a>00531       {
+<a name="l00532"></a>00532       };
+<a name="l00533"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachMidgame.html">00533</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachMidgame.html">King25EffectEachMidgame</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html">King25EffectEach</a>&lt;1&gt;
+<a name="l00534"></a>00534       {
+<a name="l00535"></a>00535       };
+<a name="l00536"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachEnding.html">00536</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachEnding.html">King25EffectEachEnding</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEach.html">King25EffectEach</a>&lt;2&gt;
+<a name="l00537"></a>00537       {
+<a name="l00538"></a>00538       };
+<a name="l00539"></a>00539 
+<a name="l00540"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothOpening.html">00540</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothOpening.html">King25EffectEachBothOpening</a>
+<a name="l00541"></a>00541       {
+<a name="l00542"></a>00542       <span class="keyword">public</span>:
+<a name="l00543"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothOpening.html#a0cb849713c55401946870fce8c43da87a5336fef46f417c4ca73d15241487c0a0">00543</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 5 * 3 * <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">STATE_MAX</a> * 3 };
+<a name="l00544"></a>00544         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00545"></a>00545       };
+<a name="l00546"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame.html">00546</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame.html">King25EffectEachBothMidgame</a>
+<a name="l00547"></a>00547       {
+<a name="l00548"></a>00548       <span class="keyword">public</span>:
+<a name="l00549"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame.html#a3b636b914a00a090904d441ac3a25641a7ab7aa71ce49afde7ca7d26eae71d590">00549</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 5 * 3 * <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">STATE_MAX</a> * 3 };
+<a name="l00550"></a>00550         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00551"></a>00551       };
+<a name="l00552"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame2.html">00552</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame2.html">King25EffectEachBothMidgame2</a>
+<a name="l00553"></a>00553       {
+<a name="l00554"></a>00554       <span class="keyword">public</span>:
+<a name="l00555"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame2.html#a7a165d555031f14ada6dfd5dab42cd54a58309f85c3e6b6f09e99956b2054b531">00555</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 5 * 3 * <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">STATE_MAX</a> * 3 };
+<a name="l00556"></a>00556         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00557"></a>00557       };
+<a name="l00558"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothEnding.html">00558</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothEnding.html">King25EffectEachBothEnding</a>
+<a name="l00559"></a>00559       {
+<a name="l00560"></a>00560       <span class="keyword">public</span>:
+<a name="l00561"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothEnding.html#a07a1c766b7db06d0bb8aa088781b3e98af891dbaeaf8bf544c8edee4f50eaf628">00561</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = 5 * 3 * <a class="code" href="namespaceosl_1_1eval_1_1ml.html#acda9ab2a6a0a3c0207de8dc5ec9ec004a7f0269b06c87620e5a3ea26799abe303">STATE_MAX</a> * 3 };
+<a name="l00562"></a>00562         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00563"></a>00563       };
+<a name="l00564"></a>00564 
+<a name="l00565"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html">00565</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html">King25EffectEachBoth</a>
+<a name="l00566"></a>00566       {
+<a name="l00567"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8">00567</a>         <span class="keyword">enum</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8">EffectState</a>
+<a name="l00568"></a>00568         {
+<a name="l00569"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8aeb8a7912dfdef720fac69edfe3efcdba">00569</a>           NO_ATTACK_DEFENSE_0,
+<a name="l00570"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8ad7b15e262f0f65dfa8457bfd55b19f38">00570</a>           NO_ATTACK_DEFENSE_1,
+<a name="l00571"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8a3c571746582ce74661e05a4d9b810443">00571</a>           NO_ATTACK_DEFENSE_2,
+<a name="l00572"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8aaa00f6c68d07ec318fe22730d1e3aa97">00572</a>           ATTACK_DIFF_N2,
+<a name="l00573"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8abc3e9b31a489790155a89816396da164">00573</a>           ATTACK_DIFF_N1,
+<a name="l00574"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8a4b39361160179c59f611f6b56ffd185d">00574</a>           ATTACK_DIFF_0,
+<a name="l00575"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8aea68fac41eee4647de8a12548cc107ab">00575</a>           ATTACK_DIFF_1,
+<a name="l00576"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8a2d1fcc3439ffe3027abd536fea2ba09e">00576</a>           ATTACK_DIFF_2,
+<a name="l00577"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad144f95ae608d586be3899356e5093b8a82ccb725d5529213ad7e015ca22ad5bb">00577</a>           STATE_MAX, <span class="comment">// 8</span>
+<a name="l00578"></a>00578         };
+<a name="l00579"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#adb605fb2675dc0e59bb68cb94ce91d02">00579</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothOpening.html">King25EffectEachBothOpening</a>;
+<a name="l00580"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a31787832059054ccae88c6e2d0e1b5e5">00580</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame.html">King25EffectEachBothMidgame</a>;
+<a name="l00581"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#ad1e13254a888cc5708128c267fa0b13a">00581</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothMidgame2.html">King25EffectEachBothMidgame2</a>;
+<a name="l00582"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a3b28686e57cd92bcd05266473ef09d45">00582</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBothEnding.html">King25EffectEachBothEnding</a>;
+<a name="l00583"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a863daef6ea97b6654b2d90659ba2cced">00583</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachXY.html">King25EffectEachXY</a>;
+<a name="l00584"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#acdfa7517b29b7222b36031018d52cef8">00584</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachKXY.html">King25EffectEachKXY</a>;
+<a name="l00585"></a>00585       <span class="keyword">private</span>:
+<a name="l00586"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a5404ab6390f401ff57a8d5b768f1653c">00586</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 5 * 3 * 8 * 3&gt;</a> table;
+<a name="l00587"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a26061407cff8b93d98a40f3a70a4ecc4">00587</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3000&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>;
+<a name="l00588"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a1a06455e46f77319abb19b193c59583f">00588</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3240&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>;
+<a name="l00589"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#acc613ca64a265f91a4d2d5a76736cc33">00589</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 27000&gt;</a> xy_table;
+<a name="l00590"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachBoth.html#a25900159e9facc323646ce3d3545ba6b">00590</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 256&gt;</a> effect_state_table;
+<a name="l00591"></a>00591         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00592"></a>00592         <span class="keyword">static</span> <span class="keywordtype">int</span> effectStateIndex3(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00593"></a>00593                                      <a class="code" href="classosl_1_1Square.html">Square</a> target);
+<a name="l00594"></a>00594         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00595"></a>00595         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, 
+<a name="l00596"></a>00596                           <a class="code" href="classosl_1_1Square.html">Square</a> target,
+<a name="l00597"></a>00597                           <span class="keywordtype">int</span> &amp;index_xy,
+<a name="l00598"></a>00598                           <span class="keywordtype">int</span> rel_y, <span class="keywordtype">int</span> king_x, <span class="keywordtype">int</span> king_y, <span class="keywordtype">int</span> x_diff
+<a name="l00599"></a>00599           );
+<a name="l00600"></a>00600         <span class="keyword">template</span> &lt;osl::Player Defense&gt;
+<a name="l00601"></a>00601         <span class="keyword">static</span> <span class="keywordtype">void</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00602"></a>00602                             <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&amp; out);
+<a name="l00603"></a>00603       <span class="keyword">public</span>:
+<a name="l00604"></a>00604         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00605"></a>00605                          <a class="code" href="namespaceosl.html#a4d67899055a08cc2f83bdefa2c24b8f2">MultiIntPair</a> &amp;out);
+<a name="l00606"></a>00606         <span class="keyword">static</span> <span class="keywordtype">void</span>
+<a name="l00607"></a>00607         <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move,
+<a name="l00608"></a>00608                        <a class="code" href="namespaceosl.html#a4d67899055a08cc2f83bdefa2c24b8f2">MultiIntPair</a> &amp; values);
+<a name="l00609"></a>00609       };
+<a name="l00610"></a>00610 
+<a name="l00611"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachXY.html">00611</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachXY.html">King25EffectEachXY</a>
+<a name="l00612"></a>00612       {
+<a name="l00613"></a>00613       <span class="keyword">public</span>:
+<a name="l00614"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachXY.html#a770da34593269db0b43d12efc12b3bc4abd2c1c0d211dc40820534068e820ac0b">00614</a>         <span class="keyword">enum</span> { X_DIM = 3000, Y_DIM = 3240, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = (X_DIM + Y_DIM) * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a>};
+<a name="l00615"></a>00615         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00616"></a>00616       };
+<a name="l00617"></a>00617 
+<a name="l00618"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachKXY.html">00618</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachKXY.html">King25EffectEachKXY</a>
+<a name="l00619"></a>00619       {
+<a name="l00620"></a>00620       <span class="keyword">public</span>:
+<a name="l00621"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectEachKXY.html#ae7211df0d904d0e52fa100a80db08cb3a03b471b4f2d8e235b37bf7e358ea0f8b">00621</a>         <span class="keyword">enum</span> { ONE_DIM = 27000, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00622"></a>00622         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weigths);
+<a name="l00623"></a>00623       };
+<a name="l00624"></a>00624 
+<a name="l00625"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html">00625</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html">King3Pieces</a>
+<a name="l00626"></a>00626       {
+<a name="l00627"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#ab5d98356d921e2aaafdd46d5577b1ee1">00627</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html">King3PiecesXY</a>;
+<a name="l00628"></a>00628       <span class="keyword">public</span>:
+<a name="l00629"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#a817bba1227bd2ab57c26164f730bf234a23915ad4d5d02774e09065dc7b4b856e">00629</a>         <span class="keyword">enum</span> { ONE_DIM = 3072, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00630"></a>00630         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00631"></a>00631         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00632"></a>00632         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac36c0f60a1ec4de47913f82ac87d1149">evalWithUpdate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00633"></a>00633                                         <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move,
+<a name="l00634"></a>00634                                         <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;last_value);
+<a name="l00635"></a>00635       <span class="keyword">private</span>:
+<a name="l00636"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#afee4a8114449efb2ca32471b46bc1eae">00636</a>         <span class="keyword">enum</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#afee4a8114449efb2ca32471b46bc1eae">Direction</a>
+<a name="l00637"></a>00637         {
+<a name="l00638"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#afee4a8114449efb2ca32471b46bc1eaea767a7c0765f9a8c5fcf5e88e50eedc67">00638</a>           HORIZONTAL = 0,
+<a name="l00639"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#afee4a8114449efb2ca32471b46bc1eaeae2bb5b14f7c735f988491e4f624212e1">00639</a>           VERTICAL,
+<a name="l00640"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#afee4a8114449efb2ca32471b46bc1eaeaff8d8db3216310ec4ef1e5dd1e77b28b">00640</a>           DIAGONAL,
+<a name="l00641"></a>00641         };
+<a name="l00642"></a>00642         <span class="keyword">template</span> &lt;Player King, Direction Dir&gt;
+<a name="l00643"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#ac14731e43ec81439b7cba82330e72726">00643</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> p1, <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> p2)
+<a name="l00644"></a>00644         {
+<a name="l00645"></a>00645           <span class="keywordflow">if</span> (King == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>)
+<a name="l00646"></a>00646           {
+<a name="l00647"></a>00647             p1 = <a class="code" href="namespaceosl.html#af3351f5dee07751f5692bbf5c130180b" title="Pieceの時にはowner を反転する.">altIfPiece</a>(p1);
+<a name="l00648"></a>00648             p2 = <a class="code" href="namespaceosl.html#af3351f5dee07751f5692bbf5c130180b" title="Pieceの時にはowner を反転する.">altIfPiece</a>(p2);
+<a name="l00649"></a>00649           }
+<a name="l00650"></a>00650           <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(p1) * 32 + <a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(p2) + 1024 * Dir;
+<a name="l00651"></a>00651         }
+<a name="l00652"></a>00652         <span class="keyword">template</span> &lt;Player King, Direction Dir&gt;
+<a name="l00653"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#a22e305999846013bf59e08f5540a0bae">00653</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexY(<span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king_position,
+<a name="l00654"></a>00654                           <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> p1, <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> p2)
+<a name="l00655"></a>00655         {
+<a name="l00656"></a>00656           <span class="keywordflow">if</span> (King == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>)
+<a name="l00657"></a>00657           {
+<a name="l00658"></a>00658             p1 = <a class="code" href="namespaceosl.html#af3351f5dee07751f5692bbf5c130180b" title="Pieceの時にはowner を反転する.">altIfPiece</a>(p1);
+<a name="l00659"></a>00659             p2 = <a class="code" href="namespaceosl.html#af3351f5dee07751f5692bbf5c130180b" title="Pieceの時にはowner を反転する.">altIfPiece</a>(p2);
+<a name="l00660"></a>00660           }
+<a name="l00661"></a>00661           <span class="keyword">const</span> <span class="keywordtype">int</span> king_y = (King == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? king_position.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() :
+<a name="l00662"></a>00662                               10 - king_position.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>());
+<a name="l00663"></a>00663           <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(p1) * 32 + <a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(p2) + 1024 * Dir
+<a name="l00664"></a>00664             + (king_y - 1) * 32 * 32 * 3;
+<a name="l00665"></a>00665         }
+<a name="l00666"></a>00666         <span class="keyword">template</span> &lt;Player King, Direction Dir&gt;
+<a name="l00667"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#ae92c8d391291d972d8a51f49d9a5eb72">00667</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexX(<span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> king_position,
+<a name="l00668"></a>00668                           <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> p1, <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> p2)
+<a name="l00669"></a>00669         {
+<a name="l00670"></a>00670           <span class="keywordflow">if</span> (King == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a>)
+<a name="l00671"></a>00671           {
+<a name="l00672"></a>00672             p1 = <a class="code" href="namespaceosl.html#af3351f5dee07751f5692bbf5c130180b" title="Pieceの時にはowner を反転する.">altIfPiece</a>(p1);
+<a name="l00673"></a>00673             p2 = <a class="code" href="namespaceosl.html#af3351f5dee07751f5692bbf5c130180b" title="Pieceの時にはowner を反転する.">altIfPiece</a>(p2);
+<a name="l00674"></a>00674           }
+<a name="l00675"></a>00675           <span class="keyword">const</span> <span class="keywordtype">int</span> king_x = (king_position.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt; 5 ? 10 - king_position.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() :
+<a name="l00676"></a>00676                               king_position.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>());
+<a name="l00677"></a>00677           <span class="keywordflow">if</span> (Dir == HORIZONTAL &amp;&amp;
+<a name="l00678"></a>00678               ((King == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> &amp;&amp; king_position.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt;= 6) ||
+<a name="l00679"></a>00679                (King == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a> &amp;&amp; king_position.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt;= 4)))
+<a name="l00680"></a>00680           {
+<a name="l00681"></a>00681             <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O.">PtypeO</a> tmp = p1;
+<a name="l00682"></a>00682             p1 = p2; p2 = tmp;
+<a name="l00683"></a>00683           }
+<a name="l00684"></a>00684           <span class="keywordflow">return</span> <a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(p1) * 32 + <a class="code" href="namespaceosl.html#a77f590470263c3140274858bc865fa8a">ptypeOIndex</a>(p2) + 1024 * Dir
+<a name="l00685"></a>00685             + (king_x - 1) * 32 * 32 * 3;
+<a name="l00686"></a>00686         }
+<a name="l00687"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#a13a35c852edc78e3566a983d8f62405c">00687</a>         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> value(<span class="keywordtype">int</span> vertical_index, <span class="keywordtype">int</span> horizontal_index,
+<a name="l00688"></a>00688                                <span class="keywordtype">int</span> diagonal_index1, <span class="keywordtype">int</span> diagonal_index2,
+<a name="l00689"></a>00689                                <span class="keywordtype">int</span> vertical_index_x,  <span class="keywordtype">int</span> horizontal_index_x,
+<a name="l00690"></a>00690                                <span class="keywordtype">int</span> diagonal_index1_x, <span class="keywordtype">int</span> diagonal_index2_x,
+<a name="l00691"></a>00691                                <span class="keywordtype">int</span> vertical_index_y , <span class="keywordtype">int</span> horizontal_index_y,
+<a name="l00692"></a>00692                                <span class="keywordtype">int</span> diagonal_index1_y, <span class="keywordtype">int</span> diagonal_index2_y) 
+<a name="l00693"></a>00693         {
+<a name="l00694"></a>00694           <span class="keywordflow">return</span> table[vertical_index] + table[horizontal_index] +
+<a name="l00695"></a>00695             table[diagonal_index1] + table[diagonal_index2] +
+<a name="l00696"></a>00696             <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>[vertical_index_x] + <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>[horizontal_index_x] +
+<a name="l00697"></a>00697             <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>[diagonal_index1_x] + <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>[diagonal_index2_x] +
+<a name="l00698"></a>00698             <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>[vertical_index_y] + <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>[horizontal_index_y] +
+<a name="l00699"></a>00699             <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>[diagonal_index1_y] + <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>[diagonal_index2_y];
+<a name="l00700"></a>00700         }
+<a name="l00701"></a>00701         
+<a name="l00702"></a>00702         <span class="keyword">template</span> &lt;Player King&gt;
+<a name="l00703"></a>00703         <span class="keyword">static</span> <span class="keywordtype">void</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00704"></a>00704                             <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;result);
+<a name="l00705"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#a6f63e112f9f02ccd3252d4dfd4298cb8">00705</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3072&gt;</a> table;
+<a name="l00706"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#afa9372ee6907298e53af193a6680b343">00706</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 15360&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>;
+<a name="l00707"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3Pieces.html#ae38132dac481ede3bee2a651ce01448b">00707</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 27648&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>;
+<a name="l00708"></a>00708       };
+<a name="l00709"></a>00709 
+<a name="l00710"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html">00710</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html">King3PiecesXY</a>
+<a name="l00711"></a>00711       {
+<a name="l00712"></a>00712       <span class="keyword">public</span>:
+<a name="l00713"></a>00713         <span class="keyword">enum</span>
+<a name="l00714"></a>00714         {
+<a name="l00715"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html#ab8948d846c42dcbd28358289742450b1a3aadb8b803df101e32676a685d3a58e5">00715</a>           X_DIM = 32 * 32 * 3 * 5,
+<a name="l00716"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html#ab8948d846c42dcbd28358289742450b1ad06fe51dcfd60ffbeb1234f5f3683bdd">00716</a>           Y_DIM = 32 * 32 * 3 * 9,
+<a name="l00717"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html#ab8948d846c42dcbd28358289742450b1aabb107f29c8509d1178949c9f34c7e29">00717</a>           ONE_DIM = X_DIM + Y_DIM,
+<a name="l00718"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King3PiecesXY.html#ab8948d846c42dcbd28358289742450b1a183e4495ca5d08461e769ad6ecbe9602">00718</a>           <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a>,
+<a name="l00719"></a>00719         };
+<a name="l00720"></a>00720         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00721"></a>00721       };
+<a name="l00722"></a>00722 
+<a name="l00723"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html">00723</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html">KingMobility</a>
+<a name="l00724"></a>00724       {
+<a name="l00725"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#af3c9ed0005e6444e0e44d2680821fd37">00725</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithRook.html">KingMobilityWithRook</a>;
+<a name="l00726"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#a2f56838bb15486e90651c424edb53aa4">00726</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithBishop.html">KingMobilityWithBishop</a>;
+<a name="l00727"></a>00727       <span class="keyword">public</span>:
+<a name="l00728"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#ac1349ad72855c3d7ac0da4da763fbbd7a801c0dab620762079dd88e1aa611fc83">00728</a>         <span class="keyword">enum</span> { ONE_DIM = 3240, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00729"></a>00729         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00730"></a>00730         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00731"></a>00731       <span class="keyword">private</span>:
+<a name="l00732"></a>00732         <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00733"></a>00733         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00734"></a>00734         <span class="keyword">template</span>&lt;Direction Dir&gt;
+<a name="l00735"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#ac737b239b280d1defe815ae207808a43">00735</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> mobilityDir(<a class="code" href="classosl_1_1Square.html">Square</a> king,<a class="code" href="classosl_1_1Square.html">Square</a> target)
+<a name="l00736"></a>00736         {
+<a name="l00737"></a>00737           <span class="keywordflow">if</span>(Dir==<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>) <span class="keywordflow">return</span> king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-1;
+<a name="l00738"></a>00738           <span class="keywordflow">else</span> <span class="keywordflow">if</span>(Dir==<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>) <span class="keywordflow">return</span> target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-1;
+<a name="l00739"></a>00739           <span class="keywordflow">else</span> <span class="keywordflow">if</span>(Dir==<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a> || Dir==<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a> || Dir==<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>) <span class="keywordflow">return</span> target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-1;
+<a name="l00740"></a>00740           <span class="keywordflow">else</span> <span class="keywordflow">return</span> king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-1;
+<a name="l00741"></a>00741         }
+<a name="l00742"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#ab8851b48dd05567d1bb291d2d8b95362">00742</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3240&gt;</a> table;
+<a name="l00743"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#adb510334612af0ff368951f781bc7c38">00743</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3240&gt;</a> rook_table;
+<a name="l00744"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#adc476edf31186d2b2f63981a9790560e">00744</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3240&gt;</a> bishop_table;
+<a name="l00745"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobility.html#aa3be2d0ad2502ec62aed0067bea50b76">00745</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 3240&gt;</a> rook_bishop_table;
+<a name="l00746"></a>00746       };
+<a name="l00747"></a>00747 
+<a name="l00748"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithRook.html">00748</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithRook.html">KingMobilityWithRook</a>
+<a name="l00749"></a>00749       {
+<a name="l00750"></a>00750       <span class="keyword">public</span>:
+<a name="l00751"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithRook.html#a72c560fa8060b43460e430c7c6f093faab08340b2edcbcf790b5582efe3303595">00751</a>         <span class="keyword">enum</span> { ONE_DIM = 3240, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00752"></a>00752         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00753"></a>00753       };
+<a name="l00754"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithBishop.html">00754</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithBishop.html">KingMobilityWithBishop</a>
+<a name="l00755"></a>00755       {
+<a name="l00756"></a>00756       <span class="keyword">public</span>:
+<a name="l00757"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilityWithBishop.html#a2ad7e98e5cf21de826592e31914a1081a60323e63ae0c55d52eae06623b8dd27d">00757</a>         <span class="keyword">enum</span> { ONE_DIM = 3240, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00758"></a>00758         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00759"></a>00759       };
+<a name="l00760"></a>00760 
+<a name="l00761"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilitySum.html">00761</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilitySum.html">KingMobilitySum</a>
+<a name="l00762"></a>00762       {
+<a name="l00763"></a>00763       <span class="keyword">public</span>:
+<a name="l00764"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilitySum.html#ab075cf35513694a34fd75b0efe0ee27ca8450a05db9f8b3d01db25472018929d6">00764</a>         <span class="keyword">enum</span> { ONE_DIM = 2925, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00765"></a>00765         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00766"></a>00766         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00767"></a>00767       <span class="keyword">private</span>:
+<a name="l00768"></a>00768         <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00769"></a>00769         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l00770"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1KingMobilitySum.html#a40e5bba6a85d2cbd0b3311d93b176be1">00770</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 45*33&gt;</a> table;
+<a name="l00771"></a>00771       };
+<a name="l00772"></a>00772 
+<a name="l00773"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html">00773</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html">King25BothSide</a>
+<a name="l00774"></a>00774       {
+<a name="l00775"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#a8b0a0e3dcb97a927d16347f660f0be20">00775</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideX.html">King25BothSideX</a>;
+<a name="l00776"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#a417dc7c1d6f178ff24765f6eaa6d85b2">00776</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideY.html">King25BothSideY</a>;
+<a name="l00777"></a>00777       <span class="keyword">public</span>:
+<a name="l00778"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#abb4ad0bd36dc19c39081e4435a7a4b80a0f0c62a48b9acff7fbad89d6f7761396">00778</a>         <span class="keyword">enum</span> { ONE_DIM = 8192, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00779"></a>00779         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00780"></a>00780         <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00781"></a>00781         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00782"></a>00782                                 <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;effects);
+<a name="l00783"></a>00783         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00784"></a>00784                              <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;black,
+<a name="l00785"></a>00785                              <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;white);
+<a name="l00786"></a>00786       <span class="keyword">private</span>:
+<a name="l00787"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#ac79add7872ee71b3047aa80810aada3a">00787</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect1, <span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i)
+<a name="l00788"></a>00788         {
+<a name="l00789"></a>00789           assert(0 &lt;= effect1 &amp;&amp; effect1 &lt; 32);
+<a name="l00790"></a>00790           assert(0 &lt;= effect2 &amp;&amp; effect2 &lt; 32);
+<a name="l00791"></a>00791           <span class="keywordflow">return</span> effect1 + 32 * (effect2 + 32 * i);
+<a name="l00792"></a>00792         }
+<a name="l00793"></a>00793         <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00794"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#aaab93517b08bb3cf9f6d42e3d5723245">00794</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexX(<a class="code" href="classosl_1_1Square.html">Square</a> king, <span class="keywordtype">int</span> effect1, <span class="keywordtype">int</span> effect2,
+<a name="l00795"></a>00795                           <span class="keywordtype">int</span> i, <span class="keywordtype">int</span> j)
+<a name="l00796"></a>00796         {
+<a name="l00797"></a>00797           <span class="keyword">const</span> <span class="keywordtype">int</span> king_x = (king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt;= 6 ? 10 - king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() : king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>());
+<a name="l00798"></a>00798           <span class="keywordflow">if</span> ((P == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> &amp;&amp; king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt; 5) ||
+<a name="l00799"></a>00799               (P == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a> &amp;&amp; king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt; 5))
+<a name="l00800"></a>00800           {
+<a name="l00801"></a>00801             <span class="keyword">const</span> <span class="keywordtype">int</span> tmp = effect1;
+<a name="l00802"></a>00802             effect1 = effect2;
+<a name="l00803"></a>00803             effect2 = tmp;
+<a name="l00804"></a>00804             <span class="keyword">const</span> <span class="keywordtype">int</span> tmp2 = i;
+<a name="l00805"></a>00805             i = 4 - j;
+<a name="l00806"></a>00806             j = 4 - tmp2;
+<a name="l00807"></a>00807           }
+<a name="l00808"></a>00808           <span class="keywordflow">if</span> (i == 2)
+<a name="l00809"></a>00809             --j;
+<a name="l00810"></a>00810           <span class="keyword">const</span> <span class="keywordtype">int</span> combination = (i * 3 + j - 2);
+<a name="l00811"></a>00811           assert(0 &lt;= effect1 &amp;&amp; effect1 &lt; 32);
+<a name="l00812"></a>00812           assert(0 &lt;= effect2 &amp;&amp; effect2 &lt; 32);
+<a name="l00813"></a>00813           <span class="keywordflow">return</span> king_x - 1 + 5 * (effect1 + 32 *
+<a name="l00814"></a>00814                                    (effect2 + 32 * combination));
+<a name="l00815"></a>00815         }
+<a name="l00816"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#a5643362db739795282dac4594450da48">00816</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#a5643362db739795282dac4594450da48">indexX</a>(<span class="keywordtype">int</span> king_x,<span class="keywordtype">int</span> effect1,<span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i){
+<a name="l00817"></a>00817           <span class="keywordflow">return</span> king_x - 1 + 5 * (effect1 + 32 *
+<a name="l00818"></a>00818                                    (effect2 + 32 * i));
+<a name="l00819"></a>00819         }
+<a name="l00820"></a>00820         <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00821"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#aa6a1b6edfcc5a5b76c44b9d861657cab">00821</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexY(<a class="code" href="classosl_1_1Square.html">Square</a> king, <span class="keywordtype">int</span> effect1, <span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i)
+<a name="l00822"></a>00822         {
+<a name="l00823"></a>00823           <span class="keyword">const</span> <span class="keywordtype">int</span> king_y = (P == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() : 10 - king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>());
+<a name="l00824"></a>00824           assert(0 &lt;= effect1 &amp;&amp; effect1 &lt; 32);
+<a name="l00825"></a>00825           assert(0 &lt;= effect2 &amp;&amp; effect2 &lt; 32);
+<a name="l00826"></a>00826           <span class="keywordflow">return</span> king_y - 1 + 9 *(effect1 + 32 * (effect2 + 32 * i));
+<a name="l00827"></a>00827         }
+<a name="l00828"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#a668c1d1ccc800d20302e139b4ae298bc">00828</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#a668c1d1ccc800d20302e139b4ae298bc">indexY</a>(<span class="keywordtype">int</span> king_y,<span class="keywordtype">int</span> effect1,<span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i){
+<a name="l00829"></a>00829           <span class="keywordflow">return</span> king_y - 1 + 9 *(effect1 + 32 * (effect2 + 32 * i));
+<a name="l00830"></a>00830         }
+<a name="l00831"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#aab611f1535d68d5affe6008d7f15e409">00831</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 8192&gt;</a> table;
+<a name="l00832"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#aa0784aaf14c2391e1f404804999061bf">00832</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 40960&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>;
+<a name="l00833"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSide.html#aa2a24a5f8f5fd4b94f147fef5e1b8412">00833</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 73728&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>;
+<a name="l00834"></a>00834       };
+<a name="l00835"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideX.html">00835</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideX.html">King25BothSideX</a>
+<a name="l00836"></a>00836       {
+<a name="l00837"></a>00837       <span class="keyword">public</span>:
+<a name="l00838"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideX.html#a6fe1ef174a2f159a1cc6f656c0ad4664ab3dabfc1c0f0a2227b6dd426b871eb1d">00838</a>         <span class="keyword">enum</span> { ONE_DIM = 40960, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00839"></a>00839         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00840"></a>00840       };
+<a name="l00841"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideY.html">00841</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideY.html">King25BothSideY</a>
+<a name="l00842"></a>00842       {
+<a name="l00843"></a>00843       <span class="keyword">public</span>:
+<a name="l00844"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25BothSideY.html#ae6f0d44b3c30d6a9c5a75411f339f1e8a6047f464f8c60c935ea1c45f2d027cbb">00844</a>         <span class="keyword">enum</span> { ONE_DIM = 73728, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00845"></a>00845         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00846"></a>00846       };
+<a name="l00847"></a>00847 
+<a name="l00848"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html">00848</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html">King25Mobility</a>
+<a name="l00849"></a>00849       {
+<a name="l00850"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#a410a679d0ed1d713f1d9be5cbcacf688">00850</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityX.html">King25MobilityX</a>;
+<a name="l00851"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#aabcd85d14028548d354023c4353c6bf0">00851</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityY.html">King25MobilityY</a>;
+<a name="l00852"></a>00852       <span class="keyword">public</span>:
+<a name="l00853"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#a2602cf6c619ac792b7e75157d6ba94bcaa79f9334ff9f72fc85680673d5c0ba6e">00853</a>         <span class="keyword">enum</span> { ONE_DIM = 4096, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00854"></a>00854         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00855"></a>00855         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00856"></a>00856                              <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;black,
+<a name="l00857"></a>00857                              <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, 5&gt;</a> &amp;white);
+<a name="l00858"></a>00858       <span class="keyword">private</span>:
+<a name="l00859"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#ad5a45711c8a8da0d32dac04e600d9544">00859</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> effect1, <span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i)
+<a name="l00860"></a>00860         {
+<a name="l00861"></a>00861           assert(0 &lt;= effect1 &amp;&amp; effect1 &lt; 32);
+<a name="l00862"></a>00862           assert(0 &lt;= effect2 &amp;&amp; effect2 &lt; 32);
+<a name="l00863"></a>00863           <span class="keywordflow">return</span> effect1 + 32 * (effect2 + 32 * i);
+<a name="l00864"></a>00864         }
+<a name="l00865"></a>00865         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00866"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#ab19d76af81f03b196efd02e2fc65be76">00866</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexX(<a class="code" href="classosl_1_1Square.html">Square</a> king, <span class="keywordtype">int</span> effect1, <span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i)
+<a name="l00867"></a>00867         {
+<a name="l00868"></a>00868           <span class="keyword">const</span> <span class="keywordtype">int</span> king_x = (king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt; 5 ? 10 - king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() : king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>());
+<a name="l00869"></a>00869           <span class="keywordflow">if</span> ((Defense == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> &amp;&amp; king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &gt; 5) ||
+<a name="l00870"></a>00870               (Defense == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa228befabcdbc3f005f60292f0f9d7027">WHITE</a> &amp;&amp; king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>() &lt; 5))
+<a name="l00871"></a>00871           {
+<a name="l00872"></a>00872             <span class="keyword">const</span> <span class="keywordtype">int</span> tmp = effect1;
+<a name="l00873"></a>00873             effect1 = effect2;
+<a name="l00874"></a>00874             effect2 = tmp;
+<a name="l00875"></a>00875             i = 3 - i;
+<a name="l00876"></a>00876           }
+<a name="l00877"></a>00877           assert(0 &lt;= effect1 &amp;&amp; effect1 &lt; 32);
+<a name="l00878"></a>00878           assert(0 &lt;= effect2 &amp;&amp; effect2 &lt; 32);
+<a name="l00879"></a>00879           <span class="keywordflow">return</span> king_x - 1 + 5 * (effect1 + 32 * (effect2 + 32 * i));
+<a name="l00880"></a>00880         }
+<a name="l00881"></a>00881         <span class="keyword">template</span> &lt;Player Defense&gt;
+<a name="l00882"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#a13295b119be41b1d793488eb03e79d10">00882</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexY(<a class="code" href="classosl_1_1Square.html">Square</a> king, <span class="keywordtype">int</span> effect1, <span class="keywordtype">int</span> effect2, <span class="keywordtype">int</span> i)
+<a name="l00883"></a>00883         {
+<a name="l00884"></a>00884           <span class="keyword">const</span> <span class="keywordtype">int</span> king_y = (Defense == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() : 10 - king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>());
+<a name="l00885"></a>00885           assert(0 &lt;= effect1 &amp;&amp; effect1 &lt; 32);
+<a name="l00886"></a>00886           assert(0 &lt;= effect2 &amp;&amp; effect2 &lt; 32);
+<a name="l00887"></a>00887           <span class="keywordflow">return</span> king_y - 1 + 9 * (effect1 + 32 * (effect2 + 32 * i));
+<a name="l00888"></a>00888         }
+<a name="l00889"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#adfb2485347f37d5a81dbd69cf92ecb20">00889</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 4096&gt;</a> table;
+<a name="l00890"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#a0184c4abcb65ff39a330f76de032fe9b">00890</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 20480&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a47f9b5f0d5586f45e97ee4f546625146">x_table</a>;
+<a name="l00891"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Mobility.html#a6482a3b89c2c17e5552bb73b8e2b3afd">00891</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 36864&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>;
+<a name="l00892"></a>00892       };
+<a name="l00893"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityX.html">00893</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityX.html">King25MobilityX</a>
+<a name="l00894"></a>00894       {
+<a name="l00895"></a>00895       <span class="keyword">public</span>:
+<a name="l00896"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityX.html#a0b25202b4528e97c8cb0b37606847887a5b7fe3b5a1d0430a0af031ce7a5acf4f">00896</a>         <span class="keyword">enum</span> { ONE_DIM = 20480, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00897"></a>00897         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00898"></a>00898       };
+<a name="l00899"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityY.html">00899</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityY.html">King25MobilityY</a>
+<a name="l00900"></a>00900       {
+<a name="l00901"></a>00901       <span class="keyword">public</span>:
+<a name="l00902"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25MobilityY.html#ad847bd660fb8a64622d98db70b15177ba105d7ded1d21f4d52dff87d5791bbe07">00902</a>         <span class="keyword">enum</span> { ONE_DIM = 36864, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00903"></a>00903         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00904"></a>00904       };
+<a name="l00905"></a>00905 
+<a name="l00906"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html">00906</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html">King25Effect3</a>
+<a name="l00907"></a>00907       {
+<a name="l00908"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html#a700a43829f6ccc9d2b42814b77fe65f0">00908</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3Y.html">King25Effect3Y</a>;
+<a name="l00909"></a>00909       <span class="keyword">public</span>:
+<a name="l00910"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html#a1e15a5064f8c3f1a0653bac1b46a8532abd7f0cd93353caae43fe3cfd45212e46">00910</a>         <span class="keyword">enum</span> { ONE_DIM = 2400, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00911"></a>00911         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00912"></a>00912         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00913"></a>00913                              <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> &amp;king25_mask);
+<a name="l00914"></a>00914       <span class="keyword">private</span>:
+<a name="l00915"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html#a4d0e0a171cb7d8aad53db628193fdaba">00915</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af22db59d7c200c75fb4ae6410638cb3f">index</a>(<span class="keywordtype">int</span> piece_count, <span class="keywordtype">bool</span> with_knight,
+<a name="l00916"></a>00916                          <span class="keywordtype">int</span> stand_count, <span class="keywordtype">bool</span> with_knight_on_stand,
+<a name="l00917"></a>00917                          <span class="keywordtype">int</span> attacked_count)
+<a name="l00918"></a>00918         {
+<a name="l00919"></a>00919           assert(piece_count &gt;= 0 &amp;&amp; piece_count &lt;= 9);
+<a name="l00920"></a>00920           assert(stand_count &gt;= 0 &amp;&amp; stand_count &lt;= 9);
+<a name="l00921"></a>00921           assert(attacked_count &gt;= 0 &amp;&amp; attacked_count &lt;= 5);
+<a name="l00922"></a>00922           <span class="keywordflow">return</span> (piece_count + 10 *
+<a name="l00923"></a>00923                   ((with_knight ? 1 : 0) + 2 *
+<a name="l00924"></a>00924                    (stand_count + 10 * ((with_knight_on_stand ? 1 : 0) +
+<a name="l00925"></a>00925                                         2 * attacked_count))));
+<a name="l00926"></a>00926         }
+<a name="l00927"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html#ac687e3b0e8c4fab5972983903cd95650">00927</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexY(<span class="keywordtype">int</span> piece_count, <span class="keywordtype">bool</span> with_knight,
+<a name="l00928"></a>00928                           <span class="keywordtype">int</span> stand_count, <span class="keywordtype">bool</span> with_knight_on_stand,
+<a name="l00929"></a>00929                           <span class="keywordtype">int</span> attacked_count, <span class="keywordtype">int</span> king_y)
+<a name="l00930"></a>00930         {
+<a name="l00931"></a>00931           assert(piece_count &gt;= 0 &amp;&amp; piece_count &lt;= 9);
+<a name="l00932"></a>00932           assert(stand_count &gt;= 0 &amp;&amp; stand_count &lt;= 9);
+<a name="l00933"></a>00933           assert(attacked_count &gt;= 0 &amp;&amp; attacked_count &lt;= 5);
+<a name="l00934"></a>00934           <span class="keywordflow">return</span> ((piece_count + 10 *
+<a name="l00935"></a>00935                    ((with_knight ? 1 : 0) + 2 *
+<a name="l00936"></a>00936                     (stand_count + 10 * ((with_knight_on_stand ? 1 : 0) +
+<a name="l00937"></a>00937                                          2 * attacked_count))))) * 9 +
+<a name="l00938"></a>00938             king_y - 1;
+<a name="l00939"></a>00939         }
+<a name="l00940"></a>00940         <span class="keyword">template</span> &lt;osl::Player Attack&gt;
+<a name="l00941"></a>00941         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00942"></a>00942                                 <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> king25);
+<a name="l00943"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html#acddf3004e150b991c476649aea2ffcdc">00943</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 2400&gt;</a> table;
+<a name="l00944"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3.html#a144ecda49f4464967aba0bae94355cd5">00944</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 21600&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>;
+<a name="l00945"></a>00945       };
+<a name="l00946"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3Y.html">00946</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3Y.html">King25Effect3Y</a>
+<a name="l00947"></a>00947       {
+<a name="l00948"></a>00948       <span class="keyword">public</span>:
+<a name="l00949"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25Effect3Y.html#a4b9fa145da8bd497fa6c457985bba59ea8129f4087ce54efe07b3ef1c99d0c584">00949</a>         <span class="keyword">enum</span> { ONE_DIM = 21600, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00950"></a>00950         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00951"></a>00951       };
+<a name="l00952"></a>00952 
+<a name="l00953"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html">00953</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html">King25EffectCountCombination</a>
+<a name="l00954"></a>00954       {
+<a name="l00955"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html#ae30d2b6d6c829bd5752431ee250685db">00955</a>         <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombinationY.html">King25EffectCountCombinationY</a>;
+<a name="l00956"></a>00956       <span class="keyword">public</span>:
+<a name="l00957"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html#a3aeb045525710de8b19122934181b0e7a9628ce5fc058ee2b4fe1a4898524e874">00957</a>         <span class="keyword">enum</span> { ONE_DIM = 100, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00958"></a>00958         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00959"></a>00959         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00960"></a>00960                              <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;PieceMask, 2&gt;</a> &amp;king25);
+<a name="l00961"></a>00961       <span class="keyword">private</span>:
+<a name="l00962"></a>00962         <span class="keyword">template</span> &lt;osl::Player Attack&gt;
+<a name="l00963"></a>00963         <span class="keyword">static</span> <a class="code" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state,
+<a name="l00964"></a>00964                                 <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> king25);
+<a name="l00965"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html#a9fe0defc3ffe4d4dd493de0b96bb4a3f">00965</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 100&gt;</a> table;
+<a name="l00966"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombination.html#a31913d8f52d67e3ed0d715df3348d675">00966</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;MultiInt, 900&gt;</a> <a class="code" href="namespaceosl_1_1eval_1_1ml_1_1ppair.html#a4ee27ee8d6e4dfc8351269305af1fee2">y_table</a>;
+<a name="l00967"></a>00967       };
+<a name="l00968"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombinationY.html">00968</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombinationY.html">King25EffectCountCombinationY</a>
+<a name="l00969"></a>00969       {
+<a name="l00970"></a>00970       <span class="keyword">public</span>:
+<a name="l00971"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1King25EffectCountCombinationY.html#a7044c9d776128818478972781f8deb87a25a112f2c6482d855c9e60ad7b59e23f">00971</a>         <span class="keyword">enum</span> { ONE_DIM = 900, <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = ONE_DIM * <a class="code" href="namespaceosl.html#ad501a9a19dbc7bd8e9d6f788a135e82e">EvalStages</a> };
+<a name="l00972"></a>00972         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00973"></a>00973       };
+<a name="l00974"></a>00974 
+<a name="l00975"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html">00975</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html">BishopExchangeSilverKing</a>
+<a name="l00976"></a>00976       {
+<a name="l00977"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html#a72cd1529c53d4825e5d2f45ed79a91c0">00977</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexKing(<a class="code" href="classosl_1_1Square.html">Square</a> king) 
+<a name="l00978"></a>00978         {
+<a name="l00979"></a>00979           <span class="keyword">const</span> <span class="keywordtype">int</span> y = king.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00980"></a>00980           <span class="keywordflow">if</span> (y &gt;= 3)
+<a name="l00981"></a>00981             <span class="keywordflow">return</span> -1;
+<a name="l00982"></a>00982           <span class="keywordflow">return</span> (y-1)*9 + king.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-1;
+<a name="l00983"></a>00983         }
+<a name="l00984"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html#a2022465f181aa1fa07ef4d97e521a623">00984</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexRook(<a class="code" href="classosl_1_1Square.html">Square</a> rook) 
+<a name="l00985"></a>00985         {
+<a name="l00986"></a>00986           assert(rook.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>());
+<a name="l00987"></a>00987           <span class="keyword">const</span> <span class="keywordtype">int</span> y = rook.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00988"></a>00988           <span class="keywordflow">if</span> (y &gt;= 6)
+<a name="l00989"></a>00989             <span class="keywordflow">return</span> -1;
+<a name="l00990"></a>00990           <span class="keywordflow">return</span> (y-1)*9 + rook.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-1;
+<a name="l00991"></a>00991         }
+<a name="l00992"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html#a035d08023a6e4429b45ba34fc4c32285">00992</a>         <span class="keyword">static</span> <span class="keywordtype">int</span> indexSilver(<a class="code" href="classosl_1_1Square.html">Square</a> silver) 
+<a name="l00993"></a>00993         {
+<a name="l00994"></a>00994           <span class="keywordflow">return</span> (silver.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-1)*9 + silver.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-1;
+<a name="l00995"></a>00995         }
+<a name="l00996"></a>00996       <span class="keyword">public</span>:
+<a name="l00997"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html#a3434f4194c37d8e1f318fa1cda01fd5aaa3a30f7f517be1c170a3d2201597d338">00997</a>         <span class="keyword">enum</span> { BISHOP_ONE_DIM = 18 * 81 * (45*2), <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = BISHOP_ONE_DIM*3 };
+<a name="l00998"></a>00998         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l00999"></a>00999         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state);
+<a name="l01000"></a>01000       <span class="keyword">private</span>:
+<a name="l01001"></a>01001         <span class="keyword">template</span> &lt;Player KingOwner&gt;
+<a name="l01002"></a>01002         <span class="keyword">static</span> <span class="keywordtype">int</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state, <span class="keywordtype">int</span> offset);
+<a name="l01003"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1BishopExchangeSilverKing.html#aa5fbd7de1b7263cdc3a35ccd29f1526e">01003</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, DIM&gt;</a> table;
+<a name="l01004"></a>01004       };
+<a name="l01005"></a>01005 
+<a name="l01006"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1EnterKingDefense.html">01006</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1eval_1_1ml_1_1EnterKingDefense.html">EnterKingDefense</a>
+<a name="l01007"></a>01007       {
+<a name="l01008"></a>01008       <span class="keyword">public</span>:
+<a name="l01009"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1EnterKingDefense.html#acad1565d407a71781aa460a8f0c534e4a0b195c879e3eee8aedc0d6eb673fac53">01009</a>         <span class="keyword">enum</span> { <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#ac0e4061e50bde3ce186b662c94d22358a8ef997011242f07cff2a2380183fb644">DIM</a> = (8+8+8+8)*3 };
+<a name="l01010"></a>01010         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#a8967829e2a3b7ab190cb4b4e85313157">setUp</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1Weights.html">Weights</a> &amp;weights);
+<a name="l01011"></a>01011         <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1eval_1_1ml_1_1KingPieceRelative.html#af6e8f476d02d96eacacf07324d0dcc5d">eval</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l01012"></a>01012       <span class="keyword">private</span>:
+<a name="l01013"></a>01013         <span class="keyword">template</span> &lt;Player KingOwner&gt;
+<a name="l01014"></a>01014         <span class="keyword">static</span> <span class="keywordtype">int</span> evalOne(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a> &amp;state);
+<a name="l01015"></a><a class="code" href="classosl_1_1eval_1_1ml_1_1EnterKingDefense.html#aa0f0c6daa51affb7caeab65988f76c42">01015</a>         <span class="keyword">static</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;int, DIM&gt;</a> table;
+<a name="l01016"></a>01016       };
+<a name="l01017"></a>01017     }
+<a name="l01018"></a>01018   }
+<a name="l01019"></a>01019 }
+<a name="l01020"></a>01020 <span class="preprocessor">#endif // EVAL_ML_KINGTABLE_H</span>
+<a name="l01021"></a>01021 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l01022"></a>01022 <span class="comment">// ;;; mode:c++</span>
+<a name="l01023"></a>01023 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l01024"></a>01024 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>promote_.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>promote_.tcc</h1><a href="promote___8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _MOVE_GENERATOR_PROMOTE_TCC</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _MOVE_GENERATOR_PROMOTE_TCC</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="promote___8h.html">osl/move_generator/promote_.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="direction_8h.html">osl/direction.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="directionTraits_8h.html">osl/directionTraits.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="ptypeTraits_8h.html">osl/ptypeTraits.h</a>"</span>
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>move_generator
+<a name="l00011"></a>00011   {
+<a name="l00012"></a><a class="code" href="namespaceosl_1_1move__generator_1_1promote.html">00012</a>     <span class="keyword">namespace </span><a class="code" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a" title="promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．...">promote</a>{
+<a name="l00013"></a>00013       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keywordtype">bool</span> noCapture,Direction Dir&gt;
+<a name="l00014"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">00014</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir</a>{
+<a name="l00015"></a>00015         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00016"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#bd1bca5d8d20eefa7e28e22514f5fecb">00016</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#bd1bca5d8d20eefa7e28e22514f5fecb">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, 
+<a name="l00017"></a>00017                                     Int2Type&lt;true&gt; <span class="comment">/*isLong*/</span>, Int2Type&lt;true&gt;){
+<a name="l00018"></a>00018           <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00019"></a>00019           <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=DirectionPlayerTraits&lt;Dir,P&gt;::offset();
+<a name="l00020"></a>00020           assert(!offset.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>());
+<a name="l00021"></a>00021           <a class="code" href="classosl_1_1Position.html">Position</a> toPos=pos+offset;
+<a name="l00022"></a>00022           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.getPieceAt(toPos);
+<a name="l00023"></a>00023           <span class="keywordflow">while</span> (p1.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00024"></a>00024             action.simpleMove(pos,toPos,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00025"></a>00025             toPos=toPos+offset;
+<a name="l00026"></a>00026             p1=state.getPieceAt(toPos);
+<a name="l00027"></a>00027           }
+<a name="l00028"></a>00028           <span class="keywordflow">if</span> (!noCapture &amp;&amp; p1.<a class="code" href="classosl_1_1Piece.html" title="PIECE_EMPTY 0x00000000 BLACK_PIECE 0x000Xxxxx X&amp;gt;=2 PIECE_EDGE 0xfff00000 WHITE_PIECE...">canMoveOn</a>&lt;P&gt;()){
+<a name="l00029"></a>00029             action.unknownMove(pos,toPos,p1,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00030"></a>00030           }
+<a name="l00031"></a>00031         }
+<a name="l00032"></a>00032         <span class="comment">// short move</span>
+<a name="l00033"></a>00033         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00034"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#4e22c7f3147f034f11f1fec5195528e7">00034</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#bd1bca5d8d20eefa7e28e22514f5fecb">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, 
+<a name="l00035"></a>00035                                     Int2Type&lt;false&gt; <span class="comment">/*isLong*/</span>,Int2Type&lt;true&gt;){
+<a name="l00036"></a>00036           <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00037"></a>00037           <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=DirectionPlayerTraits&lt;Dir,P&gt;::offset();
+<a name="l00038"></a>00038           <a class="code" href="classosl_1_1Position.html">Position</a> toPos=pos+offset;
+<a name="l00039"></a>00039           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.getPieceAt(toPos);
+<a name="l00040"></a>00040           <span class="keywordflow">if</span> (p1.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00041"></a>00041             action.simpleMove(pos,toPos,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00042"></a>00042           }
+<a name="l00043"></a>00043           <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!noCapture &amp;&amp; p1.<a class="code" href="classosl_1_1Piece.html" title="PIECE_EMPTY 0x00000000 BLACK_PIECE 0x000Xxxxx X&amp;gt;=2 PIECE_EDGE 0xfff00000 WHITE_PIECE...">canMoveOn</a>&lt;P&gt;()){
+<a name="l00044"></a>00044             action.unknownMove(pos,toPos,p1,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00045"></a>00045           }
+<a name="l00046"></a>00046         }
+<a name="l00047"></a>00047         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00048"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#cf9343aa40ba3f4a8c8f3874491477ac">00048</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#bd1bca5d8d20eefa7e28e22514f5fecb">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp;, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>, Action&amp;, Int2Type&lt;true&gt;,Int2Type&lt;false&gt;){
+<a name="l00049"></a>00049         }
+<a name="l00050"></a>00050         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00051"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#4f8e43ff4a637f433de5c3a862bf1a92">00051</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#bd1bca5d8d20eefa7e28e22514f5fecb">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp;, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>, Action&amp;, Int2Type&lt;false&gt;,Int2Type&lt;false&gt;){
+<a name="l00052"></a>00052         }
+<a name="l00053"></a>00053       <span class="keyword">public</span>:
+<a name="l00054"></a>00054         <span class="keyword">template</span>&lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00055"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#b68d293027e8586be15b4a892c32489b">00055</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#b68d293027e8586be15b4a892c32489b">generate</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00056"></a>00056           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html#bd1bca5d8d20eefa7e28e22514f5fecb">generateIfValid</a>(state,p,action,
+<a name="l00057"></a>00057                           Int2Type&lt;<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::isLong</a>&gt;(),
+<a name="l00058"></a>00058                           Int2Type&lt;(PtypeTraits&lt;T&gt;::moveMask 
+<a name="l00059"></a>00059                                     &amp; <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::mask</a>) !=0&gt;());
+<a name="l00060"></a>00060         }
+<a name="l00061"></a>00061       };
+<a name="l00065"></a>00065       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keywordtype">bool</span> noCapture&gt;
+<a name="l00066"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromote.html">00066</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromote.html" title="指定した駒が常にpromote可能な場合にpromoteする動きを作る">AlwaysPromote</a>{
+<a name="l00067"></a>00067       <span class="keyword">public</span>:
+<a name="l00068"></a>00068         <span class="keyword">template</span>&lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00069"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromote.html#515e945bdb816446a85eedbd029bf4f2">00069</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromote.html#515e945bdb816446a85eedbd029bf4f2">generate</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00070"></a>00070           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,UL&gt;::generate</a>(state,p,action);
+<a name="l00071"></a>00071           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,U&gt;::generate</a>(state,p,action);
+<a name="l00072"></a>00072           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,UR&gt;::generate</a>(state,p,action);
+<a name="l00073"></a>00073           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,L&gt;::generate</a>(state,p,action);
+<a name="l00074"></a>00074           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,R&gt;::generate</a>(state,p,action);
+<a name="l00075"></a>00075           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,DL&gt;::generate</a>(state,p,action);
+<a name="l00076"></a>00076           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,D&gt;::generate</a>(state,p,action);
+<a name="l00077"></a>00077           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,DR&gt;::generate</a>(state,p,action);
+<a name="l00078"></a>00078           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,UUL&gt;::generate</a>(state,p,action);
+<a name="l00079"></a>00079           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,UUR&gt;::generate</a>(state,p,action);
+<a name="l00080"></a>00080           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_UL&gt;::generate</a>(state,p,action);
+<a name="l00081"></a>00081           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_U&gt;::generate</a>(state,p,action);
+<a name="l00082"></a>00082           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_UR&gt;::generate</a>(state,p,action);
+<a name="l00083"></a>00083           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_L&gt;::generate</a>(state,p,action);
+<a name="l00084"></a>00084           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_R&gt;::generate</a>(state,p,action);
+<a name="l00085"></a>00085           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_DL&gt;::generate</a>(state,p,action);
+<a name="l00086"></a>00086           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_D&gt;::generate</a>(state,p,action);
+<a name="l00087"></a>00087           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromoteDir.html">AlwaysPromoteDir&lt;P,T,noCapture,LONG_DR&gt;::generate</a>(state,p,action);
+<a name="l00088"></a>00088         }
+<a name="l00089"></a>00089       };
+<a name="l00090"></a>00090       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keywordtype">bool</span> noCapture,Direction Dir&gt;
+<a name="l00091"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">00091</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir</a>{
+<a name="l00092"></a>00092         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00093"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">00093</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, 
+<a name="l00094"></a>00094                                     Int2Type&lt;true&gt; <span class="comment">/*isLong*/</span>, Int2Type&lt;true&gt;){
+<a name="l00098"></a>00098           <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00099"></a>00099           <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=DirectionPlayerTraits&lt;Dir,P&gt;::offset();
+<a name="l00100"></a>00100           assert(!offset.<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>());
+<a name="l00101"></a>00101           <a class="code" href="classosl_1_1Position.html">Position</a> toPos=pos+offset;
+<a name="l00102"></a>00102           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.getPieceAt(toPos);
+<a name="l00103"></a>00103           <span class="keywordflow">while</span> (p1.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00104"></a>00104             <span class="keywordflow">if</span> (toPos.canPromote&lt;P&gt;())
+<a name="l00105"></a>00105               action.simpleMove(pos,toPos,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00106"></a>00106             toPos=toPos+offset;
+<a name="l00107"></a>00107             p1=state.getPieceAt(toPos);
+<a name="l00108"></a>00108           }
+<a name="l00109"></a>00109           <span class="keywordflow">if</span> (!noCapture &amp;&amp; p1.<a class="code" href="classosl_1_1Piece.html" title="PIECE_EMPTY 0x00000000 BLACK_PIECE 0x000Xxxxx X&amp;gt;=2 PIECE_EDGE 0xfff00000 WHITE_PIECE...">canMoveOn</a>&lt;P&gt;() &amp;&amp; toPos.canPromote&lt;P&gt;()){
+<a name="l00110"></a>00110             action.unknownMove(pos,toPos,p1,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00111"></a>00111           }
+<a name="l00112"></a>00112         }
+<a name="l00113"></a>00113         <span class="comment">// short move</span>
+<a name="l00114"></a>00114         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00115"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">00115</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>, Int2Type&lt;false&gt;,Int2Type&lt;true&gt;){
+<a name="l00116"></a>00116           <a class="code" href="classosl_1_1Position.html">Position</a> pos=p.<a class="code" href="classosl_1_1Piece.html">position</a>();
+<a name="l00117"></a>00117           <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=DirectionPlayerTraits&lt;Dir,P&gt;::offset();
+<a name="l00118"></a>00118           <a class="code" href="classosl_1_1Position.html">Position</a> toPos=pos+offset;
+<a name="l00119"></a>00119           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.getPieceAt(toPos);
+<a name="l00120"></a>00120           <span class="keywordflow">if</span> (p1.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00121"></a>00121             action.simpleMove(pos,toPos,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00122"></a>00122           }
+<a name="l00123"></a>00123           <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!noCapture &amp;&amp; p1.<a class="code" href="classosl_1_1Piece.html" title="PIECE_EMPTY 0x00000000 BLACK_PIECE 0x000Xxxxx X&amp;gt;=2 PIECE_EDGE 0xfff00000 WHITE_PIECE...">canMoveOn</a>&lt;P&gt;()){
+<a name="l00124"></a>00124             action.unknownMove(pos,toPos,p1,<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::promotePtype</a>,<span class="keyword">true</span>,P);
+<a name="l00125"></a>00125           }
+<a name="l00126"></a>00126         }
+<a name="l00127"></a>00127         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00128"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">00128</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp;, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>, Action&amp;, Int2Type&lt;true&gt;,Int2Type&lt;false&gt;){
+<a name="l00129"></a>00129         }
+<a name="l00130"></a>00130         <span class="keyword">template</span> &lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00131"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">00131</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">generateIfValid</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp;, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a>, Action&amp;, Int2Type&lt;false&gt;,Int2Type&lt;false&gt;){
+<a name="l00132"></a>00132         }
+<a name="l00133"></a>00133       <span class="keyword">public</span>:
+<a name="l00134"></a>00134         <span class="keyword">template</span>&lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00135"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">00135</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">generate</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00136"></a>00136           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">generateIfValid</a>(state,p,action,
+<a name="l00137"></a>00137                           Int2Type&lt;<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::isLong</a>&gt;(),
+<a name="l00138"></a>00138                           Int2Type&lt;(PtypeTraits&lt;T&gt;::moveMask 
+<a name="l00139"></a>00139                                     &amp; <a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::mask</a>) !=0&gt;());
+<a name="l00140"></a>00140         }
+<a name="l00141"></a>00141       };
+<a name="l00145"></a>00145       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keywordtype">bool</span> noCapture&gt;
+<a name="l00146"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromote.html">00146</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromote.html" title="指定したが常にpromote可能ではない場合">MayPromote</a>{
+<a name="l00147"></a>00147       <span class="keyword">public</span>:
+<a name="l00148"></a>00148         <span class="keyword">template</span>&lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00149"></a><a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromote.html">00149</a>         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromote.html">generate</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00150"></a>00150           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,UL&gt;::generate</a>(state,p,action);
+<a name="l00151"></a>00151           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,U&gt;::generate</a>(state,p,action);
+<a name="l00152"></a>00152           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,UR&gt;::generate</a>(state,p,action);
+<a name="l00153"></a>00153           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,UUL&gt;::generate</a>(state,p,action);
+<a name="l00154"></a>00154           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,UUR&gt;::generate</a>(state,p,action);
+<a name="l00155"></a>00155           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,LONG_UL&gt;::generate</a>(state,p,action);
+<a name="l00156"></a>00156           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,LONG_U&gt;::generate</a>(state,p,action);
+<a name="l00157"></a>00157           <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromoteDir.html">MayPromoteDir&lt;P,T,noCapture,LONG_UR&gt;::generate</a>(state,p,action);
+<a name="l00158"></a>00158         }
+<a name="l00159"></a>00159       };
+<a name="l00160"></a>00160 
+<a name="l00161"></a>00161       <span class="keyword">template</span>&lt;<span class="keyword">typename</span> State,<span class="keyword">typename</span> Action,Player P,Ptype T,<span class="keywordtype">bool</span> noCapture&gt;
+<a name="l00162"></a><a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">00162</a>       <span class="keyword">struct </span><a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">EachOnBoard</a>
+<a name="l00163"></a>00163       {
+<a name="l00164"></a><a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">00164</a>         <span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">state</a>;
+<a name="l00165"></a><a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">00165</a>         Action&amp; <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">action</a>;
+<a name="l00166"></a><a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">00166</a>         <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">EachOnBoard</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">state</a>,Action&amp; <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">action</a>):state(state),action(action){}
+<a name="l00167"></a><a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">00167</a>         <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">operator()</a>(<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p){
+<a name="l00168"></a>00168           <span class="keywordflow">if</span> (!p.<a class="code" href="classosl_1_1Piece.html#ae8e067b09d7aa8747e17bd19fc39be21" title="promote可能な種類の駒がpromoteしているかどうかをチェックする">isPromotedNotKingGold</a>() &amp;&amp; 
+<a name="l00169"></a>00169              <a class="code" href="structosl_1_1PtypePlayerTraits.html">PtypePlayerTraits&lt;T,P&gt;::mayPromote</a>(p.<a class="code" href="classosl_1_1Piece.html">position</a>())){
+<a name="l00170"></a>00170             <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html">position</a>().template canPromote&lt;P&gt;()){
+<a name="l00171"></a>00171               <a class="code" href="classosl_1_1move__generator_1_1promote_1_1AlwaysPromote.html" title="指定した駒が常にpromote可能な場合にpromoteする動きを作る">AlwaysPromote&lt;P,T,noCapture&gt;::generate</a>(<a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">state</a>,p,<a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">action</a>);
+<a name="l00172"></a>00172             }
+<a name="l00173"></a>00173             <span class="keywordflow">else</span>{
+<a name="l00174"></a>00174               <a class="code" href="classosl_1_1move__generator_1_1promote_1_1MayPromote.html" title="指定したが常にpromote可能ではない場合">MayPromote&lt;P,T,noCapture&gt;::generate</a>(<a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">state</a>,p,<a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">action</a>);
+<a name="l00175"></a>00175             }
+<a name="l00176"></a>00176           }
+<a name="l00177"></a>00177         }
+<a name="l00178"></a>00178       };
+<a name="l00179"></a>00179     }
+<a name="l00180"></a>00180 
+<a name="l00181"></a>00181     <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> State,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> noCapture&gt;
+<a name="l00182"></a>00182     <span class="keyword">template</span>&lt;Ptype T&gt;
+<a name="l00183"></a>00183     <span class="keywordtype">void</span> Promote&lt;P,State,Action,noCapture&gt;::
+<a name="l00184"></a><a class="code" href="classosl_1_1move__generator_1_1Promote.html">00184</a>     generateMovesPtype(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00185"></a>00185       <span class="keyword">typedef</span> <a class="code" href="structosl_1_1move__generator_1_1promote_1_1EachOnBoard.html">promote::EachOnBoard&lt;State,Action,P,T,noCapture&gt;</a> each_t;
+<a name="l00186"></a>00186       each_t eachOnBoard(state,action);
+<a name="l00187"></a>00187       <span class="comment">// forEachOnBoardMayPromoteが高速に排除できるはずだが</span>
+<a name="l00188"></a>00188       state.template forEachOnBoard&lt;P,T,each_t&gt;(eachOnBoard);
+<a name="l00189"></a>00189     }
+<a name="l00190"></a>00190 
+<a name="l00191"></a>00191     <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> State,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> noCapture&gt;
+<a name="l00192"></a>00192     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect__action_1_1Promote.html" title="SimplePromote と違って， unknownMove を呼ぶ">Promote&lt;P,State,Action,noCapture&gt;::</a>
+<a name="l00193"></a>00193 <a class="code" href="classosl_1_1effect__action_1_1Promote.html" title="SimplePromote と違って， unknownMove を呼ぶ">    generateMoves</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>){
+<a name="l00194"></a>00194       <span class="comment">// promoteの価値の高い順に生成してみる</span>
+<a name="l00195"></a>00195       <span class="comment">// PAWNは600-100=500</span>
+<a name="l00196"></a>00196       generateMovesPtype&lt;PAWN&gt;(state,action);
+<a name="l00197"></a>00197       <span class="comment">// ROOKは1300-950=350</span>
+<a name="l00198"></a>00198       generateMovesPtype&lt;ROOK&gt;(state,action);
+<a name="l00199"></a>00199       <span class="comment">// BISHOPは1150-800=350</span>
+<a name="l00200"></a>00200       generateMovesPtype&lt;BISHOP&gt;(state,action);
+<a name="l00201"></a>00201       <span class="comment">// LANCEは600-400=200</span>
+<a name="l00202"></a>00202       generateMovesPtype&lt;LANCE&gt;(state,action);
+<a name="l00203"></a>00203       <span class="comment">// KNIGHTは600-400=200</span>
+<a name="l00204"></a>00204       generateMovesPtype&lt;KNIGHT&gt;(state,action);
+<a name="l00205"></a>00205       <span class="comment">// SILVERは600-550=50</span>
+<a name="l00206"></a>00206       generateMovesPtype&lt;SILVER&gt;(state,action);
+<a name="l00207"></a>00207       <span class="comment">// GOLD,KINGはpromoteしないので除く</span>
+<a name="l00208"></a>00208     }
+<a name="l00209"></a>00209   }
+<a name="l00210"></a>00210 }
+<a name="l00211"></a>00211 <span class="preprocessor">#endif </span><span class="comment">/* _MOVE_GENERATOR_PROMOTE_TCC */</span>
+<a name="l00212"></a>00212 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00213"></a>00213 <span class="comment">// ;;; mode:c++</span>
+<a name="l00214"></a>00214 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00215"></a>00215 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

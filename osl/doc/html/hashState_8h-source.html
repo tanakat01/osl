@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>hashState.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>hashState.h</h1><a href="hashState_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _HASH_STATE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _HASH_STATE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="applyDoUndoXMove_8h.html">osl/apply_move/applyDoUndoXMove.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="doUndoMoveLockForward_8h.html">osl/apply_move/doUndoMoveLockForward.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="piece_8h.html">osl/piece.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="carray2d_8h.html">osl/misc/carray2d.h</a>"</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014 <span class="keyword">namespace </span><a class="code" href="structhash.html">hash</a>
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <span class="keyword">template</span>&lt;<span class="keyword">class</span> State&gt;
+<a name="l00017"></a><a class="code" href="classosl_1_1hash_1_1HashState.html">00017</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a> : <span class="keyword">public</span> <a class="code" href="structState.html">State</a>
+<a name="l00018"></a>00018   {
+<a name="l00019"></a>00019   <span class="keyword">public</span>:
+<a name="l00021"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#d256521c13c0fbcb3a121d2b79e075fc">00021</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a> <a class="code" href="classosl_1_1hash_1_1HashState.html">hash_state_t</a>;
+<a name="l00022"></a>00022   <span class="keyword">private</span>:
+<a name="l00023"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">00023</a>     <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="structhash.html">hash</a>;
+<a name="l00024"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#c779e2a04b734871fdbe8e2989d0b861">00024</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::ApplyDoUndoSimpleMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00025"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#bcf69598857da6eaa93bcbb81e064770">00025</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::ApplyDoUndoCaptureMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00026"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#9fe87a9d28445b8cabee68eaf564f2f2">00026</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::ApplyDoUndoDropMove&lt;<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00027"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#22c47ecaad1885c71640c45946aa4fa7">00027</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::ApplyDoUndoSimpleMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00028"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#db526002672b26b836dceefb6d882f31">00028</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::ApplyDoUndoCaptureMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00029"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#3e64c4426ae93ffd9af2da3848836c74">00029</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::ApplyDoUndoDropMove&lt;<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00030"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#cc2cc7e95559f23e94a2d638c3a46870">00030</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::DoUndoMoveLockSimple&lt;<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00031"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#fff0fd162e519dd85774835c1ff4ab31">00031</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::DoUndoMoveLockCapture&lt;<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00032"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#379da81dd3268b1cf4cf5f3e7f2f3013">00032</a>     <span class="keyword">friend</span> <span class="keyword">class </span>apply_move::DoUndoMoveLockDrop&lt;<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&gt;;
+<a name="l00033"></a>00033   <span class="keyword">public</span>:
+<a name="l00034"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#3c01aa1aefbcd7e2f6ecc9548abbd61c">00034</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashType</a>;
+<a name="l00035"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#8b44fc7591883425c4017ad0b0eb28ad">00035</a>     <span class="keyword">typedef</span> <a class="code" href="structState.html">State</a> <a class="code" href="classosl_1_1hash_1_1HashState.html#8b44fc7591883425c4017ad0b0eb28ad">base_t</a>;
+<a name="l00036"></a>00036     
+<a name="l00037"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#db34283af0272ce36bd5661479d331e2">00037</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#db34283af0272ce36bd5661479d331e2">HashState</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>) 
+<a name="l00038"></a>00038       : <a class="code" href="structState.html">State</a>(state), <a class="code" href="structhash.html">hash</a>(<a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>::calcHash(state))
+<a name="l00039"></a>00039     {
+<a name="l00040"></a>00040     }
+<a name="l00041"></a>00041     <span class="keyword">virtual</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#098dc4e6954a15cf8e4d0aa294553511">~HashState</a>();
+<a name="l00042"></a>00042   <span class="keyword">private</span>:
+<a name="l00043"></a>00043   <span class="keyword">public</span>:
+<a name="l00044"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#235dc319bee1c18df737fbd68b8d0c24">00044</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#235dc319bee1c18df737fbd68b8d0c24">changeTurn</a>()
+<a name="l00045"></a>00045     {
+<a name="l00046"></a>00046       <a class="code" href="namespaceosl.html">State::changeTurn</a>();
+<a name="l00047"></a>00047       <a class="code" href="structhash.html">hash</a>.changeTurn();
+<a name="l00048"></a>00048     }
+<a name="l00049"></a>00049     <span class="comment">// move methods</span>
+<a name="l00050"></a>00050     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#68df92527cc37847872c85941f386bf6">doSimpleMove</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to, <span class="keywordtype">int</span> promoteMask);
+<a name="l00051"></a>00051     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#2a5631986c8346d190dd816957827505">doDropMove</a>(<a class="code" href="classosl_1_1Position.html">Position</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype);
+<a name="l00052"></a>00052     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#2a6b5684ade673833cef5ddf6c4be0bf">doCaptureMove</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,<span class="keywordtype">int</span> promoteMask);
+<a name="l00053"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#25af46662c4d291c02348219f188fe28">00053</a>     <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a> <span class="keyword">const</span>&amp; <a class="code" href="classosl_1_1hash_1_1HashState.html#25af46662c4d291c02348219f188fe28">getHash</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="structhash.html">hash</a>;}
+<a name="l00054"></a>00054     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#311b85a79f0dfc995950ca2d7efcd0f9">isConsistent</a>(<span class="keywordtype">bool</span> showError=<span class="keyword">true</span>) <span class="keyword">const</span>;
+<a name="l00055"></a>00055     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1hash_1_1HashState.html#2a18f70382f7deb79a3eeb18a26a2547">print</a>(std::ostream&amp;) <span class="keyword">const</span>;
+<a name="l00056"></a>00056   };
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058   <span class="keyword">template</span>&lt;<span class="keyword">class</span> State&gt; <span class="keyword">inline</span>
+<a name="l00059"></a><a class="code" href="namespaceosl_1_1hash.html">00059</a>   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">HashState&lt;State&gt;</a>&amp; s1, <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">HashState&lt;State&gt;</a>&amp; s2)
+<a name="l00060"></a>00060   {
+<a name="l00061"></a>00061     <span class="keywordflow">if</span> (s1.<a class="code" href="classosl_1_1hash_1_1HashState.html#25af46662c4d291c02348219f188fe28">getHash</a>() != s2.<a class="code" href="classosl_1_1hash_1_1HashState.html#25af46662c4d291c02348219f188fe28">getHash</a>())
+<a name="l00062"></a>00062       <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00063"></a>00063     <span class="comment">// assertを入れたいが</span>
+<a name="l00064"></a>00064     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00065"></a>00065   }
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067   <span class="keyword">template</span>&lt;<span class="keyword">class</span> State&gt; <span class="keyword">inline</span>
+<a name="l00068"></a><a class="code" href="namespaceosl_1_1hash.html">00068</a>   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1hash.html">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">HashState&lt;State&gt;</a>&amp; s1, <span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">HashState&lt;State&gt;</a>&amp; s2)
+<a name="l00069"></a>00069   {
+<a name="l00070"></a>00070     <span class="keywordflow">return</span> !(s1==s2);
+<a name="l00071"></a>00071   }
+<a name="l00072"></a>00072 } <span class="comment">// namespace hash</span>
+<a name="l00073"></a>00073 
+<a name="l00074"></a>00074   <span class="keyword">namespace </span>apply_move
+<a name="l00075"></a>00075   {
+<a name="l00079"></a>00079   <span class="keyword">template</span> &lt;Player P,<span class="keyword">typename</span> Base&gt;
+<a name="l00080"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoSimpleMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html">00080</a>   <span class="keyword">struct </span>ApplyDoUndoSimpleMove&lt;P,<a class="code" href="structhash.html">hash</a>::HashState&lt;Base&gt; &gt;
+<a name="l00081"></a>00081   {
+<a name="l00082"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoSimpleMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html#4f3f5e2379f0df89cee871101a97b254">00082</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">hash::HashState&lt;Base&gt;</a> <a class="code" href="classosl_1_1hash_1_1HashState.html">state_t</a>;
+<a name="l00083"></a>00083     <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;
+<a name="l00084"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoSimpleMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html#f787edf11720df90924f5ca90f9638f6">00084</a>     <span class="keyword">static</span> <span class="keywordtype">void</span> doUndoSimpleMove(<a class="code" href="classosl_1_1hash_1_1HashState.html">state_t</a>&amp; s,
+<a name="l00085"></a>00085                                  <a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to, <span class="keywordtype">int</span> promoteMask,F&amp; func)
+<a name="l00086"></a>00086     {
+<a name="l00087"></a>00087       HashKey oldHash = s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>;
+<a name="l00088"></a>00088       s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>.doSimpleMove(s, from, to, promoteMask);
+<a name="l00089"></a>00089       s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>.changeTurn();
+<a name="l00090"></a>00090       ApplyDoUndoSimpleMove&lt;P,Base&gt;::template doUndoSimpleMove&lt;F&gt;
+<a name="l00091"></a>00091         (s,from,to,promoteMask,func);
+<a name="l00092"></a>00092       s.hash = oldHash;
+<a name="l00093"></a>00093     }
+<a name="l00094"></a>00094   };
+<a name="l00095"></a>00095   
+<a name="l00096"></a>00096   <span class="keyword">template</span> &lt;Player P,<span class="keyword">class</span> Base&gt;
+<a name="l00097"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html">00097</a>   <span class="keyword">struct </span>ApplyDoUndoDropMove&lt;P,<a class="code" href="structhash.html">hash</a>::HashState&lt;Base&gt; &gt;
+<a name="l00098"></a>00098   {
+<a name="l00099"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html#21bbe8a7cddd4cf67e5a1b1e96c4b464">00099</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">hash::HashState&lt;Base&gt;</a> <a class="code" href="classosl_1_1hash_1_1HashState.html">state_t</a>;
+<a name="l00100"></a>00100     <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;
+<a name="l00101"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoDropMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html#9a41c2ca9705bec7ebc24a558530587a">00101</a>     <span class="keyword">static</span> <span class="keywordtype">void</span> doUndoDropMove(<a class="code" href="classosl_1_1hash_1_1HashState.html">state_t</a>&amp; s,
+<a name="l00102"></a>00102                                <a class="code" href="classosl_1_1Position.html">Position</a> to, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,F&amp; func)
+<a name="l00103"></a>00103     {
+<a name="l00104"></a>00104       HashKey oldHash = s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>;
+<a name="l00105"></a>00105       s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>.doDropMove(s, to,ptype);
+<a name="l00106"></a>00106       s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>.changeTurn();
+<a name="l00107"></a>00107       ApplyDoUndoDropMove&lt;P,Base&gt;::template doUndoDropMove&lt;F&gt;
+<a name="l00108"></a>00108         (s,to,ptype,func);
+<a name="l00109"></a>00109       s.hash = oldHash;
+<a name="l00110"></a>00110     }
+<a name="l00111"></a>00111   };
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113   <span class="keyword">template</span> &lt;Player P,<span class="keyword">class</span> Base&gt;
+<a name="l00114"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoCaptureMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html">00114</a>   <span class="keyword">struct </span>ApplyDoUndoCaptureMove&lt;P,<a class="code" href="structhash.html">hash</a>::HashState&lt;Base&gt; &gt;
+<a name="l00115"></a>00115   {
+<a name="l00116"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoCaptureMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html#08dda2a73d4bb83b005a8ddb495c6445">00116</a>     <span class="keyword">typedef</span> <a class="code" href="classosl_1_1hash_1_1HashState.html">hash::HashState&lt;Base&gt;</a> <a class="code" href="classosl_1_1hash_1_1HashState.html">state_t</a>;
+<a name="l00117"></a>00117     <span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;
+<a name="l00118"></a><a class="code" href="structosl_1_1apply__move_1_1ApplyDoUndoCaptureMove_3_01P_00_01hash_1_1HashState_3_01Base_01_4_01_4.html#828b0be4229f71bd5f4272f2bcac5aa2">00118</a>     <span class="keyword">static</span> <span class="keywordtype">void</span> doUndoCaptureMove(<a class="code" href="classosl_1_1hash_1_1HashState.html">state_t</a>&amp; s, <a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to, 
+<a name="l00119"></a>00119                                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>, <span class="keywordtype">int</span> promoteMask, F&amp; func)
+<a name="l00120"></a>00120     {
+<a name="l00121"></a>00121       HashKey oldHash = s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>;
+<a name="l00122"></a>00122       s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>.doCaptureMove(s, from, to, target, promoteMask);
+<a name="l00123"></a>00123       s.<a class="code" href="classosl_1_1hash_1_1HashState.html#5e4fb5262b1c51355b2c1f60498d4175">hash</a>.changeTurn();
+<a name="l00124"></a>00124       ApplyDoUndoCaptureMove&lt;P,Base&gt;::template doUndoCaptureMove&lt;F&gt;
+<a name="l00125"></a>00125         (s, from, to, target, promoteMask, func);
+<a name="l00126"></a>00126       s.hash = oldHash;
+<a name="l00127"></a>00127     }
+<a name="l00128"></a>00128   };
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130   <span class="keyword">template</span> &lt;<span class="keyword">class</span> BaseState&gt;
+<a name="l00131"></a>00131   <span class="keyword">class </span>apply_move::DoUndoMoveLockSimple&lt;<a class="code" href="structhash.html">hash</a>::HashState&lt;BaseState&gt; &gt;;
+<a name="l00132"></a>00132   template &lt;class BaseState&gt;
+<a name="l00133"></a>00133   class apply_move::DoUndoMoveLockDrop&lt;hash::HashState&lt;BaseState&gt; &gt;;
+<a name="l00134"></a>00134   template &lt;class BaseState&gt;
+<a name="l00135"></a>00135   class apply_move::DoUndoMoveLockCapture&lt;hash::HashState&lt;BaseState&gt; &gt;;
+<a name="l00136"></a>00136 
+<a name="l00137"></a>00137   } <span class="comment">// namespace hash</span>
+<a name="l00138"></a>00138 } <span class="comment">// namespace osl</span>
+<a name="l00139"></a>00139 
+<a name="l00140"></a>00140 template&lt;class State&gt;
+<a name="l00141"></a><a class="code" href="classosl_1_1hash_1_1HashState.html#098dc4e6954a15cf8e4d0aa294553511">00141</a> osl::<a class="code" href="structhash.html">hash</a>::<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>&lt;State&gt;::~<a class="code" href="classosl_1_1hash_1_1HashState.html">HashState</a>()
+<a name="l00142"></a>00142 {
+<a name="l00143"></a>00143 }
+<a name="l00144"></a>00144 
+<a name="l00145"></a>00145 <span class="preprocessor">#endif </span><span class="comment">/* _HASH_STATE_H */</span>
+<a name="l00146"></a>00146 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; mode:c++</span>
+<a name="l00148"></a>00148 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

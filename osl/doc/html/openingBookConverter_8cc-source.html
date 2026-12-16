@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>openingBookConverter.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>openingBookConverter.cc</h1><a href="openingBookConverter_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="openingBookConverter_8h.html">openingBookConverter.h</a>"</span>
+<a name="l00002"></a>00002 
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="compactBoard_8h.html">osl/record/compactBoard.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="record_8h.html">osl/record/record.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a><a class="code" href="classOpeningBookConverter.html#43d3d430303cb134383d411567e95901">00010</a> <a class="code" href="classOpeningBookConverter.html#43d3d430303cb134383d411567e95901">OpeningBookConverter::OpeningBookConverter</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   std::ifstream ifs(filename);
+<a name="l00013"></a>00013   <span class="keywordtype">int</span> nStates = <a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs);
+<a name="l00014"></a>00014   <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.reserve(nStates);
+<a name="l00015"></a>00015   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0 ; i &lt; nStates; i++)
+<a name="l00016"></a>00016   {
+<a name="l00017"></a>00017     <span class="keywordtype">int</span> blackWin = <a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs);
+<a name="l00018"></a>00018     <span class="keywordtype">int</span> whiteWin = <a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs);
+<a name="l00019"></a>00019     <span class="keywordtype">int</span> nMove = <a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs);
+<a name="l00020"></a>00020     <span class="keywordtype">int</span> index = <a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs);
+<a name="l00021"></a>00021     <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.push_back(<a class="code" href="classOBState.html">OBState</a>(index, nMove, blackWin, whiteWin));
+<a name="l00022"></a>00022   }
+<a name="l00023"></a>00023   <span class="keywordflow">while</span> (<span class="keyword">true</span>)
+<a name="l00024"></a>00024   {
+<a name="l00025"></a>00025     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> move=<a class="code" href="classosl_1_1Move.html#a094b2870c046afc8d6db6e5fe494ad77">osl::Move::makeDirect</a>(<a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs));
+<a name="l00026"></a>00026     <span class="keywordtype">int</span> stateIndex=<a class="code" href="namespaceosl_1_1record.html">osl::record::readInt</a>(ifs);
+<a name="l00027"></a>00027     <span class="keywordflow">if</span> (!ifs)
+<a name="l00028"></a>00028       <span class="keywordflow">break</span>;
+<a name="l00029"></a>00029     <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.push_back(<a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html">osl::record::opening::OBMove</a>(move,stateIndex));
+<a name="l00030"></a>00030   }
+<a name="l00031"></a>00031 }
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <span class="keywordtype">void</span>
+<a name="l00034"></a><a class="code" href="classOpeningBookConverter.html#554dd75bcc35affe6a5aaaa74adcd53f">00034</a> <a class="code" href="classOpeningBookConverter.html#554dd75bcc35affe6a5aaaa74adcd53f">OpeningBookConverter::write</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename)
+<a name="l00035"></a>00035 {
+<a name="l00036"></a>00036   std::ofstream ofs(filename);
+<a name="l00037"></a>00037   <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size());
+<a name="l00038"></a>00038   <span class="keywordflow">for</span> (osl::vector&lt;OBState&gt;::const_iterator it = <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.begin();
+<a name="l00039"></a>00039        it != <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.end(); ++it)
+<a name="l00040"></a>00040   {
+<a name="l00041"></a>00041     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getOBMoveIndex());
+<a name="l00042"></a>00042     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getNOBMove());
+<a name="l00043"></a>00043     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getBlackWinCount());
+<a name="l00044"></a>00044     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getWhiteWinCount());
+<a name="l00045"></a>00045   }
+<a name="l00046"></a>00046   <span class="keywordflow">for</span> (osl::vector&lt;osl::record::opening::OBMove&gt;::const_iterator it = <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.begin();
+<a name="l00047"></a>00047        it != <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.end(); ++it)
+<a name="l00048"></a>00048   {
+<a name="l00049"></a>00049     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getMove().intValue());
+<a name="l00050"></a>00050     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getStateIndex());
+<a name="l00051"></a>00051   }
+<a name="l00052"></a>00052 }
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054 <span class="keywordtype">void</span>
+<a name="l00055"></a><a class="code" href="classOpeningBookConverter.html#af34a6be154a29120823ee50b5e7f2ce">00055</a> <a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">OpeningBookConverter::writeInNewFormat</a>(std::ofstream&amp; ofs)
+<a name="l00056"></a>00056 {
+<a name="l00057"></a>00057   osl::vector&lt;int&gt; weights(<a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.size());
+<a name="l00058"></a>00058   <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, 1);                <span class="comment">// version number</span>
+<a name="l00059"></a>00059   <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size());
+<a name="l00060"></a>00060   <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.size());
+<a name="l00061"></a>00061   <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, 0);                <span class="comment">// Start state index</span>
+<a name="l00062"></a>00062   <span class="keywordflow">for</span> (osl::vector&lt;OBState&gt;::const_iterator it = <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.begin();
+<a name="l00063"></a>00063        it != <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.end(); ++it)
+<a name="l00064"></a>00064   {
+<a name="l00065"></a>00065     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getOBMoveIndex());
+<a name="l00066"></a>00066     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getNOBMove());
+<a name="l00067"></a>00067     <span class="keywordtype">int</span> total_wins = 0;
+<a name="l00068"></a>00068     osl::vector&lt;int&gt; wins;
+<a name="l00069"></a>00069     wins.reserve(it-&gt;getNOBMove());
+<a name="l00070"></a>00070     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; it-&gt;getNOBMove(); i++)
+<a name="l00071"></a>00071     {
+<a name="l00072"></a>00072       <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html">osl::record::opening::OBMove</a>&amp; move
+<a name="l00073"></a>00073         = <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.at(i + it-&gt;getOBMoveIndex());
+<a name="l00074"></a>00074 
+<a name="l00075"></a>00075       <span class="keyword">const</span> <a class="code" href="classOBState.html">OBState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a> = <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.at(move.<a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html#18769ece421989ee729371fe06c2089f">getStateIndex</a>());
+<a name="l00076"></a>00076       <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html#88d1201b0a657b156132f40d54d685e5">getMove</a>().player() == <a class="code" href="namespaceosl.html">osl::BLACK</a>)
+<a name="l00077"></a>00077         wins.push_back(state.<a class="code" href="classOBState.html#842fc7fd823f3814ed77e17aa0d6a786">getBlackWinCount</a>());
+<a name="l00078"></a>00078       <span class="keywordflow">else</span>
+<a name="l00079"></a>00079         wins.push_back(state.<a class="code" href="classOBState.html#007c3e452b8edce85798c4c83507b543">getWhiteWinCount</a>());
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081       total_wins += wins.at(i);
+<a name="l00082"></a>00082     }
+<a name="l00083"></a>00083     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; it-&gt;getNOBMove(); i++)
+<a name="l00084"></a>00084     {
+<a name="l00085"></a>00085       <span class="keywordflow">if</span> (total_wins != 0)
+<a name="l00086"></a>00086         weights.at(i + it-&gt;getOBMoveIndex()) = (wins.at(i) * 10000 / total_wins);
+<a name="l00087"></a>00087       <span class="keywordflow">else</span>
+<a name="l00088"></a>00088         weights.at(i + it-&gt;getOBMoveIndex()) = 0;
+<a name="l00089"></a>00089     }
+<a name="l00090"></a>00090     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getBlackWinCount());
+<a name="l00091"></a>00091     <a class="code" href="namespaceosl_1_1record.html">osl::record::writeInt</a>(ofs, it-&gt;getWhiteWinCount());
+<a name="l00092"></a>00092   }
+<a name="l00093"></a>00093   <span class="keywordtype">int</span> i = 0;
+<a name="l00094"></a>00094   <span class="keywordflow">for</span> (osl::vector&lt;osl::record::opening::OBMove&gt;::const_iterator it = <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.begin();
+<a name="l00095"></a>00095        it != <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.end(); ++it, ++i)
+<a name="l00096"></a>00096   {
+<a name="l00097"></a>00097     <a class="code" href="classosl_1_1record_1_1opening_1_1WMove.html">osl::record::opening::WMove</a> wmove(it-&gt;getMove(),
+<a name="l00098"></a>00098                                       it-&gt;getStateIndex(),
+<a name="l00099"></a>00099                                       weights.at(i));
+<a name="l00100"></a>00100     ofs &lt;&lt; wmove;
+<a name="l00101"></a>00101   }
+<a name="l00102"></a>00102 }
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104 <span class="keywordtype">void</span>
+<a name="l00105"></a><a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">00105</a> <a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">OpeningBookConverter::writeInNewFormat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename)
+<a name="l00106"></a>00106 {
+<a name="l00107"></a>00107   std::ofstream ofs(filename);
+<a name="l00108"></a>00108   <a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">writeInNewFormat</a>(ofs);
+<a name="l00109"></a>00109 }
+<a name="l00110"></a>00110 
+<a name="l00111"></a>00111 <span class="keywordtype">void</span>
+<a name="l00112"></a><a class="code" href="classOpeningBookConverter.html#5616d5e8c120d27c0d32f6f56d397ab9">00112</a> <a class="code" href="classOpeningBookConverter.html#5616d5e8c120d27c0d32f6f56d397ab9">OpeningBookConverter::writeInNewEditFormat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename)
+<a name="l00113"></a>00113 {
+<a name="l00114"></a>00114   std::ofstream ofs(filename);
+<a name="l00115"></a>00115   <a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">writeInNewFormat</a>(ofs);
+<a name="l00116"></a>00116   osl::vector&lt;osl::SimpleState&gt; simpleStates(<a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size());
+<a name="l00117"></a>00117   osl::vector&lt;bool&gt; visited(<a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size());
+<a name="l00118"></a>00118   osl::vector&lt;int&gt; toTraceIndex;
+<a name="l00119"></a>00119 
+<a name="l00120"></a>00120   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size(); i++)
+<a name="l00121"></a>00121     visited[i] = <span class="keyword">false</span>;
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123   assert(<a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size() &gt;= 1);
+<a name="l00124"></a>00124 
+<a name="l00125"></a>00125   <span class="comment">// First entry is assmed to be the start state.</span>
+<a name="l00126"></a>00126   toTraceIndex.push_back(0);
+<a name="l00127"></a>00127   simpleStates[0] = osl::SimpleState(<a class="code" href="namespaceosl.html">osl::HIRATE</a>);
+<a name="l00128"></a>00128   visited[0] = <span class="keyword">true</span>;
+<a name="l00129"></a>00129 
+<a name="l00130"></a>00130   <span class="keywordflow">while</span> (!toTraceIndex.empty())
+<a name="l00131"></a>00131   {
+<a name="l00132"></a>00132     <span class="keyword">const</span> <span class="keywordtype">int</span> index = toTraceIndex.back();
+<a name="l00133"></a>00133     toTraceIndex.pop_back();
+<a name="l00134"></a>00134     <span class="keyword">const</span> <a class="code" href="classOBState.html">OBState</a>&amp; s = <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.at(index);
+<a name="l00135"></a>00135     <span class="keyword">const</span> <span class="keywordtype">int</span> moveIndex = s.<a class="code" href="classOBState.html#a850d8027a792d3cefb7a506ead6fc80">getOBMoveIndex</a>();
+<a name="l00136"></a>00136     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; s.<a class="code" href="classOBState.html#19b66ffd969b8da44561dced7dfcdda1">getNOBMove</a>(); i++)
+<a name="l00137"></a>00137     {
+<a name="l00138"></a>00138       <span class="keyword">const</span> <a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html">osl::record::opening::OBMove</a>&amp; m = <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>.at(moveIndex + i);
+<a name="l00139"></a>00139       <span class="keyword">const</span> <span class="keywordtype">int</span> nextState = m.<a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html#18769ece421989ee729371fe06c2089f">getStateIndex</a>();
+<a name="l00140"></a>00140       <span class="keywordflow">if</span> (!visited[nextState])
+<a name="l00141"></a>00141       {
+<a name="l00142"></a>00142         toTraceIndex.push_back(nextState);
+<a name="l00143"></a>00143         osl::SimpleState newState(simpleStates[index]);
+<a name="l00144"></a>00144         osl::ApplyMoveOfTurn::doMove(newState, m.<a class="code" href="classosl_1_1record_1_1opening_1_1OBMove.html#88d1201b0a657b156132f40d54d685e5">getMove</a>());
+<a name="l00145"></a>00145         simpleStates[nextState] = newState;
+<a name="l00146"></a>00146         visited[nextState] = <span class="keyword">true</span>;
+<a name="l00147"></a>00147       }
+<a name="l00148"></a>00148     }
+<a name="l00149"></a>00149   }
+<a name="l00150"></a>00150   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>.size(); i++)
+<a name="l00151"></a>00151   {
+<a name="l00152"></a>00152     <a class="code" href="classosl_1_1record_1_1CompactBoard.html">osl::record::CompactBoard</a> board(simpleStates[i]);
+<a name="l00153"></a>00153     ofs &lt;&lt; board;
+<a name="l00154"></a>00154   }
+<a name="l00155"></a>00155 }
+<a name="l00156"></a>00156 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00157"></a>00157 <span class="comment">// ;;; mode:c++</span>
+<a name="l00158"></a>00158 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00159"></a>00159 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

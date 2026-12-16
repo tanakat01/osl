@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>fixedDepthSearcher.tcc</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a>  </div>
+  <div class="headertitle">
+<h1>fixedDepthSearcher.tcc</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="fixedDepthSearcher_8h_source.html">osl/checkmate/fixedDepthSearcher.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="immediateCheckmate_8h_source.html">osl/checkmate/immediateCheckmate.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="numEffectState_8h_source.html">osl/numEffectState.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="move__action_8h_source.html">osl/move_generator/move_action.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="addEffectWithEffect_8h_source.html">osl/move_generator/addEffectWithEffect.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="escape___8h_source.html">osl/move_generator/escape_.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="check___8h_source.html">osl/move_classifier/check_.h</a>&quot;</code><br/>
+<div class="dynheader">
+fixedDepthSearcher.tccのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="fixedDepthSearcher_8tcc__incl.gif" border="0" usemap="#fixedDepthSearcher_8tcc" alt=""/></div>
+<map name="fixedDepthSearcher_8tcc" id="fixedDepthSearcher_8tcc">
+<area shape="rect" href="fixedDepthSearcher_8h.html" title="osl/checkmate/fixedDepthSearcher.h" alt="" coords="2155,169,2411,196"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1255,247,1447,273"><area shape="rect" href="immediateCheckmate_8h.html" title="osl/checkmate/immediateCheckmate.h" alt="" coords="2104,92,2376,119"><area shape="rect" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="1613,92,1816,119"><area shape="rect" href="proofNumberTable_8h.html" title="osl/checkmate/proofNumberTable.h" alt="" coords="608,92,856,119"><area shape="rect" href="neighboring8_8h.html" title="osl/neighboring8.h" alt="" coords="245,169,384,196"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="144,247,339,273"><area shape="rect" href="store_8h.html" title="osl/move_action/store.h" alt="" coords="1856,169,2029,196"><area shape="rect" href="count_8h.html" title="osl/move_action/count.h" alt="" coords="2792,92,2968,119"><area shape="rect" href="safeFilter_8h.html" title="osl/move_action/safeFilter.h" alt="" coords="2656,247,2853,273"><area shape="rect" href="addEffect___8h.html" title="osl/move_generator/addEffect_.h" alt="" coords="2485,169,2717,196"><area shape="rect" href="escape___8h.html" title="osl/move_generator/escape_.h" alt="" coords="3445,169,3664,196"><area shape="rect" href="liberty8_8h.html" title="osl/effect/liberty8.h" alt="" coords="4333,324,4475,351"><area shape="rect" href="check___8h.html" title="osl/move_classifier/check_.h" alt="" coords="3043,92,3243,119"><area shape="rect" href="effectUtil_8h.html" title="osl/effect_util/effectUtil.h" alt="" coords="43,169,221,196"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="3019,324,3221,351"><area shape="rect" href="ratio_8h.html" title="osl/stat/ratio.h" alt="" coords="4531,92,4643,119"><area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="1115,324,1331,351"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1783,401,1873,428"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="912,324,1040,351"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="2551,556,2644,583"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2256,479,2347,505"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="3396,479,3500,505"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1573,324,1765,351"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="1941,324,2144,351"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="651,401,779,428"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2916,401,3004,428"><area shape="rect" href="king8Info_8h.html" title="osl/checkmate/king8Info.h" alt="" coords="1093,169,1280,196"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="799,247,921,273"><area shape="rect" href="proofPiecesUtil_8h.html" title="osl/checkmate/proofPiecesUtil.h" alt="" coords="845,169,1069,196"><area shape="rect" href="unblockableCheck_8h.html" title="osl/effect_util/unblockableCheck.h" alt="" coords="1597,169,1832,196"><area shape="rect" href="additionalEffect_8h.html" title="osl/effect_util/additionalEffect.h" alt="" coords="1304,169,1523,196"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="413,247,536,273"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="1355,324,1499,351"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="165,401,296,428"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="144,324,357,351"><area shape="rect" href="move__action_2concept_8h.html" title="osl/move_action/concept.h" alt="" coords="3624,324,3816,351"><area shape="rect" href="safeMove_8h.html" title="osl/move_classifier/safeMove.h" alt="" coords="2624,324,2843,351"><area shape="rect" href="drop_8h.html" title="osl/move_generator/drop.h" alt="" coords="2437,247,2632,273"><area shape="rect" href="addEffectTable_8h.html" title="osl/move_generator/addEffectTable.h" alt="" coords="1572,247,1828,273"><area shape="rect" href="pieceOnBoard_8h.html" title="osl/move_generator/pieceOnBoard.h" alt="" coords="3043,247,3299,273"><area shape="rect" href="capture___8h.html" title="osl/move_generator/capture_.h" alt="" coords="4184,247,4405,273"><area shape="rect" href="simpleMove_8h.html" title="osl/effect_action/simpleMove.h" alt="" coords="3373,247,3589,273"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="3347,324,3549,351"><area shape="rect" href="noEffectFilter_8h.html" title="osl/move_action/noEffectFilter.h" alt="" coords="3939,247,4160,273"><area shape="rect" href="notKingOpenFilter_8h.html" title="osl/move_action/notKingOpenFilter.h" alt="" coords="3664,247,3915,273"></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="fixedDepthSearcher_8tcc__dep__incl.gif" border="0" usemap="#fixedDepthSearcher_8tccdep" alt=""/></div>
+<map name="fixedDepthSearcher_8tccdep" id="fixedDepthSearcher_8tccdep">
+<area shape="rect" href="checkmateSearcher_8tcc.html" title="checkmateSearcher.tcc" alt="" coords="67,84,237,111"><area shape="rect" href="checkstat_8cc.html" title="checkstat.cc" alt="" coords="197,161,299,188"><area shape="rect" href="oracleProver_8tcc.html" title="oracleProver.tcc" alt="" coords="312,84,435,111"><area shape="rect" href="ntesukiRecord_8tcc.html" title="ntesukiRecord.tcc" alt="" coords="459,84,592,111"><area shape="rect" href="oracleProverLight_8tcc.html" title="oracleProverLight.tcc" alt="" coords="616,84,771,111"><area shape="rect" href="fixedDepthSearcher_8cc.html" title="fixedDepthSearcher.cc" alt="" coords="795,84,960,111"><area shape="rect" href="fixedDepthSearchPerf_8cc.html" title="fixedDepthSearchPerf.cc" alt="" coords="984,84,1160,111"><area shape="rect" href="checkmateSearcher_8cc.html" title="checkmateSearcher.cc" alt="" coords="5,161,173,188"><area shape="rect" href="oracleProver_8cc.html" title="oracleProver.cc" alt="" coords="323,161,440,188"><area shape="rect" href="ntesukiRecord_8cc.html" title="ntesukiRecord.cc" alt="" coords="464,161,592,188"><area shape="rect" href="ntesuki_2oracleProverLight_8cc.html" title="oracleProverLight.cc" alt="" coords="619,161,768,188"></map>
+</div>
+
+<p><a href="fixedDepthSearcher_8tcc_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1FixedAttackHelper.html">osl::checkmate::FixedAttackHelper&lt; P, SetPieces &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1FixedDefenseHelper.html">osl::checkmate::FixedDefenseHelper&lt; P, SetPieces, MayUnsafe &gt;</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Pは動かす側ではなく攻撃側.  <a href="structosl_1_1checkmate_1_1FixedDefenseHelper.html#_details">[詳細]</a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate</a></td></tr>
+</table>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

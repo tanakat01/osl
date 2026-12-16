@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>blockLongEffect.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>blockLongEffect.h</h1><a href="blockLongEffect_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* blockLongEffect.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _MOVE_CLASSIFIER_BLOCK_LONG_EFFECT_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _MOVE_CLASSIFIER_BLOCK_LONG_EFFECT_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>move_classifier
+<a name="l00011"></a>00011   {
+<a name="l00017"></a>00017     <span class="keyword">template</span>&lt;Player P,Ptype T&gt;
+<a name="l00018"></a><a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html">00018</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html" title="長い利きをブロックする手の判定.">BlockLongEffect</a>
+<a name="l00019"></a>00019     {
+<a name="l00031"></a><a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html#cd64aab27cc5823a67ceba0cc676813f">00031</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html#cd64aab27cc5823a67ceba0cc676813f" title="相手の長い駒をブロックする手.">isMember</a>(<a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00032"></a>00032                            <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <span class="comment">/*ptype*/</span>,<a class="code" href="classosl_1_1Position.html">Position</a> <span class="comment">/*from*/</span>,<a class="code" href="classosl_1_1Position.html">Position</a> to){
+<a name="l00033"></a>00033         <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>((<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::hasLongMove</a>));
+<a name="l00034"></a>00034         <span class="keywordflow">if</span>(!state.getPieceAt(to).isEmpty())<span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00035"></a>00035         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> e1=state.getOnBoardMask(PlayerTraits&lt;P&gt;::opponent).getMask(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexNum</a>);
+<a name="l00036"></a>00036         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> e2=state.getEffect(to).getMask(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexNum</a>)&gt;&gt;8;
+<a name="l00037"></a>00037         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> e3=e1 &amp; e2 &amp; mask_t::makeDirect(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexMask</a>);
+<a name="l00038"></a>00038         <span class="keywordflow">while</span>(!e3.none()){
+<a name="l00039"></a>00039           <span class="keywordtype">int</span> num=e3.takeOneBit()+((<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexNum</a>)&lt;&lt;5);
+<a name="l00040"></a>00040           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.getPieceOf(num);
+<a name="l00041"></a>00041           assert(p.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>());
+<a name="l00042"></a>00042           assert(p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>()==PlayerTraits&lt;P&gt;::opponent);
+<a name="l00043"></a>00043           assert(<a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>())==T);
+<a name="l00044"></a>00044           <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> o=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a897cf86536cc4b44d0487ee7f12315b4" title="Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを Shortの利きのoffsetの場合はそれ自身を返､...">getShortOffset</a>(<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(to,p.<a class="code" href="classosl_1_1Piece.html">position</a>()));
+<a name="l00045"></a>00045           <span class="comment">// EMPTY or Pのpiece or alt(P)のpiece</span>
+<a name="l00046"></a>00046           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.getPieceAt(to+o);
+<a name="l00047"></a>00047           <span class="keywordflow">if</span>(! p1.<a class="code" href="classosl_1_1Piece.html#ab7fb84379b12caac06bb94731de7ab89">isEdge</a>())
+<a name="l00048"></a>00048             <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00049"></a>00049         }
+<a name="l00050"></a>00050         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00051"></a>00051       }
+<a name="l00052"></a>00052     };
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054     <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00055"></a><a class="code" href="structosl_1_1move__classifier_1_1BlockLongAny.html">00055</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1move__classifier_1_1BlockLongAny.html">BlockLongAny</a>
+<a name="l00056"></a>00056     {
+<a name="l00057"></a><a class="code" href="structosl_1_1move__classifier_1_1BlockLongAny.html#34617405973391683e7514d6472c8589">00057</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1move__classifier_1_1BlockLongAny.html#34617405973391683e7514d6472c8589">isMember</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00058"></a>00058                            <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to) {
+<a name="l00059"></a>00059         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html" title="長い利きをブロックする手の判定.">BlockLongEffect&lt;P,ROOK&gt;::isMember</a>(state, ptype, from, to)
+<a name="l00060"></a>00060           || <a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html" title="長い利きをブロックする手の判定.">BlockLongEffect&lt;P,BISHOP&gt;::isMember</a>(state, ptype, from, to)
+<a name="l00061"></a>00061           || <a class="code" href="structosl_1_1move__classifier_1_1BlockLongEffect.html" title="長い利きをブロックする手の判定.">BlockLongEffect&lt;P,LANCE&gt;::isMember</a>(state, ptype, from, to);
+<a name="l00062"></a>00062       }
+<a name="l00063"></a>00063     };
+<a name="l00064"></a>00064   }
+<a name="l00065"></a>00065 }
+<a name="l00066"></a>00066 <span class="preprocessor">#endif </span><span class="comment">/* _MOVE_CLASSIFIER_BLOCK_LONG_EFFECT_H */</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00068"></a>00068 <span class="comment">// ;;; mode:c++</span>
+<a name="l00069"></a>00069 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00070"></a>00070 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

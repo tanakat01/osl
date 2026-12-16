@@ -1,0 +1,655 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>generatorstat.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>generatorstat.cc</h1>カテゴリの成績を測る <a href="#_details">[詳細]</a>
+<p>
+<code>#include &quot;<a class="el" href="standardMoveGenerator_8h-source.html">osl/category/standardMoveGenerator.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="categoryListUtil_8h-source.html">osl/category/categoryListUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="categoryUtil_8h-source.html">osl/category/categoryUtil.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="probOfEachCategory_8h-source.html">osl/category/analyzer/probOfEachCategory.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="orderOfMove_8h-source.html">osl/category/analyzer/orderOfMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="histogram_8h-source.html">osl/stat/histogram.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="average_8h-source.html">osl/stat/average.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveStack_8h-source.html">osl/container/moveStack.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveLogProbSet_8h-source.html">osl/container/moveLogProbSet.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceEval_8h-source.html">osl/eval/pieceEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="progressEval_8h-source.html">osl/eval/progressEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveLogProb_8h-source.html">osl/moveLogProb.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csaRecord_8h-source.html">osl/record/csaRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="csaIOError_8h-source.html">osl/record/csaIOError.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="kanjiPrint_8h-source.html">osl/record/kanjiPrint.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="legalMoves_8h-source.html">osl/move_generator/legalMoves.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="applyMove_8h-source.html">osl/apply_move/applyMove.h</a>&quot;</code><br>
+<code>#include &lt;boost/format.hpp&gt;</code><br>
+<code>#include &lt;boost/version.hpp&gt;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+<code>#include &lt;string&gt;</code><br>
+<code>#include &lt;map&gt;</code><br>
+
+<p>
+<div class="dynheader">
+generatorstat.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="generatorstat_8cc__incl.gif" border="0" usemap="#generatorstat.cc_map" alt=""></center>
+<map name="generatorstat.cc_map">
+<area shape="rect" href="standardMoveGenerator_8h.html" title="osl/category/standardMoveGenerator.h" alt="" coords="1896,84,2165,111"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="4872,316,5064,343"><area shape="rect" href="moveStack_8h.html" title="osl/container/moveStack.h" alt="" coords="1039,239,1231,265"><area shape="rect" href="moveLogProb_8h.html" title="osl/moveLogProb.h" alt="" coords="5416,316,5560,343"><area shape="rect" href="categoryListUtil_8h.html" title="osl/category/categoryListUtil.h" alt="" coords="4615,161,4828,188"><area shape="rect" href="categoryUtil_8h.html" title="osl/category/categoryUtil.h" alt="" coords="4297,161,4489,188"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="4896,239,5040,265"><area shape="rect" href="probOfEachCategory_8h.html" title="osl/category/analyzer/probOfEachCategory.h" alt="" coords="3919,161,4223,188"><area shape="rect" href="orderOfMove_8h.html" title="osl/category/analyzer/orderOfMove.h" alt="" coords="4037,84,4293,111"><area shape="rect" href="histogram_8h.html" title="osl/stat/histogram.h" alt="" coords="5348,84,5497,111"><area shape="rect" href="average_8h.html" title="osl/stat/average.h" alt="" coords="5521,84,5657,111"><area shape="rect" href="moveLogProbSet_8h.html" title="osl/container/moveLogProbSet.h" alt="" coords="5373,239,5603,265"><area shape="rect" href="progressEval_8h.html" title="osl/eval/progressEval.h" alt="" coords="5004,161,5172,188"><area shape="rect" href="csaRecord_8h.html" title="osl/record/csaRecord.h" alt="" coords="5681,84,5847,111"><area shape="rect" href="csaIOError_8h.html" title="osl/record/csaIOError.h" alt="" coords="5871,84,6036,111"><area shape="rect" href="kanjiPrint_8h.html" title="osl/record/kanjiPrint.h" alt="" coords="6060,84,6217,111"><area shape="rect" href="legalMoves_8h.html" title="osl/move_generator/legalMoves.h" alt="" coords="5115,239,5349,265"><area shape="rect" href="applyMove_8h.html" title="osl/apply_move/applyMove.h" alt="" coords="6292,84,6495,111"><area shape="rect" href="categoryList_8h.html" title="osl/category/categoryList.h" alt="" coords="4352,239,4544,265"><area shape="rect" href="takeBack_8h.html" title="osl/category/takeBack.h" alt="" coords="25,161,199,188"><area shape="rect" href="check_8h.html" title="osl/category/check.h" alt="" coords="2665,161,2817,188"><area shape="rect" href="kingEscape_8h.html" title="osl/category/kingEscape.h" alt="" coords="223,161,409,188"><area shape="rect" href="category_2capture_8h.html" title="osl/category/capture.h" alt="" coords="433,161,596,188"><area shape="rect" href="addEffect_8h.html" title="osl/category/addEffect.h" alt="" coords="2215,161,2391,188"><area shape="rect" href="category_2promote_8h.html" title="osl/category/promote.h" alt="" coords="2841,161,3012,188"><area shape="rect" href="category_2escape_8h.html" title="osl/category/escape.h" alt="" coords="620,161,780,188"><area shape="rect" href="defense_8h.html" title="osl/category/defense.h" alt="" coords="3036,161,3201,188"><area shape="rect" href="ptypePosition_8h.html" title="osl/category/ptypePosition.h" alt="" coords="3225,161,3425,188"><area shape="rect" href="pawn_8h.html" title="osl/category/pawn.h" alt="" coords="804,161,951,188"><area shape="rect" href="lance_8h.html" title="osl/category/lance.h" alt="" coords="975,161,1124,188"><area shape="rect" href="silver_8h.html" title="osl/category/silver.h" alt="" coords="1871,161,2017,188"><area shape="rect" href="mate_8h.html" title="寄せ関係のカテゴリ" alt="" coords="2041,161,2191,188"><area shape="rect" href="bigramPosition_8h.html" title="osl/category/bigramPosition.h" alt="" coords="3449,161,3660,188"><area shape="rect" href="classify_8h.html" title="osl/category/classify.h" alt="" coords="3684,161,3844,188"><area shape="rect" href="pass_8h.html" title="osl/category/pass.h" alt="" coords="1148,161,1292,188"><area shape="rect" href="gold_8h.html" title="osl/category/gold.h" alt="" coords="1316,161,1457,188"><area shape="rect" href="majorPiece_8h.html" title="osl/category/majorPiece.h" alt="" coords="1481,161,1668,188"><area shape="rect" href="knight_8h.html" title="osl/category/knight.h" alt="" coords="1692,161,1847,188"><area shape="rect" href="breakThreatmate_8h.html" title="osl/category/breakThreatmate.h" alt="" coords="2415,161,2641,188"><area shape="rect" href="categoryConcept_8h.html" title="osl/category/categoryConcept.h" alt="" coords="4403,316,4627,343"><area shape="rect" href="categoryEnv_8h.html" title="osl/category/categoryEnv.h" alt="" coords="2207,239,2399,265"><area shape="rect" href="categoryTraits_8h.html" title="osl/category/categoryTraits.h" alt="" coords="1980,239,2183,265"><area shape="rect" href="moveLogProbVector_8h.html" title="osl/container/moveLogProbVector.h" alt="" coords="4080,239,4328,265"><area shape="rect" href="categoryFlags_8h.html" title="osl/category/categoryFlags.h" alt="" coords="4619,239,4821,265"></map>
+</div>
+
+<p>
+<a href="generatorstat_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCategoryRollBook.html">CategoryRollBook</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCategoryRollBook_1_1Data.html">CategoryRollBook::Data</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#2647325da25197da71c4a0a6a1c0fd41">BOOST_FORMAT_BUG</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a> (const char *prog)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#e6a43383944a7e971459563946f0e6d9">testFile</a> (const char *fileName)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#d65d1b09e303a6869312e1e72955ddd8">analyze_move</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Move.html">Move</a> move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#15a6a899675d47f7dae93e7d8c98dbd8">analyze_all_moves</a> (const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;env, const NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> = 0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">print state if generated move has a greater probability limit than this  <a href="#093d9695bc7f56e2e457d8ccf15652c1"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b">orderLimit</a> = 0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">print state if generated move has a greater order than this  <a href="#d29e96fb2b0c1c4f8a9a3b9bf630ce3b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f">first_skip</a> = 0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">skip first n moves  <a href="#5da592809c0dfbe234c28841e91fd34f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#b3f078684998b83967d507d0f453f454">verbose</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a> = false</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#d23f737e24bc86ae4513de6346c485ec">totalProbAverage</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#f6c3362c1f9803d9a8dc8855f58c19ed">totalAllProbAverage</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#99892556a26163cf45ae3bbc5bc91fdf">totalOrderAverage</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#5e746e7716f8929420a708e998edf7b5">totalGeneratedAverage</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a> = 200</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a> = 8</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#7b9594e4dd7123df2350288d8eb7a827">totalProbHistogram</a> (<a class="el" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>, <a class="el" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">棋譜の指手の確率  <a href="#7b9594e4dd7123df2350288d8eb7a827"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#e04602da975666007aa8af556fc0fe59">totalAllProbHistogram</a> (<a class="el" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>, <a class="el" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">作成した全ての指手の確率  <a href="#e04602da975666007aa8af556fc0fe59"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a> = 10</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a> = 10</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#444e81d59f7f07a4a179519b944fbab6">totalOrderHistogram</a> (<a class="el" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="el" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#78b0b4958477e63ab298d3a51edf78de">totalGeneratedHistogram</a> (<a class="el" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="el" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structCategoryRollBook.html">CategoryRollBook</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+カテゴリの成績を測る 
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> で定義されています。</p>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="2647325da25197da71c4a0a6a1c0fd41"></a><!-- doxytag: member="generatorstat.cc::BOOST_FORMAT_BUG" ref="2647325da25197da71c4a0a6a1c0fd41" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BOOST_FORMAT_BUG          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00031">31</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="15a6a899675d47f7dae93e7d8c98dbd8"></a><!-- doxytag: member="generatorstat.cc::analyze_all_moves" ref="15a6a899675d47f7dae93e7d8c98dbd8" args="(const CategoryEnv &amp;env, const NumEffectState &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void analyze_all_moves           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00225">225</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00214">analyze_move()</a>, と <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d65d1b09e303a6869312e1e72955ddd8"></a><!-- doxytag: member="generatorstat.cc::analyze_move" ref="d65d1b09e303a6869312e1e72955ddd8" args="(const CategoryEnv &amp;env, const NumEffectState &amp;state, Move move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void analyze_move           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1category_1_1CategoryEnv.html">CategoryEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00214">214</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="probOfEachCategory_8h-source.html#l00080">osl::category::analyzer::ProbOfEachCategory::analyze()</a>, <a class="el" href="csa_8cc-source.html#l00176">osl::csaShow()</a>, と <a class="el" href="generatorstat_8cc-source.html#l00057">very_verbose</a>.</p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00225">analyze_all_moves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c04138a5bfe5d72780bb7e82a18e627"></a><!-- doxytag: member="generatorstat.cc::main" ref="3c04138a5bfe5d72780bb7e82a18e627" args="(int argc, char **argv)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&nbsp;</td>
+          <td class="paramname"> <em>argv</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00162">162</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="generatorstat_8cc-source.html#l00055">first_skip</a>, <a class="el" href="average_8h-source.html#l00048">osl::stat::Average::getAverage()</a>, <a class="el" href="generate_8cc-source.html#l00022">limit</a>, <a class="el" href="generatorstat_8cc-source.html#l00053">orderLimit</a>, <a class="el" href="generatorstat_8cc-source.html#l00123">CategoryRollBook::show()</a>, <a class="el" href="histogram_8cc-source.html#l00035">osl::stat::Histogram::show()</a>, <a class="el" href="generate_8cc-source.html#l00069">testFile()</a>, <a class="el" href="generatorstat_8cc.html#e04602da975666007aa8af556fc0fe59">totalAllProbHistogram</a>, <a class="el" href="generatorstat_8cc.html#78b0b4958477e63ab298d3a51edf78de">totalGeneratedHistogram</a>, <a class="el" href="generatorstat_8cc.html#444e81d59f7f07a4a179519b944fbab6">totalOrderHistogram</a>, <a class="el" href="generatorstat_8cc.html#7b9594e4dd7123df2350288d8eb7a827">totalProbHistogram</a>, <a class="el" href="generate_8cc-source.html#l00013">usage()</a>, <a class="el" href="oslConfig_8cc-source.html#l00010">verbose</a>, と <a class="el" href="generatorstat_8cc-source.html#l00057">very_verbose</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e6a43383944a7e971459563946f0e6d9"></a><!-- doxytag: member="generatorstat.cc::testFile" ref="e6a43383944a7e971459563946f0e6d9" args="(const char *fileName)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void testFile           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>fileName</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+定跡が終ってから 
+</div>
+</div><p>
+<a class="anchor" name="364112f4dc61f0649eec6b78e586509d"></a><!-- doxytag: member="generatorstat.cc::usage" ref="364112f4dc61f0649eec6b78e586509d" args="(const char *prog)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void usage           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>prog</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00039">39</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="c0e93d7807fb9dba5cd0e9f020c57f9a"></a><!-- doxytag: member="generatorstat.cc::all_moves" ref="c0e93d7807fb9dba5cd0e9f020c57f9a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="category__perf_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a> = false          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00058">58</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="quiescenceGenerator_8tcc-source.html#l00716">osl::search::QuiescenceGenerator&lt; P &gt;::attackKing8()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00820">osl::search::QuiescenceGenerator&lt; P &gt;::attackToPinned()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00924">osl::search::QuiescenceGenerator&lt; P &gt;::breakThreatmate()</a>, <a class="el" href="quiescenceGenerator_8h-source.html#l00157">osl::search::QuiescenceGenerator&lt; P &gt;::capture()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00563">osl::search::QuiescenceGenerator&lt; P &gt;::check()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="searcher_8cc-source.html#l00512">osl::brinkmate::Searcher::defense()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00503">osl::search::QuiescenceGenerator&lt; P &gt;::escapeByMoveOnly()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l01470">osl::search::QuiescenceGenerator&lt; P &gt;::escapeFromLastMove()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l01338">osl::search::QuiescenceGenerator&lt; P &gt;::escapeKing()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l01376">osl::search::QuiescenceGenerator&lt; P &gt;::escapeKingInTakeBack()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00256">osl::search::QuiescenceGenerator&lt; P &gt;::escapeNormalPiece()</a>, <a class="el" href="ntesukiTable_8tcc-source.html#l00030">osl::ntesuki::NtesukiTable::Table::forEachRecordFrom()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00283">osl::ntesuki::NtesukiMoveGenerator::generate()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00112">osl::ntesuki::generate_all_moves()</a>, <a class="el" href="fixedDepthSearcher_8tcc-source.html#l00213">osl::checkmate::FixedDepthSearcher::generateBlockingWhenLiberty0()</a>, <a class="el" href="breakThreatmate_8cc-source.html#l00049">osl::category::BreakThreatmate::generateBreak()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l01322">osl::search::QuiescenceGenerator&lt; P &gt;::kingWalk()</a>, <a class="el" href="generatorstat_8cc-source.html#l00162">main()</a>, <a class="el" href="quiescenceGenerator_8tcc-source.html#l00660">osl::search::QuiescenceGenerator&lt; P &gt;::promote()</a>, <a class="el" href="searcher_8cc-source.html#l00404">osl::brinkmate::Searcher::setUpDefense()</a>, と <a class="el" href="quiescenceGenerator_8tcc-source.html#l00873">osl::search::QuiescenceGenerator&lt; P &gt;::utilizePromoted()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="28855c276816f64254ff759c0a761d7f"></a><!-- doxytag: member="generatorstat.cc::book" ref="28855c276816f64254ff759c0a761d7f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCategoryRollBook.html">CategoryRollBook</a> <a class="el" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">book</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00160">160</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingStatistics_8cc-source.html#l00086">doMain()</a>, と <a class="el" href="opening-validator_8cc-source.html#l00026">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5da592809c0dfbe234c28841e91fd34f"></a><!-- doxytag: member="generatorstat.cc::first_skip" ref="5da592809c0dfbe234c28841e91fd34f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="ratingstat_8cc.html#5da592809c0dfbe234c28841e91fd34f">first_skip</a> = 0          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+skip first n moves 
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00055">55</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="category__perf_8cc-source.html#l00063">main()</a>, <a class="el" href="category__perf_8cc-source.html#l00169">test_file()</a>, と <a class="el" href="ratingstat_8cc-source.html#l00677">test_record()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="093d9695bc7f56e2e457d8ccf15652c1"></a><!-- doxytag: member="generatorstat.cc::limit" ref="093d9695bc7f56e2e457d8ccf15652c1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a> = 0          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+print state if generated move has a greater probability limit than this 
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00051">51</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9017b40e87c1d6695f07f4564d9c31dc"></a><!-- doxytag: member="generatorstat.cc::ohLength" ref="9017b40e87c1d6695f07f4564d9c31dc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a> = 10          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00067">67</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c30ad12c554d07356c75c39eda6a36c1"></a><!-- doxytag: member="generatorstat.cc::ohWidth" ref="c30ad12c554d07356c75c39eda6a36c1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a> = 10          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00067">67</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d29e96fb2b0c1c4f8a9a3b9bf630ce3b"></a><!-- doxytag: member="generatorstat.cc::orderLimit" ref="d29e96fb2b0c1c4f8a9a3b9bf630ce3b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b">orderLimit</a> = 0          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+print state if generated move has a greater order than this 
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00053">53</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00162">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="46918f8143ca7c48d7a8025f409c4077"></a><!-- doxytag: member="generatorstat.cc::phLength" ref="46918f8143ca7c48d7a8025f409c4077" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a> = 8          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00062">62</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6b6da701b3ea742bfb4195895ae2d53e"></a><!-- doxytag: member="generatorstat.cc::phWidth" ref="6b6da701b3ea742bfb4195895ae2d53e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a> = 200          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00062">62</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f6c3362c1f9803d9a8dc8855f58c19ed"></a><!-- doxytag: member="generatorstat.cc::totalAllProbAverage" ref="f6c3362c1f9803d9a8dc8855f58c19ed" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="generatorstat_8cc.html#f6c3362c1f9803d9a8dc8855f58c19ed">totalAllProbAverage</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e04602da975666007aa8af556fc0fe59"></a><!-- doxytag: member="generatorstat.cc::totalAllProbHistogram" ref="e04602da975666007aa8af556fc0fe59" args="(phWidth, phLength)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a> <a class="el" href="generatorstat_8cc.html#e04602da975666007aa8af556fc0fe59">totalAllProbHistogram</a>(<a class="el" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>, <a class="el" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+作成した全ての指手の確率 
+<p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00162">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5e746e7716f8929420a708e998edf7b5"></a><!-- doxytag: member="generatorstat.cc::totalGeneratedAverage" ref="5e746e7716f8929420a708e998edf7b5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="generatorstat_8cc.html#5e746e7716f8929420a708e998edf7b5">totalGeneratedAverage</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="78b0b4958477e63ab298d3a51edf78de"></a><!-- doxytag: member="generatorstat.cc::totalGeneratedHistogram" ref="78b0b4958477e63ab298d3a51edf78de" args="(ohWidth, ohLength)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a> <a class="el" href="generatorstat_8cc.html#78b0b4958477e63ab298d3a51edf78de">totalGeneratedHistogram</a>(<a class="el" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="el" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00162">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="99892556a26163cf45ae3bbc5bc91fdf"></a><!-- doxytag: member="generatorstat.cc::totalOrderAverage" ref="99892556a26163cf45ae3bbc5bc91fdf" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="generatorstat_8cc.html#99892556a26163cf45ae3bbc5bc91fdf">totalOrderAverage</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="444e81d59f7f07a4a179519b944fbab6"></a><!-- doxytag: member="generatorstat.cc::totalOrderHistogram" ref="444e81d59f7f07a4a179519b944fbab6" args="(ohWidth, ohLength)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a> <a class="el" href="generatorstat_8cc.html#444e81d59f7f07a4a179519b944fbab6">totalOrderHistogram</a>(<a class="el" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="el" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00162">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d23f737e24bc86ae4513de6346c485ec"></a><!-- doxytag: member="generatorstat.cc::totalProbAverage" ref="d23f737e24bc86ae4513de6346c485ec" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Average.html">stat::Average</a> <a class="el" href="generatorstat_8cc.html#d23f737e24bc86ae4513de6346c485ec">totalProbAverage</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7b9594e4dd7123df2350288d8eb7a827"></a><!-- doxytag: member="generatorstat.cc::totalProbHistogram" ref="7b9594e4dd7123df2350288d8eb7a827" args="(phWidth, phLength)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1stat_1_1Histogram.html">stat::Histogram</a> <a class="el" href="generatorstat_8cc.html#7b9594e4dd7123df2350288d8eb7a827">totalProbHistogram</a>(<a class="el" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>, <a class="el" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+棋譜の指手の確率 
+<p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00162">main()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b3f078684998b83967d507d0f453f454"></a><!-- doxytag: member="generatorstat.cc::verbose" ref="b3f078684998b83967d507d0f453f454" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a> = false          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00056">56</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fd3b426225520fe198d44d55191c7b3e"></a><!-- doxytag: member="generatorstat.cc::very_verbose" ref="fd3b426225520fe198d44d55191c7b3e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="category__perf_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a> = false          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="generatorstat_8cc-source.html">generatorstat.cc</a> の <a class="el" href="generatorstat_8cc-source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="generatorstat_8cc-source.html#l00214">analyze_move()</a>, と <a class="el" href="category__perf_8cc-source.html#l00063">main()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

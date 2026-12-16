@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解説/将棋盤 | OpenShogiLib</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../../"><img src="../../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../../Install/">インストール</a> <a href="../../ReferenceManual/">リファレンス</a> <a href="../../../archive/">旧 Wiki</a> <a href="../../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><h1>解説/将棋盤</h1><div class="wiki"><p><a href="../" class="link_page_passage" data-mtime="2008-02-02T10:06:00+00:00">osl/解説</a></p>
+<h2 id="content_1_0">将棋盤 NumEffectState<a class="anchor_super" id="e0699b9a" href="./#e0699b9a" title="e0699b9a" style="user-select:none;">†</a></h2>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">member 関数<a class="anchor_super" id="q995f714" href="./#q995f714" title="q995f714" style="user-select:none;">†</a></h3>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_2">いつも有効<a class="anchor_super" id="bf9ddd95" href="./#bf9ddd95" title="bf9ddd95" style="user-select:none;">†</a></h4>
+<p>あるマス対象の利き関係</p>
+<ul class="list1 list-indent1"><li>bool hasEffectBy(Player, Position) 利きの有無</li>
+<li>int countEffect 利きの数</li>
+<li>bool hasEffectByPiece(Piece, Position) 指定の駒の利き</li>
+<li>Piece findCheapThreat 利きの中でもっとも安そうな駒</li>
+<li>mask_t effectBit(Player, Ptype, Position) 特定の駒の種類の利きを列挙</li>
+<li>mask_t selectLong&lt;PTYPE&gt;(Position, Player) 特定の駒の種類の合駒可能な利きを列挙
+長い利き</li>
+<li>Piece longEffectOfDirection(Player, Piece, Direction) ある方向から到達している長い利きの元の駒</li>
+<li>Position kingMobilityOfPlyaer(Player, Direction) 玉がQueenだとしてどこまで動けるか</li>
+<li>Position getMobility(Direction,int) 駒番号の駒がどこまで動けるか(長い利きの駒のみ)</li></ul>
+<p>一般</p>
+<ul class="list1 list-indent1"><li>bool inCheck() 王手状態</li>
+<li>PieceMask getOnBoardMask(Player) 盤上の駒一覧</li>
+<li>PieceMask promotedPieces 成っている駒一覧</li>
+<li>PieceMask effectedMask(Player) 利きのある駒一覧</li>
+<li>PieceMask pin(Player) pin</li>
+<li>NumBitmapEffect getEffect(Position)</li>
+<li>bool hasEffectFromTo(PtypeO,Position,Position) 駒を仮に置いたら利きが生じるか</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h4 id="content_1_3">指手の更新直後のみ有効<a class="anchor_super" id="xfe201ee" href="./#xfe201ee" title="xfe201ee" style="user-select:none;">†</a></h4>
+<ul class="list1 list-indent1"><li>BoardMask changedEffects(Player) 利きが変化したマス一覧</li>
+<li>NumBitmapEffect changedPieces 利きが変化した駒一覧</li>
+<li>bool anyEffectChanged&lt;PTYPE&gt;() 指定種類の駒の利きが変化したか</li>
+<li>bool longEffectChanged&lt;PTYPE&gt;() 指定種類の駒の合駒可能な利きが変化したか</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_4">その他<a class="anchor_super" id="udc25020" href="./#udc25020" title="udc25020" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>手を指す ApplyMoveOfTurn::doMove(NumEffectState&amp;, Move);</li></ul>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2009-09-04">2009-09-04</time></div></footer>
+</body></html>

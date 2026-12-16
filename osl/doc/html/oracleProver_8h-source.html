@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oracleProver.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oracleProver.h</h1><a href="oracleProver_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oracleProver.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _ORACLEPROVER_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _ORACLEPROVER_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="proofOracle_8h.html">osl/checkmate/proofOracle.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="fixedDepthSearcher_8h.html">osl/checkmate/fixedDepthSearcher.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="pathEncoding_8h.html">osl/pathEncoding.h</a>"</span>
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>checkmate
+<a name="l00015"></a>00015   {
+<a name="l00020"></a>00020     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00021"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html">00021</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html" title="Simulationによる詰の確認.">OracleProver</a>
+<a name="l00022"></a>00022     {
+<a name="l00023"></a>00023     <span class="keyword">public</span>:
+<a name="l00024"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">00024</a>       <span class="keyword">typedef</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>;
+<a name="l00025"></a>00025     <span class="keyword">private</span>:
+<a name="l00026"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">00026</a>       Table&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>;
+<a name="l00027"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">00027</a>       <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a> *<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>;
+<a name="l00028"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">00028</a>       HashKey <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>;
+<a name="l00029"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">00029</a>       <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>;
+<a name="l00030"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3e561a6d96d58c9e94b9ce02509fd48a">00030</a>       <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3e561a6d96d58c9e94b9ce02509fd48a">attacker</a>;
+<a name="l00031"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">00031</a>       <a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋.">FixedDepthSearcher</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a>;
+<a name="l00032"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">00032</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a>;
+<a name="l00033"></a>00033     <span class="keyword">public</span>:
+<a name="l00034"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#748621974ecf1e41032f4a9b3a94aea9">00034</a>       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#748621974ecf1e41032f4a9b3a94aea9">OracleProver</a>(Table&amp; t) : <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>(t), <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3e561a6d96d58c9e94b9ce02509fd48a">attacker</a>(t.getAttacker()),
+<a name="l00035"></a>00035                                         <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a>(0)
+<a name="l00036"></a>00036       {
+<a name="l00037"></a>00037       }
+<a name="l00042"></a>00042       <span class="keyword">template</span> &lt;Player Attacker&gt;
+<a name="l00043"></a>00043       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>,
+<a name="l00044"></a>00044                     <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>,
+<a name="l00045"></a>00045                     <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;Attacker&gt;</a> oracle, 
+<a name="l00046"></a>00046                     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move);
+<a name="l00051"></a>00051       <span class="keyword">template</span> &lt;Player Attacker&gt;
+<a name="l00052"></a>00052       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>,
+<a name="l00053"></a>00053                      <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>,
+<a name="l00054"></a>00054                      <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;Attacker&gt;</a> oracle,
+<a name="l00055"></a>00055                      <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00056"></a>00056 
+<a name="l00057"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#dadc31857a4a6a4eac1da33cc74eb925">00057</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#dadc31857a4a6a4eac1da33cc74eb925">nodeCount</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a>; }
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059       <span class="comment">// private:</span>
+<a name="l00060"></a>00060       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00061"></a>00061       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14c125f37a14e3fd13911ea732374233">attack</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;P&gt;</a> oracle);
+<a name="l00062"></a>00062       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00063"></a>00063       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#b8978bb42a6734c87014306de700c267">defense</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;P&gt;</a> oracle);
+<a name="l00064"></a>00064       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00065"></a>00065       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#ac508526d25f6fedcb7fe5def265cfb0">testFixedDepthAttack</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>);
+<a name="l00066"></a>00066       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00067"></a>00067       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#a37e7eee8c12688c71ae5225b1ac5abb">testFixedDepthDefense</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp;);
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069       <span class="comment">// テスト兼template instantiation 用途</span>
+<a name="l00070"></a>00070       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00071"></a>00071                     <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *oracle, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move);
+<a name="l00072"></a>00072       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(<a class="code" href="classosl_1_1effect_1_1NumSimpleEffect.html">state_t</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00073"></a>00073                      <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *oracle, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00074"></a>00074     };
+<a name="l00075"></a>00075 
+<a name="l00076"></a>00076   } <span class="comment">// namespace checkmate</span>
+<a name="l00077"></a>00077 } <span class="comment">// namespace osl</span>
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079 <span class="preprocessor">#endif </span><span class="comment">/* _ORACLEPROVER_H */</span>
+<a name="l00080"></a>00080 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00081"></a>00081 <span class="comment">// ;;; mode:c++</span>
+<a name="l00082"></a>00082 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00083"></a>00083 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

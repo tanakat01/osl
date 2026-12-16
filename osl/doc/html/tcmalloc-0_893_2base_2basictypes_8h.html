@@ -1,0 +1,843 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>basictypes.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>basictypes.h</h1><code>#include &quot;<a class="el" href="lib_2third__party_2tcmalloc-0_893_2config_8h-source.html">config.h</a>&quot;</code><br>
+<code>#include &lt;sys/types.h&gt;</code><br>
+<code>#include &lt;inttypes.h&gt;</code><br>
+<code>#include &lt;stdint.h&gt;</code><br>
+
+<p>
+<div class="dynheader">
+tcmalloc-0.93/base/basictypes.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="tcmalloc-0_893_2base_2basictypes_8h__incl.gif" border="0" usemap="#basictypes.h_map" alt=""></center>
+<map name="basictypes.h_map">
+<area shape="rect" href="lib_2third__party_2tcmalloc-0_893_2config_8h.html" title="config.h" alt="" coords="120,84,192,111"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="104,161,197,188"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="tcmalloc-0_893_2base_2basictypes_8h__dep__incl.gif" border="0" usemap="#basictypes.hdep_map" alt=""></center>
+<map name="basictypes.hdep_map">
+<area shape="rect" href="tcmalloc-0_88_2base_2commandlineflags_8h.html" title="commandlineflags.h" alt="" coords="56,84,205,111"><area shape="rect" href="atomicops-internals-x86-msvc_8h.html" title="atomicops&#45;internals&#45;x86&#45;msvc.h" alt="" coords="229,84,456,111"><area shape="rect" href="atomicops-internals-x86_8cc.html" title="atomicops&#45;internals&#45;x86.cc" alt="" coords="531,239,725,265"><area shape="rect" href="tcmalloc-0_893_2base_2commandlineflags_8h.html" title="commandlineflags.h" alt="" coords="881,84,1031,111"><area shape="rect" href="tcmalloc-0_893_2malloc__hook_8cc.html" title="malloc_hook.cc" alt="" coords="749,239,869,265"><area shape="rect" href="packed-cache-inl_8h.html" title="packed&#45;cache&#45;inl.h" alt="" coords="893,239,1035,265"><area shape="rect" href="tcmalloc-0_893_2tcmalloc_8cc.html" title="tcmalloc.cc" alt="" coords="1025,316,1119,343"><area shape="rect" href="spinlock_8h.html" title="spinlock.h" alt="" coords="1308,161,1391,188"><area shape="rect" href="sysinfo_8h.html" title="sysinfo.h" alt="" coords="1055,84,1132,111"><area shape="rect" href="tcmalloc-0_893_2maybe__threads_8cc.html" title="maybe_threads.cc" alt="" coords="1207,84,1345,111"><area shape="rect" href="tcmalloc-0_88_2system-alloc_8cc.html" title="system&#45;alloc.cc" alt="" coords="5,161,125,188"><area shape="rect" href="tcmalloc-0_88_2tcmalloc_8cc.html" title="tcmalloc.cc" alt="" coords="149,161,243,188"><area shape="rect" href="logging_8cc.html" title="logging.cc" alt="" coords="949,161,1035,188"><area shape="rect" href="logging_8h.html" title="logging.h" alt="" coords="845,161,925,188"><area shape="rect" href="tcmalloc-0_893_2system-alloc_8cc.html" title="system&#45;alloc.cc" alt="" coords="1109,239,1229,265"><area shape="rect" href="spinlock_8cc.html" title="spinlock.cc" alt="" coords="1304,239,1395,265"><area shape="rect" href="stacktrace__libunwind-inl_8h.html" title="stacktrace_libunwind&#45;inl.h" alt="" coords="1419,239,1603,265"></map>
+</div>
+
+<p>
+<a href="tcmalloc-0_893_2base_2basictypes_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCompileAssert.html">CompileAssert&lt; bool &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#ba38357387a474f439428dee1984fc5a">PRIx64</a>&nbsp;&nbsp;&nbsp;&quot;llx&quot;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#4c454faacb996aa020efeb312379af4e">SCNx64</a>&nbsp;&nbsp;&nbsp;&quot;llx&quot;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#e372e90b62c1e8b51dc5d95bf7f5ba48">PRId64</a>&nbsp;&nbsp;&nbsp;&quot;lld&quot;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#e7044b3fb4cc5cde22155d59437c348f">SCNd64</a>&nbsp;&nbsp;&nbsp;&quot;lld&quot;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#c582131d7a7c8ee57e73180d1714f9d5">PRIu64</a>&nbsp;&nbsp;&nbsp;&quot;llu&quot;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9c3c25e6145e629e4c9fabddc6061c30">PRIxPTR</a>&nbsp;&nbsp;&nbsp;PRIx64</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#1df14e53483c693378077f9cdd80c4aa">DISALLOW_EVIL_CONSTRUCTORS</a>(TypeName)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#52d78863c5180209f6587dc8bd02de12">COMPILE_ASSERT</a>(expr, msg)&nbsp;&nbsp;&nbsp;typedef <a class="el" href="structCompileAssert.html">CompileAssert</a>&lt;(bool(expr))&gt; msg[bool(expr) ? 1 : -1]</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#a1394a41d43c0f3fd30febe41c7bb340">arraysize</a>(a)&nbsp;&nbsp;&nbsp;(sizeof(a) / sizeof(*(a)))</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#86cbe787754e9ecccd6c6501369d07ec">OFFSETOF_MEMBER</a>(strct, field)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#452055b8368591a4087e95702da528be">ATTRIBUTE_WEAK</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d0fa94fd1b61132ff1859357688b768">ATTRIBUTE_SECTION</a>(name)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#341b44c02593fa3c565b577aa36ff856">DECLARE_ATTRIBUTE_SECTION_VARS</a>(name)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#6395d6126699f2493c5dfd7b6852a15a">INIT_ATTRIBUTE_SECTION_VARS</a>(name)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#3c57635b0fb044b1f1be9bf000a1b8e7">DEFINE_ATTRIBUTE_SECTION_VARS</a>(name)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#2fd7ed9eb1afe55f617e617717534db0">ATTRIBUTE_SECTION_START</a>(name)&nbsp;&nbsp;&nbsp;(reinterpret_cast&lt;void*&gt;(0))</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#e4ecc7c13e5218986c7e8c0e82b94bed">ATTRIBUTE_SECTION_STOP</a>(name)&nbsp;&nbsp;&nbsp;(reinterpret_cast&lt;void*&gt;(0))</td></tr>
+
+<tr><td colspan="2"><br><h2>型定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef signed char&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#0fd9ce9d735064461bebfe6037026093">schar</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef int8_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef int16_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef int32_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef int64_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef uint8_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#33a5e996e7a90acefb8b1c0bea47e365">uint8</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef uint16_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef uint32_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef uint64_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a></td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#8b58daac213310c966a9c19990e005d1">kuint16max</a> = ( (<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a>) 0xFFFF)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> = ( (<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a>) 0xFFFFFFFF)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9e2a0eaeb0ffad9739d8b951dcf18ca0">kuint64max</a> = ( (((<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>) <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a>) &lt;&lt; 32) | <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> )</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d05c631740a8db54323e72515199103">kint8max</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>) 0x7F)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#06a459c06690e4c33780e6db07f09fd8">kint16max</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>) 0x7FFF)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">kint32max</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) 0x7FFFFFFF)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#74ea76ea27f48fb1b6e148e1577b3719">kint64max</a> = ( ((( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>) <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">kint32max</a>) &lt;&lt; 32) | <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> )</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#5582b5c3d7d83f91c4824f7075180088">kint8min</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>) 0x80)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#28ed156d35445016d87baf6b023e8ec0">kint16min</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>) 0x8000)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">kint32min</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) 0x80000000)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#f458164b470cbba416d5ed579e00ff60">kint64min</a> = ( ((( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>) <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">kint32min</a>) &lt;&lt; 32) | 0 )</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="a1394a41d43c0f3fd30febe41c7bb340"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::arraysize" ref="a1394a41d43c0f3fd30febe41c7bb340" args="(a)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define arraysize          </td>
+          <td>(</td>
+          <td class="paramtype">a&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;(sizeof(a) / sizeof(*(a)))</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00173">173</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5d0fa94fd1b61132ff1859357688b768"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::ATTRIBUTE_SECTION" ref="5d0fa94fd1b61132ff1859357688b768" args="(name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATTRIBUTE_SECTION          </td>
+          <td>(</td>
+          <td class="paramtype">name&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00272">272</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2fd7ed9eb1afe55f617e617717534db0"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::ATTRIBUTE_SECTION_START" ref="2fd7ed9eb1afe55f617e617717534db0" args="(name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATTRIBUTE_SECTION_START          </td>
+          <td>(</td>
+          <td class="paramtype">name&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;(reinterpret_cast&lt;void*&gt;(0))</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00276">276</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00162">CheckInHookCaller()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4ecc7c13e5218986c7e8c0e82b94bed"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::ATTRIBUTE_SECTION_STOP" ref="e4ecc7c13e5218986c7e8c0e82b94bed" args="(name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATTRIBUTE_SECTION_STOP          </td>
+          <td>(</td>
+          <td class="paramtype">name&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;(reinterpret_cast&lt;void*&gt;(0))</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00277">277</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00162">CheckInHookCaller()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="452055b8368591a4087e95702da528be"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::ATTRIBUTE_WEAK" ref="452055b8368591a4087e95702da528be" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATTRIBUTE_WEAK          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00182">182</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="52d78863c5180209f6587dc8bd02de12"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::COMPILE_ASSERT" ref="52d78863c5180209f6587dc8bd02de12" args="(expr, msg)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define COMPILE_ASSERT          </td>
+          <td>(</td>
+          <td class="paramtype">expr,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">msg&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;typedef <a class="el" href="structCompileAssert.html">CompileAssert</a>&lt;(bool(expr))&gt; msg[bool(expr) ? 1 : -1]</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00170">170</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="packed-cache-inl_8h-source.html#l00136">PackedCache&lt; kKeybits, T &gt;::PackedCache()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="341b44c02593fa3c565b577aa36ff856"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::DECLARE_ATTRIBUTE_SECTION_VARS" ref="341b44c02593fa3c565b577aa36ff856" args="(name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DECLARE_ATTRIBUTE_SECTION_VARS          </td>
+          <td>(</td>
+          <td class="paramtype">name&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00273">273</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c57635b0fb044b1f1be9bf000a1b8e7"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::DEFINE_ATTRIBUTE_SECTION_VARS" ref="3c57635b0fb044b1f1be9bf000a1b8e7" args="(name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFINE_ATTRIBUTE_SECTION_VARS          </td>
+          <td>(</td>
+          <td class="paramtype">name&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00275">275</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1df14e53483c693378077f9cdd80c4aa"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::DISALLOW_EVIL_CONSTRUCTORS" ref="1df14e53483c693378077f9cdd80c4aa" args="(TypeName)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DISALLOW_EVIL_CONSTRUCTORS          </td>
+          <td>(</td>
+          <td class="paramtype">TypeName&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment">TypeName(<span class="keyword">const</span> TypeName&amp;);                    \
+  <span class="keywordtype">void</span> operator=(<span class="keyword">const</span> TypeName&amp;)
+</pre></div>
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00106">106</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6395d6126699f2493c5dfd7b6852a15a"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::INIT_ATTRIBUTE_SECTION_VARS" ref="6395d6126699f2493c5dfd7b6852a15a" args="(name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INIT_ATTRIBUTE_SECTION_VARS          </td>
+          <td>(</td>
+          <td class="paramtype">name&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00274">274</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00162">CheckInHookCaller()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="86cbe787754e9ecccd6c6501369d07ec"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::OFFSETOF_MEMBER" ref="86cbe787754e9ecccd6c6501369d07ec" args="(strct, field)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define OFFSETOF_MEMBER          </td>
+          <td>(</td>
+          <td class="paramtype">strct,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">field&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment">(<span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(&amp;<span class="keyword">reinterpret_cast&lt;</span>strct*<span class="keyword">&gt;</span>(16)-&gt;field) -     \
+    <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(16))
+</pre></div>
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00175">175</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e372e90b62c1e8b51dc5d95bf7f5ba48"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::PRId64" ref="e372e90b62c1e8b51dc5d95bf7f5ba48" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PRId64&nbsp;&nbsp;&nbsp;&quot;lld&quot;          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00092">92</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c582131d7a7c8ee57e73180d1714f9d5"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::PRIu64" ref="c582131d7a7c8ee57e73180d1714f9d5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PRIu64&nbsp;&nbsp;&nbsp;&quot;llu&quot;          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2tcmalloc_8cc-source.html#l02305">DumpStats()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ba38357387a474f439428dee1984fc5a"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::PRIx64" ref="ba38357387a474f439428dee1984fc5a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PRIx64&nbsp;&nbsp;&nbsp;&quot;llx&quot;          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00086">86</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9c3c25e6145e629e4c9fabddc6061c30"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::PRIxPTR" ref="9c3c25e6145e629e4c9fabddc6061c30" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PRIxPTR&nbsp;&nbsp;&nbsp;PRIx64          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00101">101</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e7044b3fb4cc5cde22155d59437c348f"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::SCNd64" ref="e7044b3fb4cc5cde22155d59437c348f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SCNd64&nbsp;&nbsp;&nbsp;&quot;lld&quot;          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00095">95</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4c454faacb996aa020efeb312379af4e"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::SCNx64" ref="4c454faacb996aa020efeb312379af4e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SCNx64&nbsp;&nbsp;&nbsp;&quot;llx&quot;          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00089">89</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="a0d0fdc87fd135ef2bedb030901cdb9c"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::int16" ref="a0d0fdc87fd135ef2bedb030901cdb9c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int16_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00054">54</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b7903878916593daecbeb95b98115ab0"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::int32" ref="b7903878916593daecbeb95b98115ab0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int32_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00055">55</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7cde0074dfd288f2d70c0e035dacb28a"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::int64" ref="7cde0074dfd288f2d70c0e035dacb28a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int64_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a79c2d3de4fcd200458c406f40b2ae64"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::int8" ref="a79c2d3de4fcd200458c406f40b2ae64" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int8_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00053">53</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0fd9ce9d735064461bebfe6037026093"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::schar" ref="0fd9ce9d735064461bebfe6037026093" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef signed char <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#0fd9ce9d735064461bebfe6037026093">schar</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00052">52</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c2a9e79eb120216f855626495b7bd18a"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::uint16" ref="c2a9e79eb120216f855626495b7bd18a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint16_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cbd4acd0d29e2d6c43104827f77d9cd2"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::uint32" ref="cbd4acd0d29e2d6c43104827f77d9cd2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00066">66</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bc0f5bc07737e498f287334775dff2b6"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::uint64" ref="bc0f5bc07737e498f287334775dff2b6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint64_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00067">67</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="33a5e996e7a90acefb8b1c0bea47e365"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::uint8" ref="33a5e996e7a90acefb8b1c0bea47e365" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint8_t <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#33a5e996e7a90acefb8b1c0bea47e365">uint8</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="06a459c06690e4c33780e6db07f09fd8"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint16max" ref="06a459c06690e4c33780e6db07f09fd8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#06a459c06690e4c33780e6db07f09fd8">kint16max</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>) 0x7FFF)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00074">74</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="28ed156d35445016d87baf6b023e8ec0"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint16min" ref="28ed156d35445016d87baf6b023e8ec0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#28ed156d35445016d87baf6b023e8ec0">kint16min</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>) 0x8000)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00079">79</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b0cfc59ab5792086f6f8b9234320fd33"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint32max" ref="b0cfc59ab5792086f6f8b9234320fd33" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">kint32max</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) 0x7FFFFFFF)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00075">75</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b899196b13d498827ff096766da7b828"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint32min" ref="b899196b13d498827ff096766da7b828" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">kint32min</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) 0x80000000)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00080">80</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="74ea76ea27f48fb1b6e148e1577b3719"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint64max" ref="74ea76ea27f48fb1b6e148e1577b3719" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#74ea76ea27f48fb1b6e148e1577b3719">kint64max</a> = ( ((( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>) <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">kint32max</a>) &lt;&lt; 32) | <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> )          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00076">76</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f458164b470cbba416d5ed579e00ff60"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint64min" ref="f458164b470cbba416d5ed579e00ff60" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#f458164b470cbba416d5ed579e00ff60">kint64min</a> = ( ((( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>) <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">kint32min</a>) &lt;&lt; 32) | 0 )          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00081">81</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5d05c631740a8db54323e72515199103"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint8max" ref="5d05c631740a8db54323e72515199103" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#5d05c631740a8db54323e72515199103">kint8max</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>) 0x7F)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5582b5c3d7d83f91c4824f7075180088"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kint8min" ref="5582b5c3d7d83f91c4824f7075180088" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#5582b5c3d7d83f91c4824f7075180088">kint8min</a> = ( ( <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>) 0x80)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00078">78</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8b58daac213310c966a9c19990e005d1"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kuint16max" ref="8b58daac213310c966a9c19990e005d1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#8b58daac213310c966a9c19990e005d1">kuint16max</a> = ( (<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a>) 0xFFFF)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9f92bfe1129159efe82f441aa4a60daa"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kuint32max" ref="9f92bfe1129159efe82f441aa4a60daa" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> = ( (<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a>) 0xFFFFFFFF)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9e2a0eaeb0ffad9739d8b951dcf18ca0"></a><!-- doxytag: member="tcmalloc-0.93/base/basictypes.h::kuint64max" ref="9e2a0eaeb0ffad9739d8b951dcf18ca0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9e2a0eaeb0ffad9739d8b951dcf18ca0">kuint64max</a> = ( (((<a class="el" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>) <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a>) &lt;&lt; 32) | <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> )          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html">tcmalloc-0.93/base/basictypes.h</a> の <a class="el" href="tcmalloc-0_893_2base_2basictypes_8h-source.html#l00071">71</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

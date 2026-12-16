@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>basictypes.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>basictypes.h</h1><a href="tcmalloc-0_88_2base_2basictypes_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// Copyright (c) 2005, Google Inc.</span>
+<a name="l00002"></a>00002 <span class="comment">// All rights reserved.</span>
+<a name="l00003"></a>00003 <span class="comment">// </span>
+<a name="l00004"></a>00004 <span class="comment">// Redistribution and use in source and binary forms, with or without</span>
+<a name="l00005"></a>00005 <span class="comment">// modification, are permitted provided that the following conditions are</span>
+<a name="l00006"></a>00006 <span class="comment">// met:</span>
+<a name="l00007"></a>00007 <span class="comment">// </span>
+<a name="l00008"></a>00008 <span class="comment">//     * Redistributions of source code must retain the above copyright</span>
+<a name="l00009"></a>00009 <span class="comment">// notice, this list of conditions and the following disclaimer.</span>
+<a name="l00010"></a>00010 <span class="comment">//     * Redistributions in binary form must reproduce the above</span>
+<a name="l00011"></a>00011 <span class="comment">// copyright notice, this list of conditions and the following disclaimer</span>
+<a name="l00012"></a>00012 <span class="comment">// in the documentation and/or other materials provided with the</span>
+<a name="l00013"></a>00013 <span class="comment">// distribution.</span>
+<a name="l00014"></a>00014 <span class="comment">//     * Neither the name of Google Inc. nor the names of its</span>
+<a name="l00015"></a>00015 <span class="comment">// contributors may be used to endorse or promote products derived from</span>
+<a name="l00016"></a>00016 <span class="comment">// this software without specific prior written permission.</span>
+<a name="l00017"></a>00017 <span class="comment">// </span>
+<a name="l00018"></a>00018 <span class="comment">// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span>
+<a name="l00019"></a>00019 <span class="comment">// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span>
+<a name="l00020"></a>00020 <span class="comment">// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR</span>
+<a name="l00021"></a>00021 <span class="comment">// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT</span>
+<a name="l00022"></a>00022 <span class="comment">// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,</span>
+<a name="l00023"></a>00023 <span class="comment">// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT</span>
+<a name="l00024"></a>00024 <span class="comment">// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,</span>
+<a name="l00025"></a>00025 <span class="comment">// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY</span>
+<a name="l00026"></a>00026 <span class="comment">// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT</span>
+<a name="l00027"></a>00027 <span class="comment">// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE</span>
+<a name="l00028"></a>00028 <span class="comment">// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</span>
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030 <span class="preprocessor">#ifndef _BASICTYPES_H_</span>
+<a name="l00031"></a>00031 <span class="preprocessor"></span><span class="preprocessor">#define _BASICTYPES_H_</span>
+<a name="l00032"></a>00032 <span class="preprocessor"></span>
+<a name="l00033"></a>00033 <span class="preprocessor">#include "<a class="code" href="lib_2third__party_2tcmalloc-0_893_2config_8h.html">config.h</a>"</span>
+<a name="l00034"></a>00034 
+<a name="l00035"></a>00035 <span class="comment">// To use this in an autoconf setting, make sure you run the following</span>
+<a name="l00036"></a>00036 <span class="comment">// autoconf macros:</span>
+<a name="l00037"></a>00037 <span class="comment">//    AC_HEADER_STDC              /* for stdint_h and inttypes_h */</span>
+<a name="l00038"></a>00038 <span class="comment">//    AC_CHECK_TYPES([__int64])   /* defined in some windows platforms */</span>
+<a name="l00039"></a>00039 
+<a name="l00040"></a>00040 <span class="preprocessor">#if defined HAVE_STDINT_H</span>
+<a name="l00041"></a>00041 <span class="preprocessor"></span><span class="preprocessor">#include &lt;stdint.h&gt;</span>             <span class="comment">// to get uint16_t (ISO naming madness)</span>
+<a name="l00042"></a>00042 <span class="preprocessor">#elif defined HAVE_INTTYPES_H</span>
+<a name="l00043"></a>00043 <span class="preprocessor"></span><span class="preprocessor">#include &lt;inttypes.h&gt;</span>           <span class="comment">// another place uint16_t might be defined</span>
+<a name="l00044"></a>00044 <span class="preprocessor">#else</span>
+<a name="l00045"></a>00045 <span class="preprocessor"></span><span class="preprocessor">#include &lt;sys/types.h&gt;</span>          <span class="comment">// our last best hope</span>
+<a name="l00046"></a>00046 <span class="preprocessor">#endif</span>
+<a name="l00047"></a>00047 <span class="preprocessor"></span>
+<a name="l00048"></a>00048 <span class="comment">// Standard typedefs</span>
+<a name="l00049"></a>00049 <span class="comment">// All Google code is compiled with -funsigned-char to make "char"</span>
+<a name="l00050"></a>00050 <span class="comment">// unsigned.  Google code therefore doesn't need a "uchar" type.</span>
+<a name="l00051"></a>00051 <span class="comment">// TODO(csilvers): how do we make sure unsigned-char works on non-gcc systems?</span>
+<a name="l00052"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#0fd9ce9d735064461bebfe6037026093">00052</a> <span class="keyword">typedef</span> <span class="keywordtype">signed</span> <span class="keywordtype">char</span>         <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#0fd9ce9d735064461bebfe6037026093">schar</a>;
+<a name="l00053"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">00053</a> <span class="keyword">typedef</span> int8_t              <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>;
+<a name="l00054"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">00054</a> <span class="keyword">typedef</span> int16_t             <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>;
+<a name="l00055"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">00055</a> <span class="keyword">typedef</span> int32_t             <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>;
+<a name="l00056"></a>00056 <span class="preprocessor">#ifdef HAVE___INT64</span>
+<a name="l00057"></a>00057 <span class="preprocessor"></span><span class="keyword">typedef</span> __int64             <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>;
+<a name="l00058"></a>00058 <span class="preprocessor">#else</span>
+<a name="l00059"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">00059</a> <span class="preprocessor"></span><span class="keyword">typedef</span> int64_t             <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>;
+<a name="l00060"></a>00060 <span class="preprocessor">#endif</span>
+<a name="l00061"></a>00061 <span class="preprocessor"></span>
+<a name="l00062"></a>00062 <span class="comment">// NOTE: unsigned types are DANGEROUS in loops and other arithmetical</span>
+<a name="l00063"></a>00063 <span class="comment">// places.  Use the signed types unless your variable represents a bit</span>
+<a name="l00064"></a>00064 <span class="comment">// pattern (eg a hash value) or you really need the extra bit.  Do NOT</span>
+<a name="l00065"></a>00065 <span class="comment">// use 'unsigned' to express "this value should always be positive";</span>
+<a name="l00066"></a>00066 <span class="comment">// use assertions for this.</span>
+<a name="l00067"></a>00067 
+<a name="l00068"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#33a5e996e7a90acefb8b1c0bea47e365">00068</a> <span class="keyword">typedef</span> uint8_t            <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#33a5e996e7a90acefb8b1c0bea47e365">uint8</a>;
+<a name="l00069"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">00069</a> <span class="keyword">typedef</span> uint16_t           <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a>;
+<a name="l00070"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">00070</a> <span class="keyword">typedef</span> uint32_t           <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a>;
+<a name="l00071"></a>00071 <span class="preprocessor">#ifdef HAVE___INT64</span>
+<a name="l00072"></a>00072 <span class="preprocessor"></span><span class="keyword">typedef</span> <span class="keywordtype">unsigned</span> __int64   <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>;
+<a name="l00073"></a>00073 <span class="preprocessor">#else</span>
+<a name="l00074"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">00074</a> <span class="preprocessor"></span><span class="keyword">typedef</span> uint64_t           <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>;
+<a name="l00075"></a>00075 <span class="preprocessor">#endif</span>
+<a name="l00076"></a>00076 <span class="preprocessor"></span>
+<a name="l00077"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#8b58daac213310c966a9c19990e005d1">00077</a> <span class="keyword">const</span> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#8b58daac213310c966a9c19990e005d1">kuint16max</a> = (   (<a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#c2a9e79eb120216f855626495b7bd18a">uint16</a>) 0xFFFF);
+<a name="l00078"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">00078</a> <span class="keyword">const</span> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> = (   (<a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#cbd4acd0d29e2d6c43104827f77d9cd2">uint32</a>) 0xFFFFFFFF);
+<a name="l00079"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9e2a0eaeb0ffad9739d8b951dcf18ca0">00079</a> <span class="keyword">const</span> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9e2a0eaeb0ffad9739d8b951dcf18ca0">kuint64max</a> = ( (((<a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#bc0f5bc07737e498f287334775dff2b6">uint64</a>) <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a>) &lt;&lt; 32) | <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> );
+<a name="l00080"></a>00080 
+<a name="l00081"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#5d05c631740a8db54323e72515199103">00081</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#5d05c631740a8db54323e72515199103">kint8max</a>   = (   (  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>) 0x7F);
+<a name="l00082"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#06a459c06690e4c33780e6db07f09fd8">00082</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#06a459c06690e4c33780e6db07f09fd8">kint16max</a>  = (   ( <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>) 0x7FFF);
+<a name="l00083"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">00083</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">kint32max</a>  = (   ( <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) 0x7FFFFFFF);
+<a name="l00084"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#74ea76ea27f48fb1b6e148e1577b3719">00084</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#74ea76ea27f48fb1b6e148e1577b3719">kint64max</a> =  ( ((( <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>) <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b0cfc59ab5792086f6f8b9234320fd33">kint32max</a>) &lt;&lt; 32) | <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#9f92bfe1129159efe82f441aa4a60daa">kuint32max</a> );
+<a name="l00085"></a>00085 
+<a name="l00086"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#5582b5c3d7d83f91c4824f7075180088">00086</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#5582b5c3d7d83f91c4824f7075180088">kint8min</a>   = (   (  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a79c2d3de4fcd200458c406f40b2ae64">int8</a>) 0x80);
+<a name="l00087"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#28ed156d35445016d87baf6b023e8ec0">00087</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#28ed156d35445016d87baf6b023e8ec0">kint16min</a>  = (   ( <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#a0d0fdc87fd135ef2bedb030901cdb9c">int16</a>) 0x8000);
+<a name="l00088"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">00088</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">kint32min</a>  = (   ( <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b7903878916593daecbeb95b98115ab0">int32</a>) 0x80000000);
+<a name="l00089"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#f458164b470cbba416d5ed579e00ff60">00089</a> <span class="keyword">const</span>  <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a> <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#f458164b470cbba416d5ed579e00ff60">kint64min</a> =  ( ((( <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#7cde0074dfd288f2d70c0e035dacb28a">int64</a>) <a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#b899196b13d498827ff096766da7b828">kint32min</a>) &lt;&lt; 32) | 0 );
+<a name="l00090"></a>00090 
+<a name="l00091"></a>00091 <span class="comment">// A macro to disallow the evil copy constructor and operator= functions</span>
+<a name="l00092"></a>00092 <span class="comment">// This should be used in the private: declarations for a class</span>
+<a name="l00093"></a><a class="code" href="tcmalloc-0_88_2base_2basictypes_8h.html#1df14e53483c693378077f9cdd80c4aa">00093</a> <span class="preprocessor">#define DISALLOW_EVIL_CONSTRUCTORS(TypeName)    \</span>
+<a name="l00094"></a>00094 <span class="preprocessor">  TypeName(const TypeName&amp;);                    \</span>
+<a name="l00095"></a>00095 <span class="preprocessor">  void operator=(const TypeName&amp;)</span>
+<a name="l00096"></a>00096 <span class="preprocessor"></span>
+<a name="l00097"></a>00097 <span class="preprocessor">#endif  // _BASICTYPES_H_</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

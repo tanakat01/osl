@@ -1,0 +1,749 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1eval.html">eval</a>::<a class="el" href="namespaceosl_1_1eval_1_1ppair.html">ppair</a>::<a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">PiecePairEvalTableBase</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;</h1><!-- doxytag: class="osl::eval::ppair::PiecePairEvalTableBase" --><!-- doxytag: inherits="osl::eval::ppair::PiecePairEvalBase" --><code>#include &lt;<a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase__inherit__graph.gif" border="0" usemap="#osl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase_3_01Table_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase_3_01Table_01_4__inherit__map">
+<area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEval.html" title="駒のペアの統計情報を元にした評価関数の共通部分." alt="" coords="1053,140,1320,167"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEval.html" title="PiecePairEval\&lt; osl::eval::ppair::PiecePairWithStand\&lt; Table \&gt;, Table \&gt;" alt="" coords="957,241,1416,268"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html" title="osl::eval::ppair::PiecePairEvalTableBase\&lt; osl::eval::ppair::PiecePairRawTable \&gt;" alt="" coords="931,191,1443,217"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html" title="osl::eval::ppair::PiecePairEvalTableBase\&lt; osl::eval::ppair::PiecePairPieceTable \&gt;" alt="" coords="927,33,1447,60"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html" title="PiecePairEval の，template parameterに依存しない部分の 共通の実装." alt="" coords="7,167,241,193"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairRawEval.html" title="関係の価値は[&#45;127,127]点の評価関数." alt="" coords="2359,120,3047,147"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html" title="持駒の点数は表以外で管理するフレームワーク." alt="" coords="2404,171,3001,197"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html" title="PiecePairWithStand\&lt; osl::eval::ppair::PiecePairPieceTable \&gt;" alt="" coords="2505,221,2900,248"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEval.html" title="osl::eval::ppair::PiecePairEval\&lt; osl::eval::ppair::PiecePairRawEval, osl::eval::ppair::PiecePairRawTable \&gt;" alt="" coords="2371,272,3035,299"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEval.html" title="osl::eval::ppair::PiecePairEval\&lt; osl::eval::ppair::PiecePairWithStand\&lt; osl::eval::ppair::PiecePairPieceTable \&gt;, osl::eval::ppair::PiecePairPieceTable \&gt;" alt="" coords="2233,5,3172,32"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEval.html" title="osl::eval::ppair::PiecePairEval\&lt; osl::eval::ppair::PiecePairWithStand\&lt; Table \&gt;, Table \&gt;" alt="" coords="2424,69,2981,96"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairPieceEval.html" title="評価関数: PiecePairRawEval + PieceEval の点数を加えたもの" alt="" coords="3477,145,3968,172"><area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html" title="osl::eval::ppair::PiecePairWithStand\&lt; osl::eval::ppair::PiecePairPieceTable \&gt;" alt="" coords="3475,196,3971,223"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase__coll__graph.gif" border="0" usemap="#osl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase_3_01Table_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase_3_01Table_01_4__coll__map">
+<area shape="rect" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalBase.html" title="PiecePairEval の，template parameterに依存しない部分の 共通の実装." alt="" coords="53,7,288,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#24308708923f8d795faf41e1eafc616a">adjustPairs</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, unsigned int new_index)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">駒が old_index から new_index に動いたときの値の差分  <a href="#24308708923f8d795faf41e1eafc616a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#079036eb1b3a23bc04957cd4acc54dfd">adjustPairs</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, unsigned int old_index, unsigned int new_index)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#b43457c15058f8f72aca44f646987d41">adjustPairs</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, unsigned int old_index, unsigned int old_index2, unsigned int new_index)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#5bec636d49a4d2922a46a4b1e68c9db7">diffAfterSimpleMove</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, int promote_mask)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#cea293ae536881a257defa1e73512e41">diffAfterDropMove</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeo)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#f5162d111c2a55ad0dc4047d4e06816f">diffAfterCaptureMove</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> victim, int promote_mask)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#02d6be1531deac5aee7f155d52314760">adjustPairsAfterMove</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, unsigned int new_index)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">この時 <a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> は move した後  <a href="#02d6be1531deac5aee7f155d52314760"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#16f13190c0a5fcb63c8cb173b48b56bf">adjustPairsAfterMove</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, unsigned int old_index, unsigned int new_index)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#5c68c04f7cb18000212dffe54b26427b">adjustPairsAfterMove</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, unsigned int old_index, unsigned int old_index2, unsigned int new_index)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#82ccd4798859a1bab18efb3871b69f0c">diffWithUpdate</a> (const SimpleState &amp;new_state, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#16400fcf47f8660381427832c0a33637">setValues</a> (const SimpleState &amp;, <a class="el" href="classosl_1_1container_1_1PieceValues.html">container::PieceValues</a> &amp;)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">関係の値をPiece 毎の価値に変換する.  <a href="#16400fcf47f8660381427832c0a33637"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#1a91a3280233f9d5ced324b165090694">initialized</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#4e51b956097ebc5887051410e7c2ab94">setUp</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#382f3287bf407421af1c6445925e0361">setUp</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Protected メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#d9bbce3ca0bfd03d0b1d7a5348f76af4">PiecePairEvalTableBase</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#e8ac99834fb2a5826d6d2949e2b10339">~PiecePairEvalTableBase</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html#135b1b4432869ccf3bfd5f17ad3c9893">initializationFlag</a> ()</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class Table&gt;<br>
+ class osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;</h3>
+
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00062">62</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="d9bbce3ca0bfd03d0b1d7a5348f76af4"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::PiecePairEvalTableBase" ref="d9bbce3ca0bfd03d0b1d7a5348f76af4" args="(const SimpleState &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::<a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">PiecePairEvalTableBase</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00014">14</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00084">osl::eval::ppair::PiecePairIndex::indexOfPieceNum()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="piecePairEval_8h-source.html#l00032">osl::eval::ppair::PiecePairEvalBase::val</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e8ac99834fb2a5826d6d2949e2b10339"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::~PiecePairEvalTableBase" ref="e8ac99834fb2a5826d6d2949e2b10339" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::~<a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">PiecePairEvalTableBase</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00067">67</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="24308708923f8d795faf41e1eafc616a"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::adjustPairs" ref="24308708923f8d795faf41e1eafc616a" args="(const SimpleState &amp;state, unsigned int new_index)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::adjustPairs           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>new_index</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+駒が old_index から new_index に動いたときの値の差分 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>動く前の局面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>old_index</em>&nbsp;</td><td>駒+移動元 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>new_index</em>&nbsp;</td><td>駒+移動先 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00053">53</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00033">osl::eval::ppair::PiecePairIndex::indexOf()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+<p>参照元 <a class="el" href="piecePairEval_8h-source.html#l00097">osl::eval::ppair::PiecePairEvalTableBase&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffAfterCaptureMove()</a>, <a class="el" href="piecePairEval_8h-source.html#l00092">osl::eval::ppair::PiecePairEvalTableBase&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffAfterDropMove()</a>, と <a class="el" href="piecePairEval_8h-source.html#l00082">osl::eval::ppair::PiecePairEvalTableBase&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffAfterSimpleMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="079036eb1b3a23bc04957cd4acc54dfd"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::adjustPairs" ref="079036eb1b3a23bc04957cd4acc54dfd" args="(const SimpleState &amp;state, unsigned int old_index, unsigned int new_index)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::adjustPairs           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>old_index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>new_index</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00033">osl::eval::ppair::PiecePairIndex::indexOf()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b43457c15058f8f72aca44f646987d41"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::adjustPairs" ref="b43457c15058f8f72aca44f646987d41" args="(const SimpleState &amp;state, unsigned int old_index, unsigned int old_index2, unsigned int new_index)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::adjustPairs           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>old_index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>old_index2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>new_index</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00033">osl::eval::ppair::PiecePairIndex::indexOf()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5bec636d49a4d2922a46a4b1e68c9db7"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::diffAfterSimpleMove" ref="5bec636d49a4d2922a46a4b1e68c9db7" args="(const SimpleState &amp;state, Position from, Position to, int promote_mask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::diffAfterSimpleMove           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>promote_mask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00082">82</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cea293ae536881a257defa1e73512e41"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::diffAfterDropMove" ref="cea293ae536881a257defa1e73512e41" args="(const SimpleState &amp;state, Position to, PtypeO ptypeo)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::diffAfterDropMove           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#145ffb130661e3cea27a76a68efdbf5b">osl::eval::ppair::PiecePairWithStand&lt; Table &gt;</a>, と <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#145ffb130661e3cea27a76a68efdbf5b">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;</a>で再定義されています。</p>
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00092">92</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="piecePairWithStand_8h-source.html#l00040">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffAfterDropMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f5162d111c2a55ad0dc4047d4e06816f"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::diffAfterCaptureMove" ref="f5162d111c2a55ad0dc4047d4e06816f" args="(const SimpleState &amp;state, Position from, Position to, PtypeO victim, int promote_mask)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::diffAfterCaptureMove           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>victim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>promote_mask</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#0739a75acf589d1540c9c7f62fed1417">osl::eval::ppair::PiecePairWithStand&lt; Table &gt;</a>, と <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#0739a75acf589d1540c9c7f62fed1417">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;</a>で再定義されています。</p>
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="piecePairWithStand_8h-source.html#l00045">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffAfterCaptureMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="02d6be1531deac5aee7f155d52314760"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::adjustPairsAfterMove" ref="02d6be1531deac5aee7f155d52314760" args="(const SimpleState &amp;state, unsigned int new_index)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::adjustPairsAfterMove           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>new_index</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+この時 <a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> は move した後 
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00123">123</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00033">osl::eval::ppair::PiecePairIndex::indexOf()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+<p>参照元 <a class="el" href="piecePairEval_8h-source.html#l00119">osl::eval::ppair::PiecePairEvalTableBase&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffWithUpdate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="16f13190c0a5fcb63c8cb173b48b56bf"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::adjustPairsAfterMove" ref="16f13190c0a5fcb63c8cb173b48b56bf" args="(const SimpleState &amp;state, unsigned int old_index, unsigned int new_index)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::adjustPairsAfterMove           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>old_index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>new_index</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00141">141</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00033">osl::eval::ppair::PiecePairIndex::indexOf()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5c68c04f7cb18000212dffe54b26427b"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::adjustPairsAfterMove" ref="5c68c04f7cb18000212dffe54b26427b" args="(const SimpleState &amp;state, unsigned int old_index, unsigned int old_index2, unsigned int new_index)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::adjustPairsAfterMove           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>old_index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>old_index2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>new_index</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00162">162</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairIndex_8h-source.html#l00033">osl::eval::ppair::PiecePairIndex::indexOf()</a>, <a class="el" href="piece_8h-source.html#l00192">osl::Piece::isOnBoard()</a>, <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00335">target</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="82ccd4798859a1bab18efb3871b69f0c"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::diffWithUpdate" ref="82ccd4798859a1bab18efb3871b69f0c" args="(const SimpleState &amp;new_state, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::diffWithUpdate           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#7ca0b336361aa26a92801a782262e22e">osl::eval::ppair::PiecePairWithStand&lt; Table &gt;</a>, と <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#7ca0b336361aa26a92801a782262e22e">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;</a>で再定義されています。</p>
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="piecePairWithStand_8h-source.html#l00054">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;::diffWithUpdate()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="16400fcf47f8660381427832c0a33637"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::setValues" ref="16400fcf47f8660381427832c0a33637" args="(const SimpleState &amp;, container::PieceValues &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::setValues           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1container_1_1PieceValues.html">container::PieceValues</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>values</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+関係の値をPiece 毎の価値に変換する. 
+<p>
+<ul>
+<li>駒Aの価値は r(A,A) + (r(A+B)/2)</li><li>但し，A,Bのどちらか(のみ)玉の時には，玉でない方に関係の点数を集める </li></ul>
+
+<p><a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#65803a459bb419632e41a0b8cc212abc">osl::eval::ppair::PiecePairWithStand&lt; Table &gt;</a>, と <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairWithStand.html#65803a459bb419632e41a0b8cc212abc">osl::eval::ppair::PiecePairWithStand&lt; osl::eval::ppair::PiecePairPieceTable &gt;</a>で再定義されています。</p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00190">190</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pieceTable_8h-source.html#l00018">osl::PieceTable::getPtypeOf()</a>, <a class="el" href="piecePairIndex_8h-source.html#l00084">osl::eval::ppair::PiecePairIndex::indexOfPieceNum()</a>, <a class="el" href="ptype_8h-source.html#l00023">osl::KING</a>, <a class="el" href="tables_8cc-source.html#l00104">osl::Piece_Table</a>, と <a class="el" href="piece_8h-source.html#l00026">osl::Piece::SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="piecePairWithStand_8tcc-source.html#l00011">osl::eval::ppair::PiecePairWithStand&lt; Table &gt;::setValues()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="135b1b4432869ccf3bfd5f17ad3c9893"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::initializationFlag" ref="135b1b4432869ccf3bfd5f17ad3c9893" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool &amp; <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::initializationFlag           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="piecePairEval_8h-source.html#l00142">osl::eval::ppair::PiecePairEvalTableBase&lt; osl::eval::ppair::PiecePairPieceTable &gt;::initialized()</a>, と <a class="el" href="piecePairEval_8tcc-source.html#l00035">osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;::setUp()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1a91a3280233f9d5ced324b165090694"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::initialized" ref="1a91a3280233f9d5ced324b165090694" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::initialized           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a> の <a class="el" href="piecePairEval_8h-source.html#l00142">142</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4e51b956097ebc5887051410e7c2ab94"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::setUp" ref="4e51b956097ebc5887051410e7c2ab94" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::setUp           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00035">35</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="piecePairEval_8tcc-source.html#l00027">osl::eval::ppair::PiecePairEvalTableBase&lt; Table &gt;::initializationFlag()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="382f3287bf407421af1c6445925e0361"></a><!-- doxytag: member="osl::eval::ppair::PiecePairEvalTableBase::setUp" ref="382f3287bf407421af1c6445925e0361" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1eval_1_1ppair_1_1PiecePairEvalTableBase.html">osl::eval::ppair::PiecePairEvalTableBase</a>&lt; Table &gt;::setUp           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a> の <a class="el" href="piecePairEval_8tcc-source.html#l00044">44</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oslConfig_8cc-source.html#l00088">osl::OslConfig::home()</a>.</p>
+
+<p>参照元 <a class="el" href="piecePairPieceTable_8cc-source.html#l00035">osl::eval::ppair::PiecePairPieceTable::setUp()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="piecePairEval_8h-source.html">piecePairEval.h</a><li><a class="el" href="piecePairEval_8tcc-source.html">piecePairEval.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

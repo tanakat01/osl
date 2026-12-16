@@ -1,0 +1,307 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::checkmate::DefenseSimulation&lt; P &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html">DefenseSimulation</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::checkmate::DefenseSimulation&lt; P &gt;</h1><!-- doxytag: class="osl::checkmate::DefenseSimulation" --><code>#include &lt;<a class="el" href="defenseSimulation_8h-source.html">defenseSimulation.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1checkmate_1_1DefenseSimulation-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Table&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html#32e278b75806ce738daef4d098cb743e">disproofDropSibling</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, Table &amp;table, const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;oracle, size_t &amp;node_count)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">oracle で反証された時に，drop で oracle.move.ptype() が同じ兄弟が 反証できるかどうかをシミュレーションする．  <a href="#32e278b75806ce738daef4d098cb743e"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Table&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html#326b7576e95db0711d5b9d55906dd486">disproofNoPromote</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;new_key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;new_path, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, Table &amp;table, <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;<a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;guide, size_t &amp;node_count)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">NoPromote 用: target を指した後，guide と同様に反証できるかどうかを確かめる  <a href="#326b7576e95db0711d5b9d55906dd486"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class Table&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html#e4c279a99e71b7fcbab0d9397a3ebc33">disproof</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;new_key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;new_path, Table &amp;table, const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;<a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *guide, size_t &amp;node_count)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">target を指した後，guide と同様に反証できるかどうかを確かめる  <a href="#e4c279a99e71b7fcbab0d9397a3ebc33"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P&gt;<br>
+ struct osl::checkmate::DefenseSimulation&lt; P &gt;</h3>
+
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P</em>&nbsp;</td><td>攻撃側 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="defenseSimulation_8h-source.html">defenseSimulation.h</a> の <a class="el" href="defenseSimulation_8h-source.html#l00019">19</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="32e278b75806ce738daef4d098cb743e"></a><!-- doxytag: member="osl::checkmate::DefenseSimulation::disproofDropSibling" ref="32e278b75806ce738daef4d098cb743e" args="(NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, CheckHashRecord *record, Table &amp;table, const CheckMove &amp;oracle, size_t &amp;node_count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html">osl::checkmate::DefenseSimulation</a>&lt; P &gt;::disproofDropSibling           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Table &amp;&nbsp;</td>
+          <td class="paramname"> <em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&nbsp;</td>
+          <td class="paramname"> <em>node_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+oracle で反証された時に，drop で oracle.move.ptype() が同じ兄弟が 反証できるかどうかをシミュレーションする． 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>key</em>&nbsp;</td><td><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> のkey </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>path</em>&nbsp;</td><td><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a> のpath </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="defenseSimulation_8tcc-source.html">defenseSimulation.tcc</a> の <a class="el" href="defenseSimulation_8tcc-source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratio_8h-source.html#l00021">osl::stat::Ratio::add()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00375">osl::checkmate::CheckHashRecord::addToSolvedInAttack()</a>, <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="defenseSimulation_8tcc-source.html#l00051">osl::checkmate::DefenseSimulation&lt; P &gt;::disproof()</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00086">osl::checkmate::CheckHashRecord::filter</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="checkMove_8h-source.html#l00065">osl::checkmate::MoveFilter::isTarget()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, と <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="326b7576e95db0711d5b9d55906dd486"></a><!-- doxytag: member="osl::checkmate::DefenseSimulation::disproofNoPromote" ref="326b7576e95db0711d5b9d55906dd486" args="(NumEffectState &amp;state, const HashKey &amp;new_key, const PathEncoding &amp;new_path, CheckHashRecord *record, Table &amp;table, CheckMove &amp;target, const CheckMove &amp;guide, size_t &amp;node_count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html">osl::checkmate::DefenseSimulation</a>&lt; P &gt;::disproofNoPromote           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Table &amp;&nbsp;</td>
+          <td class="paramname"> <em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>guide</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&nbsp;</td>
+          <td class="paramname"> <em>node_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+NoPromote 用: target を指した後，guide と同様に反証できるかどうかを確かめる 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>target を指す前 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>new_key</em>&nbsp;</td><td>target を指した後 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>new_path</em>&nbsp;</td><td>target を指した後 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="defenseSimulation_8tcc-source.html">defenseSimulation.tcc</a> の <a class="el" href="defenseSimulation_8tcc-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratio_8h-source.html#l00021">osl::stat::Ratio::add()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00375">osl::checkmate::CheckHashRecord::addToSolvedInAttack()</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="defenseSimulation_8tcc-source.html#l00051">osl::checkmate::DefenseSimulation&lt; P &gt;::disproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="move_8h-source.html#l00171">osl::Move::noPromote()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, と <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4c279a99e71b7fcbab0d9397a3ebc33"></a><!-- doxytag: member="osl::checkmate::DefenseSimulation::disproof" ref="e4c279a99e71b7fcbab0d9397a3ebc33" args="(NumEffectState &amp;state, const HashKey &amp;new_key, const PathEncoding &amp;new_path, Table &amp;table, const CheckMove &amp;target, CheckHashRecord *guide, size_t &amp;node_count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+<div class="memtemplate">
+template&lt;class Table&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1checkmate_1_1DefenseSimulation.html">osl::checkmate::DefenseSimulation</a>&lt; P &gt;::disproof           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>new_path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Table &amp;&nbsp;</td>
+          <td class="paramname"> <em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>guide</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&nbsp;</td>
+          <td class="paramname"> <em>node_count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+target を指した後，guide と同様に反証できるかどうかを確かめる 
+<p>
+
+<p> <a class="el" href="defenseSimulation_8tcc-source.html">defenseSimulation.tcc</a> の <a class="el" href="defenseSimulation_8tcc-source.html#l00051">51</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, と <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>.</p>
+
+<p>参照元 <a class="el" href="defenseSimulation_8tcc-source.html#l00101">osl::checkmate::DefenseSimulation&lt; P &gt;::disproofDropSibling()</a>, と <a class="el" href="defenseSimulation_8tcc-source.html#l00072">osl::checkmate::DefenseSimulation&lt; P &gt;::disproofNoPromote()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="defenseSimulation_8h-source.html">defenseSimulation.h</a><li><a class="el" href="defenseSimulation_8tcc-source.html">defenseSimulation.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

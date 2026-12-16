@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>speculativeAllMoves.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>speculativeAllMoves.h</h1><a href="speculativeAllMoves_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* speculativeAllMoves.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_SPECULATIVEALLMOVES_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_SPECULATIVEALLMOVES_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="computerPlayer_8h.html">osl/game_playing/computerPlayer.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="speculativeModel_8h.html">osl/game_playing/speculativeModel.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="lightMutex_8h.html">osl/misc/lightMutex.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="fixedCapacityVector_8h.html">osl/misc/fixedCapacityVector.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;boost/thread/thread.hpp&gt;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;boost/shared_ptr.hpp&gt;</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">namespace </span>osl
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <span class="keyword">namespace </span>misc
+<a name="l00017"></a>00017   {
+<a name="l00018"></a>00018     <span class="keyword">class </span>RealTime;
+<a name="l00019"></a>00019   }
+<a name="l00020"></a>00020   <span class="keyword">namespace </span>game_playing
+<a name="l00021"></a>00021   {
+<a name="l00022"></a>00022     <span class="keyword">class </span>SearchPlayer;
+<a name="l00026"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html">00026</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html" title="1threadで全ての手を順番に投機的探索をする">SpeculativeAllMoves</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeModel.html" title="相手の手の予測1つにつき1thread">SpeculativeModel</a>
+<a name="l00027"></a>00027     {
+<a name="l00028"></a>00028     <span class="keyword">public</span>:
+<a name="l00029"></a>00029       <span class="keyword">struct </span><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html" title="指手を生成し，結果をresultsにためる． run を別threadで動かすことを想定しているが，逐次でもテスト可...">SearchAllMoves</a>;
+<a name="l00030"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#46e2988d590bce422bd191a8f6f467b0">00030</a>       <span class="keyword">struct </span><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">ResultVector</a>;
+<a name="l00031"></a>00031     <span class="keyword">private</span>:
+<a name="l00032"></a>00032       boost::shared_ptr&lt;SearchAllMoves&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#46e2988d590bce422bd191a8f6f467b0">searcher</a>;
+<a name="l00033"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#3e3094ef0a78c16bdd433a25227b57c5">00033</a>       boost::scoped_ptr&lt;boost::thread&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#3e3094ef0a78c16bdd433a25227b57c5">thread</a>;
+<a name="l00034"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#c5d53baa8f30304e811b11cb125a636a">00034</a>       boost::scoped_ptr&lt;ResultVector&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#c5d53baa8f30304e811b11cb125a636a">results</a>;
+<a name="l00035"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#65edd912f8b44a39f662c26d6bde28bb">00035</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#65edd912f8b44a39f662c26d6bde28bb">last_search_seconds</a>;
+<a name="l00036"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#5e489d1e6965d80a3da14f86adbf54e2">00036</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#5e489d1e6965d80a3da14f86adbf54e2">has_byoyomi</a>;
+<a name="l00037"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#116c3984fa1cc789f3b0c390c087bf82">00037</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#116c3984fa1cc789f3b0c390c087bf82">allowed</a>;
+<a name="l00038"></a>00038     <span class="keyword">public</span>:
+<a name="l00039"></a>00039       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#279138c061ece32a3c3dabdce796bf4c">SpeculativeAllMoves</a>();
+<a name="l00040"></a>00040       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#2368735eecb456010320574e727cf988">~SpeculativeAllMoves</a>();
+<a name="l00041"></a>00041 
+<a name="l00042"></a>00042       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#af595c5154a0b539e00d1fc68593cc59">startSpeculative</a>(<span class="keyword">const</span> boost::shared_ptr&lt;GameState&gt; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00043"></a>00043                             <span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a>&amp; main_player);
+<a name="l00044"></a>00044       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#d64b8c203e7604d1647dc101ab994c39">stopOtherThan</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>);
+<a name="l00045"></a>00045       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#d152330811eb434cc28445ebc3732793">stopAll</a>();
+<a name="l00046"></a>00046 
+<a name="l00047"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#1fab2334296c83a3a5802ab36b799c7b">00047</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#1fab2334296c83a3a5802ab36b799c7b">setMaxThreads</a>(<span class="keywordtype">int</span> new_max_threads)
+<a name="l00048"></a>00048       {
+<a name="l00049"></a>00049         <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#116c3984fa1cc789f3b0c390c087bf82">allowed</a> = (new_max_threads &gt; 0);
+<a name="l00050"></a>00050       }
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052       <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#e27d78dc96292142e2fde32234632b71">waitResult</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move, <span class="keywordtype">int</span> wait_for,
+<a name="l00053"></a>00053                                        <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a>&amp; main_player, <span class="keywordtype">int</span> byoyomi);
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#3a0bca5030b4fc14a03ea591acd9cb03">selectBestMoveCleanUp</a>();
+<a name="l00056"></a>00056       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#6fd6bf5946608e23d9c369c37f26f357">clearResource</a>();
+<a name="l00057"></a>00057     <span class="keyword">private</span>:
+<a name="l00058"></a>00058       <span class="keyword">class </span>Runner;
+<a name="l00059"></a>00059     };
+<a name="l00060"></a>00060 
+<a name="l00061"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">00061</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a>
+<a name="l00062"></a>00062     {
+<a name="l00063"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#a294e6f65f49c353794c9582f7802634">00063</a>       <span class="keyword">typedef</span> FixedCapacityVector&lt;std::pair&lt;Move,MoveWithComment&gt;,<a class="code" href="classosl_1_1Move.html#ac4b44432196adea6fa43744d2407e202" title="一局面辺りの合法手の最大値 重複して手を生成することがある場合は，600では不足かもしれない...">Move::MaxUniqMoves</a>&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#a294e6f65f49c353794c9582f7802634">vector_t</a>;
+<a name="l00064"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#c6c929c3de1a7c5ded88ceb9bbf1d399">00064</a>       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#a294e6f65f49c353794c9582f7802634">vector_t</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#c6c929c3de1a7c5ded88ceb9bbf1d399">data</a>;
+<a name="l00065"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#0b940225207e0116f1948a2206b56b07">00065</a>       <span class="keyword">typedef</span> LightMutex <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#0b940225207e0116f1948a2206b56b07">Mutex</a>;
+<a name="l00066"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#0e74871bb62a203f430301346b01d1d6">00066</a>       <span class="keyword">mutable</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#0b940225207e0116f1948a2206b56b07">Mutex</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#0e74871bb62a203f430301346b01d1d6">mutex</a>;
+<a name="l00067"></a>00067     <span class="keyword">public</span>:
+<a name="l00068"></a>00068       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#7d8a74ad666d89c0016ddb7f5498b3e7">ResultVector</a>();
+<a name="l00069"></a>00069       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#6d373311d341115f3dc99e24fe1f0141">~ResultVector</a>();
+<a name="l00070"></a>00070       
+<a name="l00071"></a>00071       <span class="keywordtype">void</span> <span class="keyword">add</span>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> prediction, <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&amp; result);
+<a name="l00072"></a>00072       <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>* <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#20fb6abaa92fdd9064198855e64df776">find</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> prediction) <span class="keyword">const</span>;
+<a name="l00073"></a>00073       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html#d6353314c97c94ea1489feb980fdcb26">clear</a>();
+<a name="l00074"></a>00074     };
+<a name="l00075"></a>00075 
+<a name="l00080"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html">00080</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html" title="指手を生成し，結果をresultsにためる． run を別threadで動かすことを想定しているが，逐次でもテスト可...">SpeculativeAllMoves::SearchAllMoves</a>
+<a name="l00081"></a>00081     {
+<a name="l00082"></a>00082     <span class="keyword">public</span>:
+<a name="l00083"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">00083</a>       <span class="keyword">enum</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">Status</a> { 
+<a name="l00084"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126c15b0c763859c74c4001d88d3ff20b5">00084</a>         <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126f6fa95ee89756a9f8a3210980196a95">INITIAL</a>, <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c1216fca8a1085321ee54afb8eda6b3d14c">RUNNING</a>, <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12ea0e396f19df6648e0778cb070a7c3d9">PREDICTION1</a>, <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12c01295c7d6446a34067b3f9f0ef42fbd">PREDICTION2</a>, <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126d0091f5437befaee16586945e3fcb8f">SEARCH1</a>, <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126c15b0c763859c74c4001d88d3ff20b5">SEARCH2</a>, <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c120abf8d18a2bca3df6cf409019311966d">FINISHED</a>
+<a name="l00085"></a>00085       };
+<a name="l00086"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#366b7823e659ab78d952a7d79662a4d6">00086</a>       <span class="keyword">class </span><a class="code" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1Generator.html">Generator</a>;
+<a name="l00087"></a>00087       <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1Generator.html">Generator</a>;
+<a name="l00088"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#d881c43e63712d51d560cc776571ae44">00088</a>       <span class="keyword">friend</span> <span class="keyword">class </span><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html" title="1threadで全ての手を順番に投機的探索をする">SpeculativeAllMoves</a>;
+<a name="l00089"></a>00089     <span class="keyword">private</span>:
+<a name="l00090"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#1550bb4e2096ad244a3149c78c36074a">00090</a>       boost::shared_ptr&lt;GameState&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#1550bb4e2096ad244a3149c78c36074a">state</a>;
+<a name="l00091"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#973965ec75e86a4cf5ff2c0e4c3e1a17">00091</a>       boost::shared_ptr&lt;SearchPlayer&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#973965ec75e86a4cf5ff2c0e4c3e1a17">player</a>;
+<a name="l00092"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#6508bdef3f0600358ea4c98c90c8f6a1">00092</a>       boost::scoped_ptr&lt;Generator&gt; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#6508bdef3f0600358ea4c98c90c8f6a1">generator</a>;
+<a name="l00093"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#f1e933f69354553f2656c3b0abdb413a">00093</a>       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a>&amp; <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#f1e933f69354553f2656c3b0abdb413a">results</a>;
+<a name="l00094"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#7aa591452a4aa0b500c728063086ae5a">00094</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#7aa591452a4aa0b500c728063086ae5a">current_move</a>;
+<a name="l00095"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#aeba94ac2aa9bfe727951e022cb6902d">00095</a>       <span class="keyword">volatile</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">Status</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#aeba94ac2aa9bfe727951e022cb6902d">status</a>;
+<a name="l00096"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#60e6d931868d4326b3a5964f17a5d91e">00096</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#60e6d931868d4326b3a5964f17a5d91e">seconds</a>;
+<a name="l00097"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">00097</a>       <span class="keyword">typedef</span> boost::mutex <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">Mutex</a>;
+<a name="l00098"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#9e51a8404f0a1287d744b50e023d15a7">00098</a>       <span class="keyword">mutable</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">Mutex</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#9e51a8404f0a1287d744b50e023d15a7">mutex</a>;
+<a name="l00099"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#3232beeadbb40abe530caf008dd5b868">00099</a>       boost::condition <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#3232beeadbb40abe530caf008dd5b868">condition</a>;
+<a name="l00101"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#966917efda6d408f0068560b7a4c6c17">00101</a>       <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#966917efda6d408f0068560b7a4c6c17" title="true なら次の予想探索にはいらない">stop_flag</a>;
+<a name="l00102"></a>00102     <span class="keyword">public</span>:
+<a name="l00103"></a>00103       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#699b9294de6f0d6ed29229f2b7e1c3e2">SearchAllMoves</a>(<a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a>&amp;);
+<a name="l00104"></a>00104       <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#805357869aa56651cbca2d2ea3806502">~SearchAllMoves</a>();
+<a name="l00105"></a>00105 
+<a name="l00106"></a>00106       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#3d8d7d43216bf54f64241e71ddc09ffb">setUp</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">GameState</a>&amp;, <span class="keyword">const</span> <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a>&amp;, <span class="keywordtype">int</span> standard_seconds,
+<a name="l00107"></a>00107                  <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#5e489d1e6965d80a3da14f86adbf54e2">has_byoyomi</a>);
+<a name="l00108"></a>00108 
+<a name="l00109"></a>00109       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#48bd264673ede7c6b1ed3568f6a96151">run</a>();
+<a name="l00110"></a>00110       
+<a name="l00111"></a>00111       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#e04ad2e5f5cc9956a5f4995a74a4b017">stopNow</a>();
+<a name="l00112"></a>00112       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#7e0ecae2ca9b45632c6f9dbbcfdaf80d">stopOtherThan</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>);
+<a name="l00113"></a>00113       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#2cf0257c10b3d91141a89ae25d94f29d">waitRunning</a>();
+<a name="l00114"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#c4e3b021a30c8994d602e463202a7cc9">00114</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#c4e3b021a30c8994d602e463202a7cc9">isFinished</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#aeba94ac2aa9bfe727951e022cb6902d">status</a> == <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c120abf8d18a2bca3df6cf409019311966d">FINISHED</a>; }
+<a name="l00115"></a>00115 
+<a name="l00116"></a>00116       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#a0bffe88e064b1c78642e0d6dad068aa">setStopSchedule</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a>&amp; timer);
+<a name="l00117"></a>00117       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#03960d079d57b0f4ba2590676c5ba89c">currentMove</a>() <span class="keyword">const</span>;
+<a name="l00118"></a>00118 
+<a name="l00119"></a><a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#e26facd57a7cfe327745a4262227ed36">00119</a>       <a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html" title="MtdfPlayer と AlphaBetaPlayer の共通部分">SearchPlayer</a>* <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#e26facd57a7cfe327745a4262227ed36">currentPlayer</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#973965ec75e86a4cf5ff2c0e4c3e1a17">player</a>.get(); }
+<a name="l00120"></a>00120     <span class="keyword">private</span>:
+<a name="l00121"></a>00121       <span class="keyword">const</span> <a class="code" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a> <a class="code" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#777596e8039127d46174acc173125ae1">testMove</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>);
+<a name="l00122"></a>00122       <span class="keyword">class </span>StatusLock;
+<a name="l00123"></a>00123     };
+<a name="l00124"></a>00124   } <span class="comment">// game_playing</span>
+<a name="l00125"></a>00125 } <span class="comment">// osl</span>
+<a name="l00126"></a>00126 
+<a name="l00127"></a>00127 <span class="preprocessor">#endif </span><span class="comment">/* OSL_SPECULATIVEALLMOVES_H */</span>
+<a name="l00128"></a>00128 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00129"></a>00129 <span class="comment">// ;;; mode:c++</span>
+<a name="l00130"></a>00130 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00131"></a>00131 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

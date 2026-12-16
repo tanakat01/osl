@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypeOPositionVector.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>ptypeOPositionVector.cc</h1><code>#include &quot;<a class="el" href="ptypeOPositionVector_8h-source.html">osl/container/ptypeOPositionVector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceEval_8h-source.html">osl/eval/pieceEval.h</a>&quot;</code><br>
+<code>#include &lt;algorithm&gt;</code><br>
+
+<p>
+<div class="dynheader">
+ptypeOPositionVector.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="ptypeOPositionVector_8cc__incl.gif" border="0" usemap="#ptypeOPositionVector.cc_map" alt=""></center>
+<map name="ptypeOPositionVector.cc_map">
+<area shape="rect" href="ptypeOPositionVector_8h.html" title="osl/container/ptypeOPositionVector.h" alt="" coords="645,161,901,188"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="839,84,983,111"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2348,316,2436,343"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="608,239,821,265"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="2064,548,2173,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1648,548,1741,575"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1867,393,1971,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2213,393,2304,420"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1877,471,1968,497"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="2616,471,2709,497"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="893,316,1021,343"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="465,316,596,343"><area shape="rect" href="ptypeEvalTraits_8h.html" title="osl/eval/ptypeEvalTraits.h" alt="" coords="2345,161,2524,188"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="620,316,764,343"><area shape="rect" href="progress32_8h.html" title="osl/progress/progress32.h" alt="" coords="153,471,340,497"><area shape="rect" href="progress16_8h.html" title="osl/progress/progress16.h" alt="" coords="435,161,621,188"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1779,161,1947,188"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1209,471,1319,497"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1196,239,1319,265"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="2099,316,2221,343"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="2732,316,2919,343"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1625,316,1767,343"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1791,316,1881,343"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1692,239,1804,265"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="2201,239,2404,265"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1393,471,1657,497"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1828,239,2127,265"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1444,239,1567,265"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="1495,316,1601,343"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="2480,393,2603,420"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1995,393,2139,420"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="2299,548,2421,575"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="1061,316,1205,343"></map>
+</div>
+
+<p>
+<a href="ptypeOPositionVector_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PtypeOPositionLessThan.html">osl::PtypeOPositionLessThan</a></td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

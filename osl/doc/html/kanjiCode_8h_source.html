@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>kanjiCode.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>kanjiCode.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="kanjiCode_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef OSL_RECORD_KANJI_CODE_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define OSL_RECORD_KANJI_CODE_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>osl
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keyword">namespace </span>record
+<a name="l00009"></a>00009   {
+<a name="l00013"></a><a class="code" href="kanjiCode_8h.html#af82e40120fc30053f9ec6dffb2301143">00013</a> <span class="preprocessor">#define K_BLACK_SIGN   &quot;\xA2\xA5&quot; // ▲</span>
+<a name="l00014"></a><a class="code" href="kanjiCode_8h.html#ac41ad890e560c76c8d9c8d99710fb24a">00014</a> <span class="preprocessor"></span><span class="preprocessor">#define K_WHITE_SIGN   &quot;\xA2\xA4&quot; // △</span>
+<a name="l00015"></a><a class="code" href="kanjiCode_8h.html#a4cb0beb465c7f519de64883d9615f2fc">00015</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SPACE        &quot;\xA1\xA1&quot; // &quot;　&quot;</span>
+<a name="l00016"></a><a class="code" href="kanjiCode_8h.html#a074d738ef0214659c89d7ffbcb2c5d7b">00016</a> <span class="preprocessor"></span><span class="preprocessor">#define K_NAKAGURO     &quot;\xA1\xA6&quot; // ・</span>
+<a name="l00017"></a><a class="code" href="kanjiCode_8h.html#ab646154c5b0ce2670bcbfe365d2f2114">00017</a> <span class="preprocessor"></span><span class="preprocessor">#define K_COLON        &quot;\xA1\xA7&quot; // ：</span>
+<a name="l00018"></a><a class="code" href="kanjiCode_8h.html#ae8de5c8d07f80eee2a750492c5b6702b">00018</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R1           &quot;\xA3\xB1&quot; // １</span>
+<a name="l00019"></a><a class="code" href="kanjiCode_8h.html#a1db1705c0fb16fa74f907a72c6e6b90b">00019</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R2           &quot;\xA3\xB2&quot; // ２</span>
+<a name="l00020"></a><a class="code" href="kanjiCode_8h.html#adcd0d009112160a617e200a982ee0542">00020</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R3           &quot;\xA3\xB3&quot; // ３</span>
+<a name="l00021"></a><a class="code" href="kanjiCode_8h.html#a16227441cbd35fce63f9a9d016c5ba57">00021</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R4           &quot;\xA3\xB4&quot; // ４</span>
+<a name="l00022"></a><a class="code" href="kanjiCode_8h.html#a1f7c89164aa7fd96eeb5738ada875a65">00022</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R5           &quot;\xA3\xB5&quot; // ５</span>
+<a name="l00023"></a><a class="code" href="kanjiCode_8h.html#aa64c81b34bfe30eb2342a9d9fb48b30f">00023</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R6           &quot;\xA3\xB6&quot; // ６</span>
+<a name="l00024"></a><a class="code" href="kanjiCode_8h.html#a78588f651372b3694647d15276a90bdd">00024</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R7           &quot;\xA3\xB7&quot; // ７</span>
+<a name="l00025"></a><a class="code" href="kanjiCode_8h.html#a6b6724a5a4814e97ae15ecb9db45aa63">00025</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R8           &quot;\xA3\xB8&quot; // ８</span>
+<a name="l00026"></a><a class="code" href="kanjiCode_8h.html#ae1ef091a3c74b571b352322a39c4c368">00026</a> <span class="preprocessor"></span><span class="preprocessor">#define K_R9           &quot;\xA3\xB9&quot; // ９</span>
+<a name="l00027"></a><a class="code" href="kanjiCode_8h.html#a9ccee083566aac1bcd80a4055fce55c0">00027</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K1           &quot;\xB0\xEC&quot; // 一</span>
+<a name="l00028"></a><a class="code" href="kanjiCode_8h.html#ae9d007a618bc0037e434d8583f65150c">00028</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K2           &quot;\xC6\xF3&quot; // 二</span>
+<a name="l00029"></a><a class="code" href="kanjiCode_8h.html#a3f890a9291c7980486c8d0eac57c27ac">00029</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K3           &quot;\xBB\xB0&quot; // 三</span>
+<a name="l00030"></a><a class="code" href="kanjiCode_8h.html#a83f5b39057deb85e7096116bf34009f3">00030</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K4           &quot;\xBB\xCD&quot; // 四</span>
+<a name="l00031"></a><a class="code" href="kanjiCode_8h.html#a9bb56f5decda0b37faf1c8a3f8759a55">00031</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K5           &quot;\xB8\xDE&quot; // 五</span>
+<a name="l00032"></a><a class="code" href="kanjiCode_8h.html#af147e51e16fa23bade31a474b9791f06">00032</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K6           &quot;\xCF\xBB&quot; // 六</span>
+<a name="l00033"></a><a class="code" href="kanjiCode_8h.html#a43a727f8459b0e6bf496b42a12fe7cc0">00033</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K7           &quot;\xBC\xB7&quot; // 七</span>
+<a name="l00034"></a><a class="code" href="kanjiCode_8h.html#a71615aeebbad243a89c5f94bdc6d8035">00034</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K8           &quot;\xC8\xAC&quot; // 八</span>
+<a name="l00035"></a><a class="code" href="kanjiCode_8h.html#a757674d28fe4f31b56ebd69844b76ece">00035</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K9           &quot;\xB6\xE5&quot; // 九</span>
+<a name="l00036"></a><a class="code" href="kanjiCode_8h.html#aa112d78b37b63d8493de46fc0f83b12b">00036</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K10          &quot;\xBD\xBD&quot; // 十</span>
+<a name="l00037"></a><a class="code" href="kanjiCode_8h.html#a661ecf30f4e8766b0132d8306baac85e">00037</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K11          &quot;\xBD\xBD\xA3\xB1&quot; // 十一</span>
+<a name="l00038"></a><a class="code" href="kanjiCode_8h.html#af9d05410004c92f8b0f05518c1f9faf0">00038</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K12          &quot;\xBD\xBD\xA3\xB2&quot; // 十二</span>
+<a name="l00039"></a><a class="code" href="kanjiCode_8h.html#a0b628c2469990926db2288c585b881ea">00039</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K13          &quot;\xBD\xBD\xBB\xB0&quot; // 十三</span>
+<a name="l00040"></a><a class="code" href="kanjiCode_8h.html#a40ee9c66d65c599a742377a82c088ce2">00040</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K14          &quot;\xBD\xBD\xBB\xCD&quot; // 十四</span>
+<a name="l00041"></a><a class="code" href="kanjiCode_8h.html#a488b94a696e74f06936ebfa5d6f282ce">00041</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K15          &quot;\xBD\xBD\xB8\xDE&quot; // 十五</span>
+<a name="l00042"></a><a class="code" href="kanjiCode_8h.html#af3a60f4b0214075c3e7ddeb972e05875">00042</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K16          &quot;\xBD\xBD\xCF\xBB&quot; // 十六</span>
+<a name="l00043"></a><a class="code" href="kanjiCode_8h.html#abded51303618a4c4b13c36ccfd8c7ff4">00043</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K17          &quot;\xBD\xBD\xBC\xB7&quot; // 十七</span>
+<a name="l00044"></a><a class="code" href="kanjiCode_8h.html#a0b44f60cb59701f90069c1fa46afb61d">00044</a> <span class="preprocessor"></span><span class="preprocessor">#define K_K18          &quot;\xBD\xBD\xC8\xAC&quot; // 十八</span>
+<a name="l00045"></a><a class="code" href="kanjiCode_8h.html#aafe9ff91233b339ede3b26c608aed92c">00045</a> <span class="preprocessor"></span><span class="preprocessor">#define K_MIGI         &quot;\xB1\xA6&quot; // 右</span>
+<a name="l00046"></a><a class="code" href="kanjiCode_8h.html#af1278d2a9a9d6e11d185aa0b4caefde2">00046</a> <span class="preprocessor"></span><span class="preprocessor">#define K_HIDARI       &quot;\xBA\xB8&quot; // 左</span>
+<a name="l00047"></a><a class="code" href="kanjiCode_8h.html#af8aac57ecfd0fc8b90715d6f726b2a04">00047</a> <span class="preprocessor"></span><span class="preprocessor">#define K_UE           &quot;\xBE\xE5&quot; // 上</span>
+<a name="l00048"></a><a class="code" href="kanjiCode_8h.html#a5d4f071dd476da88c2c58e8e32739480">00048</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SHITA        &quot;\xB2\xBC&quot; // 下</span>
+<a name="l00049"></a><a class="code" href="kanjiCode_8h.html#aed0c7aa81ff96133196727c5618cb260">00049</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SUGU         &quot;\xC4\xBE&quot; // 直</span>
+<a name="l00050"></a><a class="code" href="kanjiCode_8h.html#a57c0644154a4a5588f560e592b6a9072">00050</a> <span class="preprocessor"></span><span class="preprocessor">#define K_YORU         &quot;\xB4\xF3&quot; // 寄</span>
+<a name="l00051"></a><a class="code" href="kanjiCode_8h.html#a99490782da15c552e812f0890a32d97a">00051</a> <span class="preprocessor"></span><span class="preprocessor">#define K_HIKU         &quot;\xB0\xFA&quot; // 引</span>
+<a name="l00052"></a><a class="code" href="kanjiCode_8h.html#af97792508fa1c054113f02dec770386c">00052</a> <span class="preprocessor"></span><span class="preprocessor">#define K_YUKU         &quot;\xB9\xD4&quot; // 行</span>
+<a name="l00053"></a><a class="code" href="kanjiCode_8h.html#a810d848f6424a2b383aafb2bf7af6b18">00053</a> <span class="preprocessor"></span><span class="preprocessor">#define K_ONAZI        &quot;\xC6\xB1&quot; // 同</span>
+<a name="l00054"></a><a class="code" href="kanjiCode_8h.html#a07bbf0e49ed775684f4352d51f351aae">00054</a> <span class="preprocessor"></span><span class="preprocessor">#define K_NARU         &quot;\xC0\xAE&quot; // 成</span>
+<a name="l00055"></a><a class="code" href="kanjiCode_8h.html#a98558ada4648ad00864bb9b1c6db213c">00055</a> <span class="preprocessor"></span><span class="preprocessor">#define K_FUNARI       &quot;\xC9\xD4&quot; K_NARU // 不成</span>
+<a name="l00056"></a><a class="code" href="kanjiCode_8h.html#a8b5565dbd2050af09f94ebe73aada41f">00056</a> <span class="preprocessor"></span><span class="preprocessor">#define K_UTSU         &quot;\xC2\xC7&quot; // 打</span>
+<a name="l00057"></a>00057 <span class="preprocessor"></span>    <span class="comment">// pieces</span>
+<a name="l00058"></a><a class="code" href="kanjiCode_8h.html#a60c4cf7e0a07d5df9e48ee99786a4e4e">00058</a> <span class="preprocessor">#define K_PAWN         &quot;\xCA\xE2&quot; // 歩</span>
+<a name="l00059"></a><a class="code" href="kanjiCode_8h.html#aebffbf63da8318625aa5dd6f138aad6c">00059</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PAWN_R       &quot;\xA7\xAE&quot; // М</span>
+<a name="l00060"></a><a class="code" href="kanjiCode_8h.html#a81198f7804b24bf33bd2b7cc61448cff">00060</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PPAWN        &quot;\xA4\xC8&quot; // と</span>
+<a name="l00061"></a><a class="code" href="kanjiCode_8h.html#a78a731eea92127c042c0677133f78b3b">00061</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PPAWN_R      &quot;\xA7\xAF&quot; // Н</span>
+<a name="l00062"></a><a class="code" href="kanjiCode_8h.html#a417ab87896c5571ad94dab369a68c996">00062</a> <span class="preprocessor"></span><span class="preprocessor">#define K_LANCE        &quot;\xB9\xE1&quot; // 香</span>
+<a name="l00063"></a><a class="code" href="kanjiCode_8h.html#a926f981fddd3158969269db7f1486770">00063</a> <span class="preprocessor"></span><span class="preprocessor">#define K_LANCE_R      &quot;\xA7\xAC&quot; // К</span>
+<a name="l00064"></a><a class="code" href="kanjiCode_8h.html#a33a9b91b6f6d387072f326d3ec925579">00064</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PLANCE       &quot;\xB0\xC9&quot; // 杏</span>
+<a name="l00065"></a><a class="code" href="kanjiCode_8h.html#a35518267d42d8008cc7b7e2681474a54">00065</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PLANCE_R     &quot;\xA7\xAD&quot; // Л</span>
+<a name="l00066"></a><a class="code" href="kanjiCode_8h.html#af66d39be15346a5196df70243ca5534e">00066</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PLANCE_D     K_NARU &quot;\xB9\xE1&quot; // 成香</span>
+<a name="l00067"></a><a class="code" href="kanjiCode_8h.html#a045477081bfe60ee7626043e725ce4b0">00067</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KNIGHT       &quot;\xB7\xCB&quot; // 桂</span>
+<a name="l00068"></a><a class="code" href="kanjiCode_8h.html#a72dc5f7ac0c605c894d88c1cc97e5289">00068</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KNIGHT_R     &quot;\xA7\xAA&quot; // И</span>
+<a name="l00069"></a><a class="code" href="kanjiCode_8h.html#a9dfdcd01f1ee83a86ea4607b6d046a24">00069</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PKNIGHT      &quot;\xB7\xBD&quot; // 圭</span>
+<a name="l00070"></a><a class="code" href="kanjiCode_8h.html#a95435d563943dd553e915c0f68afa5ac">00070</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PKNIGHT_R    &quot;\xA7\xAB&quot; // Й</span>
+<a name="l00071"></a><a class="code" href="kanjiCode_8h.html#a20cc8d89c418bd780e2efeb6b668f4c1">00071</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PKNIGHT_D    K_NARU &quot;\xB7\xCB&quot; // 成桂</span>
+<a name="l00072"></a><a class="code" href="kanjiCode_8h.html#ab901f3347c61146ce75e5dbcf2dc380e">00072</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SILVER       &quot;\xB6\xE4&quot; // 銀</span>
+<a name="l00073"></a><a class="code" href="kanjiCode_8h.html#a7ccb4cfb7633ad1e4c2a84c36a652562">00073</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SILVER_R     &quot;\xA7\xA8&quot; // Ж</span>
+<a name="l00074"></a><a class="code" href="kanjiCode_8h.html#a0014ed37702d8e90ac409623ae84c3b2">00074</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PSILVER      &quot;\xC1\xB4&quot; // 全</span>
+<a name="l00075"></a><a class="code" href="kanjiCode_8h.html#a7e6e828d39dd87a1ef9dbce1d90a0f28">00075</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PSILVER_R    &quot;\xA7\xA9&quot; // З</span>
+<a name="l00076"></a><a class="code" href="kanjiCode_8h.html#a08e69772ca3529ff4fff6248b3794b5c">00076</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PSILVER_D    K_NARU &quot;\xB6\xE4&quot; // 成銀</span>
+<a name="l00077"></a><a class="code" href="kanjiCode_8h.html#a3a53832600910f6cddbc1778df6dd7cd">00077</a> <span class="preprocessor"></span><span class="preprocessor">#define K_GOLD         &quot;\xB6\xE2&quot; // 金</span>
+<a name="l00078"></a><a class="code" href="kanjiCode_8h.html#a8658dfb41fa52f4b25be8eb70fa260f9">00078</a> <span class="preprocessor"></span><span class="preprocessor">#define K_GOLD_R       &quot;\xA7\xA7&quot; // Ё</span>
+<a name="l00079"></a><a class="code" href="kanjiCode_8h.html#a96244a4ff62c588661d0729dd79bbbb0">00079</a> <span class="preprocessor"></span><span class="preprocessor">#define K_BISHOP       &quot;\xB3\xD1&quot; // 角</span>
+<a name="l00080"></a><a class="code" href="kanjiCode_8h.html#af5578b188964c30a0ee2cc97604628f5">00080</a> <span class="preprocessor"></span><span class="preprocessor">#define K_BISHOP_R     &quot;\xA7\xA4&quot; // Г</span>
+<a name="l00081"></a><a class="code" href="kanjiCode_8h.html#a98b840a07bfbad061885f9df227af5f3">00081</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PBISHOP      &quot;\xC7\xCF&quot; // 馬</span>
+<a name="l00082"></a><a class="code" href="kanjiCode_8h.html#ae645222bec7aeba995ffc6231305d691">00082</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PBISHOP_R    &quot;\xA7\xA5&quot; // Д</span>
+<a name="l00083"></a><a class="code" href="kanjiCode_8h.html#a56b760bcf63fc41626644e430af31512">00083</a> <span class="preprocessor"></span><span class="preprocessor">#define K_ROOK         &quot;\xC8\xF4&quot; // 飛</span>
+<a name="l00084"></a><a class="code" href="kanjiCode_8h.html#ad303d5c73847951130dd4429130f0b29">00084</a> <span class="preprocessor"></span><span class="preprocessor">#define K_ROOK_R       &quot;\xA7\xA2&quot; // Б</span>
+<a name="l00085"></a><a class="code" href="kanjiCode_8h.html#abefee95beb3da2dfbba9c01e9c1c0057">00085</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PROOK        &quot;\xCE\xB6&quot; // 龍</span>
+<a name="l00086"></a><a class="code" href="kanjiCode_8h.html#a251392587535310d06c7b358cb1dd82d">00086</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PROOK2       &quot;\xCE\xB5&quot; // 竜</span>
+<a name="l00087"></a><a class="code" href="kanjiCode_8h.html#a1e13350005f1d2282973da0e60944b02">00087</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PROOK_R      &quot;\xA7\xA3&quot; // В</span>
+<a name="l00088"></a><a class="code" href="kanjiCode_8h.html#a5e0fdff5e995195a193631b17a109267">00088</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KING         &quot;\xB6\xCC&quot; // 玉</span>
+<a name="l00089"></a><a class="code" href="kanjiCode_8h.html#a312443172a885f4b20f63e1d5513590a">00089</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KING2        &quot;\xB2\xA6&quot; // 王</span>
+<a name="l00090"></a><a class="code" href="kanjiCode_8h.html#aca18613660ef065ed443f3c5a72790b1">00090</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KING_R       &quot;\xA7\xA1&quot; // А</span>
+<a name="l00091"></a>00091 <span class="preprocessor"></span>    <span class="comment">//</span>
+<a name="l00092"></a><a class="code" href="kanjiCode_8h.html#a8fb311774990405fe4f77efd56874cf0">00092</a> <span class="preprocessor">#define K_BLACK        &quot;\xC0\xE8\xBC\xEA&quot; // 先手</span>
+<a name="l00093"></a><a class="code" href="kanjiCode_8h.html#aae181e106ada27cb72c0bc523c6f870a">00093</a> <span class="preprocessor"></span><span class="preprocessor">#define K_WHITE        &quot;\xB8\xE5\xBC\xEA&quot; // 後手</span>
+<a name="l00094"></a><a class="code" href="kanjiCode_8h.html#a960dc59deca6a0045a21b10464b21e36">00094</a> <span class="preprocessor"></span><span class="preprocessor">#define K_MOCHIGOMA    &quot;\xBB\xFD\xB6\xF0&quot; // 持駒</span>
+<a name="l00095"></a><a class="code" href="kanjiCode_8h.html#a19a62a484427431100bb7933c3aee93b">00095</a> <span class="preprocessor"></span><span class="preprocessor">#define K_BLACK_STAND  K_BLACK K_MOCHIGOMA // 先手持駒</span>
+<a name="l00096"></a><a class="code" href="kanjiCode_8h.html#a89c3a2e73c2a2dc2e18fa829e898146d">00096</a> <span class="preprocessor"></span><span class="preprocessor">#define K_WHITE_STAND  K_WHITE K_MOCHIGOMA // 後手持駒</span>
+<a name="l00097"></a><a class="code" href="kanjiCode_8h.html#a5d3b4c969be77ed78acde66828274bfe">00097</a> <span class="preprocessor"></span><span class="preprocessor">#define K_TEAIWARI     &quot;\xBC\xEA\xB9\xE7\xB3\xE4&quot; // 手合割</span>
+<a name="l00098"></a><a class="code" href="kanjiCode_8h.html#a4960b4eb1c2dd2c0b1b23d9c46c82e96">00098</a> <span class="preprocessor"></span><span class="preprocessor">#define K_PASS         &quot;\xA5\xD1\xA5\xB9&quot; // パス</span>
+<a name="l00099"></a><a class="code" href="kanjiCode_8h.html#afdfec22380a3c35b18ce4eb7901a9f27">00099</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SENKEI       &quot;\xC0\xEF\xB7\xBF&quot;  // 戦型</span>
+<a name="l00100"></a><a class="code" href="kanjiCode_8h.html#aeef3e44d7f1afad734eda47762d90c8b">00100</a> <span class="preprocessor"></span><span class="preprocessor">#define K_TORYO        &quot;\xc5\xea\xce\xbb&quot;  // 投了</span>
+<a name="l00101"></a><a class="code" href="kanjiCode_8h.html#a2ffd19a80a6a5743203fb108b4727808">00101</a> <span class="preprocessor"></span><span class="preprocessor">#define K_HENKA        &quot;\xca\xd1\xb2\xbd&quot; // 変化</span>
+<a name="l00102"></a><a class="code" href="kanjiCode_8h.html#a236b089f026212f5f3b8a6b37b1e7a54">00102</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KI           &quot;\xb4\xfd&quot;         // 棋</span>
+<a name="l00103"></a><a class="code" href="kanjiCode_8h.html#af2ec7185e286e4bd27c9caec00c3d59f">00103</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KISEN        K_KI &quot;\xc0\xef&quot; // 棋戦</span>
+<a name="l00104"></a><a class="code" href="kanjiCode_8h.html#aa4e52df7e36cf9111336ec84535c39fd">00104</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KIFU         K_KI &quot;\xc9\xe8&quot; // 棋譜</span>
+<a name="l00105"></a><a class="code" href="kanjiCode_8h.html#a717b9a044f9492e2f205715ca59ab1ca">00105</a> <span class="preprocessor"></span><span class="preprocessor">#define K_TSUMERO      &quot;\xb5\xcd\xa4\xe1\xa4\xed&quot; // 詰めろ</span>
+<a name="l00106"></a><a class="code" href="kanjiCode_8h.html#a021f0c7aa895a4eef0ff6dda596742b0">00106</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KAISHI       &quot;\xb3\xab\xbb\xcf&quot; // 開始</span>
+<a name="l00107"></a><a class="code" href="kanjiCode_8h.html#aae15e2d48c9df3cfeb3cc58356402c00">00107</a> <span class="preprocessor"></span><span class="preprocessor">#define K_NICHIJI      &quot;\xc6\xfc\xbb\xfe&quot; // 日時</span>
+<a name="l00108"></a><a class="code" href="kanjiCode_8h.html#a9d7adb1811504b12f73750b3993964b0">00108</a> <span class="preprocessor"></span><span class="preprocessor">#define K_TESUU        &quot;\xbc\xea\xbf\xf4&quot; // 手数</span>
+<a name="l00109"></a><a class="code" href="kanjiCode_8h.html#a74a049d296110678444cee537fe95635">00109</a> <span class="preprocessor"></span><span class="preprocessor">#define K_NASHI        &quot;\xa4\xca\xa4\xb7&quot; // なし</span>
+<a name="l00110"></a><a class="code" href="kanjiCode_8h.html#a509a14ec4b17de5a0cdfc4fe8518f714">00110</a> <span class="preprocessor"></span><span class="preprocessor">#define K_DAN          &quot;\xc3\xca&quot;         // 段</span>
+<a name="l00111"></a><a class="code" href="kanjiCode_8h.html#a494b2ee497492b6a8fb409db52013f70">00111</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KANMURI      &quot;\xb4\xa7&quot;         // 冠</span>
+<a name="l00112"></a><a class="code" href="kanjiCode_8h.html#a3f915706e31b0c96ab70fce15ab6a4e9">00112</a> <span class="preprocessor"></span><span class="preprocessor">#define K_KURAI        &quot;\xb0\xcc&quot;         // 位</span>
+<a name="l00113"></a><a class="code" href="kanjiCode_8h.html#aa52c1ff7036ce8515a8e97ee7af36223">00113</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SHOU         &quot;\xbe\xad&quot;         // 将</span>
+<a name="l00114"></a><a class="code" href="kanjiCode_8h.html#a45932aeb502fa80edcc42d6edf58e5e6">00114</a> <span class="preprocessor"></span><span class="preprocessor">#define K_SEI          &quot;\xc0\xbb&quot;         // 聖</span>
+<a name="l00115"></a><a class="code" href="kanjiCode_8h.html#ad0a4cc16251ac126f366a22b26aa52ae">00115</a> <span class="preprocessor"></span><span class="preprocessor">#define K_ZA           &quot;\xba\xc2&quot;         // 座</span>
+<a name="l00116"></a><a class="code" href="kanjiCode_8h.html#ae53f7780e634f89c6ae9d4f59bf27a81">00116</a> <span class="preprocessor"></span><span class="preprocessor">#define K_MEIJIN       &quot;\xcc\xbe\xbf\xcd&quot;  // 名人</span>
+<a name="l00117"></a><a class="code" href="kanjiCode_8h.html#aac073542983e9d87ef0010ad7040dd3c">00117</a> <span class="preprocessor"></span><span class="preprocessor">#define K_JORYUU       &quot;\xbd\xf7\xce\xae&quot;  // 女流</span>
+<a name="l00118"></a><a class="code" href="kanjiCode_8h.html#a44f55ab47deaebd9807729aaa9e9bc0f">00118</a> <span class="preprocessor"></span><span class="preprocessor">#define K_RESIGN       &quot;\xc5\xea\xce\xbb&quot;  // 投了</span>
+<a name="l00119"></a>00119 <span class="preprocessor"></span>  } <span class="comment">// namespace record</span>
+<a name="l00120"></a>00120 } <span class="comment">// namespace osl</span>
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123 <span class="preprocessor">#endif </span><span class="comment">/* OSL_RECORD_KANJI_CODE_H */</span>
+<a name="l00124"></a>00124 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; mode:c++</span>
+<a name="l00127"></a>00127 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00128"></a>00128 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

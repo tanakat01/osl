@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>osl-for-csa | OpenShogiLib</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../"><img src="../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../Install/">インストール</a> <a href="../ReferenceManual/">リファレンス</a> <a href="../../archive/">旧 Wiki</a> <a href="../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><div class="wiki"><h1 id="content_1_0">osl-for-csa<a class="anchor_super" id="sa8344e6" href="./#sa8344e6" title="sa8344e6" style="user-select:none;">†</a></h1>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">これは何?<a class="anchor_super" id="s1b1208c" href="./#s1b1208c" title="s1b1208c" style="user-select:none;">†</a></h3>
+<p>OSLのサブセットです。CSAの「コンピュータ将棋選手権使用可能ライブラリ」と
+なったため，Version 0.1は2005年以降，Version 0.2は2006年以降，Version 0.3は2007年以降の世界コンピュータ
+将棋選手権, Version 0.4は2008年以降の世界コンピュータ
+将棋選手権，Version 0.5は2009年以降の世界コンピュータ
+将棋選手権，Version 0.6は2010年以降の世界コンピュータ
+将棋選手権，Version 0.7は2011年以降の世界コンピュータ将棋選手権
+で利用いただけます(2011年1月27日認定)，
+また，Version 0.8は2012年以降の世界コンピュータ将棋選手権で使えるように申請予定です(2011年12月26日現在)．
+機能の追加，パーフォーマンスの改善等の改良がおこなわれているので，
+Version 0.8以降の使用をお勧めします．</p>
+<p>参考: <a href="http://www.computer-shogi.org/library/" rel="nofollow">http://www.computer-shogi.org/library/</a></p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">ダウンロード<a class="anchor_super" id="a0975c84" href="./#a0975c84" title="a0975c84" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>Version 0.8 (2011-12-26 公開)
+<ul class="list2 list-indent1"><li>本体(6MB) <a href="../../arc/osl-for-csa-0.8.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.8.tgz</a></li>
+<li>ドキュメント(149MB) <a href="https://github.com/tanakat01/osl/releases/download/pukiwiki-archive/osl-for-csa-0.8-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.8-doc.tgz</a></li></ul></li>
+<li>Version 0.7 (2010-12-29 公開, 2011-01-20修正版公開)
+<ul class="list2 list-indent1"><li>本体(16MB) <a href="../../arc/osl-for-csa-0.7.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.7.tgz</a></li>
+<li>ドキュメント(75MB) <a href="../../arc/osl-for-csa-0.7-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.7-doc.tgz</a></li></ul></li>
+<li>Version 0.6 (2009-12-29 公開)
+<ul class="list2 list-indent1"><li>本体(820KB) <a href="../../arc/osl-for-csa-0.6.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.6.tgz</a></li>
+<li>ドキュメント(72MB) <a href="../../arc/osl-for-csa-0.6-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.6-doc.tgz</a></li>
+<li>公開後に見つかったバグ一覧
+<ul class="list3 list-indent1"><li>r4070 シミュレーションを併用して詰みを見つけた時に、同じ詰み筋で他の局面を詰ますシミュレーションに失敗する不具合修正 <a href="https://github.com/tanakat01/osl/commit/5bcce037fb12120ce93f48d69d6f952dfc905f49" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/cgi-bin/viewvc.cgi?view=rev&amp;revision=4070</a></li>
+<li>r4093 時間制限で探索が止まった場合に、壊れた局面を元にpvの詰み探索等をしていた不具合の修正(動作停止の可能性あり) <a href="https://github.com/tanakat01/osl/commit/f4193ce48ef3c88ef0167cc307c9d399c53c71b8" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/cgi-bin/viewvc.cgi?view=rev&amp;revision=4093</a> (alphaBeta2.ccの緑の二行が重要)</li>
+<li>r4124 usi モードで入玉宣言勝ちをしようとして投了してしまう不具合の修正 <a href="https://github.com/tanakat01/osl/commit/1386801230960cb2aaf0c812c4d141a09109cff1" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/cgi-bin/viewvc.cgi?view=rev&amp;revision=4124</a></li></ul></li></ul></li>
+<li>Version 0.5 (2008-12-26 公開)
+<ul class="list2 list-indent1"><li>本体(760KB) <a href="../../arc/osl-for-csa-0.5.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.5.tgz</a></li>
+<li>ドキュメント(20MB) <a href="../../arc/osl-for-csa-0.5-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.5-doc.tgz</a></li></ul></li>
+<li>Version 0.4 (2007-12-10 公開)
+<ul class="list2 list-indent1"><li>本体(710KB) <a href="../../arc/osl-for-csa-0.4.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.4.tgz</a></li>
+<li>ドキュメント(20MB) <a href="../../arc/osl-for-csa-0.4-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.4-doc.tgz</a></li></ul></li>
+<li>Version 0.3 (2006-12-28 公開)
+<ul class="list2 list-indent1"><li>本体(710KB) <a href="../../arc/osl-for-csa-0.3.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.3.tgz</a></li>
+<li>ドキュメント(20MB) <a href="../../arc/osl-for-csa-0.3-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.3-doc.tgz</a></li></ul></li>
+<li>Version 0.2 (2005-12-15 公開)
+<ul class="list2 list-indent1"><li>本体(650KB) <a href="../../arc/osl-for-csa-0.2.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.2.tgz</a></li>
+<li>ドキュメント(22MB) <a href="../../arc/osl-for-csa-0.2-doc.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.2-doc.tgz</a></li></ul></li>
+<li>Version 0.1 (2004-12-15 公開)
+<ul class="list2 list-indent1"><li><a href="../../arc/osl-for-csa-0.1.tgz" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.1.tgz</a></li>
+<li><a href="../../arc/osl-for-csa-0.1.tar.bz2" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/arc/osl-for-csa-0.1.tar.bz2</a></li>
+<li>大きさ: 約13MB, 展開後: 約82MB (osl-for-csa/doc が約76MB)</li></ul></li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_3">Version 0.1から0.2への主な変更点<a class="anchor_super" id="v6134941" href="./#v6134941" title="v6134941" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>詰将棋機能の強化
+<ul class="list2 list-indent1"><li>一手詰めルーチンの追加</li>
+<li>固定深さルーチンの追加</li></ul></li>
+<li>評価関数
+<ul class="list2 list-indent1"><li>進行度も考慮した評価関数の枠組みの提供</li></ul></li>
+<li>手生成
+<ul class="list2 list-indent1"><li>敵玉の8近傍に利きをつける手生成ルーチンの追加</li>
+<li>その他，駒の種類や手筋に対応した細かいて生成ルーチンの追加</li></ul></li>
+<li>通常探索
+<ul class="list2 list-indent1"><li>詰めろを考慮した探索</li></ul></li>
+<li>静止探索
+<ul class="list2 list-indent1"><li>静止探索で生成するための手生成ルーチンの追加</li>
+<li>静止探索でのprobcutの導入</li></ul></li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_4">Version 0.2から0.3への主な変更点<a class="anchor_super" id="ta90de15" href="./#ta90de15" title="ta90de15" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>評価関数
+<ul class="list2 list-indent1"><li>駒の価値に対する非線形な評価を可能にするコードの追加</li></ul></li>
+<li>手生成
+<ul class="list2 list-indent1"><li>退路封鎖手の生成ルーチンの追加</li></ul></li>
+<li>通常探索
+<ul class="list2 list-indent1"><li>SMP上の並列探索用コードの追加</li></ul></li>
+<li>静止探索
+<ul class="list2 list-indent1"><li>探索延長のコードの導入</li></ul></li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_5">Version 0.3から0.4への主な変更点<a class="anchor_super" id="z733d731" href="./#z733d731" title="z733d731" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>評価関数
+<ul class="list2 list-indent1"><li>大駒のmobilityを評価に入れることを可能にするコードを追加</li></ul></li>
+<li>通常探索
+<ul class="list2 list-indent1"><li>並列探索用コードの効率化</li>
+<li>ELO ratingに基づく探索延長</li></ul></li>
+<li>静止探索</li>
+<li>その他
+<ul class="list2 list-indent1"><li>C言語から使うためのインタフェースの追加</li></ul></li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_6">Version 0.4から0.5への主な変更点<a class="anchor_super" id="c41d927d" href="./#c41d927d" title="c41d927d" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>評価関数
+<ul class="list2 list-indent1"><li>評価関数の特徴(feature)の増加</li></ul></li>
+<li>高速化
+<ul class="list2 list-indent1"><li>進行度や評価の高速化</li></ul></li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_7">Version 0.5から0.6への主な変更点<a class="anchor_super" id="q6545b72" href="./#q6545b72" title="q6545b72" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>評価関数
+<ul class="list2 list-indent1"><li>評価関数の特徴(feature)の増加</li></ul></li>
+<li>高速化
+<ul class="list2 list-indent1"><li>進行度や評価の高速化</li></ul></li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_8">Version 0.6から0.7への主な変更点<a class="anchor_super" id="q2b95de4" href="./#q2b95de4" title="q2b95de4" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>評価関数の特徴(feature)の追加，整理</li>
+<li>探索の改良</li></ul>
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_9">Version 0.7から0.8への主な変更点<a class="anchor_super" id="lad2aa35" href="./#lad2aa35" title="lad2aa35" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>評価関数の特徴(feature)の追加，整理</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_10">注意事項<a class="anchor_super" id="i4a78484" href="./#i4a78484" title="i4a78484" style="user-select:none;">†</a></h3>
+<ul class="list1 list-indent1"><li>コンパイル方法などはOSL本体のドキュメントを御覧下さい</li>
+<li>テストプログラムも同梱していますが、テストデータがないため正常に動かないテストがあります。一部のテストデータはGPS将棋と共に配布されています。(GPS将棋のデータは gpsshogi-for-csaという名前の別ライブラリとして選手権用ライブラリに申請予定です)</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_11">(参考)GPS将棋におけるデータ作成方法<a class="anchor_super" id="y6a06218" href="./#y6a06218" title="y6a06218" style="user-select:none;">†</a></h3>
+<p>osl-for-csaにはGPS将棋が使っているデータセットは含まれていません。</p>
+<ul class="list1 list-indent1"><li>GPS将棋のデータとは，別のライセンスで配付しているためです．GPS将棋のデータも使って選手権に参加予定の方は，<a href="../../../gpsshogi/wiki/gpsshogi-for-csa/" class="link_page_passage" data-mtime="2011-12-26T10:04:31+00:00">gpsshogi-for-csa</a>も合わせてご利用ください．</li>
+<li>(参考)選手権と関係なく試してみるのであれば、最新版の<a href="../../../gpsshogi/wiki/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89/" class="link_page_passage" data-mtime="2014-04-12T00:55:39+00:00">ダウンロード</a>のページからGPS将棋とOSLの最新版のソースコードをご利用ください。</li></ul>
+<p>選手権に参加される場合で、<a href="../../../gpsshogi/wiki/gpsshogi-for-csa/" class="link_page_passage" data-mtime="2011-12-26T10:04:31+00:00">gpsshogi-for-csa</a>を利用しない場合や作成方法を改良したい方は、データを作成する際に、GPS将棋と一緒に配布されているソースコードを使用/参考にされることも可能です。</p>
+<ul class="list1 list-indent1"><li>評価関数
+<ul class="list2 list-indent1"><li>使う部分 osl/eval/ml/openMidEndingEval</li>
+<li>作る部分 gpsshogi/sample/eval/ あたり。棋譜をもとに調整</li></ul></li>
+<li>実現確率
+<ul class="list2 list-indent1"><li>使う部分 osl::rating::StandardFeatureSet のあたり。</li>
+<li>作る部分
+<ul class="list3 list-indent1"><li>gpsshogi/sample/category/rating のあたり。棋譜を元に調整。</li>
+<li>osl/sample/rating 上のデータで問題を解かせて統計をとる</li></ul></li></ul></li></ul>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2011-12-26">2011-12-26</time></div></footer>
+</body></html>

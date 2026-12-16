@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>bad-moves.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>bad-moves.cc</h1><a href="bad-moves_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include &lt;boost/program_options.hpp&gt;</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="record_8h.html">osl/record/record.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="searchInfo_8h.html">osl/record/searchInfo.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a><a class="code" href="bad-moves_8cc.html#150f77b62942a21fd5fed1a8b4f703fb">00010</a> <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="bad-moves_8cc.html#150f77b62942a21fd5fed1a8b4f703fb">eval_threshold</a> = 128;
+<a name="l00011"></a><a class="code" href="bad-moves_8cc.html#416c1c2d4956f5e4ed729c6b2656ca0c">00011</a> <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="bad-moves_8cc.html#416c1c2d4956f5e4ed729c6b2656ca0c">critical_drop</a> = 64;
+<a name="l00012"></a>00012 
+<a name="l00013"></a><a class="code" href="structMoveData.html">00013</a> <span class="keyword">struct </span><a class="code" href="structMoveData.html">MoveData</a>
+<a name="l00014"></a>00014 {
+<a name="l00015"></a><a class="code" href="structMoveData.html#22734629c0e4ee04904a7c8d93c42dd8">00015</a>   <a class="code" href="structMoveData.html#22734629c0e4ee04904a7c8d93c42dd8">MoveData</a>() : <a class="code" href="structMoveData.html#36f479acdbcf839f65e1ff819077ffc3">index</a>(0), <a class="code" href="structMoveData.html#bd69d0bd11edc93e6a4f3dbd2540ffdd">value</a>(0), <a class="code" href="structMoveData.html#9bf19a72f97e261c4af57bc05738dfc5">next_value</a>(0) { }
+<a name="l00016"></a><a class="code" href="structMoveData.html#b9bd78c310527fe80cfbcb71e2ae3ab6">00016</a>   <a class="code" href="structMoveData.html#22734629c0e4ee04904a7c8d93c42dd8">MoveData</a>(<span class="keywordtype">size_t</span> i, <span class="keywordtype">int</span> v, <span class="keywordtype">int</span> next_v)
+<a name="l00017"></a>00017     : <a class="code" href="structMoveData.html#36f479acdbcf839f65e1ff819077ffc3">index</a>(i), <a class="code" href="structMoveData.html#bd69d0bd11edc93e6a4f3dbd2540ffdd">value</a>(v), <a class="code" href="structMoveData.html#9bf19a72f97e261c4af57bc05738dfc5">next_value</a>(next_v) { }
+<a name="l00018"></a><a class="code" href="structMoveData.html#36f479acdbcf839f65e1ff819077ffc3">00018</a>   <span class="keywordtype">size_t</span> <a class="code" href="structMoveData.html#36f479acdbcf839f65e1ff819077ffc3">index</a>;
+<a name="l00019"></a><a class="code" href="structMoveData.html#bd69d0bd11edc93e6a4f3dbd2540ffdd">00019</a>   <span class="keywordtype">int</span> <a class="code" href="structMoveData.html#bd69d0bd11edc93e6a4f3dbd2540ffdd">value</a>;
+<a name="l00020"></a><a class="code" href="structMoveData.html#9bf19a72f97e261c4af57bc05738dfc5">00020</a>   <span class="keywordtype">int</span> <a class="code" href="structMoveData.html#9bf19a72f97e261c4af57bc05738dfc5">next_value</a>;
+<a name="l00021"></a>00021 };
+<a name="l00022"></a>00022 
+<a name="l00023"></a><a class="code" href="bad-moves_8cc.html#28cddc6e838fd357323eb3e1bcb10b49">00023</a> <span class="keywordtype">void</span> <a class="code" href="bad-moves_8cc.html#28cddc6e838fd357323eb3e1bcb10b49">find_bad_moves</a>(<span class="keywordtype">bool</span> sente, <span class="keyword">const</span> std::string &amp;filename)
+<a name="l00024"></a>00024 {
+<a name="l00025"></a>00025   <a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html">osl::record::csa::CsaFile</a> file(filename);
+<a name="l00026"></a>00026   osl::vector&lt;osl::Move&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00027"></a>00027   osl::vector&lt;std::string&gt; dummy1;
+<a name="l00028"></a>00028   osl::vector&lt;int&gt; time;
+<a name="l00029"></a>00029   osl::vector&lt;osl::record::SearchInfo&gt; info;
+<a name="l00030"></a>00030   file.<a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#36785765b822235d0b223b3c5c59fd12">getRecord</a>().getMoves(moves, time, dummy1, info);
+<a name="l00031"></a>00031   <span class="keywordtype">int</span> prev_value = 0;
+<a name="l00032"></a>00032   osl::vector&lt;MoveData&gt; bad_indices;
+<a name="l00033"></a>00033   
+<a name="l00034"></a>00034   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = sente ? 0 : 1; i &lt; info.size(); i += 2)
+<a name="l00035"></a>00035   {
+<a name="l00036"></a>00036     <span class="comment">// skip joseki</span>
+<a name="l00037"></a>00037     <span class="keywordflow">if</span> (time[i] == 1 &amp;&amp; info[i].value == 0 &amp;&amp; prev_value == 0)
+<a name="l00038"></a>00038     {
+<a name="l00039"></a>00039     }
+<a name="l00040"></a>00040     <span class="keywordflow">else</span>
+<a name="l00041"></a>00041     {
+<a name="l00042"></a>00042       <span class="keywordflow">if</span> ((sente &amp;&amp; info[i].value &gt; -<a class="code" href="bad-moves_8cc.html#150f77b62942a21fd5fed1a8b4f703fb">eval_threshold</a> &amp;&amp;
+<a name="l00043"></a>00043            info[i].value - prev_value &lt; -<a class="code" href="bad-moves_8cc.html#416c1c2d4956f5e4ed729c6b2656ca0c">critical_drop</a>) ||
+<a name="l00044"></a>00044           (!sente &amp;&amp; info[i].value &lt; <a class="code" href="bad-moves_8cc.html#150f77b62942a21fd5fed1a8b4f703fb">eval_threshold</a> &amp;&amp;
+<a name="l00045"></a>00045            info[i].value - prev_value &gt; <a class="code" href="bad-moves_8cc.html#416c1c2d4956f5e4ed729c6b2656ca0c">critical_drop</a>))
+<a name="l00046"></a>00046       {
+<a name="l00047"></a>00047         bad_indices.push_back(<a class="code" href="structMoveData.html">MoveData</a>(i - 2, prev_value, info[i].value));
+<a name="l00048"></a>00048       }
+<a name="l00049"></a>00049     }
+<a name="l00050"></a>00050     prev_value = info[i].value;
+<a name="l00051"></a>00051   }
+<a name="l00052"></a>00052   <a class="code" href="classosl_1_1state_1_1SimpleState.html">osl::state::SimpleState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a> = file.<a class="code" href="classosl_1_1record_1_1csa_1_1CsaFile.html#1a1b71e2a79f635c321bd22729417866">getInitialState</a>();
+<a name="l00053"></a>00053   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0, j = 0; i &lt; moves.size() &amp;&amp; j &lt; bad_indices.size();
+<a name="l00054"></a>00054        i++)
+<a name="l00055"></a>00055   {
+<a name="l00056"></a>00056     <span class="keywordflow">if</span> (bad_indices[j].index == i)
+<a name="l00057"></a>00057     {
+<a name="l00058"></a>00058       std::cout &lt;&lt; state
+<a name="l00059"></a>00059                 &lt;&lt; <span class="stringliteral">"' "</span> &lt;&lt;  i &lt;&lt; <span class="stringliteral">": "</span> &lt;&lt; info[i].value &lt;&lt; <span class="stringliteral">" -&gt; "</span>
+<a name="l00060"></a>00060                 &lt;&lt; info[i+2].value&lt;&lt; std::endl
+<a name="l00061"></a>00061                 &lt;&lt; <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::show</a>(moves[i]) &lt;&lt; std::endl
+<a name="l00062"></a>00062                 &lt;&lt; <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::show</a>(moves[i+1]) &lt;&lt; std::endl
+<a name="l00063"></a>00063                 &lt;&lt; <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::show</a>(moves[i+2]) &lt;&lt; std::endl;
+<a name="l00064"></a>00064       <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;osl::Move&gt;</a> &amp;pv_moves = info[i+2].moves;
+<a name="l00065"></a>00065       <span class="keywordtype">bool</span> found_pass = <span class="keyword">false</span>;
+<a name="l00066"></a>00066       <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; pv_moves.size(); k++)
+<a name="l00067"></a>00067       {
+<a name="l00068"></a>00068         <span class="keywordflow">if</span> (found_pass)
+<a name="l00069"></a>00069           std::cout &lt;&lt; <span class="stringliteral">"' "</span>;
+<a name="l00070"></a>00070         <span class="keywordflow">if</span> (pv_moves[k].isPass())
+<a name="l00071"></a>00071         {
+<a name="l00072"></a>00072           <span class="keywordflow">if</span> (!found_pass)
+<a name="l00073"></a>00073             std::cout &lt;&lt; <span class="stringliteral">"' "</span>;
+<a name="l00074"></a>00074           <span class="keywordflow">else</span>
+<a name="l00075"></a>00075             found_pass = <span class="keyword">true</span>;
+<a name="l00076"></a>00076           std::cout &lt;&lt; <span class="stringliteral">"%PASS"</span> &lt;&lt; std::endl;
+<a name="l00077"></a>00077         }
+<a name="l00078"></a>00078         <span class="keywordflow">else</span>
+<a name="l00079"></a>00079         {
+<a name="l00080"></a>00080           std::cout &lt;&lt; <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::show</a>(pv_moves[k]) &lt;&lt; std::endl;
+<a name="l00081"></a>00081         }
+<a name="l00082"></a>00082       }
+<a name="l00083"></a>00083       j++;
+<a name="l00084"></a>00084     }
+<a name="l00085"></a>00085     <a class="code" href="structosl_1_1apply__move_1_1ApplyMoveOfTurn.html#261c0749d02ad02e9da825d461db1f30" title="undo しない move を呼ぶ時の interface">osl::apply_move::ApplyMoveOfTurn::doMove</a>(state, moves[i]);
+<a name="l00086"></a>00086   }
+<a name="l00087"></a>00087 }
+<a name="l00088"></a>00088 
+<a name="l00089"></a><a class="code" href="bad-moves_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00089</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00090"></a>00090 {
+<a name="l00091"></a>00091   <span class="keywordtype">bool</span> sente;
+<a name="l00092"></a>00092   boost::program_options::options_description command_line_options;
+<a name="l00093"></a>00093   command_line_options.add_options()
+<a name="l00094"></a>00094     (<span class="stringliteral">"sente"</span>,
+<a name="l00095"></a>00095      boost::program_options::value&lt;bool&gt;(&amp;sente)-&gt;default_value(<span class="keyword">true</span>),
+<a name="l00096"></a>00096      <span class="stringliteral">"Whether you want to check sente or gote moves"</span>)
+<a name="l00097"></a>00097     (<span class="stringliteral">"input-file"</span>, boost::program_options::value&lt; std::vector&lt;std::string&gt; &gt;(),
+<a name="l00098"></a>00098      <span class="stringliteral">"input files in CSA format"</span>)
+<a name="l00099"></a>00099     (<span class="stringliteral">"help"</span>, <span class="stringliteral">"Show help message"</span>);
+<a name="l00100"></a>00100   boost::program_options::variables_map vm;
+<a name="l00101"></a>00101   boost::program_options::positional_options_description p;
+<a name="l00102"></a>00102   p.add(<span class="stringliteral">"input-file"</span>, -1);
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104   <span class="keywordflow">try</span>
+<a name="l00105"></a>00105   {
+<a name="l00106"></a>00106     boost::program_options::store(
+<a name="l00107"></a>00107       boost::program_options::command_line_parser(
+<a name="l00108"></a>00108         argc, argv).options(command_line_options).positional(p).<a class="code" href="pin__perf_8cc.html#33dc7a5a51c590694293926221cbe851">run</a>(), vm);
+<a name="l00109"></a>00109     boost::program_options::notify(vm);
+<a name="l00110"></a>00110     <span class="keywordflow">if</span> (vm.count(<span class="stringliteral">"help"</span>))
+<a name="l00111"></a>00111     {
+<a name="l00112"></a>00112       std::cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; argv[0] &lt;&lt; <span class="stringliteral">" [options] csa-file"</span>
+<a name="l00113"></a>00113                 &lt;&lt; std::endl;
+<a name="l00114"></a>00114       std::cout &lt;&lt; command_line_options &lt;&lt; std::endl;
+<a name="l00115"></a>00115       <span class="keywordflow">return</span> 0;
+<a name="l00116"></a>00116     }
+<a name="l00117"></a>00117   }
+<a name="l00118"></a>00118   <span class="keywordflow">catch</span> (std::exception &amp;e)
+<a name="l00119"></a>00119   {
+<a name="l00120"></a>00120     std::cerr &lt;&lt; <span class="stringliteral">"error in parsing options"</span> &lt;&lt; std::endl
+<a name="l00121"></a>00121               &lt;&lt; e.what() &lt;&lt; std::endl;
+<a name="l00122"></a>00122     std::cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; argv[0] &lt;&lt; <span class="stringliteral">" [options] csa-file"</span> &lt;&lt; std::endl;
+<a name="l00123"></a>00123     std::cerr &lt;&lt; command_line_options &lt;&lt; std::endl;
+<a name="l00124"></a>00124     <span class="keywordflow">return</span> 1;
+<a name="l00125"></a>00125   }
+<a name="l00126"></a>00126 
+<a name="l00127"></a>00127   <span class="keyword">const</span> std::vector&lt;std::string&gt; files =
+<a name="l00128"></a>00128     vm[<span class="stringliteral">"input-file"</span>].as&lt; std::vector&lt;std::string&gt; &gt;();
+<a name="l00129"></a>00129   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; files.size(); i++)
+<a name="l00130"></a>00130   {
+<a name="l00131"></a>00131     <a class="code" href="bad-moves_8cc.html#28cddc6e838fd357323eb3e1bcb10b49">find_bad_moves</a>(sente, files[i]);
+<a name="l00132"></a>00132   }
+<a name="l00133"></a>00133   <span class="keywordflow">return</span> 0;
+<a name="l00134"></a>00134 }
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

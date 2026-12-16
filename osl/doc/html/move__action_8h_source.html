@@ -1,0 +1,276 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>move_action.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>move_action.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="move__action_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* move_action.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_MOVEACTION_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_MOVEACTION_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include &quot;<a class="code" href="numEffectState_8h.html">osl/numEffectState.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="kingOpenMove_8h.html">osl/move_classifier/kingOpenMove.h</a>&quot;</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a><a class="code" href="namespaceosl_1_1move__action.html">00010</a>   <span class="keyword">namespace </span>move_action
+<a name="l00011"></a>00011   {
+<a name="l00015"></a><a class="code" href="structosl_1_1move__action_1_1Store.html">00015</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1move__action_1_1Store.html" title="指手を MoveVector に保管">Store</a>
+<a name="l00016"></a>00016     {
+<a name="l00017"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#a28a3a77b994149f530689af4ee3158da">00017</a>       FixedCapacityVectorPushBack&lt;Move&gt; <a class="code" href="structosl_1_1move__action_1_1Store.html#a28a3a77b994149f530689af4ee3158da">moves</a>;
+<a name="l00018"></a>00018       <span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Capacity&gt;
+<a name="l00019"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#a3f112d0b5810ca6f71cb22f47a70dbe6">00019</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#a3f112d0b5810ca6f71cb22f47a70dbe6">Store</a>(<a class="code" href="classosl_1_1FixedCapacityVector.html">FixedCapacityVector&lt;Move, Capacity&gt;</a>&amp; v) 
+<a name="l00020"></a>00020         : <a class="code" href="structosl_1_1move__action_1_1Store.html#a28a3a77b994149f530689af4ee3158da">moves</a>(v.pushBackHelper())
+<a name="l00021"></a>00021       {
+<a name="l00022"></a>00022       }
+<a name="l00024"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#acfd0266db4e0defde792a2196a7061f1">00024</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#acfd0266db4e0defde792a2196a7061f1" title="コマをとらないMove">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> <span class="comment">/*from*/</span>,<a class="code" href="classosl_1_1Square.html">Square</a> <span class="comment">/*to*/</span>,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <span class="comment">/*ptype*/</span>, <span class="keywordtype">bool</span> <span class="comment">/*isPromote*/</span>,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <span class="comment">/*p*/</span>,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move){
+<a name="l00025"></a>00025         assert(move.<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>());
+<a name="l00026"></a>00026         <a class="code" href="structosl_1_1move__action_1_1Store.html#a28a3a77b994149f530689af4ee3158da">moves</a>.push_back(move);
+<a name="l00027"></a>00027       }
+<a name="l00037"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#abb4edf144a10fcb2f6bc4a5bb54d1e46">00037</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#abb4edf144a10fcb2f6bc4a5bb54d1e46" title="コマを取るかもしれないMove">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> <span class="comment">/*from*/</span>,<a class="code" href="classosl_1_1Square.html">Square</a> <span class="comment">/*to*/</span>,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <span class="comment">/*p1*/</span>,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <span class="comment">/*ptype*/</span>,<span class="keywordtype">bool</span> <span class="comment">/*isPromote*/</span>,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <span class="comment">/*p*/</span>,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00038"></a>00038       {
+<a name="l00039"></a>00039         assert(move.<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>());
+<a name="l00040"></a>00040         <a class="code" href="structosl_1_1move__action_1_1Store.html#a28a3a77b994149f530689af4ee3158da">moves</a>.push_back(move);
+<a name="l00041"></a>00041       }
+<a name="l00043"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#a163fd1505012e7a4329cfee526a582ca">00043</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#a163fd1505012e7a4329cfee526a582ca" title="コマを打つMove">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> <span class="comment">/*to*/</span>,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <span class="comment">/*ptype*/</span>,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <span class="comment">/*p*/</span>,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00044"></a>00044       {
+<a name="l00045"></a>00045         assert(move.<a class="code" href="classosl_1_1Move.html#aed89619d6991fad6437a7234d961cda9">isValid</a>());
+<a name="l00046"></a>00046         <a class="code" href="structosl_1_1move__action_1_1Store.html#a28a3a77b994149f530689af4ee3158da">moves</a>.push_back(move);
+<a name="l00047"></a>00047       }
+<a name="l00048"></a>00048       <span class="comment">// old interfaces</span>
+<a name="l00049"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#abe7b349c3e4c68caacb9b83e5d25a0fb">00049</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#acfd0266db4e0defde792a2196a7061f1" title="コマをとらないMove">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, 
+<a name="l00050"></a>00050                       <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00051"></a>00051       {
+<a name="l00052"></a>00052         <a class="code" href="structosl_1_1move__action_1_1Store.html#acfd0266db4e0defde792a2196a7061f1" title="コマをとらないMove">simpleMove</a>(from,to,ptype,isPromote,p,
+<a name="l00053"></a>00053                    <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a963eed6ade409ba136d7b99345183689">PTYPE_EMPTY</a>,isPromote,p));
+<a name="l00054"></a>00054       }
+<a name="l00055"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#ab99abece4ce0f396d980ec8933aee69a">00055</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#abb4edf144a10fcb2f6bc4a5bb54d1e46" title="コマを取るかもしれないMove">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="namespaceosl.html#af600ae9ec280a657ee2422fff8c43cf6" title="unpromoteすると共に，ownerを反転する．">captured</a>,
+<a name="l00056"></a>00056                        <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00057"></a>00057       {
+<a name="l00058"></a>00058         <a class="code" href="structosl_1_1move__action_1_1Store.html#abb4edf144a10fcb2f6bc4a5bb54d1e46" title="コマを取るかもしれないMove">unknownMove</a>(from,to,captured,ptype,isPromote,p,
+<a name="l00059"></a>00059                     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,captured.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(),isPromote,p));
+<a name="l00060"></a>00060       }
+<a name="l00061"></a><a class="code" href="structosl_1_1move__action_1_1Store.html#a9a5c22a79b9b2504a45f97403504231b">00061</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1Store.html#a163fd1505012e7a4329cfee526a582ca" title="コマを打つMove">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00062"></a>00062       {
+<a name="l00063"></a>00063         <a class="code" href="structosl_1_1move__action_1_1Store.html#a163fd1505012e7a4329cfee526a582ca" title="コマを打つMove">dropMove</a>(to,ptype,p,
+<a name="l00064"></a>00064                  <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(to,ptype,p));
+<a name="l00065"></a>00065       }
+<a name="l00066"></a>00066     };
+<a name="l00067"></a>00067 
+<a name="l00071"></a>00071     <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> OrigAction&gt;
+<a name="l00072"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html">00072</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html" title="利きのないところへ動くためのフィルタ">NoEffectFilter</a>
+<a name="l00073"></a>00073     {
+<a name="l00074"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ad1daf1c70335b54aedb4378a34f983ba">00074</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ad1daf1c70335b54aedb4378a34f983ba">state</a>;
+<a name="l00075"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a81ee280071f32f19fb4d7501a8f25787">00075</a>       OrigAction &amp; <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a81ee280071f32f19fb4d7501a8f25787">action</a>;
+<a name="l00076"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a6a5d76fe6fd9d817cb5d59a2a285b240">00076</a>       <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a6a5d76fe6fd9d817cb5d59a2a285b240">removed</a>;
+<a name="l00077"></a>00077     <span class="keyword">public</span>:
+<a name="l00078"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a3f0215429d6305e1a29ec93df202c8aa">00078</a>       <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a3f0215429d6305e1a29ec93df202c8aa">NoEffectFilter</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; s, OrigAction &amp; <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a81ee280071f32f19fb4d7501a8f25787">action</a>,<a class="code" href="classosl_1_1Square.html">Square</a> pos) : <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ad1daf1c70335b54aedb4378a34f983ba">state</a>(s), action(action),<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a6a5d76fe6fd9d817cb5d59a2a285b240">removed</a>(pos) {}
+<a name="l00079"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#add44b884de8ef75fe9455fac682e01ea">00079</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#add44b884de8ef75fe9455fac682e01ea">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <span class="comment">/* p */</span>,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){
+<a name="l00080"></a>00080         <span class="keywordflow">if</span>(!<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ad1daf1c70335b54aedb4378a34f983ba">state</a>.template hasEffectByWithRemove&lt;<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P)&gt;(to,<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a6a5d76fe6fd9d817cb5d59a2a285b240">removed</a>))
+<a name="l00081"></a>00081           <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a81ee280071f32f19fb4d7501a8f25787">action</a>.simpleMove(from,to,ptype,isPromote,P,m);
+<a name="l00082"></a>00082       }
+<a name="l00083"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#aadd26da3d911c2fc5494f7da266e8006">00083</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#aadd26da3d911c2fc5494f7da266e8006">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <span class="comment">/* p */</span>,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){
+<a name="l00084"></a>00084         <span class="keywordflow">if</span>(!<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ad1daf1c70335b54aedb4378a34f983ba">state</a>.template hasEffectByWithRemove&lt;<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P)&gt;(to,<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a6a5d76fe6fd9d817cb5d59a2a285b240">removed</a>)){
+<a name="l00085"></a>00085           <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a81ee280071f32f19fb4d7501a8f25787">action</a>.unknownMove(from,to,p1,ptype,isPromote,P,m);
+<a name="l00086"></a>00086         }
+<a name="l00087"></a>00087       }
+<a name="l00088"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ab06c0e16c69f62d1cb6a7f0f04ca072d">00088</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ab06c0e16c69f62d1cb6a7f0f04ca072d">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <span class="comment">/* p */</span>,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){
+<a name="l00090"></a>00090         <span class="keywordflow">if</span>(!<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ad1daf1c70335b54aedb4378a34f983ba">state</a>.template hasEffectByWithRemove&lt;<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P)&gt;(to,<a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a6a5d76fe6fd9d817cb5d59a2a285b240">removed</a>))
+<a name="l00091"></a>00091           <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a81ee280071f32f19fb4d7501a8f25787">action</a>.dropMove(to,ptype,P,m);
+<a name="l00092"></a>00092       }
+<a name="l00093"></a>00093       <span class="comment">// old interfaces</span>
+<a name="l00094"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a8e859469a6f6e200d131c9349c3b32d1">00094</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#add44b884de8ef75fe9455fac682e01ea">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, 
+<a name="l00095"></a>00095                       <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00096"></a>00096       {
+<a name="l00097"></a>00097         <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#add44b884de8ef75fe9455fac682e01ea">simpleMove</a>(from,to,ptype,isPromote,p,
+<a name="l00098"></a>00098                    <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a963eed6ade409ba136d7b99345183689">PTYPE_EMPTY</a>,isPromote,p));
+<a name="l00099"></a>00099       }
+<a name="l00100"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#aa5ddf732fbf05307c1ed22b0781e41db">00100</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#aadd26da3d911c2fc5494f7da266e8006">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="namespaceosl.html#af600ae9ec280a657ee2422fff8c43cf6" title="unpromoteすると共に，ownerを反転する．">captured</a>,
+<a name="l00101"></a>00101                        <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00102"></a>00102       {
+<a name="l00103"></a>00103         <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#aadd26da3d911c2fc5494f7da266e8006">unknownMove</a>(from,to,captured,ptype,isPromote,p,
+<a name="l00104"></a>00104                     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,captured.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(),isPromote,p));
+<a name="l00105"></a>00105       }
+<a name="l00106"></a><a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#a5dce8806499c273b8d20532c817fc367">00106</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ab06c0e16c69f62d1cb6a7f0f04ca072d">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00107"></a>00107       {
+<a name="l00108"></a>00108         <a class="code" href="classosl_1_1move__action_1_1NoEffectFilter.html#ab06c0e16c69f62d1cb6a7f0f04ca072d">dropMove</a>(to,ptype,p,
+<a name="l00109"></a>00109                  <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(to,ptype,p));
+<a name="l00110"></a>00110       }
+<a name="l00111"></a>00111     };
+<a name="l00112"></a>00112 
+<a name="l00116"></a>00116     <span class="keyword">template</span>&lt;<span class="keyword">class</span> OrigAction&gt;
+<a name="l00117"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html">00117</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html" title="指定したSquareに利きをつける手をフィルタ">NoAddEffectFilter</a>
+<a name="l00118"></a>00118     {
+<a name="l00119"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#acb2803ff2ddc882725ef28c808355334">00119</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#acb2803ff2ddc882725ef28c808355334">state</a>;
+<a name="l00120"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7fca83f71336613add44087ba0447558">00120</a>       OrigAction &amp; <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7fca83f71336613add44087ba0447558">action</a>;
+<a name="l00121"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a343715a3ccd82549c8daf89b64303d6d">00121</a>       <a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a343715a3ccd82549c8daf89b64303d6d">target</a>;
+<a name="l00122"></a>00122     <span class="keyword">public</span>:
+<a name="l00123"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a1f8d350ba0335391d607ae582a05f82f">00123</a>       <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a1f8d350ba0335391d607ae582a05f82f">NoAddEffectFilter</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; s, OrigAction &amp; <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7fca83f71336613add44087ba0447558">action</a>,<a class="code" href="classosl_1_1Square.html">Square</a> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a343715a3ccd82549c8daf89b64303d6d">target</a>) : <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#acb2803ff2ddc882725ef28c808355334">state</a>(s), action(action),target(target) {}
+<a name="l00124"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a4a784e97fab18d300c7f44399a740304">00124</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a4a784e97fab18d300c7f44399a740304">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){
+<a name="l00125"></a>00125         <span class="keywordflow">if</span>(!<a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#acb2803ff2ddc882725ef28c808355334">state</a>.<a class="code" href="classosl_1_1NumEffectState.html#abd214048b644407521770aa3d66a3e44" title="attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか を stateをupdateしないで確かめる.">hasEffectIf</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(p,ptype),to,<a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a343715a3ccd82549c8daf89b64303d6d">target</a>))
+<a name="l00126"></a>00126           <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7fca83f71336613add44087ba0447558">action</a>.simpleMove(from,to,ptype,isPromote,p,m);
+<a name="l00127"></a>00127       }
+<a name="l00128"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7c62a23a1b7ae90f6333bd4e1c715e67">00128</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7c62a23a1b7ae90f6333bd4e1c715e67">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){
+<a name="l00129"></a>00129         <span class="keywordflow">if</span>(!<a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#acb2803ff2ddc882725ef28c808355334">state</a>.<a class="code" href="classosl_1_1NumEffectState.html#abd214048b644407521770aa3d66a3e44" title="attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか を stateをupdateしないで確かめる.">hasEffectIf</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(p,ptype),to,<a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a343715a3ccd82549c8daf89b64303d6d">target</a>))
+<a name="l00130"></a>00130           <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7fca83f71336613add44087ba0447558">action</a>.unknownMove(from,to,p1,ptype,isPromote,p,m);
+<a name="l00131"></a>00131       }
+<a name="l00132"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#abe3d8d8b0ca9c88021adbd3d34013cde">00132</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#abe3d8d8b0ca9c88021adbd3d34013cde">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m){
+<a name="l00133"></a>00133         <span class="keywordflow">if</span>(!<a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#acb2803ff2ddc882725ef28c808355334">state</a>.<a class="code" href="classosl_1_1NumEffectState.html#abd214048b644407521770aa3d66a3e44" title="attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか を stateをupdateしないで確かめる.">hasEffectIf</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(p,ptype),to,<a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a343715a3ccd82549c8daf89b64303d6d">target</a>))
+<a name="l00134"></a>00134           <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7fca83f71336613add44087ba0447558">action</a>.dropMove(to,ptype,p,m);
+<a name="l00135"></a>00135       }
+<a name="l00136"></a>00136       <span class="comment">// old interfaces</span>
+<a name="l00137"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#aa895720de5de2e376febc96adb7620b7">00137</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a4a784e97fab18d300c7f44399a740304">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, 
+<a name="l00138"></a>00138                       <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00139"></a>00139       {
+<a name="l00140"></a>00140         <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a4a784e97fab18d300c7f44399a740304">simpleMove</a>(from,to,ptype,isPromote,p,
+<a name="l00141"></a>00141                    <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a963eed6ade409ba136d7b99345183689">PTYPE_EMPTY</a>,isPromote,p));
+<a name="l00142"></a>00142       }
+<a name="l00143"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a5b2a4d170706682b16ad09bb54d954a7">00143</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7c62a23a1b7ae90f6333bd4e1c715e67">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="namespaceosl.html#af600ae9ec280a657ee2422fff8c43cf6" title="unpromoteすると共に，ownerを反転する．">captured</a>,
+<a name="l00144"></a>00144                        <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00145"></a>00145       {
+<a name="l00146"></a>00146         <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a7c62a23a1b7ae90f6333bd4e1c715e67">unknownMove</a>(from,to,captured,ptype,isPromote,p,
+<a name="l00147"></a>00147                     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,captured.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(),isPromote,p));
+<a name="l00148"></a>00148       }
+<a name="l00149"></a><a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#a77e5e50b66bf99995697420725f75b3d">00149</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#abe3d8d8b0ca9c88021adbd3d34013cde">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00150"></a>00150       {
+<a name="l00151"></a>00151         <a class="code" href="classosl_1_1move__action_1_1NoAddEffectFilter.html#abe3d8d8b0ca9c88021adbd3d34013cde">dropMove</a>(to,ptype,p,
+<a name="l00152"></a>00152                  <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(to,ptype,p));
+<a name="l00153"></a>00153       }
+<a name="l00154"></a>00154     };
+<a name="l00155"></a>00155 
+<a name="l00159"></a>00159     <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> OrigAction&gt;
+<a name="l00160"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html">00160</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html" title="相手の間接利きを止めている駒を動かさない">NotKingOpenFilter</a>
+<a name="l00161"></a>00161     {
+<a name="l00162"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a92af19c58d8bc29691f0b82ec8cc3ffb">00162</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a92af19c58d8bc29691f0b82ec8cc3ffb">state</a>;
+<a name="l00163"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ac9a3c9fb53af68a06fe3df8c8f6949ad">00163</a>       OrigAction &amp; <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ac9a3c9fb53af68a06fe3df8c8f6949ad">action</a>;
+<a name="l00164"></a>00164     <span class="keyword">public</span>:
+<a name="l00165"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a155153557600a521a7aed884ac7b9476">00165</a>       <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a155153557600a521a7aed884ac7b9476">NotKingOpenFilter</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; s, OrigAction &amp; <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ac9a3c9fb53af68a06fe3df8c8f6949ad">action</a>) 
+<a name="l00166"></a>00166         : <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a92af19c58d8bc29691f0b82ec8cc3ffb">state</a>(s), action(action) {
+<a name="l00167"></a>00167       }
+<a name="l00168"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a1658cbea2050d11194d817a347957a1e">00168</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a1658cbea2050d11194d817a347957a1e">isNotKingOpenMove</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to)
+<a name="l00169"></a>00169       {
+<a name="l00170"></a>00170         <span class="keywordflow">return</span> !<a class="code" href="structosl_1_1move__classifier_1_1KingOpenMove.html" title="Pの王をopen checkにする手でないことをチェック.">move_classifier::KingOpenMove&lt;P&gt;::isMember</a>(<a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a92af19c58d8bc29691f0b82ec8cc3ffb">state</a>, ptype, from, to);
+<a name="l00171"></a>00171       }
+<a name="l00172"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a4a49c13d82fd17c0868932d1376109cd">00172</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a4a49c13d82fd17c0868932d1376109cd">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> 
+<a name="l00173"></a>00173 #ifndef NDEBUG
+<a name="l00174"></a>00174                       p
+<a name="l00175"></a>00175 #endif
+<a name="l00176"></a>00176                       ,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m
+<a name="l00177"></a>00177         ){
+<a name="l00178"></a>00178         assert(p == P);
+<a name="l00179"></a>00179         <span class="keywordflow">if</span>(<a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a1658cbea2050d11194d817a347957a1e">isNotKingOpenMove</a>(ptype,from,to))
+<a name="l00180"></a>00180           <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ac9a3c9fb53af68a06fe3df8c8f6949ad">action</a>.simpleMove(from,to,ptype,isPromote,P,m);
+<a name="l00181"></a>00181       
+<a name="l00182"></a>00182       }
+<a name="l00183"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ae1b49b85c3c33969d0026ba161eec1cf">00183</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ae1b49b85c3c33969d0026ba161eec1cf">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> 
+<a name="l00184"></a>00184 #ifndef NDEBUG
+<a name="l00185"></a>00185                        p
+<a name="l00186"></a>00186 #endif
+<a name="l00187"></a>00187                        ,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m
+<a name="l00188"></a>00188         ){
+<a name="l00189"></a>00189         assert(p == P);
+<a name="l00190"></a>00190         <span class="keywordflow">if</span>(<a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a1658cbea2050d11194d817a347957a1e">isNotKingOpenMove</a>(ptype,from,to))
+<a name="l00191"></a>00191           <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ac9a3c9fb53af68a06fe3df8c8f6949ad">action</a>.unknownMove(from,to,p1,ptype,isPromote,P,m);
+<a name="l00192"></a>00192       }
+<a name="l00196"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a5dc5f458d2e98cbe809839cb99f85df7">00196</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a5dc5f458d2e98cbe809839cb99f85df7" title="dropMoveが自殺手になることはない">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> 
+<a name="l00197"></a>00197 #ifndef NDEBUG
+<a name="l00198"></a>00198                     p
+<a name="l00199"></a>00199 #endif
+<a name="l00200"></a>00200                     ,<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m
+<a name="l00201"></a>00201         ){
+<a name="l00202"></a>00202         assert(p == P);
+<a name="l00203"></a>00203         <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ac9a3c9fb53af68a06fe3df8c8f6949ad">action</a>.dropMove(to,ptype,P,m);
+<a name="l00204"></a>00204       }
+<a name="l00205"></a>00205       <span class="comment">// old interfaces</span>
+<a name="l00206"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a0b494eab413ae1e909db702f6471613c">00206</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a4a49c13d82fd17c0868932d1376109cd">simpleMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype, 
+<a name="l00207"></a>00207                       <span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00208"></a>00208       {
+<a name="l00209"></a>00209         <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a4a49c13d82fd17c0868932d1376109cd">simpleMove</a>(from,to,ptype,isPromote,p,
+<a name="l00210"></a>00210                    <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a963eed6ade409ba136d7b99345183689">PTYPE_EMPTY</a>,isPromote,p));
+<a name="l00211"></a>00211       }
+<a name="l00212"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a3c78357ec161d724dabd83007ec79a67">00212</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ae1b49b85c3c33969d0026ba161eec1cf">unknownMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> from,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="namespaceosl.html#af600ae9ec280a657ee2422fff8c43cf6" title="unpromoteすると共に，ownerを反転する．">captured</a>,
+<a name="l00213"></a>00213                        <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<span class="keywordtype">bool</span> isPromote,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00214"></a>00214       {
+<a name="l00215"></a>00215         <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#ae1b49b85c3c33969d0026ba161eec1cf">unknownMove</a>(from,to,captured,ptype,isPromote,p,
+<a name="l00216"></a>00216                     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(from,to,ptype,captured.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>(),isPromote,p));
+<a name="l00217"></a>00217       }
+<a name="l00218"></a><a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a2c9dbf751e7ad0aee5f9a3a66384d113">00218</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a5dc5f458d2e98cbe809839cb99f85df7" title="dropMoveが自殺手になることはない">dropMove</a>(<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)
+<a name="l00219"></a>00219       {
+<a name="l00220"></a>00220         <a class="code" href="structosl_1_1move__action_1_1NotKingOpenFilter.html#a5dc5f458d2e98cbe809839cb99f85df7" title="dropMoveが自殺手になることはない">dropMove</a>(to,ptype,p,
+<a name="l00221"></a>00221                  <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(to,ptype,p));
+<a name="l00222"></a>00222       }
+<a name="l00223"></a>00223     };
+<a name="l00224"></a>00224   } <span class="comment">// namespace move_action</span>
+<a name="l00225"></a>00225 } <span class="comment">// namespace osl</span>
+<a name="l00226"></a>00226 
+<a name="l00227"></a>00227 <span class="preprocessor">#endif </span><span class="comment">/* OSL_MOVEACTION_STORE */</span>
+<a name="l00228"></a>00228 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00229"></a>00229 <span class="comment">// ;;; mode:c++</span>
+<a name="l00230"></a>00230 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00231"></a>00231 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

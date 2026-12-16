@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>twinTable.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>twinTable.h</h1><a href="twinTable_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* twinTable.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _TWIN_HASHTABLE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _TWIN_HASHTABLE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="twinEntry_8h.html">osl/checkmate/twinEntry.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">class </span>PathEncoding;
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013   <span class="keyword">namespace </span>checkmate
+<a name="l00014"></a>00014   {
+<a name="l00015"></a>00015     <span class="keyword">class </span>CheckMoveListProvider;
+<a name="l00020"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html">00020</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル.">TwinTable</a>
+<a name="l00021"></a>00021     {
+<a name="l00022"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">00022</a>       <span class="keyword">class </span><a class="code" href="structosl_1_1checkmate_1_1TwinTable_1_1Table.html">Table</a>;
+<a name="l00023"></a>00023       boost::scoped_ptr&lt;Table&gt; <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#40d7c556fd9d93483e3997dc0c618b4c">table</a>;
+<a name="l00024"></a>00024     <span class="keyword">public</span>:
+<a name="l00025"></a>00025       <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#62c52488bc4b5279c52f61ec6727c2b4">TwinTable</a>();
+<a name="l00026"></a>00026       <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#e263b806b25a61f9790888ffce2cc631">~TwinTable</a>();
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">addTwin</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>&amp;);
+<a name="l00029"></a>00029       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a9abcc95e7e35ea61e2c7be3030eaca4">clearTwins</a>();
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a> *<a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#631859ad7f74f17d6e2dbb18c14a09dc">findTwin</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp;) <span class="keyword">const</span>;
+<a name="l00032"></a>00032       <a class="code" href="structosl_1_1checkmate_1_1TwinAgeEntry.html" title="同じシミュレーションを2度行なわないための記録と，TwinEntryを同時に表に格納するためのクラス...">TwinAgeEntry</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#16dfe346be271675082147cbf330d680">allocateTwin</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp;);
+<a name="l00033"></a>00033       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a320a3b45424d9dac0c01436ff0a6244">size</a>() <span class="keyword">const</span>;
+<a name="l00034"></a>00034     };
+<a name="l00035"></a>00035 
+<a name="l00036"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html">00036</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html">TwinTableHolder</a> : <span class="keyword">private</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル.">TwinTable</a>
+<a name="l00037"></a>00037     {
+<a name="l00038"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#dded4518379171c7198c30bced0688f1">00038</a>       boost::scoped_ptr&lt;CheckMoveListProvider&gt; <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#dded4518379171c7198c30bced0688f1">list_provider</a>;
+<a name="l00039"></a>00039     <span class="keyword">protected</span>:
+<a name="l00040"></a>00040       <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#aa8e31bf850cb1e0395a3c99b9a6a261">~TwinTableHolder</a>();
+<a name="l00041"></a>00041     <span class="keyword">public</span>:
+<a name="l00042"></a>00042       <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#2f749c4b26c6244baf8b93b75a2abe42">TwinTableHolder</a>();
+<a name="l00043"></a>00043       <span class="keyword">using</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">TwinTable::addTwin</a>;
+<a name="l00044"></a>00044       <span class="keyword">using</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a9abcc95e7e35ea61e2c7be3030eaca4">TwinTable::clearTwins</a>;
+<a name="l00045"></a>00045       <span class="keyword">using</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#631859ad7f74f17d6e2dbb18c14a09dc">TwinTable::findTwin</a>;
+<a name="l00046"></a>00046       <span class="keyword">using</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#a320a3b45424d9dac0c01436ff0a6244">TwinTable::size</a>;
+<a name="l00047"></a>00047       <span class="keyword">using</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#16dfe346be271675082147cbf330d680">TwinTable::allocateTwin</a>;
+<a name="l00048"></a>00048 
+<a name="l00049"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#cfe541351e1fb15c2388ee3164887c89">00049</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル.">TwinTable</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#cfe541351e1fb15c2388ee3164887c89">getTwinTable</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *<span class="keyword">this</span>; }
+<a name="l00050"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#327998734cc057ac490d5fddbb69e056">00050</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#327998734cc057ac490d5fddbb69e056">addLoopDetection</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; move,
+<a name="l00051"></a>00051                             <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *loopTo)
+<a name="l00052"></a>00052       {
+<a name="l00053"></a>00053         <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">addTwin</a>(<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>(path, move, loopTo));
+<a name="l00054"></a>00054       }
+<a name="l00055"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#33d816f94507b9cee4e588155b467570">00055</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#327998734cc057ac490d5fddbb69e056">addLoopDetection</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path, <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *loopTo=0)
+<a name="l00056"></a>00056       {
+<a name="l00057"></a>00057         <a class="code" href="classosl_1_1checkmate_1_1TwinTable.html#080071619d944afe81c1de7fcc49a08e">addTwin</a>(<a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a>(path, <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>(), loopTo));
+<a name="l00058"></a>00058       }
+<a name="l00059"></a><a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#37a2a3e61db067679de963517169b12e">00059</a>       <a class="code" href="classosl_1_1checkmate_1_1CheckMoveListProvider.html">CheckMoveListProvider</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#37a2a3e61db067679de963517169b12e">listProvider</a>() { <span class="keywordflow">return</span> *<a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#dded4518379171c7198c30bced0688f1">list_provider</a>; }
+<a name="l00060"></a>00060       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">clear</a>();
+<a name="l00061"></a>00061     };
+<a name="l00062"></a>00062     
+<a name="l00063"></a>00063     
+<a name="l00064"></a>00064   } <span class="comment">// namespace checkmate</span>
+<a name="l00065"></a>00065 } <span class="comment">// namespace osl</span>
+<a name="l00066"></a>00066 
+<a name="l00067"></a>00067 <span class="preprocessor">#endif </span><span class="comment">/* _TWIN_HASHTABLE_H_ */</span>
+<a name="l00068"></a>00068 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00069"></a>00069 <span class="comment">// ;;; mode:c++</span>
+<a name="l00070"></a>00070 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00071"></a>00071 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

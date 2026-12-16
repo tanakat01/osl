@@ -1,0 +1,255 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>ネームスペース osl::effect</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li class="current"><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="namespaces.html"><span>ネームスペース一覧</span></a></li>
+      <li><a href="namespacemembers.html"><span>ネームスペースメンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1effect.html">effect</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#func-members">関数</a>  </div>
+  <div class="headertitle">
+<h1>ネームスペース osl::effect</h1>  </div>
+</div>
+<div class="contents">
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">union &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="unionosl_1_1effect_1_1Byte8.html">Byte8</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1EffectedNum.html">EffectedNum</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">盤面上の駒が「黒から見た」方向に長い利きをつけられている時に， 利きをつけている駒の番号を得る たとえば，Uの時は下から上方向の長い利きがついているものとする． その方向の利きがついていない場合はEMPTY_NUM(0x80)を入れておく．  <a href="classosl_1_1effect_1_1EffectedNum.html#_details">[詳細]</a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1EffectedNumTable.html">EffectedNumTable</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumBitmapEffect.html">NumBitmapEffect</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">現在の定義 (2005/3/4以降)</p>
+<ul>
+<li>0-39 : 0-39の利き</li>
+<li>40-47 : 32-39の長い利き</li>
+<li>48-53 : 黒の利きの数(sentinelを合わせて6bit)</li>
+<li>54-59 : 白の利きの数(sentinelを合わせて6bit) </li>
+</ul>
+ <a href="classosl_1_1effect_1_1NumBitmapEffect.html#_details">[詳細]</a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">局面全体の利きデータ.  <a href="classosl_1_1effect_1_1NumSimpleEffectTable.html#_details">[詳細]</a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="func-members"></a>
+関数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect.html#a1bdb520f5e7c4109f6f0a4c3649e0141">operator==</a> (const <a class="el" href="classosl_1_1effect_1_1EffectedNumTable.html">EffectedNumTable</a> &amp;, const <a class="el" href="classosl_1_1effect_1_1EffectedNumTable.html">EffectedNumTable</a> &amp;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect.html#a13114001a31eef1098d1b26d67c02a33">operator&lt;&lt;</a> (std::ostream &amp;, const <a class="el" href="classosl_1_1effect_1_1EffectedNumTable.html">EffectedNumTable</a> &amp;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect.html#a7593e081bd0070bc8f3e588d967717f6">operator==</a> (const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a> &amp;, const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a> &amp;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect.html#a40683edbfec667c603acd9035dc14d13">operator&lt;&lt;</a> (std::ostream &amp;, const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a> &amp;)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect.html#a8bdd9100043be5c73d3127c1c0a23c63">operator!=</a> (const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a> &amp;et1, const <a class="el" href="classosl_1_1effect_1_1NumSimpleEffectTable.html">NumSimpleEffectTable</a> &amp;et2)</td></tr>
+</table>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a8bdd9100043be5c73d3127c1c0a23c63"></a><!-- doxytag: member="osl::effect::operator!=" ref="a8bdd9100043be5c73d3127c1c0a23c63" args="(const NumSimpleEffectTable &amp;et1, const NumSimpleEffectTable &amp;et2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::effect::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const NumSimpleEffectTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>et1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumSimpleEffectTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>et2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="numSimpleEffect_8h_source.html">numSimpleEffect.h</a> の <a class="el" href="numSimpleEffect_8h_source.html#l00268">268</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a40683edbfec667c603acd9035dc14d13"></a><!-- doxytag: member="osl::effect::operator&lt;&lt;" ref="a40683edbfec667c603acd9035dc14d13" args="(std::ostream &amp;, const NumSimpleEffectTable &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; osl::effect::operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumSimpleEffectTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>effectTable</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="numSimpleEffect_8cc_source.html">numSimpleEffect.cc</a> の <a class="el" href="numSimpleEffect_8cc_source.html#l00215">215</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="numSimpleEffect_8h_source.html#l00219">osl::effect::NumSimpleEffectTable::effectSetAt()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a13114001a31eef1098d1b26d67c02a33"></a><!-- doxytag: member="osl::effect::operator&lt;&lt;" ref="a13114001a31eef1098d1b26d67c02a33" args="(std::ostream &amp;, const EffectedNumTable &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream&amp; osl::effect::operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const EffectedNumTable &amp;&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+</div>
+</div>
+<a class="anchor" id="a7593e081bd0070bc8f3e588d967717f6"></a><!-- doxytag: member="osl::effect::operator==" ref="a7593e081bd0070bc8f3e588d967717f6" args="(const NumSimpleEffectTable &amp;, const NumSimpleEffectTable &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::effect::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const NumSimpleEffectTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>et1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const NumSimpleEffectTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>et2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="numSimpleEffect_8cc_source.html">numSimpleEffect.cc</a> の <a class="el" href="numSimpleEffect_8cc_source.html#l00199">199</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="numSimpleEffect_8h_source.html#l00038">osl::effect::NumSimpleEffectTable::effected_mask</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00043">osl::effect::NumSimpleEffectTable::effectedNumTable</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00219">osl::effect::NumSimpleEffectTable::effectSetAt()</a>, と <a class="el" href="numSimpleEffect_8h_source.html#l00041">osl::effect::NumSimpleEffectTable::mobilityTable</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1bdb520f5e7c4109f6f0a4c3649e0141"></a><!-- doxytag: member="osl::effect::operator==" ref="a1bdb520f5e7c4109f6f0a4c3649e0141" args="(const EffectedNumTable &amp;, const EffectedNumTable &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::effect::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const EffectedNumTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>e1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const EffectedNumTable &amp;&nbsp;</td>
+          <td class="paramname"> <em>e2</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="effectedNumTable_8cc_source.html">effectedNumTable.cc</a> の <a class="el" href="effectedNumTable_8cc_source.html#l00047">47</a> 行で定義されています。</p>
+
+</div>
+</div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

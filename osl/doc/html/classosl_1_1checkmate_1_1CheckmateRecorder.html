@@ -1,0 +1,616 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::checkmate::CheckmateRecorder</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html">CheckmateRecorder</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::checkmate::CheckmateRecorder</h1><!-- doxytag: class="osl::checkmate::CheckmateRecorder" -->詰将棋の記録を取るクラス.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::CheckmateRecorderのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1CheckmateRecorder__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1CheckmateRecorder__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1CheckmateRecorder__coll__map">
+<area shape="rect" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手" alt="" coords="280,123,480,149"><area shape="rect" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ" alt="" coords="1559,272,1799,299"><area shape="rect" href="classosl_1_1checkmate_1_1CheckMoveListBase.html" title="osl::checkmate::CheckMoveListBase" alt="" coords="765,215,1019,241"><area shape="rect" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手" alt="" coords="1891,272,2120,299"><area shape="rect" href="classosl_1_1checkmate_1_1SameBoardList.html" title="同じ盤面(持駒は異なってよい)に関する CheckHashRecord のリスト." alt="" coords="1147,199,1371,225"><area shape="rect" href="classosl_1_1checkmate_1_1CheckMoveList.html" title="詰将棋で使う指手" alt="" coords="1148,249,1369,276"><area shape="rect" href="classosl_1_1checkmate_1_1MoveFilter.html" title="osl::checkmate::MoveFilter" alt="" coords="1164,300,1353,327"><area shape="rect" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number)." alt="" coords="1153,361,1364,388"><area shape="rect" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス." alt="" coords="1199,443,1319,469"><area shape="rect" href="classosl_1_1checkmate_1_1TwinList.html" title="osl::checkmate::TwinList" alt="" coords="1172,493,1345,520"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="1639,323,1719,349"><area shape="rect" href="classosl_1_1checkmate_1_1MoveFlags.html" title="osl::checkmate::MoveFlags" alt="" coords="7,123,199,149"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1checkmate_1_1CheckmateRecorder-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1NullTracer.html">NullTracer</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#85bee5698905421a9231e4765c0d10e8">Tracer</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#c0146022d7fdcf122a29c567b0725ae7">stream</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4396ce63ac6e3c5112b84ef6c31413b0">dumpStack</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#e0192329e5b2f3e2c6817a793b79de85">dumpRecord</a> (const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, unsigned int proofLimit, unsigned int disproofLimit, unsigned int currentProofNumber, unsigned int currentDisproofNumber)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#2e4e57d22ac6307635c16fb3f9a81c8f">stat</a> (const char *msg, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, unsigned int tableSize, unsigned int totalNodeCount, unsigned int totalNodeLimit)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#6ce043e68a30ba433505163902132e55">rootLog</a> (const char *, unsigned int, unsigned int)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">root での情報を記録  <a href="#6ce043e68a30ba433505163902132e55"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#7a4cd0161a86c81d0430e567c527ac35">writeRootLog</a> (const char *msg, unsigned int tableSize, unsigned int continuousNoExpandLoop)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3446a179bea5ff6bd11fa000e8dd032a">enter</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, const char *name, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, unsigned int proofLimit, unsigned int disproofLimit)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">attack/defense に入る時記録  <a href="#3446a179bea5ff6bd11fa000e8dd032a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#3c23d3d117a9bf26dbec39002e456b79">leave</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, const char *name, const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">attack/defense から帰る時記録  <a href="#3c23d3d117a9bf26dbec39002e456b79"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#342b75f692c52913689ba5dc6d563ca5">setNextMove</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> *)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#7383837cd1916d9056c4a21fd024c1f7">setLeaveReason</a> (const char *)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#6204e9d289b48f1df7ec5745922e9d9d">setState</a> (const SimpleState *)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">nextMove</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#64332bec403691f03f0653043ebaac6d">leaveReason</a> = 0</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const SimpleState *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#a7bd2dcf7bc6b14e6c3f355680953095">currentState</a> = 0</td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1DepthTracer.html">DepthTracer</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1NullTracer.html">NullTracer</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+詰将棋の記録を取るクラス. 
+<p>
+現在は全てクラスメソッド．並列化の際は， CheckmateSearcher* から <a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html" title="詰将棋の記録を取るクラス.">CheckmateRecorder</a> を選ぶしかけが必要? 
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00031">31</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="85bee5698905421a9231e4765c0d10e8"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::Tracer" ref="85bee5698905421a9231e4765c0d10e8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1NullTracer.html">NullTracer</a> <a class="el" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1NullTracer.html">osl::checkmate::CheckmateRecorder::Tracer</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00147">147</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="c0146022d7fdcf122a29c567b0725ae7"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::stream" ref="c0146022d7fdcf122a29c567b0725ae7" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; osl::checkmate::CheckmateRecorder::stream           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8cc-source.html#l00057">makeOutlineStream()</a>, と <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8cc-source.html#l00090">dumpRecord()</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00139">enter()</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00197">leave()</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00023">osl::checkmate::CheckmateRecorder::DepthTracer::stream()</a>, と <a class="el" href="checkmateRecorder_8cc-source.html#l00111">writeRootLog()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4396ce63ac6e3c5112b84ef6c31413b0"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::dumpStack" ref="4396ce63ac6e3c5112b84ef6c31413b0" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::CheckmateRecorder::dumpStack           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00080">80</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8cc-source.html#l00035">osl::checkmate::check_stack</a>, と <a class="el" href="checkmateRecorder_8h-source.html#l00036">currentState</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8cc-source.html#l00220">osl::checkmate::checkAbort()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e0192329e5b2f3e2c6817a793b79de85"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::dumpRecord" ref="e0192329e5b2f3e2c6817a793b79de85" args="(const SimpleState &amp;state, const CheckHashRecord *record, unsigned int proofLimit, unsigned int disproofLimit, unsigned int currentProofNumber, unsigned int currentDisproofNumber)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::CheckmateRecorder::dumpRecord           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>currentProofNumber</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>currentDisproofNumber</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00090">90</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html#8658099f1b3a856d4ce4c66ea8737f85">osl::checkmate::CheckHashRecord::dump()</a>, と <a class="el" href="checkmateRecorder_8cc-source.html#l00073">stream()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2e4e57d22ac6307635c16fb3f9a81c8f"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::stat" ref="2e4e57d22ac6307635c16fb3f9a81c8f" args="(const char *msg, Player P, unsigned int tableSize, unsigned int totalNodeCount, unsigned int totalNodeLimit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::CheckmateRecorder::stat           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>msg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>tableSize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>totalNodeCount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>totalNodeLimit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6ce043e68a30ba433505163902132e55"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::rootLog" ref="6ce043e68a30ba433505163902132e55" args="(const char *, unsigned int, unsigned int)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::checkmate::CheckmateRecorder::rootLog           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned&nbsp;</td>
+          <td class="paramname"> <em>int</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned&nbsp;</td>
+          <td class="paramname"> <em>int</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+root での情報を記録 
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8cc-source.html#l00111">writeRootLog()</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a4cd0161a86c81d0430e567c527ac35"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::writeRootLog" ref="7a4cd0161a86c81d0430e567c527ac35" args="(const char *msg, unsigned int tableSize, unsigned int continuousNoExpandLoop)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::CheckmateRecorder::writeRootLog           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>msg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>tableSize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>continuousNoExpandLoop</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8h-source.html#l00107">osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth</a>, と <a class="el" href="checkmateRecorder_8cc-source.html#l00073">stream()</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8h-source.html#l00050">rootLog()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3446a179bea5ff6bd11fa000e8dd032a"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::enter" ref="3446a179bea5ff6bd11fa000e8dd032a" args="(int depth, const char *name, CheckHashRecord *record, const HashKey &amp;key, const PathEncoding &amp;path, unsigned int proofLimit, unsigned int disproofLimit)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::CheckmateRecorder::enter           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+attack/defense に入る時記録 
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00139">139</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00035">osl::checkmate::check_stack</a>, <a class="el" href="csa_8cc-source.html#l00181">osl::csaShow()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html#8658099f1b3a856d4ce4c66ea8737f85">osl::checkmate::CheckHashRecord::dump()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00089">osl::checkmate::CheckHashRecord::isConfluence</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00064">makeHeader()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00107">osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00034">nextMove</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>, <a class="el" href="checkMoveList_8h-source.html#l00050">osl::checkmate::CheckMoveListBase::size()</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00073">stream()</a>, と <a class="el" href="checkHashRecord_8h-source.html#l00091">osl::checkmate::CheckHashRecord::useMaxInsteadOfSum</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8h-source.html#l00112">osl::checkmate::CheckmateRecorder::DepthTracer::DepthTracer()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3c23d3d117a9bf26dbec39002e456b79"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::leave" ref="3c23d3d117a9bf26dbec39002e456b79" args="(int depth, const char *name, const CheckHashRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::CheckmateRecorder::leave           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+attack/defense から帰る時記録 
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a> の <a class="el" href="checkmateRecorder_8cc-source.html#l00197">197</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00035">osl::checkmate::check_stack</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00035">leaveReason</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00064">makeHeader()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00107">osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, と <a class="el" href="checkmateRecorder_8cc-source.html#l00073">stream()</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8h-source.html#l00124">osl::checkmate::CheckmateRecorder::DepthTracer::~DepthTracer()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="342b75f692c52913689ba5dc6d563ca5"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::setNextMove" ref="342b75f692c52913689ba5dc6d563ca5" args="(CheckMove *)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::checkmate::CheckmateRecorder::setNextMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">CheckMove</a> *&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8h-source.html#l00034">nextMove</a>.</p>
+
+<p>参照元 <a class="el" href="oracleProver_8tcc-source.html#l00215">osl::checkmate::OracleProver&lt; Table &gt;::attack()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00172">osl::checkmate::OracleDisprover&lt; Table &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00440">osl::checkmate::OracleDisprover&lt; Table &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00111">osl::checkmate::OracleDisprover&lt; Table &gt;::proofEscape()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00115">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00073">osl::checkmate::OracleDisprover&lt; Table &gt;::proofNoCheckmate()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00072">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7383837cd1916d9056c4a21fd024c1f7"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::setLeaveReason" ref="7383837cd1916d9056c4a21fd024c1f7" args="(const char *)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::checkmate::CheckmateRecorder::setLeaveReason           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00083">83</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8h-source.html#l00035">leaveReason</a>.</p>
+
+<p>参照元 <a class="el" href="oracleDisprover_8tcc-source.html#l00172">osl::checkmate::OracleDisprover&lt; Table &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00374">osl::checkmate::OracleProver&lt; Table &gt;::defense()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00440">osl::checkmate::OracleDisprover&lt; Table &gt;::defense()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6204e9d289b48f1df7ec5745922e9d9d"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::setState" ref="6204e9d289b48f1df7ec5745922e9d9d" args="(const SimpleState *)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::checkmate::CheckmateRecorder::setState           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState *&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00093">93</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateRecorder_8h-source.html#l00036">currentState</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00111">osl::checkmate::OracleDisprover&lt; Table &gt;::proofEscape()</a>, <a class="el" href="oracleProver_8tcc-source.html#l00115">osl::checkmate::OracleProver&lt; Table &gt;::proofLose()</a>, <a class="el" href="oracleDisprover_8tcc-source.html#l00073">osl::checkmate::OracleDisprover&lt; Table &gt;::proofNoCheckmate()</a>, と <a class="el" href="oracleProver_8tcc-source.html#l00072">osl::checkmate::OracleProver&lt; Table &gt;::proofWin()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="4b9fd87efd606bb9a6356686a30be862"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::nextMove" ref="4b9fd87efd606bb9a6356686a30be862" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1CheckMove.html">osl::checkmate::CheckMove</a> * <a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#4b9fd87efd606bb9a6356686a30be862">osl::checkmate::CheckmateRecorder::nextMove</a><code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8cc-source.html#l00139">enter()</a>, と <a class="el" href="checkmateRecorder_8h-source.html#l00073">setNextMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="64332bec403691f03f0653043ebaac6d"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::leaveReason" ref="64332bec403691f03f0653043ebaac6d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * <a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#64332bec403691f03f0653043ebaac6d">osl::checkmate::CheckmateRecorder::leaveReason</a> = 0<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00035">35</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8cc-source.html#l00197">leave()</a>, と <a class="el" href="checkmateRecorder_8h-source.html#l00083">setLeaveReason()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a7bd2dcf7bc6b14e6c3f355680953095"></a><!-- doxytag: member="osl::checkmate::CheckmateRecorder::currentState" ref="a7bd2dcf7bc6b14e6c3f355680953095" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::SimpleState * <a class="el" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#a7bd2dcf7bc6b14e6c3f355680953095">osl::checkmate::CheckmateRecorder::currentState</a> = 0<code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a> の <a class="el" href="checkmateRecorder_8h-source.html#l00036">36</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateRecorder_8cc-source.html#l00080">dumpStack()</a>, と <a class="el" href="checkmateRecorder_8h-source.html#l00093">setState()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="checkmateRecorder_8h-source.html">checkmateRecorder.h</a><li><a class="el" href="checkmateRecorder_8cc-source.html">checkmateRecorder.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

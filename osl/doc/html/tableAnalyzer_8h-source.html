@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>tableAnalyzer.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>tableAnalyzer.h</h1><a href="tableAnalyzer_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* tableAnalyzer.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _TABLE_ANALYZER_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _TABLE_ANALYZER_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00012"></a>00012   {
+<a name="l00013"></a>00013     <span class="keyword">class </span>SimpleHashTable;
+<a name="l00014"></a>00014     <span class="keyword">class </span>SimpleHashRecord;
+<a name="l00015"></a>00015     <span class="keyword">class </span>SearchMoveList;
+<a name="l00016"></a>00016     <span class="keyword">namespace </span><a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">analyzer</a>
+<a name="l00017"></a>00017     {
+<a name="l00028"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html">00028</a>       <span class="keyword">class </span><a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html" title="探索後のテーブルの分析.">TableAnalyzer</a>
+<a name="l00029"></a>00029       {
+<a name="l00030"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#02691aa1a29ccd43c23faa14c0f0b963">00030</a>         <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">SimpleHashTable</a>&amp; <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#02691aa1a29ccd43c23faa14c0f0b963">table</a>;
+<a name="l00031"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#e61f004a660043976310b7a218f671ae">00031</a>         std::ostream &amp; <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#e61f004a660043976310b7a218f671ae">os</a>;
+<a name="l00032"></a>00032       <span class="keyword">public</span>:
+<a name="l00033"></a>00033         <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#64d457c55035e119cb14c29ba957a49f">TableAnalyzer</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashTable.html" title="基本的な hash table.">SimpleHashTable</a>&amp;, std::ostream&amp;);
+<a name="l00034"></a>00034         <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#b8212df1bd9cd0f697192c021f4d2e0c">~TableAnalyzer</a>();
+<a name="l00035"></a>00035     
+<a name="l00045"></a>00045         <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#2999060f622520bc1314a68d2d230928" title="表を調べて与えられた局面の上位の候補手を調べる.">examineTopLevel</a>(<span class="keyword">const</span> HashKey&amp; key, <span class="keywordtype">int</span> num_print_moves) <span class="keyword">const</span>;
+<a name="l00052"></a>00052         <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#0f56927b0295435b34f6115816bc011d" title="表を調べて与えられた局面の上位の候補手を調べる.">examineUpperBounds</a>(<span class="keyword">const</span> HashKey&amp; key, <span class="keywordtype">int</span> num_print_moves) <span class="keyword">const</span>;
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054         <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html#34fc1b045ea1e6605ffc31bbcda19f3a">makeBestMoveList</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *, <a class="code" href="structosl_1_1search_1_1SearchMoveList.html">SearchMoveList</a>&amp;,
+<a name="l00055"></a>00055                                      <span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a>);
+<a name="l00056"></a>00056       };
+<a name="l00057"></a>00057     } <span class="comment">// namespace analyzer</span>
+<a name="l00058"></a>00058   } <span class="comment">// namespace search</span>
+<a name="l00059"></a>00059   <span class="keyword">using</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1TableAnalyzer.html" title="探索後のテーブルの分析.">search::analyzer::TableAnalyzer</a>;
+<a name="l00060"></a>00060 } <span class="comment">// namespace osl</span>
+<a name="l00061"></a>00061 
+<a name="l00062"></a>00062 <span class="preprocessor">#endif </span><span class="comment">/* _TABLE_ANALYZER_H */</span>
+<a name="l00063"></a>00063 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00064"></a>00064 <span class="comment">// ;;; mode:c++</span>
+<a name="l00065"></a>00065 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00066"></a>00066 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>effectUtil.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>effectUtil.h</h1><code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="carray_8h-source.html">osl/misc/carray.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceVector_8h-source.html">osl/container/pieceVector.h</a>&quot;</code><br>
+<code>#include &lt;iosfwd&gt;</code><br>
+<code>#include &lt;cassert&gt;</code><br>
+
+<p>
+<div class="dynheader">
+effectUtil.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="effectUtil_8h__incl.gif" border="0" usemap="#effectUtil.h_map" alt=""></center>
+<map name="effectUtil.h_map">
+<area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1384,84,1576,111"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2581,393,2709,420"><area shape="rect" href="pieceVector_8h.html" title="osl/container/pieceVector.h" alt="" coords="2875,239,3067,265"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1384,161,1576,188"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="689,316,892,343"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="2616,316,2795,343"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1221,625,1315,652"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="195,393,493,420"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="899,393,1163,420"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1509,239,1677,265"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1551,548,1660,575"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1021,471,1112,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2200,393,2288,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1288,393,1379,420"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="2328,316,2440,343"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1963,471,2067,497"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1948,625,2057,652"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1797,548,1888,575"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1803,316,1925,343"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1555,393,1677,420"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="628,471,815,497"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1701,393,1843,420"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="1949,316,2152,343"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1656,316,1779,343"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="2019,393,2125,420"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="527,625,620,652"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="720,548,843,575"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1643,471,1787,497"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="745,625,868,652"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="2413,393,2557,420"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="619,393,824,420"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="2869,316,3083,343"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="3015,393,3145,420"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="effectUtil_8h__dep__incl.gif" border="0" usemap="#effectUtil.hdep_map" alt=""></center>
+<map name="effectUtil.hdep_map">
+<area shape="rect" href="addEffect_8h.html" title="addEffect.h" alt="" coords="195,84,288,111"><area shape="rect" href="categoryListUtil_8h.html" title="categoryListUtil.h" alt="" coords="568,84,699,111"><area shape="rect" href="searchFramework_8tcc.html" title="searchFramework.tcc" alt="" coords="876,161,1031,188"><area shape="rect" href="check_8h.html" title="check.h" alt="" coords="327,84,396,111"><area shape="rect" href="category_2escape_8h.html" title="escape.h" alt="" coords="449,84,529,111"><area shape="rect" href="checkmateSearcher_8tcc.html" title="checkmateSearcher.tcc" alt="" coords="1700,161,1871,188"><area shape="rect" href="fixedDepthSearcher_8tcc.html" title="fixedDepthSearcher.tcc" alt="" coords="1800,84,1971,111"><area shape="rect" href="oracleProver_8tcc.html" title="oracleProver.tcc" alt="" coords="1895,161,2017,188"><area shape="rect" href="ntesukiRecord_8tcc.html" title="ntesukiRecord.tcc" alt="" coords="2041,161,2175,188"><area shape="rect" href="oracleProverLight_8tcc.html" title="oracleProverLight.tcc" alt="" coords="2199,161,2353,188"><area shape="rect" href="immediateCheckmate_8tcc.html" title="immediateCheckmate.tcc" alt="" coords="2096,84,2283,111"><area shape="rect" href="effectUtil_8tcc.html" title="effectUtil.tcc" alt="" coords="2357,84,2459,111"><area shape="rect" href="defense_8cc.html" title="defense.cc" alt="" coords="2377,161,2468,188"><area shape="rect" href="effectUtil_8cc.html" title="effectUtil.cc" alt="" coords="2492,161,2588,188"><area shape="rect" href="pawnDropCheckmate_8h.html" title="pawnDropCheckmate.h" alt="" coords="1237,84,1408,111"><area shape="rect" href="quiescenceSearch_8tcc.html" title="quiescenceSearch.tcc" alt="" coords="1055,161,1215,188"><area shape="rect" href="quiescenceSearch2_8tcc.html" title="quiescenceSearch2.tcc" alt="" coords="1239,161,1407,188"><area shape="rect" href="gameState_8cc.html" title="gameState.cc" alt="" coords="1431,161,1543,188"><area shape="rect" href="legalMoves_8cc.html" title="legalMoves.cc" alt="" coords="1567,161,1676,188"><area shape="rect" href="ntesukiSearcher_8tcc.html" title="ntesukiSearcher.tcc" alt="" coords="2533,84,2680,111"><area shape="rect" href="ntesukiSimulationSearcherProof_8tcc.html" title="ntesukiSimulationSearcherProof.tcc" alt="" coords="2704,84,2952,111"><area shape="rect" href="feature_8h.html" title="feature.h" alt="" coords="2976,84,3056,111"><area shape="rect" href="quiescenceGenerator_8tcc.html" title="quiescenceGenerator.tcc" alt="" coords="3080,84,3259,111"><area shape="rect" href="searcher_8cc.html" title="searcher.cc" alt="" coords="3283,84,3376,111"><area shape="rect" href="checkmateIfCapture_8cc.html" title="checkmateIfCapture.cc" alt="" coords="3400,84,3568,111"><area shape="rect" href="checkmate_2oracleProverLight_8cc.html" title="oracleProverLight.cc" alt="" coords="3592,84,3741,111"><area shape="rect" href="additionalEffect_8cc.html" title="additionalEffect.cc" alt="" coords="3765,84,3901,111"><area shape="rect" href="shadowEffect_8cc.html" title="shadowEffect.cc" alt="" coords="3925,84,4048,111"><area shape="rect" href="ntesukiMoveGenerator_8cc.html" title="ntesukiMoveGenerator.cc" alt="" coords="4072,84,4256,111"><area shape="rect" href="ntesukiTable_8cc.html" title="ntesukiTable.cc" alt="" coords="4280,84,4397,111"><area shape="rect" href="repetitionCounter_8cc.html" title="repetitionCounter.cc" alt="" coords="4421,84,4571,111"><area shape="rect" href="moveGenerator_8cc.html" title="moveGenerator.cc" alt="" coords="4595,84,4733,111"><area shape="rect" href="rating-perf_8cc.html" title="rating付加の速度を測る" alt="" coords="4757,84,4861,111"><area shape="rect" href="quiescence2stat_8cc.html" title="quiescence2stat.cc" alt="" coords="4885,84,5029,111"><area shape="rect" href="quiescencestat_8cc.html" title="quiescencestat.cc" alt="" coords="5053,84,5189,111"><area shape="rect" href="random__play_8cc.html" title="random_play.cc" alt="" coords="5213,84,5333,111"><area shape="rect" href="ratingstat_8cc.html" title="ratingstat.cc" alt="" coords="5357,84,5459,111"><area shape="rect" href="show-effect_8cc.html" title="show&#45;effect.cc" alt="" coords="5483,84,5595,111"><area shape="rect" href="showRecord_8cc.html" title="showRecord.cc" alt="" coords="5619,84,5733,111"><area shape="rect" href="sort_8cc.html" title="sort.cc" alt="" coords="5757,84,5821,111"><area shape="rect" href="standardMoveGenerator_8h.html" title="standardMoveGenerator.h" alt="" coords="148,161,335,188"><area shape="rect" href="addEffect_8cc.html" title="addEffect.cc" alt="" coords="25,161,124,188"><area shape="rect" href="generateCategoryMoves_8cc.html" title="generateCategoryMoves.cc" alt="" coords="125,239,320,265"><area shape="rect" href="standardMoveGenerator_8cc.html" title="standardMoveGenerator.cc" alt="" coords="536,239,731,265"><area shape="rect" href="speculativeAllMoves_8cc.html" title="speculativeAllMoves.cc" alt="" coords="344,239,512,265"><area shape="rect" href="generate_8cc.html" title="generate.cc" alt="" coords="5,239,101,265"><area shape="rect" href="categoryListUtil_8tcc.html" title="categoryListUtil.tcc" alt="" coords="561,161,705,188"><area shape="rect" href="fWMoveGen_8cc.html" title="fWMoveGen.cc" alt="" coords="755,239,869,265"><area shape="rect" href="mtdf_8tcc.html" title="mtdf.tcc" alt="" coords="780,161,852,188"></map>
+</div>
+
+<p>
+<a href="effectUtil_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1state.html">osl::state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1container.html">osl::container</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect__util.html">osl::effect_util</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1effect__util_1_1EffectUtil.html">osl::effect_util::EffectUtil</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">EffectState を活用するためのメソッド NumSimpleEffect などの公開インターフェースで 使って書けるコード  <a href="structosl_1_1effect__util_1_1EffectUtil.html#_details">[詳細]</a><br></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

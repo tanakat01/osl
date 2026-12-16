@@ -1,0 +1,755 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::checkmate::King8Info</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>      </li>
+      <li><a class="el" href="classosl_1_1checkmate_1_1King8Info.html">osl::checkmate::King8Info</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-static-methods">Static Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::checkmate::King8Info</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::checkmate::King8Info" -->
+<p>敵玉の8近傍の状態を表す.  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="king8Info_8h_source.html">king8Info.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1checkmate_1_1King8Info-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a7a493a1a9b3538e70005a604e2cbcaa8">King8Info</a> (uint64_t v)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#aadd49bd185401bcfbec982e7c279fc27">uint64Value</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#afec4b6cddc297909dc80c1ad45e15b50">dropCandidate</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">0-7 bit 目を返す  <a href="#afec4b6cddc297909dc80c1ad45e15b50"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a0828d6296fbf0f2844c091e79820d968">liberty</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">8-15 bit 目を 0-7bitにshiftして返す  <a href="#a0828d6296fbf0f2844c091e79820d968"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#af971ccccedb597794a63f7b26b1e36b1">libertyDropMask</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">0-15bit  <a href="#af971ccccedb597794a63f7b26b1e36b1"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a2fba0a747851d9685ead8b6b4ecf7788">libertyCandidate</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">16-23 bit 目を 0-7bitにshiftして返す  <a href="#a2fba0a747851d9685ead8b6b4ecf7788"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a057125141a325d45aa7826a577d35fa8">moveCandidate2</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">24-31 bit 目を 0-7bitにshiftして返す  <a href="#a057125141a325d45aa7826a577d35fa8"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a79772986dd5cb64dfe60a263ccf0a88e">spaces</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a89f2b14b01ab9e0f81c0b05d0c6943c1">moves</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a89266713380bb07c4a5c4f0a35d15de7">libertyCount</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">libertyの数  <a href="#a89266713380bb07c4a5c4f0a35d15de7"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, Direction Dir&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#abaf340b4db53297616ee25aa02bd1749">moveCandidateDir</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target) const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#adc46bb8667653eb117bd2a43c0f29205">countMoveCandidate</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a5e5241770d7e7251bf4e45bd9c812046">countMoveCandidate</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state) const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a768d5a227efe0f24aa38f8836ea79bd3">moveCandidateMask</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state) const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a9b09e0155767725f571d27aa418cbcad">hasMoveCandidate</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state) const </td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a2d1b146dc095f487d03e5400bc97890d">make</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> king, <a class="el" href="classosl_1_1PieceMask.html">PieceMask</a> pinned)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a564c1581e613c4e5e89bb3811c1ee06e">make</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> king)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#ac788451e1bc8d5ab34d43ee2e02519d5">make</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">alt(attack) のking について計算  <a href="#ac788451e1bc8d5ab34d43ee2e02519d5"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">King8Info</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a557c270ace9881056d2dad37a240bda4">makeWithPin</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, const <a class="el" href="classosl_1_1PieceMask.html">PieceMask</a> &amp;pinned)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">alt(attack) のking について計算.  <a href="#a557c270ace9881056d2dad37a240bda4"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-methods"></a>
+Static Private メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, Direction Dir&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static uint64_t&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#aacf893f29bb7062616600dec95ffdf2a">hasEffectMask</a> (<a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> target, <a class="el" href="classosl_1_1PieceMask.html">PieceMask</a> pinned, <a class="el" href="classosl_1_1PieceMask.html">PieceMask</a> on_board_defense)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">alt(P)の玉にDirの方向で迫るcanMoveMaskを計算する.  <a href="#aacf893f29bb7062616600dec95ffdf2a"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">uint64_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a9fa80100a3cd9473c936f3164a0565e9">value</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>敵玉の8近傍の状態を表す. </p>
+<p>王手がかかっている場合も含むことにする． Dirは相手の玉に対してDir方向で王手をかける位置 0-7 : 敵玉以外の利きがなく，自分の利きがある空白 (駒を打つ候補となりうる点) 8-15 : 敵玉がDirに移動可能(王手がかかっている場合は長い利きも延ばす) 16-23 : 空白か味方の駒(利き次第では移動可能になる) 24-31 : 敵玉以外の利きがなく，自分の利きがある空白，敵駒 (OLD 24-31 : 敵玉以外の利きがなく，自分の利きが2つ以上ある空白，敵駒 (駒を動かす候補となりうる点) ) 32-39 : 空白(駒打ち王手の候補) 40-47 : 味方の利き(kingの利きも含んでいる)がある空白，敵駒 48-51 : 敵玉がDirに移動可能(王手がかかっている場合は長い利きも延ばす)な数 </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00028">28</a> 行で定義されています。</p>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="a7a493a1a9b3538e70005a604e2cbcaa8"></a><!-- doxytag: member="osl::checkmate::King8Info::King8Info" ref="a7a493a1a9b3538e70005a604e2cbcaa8" args="(uint64_t v)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::King8Info::King8Info </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&nbsp;</td>
+          <td class="paramname"> <em>v</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00032">32</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="king8Info_8cc_source.html#l00111">make()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="adc46bb8667653eb117bd2a43c0f29205"></a><!-- doxytag: member="osl::checkmate::King8Info::countMoveCandidate" ref="adc46bb8667653eb117bd2a43c0f29205" args="(NumEffectState const &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::countMoveCandidate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+<p>参照元 <a class="el" href="proofNumberTable_8cc_source.html#l00326">osl::checkmate::ProofNumberTable::disproofAfterAllCheck()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5e5241770d7e7251bf4e45bd9c812046"></a><!-- doxytag: member="osl::checkmate::King8Info::countMoveCandidate" ref="a5e5241770d7e7251bf4e45bd9c812046" args="(Player player, NumEffectState const &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::countMoveCandidate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00108">108</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afec4b6cddc297909dc80c1ad45e15b50"></a><!-- doxytag: member="osl::checkmate::King8Info::dropCandidate" ref="afec4b6cddc297909dc80c1ad45e15b50" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::dropCandidate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>0-7 bit 目を返す </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00049">49</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="proofNumberTable_8cc_source.html#l00326">osl::checkmate::ProofNumberTable::disproofAfterAllCheck()</a>, と <a class="el" href="king8Info_8cc_source.html#l00010">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aacf893f29bb7062616600dec95ffdf2a"></a><!-- doxytag: member="osl::checkmate::King8Info::hasEffectMask" ref="aacf893f29bb7062616600dec95ffdf2a" args="(NumEffectState const &amp;state, Square target, PieceMask pinned, PieceMask on_board_defense)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P, osl::Direction Dir&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t osl::checkmate::King8Info::hasEffectMask </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pinned</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>on_board_defense</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>alt(P)の玉にDirの方向で迫るcanMoveMaskを計算する. </p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 攻撃側のplayer </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>Dir(template)</em>&nbsp;</td><td>- 敵玉に迫る方向(shortの8方向) </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>state</em>&nbsp;</td><td>- 初期状態 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>- alt(P)の玉があるpotision </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p> <a class="el" href="king8Info_8cc_source.html">king8Info.cc</a> の <a class="el" href="king8Info_8cc_source.html#l00067">67</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="basic__type_8h_source.html#l00979">osl::Piece::canMoveOn()</a>, <a class="el" href="numEffectState_8h_source.html#l00324">osl::NumEffectState::hasEffectAt()</a>, <a class="el" href="basic__type_8h_source.html#l00918">osl::Piece::isEdge()</a>, <a class="el" href="basic__type_8h_source.html#l00912">osl::Piece::isEmpty()</a>, <a class="el" href="basic__type_8h_source.html#l00851">osl::Piece::isOnBoardByOwner()</a>, と <a class="el" href="simpleState_8h_source.html#l00167">osl::SimpleState::pieceAt()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9b09e0155767725f571d27aa418cbcad"></a><!-- doxytag: member="osl::checkmate::King8Info::hasMoveCandidate" ref="a9b09e0155767725f571d27aa418cbcad" args="(NumEffectState const &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::King8Info::hasMoveCandidate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+<p>参照元 <a class="el" href="stateInfo_8cc_source.html#l00014">osl::move_probability::StateInfo::clearOldCache()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0828d6296fbf0f2844c091e79820d968"></a><!-- doxytag: member="osl::checkmate::King8Info::liberty" ref="a0828d6296fbf0f2844c091e79820d968" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::liberty </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>8-15 bit 目を 0-7bitにshiftして返す </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00054">54</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="move__probability_2feature_8h_source.html#l01475">osl::move_probability::KingBlockade::blockAll()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00100">osl::checkmate::ProofNumberTable::countLiberty()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00074">osl::checkmate::ProofNumberTable::countLibertyLong()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00062">osl::checkmate::ProofNumberTable::countLibertyShortNotKnight()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00259">osl::checkmate::ProofNumberTable::libertyAfterAllMove()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01490">osl::move_probability::KingBlockade::match()</a>, <a class="el" href="king8Info_8cc_source.html#l00010">osl::checkmate::operator&lt;&lt;()</a>, と <a class="el" href="immediateCheckmateTable_8h_source.html#l00029">osl::checkmate::ImmediateCheckmateTable::ptypeDropMask()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2fba0a747851d9685ead8b6b4ecf7788"></a><!-- doxytag: member="osl::checkmate::King8Info::libertyCandidate" ref="a2fba0a747851d9685ead8b6b4ecf7788" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::libertyCandidate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>16-23 bit 目を 0-7bitにshiftして返す </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="king8Info_8cc_source.html#l00010">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a89266713380bb07c4a5c4f0a35d15de7"></a><!-- doxytag: member="osl::checkmate::King8Info::libertyCount" ref="a89266713380bb07c4a5c4f0a35d15de7" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::libertyCount </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>libertyの数 </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="libertyEstimator_8h_source.html#l00016">osl::checkmate::PureLibertyEstimator::attackH()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00230">osl::checkmate::ProofNumberTable::libertyAfterAllDrop()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01490">osl::move_probability::KingBlockade::match()</a>, と <a class="el" href="feature___8cc_source.html#l00025">osl::move_probability::PatternCommon::updateCacheOne()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af971ccccedb597794a63f7b26b1e36b1"></a><!-- doxytag: member="osl::checkmate::King8Info::libertyDropMask" ref="af971ccccedb597794a63f7b26b1e36b1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::libertyDropMask </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>0-15bit </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="immediateCheckmateTable_8h_source.html#l00025">osl::checkmate::ImmediateCheckmateTable::dropPtypeMask()</a>, <a class="el" href="stateInfo_8cc_source.html#l00160">osl::move_probability::StateInfo::findCheckmateDefender()</a>, と <a class="el" href="proofNumberTable_8cc_source.html#l00230">osl::checkmate::ProofNumberTable::libertyAfterAllDrop()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac788451e1bc8d5ab34d43ee2e02519d5"></a><!-- doxytag: member="osl::checkmate::King8Info::make" ref="ac788451e1bc8d5ab34d43ee2e02519d5" args="(Player attack, NumEffectState const &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">osl::checkmate::King8Info</a> osl::checkmate::King8Info::make </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>alt(attack) のking について計算 </p>
+
+<p> <a class="el" href="king8Info_8cc_source.html">king8Info.cc</a> の <a class="el" href="king8Info_8cc_source.html#l00149">149</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2d1b146dc095f487d03e5400bc97890d"></a><!-- doxytag: member="osl::checkmate::King8Info::make" ref="a2d1b146dc095f487d03e5400bc97890d" args="(NumEffectState const &amp;state, Square king, PieceMask pinned)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">osl::checkmate::King8Info</a> osl::checkmate::King8Info::make </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>king</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1PieceMask.html">PieceMask</a>&nbsp;</td>
+          <td class="paramname"> <em>pinned</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8cc_source.html">king8Info.cc</a> の <a class="el" href="king8Info_8cc_source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, <a class="el" href="boardTable_8h_source.html#l00147">osl::BoardTable::getShort8()</a>, <a class="el" href="king8Info_8h_source.html#l00032">King8Info()</a>, <a class="el" href="numEffectState_8h_source.html#l00063">osl::NumEffectState::piecesOnBoard()</a>, <a class="el" href="pieceMask_8h_source.html#l00054">osl::PieceMask::reset()</a>, と <a class="el" href="basic__type_8h_source.html#l00831">osl::Piece::square()</a>.</p>
+
+<p>参照元 <a class="el" href="numEffectState_8cc_source.html#l00663">osl::NumEffectState::isConsistent()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a564c1581e613c4e5e89bb3811c1ee06e"></a><!-- doxytag: member="osl::checkmate::King8Info::make" ref="a564c1581e613c4e5e89bb3811c1ee06e" args="(NumEffectState const &amp;state, Square king)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">osl::checkmate::King8Info</a> osl::checkmate::King8Info::make </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>king</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8cc_source.html">king8Info.cc</a> の <a class="el" href="king8Info_8cc_source.html#l00143">143</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a557c270ace9881056d2dad37a240bda4"></a><!-- doxytag: member="osl::checkmate::King8Info::makeWithPin" ref="a557c270ace9881056d2dad37a240bda4" args="(Player attack, NumEffectState const &amp;state, const PieceMask &amp;pinned)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1King8Info.html">osl::checkmate::King8Info</a> osl::checkmate::King8Info::makeWithPin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PieceMask.html">PieceMask</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>pinned</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>alt(attack) のking について計算. </p>
+<p>pinが既に求まっている </p>
+
+<p> <a class="el" href="king8Info_8cc_source.html">king8Info.cc</a> の <a class="el" href="king8Info_8cc_source.html#l00159">159</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a057125141a325d45aa7826a577d35fa8"></a><!-- doxytag: member="osl::checkmate::King8Info::moveCandidate2" ref="a057125141a325d45aa7826a577d35fa8" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::moveCandidate2 </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>24-31 bit 目を 0-7bitにshiftして返す </p>
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="king8Info_8cc_source.html#l00010">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abaf340b4db53297616ee25aa02bd1749"></a><!-- doxytag: member="osl::checkmate::King8Info::moveCandidateDir" ref="abaf340b4db53297616ee25aa02bd1749" args="(NumEffectState const &amp;state, Square target) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, Direction Dir&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::moveCandidateDir </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>target</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00087">87</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="numEffectState_8h_source.html#l00266">osl::NumEffectState::countEffect()</a>, <a class="el" href="additionalEffect_8cc_source.html#l00005">osl::effect_util::AdditionalEffect::hasEffect()</a>, と <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a768d5a227efe0f24aa38f8836ea79bd3"></a><!-- doxytag: member="osl::checkmate::King8Info::moveCandidateMask" ref="a768d5a227efe0f24aa38f8836ea79bd3" args="(NumEffectState const &amp;state) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::moveCandidateMask </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, と <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>.</p>
+
+<p>参照元 <a class="el" href="proofNumberTable_8cc_source.html#l00259">osl::checkmate::ProofNumberTable::libertyAfterAllMove()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a89f2b14b01ab9e0f81c0b05d0c6943c1"></a><!-- doxytag: member="osl::checkmate::King8Info::moves" ref="a89f2b14b01ab9e0f81c0b05d0c6943c1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::moves </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00077">77</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a79772986dd5cb64dfe60a263ccf0a88e"></a><!-- doxytag: member="osl::checkmate::King8Info::spaces" ref="a79772986dd5cb64dfe60a263ccf0a88e" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::King8Info::spaces </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="stateInfo_8cc_source.html#l00160">osl::move_probability::StateInfo::findCheckmateDefender()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aadd49bd185401bcfbec982e7c279fc27"></a><!-- doxytag: member="osl::checkmate::King8Info::uint64Value" ref="aadd49bd185401bcfbec982e7c279fc27" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t osl::checkmate::King8Info::uint64Value </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="king8Info_8h_source.html#l00030">value</a>.</p>
+
+<p>参照元 <a class="el" href="immediateCheckmate_8tcc_source.html#l00054">osl::checkmate::detail::blockingDiagonalAttack()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00382">osl::checkmate::ImmediateCheckmate::hasCheckmateMove()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00327">osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDirPiece()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00122">osl::checkmate::detail::hasCheckmateMoveKnight()</a>, <a class="el" href="numEffectState_8cc_source.html#l00663">osl::NumEffectState::isConsistent()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00211">osl::checkmate::EdgeTable::resetEdgeFromLiberty()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00148">osl::checkmate::detail::slowCheckDrop()</a>, と <a class="el" href="immediateCheckmate_8tcc_source.html#l00213">osl::checkmate::ImmediateCheckmate::slowHasCheckmateMoveDirPiece()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="a9fa80100a3cd9473c936f3164a0565e9"></a><!-- doxytag: member="osl::checkmate::King8Info::value" ref="a9fa80100a3cd9473c936f3164a0565e9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t <a class="el" href="classosl_1_1checkmate_1_1King8Info.html#a9fa80100a3cd9473c936f3164a0565e9">osl::checkmate::King8Info::value</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="king8Info_8h_source.html">king8Info.h</a> の <a class="el" href="king8Info_8h_source.html#l00030">30</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="king8Info_8h_source.html#l00049">dropCandidate()</a>, <a class="el" href="king8Info_8h_source.html#l00054">liberty()</a>, <a class="el" href="king8Info_8h_source.html#l00064">libertyCandidate()</a>, <a class="el" href="king8Info_8h_source.html#l00082">libertyCount()</a>, <a class="el" href="king8Info_8h_source.html#l00059">libertyDropMask()</a>, <a class="el" href="king8Info_8h_source.html#l00069">moveCandidate2()</a>, <a class="el" href="king8Info_8h_source.html#l00087">moveCandidateDir()</a>, <a class="el" href="king8Info_8h_source.html#l00077">moves()</a>, <a class="el" href="king8Info_8h_source.html#l00073">spaces()</a>, と <a class="el" href="king8Info_8h_source.html#l00046">uint64Value()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="king8Info_8h_source.html">king8Info.h</a></li>
+<li><a class="el" href="king8Info_8cc_source.html">king8Info.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

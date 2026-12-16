@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>capture.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>capture.cc</h1><a href="rating_2feature_2capture_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* capture.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="rating_2feature_2capture_8h.html">osl/rating/feature/capture.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;sstream&gt;</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a><a class="code" href="classosl_1_1rating_1_1Capture.html#a3a44e25e0c640dcb8a6b13034ea0a2aa">00006</a> <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1rating_1_1Feature.html#a633f229cb7715c93802ab6d839e11a86">osl::rating::Capture::name</a>(<span class="keywordtype">int</span> first, <span class="keywordtype">int</span> last) 
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   std::ostringstream <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>;
+<a name="l00009"></a>00009   os &lt;&lt; <span class="stringliteral">"("</span>;
+<a name="l00010"></a>00010   <span class="keywordflow">if</span> (first == -<a class="code" href="classosl_1_1rating_1_1Capture.html">INF</a>)
+<a name="l00011"></a>00011     os &lt;&lt; <span class="stringliteral">"-inf"</span>;
+<a name="l00012"></a>00012   <span class="keywordflow">else</span>
+<a name="l00013"></a>00013     os &lt;&lt; first;
+<a name="l00014"></a>00014   os &lt;&lt; <span class="stringliteral">" &lt;= )"</span>;
+<a name="l00015"></a>00015   <span class="keywordflow">return</span> os.str();
+<a name="l00016"></a>00016 }
+<a name="l00017"></a>00017 
+<a name="l00018"></a><a class="code" href="classosl_1_1rating_1_1DropCaptured.html#a0a2b08d46fca12e6b4cf1ebe2fea68c1">00018</a> <a class="code" href="classosl_1_1rating_1_1DropCaptured.html#a0a2b08d46fca12e6b4cf1ebe2fea68c1">osl::rating::DropCaptured::DropCaptured</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> p)
+<a name="l00019"></a>00019   : <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>(<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.getCsaName(p)), ptype(p)
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021 }
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

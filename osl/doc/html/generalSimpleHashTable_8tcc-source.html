@@ -1,0 +1,235 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>generalSimpleHashTable.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>generalSimpleHashTable.tcc</h1><a href="generalSimpleHashTable_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* generalSimpleHashTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="generalSimpleHashTable_8h.html">osl/container/generalSimpleHashTable.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="hash__map_8h.html">osl/stl/hash_map.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00007"></a>00007 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="lightMutex_8h.html">osl/misc/lightMutex.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#  include &lt;iostream&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#endif</span>
+<a name="l00010"></a>00010 <span class="preprocessor"></span>
+<a name="l00011"></a>00011 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00012"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html">00012</a> <span class="keyword">struct </span><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html" title="基本的な hash table とりあえず g++ (SGI STL) の hash_map を使って実装">osl::container::GeneralSimpleHashTable</a>&lt;Record&gt;::<a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html">Table</a> 
+<a name="l00013"></a>00013 {
+<a name="l00014"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#0b8bd969d35d1d2aee1b68a48803b743">00014</a>   <span class="keyword">typedef</span> hash_map&lt;HashKey, Record&gt; <a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#0b8bd969d35d1d2aee1b68a48803b743">table_t</a>;
+<a name="l00015"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#bda9ac262add98dc66153176e7b4145a">00015</a>   <span class="keyword">typedef</span> <span class="keyword">typename</span> table_t::const_iterator const_iterator;
+<a name="l00016"></a>00016 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00017"></a>00017 <span class="preprocessor"></span>  <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> DIVSIZE=16;
+<a name="l00018"></a>00018 <span class="preprocessor">#else</span>
+<a name="l00019"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#0d1824fed0ce19894bcca6b4a230e297">00019</a> <span class="preprocessor"></span>  <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> DIVSIZE=1;
+<a name="l00020"></a>00020 <span class="preprocessor">#endif</span>
+<a name="l00021"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#1b6a7d6c8b16af2369c945425dcb9d27">00021</a> <span class="preprocessor"></span>  CArray&lt;table_t,DIVSIZE&gt; tables;
+<a name="l00022"></a>00022 
+<a name="l00023"></a>00023 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00024"></a>00024 <span class="preprocessor"></span>  <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1LightMutex.html">osl::misc::LightMutex</a> <a class="code" href="namespaceosl_1_1search.html#4bafe505952a77bca74dc819dd505df1">Mutex</a>;
+<a name="l00025"></a>00025   CArray&lt;Mutex,DIVSIZE&gt; mutex;
+<a name="l00026"></a>00026 <span class="preprocessor">#endif</span>
+<a name="l00027"></a>00027 <span class="preprocessor"></span>
+<a name="l00029"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#6fb0b8da874b35f6d8b20bf197530966">00029</a>   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a>;
+<a name="l00030"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#f37a4c55424be881df1176fb1aec9757">00030</a>   <span class="keywordtype">int</span> num_cache_hit, num_record_after_full;
+<a name="l00031"></a>00031 
+<a name="l00032"></a>00032   <span class="comment">// if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.</span>
+<a name="l00033"></a>00033   <span class="comment">// usually 256 is too large.</span>
+<a name="l00034"></a>00034   <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>(<span class="keyword">sizeof</span>(Record) &lt;= 256);
+<a name="l00035"></a>00035 
+<a name="l00036"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#34a63fb63f9917cda3a0dea10ed6d532">00036</a>   <a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html">Table</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> c) 
+<a name="l00037"></a>00037     : <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a>(c), num_cache_hit(0), num_record_after_full(0)
+<a name="l00038"></a>00038   {
+<a name="l00039"></a>00039     <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;DIVSIZE;i++)
+<a name="l00040"></a>00040       tables[i]=<a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#0b8bd969d35d1d2aee1b68a48803b743">table_t</a>(c/DIVSIZE);
+<a name="l00041"></a>00041   }
+<a name="l00042"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#b71eb3c54bce7656ded9bad72e1aa5bd">00042</a>   ~<a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html">Table</a>()
+<a name="l00043"></a>00043   {
+<a name="l00044"></a>00044   }
+<a name="l00045"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#999de75a4b32cc0815d684c240e351b1">00045</a>   <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#8728828fcb8cde5433772c6e5fa4ed83">clear</a>()
+<a name="l00046"></a>00046   {
+<a name="l00047"></a>00047     <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;DIVSIZE;i++){
+<a name="l00048"></a>00048 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00049"></a>00049 <span class="preprocessor"></span>      Mutex::scoped_lock lk(mutex[i]);
+<a name="l00050"></a>00050 <span class="preprocessor">#endif</span>
+<a name="l00051"></a>00051 <span class="preprocessor"></span>      tables[i].clear();
+<a name="l00052"></a>00052     }
+<a name="l00053"></a>00053     num_cache_hit = 0;
+<a name="l00054"></a>00054     num_record_after_full = 0;
+<a name="l00055"></a>00055   }
+<a name="l00056"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#98c18c64818bd0b14849e4b7fd6eee78">00056</a>   <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">size</a>()<span class="keyword"> const</span>
+<a name="l00057"></a>00057 <span class="keyword">  </span>{
+<a name="l00058"></a>00058     <span class="keywordtype">size_t</span> ret=0;
+<a name="l00059"></a>00059     <span class="keywordflow">for</span>(<span class="keywordtype">size_t</span> i=0;i&lt;DIVSIZE;i++)
+<a name="l00060"></a>00060       ret+=tables[i].<a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">size</a>();
+<a name="l00061"></a>00061     <span class="keywordflow">return</span> ret;
+<a name="l00062"></a>00062   }
+<a name="l00063"></a>00063 <span class="keyword">private</span>:
+<a name="l00064"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#c7a9a51753a5bb330d62be863023cc4f">00064</a>   Record *findInLock(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key,<span class="keywordtype">int</span> i)
+<a name="l00065"></a>00065   {
+<a name="l00066"></a>00066     <span class="keyword">typename</span> table_t::iterator pos = tables[i].find(key);
+<a name="l00067"></a>00067     <span class="keywordflow">if</span> (pos == tables[i].end())
+<a name="l00068"></a>00068       <span class="keywordflow">return</span> 0;
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070     ++num_cache_hit;
+<a name="l00071"></a>00071     <span class="keywordflow">return</span> &amp;pos-&gt;second;
+<a name="l00072"></a>00072   }
+<a name="l00073"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#8a2b836243bd3ae1c7eb86ec7cf7a532">00073</a>   <span class="keyword">static</span> <span class="keywordtype">int</span> keyToIndex(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key)
+<a name="l00074"></a>00074   {
+<a name="l00075"></a>00075     <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> val=key.getSignature();
+<a name="l00076"></a>00076     <span class="keywordflow">return</span> (val&gt;&gt;24)%DIVSIZE;
+<a name="l00077"></a>00077   }
+<a name="l00078"></a>00078 <span class="keyword">public</span>:
+<a name="l00079"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#9c67f6b90c227916b5df90a868f024f0">00079</a>   Record *<a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2774e3c75300f2aa2af0aa4147187803" title="表を探す．新たに登録する事はない">find</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key)
+<a name="l00080"></a>00080   {
+<a name="l00081"></a>00081     <span class="keywordtype">int</span> i=keyToIndex(key);
+<a name="l00082"></a>00082 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00083"></a>00083 <span class="preprocessor"></span>    Mutex::scoped_lock lk(mutex[i]);
+<a name="l00084"></a>00084 <span class="preprocessor">#endif</span>
+<a name="l00085"></a>00085 <span class="preprocessor"></span>    <span class="keywordflow">return</span> findInLock(key,i);
+<a name="l00086"></a>00086   }
+<a name="l00087"></a>00087     
+<a name="l00088"></a><a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#e4aab7cb252f01711f957185b7b6e29e">00088</a>   Record *<a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2c34331cc46f962599e0cdd0ed408bbb" title="表を探し，登録されてなければ新規エントリを登録する">allocate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key)
+<a name="l00089"></a>00089   {
+<a name="l00090"></a>00090     <span class="keywordtype">int</span> i=keyToIndex(key);
+<a name="l00091"></a>00091 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00092"></a>00092 <span class="preprocessor"></span>    Mutex::scoped_lock lk(mutex[i]);
+<a name="l00093"></a>00093 <span class="preprocessor">#endif</span>
+<a name="l00094"></a>00094 <span class="preprocessor"></span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> current_size = tables[i].size();
+<a name="l00095"></a>00095     <span class="keywordflow">if</span> (current_size &lt; <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a>/DIVSIZE)
+<a name="l00096"></a>00096     {
+<a name="l00097"></a>00097       Record *record = &amp;tables[i].operator[](key);
+<a name="l00098"></a>00098       <span class="keywordflow">if</span> (current_size == tables[i].<a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">size</a>())
+<a name="l00099"></a>00099         ++num_cache_hit;
+<a name="l00100"></a>00100       <span class="keywordflow">return</span> record;
+<a name="l00101"></a>00101     }
+<a name="l00102"></a>00102     <span class="comment">// サイズを増やさないように探す</span>
+<a name="l00103"></a>00103     Record *result = findInLock(key,i);
+<a name="l00104"></a>00104     <span class="keywordflow">if</span> ((result == 0) &amp;&amp; <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a>)
+<a name="l00105"></a>00105     {
+<a name="l00106"></a>00106 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00107"></a>00107 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a> &gt; 10000)
+<a name="l00108"></a>00108         std::cerr &lt;&lt; <span class="stringliteral">"table full "</span> &lt;&lt; <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">size</a>() &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00109"></a>00109       <span class="comment">// SMP環境では全てのthreadに投げる必要がある</span>
+<a name="l00110"></a>00110       ++num_record_after_full;
+<a name="l00111"></a>00111       <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1container_1_1TableFull.html">TableFull</a>();
+<a name="l00112"></a>00112 <span class="preprocessor">#else</span>
+<a name="l00113"></a>00113 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (num_record_after_full++ == 0) 
+<a name="l00114"></a>00114         <span class="keywordflow">throw</span> <a class="code" href="structosl_1_1container_1_1TableFull.html">TableFull</a>();
+<a name="l00115"></a>00115 <span class="preprocessor">#endif</span>
+<a name="l00116"></a>00116 <span class="preprocessor"></span>    }
+<a name="l00117"></a>00117     <span class="keywordflow">return</span> result;
+<a name="l00118"></a>00118   }
+<a name="l00119"></a>00119 };
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121   
+<a name="l00122"></a>00122 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00123"></a>00123 <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#985a5eb79aa58bec67c803d70b1a6e1e">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00124"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#985a5eb79aa58bec67c803d70b1a6e1e">00124</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#985a5eb79aa58bec67c803d70b1a6e1e">GeneralSimpleHashTable</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> capacity) 
+<a name="l00125"></a>00125   : table(new <a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html">Table</a>(capacity))
+<a name="l00126"></a>00126 {
+<a name="l00127"></a>00127 }
+<a name="l00128"></a>00128   
+<a name="l00129"></a>00129 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00130"></a>00130 <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#741d14aaf74b90b84f16dc9a86474010">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00131"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#741d14aaf74b90b84f16dc9a86474010">00131</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#741d14aaf74b90b84f16dc9a86474010">~GeneralSimpleHashTable</a>() {
+<a name="l00132"></a>00132 }
+<a name="l00133"></a>00133 
+<a name="l00134"></a>00134 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00135"></a>00135 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#8728828fcb8cde5433772c6e5fa4ed83">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00136"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#8728828fcb8cde5433772c6e5fa4ed83">00136</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#8728828fcb8cde5433772c6e5fa4ed83">clear</a>()
+<a name="l00137"></a>00137 {
+<a name="l00138"></a>00138   <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;clear();
+<a name="l00139"></a>00139 }
+<a name="l00140"></a>00140 
+<a name="l00141"></a>00141 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00142"></a>00142 Record * 
+<a name="l00143"></a>00143 <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2c34331cc46f962599e0cdd0ed408bbb" title="表を探し，登録されてなければ新規エントリを登録する">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00144"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2c34331cc46f962599e0cdd0ed408bbb">00144</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2c34331cc46f962599e0cdd0ed408bbb" title="表を探し，登録されてなければ新規エントリを登録する">allocate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key)
+<a name="l00145"></a>00145 {
+<a name="l00146"></a>00146   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;allocate(key);
+<a name="l00147"></a>00147 }
+<a name="l00148"></a>00148 
+<a name="l00149"></a>00149 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00150"></a>00150 Record * 
+<a name="l00151"></a>00151 <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2774e3c75300f2aa2af0aa4147187803" title="表を探す．新たに登録する事はない">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00152"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2774e3c75300f2aa2af0aa4147187803">00152</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2774e3c75300f2aa2af0aa4147187803" title="表を探す．新たに登録する事はない">find</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key)
+<a name="l00153"></a>00153 {
+<a name="l00154"></a>00154   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;find(key);
+<a name="l00155"></a>00155 }
+<a name="l00156"></a>00156 
+<a name="l00157"></a>00157 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00158"></a>00158 <span class="keyword">const</span> Record * 
+<a name="l00159"></a>00159 <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2774e3c75300f2aa2af0aa4147187803" title="表を探す．新たに登録する事はない">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00160"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#203280c1d956aa50d8e4befe80cd255e">00160</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#2774e3c75300f2aa2af0aa4147187803" title="表を探す．新たに登録する事はない">find</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1hash_1_1HashKey.html">HashKey</a>&amp; key)<span class="keyword"> const</span>
+<a name="l00161"></a>00161 <span class="keyword"></span>{
+<a name="l00162"></a>00162   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;find(key);
+<a name="l00163"></a>00163 }
+<a name="l00164"></a>00164 
+<a name="l00165"></a>00165 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00166"></a>00166 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00167"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">00167</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#179652d6b049964995e5711676be907e">size</a>()<span class="keyword"> const</span>
+<a name="l00168"></a>00168 <span class="keyword"></span>{
+<a name="l00169"></a>00169   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;size();
+<a name="l00170"></a>00170 }
+<a name="l00171"></a>00171 
+<a name="l00172"></a>00172 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00173"></a>00173 <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00174"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">00174</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#ab23540352a289e8a9e302513b1fde39">capacity</a>()<span class="keyword"> const</span>
+<a name="l00175"></a>00175 <span class="keyword"></span>{
+<a name="l00176"></a>00176   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;capacity;
+<a name="l00177"></a>00177 }
+<a name="l00178"></a>00178 
+<a name="l00179"></a>00179 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00180"></a>00180 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#c9fe90d65c9cc0e62b6b1ef1db9d7094">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00181"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#c9fe90d65c9cc0e62b6b1ef1db9d7094">00181</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#c9fe90d65c9cc0e62b6b1ef1db9d7094">numCacheHit</a>()<span class="keyword"> const</span>
+<a name="l00182"></a>00182 <span class="keyword"></span>{
+<a name="l00183"></a>00183   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;num_cache_hit;
+<a name="l00184"></a>00184 }
+<a name="l00185"></a>00185 
+<a name="l00186"></a>00186 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00187"></a>00187 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#94644bbe8e70f63e3035313e0eefb46c">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00188"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#94644bbe8e70f63e3035313e0eefb46c">00188</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#94644bbe8e70f63e3035313e0eefb46c">numRecordAfterFull</a>()<span class="keyword"> const</span>
+<a name="l00189"></a>00189 <span class="keyword"></span>{
+<a name="l00190"></a>00190   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#a2218f95725878868c36b8d64cbc00c2">table</a>-&gt;num_record_after_full;
+<a name="l00191"></a>00191 }
+<a name="l00192"></a>00192 
+<a name="l00193"></a>00193 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Record&gt;
+<a name="l00194"></a>00194 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#4900bba4d6dc7988609153ee83cf9060" title="lock contention を下げるために分割した大きさ">osl::container::GeneralSimpleHashTable&lt;Record&gt;::</a>
+<a name="l00195"></a><a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#4900bba4d6dc7988609153ee83cf9060">00195</a> <a class="code" href="classosl_1_1container_1_1GeneralSimpleHashTable.html#4900bba4d6dc7988609153ee83cf9060" title="lock contention を下げるために分割した大きさ">divSize</a>()<span class="keyword"> const</span>
+<a name="l00196"></a>00196 <span class="keyword"></span>{
+<a name="l00197"></a>00197   <span class="keywordflow">return</span> <a class="code" href="structosl_1_1container_1_1GeneralSimpleHashTable_1_1Table.html#0d1824fed0ce19894bcca6b4a230e297">Table::DIVSIZE</a>;
+<a name="l00198"></a>00198 }
+<a name="l00199"></a>00199 
+<a name="l00200"></a>00200 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00201"></a>00201 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00202"></a>00202 <span class="comment">// ;;; mode:c++</span>
+<a name="l00203"></a>00203 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00204"></a>00204 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

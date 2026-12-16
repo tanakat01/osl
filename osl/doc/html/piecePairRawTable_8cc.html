@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>piecePairRawTable.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>piecePairRawTable.cc</h1><code>#include &quot;<a class="el" href="piecePairRawEval_8h-source.html">osl/eval/ppair/piecePairRawEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="piecePairEval_8tcc-source.html">osl/eval/ppair/piecePairEval.tcc</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="vector_8h-source.html">osl/stl/vector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="oslConfig_8h-source.html">osl/oslConfig.h</a>&quot;</code><br>
+<code>#include &lt;boost/static_assert.hpp&gt;</code><br>
+<code>#include &lt;algorithm&gt;</code><br>
+<code>#include &lt;fstream&gt;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+
+<p>
+<div class="dynheader">
+piecePairRawTable.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="piecePairRawTable_8cc__incl.gif" border="0" usemap="#piecePairRawTable.cc_map" alt=""></center>
+<map name="piecePairRawTable.cc_map">
+<area shape="rect" href="piecePairRawEval_8h.html" title="osl/eval/ppair/piecePairRawEval.h" alt="" coords="1903,84,2132,111"><area shape="rect" href="piecePairEval_8tcc.html" title="osl/eval/ppair/piecePairEval.tcc" alt="" coords="2405,84,2621,111"><area shape="rect" href="oslConfig_8h.html" title="osl/oslConfig.h" alt="" coords="2896,161,3008,188"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="3076,84,3188,111"><area shape="rect" href="piecePairEval_8h.html" title="osl/eval/ppair/piecePairEval.h" alt="" coords="1916,161,2119,188"><area shape="rect" href="piecePairTable_8h.html" title="osl/eval/ppair/piecePairTable.h" alt="" coords="893,161,1104,188"><area shape="rect" href="piecePairIndex_8h.html" title="osl/eval/ppair/piecePairIndex.h" alt="" coords="129,239,340,265"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1027,316,1195,343"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1899,471,2027,497"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="309,471,400,497"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="2141,239,2285,265"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="2595,316,2739,343"><area shape="rect" href="positionCompressor_8h.html" title="osl/positionCompressor.h" alt="" coords="144,393,325,420"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="692,625,801,652"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1073,471,1183,497"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="925,393,1048,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1303,548,1393,575"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1519,625,1612,652"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="424,471,547,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1208,471,1296,497"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="2020,548,2207,575"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="571,471,712,497"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1173,393,1285,420"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="699,393,901,420"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1445,471,1709,497"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1309,393,1608,420"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="552,393,675,420"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="837,471,944,497"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="695,548,799,575"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="1400,625,1493,652"><area shape="rect" href="ptypeEvalTraits_8h.html" title="osl/eval/ptypeEvalTraits.h" alt="" coords="1767,316,1945,343"><area shape="rect" href="progress32_8h.html" title="osl/progress/progress32.h" alt="" coords="2501,625,2688,652"><area shape="rect" href="progress16_8h.html" title="osl/progress/progress16.h" alt="" coords="2181,316,2368,343"><area shape="rect" href="piecePairAssert_8h.html" title="osl/eval/ppair/piecePairAssert.h" alt="" coords="2709,239,2928,265"><area shape="rect" href="pieceValues_8h.html" title="osl/container/pieceValues.h" alt="" coords="2181,393,2376,420"><area shape="rect" href="pieceTable_8h.html" title="osl/pieceTable.h" alt="" coords="1835,393,1955,420"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="3180,161,3343,188"></map>
+</div>
+
+<p>
+<a href="piecePairRawTable_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval.html">osl::eval</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval_1_1ppair.html">osl::eval::ppair</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval_1_1ppair.html#e0390560e88c998eb49e2454bf7ab3ab">osl::eval::ppair::BOOST_STATIC_ASSERT</a> (PiecePairIndex::maxPtypeOIndex==32)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval_1_1ppair.html#2f3400fc987bb7e546aa4e4cead6e62b">osl::eval::ppair::BOOST_STATIC_ASSERT</a> ((PiecePairEvalBase::ROUND_UP &amp;(PiecePairEvalBase::ROUND_UP-1))==0)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1eval_1_1ppair.html#fc5aac3b6c5ea0859bbf53784fcaed18">osl::eval::ppair::BOOST_STATIC_ASSERT</a> (PiecePairEvalBase::ROUND_UP &gt;=2)</td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

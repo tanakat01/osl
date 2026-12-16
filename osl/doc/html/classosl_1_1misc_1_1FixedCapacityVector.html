@@ -1,0 +1,958 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::misc::FixedCapacityVector&lt; T, Capacity &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1misc.html">misc</a>::<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::misc::FixedCapacityVector&lt; T, Capacity &gt;</h1><!-- doxytag: class="osl::misc::FixedCapacityVector" --><code>#include &lt;<a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::misc::FixedCapacityVector&lt; T, Capacity &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1misc_1_1FixedCapacityVector__coll__graph.gif" border="0" usemap="#osl_1_1misc_1_1FixedCapacityVector_3_01T_00_01Capacity_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1misc_1_1FixedCapacityVector_3_01T_00_01Capacity_01_4__coll__map">
+<area shape="rect" href="classosl_1_1misc_1_1CArray.html" title="osl::misc::CArray\&lt; int64_t,(sizeof(T[Capacity])+sizeof(int64_t)&#45;1)/sizeof(int64_t)\&gt;" alt="" coords="845,31,1387,57"><area shape="rect" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。" alt="" coords="156,56,383,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1misc_1_1FixedCapacityVector-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">array_t::iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#37d1a0f17e620d64b104a50065576707">iterator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">array_t::const_iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#5bc742cdff3bc8d8d758791144c04d1b">const_iterator</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#436b30573f3deecc81b747a9953b3b0e">FixedCapacityVector</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#8c4fc99840c568d526dd9f43ba4aa5da">~FixedCapacityVector</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#88d167803a30c03c5760046b08da102b">FixedCapacityVector</a> (<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a> const &amp;rhs)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#a09954ee856f54fb7e31690387472d21">operator=</a> (<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a> const &amp;rhs)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">T &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#f33f88d84be923cee51d13c4ba06d2ae">operator[]</a> (size_t i)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#20cc405e64f652642a607a331bdcaf73">begin</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#e5374e89a55c3cba95a17f736637464b">end</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">T &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#63ea6e1964ecb9c474e27398a281659d">front</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">T &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#d4f2d776d2ab59ad677846301254e3ae">back</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#f20d56abf5ae65f2f9c8ac28d1d2fb4d">push_back</a> (const T &amp;e)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class RangeIterator&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#613b45ca16b6644dcec0f019553660cb">push_back</a> (const RangeIterator &amp;first, const RangeIterator &amp;last)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#47453d1996bfe2dfc82ad835ff98e571">pop_back</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#c059bcc0b3ca9aa64e7d7f48619b6b17">clear</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#2f08fe1a1803a9a8697cf4c2747c2884">erase</a> (const T &amp;e)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#1ca183499f2af6cafa87b4bc6ceda9e0">unique</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">重複する要素を取り除く  <a href="#1ca183499f2af6cafa87b4bc6ceda9e0"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#d9ea8bc2f58967d2ac362492c32536cc">size</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#2ba1db029ab5c3d7454840db892ae1a1">empty</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#6c8169665d4c5ea3deba2c34d17d3748">capacity</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">T const &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#2cce61d0b32336a835346031ac68619f">operator[]</a> (size_t i) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#4b070ba4b73802f5bd88139ad005d63b">begin</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#66eac87c8c59fafbe8399e77b8bc5433">end</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const T &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#ee40b20d24a7782b782eba052774b7b1">front</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const T &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#ada9f76ef175af69ea0f0e0c10089273">back</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#1b2b22ff8ae1f7a04eb7ef1bd8e43cc7">isMember</a> (const T &amp;e, <a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a> first, <a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a> last) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#079cb33f773513fd9fd8f7f5662eb4fa">isMember</a> (const T &amp;e) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1misc_1_1CArray.html">CArray</a>&lt; T, Capacity &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#58b3c752e406869d5ef7f8d663314f91">array_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1misc_1_1CArray.html">CArray</a>&lt; int64_t,(sizeof(T[Capacity])+sizeof(int64_t)-1)/sizeof(int64_t)&gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#37ef3d16d21ce049d63133aaca464467">relements</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1misc_1_1CArray.html">array_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#e82fb1ab71f0c56be526898f910868ba">elements</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1misc_1_1CArray.html">array_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#ed09a9c308759eb9199cbae4eacccb19">elements</a> ()</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;typename T, size_t Capacity&gt;<br>
+ class osl::misc::FixedCapacityVector&lt; T, Capacity &gt;</h3>
+
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00016">16</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="58b3c752e406869d5ef7f8d663314f91"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::array_t" ref="58b3c752e406869d5ef7f8d663314f91" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1misc_1_1CArray.html">CArray</a>&lt;T, Capacity&gt; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="classosl_1_1misc_1_1CArray.html">array_t</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00019">19</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="37d1a0f17e620d64b104a50065576707"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::iterator" ref="37d1a0f17e620d64b104a50065576707" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">array_t::iterator</a> <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">iterator</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00030">30</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5bc742cdff3bc8d8d758791144c04d1b"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::const_iterator" ref="5bc742cdff3bc8d8d758791144c04d1b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">array_t::const_iterator</a> <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="436b30573f3deecc81b747a9953b3b0e"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::FixedCapacityVector" ref="436b30573f3deecc81b747a9953b3b0e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00033">33</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8c4fc99840c568d526dd9f43ba4aa5da"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::~FixedCapacityVector" ref="8c4fc99840c568d526dd9f43ba4aa5da" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::~<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="88d167803a30c03c5760046b08da102b"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::FixedCapacityVector" ref="88d167803a30c03c5760046b08da102b" args="(FixedCapacityVector const &amp;rhs)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>&lt; T, Capacity &gt; const &amp;&nbsp;</td>
+          <td class="paramname"> <em>rhs</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00038">38</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00105">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::size()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="e82fb1ab71f0c56be526898f910868ba"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::elements" ref="e82fb1ab71f0c56be526898f910868ba" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1misc_1_1CArray.html">array_t</a>&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::elements           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00020">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::relements</a>.</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00042">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator=()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00060">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator[]()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00079">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::pop_back()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00072">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::push_back()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ed09a9c308759eb9199cbae4eacccb19"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::elements" ref="ed09a9c308759eb9199cbae4eacccb19" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1CArray.html">array_t</a>&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::elements           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00020">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::relements</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a09954ee856f54fb7e31690387472d21"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::operator=" ref="a09954ee856f54fb7e31690387472d21" args="(FixedCapacityVector const &amp;rhs)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::operator=           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">FixedCapacityVector</a>&lt; T, Capacity &gt; const &amp;&nbsp;</td>
+          <td class="paramname"> <em>rhs</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00105">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::size()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f33f88d84be923cee51d13c4ba06d2ae"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::operator[]" ref="f33f88d84be923cee51d13c4ba06d2ae" args="(size_t i)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::operator[]           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>i</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00105">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::size()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="20cc405e64f652642a607a331bdcaf73"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::begin" ref="20cc405e64f652642a607a331bdcaf73" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">iterator</a> <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::begin           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00066">66</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>.</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00084">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::clear()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00089">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::erase()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00038">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::FixedCapacityVector()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00069">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::front()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00124">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::isMember()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00042">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator=()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00130">osl::misc::operator==()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00097">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::unique()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00034">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::~FixedCapacityVector()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e5374e89a55c3cba95a17f736637464b"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::end" ref="e5374e89a55c3cba95a17f736637464b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">iterator</a> <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::end           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00067">67</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00070">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::back()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00084">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::clear()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00089">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::erase()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00038">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::FixedCapacityVector()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00124">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::isMember()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00042">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator=()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00130">osl::misc::operator==()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00140">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::push_back()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00097">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::unique()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00034">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::~FixedCapacityVector()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="63ea6e1964ecb9c474e27398a281659d"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::front" ref="63ea6e1964ecb9c474e27398a281659d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::front           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d4f2d776d2ab59ad677846301254e3ae"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::back" ref="d4f2d776d2ab59ad677846301254e3ae" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::back           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f20d56abf5ae65f2f9c8ac28d1d2fb4d"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::push_back" ref="f20d56abf5ae65f2f9c8ac28d1d2fb4d" args="(const T &amp;e)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::push_back           </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&nbsp;</td>
+          <td class="paramname"> <em>e</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="613b45ca16b6644dcec0f019553660cb"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::push_back" ref="613b45ca16b6644dcec0f019553660cb" args="(const RangeIterator &amp;first, const RangeIterator &amp;last)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+<div class="memtemplate">
+template&lt;class RangeIterator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::push_back           </td>
+          <td>(</td>
+          <td class="paramtype">const RangeIterator &amp;&nbsp;</td>
+          <td class="paramname"> <em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const RangeIterator &amp;&nbsp;</td>
+          <td class="paramname"> <em>last</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00140">140</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="47453d1996bfe2dfc82ad835ff98e571"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::pop_back" ref="47453d1996bfe2dfc82ad835ff98e571" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::pop_back           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00079">79</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c059bcc0b3ca9aa64e7d7f48619b6b17"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::clear" ref="c059bcc0b3ca9aa64e7d7f48619b6b17" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::clear           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2f08fe1a1803a9a8697cf4c2747c2884"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::erase" ref="2f08fe1a1803a9a8697cf4c2747c2884" args="(const T &amp;e)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::erase           </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&nbsp;</td>
+          <td class="paramname"> <em>e</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00089">89</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1ca183499f2af6cafa87b4bc6ceda9e0"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::unique" ref="1ca183499f2af6cafa87b4bc6ceda9e0" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::unique           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+重複する要素を取り除く 
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d9ea8bc2f58967d2ac362492c32536cc"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::size" ref="d9ea8bc2f58967d2ac362492c32536cc" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::size           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00105">105</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00106">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::empty()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00038">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::FixedCapacityVector()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00042">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator=()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00130">osl::misc::operator==()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00060">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator[]()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2ba1db029ab5c3d7454840db892ae1a1"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::empty" ref="2ba1db029ab5c3d7454840db892ae1a1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::empty           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00106">106</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00105">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::size()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6c8169665d4c5ea3deba2c34d17d3748"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::capacity" ref="6c8169665d4c5ea3deba2c34d17d3748" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::capacity           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2cce61d0b32336a835346031ac68619f"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::operator[]" ref="2cce61d0b32336a835346031ac68619f" args="(size_t i) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T const&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::operator[]           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>i</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00109">109</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00105">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::size()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4b070ba4b73802f5bd88139ad005d63b"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::begin" ref="4b070ba4b73802f5bd88139ad005d63b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a> <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::begin           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="66eac87c8c59fafbe8399e77b8bc5433"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::end" ref="66eac87c8c59fafbe8399e77b8bc5433" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a> <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::end           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00115">115</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00021">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::index</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ee40b20d24a7782b782eba052774b7b1"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::front" ref="ee40b20d24a7782b782eba052774b7b1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const T&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::front           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ada9f76ef175af69ea0f0e0c10089273"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::back" ref="ada9f76ef175af69ea0f0e0c10089273" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const T&amp; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::back           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1b2b22ff8ae1f7a04eb7ef1bd8e43cc7"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::isMember" ref="1b2b22ff8ae1f7a04eb7ef1bd8e43cc7" args="(const T &amp;e, const_iterator first, const_iterator last) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::isMember           </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&nbsp;</td>
+          <td class="paramname"> <em>e</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a>&nbsp;</td>
+          <td class="paramname"> <em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1misc_1_1CArrayIterator.html">const_iterator</a>&nbsp;</td>
+          <td class="paramname"> <em>last</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00120">120</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratingstat_8cc-source.html#l00219">osl::find()</a>.</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00124">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::isMember()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="079cb33f773513fd9fd8f7f5662eb4fa"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::isMember" ref="079cb33f773513fd9fd8f7f5662eb4fa" args="(const T &amp;e) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::isMember           </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&nbsp;</td>
+          <td class="paramname"> <em>e</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00124">124</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="fixedCapacityVector_8h-source.html#l00066">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::begin()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00120">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::isMember()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="37ef3d16d21ce049d63133aaca464467"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::relements" ref="37ef3d16d21ce049d63133aaca464467" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1misc_1_1CArray.html">CArray</a>&lt;int64_t, (sizeof(T[Capacity])+sizeof(int64_t)-1)/sizeof(int64_t)&gt; <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#37ef3d16d21ce049d63133aaca464467">relements</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00023">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::elements()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a177ff4d4b652d05ccc653d69d4b6bf8"></a><!-- doxytag: member="osl::misc::FixedCapacityVector::index" ref="a177ff4d4b652d05ccc653d69d4b6bf8" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t Capacity&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html">osl::misc::FixedCapacityVector</a>&lt; T, Capacity &gt;::<a class="el" href="classosl_1_1misc_1_1FixedCapacityVector.html#a177ff4d4b652d05ccc653d69d4b6bf8">index</a><code> [protected]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a> の <a class="el" href="fixedCapacityVector_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="fixedCapacityVector_8h-source.html#l00084">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::clear()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00067">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::end()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00089">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::erase()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00038">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::FixedCapacityVector()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00042">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::operator=()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00079">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::pop_back()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00072">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::push_back()</a>, <a class="el" href="fixedCapacityVector_8h-source.html#l00105">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::size()</a>, と <a class="el" href="fixedCapacityVector_8h-source.html#l00097">osl::misc::FixedCapacityVector&lt; T, Capacity &gt;::unique()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="fixedCapacityVector_8h-source.html">fixedCapacityVector.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

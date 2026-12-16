@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>openingBookConverter.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>openingBookConverter.h</h1><a href="openingBookConverter_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _OPENING_BOOK_CONVERTER_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _OPENING_BOOK_CONVERTER_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;<a class="code" href="openingBook_8h.html">osl/record/opening/openingBook.h</a>&gt;</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a><a class="code" href="classOBState.html">00006</a> <span class="keyword">class </span><a class="code" href="classOBState.html">OBState</a>
+<a name="l00007"></a>00007 {
+<a name="l00008"></a><a class="code" href="classOBState.html#57bbcb174b08e11542dfdbc65b4d270e">00008</a>   <span class="keywordtype">int</span> <a class="code" href="classOBState.html#57bbcb174b08e11542dfdbc65b4d270e">OBMoveIndex</a>;
+<a name="l00009"></a><a class="code" href="classOBState.html#5e2c2b0d05e51d78b0c2cb35ccc91749">00009</a>   <span class="keywordtype">int</span> <a class="code" href="classOBState.html#5e2c2b0d05e51d78b0c2cb35ccc91749">nOBMove</a>;
+<a name="l00010"></a><a class="code" href="classOBState.html#241ef8a90bf12fc2da7a3206ad261a7e">00010</a>   <span class="keywordtype">int</span> <a class="code" href="classOBState.html#241ef8a90bf12fc2da7a3206ad261a7e">blackWinCount</a>;
+<a name="l00011"></a><a class="code" href="classOBState.html#de4c283f50388ce013df9259394ff868">00011</a>   <span class="keywordtype">int</span> <a class="code" href="classOBState.html#de4c283f50388ce013df9259394ff868">whiteWinCount</a>;
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013  <span class="keyword">public</span>:
+<a name="l00014"></a><a class="code" href="classOBState.html#d65b7fb5007c7a10ef0711ac3bf68f6b">00014</a>   <a class="code" href="classOBState.html#d65b7fb5007c7a10ef0711ac3bf68f6b">OBState</a>(<span class="keywordtype">int</span> startIndex, <span class="keywordtype">int</span> nMove, <span class="keywordtype">int</span> blackWin, <span class="keywordtype">int</span> whiteWin) :
+<a name="l00015"></a>00015     <a class="code" href="classOBState.html#57bbcb174b08e11542dfdbc65b4d270e">OBMoveIndex</a>(startIndex), <a class="code" href="classOBState.html#5e2c2b0d05e51d78b0c2cb35ccc91749">nOBMove</a>(nMove),
+<a name="l00016"></a>00016     <a class="code" href="classOBState.html#241ef8a90bf12fc2da7a3206ad261a7e">blackWinCount</a>(blackWin), <a class="code" href="classOBState.html#de4c283f50388ce013df9259394ff868">whiteWinCount</a>(whiteWin) {}
+<a name="l00017"></a><a class="code" href="classOBState.html#a850d8027a792d3cefb7a506ead6fc80">00017</a>     <span class="keywordtype">int</span> <a class="code" href="classOBState.html#a850d8027a792d3cefb7a506ead6fc80">getOBMoveIndex</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classOBState.html#57bbcb174b08e11542dfdbc65b4d270e">OBMoveIndex</a>; }
+<a name="l00018"></a><a class="code" href="classOBState.html#19b66ffd969b8da44561dced7dfcdda1">00018</a>     <span class="keywordtype">int</span> <a class="code" href="classOBState.html#19b66ffd969b8da44561dced7dfcdda1">getNOBMove</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classOBState.html#5e2c2b0d05e51d78b0c2cb35ccc91749">nOBMove</a>; }
+<a name="l00019"></a><a class="code" href="classOBState.html#842fc7fd823f3814ed77e17aa0d6a786">00019</a>     <span class="keywordtype">int</span> <a class="code" href="classOBState.html#842fc7fd823f3814ed77e17aa0d6a786">getBlackWinCount</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classOBState.html#241ef8a90bf12fc2da7a3206ad261a7e">blackWinCount</a>; }
+<a name="l00020"></a><a class="code" href="classOBState.html#007c3e452b8edce85798c4c83507b543">00020</a>     <span class="keywordtype">int</span> <a class="code" href="classOBState.html#007c3e452b8edce85798c4c83507b543">getWhiteWinCount</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classOBState.html#de4c283f50388ce013df9259394ff868">whiteWinCount</a>; }
+<a name="l00021"></a>00021 };
+<a name="l00022"></a>00022 
+<a name="l00023"></a><a class="code" href="classOpeningBookConverter.html">00023</a> <span class="keyword">class </span><a class="code" href="classOpeningBookConverter.html">OpeningBookConverter</a>
+<a name="l00024"></a>00024 {
+<a name="l00025"></a><a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">00025</a>   osl::vector&lt;OBState&gt; <a class="code" href="classOpeningBookConverter.html#3b0f8803bd1c956c181100fff9d79cbf">states</a>;
+<a name="l00026"></a><a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">00026</a>   osl::vector&lt;osl::record::opening::OBMove&gt; <a class="code" href="classOpeningBookConverter.html#0a4f3498d8b3bf95517b305beba3d8a4">moves</a>;
+<a name="l00027"></a>00027  <span class="keyword">public</span>:
+<a name="l00028"></a>00028   <a class="code" href="classOpeningBookConverter.html#43d3d430303cb134383d411567e95901">OpeningBookConverter</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename);
+<a name="l00029"></a><a class="code" href="classOpeningBookConverter.html#8d1965419b4b084fe2e83a38bfcae6cd">00029</a>   <a class="code" href="classOpeningBookConverter.html#8d1965419b4b084fe2e83a38bfcae6cd">~OpeningBookConverter</a>() {};
+<a name="l00030"></a>00030   <span class="keywordtype">void</span> <a class="code" href="classOpeningBookConverter.html#554dd75bcc35affe6a5aaaa74adcd53f">write</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename);
+<a name="l00031"></a>00031   <span class="keywordtype">void</span> <a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">writeInNewFormat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename);
+<a name="l00032"></a>00032   <span class="keywordtype">void</span> <a class="code" href="classOpeningBookConverter.html#5616d5e8c120d27c0d32f6f56d397ab9">writeInNewEditFormat</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* filename);
+<a name="l00033"></a>00033  <span class="keyword">private</span>:
+<a name="l00034"></a>00034   <span class="keywordtype">int</span> <a class="code" href="classOpeningBookConverter.html#991e447fb3d2308bc052f2ce16a5814d">readInt</a>(std::ifstream&amp; ifs);
+<a name="l00035"></a>00035   <span class="keywordtype">void</span> <a class="code" href="classOpeningBookConverter.html#1e8fd25eef843041b123980a7380fd85">writeInt</a>(std::ofstream&amp; ofs, <span class="keywordtype">int</span> n);
+<a name="l00036"></a>00036   <span class="keywordtype">void</span> <a class="code" href="classOpeningBookConverter.html#d361ed2b1ef489f80cde0a894bb1358c">writeInNewFormat</a>(std::ofstream&amp; ofs);
+<a name="l00037"></a>00037 };
+<a name="l00038"></a>00038 
+<a name="l00039"></a>00039 <span class="preprocessor">#endif // _OPENING_BOOK_CONVERTER_H</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

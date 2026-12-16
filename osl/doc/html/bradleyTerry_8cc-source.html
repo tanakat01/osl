@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>bradleyTerry.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>bradleyTerry.cc</h1><a href="bradleyTerry_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* bradleyTerry.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="bradleyTerry_8h.html">osl/rating/bradleyTerry.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="group_8h.html">osl/rating/group.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="immediateCheckmate_8h.html">osl/checkmate/immediateCheckmate.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="legalMoves_8h.html">osl/move_generator/legalMoves.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="kisen_8h.html">osl/record/kisen.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;boost/thread/thread.hpp&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &lt;iomanip&gt;</span>
+<a name="l00014"></a>00014 
+<a name="l00015"></a>00015 <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a28e2d2464d043840a400c12a596b769b">osl::rating::</a>
+<a name="l00016"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a28e2d2464d043840a400c12a596b769b">00016</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a28e2d2464d043840a400c12a596b769b">BradleyTerry::BradleyTerry</a>(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html">FeatureSet</a>&amp; f, <span class="keyword">const</span> std::string&amp; kisen_file, <span class="keywordtype">int</span> <a class="code" href="ratingstat_8cc.html#986af9c47cde7151fd744d6b235d3d14">kisen_start</a>)
+<a name="l00017"></a>00017   : features(f), <a class="code" href="ratingstat_8cc.html#7d206154015344334542008b65b9a110">kisen_filename</a>(kisen_file), kisen_start(kisen_start), <a class="code" href="spinlock_8cc.html#ef05084b417fa1a2409c4b65295df5a6">num_cpus</a>(1), num_records(200),
+<a name="l00018"></a>00018     <a class="code" href="oslConfig_8cc.html">verbose</a>(1), fix_group(-1), <a class="code" href="ratingstat_8cc.html#156773b61ca855af857939666c6ccea9">min_rating</a>(0)
+<a name="l00019"></a>00019 {
+<a name="l00020"></a>00020 }
+<a name="l00021"></a>00021 
+<a name="l00022"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a77008d7f201273e60e2771b27f38bee5">00022</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a77008d7f201273e60e2771b27f38bee5">osl::rating::BradleyTerry::~BradleyTerry</a>()
+<a name="l00023"></a>00023 {
+<a name="l00024"></a>00024 }
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">osl::rating::</a>
+<a name="l00027"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">00027</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">BradleyTerry::addPosition</a>(<span class="keywordtype">size_t</span> g, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00028"></a>00028                           <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> selected,
+<a name="l00029"></a>00029                           <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a>&amp; wins, std::valarray&lt;long double&gt;&amp; denominator)<span class="keyword"> const</span>
+<a name="l00030"></a>00030 <span class="keyword"></span>{
+<a name="l00031"></a>00031   MoveVector <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00032"></a>00032   LegalMoves::generate(state, moves);
+<a name="l00033"></a>00033   <span class="keywordflow">if</span> (! moves.isMember(selected))
+<a name="l00034"></a>00034     <span class="keywordflow">return</span> <span class="keyword">false</span>;                       <span class="comment">// checkmate or illegal move  </span>
+<a name="l00035"></a>00035   <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> range = <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">range</a>(g);
+<a name="l00036"></a>00036 <span class="preprocessor">#ifdef SPEEDUP_TEST</span>
+<a name="l00037"></a>00037 <span class="preprocessor"></span>  <span class="keyword">const</span> <span class="keywordtype">bool</span> in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+<a name="l00038"></a>00038   <span class="keywordflow">if</span> (! in_check || <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">effectiveInCheck</a>(g))
+<a name="l00039"></a>00039 #endif
+<a name="l00040"></a>00040   {
+<a name="l00041"></a>00041     <span class="keywordtype">int</span> found = <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>(g).<a class="code" href="structosl_1_1rating_1_1Group.html#432fe31c239318dda5e67e0b26cc1d96">findMatch</a>(state, selected, env);
+<a name="l00042"></a>00042     <span class="keywordflow">if</span> (found &gt;= 0)
+<a name="l00043"></a>00043       ++wins[found+range.first];
+<a name="l00044"></a>00044   }
+<a name="l00045"></a>00045   <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a> sum_c(0.0, range.second-range.first);
+<a name="l00046"></a>00046   <span class="keywordtype">long</span> <span class="keywordtype">double</span> sum_e = 0.0;
+<a name="l00047"></a>00047   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.size(); ++i) {
+<a name="l00048"></a>00048     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m = moves[i];
+<a name="l00049"></a>00049     <span class="keywordtype">double</span> product = 1.0;
+<a name="l00050"></a>00050     <span class="keywordtype">int</span> count = 0;
+<a name="l00051"></a>00051     <span class="keywordtype">int</span> match_id = -1;
+<a name="l00052"></a>00052     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6201db105a633b5522dd2fba137d96b8">groupSize</a>(); ++j) {
+<a name="l00053"></a>00053 <span class="preprocessor">#ifdef SPEEDUP_TEST</span>
+<a name="l00054"></a>00054 <span class="preprocessor"></span>      <span class="keywordflow">if</span> (in_check &amp;&amp; ! <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">effectiveInCheck</a>(j))
+<a name="l00055"></a>00055         <span class="keywordflow">continue</span>;
+<a name="l00056"></a>00056 <span class="preprocessor">#endif</span>
+<a name="l00057"></a>00057 <span class="preprocessor"></span>      <span class="keywordtype">int</span> found = <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>(j).<a class="code" href="structosl_1_1rating_1_1Group.html#432fe31c239318dda5e67e0b26cc1d96">findMatch</a>(state, m, env);
+<a name="l00058"></a>00058       <span class="keywordflow">if</span> (found &lt; 0)
+<a name="l00059"></a>00059         <span class="keywordflow">continue</span>;
+<a name="l00060"></a>00060       found += <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">range</a>(j).first;
+<a name="l00061"></a>00061       product *= <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(found);
+<a name="l00062"></a>00062       ++count;
+<a name="l00063"></a>00063       <span class="keywordflow">if</span> (j == g) {
+<a name="l00064"></a>00064         assert(range.first &lt;= found &amp;&amp; found &lt; range.second);
+<a name="l00065"></a>00065         match_id = found;
+<a name="l00066"></a>00066       }
+<a name="l00067"></a>00067     }
+<a name="l00068"></a>00068     assert(count);
+<a name="l00069"></a>00069     sum_e += product;
+<a name="l00070"></a>00070     <span class="keywordflow">if</span> (match_id &gt;= 0)
+<a name="l00071"></a>00071       sum_c[match_id-range.first] += product / <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(match_id);
+<a name="l00072"></a>00072   }
+<a name="l00073"></a>00073   assert(sum_e &gt; 0);
+<a name="l00074"></a>00074   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> f=range.first; f&lt;range.second; ++f)
+<a name="l00075"></a>00075     denominator[f] += sum_c[f-range.first]/sum_e;
+<a name="l00076"></a>00076   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00077"></a>00077 }
+<a name="l00078"></a>00078 
+<a name="l00079"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html">00079</a> <span class="keyword">struct </span>osl::rating::
+<a name="l00080"></a>00080   <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">BradleyTerry</a>::<a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html">Thread</a>
+<a name="l00081"></a>00081 {
+<a name="l00082"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#b9a1761fd3c31e5310886c977dd095e0">00082</a>   <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">BradleyTerry</a> *<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>;
+<a name="l00083"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#b0202864478f23c0370184d15df500f1">00083</a>   <span class="keywordtype">size_t</span> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>;
+<a name="l00084"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#4a004d6bb838df11640ff60225ba0795">00084</a>   <span class="keywordtype">size_t</span> first, last;
+<a name="l00085"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#7f7048aa02a918d2941dcb3672060526">00085</a>   <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a> *wins;
+<a name="l00086"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#817bc9e0e297c034510d477bd4f7f727">00086</a>   std::valarray&lt;long double&gt; *denominator;
+<a name="l00087"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#f5bb379d0623f3cc954f467d20ee0872">00087</a>   <span class="keywordtype">size_t</span> *skip;
+<a name="l00088"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#c5b5532b19377647610f035c329b1865">00088</a>   <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adbc148eaddd341d7ae4d07c9e9e33bfd">Thread</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">BradleyTerry</a> *a, <span class="keywordtype">size_t</span> t, <span class="keywordtype">size_t</span> f, <span class="keywordtype">size_t</span> l, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a> *w, std::valarray&lt;long double&gt; *d,
+<a name="l00089"></a>00089          <span class="keywordtype">size_t</span> *s)
+<a name="l00090"></a>00090     : <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>(a), <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>(t), first(f), last(l), wins(w), denominator(d), skip(s)
+<a name="l00091"></a>00091   {
+<a name="l00092"></a>00092   }
+<a name="l00093"></a><a class="code" href="structosl_1_1rating_1_1BradleyTerry_1_1Thread.html#0e0151f8cbfe3346b6eaa12e1427ef61">00093</a>   <span class="keywordtype">void</span> operator()()
+<a name="l00094"></a>00094   {
+<a name="l00095"></a>00095     *skip = <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>-&gt;accumulate(<a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>, first, last, *wins, *denominator);
+<a name="l00096"></a>00096   }
+<a name="l00097"></a>00097 };
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099 std::string <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">osl::rating::</a>
+<a name="l00100"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">00100</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">BradleyTerry::makeIpx</a>(<span class="keyword">const</span> std::string&amp; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d7c7a857bff7d91a532c811ecaf08a2">kisen_filename</a>) 
+<a name="l00101"></a>00101 {
+<a name="l00102"></a>00102   std::string result = kisen_filename;
+<a name="l00103"></a>00103   <span class="keywordtype">size_t</span> p = result.find(<span class="stringliteral">".kif"</span>);
+<a name="l00104"></a>00104   assert(p != result.npos);
+<a name="l00105"></a>00105   result.replace(p, 4, <span class="stringliteral">".ipx"</span>);
+<a name="l00106"></a>00106   <span class="keywordflow">return</span> result;
+<a name="l00107"></a>00107 }
+<a name="l00108"></a>00108 
+<a name="l00109"></a>00109 <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d1157dfbd6ef58aa5072c88f2d3ba7b">osl::rating::</a>
+<a name="l00110"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d1157dfbd6ef58aa5072c88f2d3ba7b">00110</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d1157dfbd6ef58aa5072c88f2d3ba7b">BradleyTerry::accumulate</a>(<span class="keywordtype">size_t</span> g, <span class="keywordtype">size_t</span> first, <span class="keywordtype">size_t</span> last, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a>&amp; wins, std::valarray&lt;long double&gt;&amp; denominator)<span class="keyword"> const</span>
+<a name="l00111"></a>00111 <span class="keyword"></span>{
+<a name="l00112"></a>00112   assert(wins.size() == <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a0bcb4e77135854c823405586d6e08">featureSize</a>());
+<a name="l00113"></a>00113   KisenFile kisen_file(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d7c7a857bff7d91a532c811ecaf08a2">kisen_filename</a>.c_str());
+<a name="l00114"></a>00114   KisenIpxFile ipx(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">makeIpx</a>(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d7c7a857bff7d91a532c811ecaf08a2">kisen_filename</a>));
+<a name="l00115"></a>00115   <span class="keywordtype">size_t</span> skip = 0;
+<a name="l00116"></a>00116   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=first; i&lt;last; i++) {
+<a name="l00117"></a>00117     <span class="keywordflow">if</span> ((i % 4000) == 0)
+<a name="l00118"></a>00118       std::cerr &lt;&lt; <span class="stringliteral">"."</span>;
+<a name="l00119"></a>00119     <span class="keywordflow">if</span> (ipx.getRating(i, <a class="code" href="namespaceosl.html">BLACK</a>) &lt; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#afe9ae1cda10e1c90184ccc72b7dc77bb">min_rating</a> 
+<a name="l00120"></a>00120         || ipx.getRating(i, <a class="code" href="namespaceosl.html">WHITE</a>) &lt; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#afe9ae1cda10e1c90184ccc72b7dc77bb">min_rating</a>) {
+<a name="l00121"></a>00121       ++skip;
+<a name="l00122"></a>00122       <span class="keywordflow">continue</span>;
+<a name="l00123"></a>00123     }
+<a name="l00124"></a>00124     <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(kisen_file.getInitialState());
+<a name="l00125"></a>00125     <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a> env;
+<a name="l00126"></a>00126     env.make(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00127"></a>00127     <span class="keyword">const</span> vector&lt;Move&gt; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>=kisen_file.getMoves(i+<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adb84216c75da157172c0beae9901d122">kisen_start</a>);
+<a name="l00128"></a>00128     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;moves.size(); j++) {
+<a name="l00129"></a>00129       <span class="keywordflow">if</span> (j&lt;2)
+<a name="l00130"></a>00130         <span class="keywordflow">goto</span> next;
+<a name="l00131"></a>00131       {
+<a name="l00132"></a>00132         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn = <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.getTurn();
+<a name="l00133"></a>00133         <span class="keywordflow">if</span> (! EffectUtil::isKingInCheck(turn, <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00134"></a>00134             &amp;&amp; <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmate.html">ImmediateCheckmate::hasCheckmateMove</a>(turn, <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>))
+<a name="l00135"></a>00135           <span class="keywordflow">break</span>;
+<a name="l00136"></a>00136       }
+<a name="l00137"></a>00137       <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html">addPosition</a>(g, <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, env, moves[j], wins, denominator))
+<a name="l00138"></a>00138         <span class="keywordflow">break</span>;
+<a name="l00139"></a>00139     next:
+<a name="l00140"></a>00140       ApplyMoveOfTurn::doMove(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, moves[j]);
+<a name="l00141"></a>00141       env.update(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, moves[j]);
+<a name="l00142"></a>00142     }
+<a name="l00143"></a>00143   }
+<a name="l00144"></a>00144   <span class="keywordflow">return</span> skip;
+<a name="l00145"></a>00145 }
+<a name="l00146"></a>00146 
+<a name="l00147"></a>00147 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0f9933868c4b07dd89168d986a676ce6">osl::rating::</a>
+<a name="l00148"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0f9933868c4b07dd89168d986a676ce6">00148</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0f9933868c4b07dd89168d986a676ce6">BradleyTerry::update</a>(<span class="keywordtype">size_t</span> g)
+<a name="l00149"></a>00149 {
+<a name="l00150"></a>00150   std::valarray&lt;valarray_t&gt; wins(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a216f5aeb1fc4ef4b6dd6532aa3bb8626">valarray_t</a>(0.0, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a0bcb4e77135854c823405586d6e08">featureSize</a>()), <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>);
+<a name="l00151"></a>00151   std::valarray&lt;std::valarray&lt;long double&gt; &gt; denominator(std::valarray&lt;long double&gt;(0.0, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a0bcb4e77135854c823405586d6e08">featureSize</a>()), <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>);
+<a name="l00152"></a>00152   assert(wins.size() == <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>);
+<a name="l00153"></a>00153 
+<a name="l00154"></a>00154   KisenFile kisen_file(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d7c7a857bff7d91a532c811ecaf08a2">kisen_filename</a>.c_str());
+<a name="l00155"></a>00155   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a>==0)
+<a name="l00156"></a>00156     <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a>=kisen_file.size();
+<a name="l00157"></a>00157   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a> == 1) {
+<a name="l00158"></a>00158     <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a1d1157dfbd6ef58aa5072c88f2d3ba7b">accumulate</a>(g, 0, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a>, wins[0], denominator[0]);
+<a name="l00159"></a>00159   }
+<a name="l00160"></a>00160   <span class="keywordflow">else</span> {
+<a name="l00161"></a>00161     <span class="keywordtype">size_t</span> cur = 0;
+<a name="l00162"></a>00162     <span class="keywordtype">size_t</span> last = <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a>, step = (last - cur)/<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>;
+<a name="l00163"></a>00163     boost::ptr_vector&lt;boost::thread&gt; threads;  
+<a name="l00164"></a>00164     std::valarray&lt;size_t&gt; skip((<span class="keywordtype">size_t</span>)0, <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>);
+<a name="l00165"></a>00165     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>; ++i, cur += step) {
+<a name="l00166"></a>00166       <span class="keywordtype">size_t</span> next = (i+1 == num_cpus) ? last : cur + step;
+<a name="l00167"></a>00167       threads.push_back(<span class="keyword">new</span> boost::thread(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#adbc148eaddd341d7ae4d07c9e9e33bfd">Thread</a>(<span class="keyword">this</span>, g, cur, next, &amp;wins[i], &amp;denominator[i], &amp;skip[i])));
+<a name="l00168"></a>00168     }
+<a name="l00169"></a>00169     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;num_cpus; ++i) 
+<a name="l00170"></a>00170       threads[i].join();
+<a name="l00171"></a>00171     <span class="keywordflow">if</span> (g == 0)
+<a name="l00172"></a>00172       std::cerr &lt;&lt; <span class="stringliteral">"skip "</span> &lt;&lt; skip.sum() &lt;&lt; <span class="stringliteral">" / "</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a13f803f2b68d21fcb3eb817d9603a233">num_records</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00173"></a>00173   }
+<a name="l00174"></a>00174   <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> range = <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">range</a>(g);
+<a name="l00175"></a>00175   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> f=range.first; f&lt;range.second; ++f) {
+<a name="l00176"></a>00176     <span class="keyword">const</span> <span class="keywordtype">int</span> NPRIOR = 10; <span class="comment">// assume NPRIOR wins, NPRIOR losses</span>
+<a name="l00177"></a>00177     <span class="keywordtype">double</span> sum_win = NPRIOR;
+<a name="l00178"></a>00178     <span class="keywordtype">long</span> <span class="keywordtype">double</span> sum_denom = (1.0 / (<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(f) + 1.0)) * 2 * NPRIOR;
+<a name="l00179"></a>00179     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#ab9bc8f0a14b224224453900894bbda8f">num_cpus</a>; ++i) {
+<a name="l00180"></a>00180       sum_win += wins[i][f];
+<a name="l00181"></a>00181       sum_denom += denominator[i][f];
+<a name="l00182"></a>00182     }
+<a name="l00183"></a>00183 <span class="preprocessor">#ifdef DEBUG</span>
+<a name="l00184"></a>00184 <span class="preprocessor"></span>    std::cerr &lt;&lt; <span class="stringliteral">"  "</span> &lt;&lt; std::setw(14) &lt;&lt; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aa10ab5a6368ebf29f31ce9cd69b01671">feature</a>(f).<a class="code" href="classosl_1_1rating_1_1Feature.html#a633f229cb7715c93802ab6d839e11a86">name</a>() 
+<a name="l00185"></a>00185               &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(f) &lt;&lt; <span class="stringliteral">" =&gt; "</span> &lt;&lt; sum_win/sum_denom
+<a name="l00186"></a>00186               &lt;&lt; <span class="stringliteral">"  "</span> &lt;&lt; sum_win &lt;&lt; <span class="stringliteral">" / "</span> &lt;&lt; sum_denom
+<a name="l00187"></a>00187               &lt;&lt; <span class="stringliteral">"  "</span> &lt;&lt; 400*log10(sum_win/sum_denom) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00188"></a>00188 <span class="preprocessor">#endif</span>
+<a name="l00189"></a>00189 <span class="preprocessor"></span>    <span class="comment">// update</span>
+<a name="l00190"></a>00190     <span class="keywordflow">if</span> (sum_denom)
+<a name="l00191"></a>00191       <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aacacafdb8bb79ba96f3fa54ea807e090">setWeight</a>(f, sum_win/sum_denom);
+<a name="l00192"></a>00192     assert(! std::isinf(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(f)));
+<a name="l00193"></a>00193     assert(! std::isnan(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a51a713374a4a14f1126cdad4614b1a24">weight</a>(f)));
+<a name="l00194"></a>00194   }
+<a name="l00195"></a>00195   
+<a name="l00196"></a>00196   <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a358c7e03251695856a1624d1972177a5">showGroup</a>(std::cerr, g);
+<a name="l00197"></a>00197 }
+<a name="l00198"></a>00198 
+<a name="l00199"></a>00199 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aee2a6ea2e4e1b0448b3183dc2c7bda69">osl::rating::</a>
+<a name="l00200"></a><a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aee2a6ea2e4e1b0448b3183dc2c7bda69">00200</a> <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aee2a6ea2e4e1b0448b3183dc2c7bda69">BradleyTerry::iterate</a>()
+<a name="l00201"></a>00201 {
+<a name="l00202"></a>00202   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j=0; j&lt;16; ++j) {
+<a name="l00203"></a>00203     std::cerr &lt;&lt; <span class="stringliteral">"\nnew iteration "</span> &lt;&lt; j &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00204"></a>00204     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6201db105a633b5522dd2fba137d96b8">groupSize</a>(); ++i) {
+<a name="l00205"></a>00205       <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a0f9933868c4b07dd89168d986a676ce6">update</a>(i);
+<a name="l00206"></a>00206       <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#a4497110c4bd978f7cb753c975aa7bf2f">features</a>.<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a48c884f88bbd51a428b50b80c94a2484">save</a>(<a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aeb4c83a1b9e6a0bddb4736583ffe7f1c">output_directory</a>, i); 
+<a name="l00207"></a>00207       <span class="keywordflow">if</span> ((<span class="keywordtype">int</span>)(i+1) == <a class="code" href="classosl_1_1rating_1_1BradleyTerry.html#aaf25f85004cb64781d4f860c6b94bbb9">fix_group</a>)
+<a name="l00208"></a>00208         <span class="keywordflow">break</span>;
+<a name="l00209"></a>00209     }
+<a name="l00210"></a>00210   }
+<a name="l00211"></a>00211 }
+<a name="l00212"></a>00212 
+<a name="l00213"></a>00213 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00214"></a>00214 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00215"></a>00215 <span class="comment">// ;;; mode:c++</span>
+<a name="l00216"></a>00216 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00217"></a>00217 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

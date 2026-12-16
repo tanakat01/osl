@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>simpleHashRecord.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>simpleHashRecord.cc</h1><a href="simpleHashRecord_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* simpleHashRecord.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;map&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iomanip&gt;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#4821009b77c923a42ab761b54236f33c">osl::search::</a>
+<a name="l00010"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#4821009b77c923a42ab761b54236f33c">00010</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#4821009b77c923a42ab761b54236f33c">SimpleHashRecord::dump</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>)<span class="keyword"> const</span>
+<a name="l00011"></a>00011 <span class="keyword"></span>{
+<a name="l00012"></a>00012   os &lt;&lt; <span class="stringliteral">"SimpleHashRecord "</span> &lt;&lt; <span class="keyword">this</span> 
+<a name="l00013"></a>00013      &lt;&lt; <span class="stringliteral">" node_count "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#0ff8712e3d2c516cd2185b001e7a9e5c">nodeCount</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00014"></a>00014   os &lt;&lt; <span class="stringliteral">"best move "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(<a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>())
+<a name="l00015"></a>00015             &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>()
+<a name="l00016"></a>00016             &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a> &lt;&lt; <span class="stringliteral">"\t"</span>;
+<a name="l00017"></a>00017   os &lt;&lt; <span class="stringliteral">"limit: l "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#5e2eecd3bad626b3f85d4771ddbd694e">lower_limit</a> &lt;&lt; <span class="stringliteral">" u "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#01215a8580dd18694c093862b0913dea">upper_limit</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00018"></a>00018   os &lt;&lt; <span class="stringliteral">"in_check "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#b20eb9cf009470cdafd660fa5a2bfabe">is_king_in_check</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00019"></a>00019   os &lt;&lt; <span class="stringliteral">"tried oracle "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>.<a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html#879b01d851fac67b6b6d98b19e53a86b">proof</a> 
+<a name="l00020"></a>00020      &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>.<a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html#add680ffae094aca313257148b7b6b58">proof_last_move</a>
+<a name="l00021"></a>00021      &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>.<a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html#d466ff93147bd9d9d95ef86ad6d4f872">disproof</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00022"></a>00022   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#8cc2bf1b92b9151cdd707a89ae810ee5">hasLowerBound</a>(0))
+<a name="l00023"></a>00023     os &lt;&lt;  <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#de1efd5c5f637c1ce5edc687f98127a8" title="手番のプレイヤからみた評価値の下限">lowerBound</a>();
+<a name="l00024"></a>00024   <span class="keywordflow">else</span> 
+<a name="l00025"></a>00025     os &lt;&lt; <span class="stringliteral">"*"</span>;
+<a name="l00026"></a>00026   os &lt;&lt; <span class="stringliteral">" &lt; "</span>;
+<a name="l00027"></a>00027   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#e46c90a2b4ed8f3149b7d740689c5a92">hasUpperBound</a>(0))
+<a name="l00028"></a>00028     os &lt;&lt;  <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#53414c7b46e1218a19cd50d69bbb80e3" title="手番のプレイヤからみた評価値の上限">upperBound</a>();
+<a name="l00029"></a>00029   <span class="keywordflow">else</span> 
+<a name="l00030"></a>00030     os &lt;&lt; <span class="stringliteral">"*"</span>;
+<a name="l00031"></a>00031   os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00032"></a>00032   os &lt;&lt; <span class="stringliteral">"moves "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#1fd6fd8dad5d717a802c4a4a2d695cc1" title="moves を更新したときのlimit">limit_of_moves</a> &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#45305b9f5426539bf7bf5de9385ffefd" title="moves を作った時に使ったカテゴリ">used_categories</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00033"></a>00033   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#d33a44d260cc4de3054402db8086c349">dump</a>(os);
+<a name="l00034"></a>00034   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#211a9222f4761222c19276d06251725b">dump</a>(os);
+<a name="l00035"></a>00035 }
+<a name="l00036"></a>00036 
+<a name="l00037"></a>00037 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#558c699e52fa70091d12635e19ac7e1e">osl::search::</a>
+<a name="l00038"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#558c699e52fa70091d12635e19ac7e1e">00038</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#558c699e52fa70091d12635e19ac7e1e">SimpleHashRecord::dumpNodeCount</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keywordtype">size_t</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a>)<span class="keyword"> const</span>
+<a name="l00039"></a>00039 <span class="keyword"></span>{
+<a name="l00040"></a>00040   os &lt;&lt; <span class="stringliteral">"total: "</span> &lt;&lt; <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#bd54e983e537ee7b0ba74523211bdc4a" title="CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる">search_nodes</a> &lt;&lt; <span class="stringliteral">"\t"</span>;
+<a name="l00041"></a>00041   <span class="keywordflow">if</span> (search_nodes) {
+<a name="l00042"></a>00042     <span class="keyword">const</span> <span class="keywordtype">double</span> total = search_nodes;
+<a name="l00043"></a>00043     <span class="keyword">typedef</span> std::multimap&lt;double, SearchMove, std::greater&lt;double&gt; &gt; <a class="code" href="repetitionCounter_8cc.html">map_t</a>;
+<a name="l00044"></a>00044     map_t m;
+<a name="l00045"></a>00045     <a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1const__range.html">SearchMoveSet::const_range</a> r(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>());
+<a name="l00046"></a>00046     <span class="keywordflow">for</span> (SearchMoveSet::const_iterator p=r.<a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1const__range.html#f8b4d766bc887aa9ce5a3eb0aad3a853">first</a>; p!=r.<a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1const__range.html#c2a762ff8ab32598d223c5bc296be001">last</a>; ++p)
+<a name="l00047"></a>00047     {
+<a name="l00048"></a>00048       <span class="keywordflow">if</span> (p-&gt;record)
+<a name="l00049"></a>00049         m.insert(std::make_pair(p-&gt;record-&gt;nodeCount()/total, *p));
+<a name="l00050"></a>00050     }
+<a name="l00051"></a>00051     <span class="keywordtype">size_t</span> i=0;
+<a name="l00052"></a>00052     <span class="keywordflow">for</span> (map_t::const_iterator p=m.begin(); p!=m.end() &amp;&amp; i &lt; max; ++p, ++i)
+<a name="l00053"></a>00053     {
+<a name="l00054"></a>00054       os &lt;&lt; std::setprecision(3) &lt;&lt; p-&gt;first * 100.0
+<a name="l00055"></a>00055          &lt;&lt; <span class="stringliteral">"% "</span> &lt;&lt; <a class="code" href="pairdiff_8cc.html#2ee10b79c586bc58615ea8b14715c875">record::csa::show</a>(p-&gt;second.getMove()) &lt;&lt; <span class="stringliteral">"\t"</span>;
+<a name="l00056"></a>00056     }
+<a name="l00057"></a>00057   }
+<a name="l00058"></a>00058   os &lt;&lt; std::endl;
+<a name="l00059"></a>00059 }
+<a name="l00060"></a>00060 
+<a name="l00061"></a>00061 <span class="keywordtype">double</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d9244f44975211c399e8f1f22f747688">osl::search::</a>
+<a name="l00062"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d9244f44975211c399e8f1f22f747688">00062</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d9244f44975211c399e8f1f22f747688">SimpleHashRecord::nodeRatio</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00063"></a>00063 <span class="keyword"></span>{
+<a name="l00064"></a>00064   <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *recorded = <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#5721ce4c7b3f17f23c4337aaefcf4685">find</a>(move);
+<a name="l00065"></a>00065   <span class="keywordflow">if</span> (! recorded || ! recorded-&gt;<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>)
+<a name="l00066"></a>00066     <span class="keywordflow">return</span> 0.0;
+<a name="l00067"></a>00067   <span class="keywordflow">return</span> recorded-&gt;<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#0ff8712e3d2c516cd2185b001e7a9e5c">nodeCount</a>() / (double)<a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#bd54e983e537ee7b0ba74523211bdc4a" title="CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる">search_nodes</a>;
+<a name="l00068"></a>00068 }
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070 <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">osl::search::</a>
+<a name="l00071"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">00071</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">SimpleHashRecord::sumOfNodeCountOfChildren</a>()<span class="keyword"> const</span>
+<a name="l00072"></a>00072 <span class="keyword"></span>{
+<a name="l00073"></a>00073   <span class="keywordtype">size_t</span> sum = 0;
+<a name="l00074"></a>00074   <a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1const__range.html">SearchMoveSet::const_range</a> r(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>());
+<a name="l00075"></a>00075   <span class="keywordflow">for</span> (SearchMoveSet::const_iterator p=r.<a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1const__range.html#f8b4d766bc887aa9ce5a3eb0aad3a853">first</a>; p!=r.<a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1const__range.html#c2a762ff8ab32598d223c5bc296be001">last</a>; ++p)
+<a name="l00076"></a>00076   {
+<a name="l00077"></a>00077     <span class="keywordflow">if</span> (p-&gt;record)
+<a name="l00078"></a>00078       sum += p-&gt;record-&gt;nodeCount();
+<a name="l00079"></a>00079   }
+<a name="l00080"></a>00080   <span class="keywordflow">return</span> sum;
+<a name="l00081"></a>00081 }
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#eff120bffcf006baea90f7d3edc5b430">osl::search::</a>
+<a name="l00084"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#eff120bffcf006baea90f7d3edc5b430">00084</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#eff120bffcf006baea90f7d3edc5b430">SimpleHashRecord::setSumNodeCountOfChildren</a>()
+<a name="l00085"></a>00085 {
+<a name="l00086"></a>00086   <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#bd54e983e537ee7b0ba74523211bdc4a" title="CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる">search_nodes</a> = <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#6ae4f460e8577916dfe1a392a6b0b20d">sumOfNodeCountOfChildren</a>();
+<a name="l00087"></a>00087 }
+<a name="l00088"></a>00088 
+<a name="l00089"></a>00089 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#727c5480bc27054ddb0cdf19920c0a6b" title="SimpleHashTable::migrate で利用">osl::search::</a>
+<a name="l00090"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#727c5480bc27054ddb0cdf19920c0a6b">00090</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#727c5480bc27054ddb0cdf19920c0a6b" title="SimpleHashTable::migrate で利用">SimpleHashRecord::copyFrom</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a>&amp; src)
+<a name="l00091"></a>00091 {
+<a name="l00092"></a>00092   *<span class="keyword">this</span> = src;
+<a name="l00093"></a>00093   <span class="comment">// clear limitations</span>
+<a name="l00094"></a>00094   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a> = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a>, 1);
+<a name="l00095"></a>00095   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a> = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a>, 1);
+<a name="l00096"></a>00096   <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#bd54e983e537ee7b0ba74523211bdc4a" title="CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる">search_nodes</a> = 0;
+<a name="l00097"></a>00097   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a> = <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a>();
+<a name="l00098"></a>00098   <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a> = <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a>();
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100   <a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1range.html">SearchMoveSet::range</a> r(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>());
+<a name="l00101"></a>00101   <span class="keywordflow">for</span> (SearchMoveSet::iterator p=r.<a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1range.html#6b4fdb5a9b2dccc78355132ed5816ebd">first</a>; p!=r.<a class="code" href="structosl_1_1search_1_1SearchMoveSet_1_1range.html#c2791651d95720e85cbe15b487e66eb6">last</a>; ++p)
+<a name="l00102"></a>00102   {
+<a name="l00103"></a>00103     p-&gt;record = 0;
+<a name="l00104"></a>00104   }
+<a name="l00105"></a>00105 }
+<a name="l00106"></a>00106 
+<a name="l00107"></a>00107 
+<a name="l00108"></a>00108 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#60ac4e0f34ec4088df801b60c361ed2b" title="SimpleHashTable::migrate で利用">osl::search::</a>
+<a name="l00109"></a><a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#60ac4e0f34ec4088df801b60c361ed2b">00109</a> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#60ac4e0f34ec4088df801b60c361ed2b" title="SimpleHashTable::migrate で利用">SimpleHashRecord::fixBestMove</a>()
+<a name="l00110"></a>00110 {
+<a name="l00111"></a>00111   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#0799b730a198f9f36921f891ef9b787c">bestMove</a>().record)
+<a name="l00112"></a>00112   {
+<a name="l00113"></a>00113     <a class="code" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *stored_move = <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#69520e60d50a25757c566b77e6214e3c">moves</a>().<a class="code" href="classosl_1_1search_1_1SearchMoveSet.html#5721ce4c7b3f17f23c4337aaefcf4685">find</a>(<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#0799b730a198f9f36921f891ef9b787c">bestMove</a>().getMove());
+<a name="l00114"></a>00114     <a class="code" href="structosl_1_1search_1_1SimpleHashRecordBase.html#14a21d33afd06ad2a3c2ffb013c91f03">best_move</a>.<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a> = stored_move-&gt;<a class="code" href="structosl_1_1search_1_1SearchMove.html#b072b31835dc59fe2497e48e2e2f9269">record</a>;
+<a name="l00115"></a>00115   }
+<a name="l00116"></a>00116 }
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118 
+<a name="l00119"></a>00119 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00120"></a>00120 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00121"></a>00121 <span class="comment">// ;;; mode:c++</span>
+<a name="l00122"></a>00122 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00123"></a>00123 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

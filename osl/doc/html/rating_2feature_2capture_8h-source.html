@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>capture.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>capture.h</h1><a href="rating_2feature_2capture_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* capture.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _CAPTURE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _CAPTURE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="feature_8h.html">osl/rating/feature.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="see_8h.html">osl/eval/see.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="shadowEffect_8h.html">osl/effect_util/shadowEffect.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="additionalEffect_8h.html">osl/effect_util/additionalEffect.h</a>"</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">namespace </span>rating
+<a name="l00014"></a>00014   {
+<a name="l00015"></a><a class="code" href="classosl_1_1rating_1_1Capture.html">00015</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1Capture.html">Capture</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>
+<a name="l00016"></a>00016     {
+<a name="l00017"></a>00017     <span class="keyword">public</span>:
+<a name="l00018"></a><a class="code" href="classosl_1_1rating_1_1Capture.html">00018</a>       <span class="keyword">enum</span> { <a class="code" href="classosl_1_1rating_1_1Capture.html">INF</a> = 999999 };
+<a name="l00019"></a>00019     <span class="keyword">private</span>:
+<a name="l00020"></a><a class="code" href="classosl_1_1rating_1_1Capture.html#aba58805ce2b586dbc69a6c735c7e03b0">00020</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#ab21b1eebd2874cd79b7f28e67efc8f31">first</a>, <a class="code" href="classosl_1_1rating_1_1Capture.html#aba58805ce2b586dbc69a6c735c7e03b0">last</a>;
+<a name="l00021"></a>00021       <span class="keyword">static</span> <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1rating_1_1Feature.html#a633f229cb7715c93802ab6d839e11a86">name</a>(<span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#ab21b1eebd2874cd79b7f28e67efc8f31">first</a>, <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#aba58805ce2b586dbc69a6c735c7e03b0">last</a>);
+<a name="l00022"></a>00022     <span class="keyword">public</span>:
+<a name="l00023"></a><a class="code" href="classosl_1_1rating_1_1Capture.html#a1fa53562c9e02aeba77895139857abea">00023</a>       <a class="code" href="classosl_1_1rating_1_1Capture.html#a1fa53562c9e02aeba77895139857abea">Capture</a>(<span class="keywordtype">int</span> f, <span class="keywordtype">int</span> l) : <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>(<a class="code" href="classosl_1_1rating_1_1Feature.html#a633f229cb7715c93802ab6d839e11a86">name</a>(f, l)), <a class="code" href="classosl_1_1rating_1_1Capture.html#ab21b1eebd2874cd79b7f28e67efc8f31">first</a>(f), <a class="code" href="classosl_1_1rating_1_1Capture.html#aba58805ce2b586dbc69a6c735c7e03b0">last</a>(l) {}
+<a name="l00024"></a><a class="code" href="classosl_1_1rating_1_1Capture.html#a46b92b2ebbe7484d6496d2f6cc1cf395">00024</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#a46b92b2ebbe7484d6496d2f6cc1cf395">see</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)
+<a name="l00025"></a>00025       {
+<a name="l00026"></a>00026         <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#a46b92b2ebbe7484d6496d2f6cc1cf395">see</a> = See::see(state, move, env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#a7ee91bf5df121f2791cccee977ba3fa">my_pin</a>, env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#6ce09f65bf25ad17f6c21e4e57e83644">op_pin</a>);
+<a name="l00027"></a>00027         see = see*100/128;
+<a name="l00028"></a>00028         <span class="keywordflow">return</span> see;
+<a name="l00029"></a>00029       }
+<a name="l00030"></a><a class="code" href="classosl_1_1rating_1_1Capture.html#a0d4d2659a5ca72c8c0db14b2c6f1a9bc">00030</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#a0d4d2659a5ca72c8c0db14b2c6f1a9bc">match</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00031"></a>00031 <span class="keyword">      </span>{
+<a name="l00032"></a>00032         <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#a46b92b2ebbe7484d6496d2f6cc1cf395">see</a> = this-&gt;<a class="code" href="classosl_1_1rating_1_1Capture.html#a46b92b2ebbe7484d6496d2f6cc1cf395">see</a>(state, move, env);
+<a name="l00033"></a>00033         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1Capture.html#ab21b1eebd2874cd79b7f28e67efc8f31">first</a> &lt;= see &amp;&amp; see &lt; <a class="code" href="classosl_1_1rating_1_1Capture.html#aba58805ce2b586dbc69a6c735c7e03b0">last</a>;
+<a name="l00034"></a>00034       }
+<a name="l00035"></a>00035     };
+<a name="l00036"></a>00036 
+<a name="l00037"></a><a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html">00037</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html">ShadowEffect1</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>
+<a name="l00038"></a>00038     {
+<a name="l00039"></a>00039     <span class="keyword">public</span>:
+<a name="l00040"></a><a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html#a104a54cecd71120f917f1ba85989169e">00040</a>       <a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html#a104a54cecd71120f917f1ba85989169e">ShadowEffect1</a>() : <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>(<span class="stringliteral">"ShadowEffect1"</span>) {}
+<a name="l00041"></a><a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html#ad314ddd7c8981943698ca2bbcfb0b59e">00041</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1ShadowEffect1.html#ad314ddd7c8981943698ca2bbcfb0b59e">match</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp;)<span class="keyword"> const</span>
+<a name="l00042"></a>00042 <span class="keyword">      </span>{
+<a name="l00043"></a>00043         <span class="keywordflow">return</span> ShadowEffect::count2(state, move.<a class="code" href="classosl_1_1Move.html">to</a>(), move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>()) == 1;
+<a name="l00044"></a>00044       }
+<a name="l00045"></a>00045     };
+<a name="l00046"></a>00046 
+<a name="l00047"></a><a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html">00047</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html">ShadowEffect2</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>
+<a name="l00048"></a>00048     {
+<a name="l00049"></a>00049     <span class="keyword">public</span>:
+<a name="l00050"></a><a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html#a424d3180b67b01109a4d73ff11a1d9e9">00050</a>       <a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html#a424d3180b67b01109a4d73ff11a1d9e9">ShadowEffect2</a>() : <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>(<span class="stringliteral">"ShadowEffect2"</span>) {}
+<a name="l00051"></a><a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html#a50d44ded0e0637770541e565418cbaee">00051</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1ShadowEffect2.html#a50d44ded0e0637770541e565418cbaee">match</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp;)<span class="keyword"> const</span>
+<a name="l00052"></a>00052 <span class="keyword">      </span>{
+<a name="l00053"></a>00053         <span class="keywordflow">return</span> ShadowEffect::count2(state, move.<a class="code" href="classosl_1_1Move.html">to</a>(), move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>()) == 2;
+<a name="l00054"></a>00054       }
+<a name="l00055"></a>00055     };
+<a name="l00056"></a>00056 
+<a name="l00057"></a><a class="code" href="classosl_1_1rating_1_1ContinueCapture.html">00057</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1ContinueCapture.html">ContinueCapture</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>
+<a name="l00058"></a>00058     {
+<a name="l00059"></a>00059     <span class="keyword">public</span>:
+<a name="l00060"></a><a class="code" href="classosl_1_1rating_1_1ContinueCapture.html#a574ef4112d593ce8034c86e7c8ec8a62">00060</a>       <a class="code" href="classosl_1_1rating_1_1ContinueCapture.html#a574ef4112d593ce8034c86e7c8ec8a62">ContinueCapture</a>() : <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>(<span class="stringliteral">"Cont.C"</span>) {}
+<a name="l00061"></a><a class="code" href="classosl_1_1rating_1_1ContinueCapture.html">00061</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1ContinueCapture.html">match</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00062"></a>00062 <span class="keyword">      </span>{
+<a name="l00063"></a>00063         <span class="keywordflow">return</span> env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.hasLastMove(2) &amp;&amp; env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.lastMove(2).to() == move.<a class="code" href="classosl_1_1Move.html">from</a>()
+<a name="l00064"></a>00064           &amp;&amp; move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>() != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>;
+<a name="l00065"></a>00065       }
+<a name="l00066"></a>00066     };
+<a name="l00067"></a>00067 
+<a name="l00069"></a><a class="code" href="classosl_1_1rating_1_1DropCaptured.html">00069</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1rating_1_1DropCaptured.html" title="取った駒をすぐ使う">DropCaptured</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a>
+<a name="l00070"></a>00070     {
+<a name="l00071"></a><a class="code" href="classosl_1_1rating_1_1DropCaptured.html#abeba9bbece0040ac0b53a5f096a95196">00071</a>       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1rating_1_1DropCaptured.html#abeba9bbece0040ac0b53a5f096a95196">ptype</a>;
+<a name="l00072"></a>00072     <span class="keyword">public</span>:
+<a name="l00073"></a>00073       <a class="code" href="classosl_1_1rating_1_1DropCaptured.html#a0a2b08d46fca12e6b4cf1ebe2fea68c1">DropCaptured</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="classosl_1_1rating_1_1DropCaptured.html#abeba9bbece0040ac0b53a5f096a95196">ptype</a>);
+<a name="l00074"></a><a class="code" href="classosl_1_1rating_1_1DropCaptured.html">00074</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1DropCaptured.html">match</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keyword">const</span> <a class="code" href="structosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env)<span class="keyword"> const</span>
+<a name="l00075"></a>00075 <span class="keyword">      </span>{
+<a name="l00076"></a>00076         <span class="keywordflow">return</span> move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>() &amp;&amp; move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() == <a class="code" href="classosl_1_1rating_1_1DropCaptured.html#abeba9bbece0040ac0b53a5f096a95196">ptype</a>
+<a name="l00077"></a>00077           &amp;&amp; env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.hasLastMove(2) &amp;&amp; env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.lastMove(2).isNormal()
+<a name="l00078"></a>00078           &amp;&amp; env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.lastMove(2).capturePtype() != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>
+<a name="l00079"></a>00079           &amp;&amp; <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(env.<a class="code" href="structosl_1_1rating_1_1RatingEnv.html#5285408299c93aa85f2eb4e4368286ea">history</a>.lastMove(2).capturePtype()) == <a class="code" href="classosl_1_1rating_1_1DropCaptured.html#abeba9bbece0040ac0b53a5f096a95196">ptype</a>;
+<a name="l00080"></a>00080       }
+<a name="l00081"></a>00081     };
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   }
+<a name="l00084"></a>00084 }
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086 
+<a name="l00087"></a>00087 <span class="preprocessor">#endif </span><span class="comment">/* _CAPTURE_H */</span>
+<a name="l00088"></a>00088 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00089"></a>00089 <span class="comment">// ;;; mode:c++</span>
+<a name="l00090"></a>00090 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00091"></a>00091 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

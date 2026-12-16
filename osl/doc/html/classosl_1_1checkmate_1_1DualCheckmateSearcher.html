@@ -1,0 +1,1494 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</h1><!-- doxytag: class="osl::checkmate::DualCheckmateSearcher" -->両方の Player の詰みを扱える詰将棋.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;に対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1DualCheckmateSearcher__inherit__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1DualCheckmateSearcher_3_01Table_00_01HEstimator_00_01CostEstimator_01_4__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1checkmate_1_1DualCheckmateSearcher_3_01Table_00_01HEstimator_00_01CostEstimator_01_4__inherit__map">
+<area shape="rect" href="structosl_1_1game__playing_1_1SearchPlayer_1_1CheckmateSearcher.html" title="osl::game_playing::SearchPlayer::CheckmateSearcher\&lt; \&gt;" alt="" coords="609,5,1001,32"><area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="osl::checkmate::DualCheckmateSearcher\&lt; &#160;\&gt;" alt="" coords="649,56,961,83"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1DualCheckmateSearcher__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1DualCheckmateSearcher_3_01Table_00_01HEstimator_00_01CostEstimator_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1DualCheckmateSearcher_3_01Table_00_01HEstimator_00_01CostEstimator_01_4__coll__map">
+<area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="140,27,820,53"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1checkmate_1_1DualCheckmateSearcher-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef Table&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">CheckmateSearcher</a><br>
+&lt; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>, HEstimator, <br>
+CostEstimator &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#55fbca946edd3ef38c7dae295098545b">checkmate_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">OracleProver</a>&lt; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#ce5b531dc7b2f73c31cec9b5ae37b7b8">prover_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="classosl_1_1checkmate_1_1OracleDisprover.html">OracleDisprover</a>&lt; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#a9055058577c94e868e37816afbfa81a">disprover_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#8e3c9284e3515d41d2531d9829212bbc">DualCheckmateSearcher</a> (size_t total_node_limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#9a448a0e54e5b2f360d72c2e8d327827">~DualCheckmateSearcher</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f2f92ff336ef1259fd023eaa5d4a129b">setVerbose</a> (bool <a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a>=true)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#cb5b383c3dda38c3d15eff51a501a86f">isWinningStateByOracle</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, unsigned short &amp;oracle_age, int node_limit=0)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#ecd1e66b3a62c149b9541c8e99e0c919">isNotWinningStateByOracle</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, unsigned short &amp;oracle_age)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#9e0764470659bce5ff5290e1cabfec4c">isWinningStateByOracleLastMove</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, unsigned short &amp;oracle_age, int node_limit=0)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#373e012313746a58ed39717bb69149fd">isWinningStateByOracleLastMove</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move, unsigned short &amp;age)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a> (int node_limit, NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;oracle_age, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a> (int node_limit, NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;oracle_age, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#627302a4985a380aa8bd04387b6b353e">isWinningState</a> (int node_limit, NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#fcab49547022b1b235671005409d1212">isLosingState</a> (int node_limit, NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#e2182a6f9c71eaca06862cecc5c748b4">isLosingState</a> (int node_limit, NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> last_move=Move::INVALID())</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">checkmate_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#e3a06a5742d3e3627481de000550b154">searcher</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#c914b3e244400eb5047e98f8b916a32f">getTable</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#48b693439708476da42b36a065131f09">getTable</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#66d918918297ec6a04deb2404ef52e2d">mainNodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#5f8552755a80494616b21223d025d0b2">totalNodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#a3012186e55587dc1635f0981e01056a">writeRootHistory</a> (const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;counter, const MoveStack &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#ed766cd087e2010a66cf7463488d2752">undoWriteRootHistory</a> (const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;counter, const MoveStack &amp;<a class="el" href="ratingstat_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>, const SimpleState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#32cd614d213bb00fc080393405b81b16">get</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#cd5770e262cacd6c2e0b29346504357f">get</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1SharedOracles.html">SharedOracles</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#ae50ef1f36683ac4d786567e9cea4407">oracles</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#462a196afb754edd3f943bb93167539a">isWinningStateByOracle</a> (int node_limit, NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move, <a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; P &gt; oracle)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#5abbe06daf02c3ae2752dfa4a9234dbb">isNotWinningStateByOracle</a> (NumEffectState &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, const HashKey &amp;key, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path, const <a class="el" href="structosl_1_1checkmate_1_1DisproofOracleAttack.html">DisproofOracleAttack</a>&lt; P &gt; &amp;oracle)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#c3e71d5a0401f9cbbc82983a2e970fdd">black</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#ce0233436f439bed73d57b4c946cb19a">white</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#57b40f702ef2ee4a6c1724ba19b0fc1b">simulation_node_count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#07160005ec35c012fe05a5e118ca3f4a">proof_by_oracle</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#1b8c2acb57a3e1d9f76684268f4d849c">unknown_by_oracle</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#850eaa34233a7a0f48c191a77ae882b2">disproof_by_oracle</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#96a7c0010eb7ba26744d47b5cc1e883d">proof_by_search</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#493a0d2cddb923749a398a3a0ae38b50">unknown_by_search</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#1f755f9b4858586eed5eaaada18bb4a9">disproof_by_search</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#41b55d76809d4858d0db06462ff78a9b">disproof_oracle_record_limit</a> = 500</td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt;<br>
+ class osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</h3>
+
+両方の Player の詰みを扱える詰将棋. 
+<p>
+CAVEAT: コピーした場合は、全てのobjectの寿命を揃える必要がある. 共有される <a class="el" href="structosl_1_1checkmate_1_1SharedOracles.html">SharedOracles</a> がテーブル内部へのポインタを含むため. 
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00059">59</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="3bd2862e72dc73cea2132426b0d50a92"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::table_t" ref="3bd2862e72dc73cea2132426b0d50a92" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef Table <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00062">62</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="55fbca946edd3ef38c7dae295098545b"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::checkmate_t" ref="55fbca946edd3ef38c7dae295098545b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">CheckmateSearcher</a>&lt;<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>, HEstimator, CostEstimator&gt; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">checkmate_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00063">63</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ce5b531dc7b2f73c31cec9b5ae37b7b8"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::prover_t" ref="ce5b531dc7b2f73c31cec9b5ae37b7b8" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">OracleProver</a>&lt;<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>&gt; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleProver.html">prover_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a9055058577c94e868e37816afbfa81a"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::disprover_t" ref="a9055058577c94e868e37816afbfa81a" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="classosl_1_1checkmate_1_1OracleDisprover.html">OracleDisprover</a>&lt;<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>&gt; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1OracleDisprover.html">disprover_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="8e3c9284e3515d41d2531d9829212bbc"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::DualCheckmateSearcher" ref="8e3c9284e3515d41d2531d9829212bbc" args="(size_t total_node_limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>           </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>total_node_limit</em> = <code>CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>total_node_count</em>&nbsp;</td><td>このinstance経由で読む最大のノード数. isWinningState などで適切な node_limit を与えていれば通常は 非常に大きな値で良い. </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00051">51</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9a448a0e54e5b2f360d72c2e8d327827"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::~DualCheckmateSearcher" ref="9a448a0e54e5b2f360d72c2e8d327827" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::~<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">DualCheckmateSearcher</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::disproof_by_oracle</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::disproof_by_search</a>, <a class="el" href="oraclePool_8cc-source.html#l00292">osl::checkmate::OraclePool::keySize()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00045">osl::checkmate::SharedOracles::oracles</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00094">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::oracles()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::proof_by_oracle</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::proof_by_search</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00207">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::searcher()</a>, <a class="el" href="dualCheckmateSearcher_8cc-source.html#l00043">osl::checkmate::SharedOracles::showStatus()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_oracle</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_search</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00071">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::verbose()</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="32cd614d213bb00fc080393405b81b16"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::get" ref="32cd614d213bb00fc080393405b81b16" args="(Player attacker)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::get           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00086">86</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cd5770e262cacd6c2e0b29346504357f"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::get" ref="cd5770e262cacd6c2e0b29346504357f" args="(Player attacker) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::get           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00090">90</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ae50ef1f36683ac4d786567e9cea4407"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::oracles" ref="ae50ef1f36683ac4d786567e9cea4407" args="(Player attacker)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1SharedOracles.html">SharedOracles</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::oracles           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00094">94</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00139">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::isNotWinningStateByOracle()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00138">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00167">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracleLastMove()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f2f92ff336ef1259fd023eaa5d4a129b"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::setVerbose" ref="f2f92ff336ef1259fd023eaa5d4a129b" args="(bool verbose=true)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::setVerbose           </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em> = <code>true</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00112">112</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="462a196afb754edd3f943bb93167539a"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningStateByOracle" ref="462a196afb754edd3f943bb93167539a" args="(int node_limit, NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, ProofOracleAttack&lt; P &gt; oracle)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1ProofOracleAttack.html">ProofOracleAttack</a>&lt; P &gt;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofOracle_8h-source.html#l00039">osl::checkmate::ProofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkmate_2oracleProverLight_8h-source.html#l00046">osl::checkmate::OracleProverLight&lt; Attacker &gt;::nodeCount()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::proof_by_oracle</a>, <a class="el" href="classosl_1_1checkmate_1_1OracleProverLight.html#a25d10a36cead7398f157fc7b469d9f6">osl::checkmate::OracleProverLight&lt; Attacker &gt;::proofWin()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00100">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::simulation_node_count</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_oracle</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00138">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00167">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracleLastMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5abbe06daf02c3ae2752dfa4a9234dbb"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isNotWinningStateByOracle" ref="5abbe06daf02c3ae2752dfa4a9234dbb" args="(NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, const DisproofOracleAttack&lt; P &gt; &amp;oracle)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isNotWinningStateByOracle           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1checkmate_1_1DisproofOracleAttack.html">DisproofOracleAttack</a>&lt; P &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::disproof_by_oracle</a>, <a class="el" href="disproofOracle_8h-source.html#l00264">osl::checkmate::DisproofOracleAttack&lt; Attacker &gt;::isValid()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_oracle</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00139">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::isNotWinningStateByOracle()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cb5b383c3dda38c3d15eff51a501a86f"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningStateByOracle" ref="cb5b383c3dda38c3d15eff51a501a86f" args="(NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, unsigned short &amp;oracle_age, int node_limit=0)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em> = <code>0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>詰かどうか </dd></dl>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00138">138</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8cc-source.html#l00267">osl::checkmate::OraclePool::findProofOracle()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00082">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00045">osl::checkmate::SharedOracles::oracles</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00094">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::oracles()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ecd1e66b3a62c149b9541c8e99e0c919"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isNotWinningStateByOracle" ref="ecd1e66b3a62c149b9541c8e99e0c919" args="(NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, unsigned short &amp;oracle_age)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isNotWinningStateByOracle           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>oracle_age</em>&nbsp;</td><td>同じoracleを2度試さないための栞 </td></tr>
+  </table>
+</dl>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>不詰かどうか </dd></dl>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00139">139</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9e0764470659bce5ff5290e1cabfec4c"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningStateByOracleLastMove" ref="9e0764470659bce5ff5290e1cabfec4c" args="(NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move, unsigned short &amp;oracle_age, int node_limit=0)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">template bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracleLastMove&lt; WHITE &gt;           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em> = <code>0</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>oracle_age</em>&nbsp;</td><td>同じoracleを2度試さないための栞 </td></tr>
+  </table>
+</dl>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>詰かどうか </dd></dl>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00167">167</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePoolLastMove_8cc-source.html#l00097">osl::checkmate::OraclePoolLastMove::findOracle()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00082">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00094">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::oracles()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00046">osl::checkmate::SharedOracles::oracles_last_move</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="373e012313746a58ed39717bb69149fd"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningStateByOracleLastMove" ref="373e012313746a58ed39717bb69149fd" args="(NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move, unsigned short &amp;age)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracleLastMove           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short &amp;&nbsp;</td>
+          <td class="paramname"> <em>age</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00160">160</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f83d5f3bfa43ce6f25faca5e00f09745"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningState" ref="f83d5f3bfa43ce6f25faca5e00f09745" args="(int node_limit, NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, AttackOracleAges &amp;oracle_age, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>相手玉が詰み </dd></dl>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>oracle_age</em>&nbsp;</td><td>入力:既に試したoracleの数，出力:returnまでに試したoracleの数. (oracleは順にならんでいるので増えたものだけ試す) </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">189</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8cc-source.html#l00256">osl::checkmate::OraclePool::addDisproofOracle()</a>, <a class="el" href="oraclePoolLastMove_8cc-source.html#l00085">osl::checkmate::OraclePoolLastMove::addOracle()</a>, <a class="el" href="oraclePool_8cc-source.html#l00248">osl::checkmate::OraclePool::addProofOracle()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="oracleAges_8h-source.html#l00014">osl::checkmate::AttackOracleAges::disproof</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::disproof_by_search</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00098">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::disproof_oracle_record_limit</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::getTable()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00045">osl::checkmate::SharedOracles::oracles</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00094">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::oracles()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00046">osl::checkmate::SharedOracles::oracles_last_move</a>, <a class="el" href="oracleAges_8h-source.html#l00012">osl::checkmate::AttackOracleAges::proof</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::proof_by_search</a>, <a class="el" href="oracleAges_8h-source.html#l00013">osl::checkmate::AttackOracleAges::proof_last_move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00207">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::searcher()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00069">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>, <a class="el" href="pathEncoding_8h-source.html#l00058">osl::PathEncoding::turn()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_search</a>.</p>
+
+<p>参照元 <a class="el" href="facade_8cc-source.html#l00014">checkmate_attack()</a>, <a class="el" href="searchState2_8h-source.html#l00313">osl::search::SearchState2Core::isWinningState()</a>, <a class="el" href="searchState_8h-source.html#l00284">osl::search::SearchStateCore::isWinningState()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00185">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::isWinningState()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00094">osl::brinkmate::BrinkmateState::testThreatmateState()</a>, と <a class="el" href="brinkmateState_8cc-source.html#l00127">osl::brinkmate::BrinkmateState::testWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f83d5f3bfa43ce6f25faca5e00f09745"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningState" ref="f83d5f3bfa43ce6f25faca5e00f09745" args="(int node_limit, NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, AttackOracleAges &amp;oracle_age, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>oracle_age</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="627302a4985a380aa8bd04387b6b353e"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isWinningState" ref="627302a4985a380aa8bd04387b6b353e" args="(int node_limit, NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move &amp;best_move, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isWinningState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00185">185</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fcab49547022b1b235671005409d1212"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isLosingState" ref="fcab49547022b1b235671005409d1212" args="(int node_limit, NumEffectState &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isLosingState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>自玉が詰み 条件: 自玉に王手がかかっていること </dd></dl>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P</em>&nbsp;</td><td>手番 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>oracle_age</em>&nbsp;</td><td>入力:既に試したoracleの数，出力:returnまでに試したoracleの数. (oracleは順にならんでいるので増えたものだけ試す) </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">309</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="oraclePool_8cc-source.html#l00248">osl::checkmate::OraclePool::addProofOracle()</a>, <a class="el" href="oraclePool_8cc-source.html#l00267">osl::checkmate::OraclePool::findProofOracle()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::getTable()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofOracle_8h-source.html#l00095">osl::checkmate::ProofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00094">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::oracles()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00047">osl::checkmate::SharedOracles::oracles_after_attack</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::proof_by_oracle</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::proof_by_search</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00207">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::searcher()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00069">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>, <a class="el" href="pathEncoding_8h-source.html#l00058">osl::PathEncoding::turn()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_oracle</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::unknown_by_search</a>.</p>
+
+<p>参照元 <a class="el" href="facade_8cc-source.html#l00032">checkmate_escape()</a>, <a class="el" href="searchState2_8h-source.html#l00303">osl::search::SearchState2Core::isLosingState()</a>, と <a class="el" href="searchState_8h-source.html#l00274">osl::search::SearchStateCore::isLosingState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e2182a6f9c71eaca06862cecc5c748b4"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::isLosingState" ref="e2182a6f9c71eaca06862cecc5c748b4" args="(int node_limit, NumEffectState &amp;state, const HashKey &amp;, const PathEncoding &amp;path, Move last_move=Move::INVALID())" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::isLosingState           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NumEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em> = <code>Move::INVALID()</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="e3a06a5742d3e3627481de000550b154"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::searcher" ref="e3a06a5742d3e3627481de000550b154" args="(Player P) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">checkmate_t</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::searcher           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00207">207</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00210">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::mainNodeCount()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00207">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::searcher()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00112">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::setVerbose()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::totalNodeCount()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c914b3e244400eb5047e98f8b916a32f"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::getTable" ref="c914b3e244400eb5047e98f8b916a32f" args="(Player P) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::getTable           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00208">208</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="brinkmateState_8cc-source.html#l00050">osl::brinkmate::BrinkmateState::isEffectiveDefense()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00094">osl::brinkmate::BrinkmateState::testThreatmateState()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00127">osl::brinkmate::BrinkmateState::testWinningState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00381">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::writeRootHistory()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="48b693439708476da42b36a065131f09"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::getTable" ref="48b693439708476da42b36a065131f09" args="(Player P)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#3bd2862e72dc73cea2132426b0d50a92">table_t</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::getTable           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00209">209</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="66d918918297ec6a04deb2404ef52e2d"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::mainNodeCount" ref="66d918918297ec6a04deb2404ef52e2d" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::mainNodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00210">210</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01328">osl::search::AlphaBeta2::computeBestMoveIteratively()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5f8552755a80494616b21223d025d0b2"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::totalNodeCount" ref="5f8552755a80494616b21223d025d0b2" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">215</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="alphaBeta2_8cc-source.html#l01527">osl::search::AlphaBeta2::alphaBetaSearchRoot()</a>, <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="quiescence2stat_8cc-source.html#l00080">qsearch()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00848">osl::search::AlphaBeta2Tree::quiesceStable()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00298">osl::search::AlphaBeta2Tree::testThreatmate()</a>, <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::totalNodeCount()</a>, <a class="el" href="alphaBeta2_8cc-source.html#l00355">osl::search::AlphaBeta2Tree::tryCheckmate()</a>, と <a class="el" href="alphaBeta2_8cc-source.html#l00415">osl::search::AlphaBeta2Tree::tryCheckmateAgain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a3012186e55587dc1635f0981e01056a"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::writeRootHistory" ref="a3012186e55587dc1635f0981e01056a" args="(const RepetitionCounter &amp;counter, const MoveStack &amp;moves, const SimpleState &amp;state, Player attack)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::writeRootHistory           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>counter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MoveStack &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a> の <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00381">381</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00208">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::getTable()</a>, と <a class="el" href="checkHistoryToTable_8h-source.html#l00028">osl::checkmate::CheckHistoryToTable::write()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ed766cd087e2010a66cf7463488d2752"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::undoWriteRootHistory" ref="ed766cd087e2010a66cf7463488d2752" args="(const RepetitionCounter &amp;counter, const MoveStack &amp;moves, const SimpleState &amp;state, Player attack)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::undoWriteRootHistory           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1RepetitionCounter.html">RepetitionCounter</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>counter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const MoveStack &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="c3e71d5a0401f9cbbc82983a2e970fdd"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::black" ref="c3e71d5a0401f9cbbc82983a2e970fdd" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a> <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#c3e71d5a0401f9cbbc82983a2e970fdd">black</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00086">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::get()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ce0233436f439bed73d57b4c946cb19a"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::white" ref="ce0233436f439bed73d57b4c946cb19a" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html">CheckmatorWithOracle</a> <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#ce0233436f439bed73d57b4c946cb19a">white</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00086">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::get()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="41b55d76809d4858d0db06462ff78a9b"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::disproof_oracle_record_limit" ref="41b55d76809d4858d0db06462ff78a9b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#41b55d76809d4858d0db06462ff78a9b">disproof_oracle_record_limit</a> = 500<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="57b40f702ef2ee4a6c1724ba19b0fc1b"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::simulation_node_count" ref="57b40f702ef2ee4a6c1724ba19b0fc1b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#57b40f702ef2ee4a6c1724ba19b0fc1b">simulation_node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00100">100</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00082">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00215">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::totalNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="07160005ec35c012fe05a5e118ca3f4a"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::proof_by_oracle" ref="07160005ec35c012fe05a5e118ca3f4a" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#07160005ec35c012fe05a5e118ca3f4a">proof_by_oracle</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00082">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1b8c2acb57a3e1d9f76684268f4d849c"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::unknown_by_oracle" ref="1b8c2acb57a3e1d9f76684268f4d849c" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#1b8c2acb57a3e1d9f76684268f4d849c">unknown_by_oracle</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00118">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isNotWinningStateByOracle()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00082">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningStateByOracle()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="850eaa34233a7a0f48c191a77ae882b2"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::disproof_by_oracle" ref="850eaa34233a7a0f48c191a77ae882b2" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#850eaa34233a7a0f48c191a77ae882b2">disproof_by_oracle</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00118">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isNotWinningStateByOracle()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96a7c0010eb7ba26744d47b5cc1e883d"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::proof_by_search" ref="96a7c0010eb7ba26744d47b5cc1e883d" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#96a7c0010eb7ba26744d47b5cc1e883d">proof_by_search</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="493a0d2cddb923749a398a3a0ae38b50"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::unknown_by_search" ref="493a0d2cddb923749a398a3a0ae38b50" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#493a0d2cddb923749a398a3a0ae38b50">unknown_by_search</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1f755f9b4858586eed5eaaada18bb4a9"></a><!-- doxytag: member="osl::checkmate::DualCheckmateSearcher::disproof_by_search" ref="1f755f9b4858586eed5eaaada18bb4a9" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">osl::checkmate::DualCheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#1f755f9b4858586eed5eaaada18bb4a9">disproof_by_search</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a> の <a class="el" href="dualCheckmateSearcher_8h-source.html#l00102">102</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="dualCheckmateSearcher_8h-source.html">dualCheckmateSearcher.h</a><li><a class="el" href="dualCheckmateSearcher_8tcc-source.html">dualCheckmateSearcher.tcc</a><li><a class="el" href="dualCheckmateSearcher_8cc-source.html">dualCheckmateSearcher.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

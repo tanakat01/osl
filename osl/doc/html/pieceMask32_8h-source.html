@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pieceMask32.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>pieceMask32.h</h1><a href="pieceMask32_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* pieceMask32.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef PIECEMASK32_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define PIECEMASK32_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="mask_8h.html">osl/misc/mask.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>container
+<a name="l00012"></a>00012   {
+<a name="l00013"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html">00013</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>
+<a name="l00014"></a>00014   {
+<a name="l00015"></a>00015   <span class="keyword">protected</span>:
+<a name="l00016"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">00016</a>     CArray&lt;misc::Mask32,2&gt; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>;
+<a name="l00017"></a>00017   <span class="keyword">public</span>:
+<a name="l00018"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#d5bae546856e5e3c44b34fa4013622ae">00018</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#d5bae546856e5e3c44b34fa4013622ae">numToIndex</a>(<span class="keywordtype">int</span> num)  { <span class="keywordflow">return</span> num&gt;&gt;5; }
+<a name="l00019"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#92c031243dc3d29594b8a01f1f5d7914">00019</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#92c031243dc3d29594b8a01f1f5d7914">numToOffset</a>(<span class="keywordtype">int</span> num) { <span class="keywordflow">return</span> num&amp;31; }
+<a name="l00020"></a>00020 
+<a name="l00021"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#69b2cf162a8e90d23e396517051f63c6">00021</a>     <a class="code" href="classosl_1_1container_1_1PieceMask32.html#69b2cf162a8e90d23e396517051f63c6">PieceMask32</a>()
+<a name="l00022"></a>00022     {
+<a name="l00023"></a>00023       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#3b8b410b46a11231e5cf338bf038f81d">resetAll</a>();
+<a name="l00024"></a>00024     }
+<a name="l00025"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#cd17eca937f769573fad9fb5db372064">00025</a>     <a class="code" href="classosl_1_1container_1_1PieceMask32.html#69b2cf162a8e90d23e396517051f63c6">PieceMask32</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">misc::Mask32</a>&amp; m1,<span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">misc::Mask32</a>&amp; m2)
+<a name="l00026"></a>00026     {
+<a name="l00027"></a>00027       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0]=m1; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1]=m2;
+<a name="l00028"></a>00028     }
+<a name="l00029"></a>00029   <span class="keyword">protected</span>:
+<a name="l00030"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#8cb41d6bdb56d135e4b85cfd0d33c7f1">00030</a>     <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">misc::Mask32</a>&amp; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#8cb41d6bdb56d135e4b85cfd0d33c7f1">writableMask</a>(<span class="keywordtype">int</span> index) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[index]; }
+<a name="l00031"></a>00031   <span class="keyword">public</span>:
+<a name="l00032"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#c77b84dd1d8d29a68e518f630a7d411c">00032</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1misc_1_1GeneralMask.html">misc::Mask32</a>&amp; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#c77b84dd1d8d29a68e518f630a7d411c">getMask</a>(<span class="keywordtype">int</span> index)<span class="keyword"> const</span>
+<a name="l00033"></a>00033 <span class="keyword">    </span>{
+<a name="l00034"></a>00034       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[index];
+<a name="l00035"></a>00035     }
+<a name="l00036"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#d7dcd83a8868a9238b159f5542e80cd8">00036</a>     <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#d7dcd83a8868a9238b159f5542e80cd8">operator^=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; o)
+<a name="l00037"></a>00037     {
+<a name="l00038"></a>00038       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0] ^= o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0];
+<a name="l00039"></a>00039       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1] ^= o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1];
+<a name="l00040"></a>00040       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00041"></a>00041     }
+<a name="l00042"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#d7fa67057552d8a112729ac0ffd6ecbf">00042</a>     <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#d7fa67057552d8a112729ac0ffd6ecbf">operator&amp;=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; o)
+<a name="l00043"></a>00043     {
+<a name="l00044"></a>00044       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0] &amp;= o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0];
+<a name="l00045"></a>00045       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1] &amp;= o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1];
+<a name="l00046"></a>00046       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00047"></a>00047     }
+<a name="l00048"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#ac1cce2feacade7ba51f7da51de84ffb">00048</a>     <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#ac1cce2feacade7ba51f7da51de84ffb">operator-=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; o)
+<a name="l00049"></a>00049     {
+<a name="l00050"></a>00050       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0] -= o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0];
+<a name="l00051"></a>00051       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1] -= o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1];
+<a name="l00052"></a>00052       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00053"></a>00053     }
+<a name="l00054"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#202c0fae4a88a477cb6bf667a54fec07">00054</a>     <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; <a class="code" href="classosl_1_1container_1_1PieceMask32.html#202c0fae4a88a477cb6bf667a54fec07">operator+=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html">PieceMask32</a>&amp; o)
+<a name="l00055"></a>00055     {
+<a name="l00056"></a>00056       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0] += o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0];
+<a name="l00057"></a>00057       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1] += o.<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1];
+<a name="l00058"></a>00058       <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00059"></a>00059     }
+<a name="l00060"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#3b8b410b46a11231e5cf338bf038f81d">00060</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#3b8b410b46a11231e5cf338bf038f81d">resetAll</a>()
+<a name="l00061"></a>00061     {
+<a name="l00062"></a>00062       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0]=<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1]=<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a23053aa31c3bbe746039d97e306e619c">misc::Mask32::makeDirect</a>(0u);
+<a name="l00063"></a>00063     }
+<a name="l00064"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#e89fd6112b387316531e091c4ba0b711">00064</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#e89fd6112b387316531e091c4ba0b711">setAll</a>()
+<a name="l00065"></a>00065     {
+<a name="l00066"></a>00066       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0]=<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a23053aa31c3bbe746039d97e306e619c">misc::Mask32::makeDirect</a>(0xffffffffu); 
+<a name="l00067"></a>00067       <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1]=<a class="code" href="classosl_1_1misc_1_1GeneralMask.html#a23053aa31c3bbe746039d97e306e619c">misc::Mask32::makeDirect</a>(0xffu);
+<a name="l00068"></a>00068     }
+<a name="l00069"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#8187a81881a36c5a214f96e08abf9784">00069</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#8187a81881a36c5a214f96e08abf9784">none</a>()<span class="keyword"> const</span>
+<a name="l00070"></a>00070 <span class="keyword">    </span>{  
+<a name="l00071"></a>00071       <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0]|<a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1]).none();
+<a name="l00072"></a>00072     }
+<a name="l00073"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#a3d7f03e82e774a1fbc52cf9dcf62945">00073</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#a3d7f03e82e774a1fbc52cf9dcf62945">hasMultipleBit</a>()<span class="keyword"> const</span>
+<a name="l00074"></a>00074 <span class="keyword">    </span>{
+<a name="l00075"></a>00075       <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1container_1_1PieceMask32.html#8187a81881a36c5a214f96e08abf9784">none</a>()) 
+<a name="l00076"></a>00076         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00077"></a>00077       <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].any()) 
+<a name="l00078"></a>00078         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1].hasMultipleBit();
+<a name="l00079"></a>00079       <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1].any())
+<a name="l00080"></a>00080         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].hasMultipleBit();
+<a name="l00081"></a>00081       <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00082"></a>00082     }
+<a name="l00087"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#276d320249798a46971b93438304e09f">00087</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#276d320249798a46971b93438304e09f" title="bit の数を2まで数える">countBit2</a>()<span class="keyword"> const </span>
+<a name="l00088"></a>00088 <span class="keyword">    </span>{
+<a name="l00089"></a>00089       <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1container_1_1PieceMask32.html#8187a81881a36c5a214f96e08abf9784">none</a>()) 
+<a name="l00090"></a>00090         <span class="keywordflow">return</span> 0;
+<a name="l00091"></a>00091       <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].any()) 
+<a name="l00092"></a>00092         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1].countBit2();
+<a name="l00093"></a>00093       <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1].any()) 
+<a name="l00094"></a>00094         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].countBit2();
+<a name="l00095"></a>00095       <span class="keywordflow">return</span> 2;
+<a name="l00096"></a>00096     }
+<a name="l00097"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#c52b96d3846c0e9d60af213ed3fb49e6">00097</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#c52b96d3846c0e9d60af213ed3fb49e6">countBit</a>()<span class="keyword"> const </span>
+<a name="l00098"></a>00098 <span class="keyword">    </span>{
+<a name="l00099"></a>00099       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].countBit() + <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1].countBit();
+<a name="l00100"></a>00100     }
+<a name="l00101"></a><a class="code" href="classosl_1_1container_1_1PieceMask32.html#b9fbd6786d1a8577850bc38a17190f98">00101</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#b9fbd6786d1a8577850bc38a17190f98">takeOneBit</a>()
+<a name="l00102"></a>00102     {
+<a name="l00103"></a>00103       assert(!<a class="code" href="classosl_1_1container_1_1PieceMask32.html#8187a81881a36c5a214f96e08abf9784">none</a>());
+<a name="l00104"></a>00104       <span class="keywordflow">if</span>(! <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].<a class="code" href="classosl_1_1container_1_1PieceMask32.html#8187a81881a36c5a214f96e08abf9784">none</a>())
+<a name="l00105"></a>00105         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[0].takeOneBit();
+<a name="l00106"></a>00106       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1container_1_1PieceMask32.html#36a5175aa908b870b83078468b6ab1c9">mask</a>[1].takeOneBit()+32;
+<a name="l00107"></a>00107     }
+<a name="l00108"></a>00108   };
+<a name="l00109"></a>00109 } <span class="comment">// namespace container</span>
+<a name="l00110"></a>00110   <span class="keyword">using</span> container::PieceMask32;
+<a name="l00111"></a>00111 } <span class="comment">// namespace osl</span>
+<a name="l00112"></a>00112 
+<a name="l00113"></a>00113 
+<a name="l00114"></a>00114 <span class="preprocessor">#endif </span><span class="comment">/* PIECEMASK32_H */</span>
+<a name="l00115"></a>00115 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00116"></a>00116 <span class="comment">// ;;; mode:c++</span>
+<a name="l00117"></a>00117 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00118"></a>00118 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

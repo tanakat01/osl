@@ -1,0 +1,298 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::search::QuiescenceLog</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="structosl_1_1search_1_1QuiescenceLog.html">QuiescenceLog</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::search::QuiescenceLog</h1><!-- doxytag: class="osl::search::QuiescenceLog" -->取り合い探索の記録をとる.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="quiescenceLog_8h-source.html">quiescenceLog.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1search_1_1QuiescenceLog-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#8f360fcdb811e44ecfb1c0781a70785f">enter</a> (const SimpleState &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#0f68be0af53702dd883e0e6dcf154275">pushMove</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <a class="el" href="classosl_1_1Move.html">Move</a> m, const <a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *r)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#d6914f2fc5897d063b339049d9122df7">staticValue</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, int value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#97a2879e8f0f1d22a0149463d9b9e72f">node</a> (int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, int alpha, int beta, int result)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#23bdbba1346b379e70471f7e699baa27">init</a> (const char *filename)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#924d68325ca25dca7e672bc2304efe0d">close</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static std::ostream *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QuiescenceLog.html#8afa16abf4d789a92b302fbe590493bc">os</a> ()</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+取り合い探索の記録をとる. 
+<p>
+init しない限り記録は残らない 
+<p> <a class="el" href="quiescenceLog_8h-source.html">quiescenceLog.h</a> の <a class="el" href="quiescenceLog_8h-source.html#l00018">18</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="8f360fcdb811e44ecfb1c0781a70785f"></a><!-- doxytag: member="osl::search::QuiescenceLog::enter" ref="8f360fcdb811e44ecfb1c0781a70785f" args="(const SimpleState &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::QuiescenceLog::enter           </td>
+          <td>(</td>
+          <td class="paramtype">const SimpleState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceLog_8cc-source.html#l00016">os()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0f68be0af53702dd883e0e6dcf154275"></a><!-- doxytag: member="osl::search::QuiescenceLog::pushMove" ref="0f68be0af53702dd883e0e6dcf154275" args="(int depth, Move m, const QuiescenceRecord *r)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::QuiescenceLog::pushMove           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1search_1_1QuiescenceRecord.html">QuiescenceRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>r</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00044">44</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceRecord_8cc-source.html#l00053">osl::search::QuiescenceRecord::dump()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00027">osl::search::QSearchTraits::MaxDepth</a>, と <a class="el" href="quiescenceLog_8cc-source.html#l00016">os()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00319">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineMoves()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l00285">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineMoves()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01443">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack()</a>, <a class="el" href="quiescenceSearch_8tcc-source.html#l01304">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack()</a>, <a class="el" href="quiescenceSearch2_8tcc-source.html#l01488">osl::search::QuiescenceSearch2&lt; EvalT &gt;::examineTakeBack2()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l01343">osl::search::QuiescenceSearch&lt; EvalT &gt;::examineTakeBack2()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d6914f2fc5897d063b339049d9122df7"></a><!-- doxytag: member="osl::search::QuiescenceLog::staticValue" ref="d6914f2fc5897d063b339049d9122df7" args="(int depth, int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::QuiescenceLog::staticValue           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00027">osl::search::QSearchTraits::MaxDepth</a>, と <a class="el" href="quiescenceLog_8cc-source.html#l00016">os()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00740">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchMain()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l00644">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchMain()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="97a2879e8f0f1d22a0149463d9b9e72f"></a><!-- doxytag: member="osl::search::QuiescenceLog::node" ref="97a2879e8f0f1d22a0149463d9b9e72f" args="(int depth, int alpha, int beta, int result)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::QuiescenceLog::node           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>alpha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>beta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>result</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="quiescenceRecord_8h-source.html#l00027">osl::search::QSearchTraits::MaxDepth</a>, と <a class="el" href="quiescenceLog_8cc-source.html#l00016">os()</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceSearch2_8tcc-source.html#l00579">osl::search::QuiescenceSearch2&lt; EvalT &gt;::searchInternal()</a>, と <a class="el" href="quiescenceSearch_8tcc-source.html#l00505">osl::search::QuiescenceSearch&lt; EvalT &gt;::searchInternal()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="23bdbba1346b379e70471f7e699baa27"></a><!-- doxytag: member="osl::search::QuiescenceLog::init" ref="23bdbba1346b379e70471f7e699baa27" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::QuiescenceLog::init           </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceLog_8cc-source.html#l00016">os()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="924d68325ca25dca7e672bc2304efe0d"></a><!-- doxytag: member="osl::search::QuiescenceLog::close" ref="924d68325ca25dca7e672bc2304efe0d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::QuiescenceLog::close           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceLog_8cc-source.html#l00016">os()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8afa16abf4d789a92b302fbe590493bc"></a><!-- doxytag: member="osl::search::QuiescenceLog::os" ref="8afa16abf4d789a92b302fbe590493bc" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream * osl::search::QuiescenceLog::os           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a> の <a class="el" href="quiescenceLog_8cc-source.html#l00016">16</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="quiescenceLog_8cc-source.html#l00012">os</a>.</p>
+
+<p>参照元 <a class="el" href="quiescenceLog_8cc-source.html#l00028">close()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00034">enter()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00022">init()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00064">node()</a>, <a class="el" href="quiescenceLog_8cc-source.html#l00044">pushMove()</a>, と <a class="el" href="quiescenceLog_8cc-source.html#l00056">staticValue()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="quiescenceLog_8h-source.html">quiescenceLog.h</a><li><a class="el" href="quiescenceLog_8cc-source.html">quiescenceLog.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

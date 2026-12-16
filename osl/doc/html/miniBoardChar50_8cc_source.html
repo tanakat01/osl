@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>miniBoardChar50.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>miniBoardChar50.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="miniBoardChar50_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* miniBoardChar50.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="miniBoardChar50_8h.html">osl/book/miniBoardChar50.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="compactBoard_8h.html">osl/book/compactBoard.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &quot;<a class="code" href="ptypeTable_8h.html">osl/bits/ptypeTable.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="pieceTable_8h.html">osl/bits/pieceTable.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;tuple&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;stdexcept&gt;</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">osl::book::</a>
+<a name="l00012"></a><a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">00012</a> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">MiniBoardChar50::MiniBoardChar50</a>()
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a245f8aec5b055c55747d91a542a97d6b">fill</a>(0);
+<a name="l00015"></a>00015 }
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">osl::book::</a>
+<a name="l00018"></a><a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#abc18aa3a46550bb013d79b519e000b6c">00018</a> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">MiniBoardChar50::MiniBoardChar50</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp; org)
+<a name="l00019"></a>00019 {
+<a name="l00020"></a>00020   <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a245f8aec5b055c55747d91a542a97d6b">fill</a>(0);
+<a name="l00021"></a>00021   <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> board = (org.<a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>() == BLACK) ? org : org.<a class="code" href="classosl_1_1SimpleState.html#a074eeb8de47189a4cc0c3a66b37bb668">rotate180</a>();
+<a name="l00022"></a>00022   <a class="code" href="classosl_1_1CArray.html">CArray</a>&lt;std::tuple&lt;<span class="keywordtype">int</span><span class="comment">/* =Ptype*/</span>,bool,<span class="keywordtype">int</span> <span class="comment">/* =Player*/</span>,<a class="code" href="classosl_1_1Square.html">Square</a>&gt;, <a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>&gt; pieces;
+<a name="l00023"></a>00023   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>; ++i) 
+<a name="l00024"></a>00024   {
+<a name="l00025"></a>00025     <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p = board.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(i);
+<a name="l00026"></a>00026     <span class="keyword">const</span> <span class="keywordtype">int</span> ptype_index = <a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a4c94a251f4f217ad74f7f449e844707e">getIndexMin</a>(<a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す">unpromote</a>(p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()));
+<a name="l00027"></a>00027     pieces[i] = std::make_tuple(ptype_index, p.<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>(), p.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>(), p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>());
+<a name="l00028"></a>00028   }
+<a name="l00029"></a>00029   std::sort(pieces.begin(), pieces.end());
+<a name="l00030"></a>00030   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;Piece::SIZE; ++i) 
+<a name="l00031"></a>00031   {
+<a name="l00032"></a>00032     <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>[i] = <a class="code" href="classosl_1_1book_1_1OPiece.html#abcc4522b2166ae401c4e1a253bdb951a" title="Converts a position to an integer (bits).">OPiece::position2Bits</a>(std::get&lt;3&gt;(pieces[i]));
+<a name="l00033"></a>00033     <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>[Piece::SIZE + i/8] |= <a class="code" href="namespaceosl.html#a571bdcc4ea99773cacb3777edd7405a0">playerToIndex</a>(static_cast&lt;Player&gt;(std::get&lt;2&gt;(pieces[i]))) &lt;&lt; (i%8);
+<a name="l00034"></a>00034     <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>[Piece::SIZE + i/8 + 5] |= std::get&lt;1&gt;(pieces[i]) &lt;&lt; (i%8);
+<a name="l00035"></a>00035   }
+<a name="l00036"></a>00036 }
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">osl::book::</a>
+<a name="l00039"></a><a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a9987615b33daee0be9bf266e58a72929">00039</a> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a523f86bf2fdd031e80f59f9feadf8f95">MiniBoardChar50::MiniBoardChar50</a>(<span class="keyword">const</span> std::string&amp; src)
+<a name="l00040"></a>00040 {
+<a name="l00041"></a>00041   <span class="keywordflow">if</span> (src.size() != <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a2be80cef8b2e703b768b35837cd9c912">size</a>())
+<a name="l00042"></a>00042     <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;bad argument in MiniBoardChar50::MiniBoardChar50(const std::string&amp;)&quot;</span>);
+<a name="l00043"></a>00043   std::copy(src.begin(), src.end(), <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#afd028b3d1fdcc0a68e9783078225d43e">begin</a>());
+<a name="l00044"></a>00044 }
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046 <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">osl::SimpleState</a> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#abdcbb98a7e95bedb288c73cf83d33fdf">osl::book::</a>
+<a name="l00047"></a><a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#abdcbb98a7e95bedb288c73cf83d33fdf">00047</a> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#abdcbb98a7e95bedb288c73cf83d33fdf">MiniBoardChar50::toSimpleState</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn)<span class="keyword"> const</span>
+<a name="l00048"></a>00048 <span class="keyword"></span>{
+<a name="l00049"></a>00049   <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a> state;
+<a name="l00050"></a>00050   state.<a class="code" href="classosl_1_1SimpleState.html#a4d80d6f02e7418ebf85f371857cb6163" title="盤面が空の状態に初期化">init</a>();
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i&lt;<a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>; i++)
+<a name="l00053"></a>00053   {
+<a name="l00054"></a>00054     <span class="keyword">const</span> <a class="code" href="classosl_1_1Square.html">Square</a> position = <a class="code" href="classosl_1_1book_1_1OPiece.html#a5ca238df10a4a2cbe37f6b656396f6f4" title="Converts an integer (bits) to Square.">OPiece::bits2Square</a>(<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>[i]);
+<a name="l00055"></a>00055     <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> owner = <a class="code" href="namespaceosl.html#a3e5062eecdf797019c38f18914f30f01">indexToPlayer</a>((<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>[40+i/8] &gt;&gt; (i%8)) &amp; 1);
+<a name="l00056"></a>00056     <span class="keyword">const</span> <span class="keywordtype">bool</span> promoted = (<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>[40+i/8+5] &gt;&gt; (i%8)) &amp; 1;
+<a name="l00057"></a>00057     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = <a class="code" href="namespaceosl.html#a3590424d58e7d57bf817060fce7628b2">Piece_Table</a>.<a class="code" href="classosl_1_1PieceTable.html#a058fd5c5564ec49883af5aa203010c78">getPtypeOf</a>(i);
+<a name="l00058"></a>00058     <span class="keywordflow">if</span> (promoted)
+<a name="l00059"></a>00059       ptype = <a class="code" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a" title="promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．">promote</a>(ptype);
+<a name="l00060"></a>00060     state.<a class="code" href="classosl_1_1SimpleState.html#aee38a6b56a33a3b3d26fc8ac57997a34">setPiece</a>(owner, position, ptype);
+<a name="l00061"></a>00061   }
+<a name="l00062"></a>00062   state.<a class="code" href="classosl_1_1SimpleState.html#a3023f3e9cdfe63387933a6d81925b7a5">setTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>);
+<a name="l00063"></a>00063   state.<a class="code" href="classosl_1_1SimpleState.html#a99a4adf1f09f62fdbdb96d40cc7f8cfc">initPawnMask</a>();
+<a name="l00064"></a>00064   <span class="keywordflow">if</span> (turn != <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>)
+<a name="l00065"></a>00065     state = state.<a class="code" href="classosl_1_1SimpleState.html#a074eeb8de47189a4cc0c3a66b37bb668">rotate180</a>();
+<a name="l00066"></a>00066   assert(state.<a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>() == turn);
+<a name="l00067"></a>00067   <span class="keywordflow">return</span> state;
+<a name="l00068"></a>00068 }
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070 <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#aa8f873d0bb635bbe04bef7b76cb0fbf0">osl::book::</a>
+<a name="l00071"></a><a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#aa8f873d0bb635bbe04bef7b76cb0fbf0">00071</a> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#aa8f873d0bb635bbe04bef7b76cb0fbf0">MiniBoardChar50::toString</a>()<span class="keyword"> const</span>
+<a name="l00072"></a>00072 <span class="keyword"></span>{
+<a name="l00073"></a>00073   <span class="keywordflow">return</span> std::string(<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#afd028b3d1fdcc0a68e9783078225d43e">begin</a>(), <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a36b33cd378c8c2fb60546e0068b25b74">end</a>());
+<a name="l00074"></a>00074 }
+<a name="l00075"></a>00075 
+<a name="l00076"></a><a class="code" href="namespaceosl_1_1book.html#a0f18fe0c546a6278a1da0b1a57c9c809">00076</a> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1book.html#a0f18fe0c546a6278a1da0b1a57c9c809">osl::book::operator&lt;</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html" title="50 byte の盤面.">MiniBoardChar50</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html" title="50 byte の盤面.">MiniBoardChar50</a>&amp; r)
+<a name="l00077"></a>00077 {
+<a name="l00078"></a>00078   <span class="keywordflow">return</span> std::lexicographical_compare(l.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#afd028b3d1fdcc0a68e9783078225d43e">begin</a>(), l.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a36b33cd378c8c2fb60546e0068b25b74">end</a>(), 
+<a name="l00079"></a>00079                                       r.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#afd028b3d1fdcc0a68e9783078225d43e">begin</a>(), r.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a36b33cd378c8c2fb60546e0068b25b74">end</a>());
+<a name="l00080"></a>00080 }
+<a name="l00081"></a><a class="code" href="namespaceosl_1_1book.html#ab383055193c8fd196a578be2f791b172">00081</a> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#afabd164fac062806cc4e0d7ba2eb5e22">osl::book::operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html" title="50 byte の盤面.">MiniBoardChar50</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html" title="50 byte の盤面.">MiniBoardChar50</a>&amp; r)
+<a name="l00082"></a>00082 {
+<a name="l00083"></a>00083   <span class="keywordflow">return</span> std::equal(l.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#afd028b3d1fdcc0a68e9783078225d43e">begin</a>(), l.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#a36b33cd378c8c2fb60546e0068b25b74">end</a>(), r.<a class="code" href="classosl_1_1book_1_1MiniBoardChar50.html#a53c1e14d7cfd099f6da7a2d80b835215" title="40 byte: Square (各1byte)5 byte: owner (各1bit)5 byte: promote (各1bit)">data</a>.<a class="code" href="classosl_1_1CArray.html#afd028b3d1fdcc0a68e9783078225d43e">begin</a>());
+<a name="l00084"></a>00084 }
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00087"></a>00087 <span class="comment">// ;;; mode:c++</span>
+<a name="l00088"></a>00088 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00089"></a>00089 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

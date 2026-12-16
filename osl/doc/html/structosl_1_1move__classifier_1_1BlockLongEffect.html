@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::move_classifier::BlockLongEffect&lt; P, T &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1move__classifier.html">move_classifier</a>::<a class="el" href="structosl_1_1move__classifier_1_1BlockLongEffect.html">BlockLongEffect</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::move_classifier::BlockLongEffect&lt; P, T &gt;</h1><!-- doxytag: class="osl::move_classifier::BlockLongEffect" -->長い利きをブロックする手の判定.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="blockLongEffect_8h-source.html">blockLongEffect.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1move__classifier_1_1BlockLongEffect-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__classifier_1_1BlockLongEffect.html#cd64aab27cc5823a67ceba0cc676813f">isMember</a> (NumEffectState const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>, <a class="el" href="classosl_1_1Position.html">Position</a>, <a class="el" href="classosl_1_1Position.html">Position</a> to)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">相手の長い駒をブロックする手.  <a href="#cd64aab27cc5823a67ceba0cc676813f"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P, Ptype T&gt;<br>
+ struct osl::move_classifier::BlockLongEffect&lt; P, T &gt;</h3>
+
+長い利きをブロックする手の判定. 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P</em>&nbsp;</td><td>- 動かす側のプレイヤー </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>T</em>&nbsp;</td><td>- ブロックする駒の種類(ROOK,BISHOP,LANCE) </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="blockLongEffect_8h-source.html">blockLongEffect.h</a> の <a class="el" href="blockLongEffect_8h-source.html#l00018">18</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="cd64aab27cc5823a67ceba0cc676813f"></a><!-- doxytag: member="osl::move_classifier::BlockLongEffect::isMember" ref="cd64aab27cc5823a67ceba0cc676813f" args="(NumEffectState const &amp;state, Ptype, Position, Position to)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, Ptype T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool <a class="el" href="structosl_1_1move__classifier_1_1BlockLongEffect.html">osl::move_classifier::BlockLongEffect</a>&lt; P, T &gt;::isMember           </td>
+          <td>(</td>
+          <td class="paramtype">NumEffectState const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+相手の長い駒をブロックする手. 
+<p>
+もともとブロックしている場合も近づくならtrueにする 盤端(相手の駒の前)でのブロックはブロックに入れない 駒を取る手はブロックに入れない 複数の駒をブロックする時は条件を満たすものを探すまで全部調べる <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>- 動かす前の盤面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>ptype</em>&nbsp;</td><td>- 動かす駒の移動後のptype </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>from</em>&nbsp;</td><td>- 動かす駒の移動前の位置 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>to</em>&nbsp;</td><td>- 動かす駒の移動後の位置 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="blockLongEffect_8h-source.html">blockLongEffect.h</a> の <a class="el" href="blockLongEffect_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="namespaceosl.html">osl::BOOST_STATIC_ASSERT()</a>, <a class="el" href="boardTable_8h-source.html#l00084">osl::BoardTable::getShortOffset()</a>, <a class="el" href="piece_8h-source.html#l00223">osl::Piece::isEdge()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="piece_8h-source.html#l00057">osl::Piece::position()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, と <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="blockLongEffect_8h-source.html">blockLongEffect.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

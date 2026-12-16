@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pairstat.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>pairstat.cc</h1><a href="pairstat_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* pairstat.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="piecePairRawEval_8h.html">osl/eval/ppair/piecePairRawEval.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="csaString_8h.html">osl/record/csaString.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="pawnMaskState_8h.html">osl/state/pawnMaskState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iomanip&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;cstdlib&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;unistd.h&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">using namespace </span>osl;
+<a name="l00013"></a>00013 <span class="keyword">using namespace </span>osl::eval;
+<a name="l00014"></a>00014 
+<a name="l00015"></a><a class="code" href="pairstat_8cc.html#364112f4dc61f0649eec6b78e586509d">00015</a> <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *prog)
+<a name="l00016"></a>00016 {
+<a name="l00017"></a>00017   <span class="keyword">using namespace </span>std;
+<a name="l00018"></a>00018   cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; prog &lt;&lt; <span class="stringliteral">" [-f pair-file-name] [-P player(0 for black, 1 for white)] [-p position(e.g. 11)] [-t ptype(e.g. 7 for PROOK)]"</span>
+<a name="l00019"></a>00019        &lt;&lt; endl
+<a name="l00020"></a>00020        &lt;&lt; <span class="stringliteral">"if any of -Ppt options are specified, relation of [&lt;specified-pieace*specified-pos&gt;,&lt;other-pieace*other-pos&gt;] will be shown \n"</span>
+<a name="l00021"></a>00021        &lt;&lt; <span class="stringliteral">"otherwise, relation of [&lt;same-pieace*same-pos&gt;,&lt;same-pieace*same-pos&gt;] will be shown \n"</span>
+<a name="l00022"></a>00022        &lt;&lt; endl;
+<a name="l00023"></a>00023   exit(1);
+<a name="l00024"></a>00024 }
+<a name="l00025"></a>00025 
+<a name="l00026"></a>00026 <span class="keywordtype">void</span> <a class="code" href="pairstat_8cc.html#f3d5500e93277e9fc46e09a5bffb8d10">showPieceStat</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a>);
+<a name="l00027"></a>00027 <span class="keywordtype">void</span> <a class="code" href="pairstat_8cc.html#649f30b38b4580b4308bcc3287a029d2">showPairStat</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>, <a class="code" href="classosl_1_1Position.html">Position</a>, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a>);
+<a name="l00028"></a>00028 
+<a name="l00029"></a><a class="code" href="pairstat_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00029</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00030"></a>00030 {
+<a name="l00031"></a>00031   <span class="keyword">const</span> <span class="keywordtype">char</span> *program_name = argv[0];
+<a name="l00032"></a>00032   <span class="keywordtype">bool</span> error_flag = <span class="keyword">false</span>;
+<a name="l00033"></a>00033   <span class="keyword">const</span> <span class="keywordtype">char</span> *pairFileName = 0;
+<a name="l00034"></a>00034   <span class="keywordtype">int</span> ptype = <a class="code" href="namespaceosl.html">PROOK</a>;
+<a name="l00035"></a>00035   <a class="code" href="classosl_1_1Position.html">Position</a> pos(1,1);
+<a name="l00036"></a>00036   <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player = <a class="code" href="namespaceosl.html">BLACK</a>;
+<a name="l00037"></a>00037   <span class="keywordtype">int</span> singleStateMode = <span class="keyword">true</span>;
+<a name="l00038"></a>00038   
+<a name="l00039"></a>00039   <span class="keyword">extern</span> <span class="keywordtype">char</span> *optarg;
+<a name="l00040"></a>00040   <span class="keyword">extern</span> <span class="keywordtype">int</span> optind;
+<a name="l00041"></a>00041   <span class="keywordtype">char</span> c;
+<a name="l00042"></a>00042   <span class="keywordflow">while</span> ((c = getopt(argc, argv, <span class="stringliteral">"f:p:P:t:vh"</span>)) != EOF)
+<a name="l00043"></a>00043   {
+<a name="l00044"></a>00044     <span class="keywordflow">switch</span>(c)
+<a name="l00045"></a>00045     {
+<a name="l00046"></a>00046     <span class="keywordflow">case</span> <span class="charliteral">'f'</span>:   pairFileName = optarg;
+<a name="l00047"></a>00047       <span class="keywordflow">break</span>;
+<a name="l00048"></a>00048     <span class="keywordflow">case</span> <span class="charliteral">'p'</span>:   pos = <a class="code" href="classosl_1_1Position.html">Position</a>(atoi(optarg)/10, atoi(optarg)%10);
+<a name="l00049"></a>00049       singleStateMode = <span class="keyword">false</span>;
+<a name="l00050"></a>00050       <span class="keywordflow">break</span>;
+<a name="l00051"></a>00051     <span class="keywordflow">case</span> <span class="charliteral">'P'</span>:   player = (atoi(optarg) ? <a class="code" href="namespaceosl.html">WHITE</a> : <a class="code" href="namespaceosl.html">BLACK</a>);
+<a name="l00052"></a>00052       singleStateMode = <span class="keyword">false</span>;
+<a name="l00053"></a>00053       <span class="keywordflow">break</span>;
+<a name="l00054"></a>00054     <span class="keywordflow">case</span> <span class="charliteral">'t'</span>:   ptype = atoi(optarg);
+<a name="l00055"></a>00055       singleStateMode = <span class="keyword">false</span>;
+<a name="l00056"></a>00056       <span class="keywordflow">break</span>;
+<a name="l00057"></a>00057     <span class="keywordflow">default</span>:    error_flag = <span class="keyword">true</span>;
+<a name="l00058"></a>00058     }
+<a name="l00059"></a>00059   }
+<a name="l00060"></a>00060   argc -= optind;
+<a name="l00061"></a>00061   argv += optind;
+<a name="l00062"></a>00062 
+<a name="l00063"></a>00063   <span class="keywordflow">if</span> (error_flag || (! pairFileName))
+<a name="l00064"></a>00064     <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(program_name);
+<a name="l00065"></a>00065 
+<a name="l00066"></a>00066   PiecePairRawEval::setUp(pairFileName);
+<a name="l00067"></a>00067 
+<a name="l00068"></a>00068   <span class="keywordflow">if</span> (singleStateMode)
+<a name="l00069"></a>00069   {
+<a name="l00070"></a>00070     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=<a class="code" href="namespaceosl.html">PPAWN</a>; i&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>; ++i)
+<a name="l00071"></a>00071     {
+<a name="l00072"></a>00072       <a class="code" href="pairstat_8cc.html#f3d5500e93277e9fc46e09a5bffb8d10">showPieceStat</a>(<a class="code" href="namespaceosl.html">BLACK</a>,static_cast&lt;Ptype&gt;(i));
+<a name="l00073"></a>00073       <a class="code" href="pairstat_8cc.html#f3d5500e93277e9fc46e09a5bffb8d10">showPieceStat</a>(<a class="code" href="namespaceosl.html">WHITE</a>,static_cast&lt;Ptype&gt;(i));
+<a name="l00074"></a>00074     }
+<a name="l00075"></a>00075   }
+<a name="l00076"></a>00076   <span class="keywordflow">else</span>
+<a name="l00077"></a>00077     <a class="code" href="pairstat_8cc.html#649f30b38b4580b4308bcc3287a029d2">showPairStat</a>(player,pos,static_cast&lt;Ptype&gt;(ptype));
+<a name="l00078"></a>00078 }
+<a name="l00079"></a>00079 
+<a name="l00080"></a><a class="code" href="pairstat_8cc.html#f3d5500e93277e9fc46e09a5bffb8d10">00080</a> <span class="keywordtype">void</span> <a class="code" href="pairstat_8cc.html#f3d5500e93277e9fc46e09a5bffb8d10">showPieceStat</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)
+<a name="l00081"></a>00081 {
+<a name="l00082"></a>00082   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo = <a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(player, ptype);
+<a name="l00083"></a>00083   <span class="comment">// single [piece,position]</span>
+<a name="l00084"></a>00084   std::cout &lt;&lt; player &lt;&lt; <span class="stringliteral">", "</span> &lt;&lt; ptype &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00085"></a>00085   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y=1; y&lt;=9; ++y)
+<a name="l00086"></a>00086   {
+<a name="l00087"></a>00087     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x=9; x&gt;=1; --x)
+<a name="l00088"></a>00088     {
+<a name="l00089"></a>00089       <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos1(x,y);
+<a name="l00090"></a>00090       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index1 = PiecePairIndex::indexOf(pos1,ptypeo);
+<a name="l00091"></a>00091       std::cout &lt;&lt; std::setw(4) &lt;&lt; PiecePairRawTable::Table.valueOf(index1,index1);
+<a name="l00092"></a>00092     }
+<a name="l00093"></a>00093     std::cout &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00094"></a>00094   }
+<a name="l00095"></a>00095   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos1 = Position::STAND();
+<a name="l00096"></a>00096   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index1 = PiecePairIndex::indexOf(pos1,ptypeo);
+<a name="l00097"></a>00097   std::cout &lt;&lt; pos1 &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; std::setw(4) &lt;&lt; PiecePairRawTable::Table.valueOf(index1,index1);
+<a name="l00098"></a>00098   std::cout &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00099"></a>00099 }
+<a name="l00100"></a>00100 
+<a name="l00101"></a><a class="code" href="pairstat_8cc.html#32f7965069369d87f8311a6f3b1834cb">00101</a> <span class="keywordtype">void</span> <a class="code" href="pairstat_8cc.html#32f7965069369d87f8311a6f3b1834cb">showPairStatAgainst</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player2, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype2, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index1)
+<a name="l00102"></a>00102 {
+<a name="l00103"></a>00103   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo2 = <a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(player2, ptype2);
+<a name="l00104"></a>00104   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y=1; y&lt;=9; ++y)
+<a name="l00105"></a>00105   {
+<a name="l00106"></a>00106     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x=9; x&gt;=1; --x)
+<a name="l00107"></a>00107     {
+<a name="l00108"></a>00108       <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos2(x,y);
+<a name="l00109"></a>00109       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index2 = PiecePairIndex::indexOf(pos2,ptypeo2);
+<a name="l00110"></a>00110       std::cout &lt;&lt; std::setw(4) &lt;&lt; PiecePairRawTable::Table.valueOf(index1,index2);
+<a name="l00111"></a>00111     }
+<a name="l00112"></a>00112     std::cout &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00113"></a>00113   }
+<a name="l00114"></a>00114   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> pos2 = Position::STAND();
+<a name="l00115"></a>00115   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index2 = PiecePairIndex::indexOf(pos2,ptypeo2);
+<a name="l00116"></a>00116   std::cout &lt;&lt; pos2 &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; std::setw(4) &lt;&lt; PiecePairRawTable::Table.valueOf(index1,index2);
+<a name="l00117"></a>00117   std::cout &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00118"></a>00118 }
+<a name="l00119"></a>00119 
+<a name="l00120"></a><a class="code" href="pairstat_8cc.html#649f30b38b4580b4308bcc3287a029d2">00120</a> <span class="keywordtype">void</span> <a class="code" href="pairstat_8cc.html#649f30b38b4580b4308bcc3287a029d2">showPairStat</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <a class="code" href="classosl_1_1Position.html">Position</a> pos1, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype1)
+<a name="l00121"></a>00121 {
+<a name="l00122"></a>00122   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo1 = <a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(player, ptype1);
+<a name="l00123"></a>00123   std::cout &lt;&lt; player &lt;&lt; <span class="stringliteral">", "</span> &lt;&lt; pos1 &lt;&lt; <span class="stringliteral">", "</span> &lt;&lt; ptype1 &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00124"></a>00124   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index1 = PiecePairIndex::indexOf(pos1,ptypeo1);
+<a name="l00125"></a>00125   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> p2=<a class="code" href="namespaceosl.html">PPAWN</a>; p2&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>; ++p2)
+<a name="l00126"></a>00126   {
+<a name="l00127"></a>00127     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype2 = <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(p2);
+<a name="l00128"></a>00128     std::cout &lt;&lt; player &lt;&lt; ptype2 &lt;&lt; <span class="stringliteral">" (&lt;=&gt; "</span> &lt;&lt; player &lt;&lt; ptype1 &lt;&lt; <span class="stringliteral">", "</span> &lt;&lt; pos1 &lt;&lt; <span class="stringliteral">")\n"</span>;
+<a name="l00129"></a>00129     <a class="code" href="pairstat_8cc.html#32f7965069369d87f8311a6f3b1834cb">showPairStatAgainst</a>(player, ptype2, index1);
+<a name="l00130"></a>00130     std::cout &lt;&lt; <a class="code" href="namespaceosl.html">alt</a>(player) &lt;&lt; ptype2 &lt;&lt; <span class="stringliteral">" (&lt;=&gt; "</span> &lt;&lt; player &lt;&lt; ptype1 &lt;&lt; <span class="stringliteral">", "</span> &lt;&lt; pos1 &lt;&lt; <span class="stringliteral">")\n"</span>;
+<a name="l00131"></a>00131     <a class="code" href="pairstat_8cc.html#32f7965069369d87f8311a6f3b1834cb">showPairStatAgainst</a>(<a class="code" href="namespaceosl.html">alt</a>(player), ptype2, index1);
+<a name="l00132"></a>00132   }
+<a name="l00133"></a>00133 }
+<a name="l00134"></a>00134 
+<a name="l00135"></a>00135 
+<a name="l00136"></a>00136 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00137"></a>00137 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00138"></a>00138 <span class="comment">// ;;; mode:c++</span>
+<a name="l00139"></a>00139 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00140"></a>00140 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

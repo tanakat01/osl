@@ -1,0 +1,430 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>quiescenceRecord.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>quiescenceRecord.h</h1><a href="quiescenceRecord_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* quiescenceRecord.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _QUIESCENCERECORD_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _QUIESCENCERECORD_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="dualThreatmateState_8h.html">osl/search/dualThreatmateState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="oracleAges_8h.html">osl/checkmate/oracleAges.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="king8Info_8h.html">osl/checkmate/king8Info.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="sendOffPosition_8h.html">osl/effect_util/sendOffPosition.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="move_8h.html">osl/move.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="vector_8h.html">osl/stl/vector.h</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00016"></a>00016 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="lightMutex_8h.html">osl/misc/lightMutex.h</a>"</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#endif</span>
+<a name="l00018"></a>00018 <span class="preprocessor"></span>
+<a name="l00019"></a>00019 <span class="keyword">namespace </span>osl
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021   <span class="keyword">namespace </span><a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>
+<a name="l00022"></a>00022   {
+<a name="l00023"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html">00023</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1QSearchTraits.html">QSearchTraits</a>
+<a name="l00024"></a>00024     {
+<a name="l00025"></a>00025       <span class="keyword">enum</span> { 
+<a name="l00027"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e">00027</a>         <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e" title="通常探索の最大">MaxDepth</a> = 8,
+<a name="l00029"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522">00029</a>         <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522" title="即詰の深さ">CheckmateSpecialDepth</a> = 127,
+<a name="l00031"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86bd03091a051d342a27301a72aec4a723">00031</a>         <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86bd03091a051d342a27301a72aec4a723" title="駒損ループの深さ">HistorySpecialDepth</a> = 126,
+<a name="l00032"></a>00032       };
+<a name="l00033"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#c00f7856e81e10535b3a3dc1ead6c6e525a0553e226a99f47a3c905728d04f37">00033</a>       <span class="keyword">enum</span> { <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#c00f7856e81e10535b3a3dc1ead6c6e509e5301b93167749738a97b30dec59a6">FirstThreat</a> = 6, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#c00f7856e81e10535b3a3dc1ead6c6e525a0553e226a99f47a3c905728d04f37">SecondThreat</a> = 2 };
+<a name="l00034"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88">00034</a>       <span class="keyword">enum</span> <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88">MoveType</a> { 
+<a name="l00035"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88d54582d9c77c44e63794a5fd30305641">00035</a>         <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88d54582d9c77c44e63794a5fd30305641">UNKNOWN</a>, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c883b1fa2b7c8f76a496560f2ca1875ee47">KING_ESCAPE</a>, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c8844cc1f740f5e87e22cf301813713dc14">CAPTURE</a>, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88f6c15fb20a006f8f04e575e0a00cc4f0">PROMOTE</a>, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c8885ae89a42268308a7d5cd67814ed5871">CHECK</a>,
+<a name="l00036"></a><a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88768e29ebf42c54ad0ca936873059fa3d">00036</a>         <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88680ed499ab06b1a89038fdcd646aed7a">ESCAPE</a>, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88799ffe87cdda1b24d4f6bf1adba24381">ATTACK</a>, <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88768e29ebf42c54ad0ca936873059fa3d">OTHER</a>, 
+<a name="l00037"></a>00037       };
+<a name="l00038"></a>00038     };
+<a name="l00039"></a>00039 
+<a name="l00040"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html">00040</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html">QuiescenceFlags</a>
+<a name="l00041"></a>00041     {
+<a name="l00042"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">00042</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">data</a>;
+<a name="l00043"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797">00043</a>       <span class="keyword">enum</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797">Flags</a> { 
+<a name="l00048"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797375bf97a864259617078dfef64619716">00048</a>         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379720bf4082caeef61b6c505e85a0023fa0" title="取る指手と重ならないように，取る以外の指手は取れるPTYPEと 重ならないように設定する必要がある...">KING_ESCAPE</a> = <a class="code" href="namespaceosl.html">KING</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797375bf97a864259617078dfef64619716">PROMOTE</a> = <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797cd6d3f8fe5ed410d0f864511f786bf5d">CHECK</a> = <a class="code" href="namespaceosl.html">PTYPE_EDGE</a>,
+<a name="l00049"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379753773c1a5043812154bbfadf5966a30f">00049</a>         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437970073c7d6490d2c379dd79f806ebb3319">DROP</a> = <a class="code" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379733333b45e549d9863e966cfa97e33170">ALL_ESCAPE</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379753773c1a5043812154bbfadf5966a30f">MAJOR_PIECE_ATTACK</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797ef10b2dd192af3181d21f0037348977d">KNIGHT_ATTACK</a>,
+<a name="l00050"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d63900a6f406e420d9d214de536e7e50">00050</a>         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d63900a6f406e420d9d214de536e7e50">GOLDSILVER_ATTACK</a>,
+<a name="l00051"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437973012085ec0062639c748ebb10cb44734">00051</a>         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437972abe31d2a7ed91c8fee7bb603e83d9c2">ADVANCE_BISHOP</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437973012085ec0062639c748ebb10cb44734">KING8_ATTACK</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c34379722acee70488ef6f48eebe2b4d8830587">ESCAPE_FROM_LAST_MOVE</a>,
+<a name="l00052"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437975c300d6841ba0a8c64728f6f6d7967e2">00052</a>         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437975860b51b298050b31da2eaab35890f8c">PINNED_ATTACK</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437975c300d6841ba0a8c64728f6f6d7967e2">UTILIZE_PROMOTED</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437978b3fee7c84d98eeb40002db5fd2aed0a">BREAK_THREATMATE</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c3437972f6e2f894a9f518e12cf85f35ff79337">KING_WALK</a>,
+<a name="l00053"></a>00053         <span class="comment">//</span>
+<a name="l00054"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d206b8df6ffe95f8b0b48832778412f8">00054</a>         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797d206b8df6ffe95f8b0b48832778412f8">LAST_FLAG</a>,
+<a name="l00055"></a>00055       };      
+<a name="l00056"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#495e9c9dce9002f971dd8c802a9b82db">00056</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#495e9c9dce9002f971dd8c802a9b82db">QuiescenceFlags</a>() : <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">data</a>(0)
+<a name="l00057"></a>00057       {
+<a name="l00058"></a>00058       }
+<a name="l00059"></a>00059     <span class="keyword">private</span>:
+<a name="l00060"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">00060</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(<span class="keywordtype">int</span> type)<span class="keyword"> const</span>
+<a name="l00061"></a>00061 <span class="keyword">      </span>{
+<a name="l00062"></a>00062         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">data</a> &amp; (1u &lt;&lt; type);
+<a name="l00063"></a>00063       }
+<a name="l00064"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">00064</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">recordGeneration</a>(<span class="keywordtype">int</span> type)
+<a name="l00065"></a>00065       {
+<a name="l00066"></a>00066         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">data</a> |= (1u &lt;&lt; type);
+<a name="l00067"></a>00067       }
+<a name="l00068"></a>00068     <span class="keyword">public</span>:
+<a name="l00069"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#42743522d107eced3a92b1e8e85e8742">00069</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)<span class="keyword"> const</span>
+<a name="l00070"></a>00070 <span class="keyword">      </span>{
+<a name="l00071"></a>00071         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(static_cast&lt;int&gt;(ptype));
+<a name="l00072"></a>00072       }
+<a name="l00073"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#40cdd2e30c626cd9892f628bafe8d8b3">00073</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">recordGeneration</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype)
+<a name="l00074"></a>00074       {
+<a name="l00075"></a>00075         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">recordGeneration</a>(static_cast&lt;int&gt;(ptype));
+<a name="l00076"></a>00076       }
+<a name="l00077"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#8e7f78221722fcba6b328c3759148df0">00077</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797">Flags</a> f)<span class="keyword"> const</span>
+<a name="l00078"></a>00078 <span class="keyword">      </span>{
+<a name="l00079"></a>00079         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(static_cast&lt;int&gt;(f));
+<a name="l00080"></a>00080       }
+<a name="l00081"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#277f33634002b90644f9a3b4238203e3">00081</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">recordGeneration</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#a42ed4f5e301df5a62a9af232c343797">Flags</a> f)
+<a name="l00082"></a>00082       {
+<a name="l00083"></a>00083         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">recordGeneration</a>(static_cast&lt;int&gt;(f));
+<a name="l00084"></a>00084       }
+<a name="l00085"></a><a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#b467a07a8fc7a78bc90c979cc51813d1">00085</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#b467a07a8fc7a78bc90c979cc51813d1">clear</a>() 
+<a name="l00086"></a>00086       {
+<a name="l00087"></a>00087         <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#cd577a2eb96c2e24c28c7af5821737f7">data</a> = 0;
+<a name="l00088"></a>00088       }
+<a name="l00089"></a>00089     };
+<a name="l00090"></a>00090 
+<a name="l00094"></a><a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html">00094</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手">QuiescenceThreat</a>
+<a name="l00095"></a>00095     {
+<a name="l00096"></a><a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#40bd076409995e1f868bf2286418ec6b">00096</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#40bd076409995e1f868bf2286418ec6b">value</a>;
+<a name="l00097"></a><a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#695cc8d3463973597d9c30ec57fd017b">00097</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#695cc8d3463973597d9c30ec57fd017b">move</a>;
+<a name="l00098"></a><a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#bdcdc26c224582eef89c109e35f074de">00098</a>       <span class="keyword">explicit</span> <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#bdcdc26c224582eef89c109e35f074de">QuiescenceThreat</a>(<span class="keywordtype">int</span> v=0, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m=<a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>()) 
+<a name="l00099"></a>00099         : <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#40bd076409995e1f868bf2286418ec6b">value</a>(v), <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html#695cc8d3463973597d9c30ec57fd017b">move</a>(m)
+<a name="l00100"></a>00100       {
+<a name="l00101"></a>00101       }
+<a name="l00102"></a>00102     };    
+<a name="l00103"></a>00103 
+<a name="l00107"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html">00107</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外">QuiescenceRecordBase</a>
+<a name="l00108"></a>00108     {
+<a name="l00109"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9bfc97ea510bcb7e29c5cdd0bda4b950">00109</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9bfc97ea510bcb7e29c5cdd0bda4b950">upper_bound</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#34bb00debd5afc96c26f7ab35c3f295b">lower_bound</a>;
+<a name="l00110"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">00110</a>       vector&lt;Move&gt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>;
+<a name="l00111"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">00111</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html">QuiescenceFlags</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>;
+<a name="l00112"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">00112</a>       <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">best_move</a>;
+<a name="l00113"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#3edf7e43a36f1bc3e42746a6e15b5fd0">00113</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#3edf7e43a36f1bc3e42746a6e15b5fd0">static_value</a>;
+<a name="l00115"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e483bab95a66739d3ddc41f19e873247">00115</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手">QuiescenceThreat</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#0e3eddaa50c5b392b052a5e843e4d80b" title="static_value への脅威">threat1</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e483bab95a66739d3ddc41f19e873247">threat2</a>;
+<a name="l00116"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">00116</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a>;
+<a name="l00117"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">00117</a>       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a>;
+<a name="l00118"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">00118</a>       <span class="keyword">mutable</span> <a class="code" href="structosl_1_1container_1_1Position8.html">Position8</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">sendoffs</a>;
+<a name="l00119"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#95f0c51864baa0d3b4b8d4ce3d84692a">00119</a>       <span class="keyword">mutable</span> <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#95f0c51864baa0d3b4b8d4ce3d84692a">king8info</a>;
+<a name="l00121"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036">00121</a>       <span class="keywordtype">char</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#cde8f03eba4b02270a01fed2319ec96d">static_value_depth</a>;
+<a name="l00122"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#dfe3c9abdbf470c5f0f3d8670dd4074c">00122</a>       <span class="keywordtype">char</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#dfe3c9abdbf470c5f0f3d8670dd4074c">static_value_type</a>;
+<a name="l00123"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#df9a812b01934e40f72e806affcdd21b">00123</a>       <span class="keyword">mutable</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#df9a812b01934e40f72e806affcdd21b">sendoffs_initialized</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#c802ef9f84b71ff0ead8d2ee4a141728">king8info_initialized</a>;
+<a name="l00124"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4c97ef152df5c96f49ba9c457fe52566">00124</a>       <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4c97ef152df5c96f49ba9c457fe52566">visited</a>;
+<a name="l00125"></a>00125     <span class="keyword">public</span>:
+<a name="l00130"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#581c00012aec867d255a495b5034365431edc7e70d50e9bf8ca90d42161299f4">00130</a>       <span class="keyword">enum</span> { <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#581c00012aec867d255a495b5034365431edc7e70d50e9bf8ca90d42161299f4">InitialDepth</a> = -128, };
+<a name="l00131"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6db7f2d8251aa4cedc1634270748167a30">00131</a>       <span class="keyword">enum</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d">StaticValueType</a> { <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d659c0f2da3ed807e94834489d52f56be">UNKNOWN</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6db7f2d8251aa4cedc1634270748167a30">UPPER_BOUND</a>, <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d961c8a87e4df85c77a61509a1a92cb03">EXACT</a> };
+<a name="l00132"></a>00132     <span class="keyword">protected</span>:
+<a name="l00133"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#04a346e3e0e108ab6fb49496a08c6aa0">00133</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#04a346e3e0e108ab6fb49496a08c6aa0">QuiescenceRecordBase</a>() 
+<a name="l00134"></a>00134         : <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">best_move</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>::INVALID()), <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a>(0), <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a>(0),
+<a name="l00135"></a>00135           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#95f0c51864baa0d3b4b8d4ce3d84692a">king8info</a>(0),
+<a name="l00136"></a>00136           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#581c00012aec867d255a495b5034365431edc7e70d50e9bf8ca90d42161299f4">InitialDepth</a>), <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#581c00012aec867d255a495b5034365431edc7e70d50e9bf8ca90d42161299f4">InitialDepth</a>),
+<a name="l00137"></a>00137           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#cde8f03eba4b02270a01fed2319ec96d">static_value_depth</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#581c00012aec867d255a495b5034365431edc7e70d50e9bf8ca90d42161299f4">InitialDepth</a>), 
+<a name="l00138"></a>00138           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#dfe3c9abdbf470c5f0f3d8670dd4074c">static_value_type</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d659c0f2da3ed807e94834489d52f56be">UNKNOWN</a>), <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#df9a812b01934e40f72e806affcdd21b">sendoffs_initialized</a>(false), 
+<a name="l00139"></a>00139           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#c802ef9f84b71ff0ead8d2ee4a141728">king8info_initialized</a>(false), <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4c97ef152df5c96f49ba9c457fe52566">visited</a>(false)
+<a name="l00140"></a>00140       {
+<a name="l00141"></a>00141       }
+<a name="l00142"></a><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4cb113975b83e2393433851225af055b">00142</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4cb113975b83e2393433851225af055b">~QuiescenceRecordBase</a>() {}
+<a name="l00143"></a>00143     };
+<a name="l00144"></a>00144     
+<a name="l00148"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html">00148</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ">QuiescenceRecord</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外">QuiescenceRecordBase</a>
+<a name="l00149"></a>00149     {
+<a name="l00150"></a>00150     <span class="keyword">public</span>:
+<a name="l00151"></a>00151       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#71c720289ecf74265d2bad795411823a">toString</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d">StaticValueType</a>);
+<a name="l00152"></a>00152     <span class="keyword">private</span>:
+<a name="l00153"></a>00153 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00154"></a>00154 <span class="preprocessor"></span>      <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1LightMutex.html">osl::misc::LightMutex</a> <a class="code" href="namespaceosl_1_1search.html#4bafe505952a77bca74dc819dd505df1">Mutex</a>;
+<a name="l00155"></a>00155       <span class="keyword">mutable</span> <a class="code" href="namespaceosl_1_1search.html#4bafe505952a77bca74dc819dd505df1">Mutex</a> mutex;
+<a name="l00156"></a>00156 <span class="preprocessor">#endif</span>
+<a name="l00157"></a>00157 <span class="preprocessor"></span>    <span class="keyword">public</span>:
+<a name="l00158"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">00158</a>       <a class="code" href="classosl_1_1search_1_1DualThreatmateState.html">DualThreatmateState</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">threatmate</a>;
+<a name="l00160"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">00160</a>       <a class="code" href="structosl_1_1checkmate_1_1AttackOracleAges.html">AttackOracleAges</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>, <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a>;
+<a name="l00161"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#396259a884e5e924849d824522fe86e1">00161</a>       <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#396259a884e5e924849d824522fe86e1">QuiescenceRecord</a>()
+<a name="l00162"></a>00162       {
+<a name="l00163"></a>00163       }
+<a name="l00167"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#a52e0173fd56f5afef6528891afc2412">00167</a>       <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#396259a884e5e924849d824522fe86e1">QuiescenceRecord</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ">QuiescenceRecord</a>&amp; src)
+<a name="l00168"></a>00168         : <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html" title="QuiescenceRecord のデータのうちlock, public なデータ以外">QuiescenceRecordBase</a>(src), <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">threatmate</a>(src.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">threatmate</a>),
+<a name="l00169"></a>00169           <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>(src.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>),
+<a name="l00170"></a>00170           <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a>(src.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a>)
+<a name="l00171"></a>00171       {
+<a name="l00172"></a>00172       }
+<a name="l00173"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#524ec2c384eedd4de73a0d587b843839">00173</a>       <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ">QuiescenceRecord</a>&amp; <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#524ec2c384eedd4de73a0d587b843839">operator=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ">QuiescenceRecord</a>&amp; src)
+<a name="l00174"></a>00174       {
+<a name="l00175"></a>00175         <span class="keywordflow">if</span> (<span class="keyword">this</span> == &amp;src)
+<a name="l00176"></a>00176           <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00177"></a>00177         
+<a name="l00178"></a>00178         QuiescenceRecordBase::operator=(src);
+<a name="l00179"></a>00179         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">threatmate</a> = src.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1d5123ed9d329075489495cc494edbd5">threatmate</a>;
+<a name="l00180"></a>00180         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a> = src.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#8a379bed786d3980ccebe0ad5efe42a1" title="oracle を試した数">attack_oracle</a>;
+<a name="l00181"></a>00181         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a> = src.<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#ca335fd3aa42e4a4d79d6e43b91a39fc">threatmate_oracle</a>;
+<a name="l00182"></a>00182         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00183"></a>00183       }
+<a name="l00184"></a>00184 
+<a name="l00185"></a>00185       <span class="keyword">template</span> &lt;Player Turn&gt;
+<a name="l00186"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#06b59f05f2cc5000fc9867d887c86f0b">00186</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1container_1_1Position8.html">Position8</a>&amp; <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#06b59f05f2cc5000fc9867d887c86f0b">sendOffPosition</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00187"></a>00187 <span class="keyword">      </span>{
+<a name="l00188"></a>00188 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00189"></a>00189 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00190"></a>00190 <span class="preprocessor">#endif</span>
+<a name="l00191"></a>00191 <span class="preprocessor"></span>        assert(Turn == state.getTurn());
+<a name="l00192"></a>00192         <span class="keywordflow">if</span> (! <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#df9a812b01934e40f72e806affcdd21b">sendoffs_initialized</a>)
+<a name="l00193"></a>00193         {
+<a name="l00194"></a>00194           <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king_position = state.getKingPosition(<a class="code" href="namespaceosl.html">alt</a>(Turn));
+<a name="l00195"></a>00195           effect_util::SendOffPosition::find&lt;Turn&gt;(state, king_position, 
+<a name="l00196"></a>00196                                                    <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">sendoffs</a>);
+<a name="l00197"></a>00197           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#df9a812b01934e40f72e806affcdd21b">sendoffs_initialized</a> = <span class="keyword">true</span>;
+<a name="l00198"></a>00198         }
+<a name="l00199"></a>00199         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#1e843e839f3409c9c285d57698d9c34f">sendoffs</a>;
+<a name="l00200"></a>00200       }
+<a name="l00201"></a>00201       <span class="keyword">const</span> <a class="code" href="structosl_1_1container_1_1Position8.html">Position8</a>&amp; 
+<a name="l00202"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#db5aecbb845baa334c8a886b49ea7559">00202</a>       <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#06b59f05f2cc5000fc9867d887c86f0b">sendOffPosition</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00203"></a>00203 <span class="keyword">      </span>{
+<a name="l00204"></a>00204         <span class="keywordflow">if</span> (turn == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00205"></a>00205           <span class="keywordflow">return</span> sendOffPosition&lt;BLACK&gt;(state);
+<a name="l00206"></a>00206         <span class="keywordflow">else</span>
+<a name="l00207"></a>00207           <span class="keywordflow">return</span> sendOffPosition&lt;WHITE&gt;(state);
+<a name="l00208"></a>00208       }
+<a name="l00209"></a>00209     <span class="keyword">private</span>:
+<a name="l00210"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#188ab3506c5b641f4a2888a6ab2981af">00210</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#188ab3506c5b641f4a2888a6ab2981af">makeKing8InfoInLock</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1container_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> pins)<span class="keyword"> const</span>
+<a name="l00211"></a>00211 <span class="keyword">      </span>{
+<a name="l00212"></a>00212         <span class="keywordflow">if</span> (! <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#c802ef9f84b71ff0ead8d2ee4a141728">king8info_initialized</a>)
+<a name="l00213"></a>00213         {
+<a name="l00214"></a>00214           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#95f0c51864baa0d3b4b8d4ce3d84692a">king8info</a> = <a class="code" href="structosl_1_1checkmate_1_1King8Info.html#557c270ace9881056d2dad37a240bda4" title="alt(attack) のking について計算.">King8Info::makeWithPin</a>(state.getTurn(), state, pins);
+<a name="l00215"></a>00215           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#c802ef9f84b71ff0ead8d2ee4a141728">king8info_initialized</a> = <span class="keyword">true</span>;
+<a name="l00216"></a>00216         }
+<a name="l00217"></a>00217       }
+<a name="l00218"></a>00218     <span class="keyword">public</span>:
+<a name="l00219"></a>00219       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a>&amp; 
+<a name="l00220"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#32bed10a94f1e02b4d90c75942d347a4">00220</a>       <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#32bed10a94f1e02b4d90c75942d347a4">king8Info</a>(<span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a>&amp; pin)<span class="keyword"> const</span>
+<a name="l00221"></a>00221 <span class="keyword">      </span>{
+<a name="l00222"></a>00222 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00223"></a>00223 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00224"></a>00224 <span class="preprocessor">#endif</span>
+<a name="l00225"></a>00225 <span class="preprocessor"></span>        <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#188ab3506c5b641f4a2888a6ab2981af">makeKing8InfoInLock</a>(state, pin);
+<a name="l00226"></a>00226         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#95f0c51864baa0d3b4b8d4ce3d84692a">king8info</a>;
+<a name="l00227"></a>00227       }
+<a name="l00228"></a>00228 
+<a name="l00233"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d460f29d6ecdad516d0b753b372c0eb1">00233</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d460f29d6ecdad516d0b753b372c0eb1">checkmateNodesLeft</a>(<span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a>)
+<a name="l00234"></a>00234       {
+<a name="l00235"></a>00235 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00236"></a>00236 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00237"></a>00237 <span class="preprocessor">#endif</span>
+<a name="l00238"></a>00238 <span class="preprocessor"></span>        <span class="keywordflow">if</span> (max &gt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a>)
+<a name="l00239"></a>00239         {
+<a name="l00240"></a>00240           <span class="keyword">const</span> <span class="keywordtype">int</span> left = max - <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a>;
+<a name="l00241"></a>00241           checkmate_nodes = max;
+<a name="l00242"></a>00242           <span class="keywordflow">return</span> left;
+<a name="l00243"></a>00243         }
+<a name="l00244"></a>00244         <span class="keywordflow">return</span> 0;
+<a name="l00245"></a>00245       }
+<a name="l00250"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#9db7e24939704d864b1af759d00ef3cb">00250</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#9db7e24939704d864b1af759d00ef3cb">threatmateNodesLeft</a>(<span class="keywordtype">int</span> <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">max</a>)
+<a name="l00251"></a>00251       {
+<a name="l00252"></a>00252 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00253"></a>00253 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00254"></a>00254 <span class="preprocessor">#endif</span>
+<a name="l00255"></a>00255 <span class="preprocessor"></span>        <span class="keywordflow">if</span> (max &gt; <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a>)
+<a name="l00256"></a>00256         {
+<a name="l00257"></a>00257           <span class="keyword">const</span> <span class="keywordtype">int</span> left = max - <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a>;
+<a name="l00258"></a>00258           threatmate_nodes = max;
+<a name="l00259"></a>00259           <span class="keywordflow">return</span> left;
+<a name="l00260"></a>00260         }
+<a name="l00261"></a>00261         <span class="keywordflow">return</span> 0;
+<a name="l00262"></a>00262       }
+<a name="l00264"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1b3875249a1bc958d445e77b739bd33b">00264</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1b3875249a1bc958d445e77b739bd33b" title="今までに詰将棋で探したノード数">checkmateNodes</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#76f79fa006af647a08b9582e04779307">checkmate_nodes</a>; }
+<a name="l00265"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#0130850f608cb9133d5a9a96973fceac">00265</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#0130850f608cb9133d5a9a96973fceac">threatmateNodes</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9de891c61f8a822512b1e57629b30142">threatmate_nodes</a>; }
+<a name="l00266"></a>00266 
+<a name="l00267"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bc469f98d75392a0a7f13447eb99a2ce">00267</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bc469f98d75392a0a7f13447eb99a2ce">setVisited</a>(<span class="keywordtype">bool</span> value=<span class="keyword">true</span>) { 
+<a name="l00268"></a>00268 <span class="preprocessor">#ifndef OSL_SMP</span>
+<a name="l00269"></a>00269 <span class="preprocessor"></span>        assert(! (<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4c97ef152df5c96f49ba9c457fe52566">visited</a> &amp;&amp; value));
+<a name="l00270"></a>00270 <span class="preprocessor">#endif</span>
+<a name="l00271"></a>00271 <span class="preprocessor"></span>        <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4c97ef152df5c96f49ba9c457fe52566">visited</a> = value;
+<a name="l00272"></a>00272       }
+<a name="l00273"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bd4b0e905bb99c9d34860953c3e3dc86">00273</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bd4b0e905bb99c9d34860953c3e3dc86">isVisited</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#4c97ef152df5c96f49ba9c457fe52566">visited</a>; }
+<a name="l00274"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#84924d60dd22e19dd41ae94b2dfd9202">00274</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#84924d60dd22e19dd41ae94b2dfd9202">clear</a>()
+<a name="l00275"></a>00275       {
+<a name="l00276"></a>00276 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00277"></a>00277 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00278"></a>00278 <span class="preprocessor">#endif</span>
+<a name="l00279"></a>00279 <span class="preprocessor"></span>        <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.clear();
+<a name="l00280"></a>00280         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#b467a07a8fc7a78bc90c979cc51813d1">clear</a>();
+<a name="l00281"></a>00281         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a> = <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a> = <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#cde8f03eba4b02270a01fed2319ec96d">static_value_depth</a> = <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#581c00012aec867d255a495b5034365431edc7e70d50e9bf8ca90d42161299f4">InitialDepth</a>;
+<a name="l00282"></a>00282       }
+<a name="l00283"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1a69d037f67e181b5114f0fe2d8767e2">00283</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#1a69d037f67e181b5114f0fe2d8767e2">setStaticValue</a>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d">StaticValueType</a> type, <span class="keywordtype">int</span> value, <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>,
+<a name="l00284"></a>00284                           <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手">QuiescenceThreat</a>&amp; t1=<a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手">QuiescenceThreat</a>(),
+<a name="l00285"></a>00285                           <span class="keyword">const</span> <a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手">QuiescenceThreat</a>&amp; t2=<a class="code" href="structosl_1_1search_1_1QuiescenceThreat.html" title="QuiescenceSearch でパスした場合の相手の有力な指手">QuiescenceThreat</a>())
+<a name="l00286"></a>00286       {
+<a name="l00287"></a>00287 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00288"></a>00288 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00289"></a>00289 <span class="preprocessor">#endif</span>
+<a name="l00290"></a>00290 <span class="preprocessor"></span>        assert((depth &lt;= <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e" title="通常探索の最大">QSearchTraits::MaxDepth</a>)
+<a name="l00291"></a>00291                || (depth == <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522" title="即詰の深さ">QSearchTraits::CheckmateSpecialDepth</a>));
+<a name="l00292"></a>00292         assert(value % 2 == 0);
+<a name="l00293"></a>00293         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#3edf7e43a36f1bc3e42746a6e15b5fd0">static_value</a> = value;
+<a name="l00294"></a>00294         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#0e3eddaa50c5b392b052a5e843e4d80b" title="static_value への脅威">threat1</a> = t1;
+<a name="l00295"></a>00295         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e483bab95a66739d3ddc41f19e873247">threat2</a> = t2;
+<a name="l00296"></a>00296         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#dfe3c9abdbf470c5f0f3d8670dd4074c">static_value_type</a> = type;
+<a name="l00297"></a>00297         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#cde8f03eba4b02270a01fed2319ec96d">static_value_depth</a> = depth;
+<a name="l00298"></a>00298       }
+<a name="l00299"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#cbc0e2e9ae9545db7c957bf6b03c9489">00299</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#cbc0e2e9ae9545db7c957bf6b03c9489">setLowerBound</a>(<span class="keywordtype">int</span> depth, <span class="keywordtype">int</span> bound, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">best_move</a>)
+<a name="l00300"></a>00300       {
+<a name="l00301"></a>00301 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00302"></a>00302 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00303"></a>00303 <span class="preprocessor">#endif</span>
+<a name="l00304"></a>00304 <span class="preprocessor"></span>        assert((depth &lt;= <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e" title="通常探索の最大">QSearchTraits::MaxDepth</a>)
+<a name="l00305"></a>00305                || (depth == <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522" title="即詰の深さ">QSearchTraits::CheckmateSpecialDepth</a>));
+<a name="l00306"></a>00306         <span class="keywordflow">if</span> (depth &gt;= <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a>)
+<a name="l00307"></a>00307         {
+<a name="l00308"></a>00308           this-&gt;best_move = best_move;
+<a name="l00309"></a>00309           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#34bb00debd5afc96c26f7ab35c3f295b">lower_bound</a> = bound;
+<a name="l00310"></a>00310           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a> = depth;
+<a name="l00311"></a>00311         }
+<a name="l00312"></a>00312       }
+<a name="l00313"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d8c03e05fe3f3c0c9cbf2ccc6707a1d2">00313</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d8c03e05fe3f3c0c9cbf2ccc6707a1d2">setUpperBound</a>(<span class="keywordtype">int</span> depth, <span class="keywordtype">int</span> bound)
+<a name="l00314"></a>00314       {
+<a name="l00315"></a>00315 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00316"></a>00316 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00317"></a>00317 <span class="preprocessor">#endif</span>
+<a name="l00318"></a>00318 <span class="preprocessor"></span>        assert((depth &lt;= <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e" title="通常探索の最大">QSearchTraits::MaxDepth</a>)
+<a name="l00319"></a>00319                || (depth == <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522" title="即詰の深さ">QSearchTraits::CheckmateSpecialDepth</a>));
+<a name="l00320"></a>00320         <span class="keywordflow">if</span> (depth &gt;= <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a>)
+<a name="l00321"></a>00321         {
+<a name="l00322"></a>00322           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9bfc97ea510bcb7e29c5cdd0bda4b950">upper_bound</a> = bound;
+<a name="l00323"></a>00323           <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a> = depth;
+<a name="l00324"></a>00324         }
+<a name="l00325"></a>00325       }
+<a name="l00326"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#4f273e4cbd5aab4aab7a65be6f5b776e">00326</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#4f273e4cbd5aab4aab7a65be6f5b776e">setHistoryValue</a>(<span class="keywordtype">int</span> value)
+<a name="l00327"></a>00327       {
+<a name="l00328"></a>00328         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#34bb00debd5afc96c26f7ab35c3f295b">lower_bound</a> = <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9bfc97ea510bcb7e29c5cdd0bda4b950">upper_bound</a> = value;
+<a name="l00329"></a>00329         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a> = <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a> = <a class="code" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86bd03091a051d342a27301a72aec4a723" title="駒損ループの深さ">QSearchTraits::HistorySpecialDepth</a>;
+<a name="l00330"></a>00330       }
+<a name="l00331"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#a00ae1b322979f32178623d7776c3d1d">00331</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#4f273e4cbd5aab4aab7a65be6f5b776e">setHistoryValue</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">best_move</a>, <span class="keywordtype">int</span> value)
+<a name="l00332"></a>00332       {
+<a name="l00333"></a>00333 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00334"></a>00334 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00335"></a>00335 <span class="preprocessor">#endif</span>
+<a name="l00336"></a>00336 <span class="preprocessor"></span>        this-&gt;best_move = best_move;
+<a name="l00337"></a>00337         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#4f273e4cbd5aab4aab7a65be6f5b776e">setHistoryValue</a>(value);
+<a name="l00338"></a>00338       }
+<a name="l00339"></a>00339     <span class="keyword">private</span>:
+<a name="l00340"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#99ae1e3a00f5f8ba04f2b31ca8b27701">00340</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#99ae1e3a00f5f8ba04f2b31ca8b27701">reserveMovesInLock</a>(<span class="keywordtype">size_t</span> new_size)
+<a name="l00341"></a>00341       {
+<a name="l00342"></a>00342         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.reserve(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.size()+new_size);
+<a name="l00343"></a>00343       }
+<a name="l00344"></a>00344     <span class="keyword">public</span>:
+<a name="l00345"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#67efcbe0cf9c41548cdaa8602a7dadf2">00345</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#67efcbe0cf9c41548cdaa8602a7dadf2">reserveMoves</a>(<span class="keywordtype">size_t</span> new_size)
+<a name="l00346"></a>00346       {
+<a name="l00347"></a>00347 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00348"></a>00348 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00349"></a>00349 <span class="preprocessor">#endif</span>
+<a name="l00350"></a>00350 <span class="preprocessor"></span>        <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#99ae1e3a00f5f8ba04f2b31ca8b27701">reserveMovesInLock</a>(new_size);
+<a name="l00351"></a>00351       }
+<a name="l00352"></a>00352     <span class="keyword">private</span>:
+<a name="l00353"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bddaf36c8b0cc29299c6fffee5f99810">00353</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bddaf36c8b0cc29299c6fffee5f99810">addMovesReservedInLock</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00354"></a>00354       {
+<a name="l00355"></a>00355         <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.insert(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.end(), 
+<a name="l00356"></a>00356                           new_moves.begin(), new_moves.end());
+<a name="l00357"></a>00357       }
+<a name="l00358"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#00395382efaa5caa9326d82c0028101a">00358</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#00395382efaa5caa9326d82c0028101a">addMovesReserved</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00359"></a>00359       {
+<a name="l00360"></a>00360 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00361"></a>00361 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00362"></a>00362 <span class="preprocessor">#endif</span>
+<a name="l00363"></a>00363 <span class="preprocessor"></span>        <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bddaf36c8b0cc29299c6fffee5f99810">addMovesReservedInLock</a>(new_moves);
+<a name="l00364"></a>00364       }
+<a name="l00365"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d7d7ac0df0ad292a56debc02f02f54f3">00365</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d7d7ac0df0ad292a56debc02f02f54f3">addMovesInLock</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00366"></a>00366       {
+<a name="l00367"></a>00367         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#99ae1e3a00f5f8ba04f2b31ca8b27701">reserveMovesInLock</a>(new_moves.size());
+<a name="l00368"></a>00368         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#bddaf36c8b0cc29299c6fffee5f99810">addMovesReservedInLock</a>(new_moves);
+<a name="l00369"></a>00369       }
+<a name="l00370"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#dc77fc3e4d9704967b7d7fb010639820">00370</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#dc77fc3e4d9704967b7d7fb010639820">addMoves</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00371"></a>00371       {
+<a name="l00372"></a>00372 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00373"></a>00373 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00374"></a>00374 <span class="preprocessor">#endif</span>
+<a name="l00375"></a>00375 <span class="preprocessor"></span>        <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d7d7ac0df0ad292a56debc02f02f54f3">addMovesInLock</a>(new_moves);
+<a name="l00376"></a>00376       }
+<a name="l00377"></a>00377     <span class="keyword">public</span>:
+<a name="l00378"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#4d74f02bdacbfe67e04508d30be7edfb">00378</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#4d74f02bdacbfe67e04508d30be7edfb">addKillerMoves</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00379"></a>00379       {
+<a name="l00380"></a>00380         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#dc77fc3e4d9704967b7d7fb010639820">addMoves</a>(new_moves);
+<a name="l00381"></a>00381       }
+<a name="l00382"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#5f1309e9b1f67df75a0e9fdec09cb4db">00382</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#5f1309e9b1f67df75a0e9fdec09cb4db">addKillerMovesReserved</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00383"></a>00383       {
+<a name="l00384"></a>00384         assert(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.capacity() &gt;= <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.size() + new_moves.size());
+<a name="l00385"></a>00385         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#00395382efaa5caa9326d82c0028101a">addMovesReserved</a>(new_moves);
+<a name="l00386"></a>00386       }
+<a name="l00387"></a>00387       <span class="keyword">template</span> &lt;<span class="keyword">class</span> MOVE_TYPE&gt;
+<a name="l00388"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#434861c4ca8270cd269e979ad034f349">00388</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#dc77fc3e4d9704967b7d7fb010639820">addMoves</a>(MOVE_TYPE type, <span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; new_moves)
+<a name="l00389"></a>00389       {
+<a name="l00390"></a>00390 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00391"></a>00391 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00392"></a>00392         <span class="keywordflow">if</span>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(type)) <span class="keywordflow">return</span>;
+<a name="l00393"></a>00393 <span class="preprocessor">#else</span>
+<a name="l00394"></a>00394 <span class="preprocessor"></span>        assert(! <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#baad5fb0131a2b6fc6ad8d61364c6f0f">isGenerated</a>(type));
+<a name="l00395"></a>00395 <span class="preprocessor">#endif</span>
+<a name="l00396"></a>00396 <span class="preprocessor"></span>        <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>.<a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html#f46afc108f911d43426715f4e8643f09">recordGeneration</a>(type);
+<a name="l00397"></a>00397         <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#d7d7ac0df0ad292a56debc02f02f54f3">addMovesInLock</a>(new_moves);
+<a name="l00398"></a>00398       }
+<a name="l00399"></a>00399 
+<a name="l00400"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c5f2349293b0097f847064e4c0e8be3c">00400</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d">StaticValueType</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c5f2349293b0097f847064e4c0e8be3c">staticValueType</a>()<span class="keyword"> const </span>{ 
+<a name="l00401"></a>00401         <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d">StaticValueType</a><span class="keyword">&gt;</span>(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#dfe3c9abdbf470c5f0f3d8670dd4074c">static_value_type</a>); 
+<a name="l00402"></a>00402       }
+<a name="l00403"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#fe05a8ff5f631edd96656bab62d19dea">00403</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#fe05a8ff5f631edd96656bab62d19dea">hasStaticValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c5f2349293b0097f847064e4c0e8be3c">staticValueType</a>() != <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9eea8dcc5b88476f7ce0d1744e168b6d659c0f2da3ed807e94834489d52f56be">UNKNOWN</a>; }
+<a name="l00404"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#92c4cd5d948ad7ac18e921835c10c298">00404</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#92c4cd5d948ad7ac18e921835c10c298">staticValue</a>()<span class="keyword"> const </span>{ assert(<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#fe05a8ff5f631edd96656bab62d19dea">hasStaticValue</a>()); <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#3edf7e43a36f1bc3e42746a6e15b5fd0">static_value</a>; }
+<a name="l00405"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#45cef8f396f9147c0449255116ebb685">00405</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#45cef8f396f9147c0449255116ebb685">staticValueDepth</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#cde8f03eba4b02270a01fed2319ec96d">static_value_depth</a>; }
+<a name="l00406"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#68eeacb9bd4f80faccc9afb776acebc7">00406</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#68eeacb9bd4f80faccc9afb776acebc7">upperDepth</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#6641dfff36b2fd488f7954f6343a3036" title="upper_bound, lower_bound, static_value を探索した深さ">upper_depth</a>; }
+<a name="l00407"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#f91ac3e161999aa039716dca211013bb">00407</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#f91ac3e161999aa039716dca211013bb">lowerDepth</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#57a8b5c4b6d5334e3371ff76c990c3bf">lower_depth</a>; }
+<a name="l00408"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#217f6cdf2e69ec7149eb001ead3c3f6e">00408</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#217f6cdf2e69ec7149eb001ead3c3f6e">upperBound</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#9bfc97ea510bcb7e29c5cdd0bda4b950">upper_bound</a>; }
+<a name="l00409"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#5915767e694e58b9d48b14f75c66e635">00409</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#5915767e694e58b9d48b14f75c66e635">lowerBound</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#34bb00debd5afc96c26f7ab35c3f295b">lower_bound</a>; }
+<a name="l00410"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c85429c5defb4020f0a6aa7a22e289e1">00410</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#c85429c5defb4020f0a6aa7a22e289e1">bestMove</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#abb60930091d6fb873eaaa6c208168d6">best_move</a>; }
+<a name="l00411"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#cda2308827ad6cca5fcc9804e480e801">00411</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#cda2308827ad6cca5fcc9804e480e801">moves_size</a>()<span class="keyword"> const </span>{ 
+<a name="l00412"></a>00412         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.size(); 
+<a name="l00413"></a>00413       }
+<a name="l00414"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#004202c24fb12829cf46e8ee1a44d18a">00414</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#004202c24fb12829cf46e8ee1a44d18a">loadMoves</a>(<a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; dst)<span class="keyword"> const</span>{
+<a name="l00415"></a>00415 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00416"></a>00416 <span class="preprocessor"></span>        Mutex::scoped_lock lk(mutex);
+<a name="l00417"></a>00417 <span class="preprocessor">#endif</span>
+<a name="l00418"></a>00418 <span class="preprocessor"></span>        dst.clear();
+<a name="l00419"></a>00419         dst.push_back(<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.begin(),<a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#e3c7a2bd185fa06860e0b87507c0c476">move_cache</a>.end());
+<a name="l00420"></a>00420       }
+<a name="l00421"></a><a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#0ba1f33d086b9d3f6a82288694c8b045">00421</a>       <a class="code" href="structosl_1_1search_1_1QuiescenceFlags.html">QuiescenceFlags</a> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#0ba1f33d086b9d3f6a82288694c8b045">cacheFlags</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="structosl_1_1search_1_1QuiescenceRecordBase.html#f59ad4767880648d36e2c52c8915b6da">flags</a>; }
+<a name="l00422"></a>00422 
+<a name="l00423"></a>00423       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#211a9222f4761222c19276d06251725b">dump</a>(std::ostream&amp;) <span class="keyword">const</span>;
+<a name="l00424"></a>00424     };
+<a name="l00425"></a>00425     
+<a name="l00426"></a>00426   } <span class="comment">// namespace search</span>
+<a name="l00427"></a>00427 } <span class="comment">// namespace osl</span>
+<a name="l00428"></a>00428 
+<a name="l00429"></a>00429 <span class="preprocessor">#endif </span><span class="comment">/* _QUIESCENCERECORD_H */</span>
+<a name="l00430"></a>00430 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00431"></a>00431 <span class="comment">// ;;; mode:c++</span>
+<a name="l00432"></a>00432 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00433"></a>00433 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>fixed-checkmate.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>fixed-checkmate.cc</h1><a href="fixed-checkmate_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="fixedDepthSearcher_8h.html">osl/checkmate/fixedDepthSearcher.h</a>"</span>
+<a name="l00002"></a>00002 
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="csaString_8h.html">osl/record/csaString.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="perfmon_8h.html">osl/misc/perfmon.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;boost/scoped_ptr.hpp&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;cstdlib&gt;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;unistd.h&gt;</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">using namespace </span>osl;
+<a name="l00015"></a>00015 <span class="keyword">using namespace </span>osl::checkmate;
+<a name="l00016"></a>00016 <span class="keyword">using namespace </span>osl::misc;
+<a name="l00017"></a><a class="code" href="fixed-checkmate_8cc.html#364112f4dc61f0649eec6b78e586509d">00017</a> <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *prog)
+<a name="l00018"></a>00018 {
+<a name="l00019"></a>00019   <span class="keyword">using namespace </span>std;
+<a name="l00020"></a>00020   cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; prog &lt;&lt; <span class="stringliteral">" [-d depth] csa-filenames "</span>
+<a name="l00021"></a>00021        &lt;&lt; endl
+<a name="l00022"></a>00022        &lt;&lt; endl;
+<a name="l00023"></a>00023   exit(1);
+<a name="l00024"></a>00024 }
+<a name="l00025"></a>00025 
+<a name="l00026"></a><a class="code" href="fixed-checkmate_8cc.html#b3f078684998b83967d507d0f453f454">00026</a> <span class="keywordtype">bool</span> <a class="code" href="oslConfig_8cc.html">verbose</a>=<span class="keyword">false</span>;
+<a name="l00027"></a><a class="code" href="fixed-checkmate_8cc.html#d38d327c3de08efe93a1f9434b4cff36">00027</a> <span class="keywordtype">int</span> <a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a>=0, <a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>=0, <a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a>=0;
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="keywordtype">void</span> <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(<span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <span class="keyword">const</span> <span class="keywordtype">char</span> *filename);
+<a name="l00030"></a>00030 
+<a name="l00031"></a><a class="code" href="fixed-checkmate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00031</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00032"></a>00032 {
+<a name="l00033"></a>00033   <span class="keyword">const</span> <span class="keywordtype">char</span> *program_name = argv[0];
+<a name="l00034"></a>00034   <span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>=2;
+<a name="l00035"></a>00035   <span class="keywordtype">bool</span> error_flag = <span class="keyword">false</span>;
+<a name="l00036"></a>00036   <span class="keyword">extern</span> <span class="keywordtype">char</span> *optarg;
+<a name="l00037"></a>00037   <span class="keyword">extern</span> <span class="keywordtype">int</span> optind;
+<a name="l00038"></a>00038   
+<a name="l00039"></a>00039   <span class="keywordtype">char</span> c;
+<a name="l00040"></a>00040   <span class="keywordflow">while</span> ((c = getopt(argc, argv, <span class="stringliteral">"d:vh"</span>)) != EOF)
+<a name="l00041"></a>00041   {
+<a name="l00042"></a>00042     <span class="keywordflow">switch</span>(c)
+<a name="l00043"></a>00043     {
+<a name="l00044"></a>00044     <span class="keywordflow">case</span> <span class="charliteral">'d'</span>:   depth = atoi(optarg);
+<a name="l00045"></a>00045       <span class="keywordflow">break</span>;
+<a name="l00046"></a>00046     <span class="keywordflow">case</span> <span class="charliteral">'v'</span>:   <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">true</span>;
+<a name="l00047"></a>00047       <span class="keywordflow">break</span>;
+<a name="l00048"></a>00048     <span class="keywordflow">default</span>:    error_flag = <span class="keyword">true</span>;
+<a name="l00049"></a>00049     }
+<a name="l00050"></a>00050   }
+<a name="l00051"></a>00051   argc -= optind;
+<a name="l00052"></a>00052   argv += optind;
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054   <span class="keywordflow">if</span> (error_flag || (argc &lt; 1))
+<a name="l00055"></a>00055     <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(program_name);
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057   std::cerr &lt;&lt; <span class="stringliteral">"depth "</span> &lt;&lt; depth &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00058"></a>00058   <span class="keywordflow">try</span>
+<a name="l00059"></a>00059   {
+<a name="l00060"></a>00060     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;argc; ++i)
+<a name="l00061"></a>00061     {
+<a name="l00062"></a>00062       <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(depth, argv[i]);
+<a name="l00063"></a>00063     }
+<a name="l00064"></a>00064     std::cerr &lt;&lt; <span class="stringliteral">"check "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a> &lt;&lt; <span class="stringliteral">" escape "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>
+<a name="l00065"></a>00065               &lt;&lt; <span class="stringliteral">" unknown "</span> &lt;&lt; <a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00066"></a>00066   }
+<a name="l00067"></a>00067   <span class="keywordflow">catch</span> (std::exception&amp; e)
+<a name="l00068"></a>00068   {
+<a name="l00069"></a>00069     std::cerr &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00070"></a>00070     <span class="keywordflow">return</span> 1;
+<a name="l00071"></a>00071   }
+<a name="l00072"></a>00072 }
+<a name="l00073"></a>00073 
+<a name="l00074"></a><a class="code" href="fixed-checkmate_8cc.html#0df25055ab0743bc24a4d2aedd96f20a">00074</a> <span class="keywordtype">void</span> <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(<span class="keywordtype">int</span> <a class="code" href="quiescence2stat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, <span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00075"></a>00075 {
+<a name="l00076"></a>00076   <span class="keyword">const</span> Record rec=CsaFile(filename).getRecord();
+<a name="l00077"></a>00077   <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(rec.getInitialState());
+<a name="l00078"></a>00078 
+<a name="l00079"></a>00079   <a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋.">FixedDepthSearcher</a> searcher(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00080"></a>00080 
+<a name="l00081"></a>00081   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> best_move;
+<a name="l00082"></a>00082   <a class="code" href="classosl_1_1misc_1_1PerfMon.html">PerfMon</a> clock;
+<a name="l00083"></a>00083   <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> pdp = searcher.hasCheckmateMoveOfTurn(depth, best_move);
+<a name="l00084"></a>00084   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code" href="checkstat_8cc.html#99fe57521c51991fb1d197c94e81cbde">total_cycles</a> = clock.<a class="code" href="classosl_1_1misc_1_1PerfMon.html#9720f54c86c6fbbfa1098bfd70364879">stop</a>();
+<a name="l00085"></a>00085   <span class="keyword">const</span> <span class="keywordtype">int</span> count = searcher.getCount();
+<a name="l00086"></a>00086 
+<a name="l00087"></a>00087   <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00088"></a>00088   {
+<a name="l00089"></a>00089     ++<a class="code" href="checkstat_8cc.html#b520c4b2d876f59af54eb41b84395e84">num_checkmate</a>;
+<a name="l00090"></a>00090     std::cerr &lt;&lt; <span class="stringliteral">"win by "</span> &lt;&lt; best_move &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00091"></a>00091   }
+<a name="l00092"></a>00092   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>())
+<a name="l00093"></a>00093   {
+<a name="l00094"></a>00094     ++<a class="code" href="checkstat_8cc.html#c8869b518176dc03c52b09a0e20d570c">num_escape</a>;
+<a name="l00095"></a>00095     std::cerr &lt;&lt; <span class="stringliteral">"no checkmate\n"</span>;
+<a name="l00096"></a>00096   }
+<a name="l00097"></a>00097   <span class="keywordflow">else</span>
+<a name="l00098"></a>00098   {
+<a name="l00099"></a>00099     ++<a class="code" href="checkstat_8cc.html#d38d327c3de08efe93a1f9434b4cff36">num_unkown</a>;
+<a name="l00100"></a>00100     std::cerr &lt;&lt; <span class="stringliteral">"unknown "</span> &lt;&lt; pdp &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00101"></a>00101   }
+<a name="l00102"></a>00102 
+<a name="l00103"></a>00103   PerfMon::message(total_cycles, <span class="stringliteral">"total "</span>, count);
+<a name="l00104"></a>00104 }
+<a name="l00105"></a>00105 
+<a name="l00106"></a>00106 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00107"></a>00107 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00108"></a>00108 <span class="comment">// ;;; mode:c++</span>
+<a name="l00109"></a>00109 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00110"></a>00110 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

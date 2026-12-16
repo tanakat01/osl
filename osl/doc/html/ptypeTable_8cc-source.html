@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypeTable.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ptypeTable.cc</h1><a href="ptypeTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ptypeTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="ptypeTable_8h.html">osl/ptypeTable.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="boardTable_8h.html">osl/boardTable.h</a>"</span>
+<a name="l00005"></a>00005 
+<a name="l00006"></a><a class="code" href="classosl_1_1PtypeTable.html#a9699f8651bd89f156b10765babbd64d9">00006</a> <a class="code" href="classosl_1_1PtypeTable.html#a9699f8651bd89f156b10765babbd64d9">osl::PtypeTable::PtypeTable</a>()
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <a class="code" href="classosl_1_1PtypeTable.html#a4885472f1994ab3002203ff1ede65932">init</a>();
+<a name="l00009"></a>00009   
+<a name="l00010"></a>00010   {
+<a name="l00011"></a>00011     <span class="comment">// guard</span>
+<a name="l00012"></a>00012     assert(&amp;<a class="code" href="classosl_1_1PtypeTable.html#aeabe0803ab0d3914b63b0b292936b748">effect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">ROOK</a>), <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(2,8))
+<a name="l00013"></a>00013            == &amp;<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">ROOK</a>), <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(2,8)));
+<a name="l00014"></a>00014     assert(<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">PPAWN</a>),
+<a name="l00015"></a>00015                      <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(<a class="code" href="classosl_1_1Position.html">Position</a>(7,1),<a class="code" href="classosl_1_1Position.html">Position</a>(8,1)))
+<a name="l00016"></a>00016            == <a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">EffectContent::DIRECT</a>());
+<a name="l00017"></a>00017   }
+<a name="l00018"></a>00018 }
+<a name="l00019"></a>00019 
+<a name="l00020"></a>00020 <span class="keyword">template</span>&lt;osl::Ptype T&gt;
+<a name="l00021"></a><a class="code" href="classosl_1_1PtypeTable.html#a9242d5461c7e7456f5b93a0ad8726945">00021</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PtypeTable.html#a1e0c52f48b4a3a82f1b049df499baa79">osl::PtypeTable::initPtypeSub</a>(Int2Type&lt;true&gt; <span class="comment">/*is_basic*/</span>)
+<a name="l00022"></a>00022 {
+<a name="l00023"></a>00023   initPtypeSub&lt;T&gt;(Int2Type&lt;false&gt;());
+<a name="l00024"></a>00024   <a class="code" href="classosl_1_1PtypeTable.html#a2d9a15849e5cf69cb4d93c7591e5b39c">numMaskLows</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=mask_t::makeDirect(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexMask</a>);
+<a name="l00025"></a>00025   <a class="code" href="classosl_1_1PtypeTable.html#a5ace92479f007111a9d71a11e7bc10c6">numIndices</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexNum</a>;
+<a name="l00026"></a>00026   <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>(T)){
+<a name="l00027"></a>00027     <a class="code" href="classosl_1_1PtypeTable.html#a2d9a15849e5cf69cb4d93c7591e5b39c">numMaskLows</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a" title="promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．...">promote</a>(T))]=mask_t::makeDirect(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexMask</a>);
+<a name="l00028"></a>00028     <a class="code" href="classosl_1_1PtypeTable.html#a5ace92479f007111a9d71a11e7bc10c6">numIndices</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a" title="promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．...">promote</a>(T))]=<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;T&gt;::indexNum</a>;
+<a name="l00029"></a>00029   }
+<a name="l00031"></a>00031   <a class="code" href="classosl_1_1PtypeTable.html#a64872abf40cfee123da080cb23b0b118">canDropLimit</a>[0][<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::dropBlackFromY;
+<a name="l00033"></a>00033   <a class="code" href="classosl_1_1PtypeTable.html#a64872abf40cfee123da080cb23b0b118">canDropLimit</a>[1][<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=<a class="code" href="classosl_1_1Position.html#bca101b5adfd67ddbdf49f9ad5652265">Position::reverseY</a>(PtypeTraits&lt;T&gt;::dropBlackFromY);
+<a name="l00034"></a>00034   <a class="code" href="classosl_1_1PtypeTable.html#abfd2cfdbea702191507849b28370a3cb">indexMins</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::indexMin;
+<a name="l00035"></a>00035   <a class="code" href="classosl_1_1PtypeTable.html#ad7db94320976e92ae3192cadc18cc382">indexLimits</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::indexLimit;
+<a name="l00036"></a>00036 }
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038 <span class="keyword">template</span>&lt;osl::Ptype T&gt;
+<a name="l00039"></a><a class="code" href="classosl_1_1PtypeTable.html#a1e0c52f48b4a3a82f1b049df499baa79">00039</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PtypeTable.html#a1e0c52f48b4a3a82f1b049df499baa79">osl::PtypeTable::initPtypeSub</a>(Int2Type&lt;false&gt; <span class="comment">/*is_basic*/</span>)
+<a name="l00040"></a>00040 {
+<a name="l00041"></a>00041   <a class="code" href="classosl_1_1PtypeTable.html#aa06b8175af5702fb1c2adc601370cc1a">names</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::name();
+<a name="l00042"></a>00042   <a class="code" href="classosl_1_1PtypeTable.html#ac32645f286e01b07917056d72d4536b0">csaNames</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::csaName();
+<a name="l00043"></a>00043   <a class="code" href="classosl_1_1PtypeTable.html#a4efe1b376de72aea85422fc7328de656">moveMasks</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::moveMask;
+<a name="l00044"></a>00044   <a class="code" href="classosl_1_1PtypeTable.html#ab197b52ca42b4f6d3ed7dd66c54e70a0">betterToPromote</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(T)]=PtypeTraits&lt;T&gt;::betterToPromote;
+<a name="l00045"></a>00045 }
+<a name="l00046"></a>00046 
+<a name="l00047"></a>00047 <span class="keyword">template</span>&lt;osl::Ptype T&gt;
+<a name="l00048"></a><a class="code" href="classosl_1_1PtypeTable.html#a263e625e3441bb5af64f38be6301108f">00048</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PtypeTable.html#a263e625e3441bb5af64f38be6301108f">osl::PtypeTable::initPtype</a>()
+<a name="l00049"></a>00049 {
+<a name="l00050"></a>00050   initPtypeSub&lt;T&gt;(<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">Int2Type&lt;PtypeTraits&lt;T&gt;::isBasic</a>&gt;());
+<a name="l00051"></a>00051 }
+<a name="l00052"></a>00052 
+<a name="l00053"></a><a class="code" href="classosl_1_1PtypeTable.html#a4885472f1994ab3002203ff1ede65932">00053</a> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PtypeTable.html#a4885472f1994ab3002203ff1ede65932">osl::PtypeTable::init</a>()
+<a name="l00054"></a>00054 {
+<a name="l00055"></a>00055   <a class="code" href="classosl_1_1PtypeTable.html#a2d9a15849e5cf69cb4d93c7591e5b39c">numMaskLows</a>.fill();
+<a name="l00056"></a>00056   <a class="code" href="classosl_1_1PtypeTable.html#a5ace92479f007111a9d71a11e7bc10c6">numIndices</a>.fill();
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058   initPtype&lt;PTYPE_EMPTY&gt;(); 
+<a name="l00059"></a>00059   initPtype&lt;PTYPE_EDGE&gt;(); 
+<a name="l00060"></a>00060   initPtype&lt;PPAWN&gt;(); 
+<a name="l00061"></a>00061   initPtype&lt;PLANCE&gt;(); 
+<a name="l00062"></a>00062   initPtype&lt;PKNIGHT&gt;(); 
+<a name="l00063"></a>00063   initPtype&lt;PSILVER&gt;(); 
+<a name="l00064"></a>00064   initPtype&lt;PBISHOP&gt;(); 
+<a name="l00065"></a>00065   initPtype&lt;PROOK&gt;(); 
+<a name="l00066"></a>00066   initPtype&lt;GOLD&gt;(); 
+<a name="l00067"></a>00067   initPtype&lt;KING&gt;(); 
+<a name="l00068"></a>00068   initPtype&lt;PAWN&gt;(); 
+<a name="l00069"></a>00069   initPtype&lt;LANCE&gt;(); 
+<a name="l00070"></a>00070   initPtype&lt;KNIGHT&gt;(); 
+<a name="l00071"></a>00071   initPtype&lt;SILVER&gt;(); 
+<a name="l00072"></a>00072   initPtype&lt;BISHOP&gt;(); 
+<a name="l00073"></a>00073   initPtype&lt;ROOK&gt;(); 
+<a name="l00074"></a>00074   <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>.fill();
+<a name="l00075"></a>00075   <a class="code" href="classosl_1_1PtypeTable.html#a36ec127ee6e4ffc200760e8e69870c54">effectTableNotLongU</a>.fill();
+<a name="l00076"></a>00076   <a class="code" href="classosl_1_1PtypeTable.html#ac2b66f7f4251c216c761177281b395f2">shortMoveMask</a>.fill();
+<a name="l00077"></a>00077   <a class="code" href="namespaceosl.html">BOOST_STATIC_ASSERT</a>(<span class="keyword">sizeof</span>(<a class="code" href="classosl_1_1EffectContent.html">EffectContent</a>) == 4);
+<a name="l00078"></a>00078   assert(&amp;<a class="code" href="classosl_1_1PtypeTable.html#aeabe0803ab0d3914b63b0b292936b748">effect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">ROOK</a>), <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(2,8))
+<a name="l00079"></a>00079          == &amp;<a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">WHITE</a>,<a class="code" href="namespaceosl.html">ROOK</a>), <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(2,8)));
+<a name="l00080"></a>00080   assert(! <a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">ROOK</a>), <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(-1,8)).<a class="code" href="namespaceosl.html">hasEffect</a>());
+<a name="l00081"></a>00081 
+<a name="l00082"></a>00082   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> ptype=<a class="code" href="namespaceosl.html">PTYPE_MIN</a>;ptype&lt;=<a class="code" href="namespaceosl.html">PTYPE_MAX</a>;ptype++){
+<a name="l00083"></a>00083     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=<a class="code" href="namespaceosl.html">DIRECTION_MIN</a>;j&lt;=<a class="code" href="namespaceosl.html">DIRECTION_MAX</a>;j++){
+<a name="l00084"></a>00084       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00085"></a>00085 
+<a name="l00086"></a>00086       <span class="keywordflow">if</span>((<a class="code" href="classosl_1_1PtypeTable.html#a4efe1b376de72aea85422fc7328de656">moveMasks</a>[ptype]&amp;(1&lt;&lt;dir))!=0){
+<a name="l00087"></a>00087         <span class="keywordtype">int</span> dx=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir);
+<a name="l00088"></a>00088         <span class="keywordtype">int</span> dy=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir);
+<a name="l00089"></a>00089         <a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a> offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx,dy);
+<a name="l00090"></a>00090         <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset=<a class="code" href="namespaceosl.html#abc58b0b456c6b7f71bf8e1bdc1f3256f">newOffset</a>(dx,dy);
+<a name="l00091"></a>00091         <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html">isLong</a>(dir)){
+<a name="l00092"></a>00092           <a class="code" href="classosl_1_1PtypeTable.html#ac2b66f7f4251c216c761177281b395f2">shortMoveMask</a>[0][dir-10]|=1&lt;&lt;(ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>);
+<a name="l00093"></a>00093           <a class="code" href="classosl_1_1PtypeTable.html#ac2b66f7f4251c216c761177281b395f2">shortMoveMask</a>[1][dir-10]|=1&lt;&lt;(ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>);
+<a name="l00094"></a>00094 
+<a name="l00095"></a>00095           <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=<a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">EffectContent::DIRECT</a>(offset);
+<a name="l00096"></a>00096           <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][(-offset32).index()]=<a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">EffectContent::DIRECT</a>(-offset);
+<a name="l00097"></a>00097 
+<a name="l00098"></a>00098           <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=2;i&lt;9;i++){
+<a name="l00099"></a>00099             offset32=<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(dx*i,dy*i);
+<a name="l00100"></a>00100             <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=<a class="code" href="classosl_1_1EffectContent.html">EffectContent</a>(offset);
+<a name="l00101"></a>00101             <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][(-offset32).index()]=<a class="code" href="classosl_1_1EffectContent.html">EffectContent</a>(-offset);
+<a name="l00102"></a>00102 
+<a name="l00103"></a>00103             <span class="keywordflow">if</span>(static_cast&lt;int&gt;(dir)!=<a class="code" href="namespaceosl.html">LONG_U</a>){
+<a name="l00104"></a>00104               <a class="code" href="classosl_1_1PtypeTable.html#a36ec127ee6e4ffc200760e8e69870c54">effectTableNotLongU</a>[ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=<a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()];
+<a name="l00105"></a>00105               <a class="code" href="classosl_1_1PtypeTable.html#a36ec127ee6e4ffc200760e8e69870c54">effectTableNotLongU</a>[ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][(-offset32).index()]=<a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][(-offset32).index()];
+<a name="l00106"></a>00106             }
+<a name="l00107"></a>00107           }
+<a name="l00108"></a>00108         }
+<a name="l00109"></a>00109         <span class="keywordflow">else</span>{
+<a name="l00110"></a>00110           <a class="code" href="classosl_1_1PtypeTable.html#ac2b66f7f4251c216c761177281b395f2">shortMoveMask</a>[0][dir]|=1&lt;&lt;(ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>);
+<a name="l00111"></a>00111           <a class="code" href="classosl_1_1PtypeTable.html#ac2b66f7f4251c216c761177281b395f2">shortMoveMask</a>[1][dir]|=1&lt;&lt;(ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>);
+<a name="l00112"></a>00112           <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][offset32.<a class="code" href="classosl_1_1Offset32.html#b6f853695ce81b77100e4267e1869774">index</a>()]=<a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">EffectContent::DIRECT</a>();
+<a name="l00113"></a>00113           <a class="code" href="classosl_1_1PtypeTable.html#ac0eaf8594cf8b37e6a8456eb8a091aff">effectTable</a>[ptype-16-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][(-offset32).index()]=<a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">EffectContent::DIRECT</a>();
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115           assert(! <a class="code" href="classosl_1_1PtypeTable.html" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html">BLACK</a>,<a class="code" href="namespaceosl.html">ROOK</a>),<a class="code" href="classosl_1_1Offset32.html" title="差が uniqになるような座標の差分.">Offset32</a>(-1,8)).<a class="code" href="namespaceosl.html">hasEffect</a>());
+<a name="l00116"></a>00116         }
+<a name="l00117"></a>00117       }
+<a name="l00118"></a>00118     }
+<a name="l00119"></a>00119   }
+<a name="l00120"></a>00120 }
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00123"></a>00123 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00124"></a>00124 <span class="comment">// ;;; mode:c++</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

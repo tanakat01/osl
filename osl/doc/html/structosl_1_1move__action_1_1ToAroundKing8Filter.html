@@ -1,0 +1,411 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 テンプレート osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1move__action.html">move_action</a>::<a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">ToAroundKing8Filter</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 テンプレート osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;</h1><!-- doxytag: class="osl::move_action::ToAroundKing8Filter" -->自玉の 8近傍への手<ul>
+<li>includes the square where the King is, should rename to 9?</li><li>if the king is on the edge, the area is centered. </li></ul>
+ 
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1move__action_1_1ToAroundKing8Filter__coll__graph.gif" border="0" usemap="#osl_1_1move__action_1_1ToAroundKing8Filter_3_01P_00_01State_00_01OrigAction_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1move__action_1_1ToAroundKing8Filter_3_01P_00_01State_00_01OrigAction_01_4__coll__map">
+<area shape="rect" href="classosl_1_1Position.html" title="osl::Position" alt="" coords="165,7,261,33"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1move__action_1_1ToAroundKing8Filter-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#3186b8d38ea148ca0c79949341254399">BOOST_CLASS_REQUIRE</a> (OrigAction, osl::move_action, <a class="el" href="structosl_1_1move__action_1_1Concept.html">Concept</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#3d74e9419c63e2f75ae1c7e64b6c982f">ToAroundKing8Filter</a> (const <a class="el" href="structState.html">State</a> &amp;s, OrigAction &amp;<a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#0c8bc5ddf16b4fd7ac657fe27b7f3689">action</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#3ac2f5472723308b6b66177db7b9bd5f">isToAroundKing8Move</a> (<a class="el" href="classosl_1_1Position.html">Position</a> to)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#38c950fbfd1d5eba52f0c196d1272eac">simpleMove</a> (<a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, bool isPromote, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#399120b79f5202dcb071fae30f5afbac">unknownMove</a> (<a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="classosl_1_1Piece.html">Piece</a> p1, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, bool isPromote, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#96cbb949dc4aecfb76878a6e1a19150e">dropMove</a> (<a class="el" href="classosl_1_1Position.html">Position</a> to, <a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">dropMoveが自殺手になることはない  <a href="#96cbb949dc4aecfb76878a6e1a19150e"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structState.html">State</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#2b0ef297bf4b44c9fce7d483f1ac2dea">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">OrigAction &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#0c8bc5ddf16b4fd7ac657fe27b7f3689">action</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#e4761ca00554e2f8d73f7a37552e6b50">position_king</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;Player P, class State, class OrigAction&gt;<br>
+ struct osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;</h3>
+
+自玉の 8近傍への手<ul>
+<li>includes the square where the King is, should rename to 9?</li><li>if the king is on the edge, the area is centered. </li></ul>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00023">23</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="3d74e9419c63e2f75ae1c7e64b6c982f"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::ToAroundKing8Filter" ref="3d74e9419c63e2f75ae1c7e64b6c982f" args="(const State &amp;s, OrigAction &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::<a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">ToAroundKing8Filter</a>           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structState.html">State</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">OrigAction &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="3186b8d38ea148ca0c79949341254399"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::BOOST_CLASS_REQUIRE" ref="3186b8d38ea148ca0c79949341254399" args="(OrigAction, osl::move_action, Concept)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::BOOST_CLASS_REQUIRE           </td>
+          <td>(</td>
+          <td class="paramtype">OrigAction&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">osl::move_action&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1move__action_1_1Concept.html">Concept</a>&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="3ac2f5472723308b6b66177db7b9bd5f"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::isToAroundKing8Move" ref="3ac2f5472723308b6b66177db7b9bd5f" args="(Position to)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::isToAroundKing8Move           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00038">38</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="direction_8h-source.html#l00015">osl::D</a>, <a class="el" href="direction_8h-source.html#l00014">osl::DL</a>, <a class="el" href="direction_8h-source.html#l00016">osl::DR</a>, <a class="el" href="boardTable_8h-source.html#l00031">osl::BoardTable::getOffsetForBlack()</a>, <a class="el" href="direction_8h-source.html#l00012">osl::L</a>, <a class="el" href="toAroundKing8Filter_8h-source.html#l00028">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::position_king</a>, <a class="el" href="direction_8h-source.html#l00013">osl::R</a>, <a class="el" href="direction_8h-source.html#l00010">osl::U</a>, <a class="el" href="direction_8h-source.html#l00009">osl::UL</a>, と <a class="el" href="direction_8h-source.html#l00011">osl::UR</a>.</p>
+
+<p>参照元 <a class="el" href="toAroundKing8Filter_8h-source.html#l00064">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::dropMove()</a>, <a class="el" href="toAroundKing8Filter_8h-source.html#l00050">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::simpleMove()</a>, と <a class="el" href="toAroundKing8Filter_8h-source.html#l00056">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::unknownMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="38c950fbfd1d5eba52f0c196d1272eac"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::simpleMove" ref="38c950fbfd1d5eba52f0c196d1272eac" args="(Position from, Position to, Ptype ptype, bool isPromote, Player p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::simpleMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isPromote</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="toAroundKing8Filter_8h-source.html#l00027">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::action</a>, と <a class="el" href="toAroundKing8Filter_8h-source.html#l00038">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::isToAroundKing8Move()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="399120b79f5202dcb071fae30f5afbac"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::unknownMove" ref="399120b79f5202dcb071fae30f5afbac" args="(Position from, Position to, Piece p1, Ptype ptype, bool isPromote, Player p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::unknownMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Piece.html">Piece</a>&nbsp;</td>
+          <td class="paramname"> <em>p1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isPromote</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="toAroundKing8Filter_8h-source.html#l00027">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::action</a>, と <a class="el" href="toAroundKing8Filter_8h-source.html#l00038">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::isToAroundKing8Move()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96cbb949dc4aecfb76878a6e1a19150e"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::dropMove" ref="96cbb949dc4aecfb76878a6e1a19150e" args="(Position to, Ptype ptype, Player p)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::dropMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+dropMoveが自殺手になることはない 
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="toAroundKing8Filter_8h-source.html#l00027">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::action</a>, と <a class="el" href="toAroundKing8Filter_8h-source.html#l00038">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::isToAroundKing8Move()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="2b0ef297bf4b44c9fce7d483f1ac2dea"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::state" ref="2b0ef297bf4b44c9fce7d483f1ac2dea" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structState.html">State</a>&amp; <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::<a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#2b0ef297bf4b44c9fce7d483f1ac2dea">state</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0c8bc5ddf16b4fd7ac657fe27b7f3689"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::action" ref="0c8bc5ddf16b4fd7ac657fe27b7f3689" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">OrigAction&amp; <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::<a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#0c8bc5ddf16b4fd7ac657fe27b7f3689">action</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="toAroundKing8Filter_8h-source.html#l00064">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::dropMove()</a>, <a class="el" href="toAroundKing8Filter_8h-source.html#l00050">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::simpleMove()</a>, と <a class="el" href="toAroundKing8Filter_8h-source.html#l00056">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::unknownMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4761ca00554e2f8d73f7a37552e6b50"></a><!-- doxytag: member="osl::move_action::ToAroundKing8Filter::position_king" ref="e4761ca00554e2f8d73f7a37552e6b50" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, class State, class OrigAction&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html">osl::move_action::ToAroundKing8Filter</a>&lt; P, <a class="el" href="structState.html">State</a>, OrigAction &gt;::<a class="el" href="structosl_1_1move__action_1_1ToAroundKing8Filter.html#e4761ca00554e2f8d73f7a37552e6b50">position_king</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a> の <a class="el" href="toAroundKing8Filter_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="toAroundKing8Filter_8h-source.html#l00038">osl::move_action::ToAroundKing8Filter&lt; P, State, OrigAction &gt;::isToAroundKing8Move()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="toAroundKing8Filter_8h-source.html">toAroundKing8Filter.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

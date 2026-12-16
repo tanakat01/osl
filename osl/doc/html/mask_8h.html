@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>mask.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a> &#124;
+<a href="#typedef-members">型定義</a> &#124;
+<a href="#func-members">関数</a>  </div>
+  <div class="headertitle">
+<h1>mask.h</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="config_8h_source.html">osl/config.h</a>&quot;</code><br/>
+<code>#include &lt;cassert&gt;</code><br/>
+<code>#include &lt;iosfwd&gt;</code><br/>
+<div class="dynheader">
+mask.hのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="mask_8h__incl.gif" border="0" usemap="#mask_8h" alt=""/></div>
+<map name="mask_8h" id="mask_8h">
+<area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="5,84,128,111"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="253,84,347,111"></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="mask_8h__dep__incl.gif" border="0" usemap="#mask_8hdep" alt=""/></div>
+<map name="mask_8hdep" id="mask_8hdep">
+<area shape="rect" href="immediateCheckmate_8tcc.html" title="immediateCheckmate.tcc" alt="" coords="1116,316,1303,343"><area shape="rect" href="pieceMask_8h.html" title="pieceMask.h" alt="" coords="1551,161,1649,188"><area shape="rect" href="pieceStand_8cc.html" title="pieceStand.cc" alt="" coords="3428,316,3540,343"><area shape="rect" href="pieceMask32_8h.html" title="pieceMask32.h" alt="" coords="3129,84,3244,111"><area shape="rect" href="pieceMask64_8h.html" title="pieceMask64.h" alt="" coords="3268,84,3383,111"><area shape="rect" href="ptypeTraits_8h.html" title="ptypeTraits.h" alt="" coords="2513,84,2615,111"><area shape="rect" href="mask_8cc.html" title="mask.cc" alt="" coords="3407,84,3481,111"><area shape="rect" href="immediateCheckmate_8cc.html" title="immediateCheckmate.cc" alt="" coords="1119,393,1300,420"><area shape="rect" href="immediateCheckmateTable_8h.html" title="immediateCheckmateTable.h" alt="" coords="1572,239,1780,265"><area shape="rect" href="numBitmapEffect_8h.html" title="numBitmapEffect.h" alt="" coords="1329,239,1473,265"><area shape="rect" href="pin_8h.html" title="pin.h" alt="" coords="1497,239,1548,265"><area shape="rect" href="ratingEnv_8h.html" title="ratingEnv.h" alt="" coords="331,239,421,265"><area shape="rect" href="simpleState_8h.html" title="simpleState.h" alt="" coords="2895,239,3004,265"><area shape="rect" href="pieceMask_8cc.html" title="pieceMask.cc" alt="" coords="1199,239,1305,265"><area shape="rect" href="effect5x3_8cc.html" title="effect5x3.cc" alt="" coords="1972,239,2071,265"><area shape="rect" href="immediateCheckmateTable_8cc.html" title="immediateCheckmateTable.cc" alt="" coords="2143,316,2356,343"><area shape="rect" href="tables_8cc.html" title="tables.cc" alt="" coords="2412,393,2489,420"><area shape="rect" href="numSimpleEffect_8h.html" title="numSimpleEffect.h" alt="" coords="516,316,657,343"><area shape="rect" href="numBitmapEffect_8cc.html" title="numBitmapEffect.cc" alt="" coords="681,316,831,343"><area shape="rect" href="progressEval_8h.html" title="progressEval.h" alt="" coords="977,316,1092,343"><area shape="rect" href="quiescenceGenerator_8tcc.html" title="quiescenceGenerator.tcc" alt="" coords="1965,393,2144,420"><area shape="rect" href="quiescenceSearch_8tcc.html" title="quiescenceSearch.tcc" alt="" coords="1807,316,1967,343"><area shape="rect" href="king8Info_8cc.html" title="king8Info.cc" alt="" coords="1377,316,1473,343"><area shape="rect" href="pin_8cc.html" title="pin.cc" alt="" coords="1497,316,1556,343"><area shape="rect" href="ratingEnv_8cc.html" title="ratingEnv.cc" alt="" coords="855,316,953,343"><area shape="rect" href="pin__perf_8cc.html" title="pin_perf.cc" alt="" coords="1580,316,1668,343"><area shape="rect" href="see-perf_8cc.html" title="see付加の速度を測る" alt="" coords="1692,316,1783,343"><area shape="rect" href="moveGenerator_8cc.html" title="moveGenerator.cc" alt="" coords="359,393,497,420"><area shape="rect" href="rating-perf_8cc.html" title="rating付加の速度を測る" alt="" coords="752,393,856,420"><area shape="rect" href="ratingstat_8cc.html" title="ratingstat.cc" alt="" coords="81,393,183,420"><area shape="rect" href="countEffect2_8h.html" title="countEffect2.h" alt="" coords="17,316,129,343"><area shape="rect" href="feature_8h.html" title="feature.h" alt="" coords="153,316,233,343"><area shape="rect" href="moveGenerator_8h.html" title="moveGenerator.h" alt="" coords="257,316,391,343"><area shape="rect" href="doUndoMoveLock_8tcc.html" title="doUndoMoveLock.tcc" alt="" coords="2609,316,2767,343"><area shape="rect" href="proofPiecesUtil_8h.html" title="proofPiecesUtil.h" alt="" coords="2791,316,2919,343"><area shape="rect" href="neighboring25Direct_8h.html" title="neighboring25Direct.h" alt="" coords="2943,316,3105,343"><area shape="rect" href="neighboring8Direct_8h.html" title="neighboring8Direct.h" alt="" coords="2431,316,2585,343"><area shape="rect" href="neighboring8Effect_8h.html" title="neighboring8Effect.h" alt="" coords="3129,316,3281,343"><area shape="rect" href="attackKing_8h.html" title="attackKing.h" alt="" coords="3305,316,3404,343"><area shape="rect" href="nearMask_8h.html" title="nearMask.h" alt="" coords="1913,161,2009,188"><area shape="rect" href="moveSignature_8h.html" title="moveSignature.h" alt="" coords="2180,161,2311,188"><area shape="rect" href="alwaysMove_8h.html" title="alwaysMove.h" alt="" coords="2711,239,2820,265"><area shape="rect" href="unblockableEffect_8h.html" title="unblockableEffect.h" alt="" coords="1804,239,1948,265"><area shape="rect" href="promote___8tcc.html" title="promote_.tcc" alt="" coords="2335,161,2441,188"><area shape="rect" href="effect5x3Table_8h.html" title="effect5x3Table.h" alt="" coords="2033,161,2156,188"><area shape="rect" href="ptypeList_8h.html" title="ptypeList.h" alt="" coords="2465,161,2556,188"><area shape="rect" href="ptypeTable_8h.html" title="ptypeTable.h" alt="" coords="2855,161,2956,188"><area shape="rect" href="piece_8cc.html" title="piece.cc" alt="" coords="2580,161,2652,188"><area shape="rect" href="pieceTable_8cc.html" title="pieceTable.cc" alt="" coords="2676,161,2780,188"></map>
+</div>
+
+<p><a href="mask_8h_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01int_01_4.html">osl::misc::Bsf&lt; unsigned int &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01short_01_4.html">osl::misc::Bsf&lt; unsigned short &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1Bsf_3_01unsigned_01long_01long_01_4.html">osl::misc::Bsf&lt; unsigned long long &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1Bsr_3_01unsigned_01int_01_4.html">osl::misc::Bsr&lt; unsigned int &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1Bsr_3_01unsigned_01long_01long_01_4.html">osl::misc::Bsr&lt; unsigned long long &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1BitOp.html">osl::misc::BitOp</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1GeneralMask.html">osl::misc::GeneralMask&lt; Integer &gt;</a></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html">osl::misc</a></td></tr>
+<tr><td colspan="2"><h2><a name="typedef-members"></a>
+型定義</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef GeneralMask&lt; unsigned <br class="typebreak"/>
+long long &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a9a6ff1557daf60ec371b6c52d310eea6">osl::misc::Mask64</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef unsigned long long&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a7a4a2b28896878f343d5e62622c74c58">osl::misc::mask_int_t</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef GeneralMask&lt; mask_int_t &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">osl::misc::mask_t</a></td></tr>
+<tr><td colspan="2"><h2><a name="func-members"></a>
+関数</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a3e43a2580061a96b3652247c989b17e7">osl::misc::operator==</a> (const GeneralMask&lt; Integer &gt; &amp;l, const GeneralMask&lt; Integer &gt; &amp;r)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a79efd31d485bf946bfc22e6eee162348">osl::misc::operator!=</a> (const GeneralMask&lt; Integer &gt; &amp;l, const GeneralMask&lt; Integer &gt; &amp;r)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a2849656a1305f253f626e5192fb64e11">osl::misc::operator&lt;</a> (const GeneralMask&lt; Integer &gt; &amp;l, const GeneralMask&lt; Integer &gt; &amp;r)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const GeneralMask&lt; Integer &gt;&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a7a6bc07177d2aa360ec42275372ee5bb">osl::misc::operator&amp;</a> (GeneralMask&lt; Integer &gt; l, GeneralMask&lt; Integer &gt; r)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const GeneralMask&lt; Integer &gt;&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#ab761ba74dca374767258d446c532300f">osl::misc::operator|</a> (GeneralMask&lt; Integer &gt; l, GeneralMask&lt; Integer &gt; r)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const GeneralMask&lt; Integer &gt;&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#ae783c8dd6d8ddd71aff797e8a7d215fa">osl::misc::operator^</a> (GeneralMask&lt; Integer &gt; l, GeneralMask&lt; Integer &gt; r)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const GeneralMask&lt; Integer &gt;&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#a3224276eb617c183052481b34a4b1842">osl::misc::operator&lt;&lt;</a> (GeneralMask&lt; Integer &gt; m, int shift)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;class Integer &gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const GeneralMask&lt; Integer &gt;&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#af1fb27f102ede5681e200e1539cd34f5">osl::misc::operator&gt;&gt;</a> (GeneralMask&lt; Integer &gt; m, int shift)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html#af5763a685ca899818842f7d3dc8f8b8f">osl::misc::operator&lt;&lt;</a> (std::ostream &amp;, const mask_t &amp;)</td></tr>
+</table>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

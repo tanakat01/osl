@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>numBitmapEffect.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>numBitmapEffect.h</h1><a href="numBitmapEffect_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _NUM_BITMAP_EFFECT_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _NUM_BITMAP_EFFECT_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="pieceMask_8h.html">osl/container/pieceMask.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl 
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">namespace </span>effect
+<a name="l00011"></a>00011   {
+<a name="l00028"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00028</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> : <span class="keyword">public</span> PieceMask
+<a name="l00029"></a>00029     {
+<a name="l00030"></a>00030     <span class="keyword">private</span>:
+<a name="l00031"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00031</a>       <span class="keyword">static</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abd9503045dc6b297dda37e146fcd8f74">playerEffect</a>(<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;BLACK&gt;</a>){
+<a name="l00032"></a>00032         <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> ret;
+<a name="l00033"></a>00033         ret.flip(48);
+<a name="l00034"></a>00034         <span class="keywordflow">return</span> ret;
+<a name="l00035"></a>00035       }
+<a name="l00036"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00036</a>       <span class="keyword">static</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abd9503045dc6b297dda37e146fcd8f74">playerEffect</a>(<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;WHITE&gt;</a>){
+<a name="l00037"></a>00037         <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> ret;
+<a name="l00038"></a>00038         ret.flip(54);
+<a name="l00039"></a>00039         <span class="keywordflow">return</span> ret;
+<a name="l00040"></a>00040       }
+<a name="l00041"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00041</a>       <span class="keyword">static</span> <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a93af6f4bc25d773c14f0a5c8c9d75fff">playerEffectMask</a>(<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;BLACK&gt;</a>){
+<a name="l00042"></a>00042         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask1=numToMask(54);
+<a name="l00043"></a>00043         mask1-=numToMask(48);
+<a name="l00044"></a>00044         <span class="keywordflow">return</span> mask1;
+<a name="l00045"></a>00045       }
+<a name="l00046"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00046</a>       <span class="keyword">static</span> <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a93af6f4bc25d773c14f0a5c8c9d75fff">playerEffectMask</a>(<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;WHITE&gt;</a>){
+<a name="l00047"></a>00047         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask1=numToMask(60);
+<a name="l00048"></a>00048         mask1-=numToMask(54);
+<a name="l00049"></a>00049         <span class="keywordflow">return</span> mask1;
+<a name="l00050"></a>00050       }
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052     <span class="keyword">public</span>:
+<a name="l00053"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a9d4d3f8da8fb372c978bc0ea52cc9985">00053</a>       <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a9d4d3f8da8fb372c978bc0ea52cc9985">NumBitmapEffect</a>(){
+<a name="l00054"></a>00054         resetAll();
+<a name="l00055"></a>00055       }
+<a name="l00056"></a>00056       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00057"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abd9503045dc6b297dda37e146fcd8f74">00057</a>       <span class="keyword">static</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abd9503045dc6b297dda37e146fcd8f74">playerEffect</a>(){
+<a name="l00058"></a>00058         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abd9503045dc6b297dda37e146fcd8f74">playerEffect</a>(<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;P&gt;</a>());
+<a name="l00059"></a>00059       }
+<a name="l00060"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a8f9fb12a3f70bd4af4ade4a7ffc7c1e4">00060</a>       <span class="keyword">static</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abd9503045dc6b297dda37e146fcd8f74">playerEffect</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl){
+<a name="l00061"></a>00061         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask1=numToMask(54);
+<a name="l00062"></a>00062         mask1-=numToMask(48);
+<a name="l00063"></a>00063         mask1&amp;=mask_t::makeDirect(pl);
+<a name="l00064"></a>00064         mask1+=numToMask(48);
+<a name="l00065"></a>00065         <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> ret;
+<a name="l00066"></a>00066         ret.setMask(1,mask1);
+<a name="l00067"></a>00067         assert((pl==<a class="code" href="namespaceosl.html">BLACK</a> &amp;&amp; ret==playerEffect&lt;BLACK&gt;()) ||
+<a name="l00068"></a>00068                (pl==<a class="code" href="namespaceosl.html">WHITE</a> &amp;&amp; ret==playerEffect&lt;WHITE&gt;()));
+<a name="l00069"></a>00069         <span class="keywordflow">return</span> ret;
+<a name="l00070"></a>00070       }
+<a name="l00071"></a>00071       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00072"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a93af6f4bc25d773c14f0a5c8c9d75fff">00072</a>       <span class="keyword">static</span> <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a93af6f4bc25d773c14f0a5c8c9d75fff">playerEffectMask</a>(){
+<a name="l00073"></a>00073         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a93af6f4bc25d773c14f0a5c8c9d75fff">playerEffectMask</a>(<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;P&gt;</a>());
+<a name="l00074"></a>00074       }
+<a name="l00075"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#abc1d78cd40d2a1fb9a4191f687754038">00075</a>       <span class="keyword">static</span> <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a93af6f4bc25d773c14f0a5c8c9d75fff">playerEffectMask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl){
+<a name="l00076"></a>00076         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask1=numToMask(60);
+<a name="l00077"></a>00077         mask1-=numToMask(48);
+<a name="l00078"></a>00078         mask1&amp;=mask_t::makeDirect(pl);
+<a name="l00079"></a>00079         <span class="comment">// pl==BLACK -&gt; mask1 = 0</span>
+<a name="l00080"></a>00080         <span class="comment">// pl==WHITE -&gt; mask1 = 0x0fff0000(32bit), 0x0fff000000000000(64bit)</span>
+<a name="l00081"></a>00081         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask2=numToMask(54);
+<a name="l00082"></a>00082         mask2-=numToMask(48);
+<a name="l00083"></a>00083         <span class="comment">// mask2 = 0x3f0000(32bit), 0x3f000000000000(64bit)</span>
+<a name="l00084"></a>00084         mask1^=mask2;
+<a name="l00085"></a>00085         <span class="comment">// pl==BLACK -&gt; mask1 = 0x3f0000(32bit), 0x3f000000000000(64bit)</span>
+<a name="l00086"></a>00086         <span class="comment">// pl==WHITE -&gt; mask2 = 0x0fc00000(32bit), 0x0fc0000000000000(64bit)</span>
+<a name="l00087"></a>00087         assert((pl==<a class="code" href="namespaceosl.html">BLACK</a> &amp;&amp; mask1==playerEffectMask&lt;BLACK&gt;()) ||
+<a name="l00088"></a>00088                (pl==<a class="code" href="namespaceosl.html">WHITE</a> &amp;&amp; mask1==playerEffectMask&lt;WHITE&gt;()));
+<a name="l00089"></a>00089         <span class="keywordflow">return</span> mask1;
+<a name="l00090"></a>00090       }
+<a name="l00091"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#aa0166f330cb54b0d0e5a1d4314e1715b">00091</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#aa0166f330cb54b0d0e5a1d4314e1715b">countEffect</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl)<span class="keyword"> const </span>{
+<a name="l00092"></a>00092         <span class="keywordtype">int</span> shift=48+(6&amp;pl);
+<a name="l00093"></a>00093         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask=getMask(1);
+<a name="l00094"></a>00094         mask&gt;&gt;=numToOffset(shift);
+<a name="l00095"></a>00095         mask&amp;=mask_t::makeDirect(0x3f);
+<a name="l00096"></a>00096         <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(mask.value());
+<a name="l00097"></a>00097       }
+<a name="l00098"></a>00098 
+<a name="l00099"></a>00099       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00100"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#af4f54453b30fc6dfd6c447ba0147007b">00100</a>       <span class="keyword">static</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#af4f54453b30fc6dfd6c447ba0147007b">makeEffect</a>(<span class="keywordtype">int</span> num){
+<a name="l00101"></a>00101         <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> effect=playerEffect&lt;P&gt;();
+<a name="l00102"></a>00102         effect.flip(num);
+<a name="l00103"></a>00103         <span class="keywordflow">return</span> effect;
+<a name="l00104"></a>00104       }
+<a name="l00105"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a1f47dc2c42c2e8d0e937e302a956059d">00105</a>       <span class="keyword">enum</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#a1f47dc2c42c2e8d0e937e302a956059d">Op</a>{
+<a name="l00106"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00106</a>         <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">Add</a>,<a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">Sub</a>,
+<a name="l00107"></a>00107       };
+<a name="l00108"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00108</a>       <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a>&amp; <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">opEqual</a>(<a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <span class="keyword">const</span>&amp; rhs,
+<a name="l00109"></a>00109                                     <a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;Add&gt;</a>){
+<a name="l00110"></a>00110         *<span class="keyword">this</span>+=rhs;
+<a name="l00111"></a>00111         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00112"></a>00112       }
+<a name="l00113"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">00113</a>       <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a>&amp; <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">opEqual</a>(<a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <span class="keyword">const</span>&amp; rhs,
+<a name="l00114"></a>00114                                     <a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;Sub&gt;</a>){
+<a name="l00115"></a>00115         *<span class="keyword">this</span>-=rhs;
+<a name="l00116"></a>00116         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00117"></a>00117       }
+<a name="l00118"></a>00118       <span class="keyword">template</span>&lt;Op OP&gt;
+<a name="l00119"></a><a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html#ab7d3ee6c9269e0830b73ca133e723ce9">00119</a>       <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a>&amp; <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">opEqual</a>(<a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html" title="現在の定義 (2005/3/4以降)0-39 : 0-39の利き40-47 : 32-39の長い利き48-53 : 黒の利きの数(sentinelを合わ...">NumBitmapEffect</a> <span class="keyword">const</span>&amp; rhs){
+<a name="l00120"></a>00120         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1NumBitmapEffect.html">opEqual</a>(rhs,<a class="code" href="structosl_1_1misc_1_1Int2Type.html">misc::Int2Type&lt;OP&gt;</a>());
+<a name="l00121"></a>00121       }
+<a name="l00122"></a>00122     };
+<a name="l00123"></a>00123   } <span class="comment">// namespace effect</span>
+<a name="l00124"></a>00124 } <span class="comment">// namespace osl</span>
+<a name="l00125"></a>00125 <span class="preprocessor">#endif // _NUM_BITMAP_EFFECT_H</span>
+<a name="l00126"></a>00126 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00127"></a>00127 <span class="comment">// ;;; mode:c++</span>
+<a name="l00128"></a>00128 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00129"></a>00129 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

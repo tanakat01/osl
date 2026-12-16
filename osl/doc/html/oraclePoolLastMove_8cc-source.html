@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oraclePoolLastMove.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oraclePoolLastMove.cc</h1><a href="oraclePoolLastMove_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oraclePoolLastMove.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="oraclePoolLastMove_8h.html">osl/checkmate/oraclePoolLastMove.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="hash__map_8h.html">osl/stl/hash_map.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00008"></a>00008 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="lightMutex_8h.html">osl/misc/lightMutex.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#endif</span>
+<a name="l00010"></a>00010 <span class="preprocessor"></span><span class="preprocessor">#include &lt;algorithm&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="preprocessor">#if (__GNUC__ &gt;= 4 &amp;&amp; __GNUC_MINOR__ &gt;=3)</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span><span class="keyword">typedef</span> osl::hash_map&lt;int,<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">osl::checkmate::CheckHashRecord</a>*,
+<a name="l00014"></a>00014                       std::tr1::hash&lt;int&gt; &gt; <a class="code" href="oraclePoolLastMove_8cc.html#c358b4d65743cb5c3769bd3e970bd172">hash_map_t</a>;
+<a name="l00015"></a>00015 <span class="preprocessor">#else</span>
+<a name="l00016"></a>00016 <span class="preprocessor"></span><span class="keyword">typedef</span> osl::hash_map&lt;int,<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">osl::checkmate::CheckHashRecord</a>*,
+<a name="l00017"></a><a class="code" href="oraclePoolLastMove_8cc.html#c358b4d65743cb5c3769bd3e970bd172">00017</a>                       __gnu_cxx::hash&lt;int&gt; &gt; <a class="code" href="oraclePoolLastMove_8cc.html#c358b4d65743cb5c3769bd3e970bd172">hash_map_t</a>;
+<a name="l00018"></a>00018 <span class="preprocessor">#endif</span>
+<a name="l00019"></a>00019 <span class="preprocessor"></span>
+<a name="l00020"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html">00020</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html">osl::checkmate::OraclePoolLastMove::Table</a> 
+<a name="l00021"></a>00021 {
+<a name="l00022"></a>00022 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00023"></a>00023 <span class="preprocessor"></span>  <span class="keyword">typedef</span> <a class="code" href="classosl_1_1misc_1_1LightMutex.html">osl::misc::LightMutex</a> <a class="code" href="namespaceosl_1_1search.html#4bafe505952a77bca74dc819dd505df1">Mutex</a>;
+<a name="l00024"></a>00024   <span class="keyword">mutable</span> <a class="code" href="namespaceosl_1_1search.html#4bafe505952a77bca74dc819dd505df1">Mutex</a> mutex;
+<a name="l00025"></a>00025 <span class="preprocessor">#endif</span>
+<a name="l00026"></a>00026 <span class="preprocessor"></span>
+<a name="l00027"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#b01b9c9766b6c6a744f76c4b66e1f04b">00027</a>   <a class="code" href="namespaceosl_1_1checkmate.html">hash_map_t</a> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#b01b9c9766b6c6a744f76c4b66e1f04b">table</a>;
+<a name="l00028"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#74c609360d91640caa4172b6d5de39d3">00028</a>   <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#74c609360d91640caa4172b6d5de39d3">defender</a>;
+<a name="l00029"></a>00029 
+<a name="l00030"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#2223dd987da04021aaaceead512b1f91">00030</a>   <span class="keyword">explicit</span> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#2223dd987da04021aaaceead512b1f91">Table</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker) : <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#74c609360d91640caa4172b6d5de39d3">defender</a>(<a class="code" href="namespaceosl.html">alt</a>(attacker))
+<a name="l00031"></a>00031   {
+<a name="l00032"></a>00032   }
+<a name="l00036"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#39baed4e1c538bb55a852b7b95b004dc">00036</a>   <span class="keywordtype">int</span> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#39baed4e1c538bb55a852b7b95b004dc" title="from と old ptype だけ見る">makeKey</a>(<a class="code" href="classosl_1_1Position.html">Position</a> king_position, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)<span class="keyword"> const</span>
+<a name="l00037"></a>00037 <span class="keyword">  </span>{
+<a name="l00038"></a>00038     assert(! last_move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>());
+<a name="l00039"></a>00039     assert(last_move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#74c609360d91640caa4172b6d5de39d3">defender</a>);
+<a name="l00040"></a>00040     <span class="keywordtype">int</span> result = king_position.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>() * <a class="code" href="classosl_1_1Position.html#37fa286ffb63266eb4f02a56b453e3f9">Position::indexMax</a>();
+<a name="l00041"></a>00041     result += last_move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>();
+<a name="l00042"></a>00042     result *= <a class="code" href="classosl_1_1Position.html#37fa286ffb63266eb4f02a56b453e3f9">Position::indexMax</a>();
+<a name="l00043"></a>00043     result += last_move.<a class="code" href="classosl_1_1Move.html">from</a>().<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>();
+<a name="l00044"></a>00044     result *= <a class="code" href="namespaceosl.html#a1290aa687e76e53dff9c38afb063a7cd">PTYPE_SIZE</a>;
+<a name="l00045"></a>00045     result += last_move.<a class="code" href="classosl_1_1Move.html#a1b959873a526d950d48727c2e5bda50e" title="移動前のPtype, i.e., 成る手だった場合成る前">oldPtype</a>();
+<a name="l00046"></a>00046     <span class="keywordflow">return</span> result;
+<a name="l00047"></a>00047   }
+<a name="l00048"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#fc94a28604be4eb4a6264bf51dbe5d53">00048</a>   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *&amp; <span class="keyword">get</span>(<a class="code" href="classosl_1_1Position.html">Position</a> king_position, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)
+<a name="l00049"></a>00049   {
+<a name="l00050"></a>00050     <span class="keyword">const</span> <span class="keywordtype">int</span> key = <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#39baed4e1c538bb55a852b7b95b004dc" title="from と old ptype だけ見る">makeKey</a>(king_position, last_move);
+<a name="l00051"></a>00051 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00052"></a>00052 <span class="preprocessor"></span>    Mutex::scoped_lock lk(mutex);
+<a name="l00053"></a>00053 <span class="preprocessor">#endif</span>
+<a name="l00054"></a>00054 <span class="preprocessor"></span>    <span class="keywordflow">return</span> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#b01b9c9766b6c6a744f76c4b66e1f04b">table</a>[key];
+<a name="l00055"></a>00055   }
+<a name="l00056"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#7b3033542f5a382c1bf9f0d91604da1a">00056</a>   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> * <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#7b3033542f5a382c1bf9f0d91604da1a">find</a>(<a class="code" href="classosl_1_1Position.html">Position</a> king_position, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)<span class="keyword"> const</span>
+<a name="l00057"></a>00057 <span class="keyword">  </span>{
+<a name="l00058"></a>00058     <span class="keyword">const</span> <span class="keywordtype">int</span> key = <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#39baed4e1c538bb55a852b7b95b004dc" title="from と old ptype だけ見る">makeKey</a>(king_position, last_move);
+<a name="l00059"></a>00059 <span class="preprocessor">#ifdef OSL_SMP</span>
+<a name="l00060"></a>00060 <span class="preprocessor"></span>    Mutex::scoped_lock lk(mutex);
+<a name="l00061"></a>00061 <span class="preprocessor">#endif</span>
+<a name="l00062"></a>00062 <span class="preprocessor"></span>    hash_map_t::const_iterator pos = <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#b01b9c9766b6c6a744f76c4b66e1f04b">table</a>.find(key);
+<a name="l00063"></a>00063     <span class="keywordflow">if</span> (pos != <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#b01b9c9766b6c6a744f76c4b66e1f04b">table</a>.end())
+<a name="l00064"></a>00064       <span class="keywordflow">return</span> pos-&gt;second;
+<a name="l00065"></a>00065     <span class="keywordflow">return</span> 0;
+<a name="l00066"></a>00066   }
+<a name="l00067"></a><a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#087652c744c8265c6e52f105fa1abb1d">00067</a>   <span class="keywordtype">size_t</span> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#087652c744c8265c6e52f105fa1abb1d">size</a>()<span class="keyword"> const</span>
+<a name="l00068"></a>00068 <span class="keyword">  </span>{
+<a name="l00069"></a>00069     <span class="keywordflow">return</span> <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html#b01b9c9766b6c6a744f76c4b66e1f04b">table</a>.size();
+<a name="l00070"></a>00070   }
+<a name="l00071"></a>00071 };
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#7524701bba13d3a8072d80785878323c">osl::checkmate::</a>
+<a name="l00074"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#7524701bba13d3a8072d80785878323c">00074</a> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#7524701bba13d3a8072d80785878323c">OraclePoolLastMove::OraclePoolLastMove</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker)
+<a name="l00075"></a>00075   : oracles(new <a class="code" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html">Table</a>(attacker))
+<a name="l00076"></a>00076 {
+<a name="l00077"></a>00077 }
+<a name="l00078"></a>00078   
+<a name="l00079"></a>00079 <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#18a0182e1d45717da477afb177895bcd">osl::checkmate::</a>
+<a name="l00080"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#18a0182e1d45717da477afb177895bcd">00080</a> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#18a0182e1d45717da477afb177895bcd">OraclePoolLastMove::~OraclePoolLastMove</a>()
+<a name="l00081"></a>00081 {
+<a name="l00082"></a>00082 }
+<a name="l00083"></a>00083   
+<a name="l00084"></a>00084 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#6fb6981f0f359d5433234f12ca054a33">osl::checkmate::</a>
+<a name="l00085"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#6fb6981f0f359d5433234f12ca054a33">00085</a> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#6fb6981f0f359d5433234f12ca054a33">OraclePoolLastMove::addOracle</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move, 
+<a name="l00086"></a>00086                               <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>* oracle)
+<a name="l00087"></a>00087 {
+<a name="l00088"></a>00088   assert(state.getTurn() == <a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;defender));
+<a name="l00089"></a>00089   <span class="keywordflow">if</span> (last_move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00090"></a>00090     <span class="keywordflow">return</span>;
+<a name="l00091"></a>00091   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king_position = state.getKingPosition(<a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;defender);
+<a name="l00092"></a>00092   assert(oracle-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#e4a50c76646861e45c663a4941486e46">hasProofPieces</a>());
+<a name="l00093"></a>00093   <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;get(king_position,last_move) = oracle;
+<a name="l00094"></a>00094 }
+<a name="l00095"></a>00095   
+<a name="l00096"></a>00096 <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">osl::checkmate::CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#82b61c9e9932c4fab2958c809a50ac2f">osl::checkmate::</a>
+<a name="l00097"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#82b61c9e9932c4fab2958c809a50ac2f">00097</a> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#82b61c9e9932c4fab2958c809a50ac2f">OraclePoolLastMove::findOracle</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>,
+<a name="l00098"></a>00098                                <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move, <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> black_stand,
+<a name="l00099"></a>00099                                <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span>&amp; oracle_age)<span class="keyword"> const</span>
+<a name="l00100"></a>00100 <span class="keyword"></span>{
+<a name="l00101"></a>00101   assert(state.getTurn() == <a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;defender));
+<a name="l00102"></a>00102   <span class="keywordflow">if</span> (oracle_age)
+<a name="l00103"></a>00103     <span class="keywordflow">return</span> 0;
+<a name="l00104"></a>00104   <span class="keywordflow">if</span> (last_move.<a class="code" href="classosl_1_1Move.html#a2417ee6162f0496f1f62e68a60743ee7">isPass</a>())
+<a name="l00105"></a>00105     <span class="keywordflow">return</span> 0;
+<a name="l00106"></a>00106   
+<a name="l00107"></a>00107   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> king_position = state.getKingPosition(<a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;defender);
+<a name="l00108"></a>00108   <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;find(king_position, last_move);
+<a name="l00109"></a>00109   <span class="keywordflow">if</span> (record)
+<a name="l00110"></a>00110   {
+<a name="l00111"></a>00111     ++oracle_age;
+<a name="l00112"></a>00112     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> attack_stand 
+<a name="l00113"></a>00113       = (<a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;defender != <a class="code" href="namespaceosl.html">BLACK</a>) ? black_stand : <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>(<a class="code" href="namespaceosl.html">WHITE</a>, state);
+<a name="l00114"></a>00114     <span class="keywordflow">if</span> (attack_stand.<a class="code" href="classosl_1_1PieceStand.html#ab6c18d87206ae26b5cf0794e2676c9a8" title="this と other が BLACK の持駒と考えた時に， this の方が同じか沢山持っていれば真.">hasMoreThan</a>&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#516d484525a296fd6f9265c48aef1b2b">proofPieces</a>()))
+<a name="l00115"></a>00115       <span class="keywordflow">return</span> record;
+<a name="l00116"></a>00116   }
+<a name="l00117"></a>00117   <span class="keywordflow">return</span> 0;
+<a name="l00118"></a>00118 }
+<a name="l00119"></a>00119 
+<a name="l00120"></a>00120 <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#7529002c8ae1332503856d33b050a2ae">osl::checkmate::</a>
+<a name="l00121"></a><a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#7529002c8ae1332503856d33b050a2ae">00121</a> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#7529002c8ae1332503856d33b050a2ae">OraclePoolLastMove::size</a>()<span class="keyword"> const</span>
+<a name="l00122"></a>00122 <span class="keyword"></span>{
+<a name="l00123"></a>00123   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1OraclePoolLastMove.html#35783c90389f8a63018b1d0ea0ecefe3">oracles</a>-&gt;size();
+<a name="l00124"></a>00124 }
+<a name="l00125"></a>00125 
+<a name="l00126"></a>00126 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00127"></a>00127 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00128"></a>00128 <span class="comment">// ;;; mode:c++</span>
+<a name="l00129"></a>00129 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00130"></a>00130 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>carray2d.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>carray2d.h</h1><code>#include &lt;algorithm&gt;</code><br>
+<code>#include &lt;cstddef&gt;</code><br>
+<code>#include &lt;cassert&gt;</code><br>
+
+<p>
+<div class="dynheader">
+carray2d.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="carray2d_8h__incl.gif" border="0" usemap="#carray2d.h_map" alt=""></center>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="carray2d_8h__dep__incl.gif" border="0" usemap="#carray2d.hdep_map" alt=""></center>
+<map name="carray2d.hdep_map">
+<area shape="rect" href="immediateCheckmateTable_8h.html" title="immediateCheckmateTable.h" alt="" coords="1064,84,1272,111"><area shape="rect" href="proofNumberTable_8h.html" title="proofNumberTable.h" alt="" coords="113,84,263,111"><area shape="rect" href="boardBitMask_8h.html" title="boardBitMask.h" alt="" coords="729,84,849,111"><area shape="rect" href="liberty8Table_8h.html" title="liberty8Table.h" alt="" coords="404,161,516,188"><area shape="rect" href="kingPieceTable_8h.html" title="kingPieceTable.h" alt="" coords="1944,84,2069,111"><area shape="rect" href="hashState_8h.html" title="hashState.h" alt="" coords="2231,84,2329,111"><area shape="rect" href="carray3d_8h.html" title="carray3d.h" alt="" coords="1537,84,1625,111"><area shape="rect" href="addEffect8Table_8h.html" title="addEffect8Table.h" alt="" coords="1724,161,1857,188"><area shape="rect" href="addEffectTable_8h.html" title="addEffectTable.h" alt="" coords="1239,161,1364,188"><area shape="rect" href="effect5x3Table_8h.html" title="effect5x3Table.h" alt="" coords="1439,161,1561,188"><area shape="rect" href="pathEncoding_8h.html" title="pathEncoding.h" alt="" coords="3199,161,3319,188"><area shape="rect" href="ptypeTable_8h.html" title="ptypeTable.h" alt="" coords="553,84,655,111"><area shape="rect" href="bigramKillerMove_8h.html" title="bigramKillerMove.h" alt="" coords="2404,84,2545,111"><area shape="rect" href="moveGenerator_8h.html" title="moveGenerator.h" alt="" coords="2569,84,2703,111"><area shape="rect" href="immediateCheckmate_8tcc.html" title="immediateCheckmate.tcc" alt="" coords="1028,161,1215,188"><area shape="rect" href="immediateCheckmateTable_8cc.html" title="immediateCheckmateTable.cc" alt="" coords="791,161,1004,188"><area shape="rect" href="tables_8cc.html" title="tables.cc" alt="" coords="1461,239,1539,265"><area shape="rect" href="fixedDepthSearcher_8tcc.html" title="fixedDepthSearcher.tcc" alt="" coords="301,316,472,343"><area shape="rect" href="libertyEstimator_8h.html" title="libertyEstimator.h" alt="" coords="17,161,151,188"><area shape="rect" href="proofNumberTable_8cc.html" title="proofNumberTable.cc" alt="" coords="225,161,380,188"><area shape="rect" href="boardBitMask_8cc.html" title="boardBitMask.cc" alt="" coords="641,161,767,188"><area shape="rect" href="liberty8_8h.html" title="liberty8.h" alt="" coords="347,239,427,265"><area shape="rect" href="liberty8Table_8cc.html" title="liberty8Table.cc" alt="" coords="451,239,568,265"><area shape="rect" href="attackKing_8h.html" title="attackKing.h" alt="" coords="2172,161,2271,188"><area shape="rect" href="defenseKing_8h.html" title="defenseKing.h" alt="" coords="1881,161,1993,188"><area shape="rect" href="kingPieceTable_8cc.html" title="kingPieceTable.cc" alt="" coords="2017,161,2148,188"><area shape="rect" href="hashState_8tcc.html" title="hashState.tcc" alt="" coords="2295,161,2404,188"><area shape="rect" href="simpleHashState_8h.html" title="simpleHashState.h" alt="" coords="2277,239,2421,265"><area shape="rect" href="hashEffectState_8h.html" title="hashEffectState.h" alt="" coords="2479,161,2615,188"><area shape="rect" href="ntesukiRecord_8h.html" title="ntesukiRecord.h" alt="" coords="2445,239,2568,265"><area shape="rect" href="ntesukiTable_8h.html" title="ntesukiTable.h" alt="" coords="2813,316,2925,343"><area shape="rect" href="ntesuki_2oracleProverLight_8h.html" title="oracleProverLight.h" alt="" coords="2844,393,2988,420"><area shape="rect" href="historyTable_8cc.html" title="historyTable.cc" alt="" coords="1585,161,1700,188"><area shape="rect" href="addEffect8_8tcc.html" title="addEffect8.tcc" alt="" coords="1735,239,1847,265"><area shape="rect" href="addEffect8Table_8cc.html" title="addEffect8Table.cc" alt="" coords="968,239,1107,265"><area shape="rect" href="addEffect___8h.html" title="addEffect_.h" alt="" coords="1228,239,1327,265"><area shape="rect" href="addEffectTable_8cc.html" title="addEffectTable.cc" alt="" coords="617,239,748,265"><area shape="rect" href="applyMoveWithPath_8h.html" title="applyMoveWithPath.h" alt="" coords="3000,239,3155,265"><area shape="rect" href="checkmateSearcher_8h.html" title="checkmateSearcher.h" alt="" coords="3179,239,3339,265"><area shape="rect" href="checkMove_8h.html" title="checkMove.h" alt="" coords="3413,239,3517,265"><area shape="rect" href="checkStack_8h.html" title="checkStack.h" alt="" coords="3476,316,3583,343"><area shape="rect" href="twinEntry_8h.html" title="twinEntry.h" alt="" coords="3348,316,3436,343"><area shape="rect" href="disproofOracle_8h.html" title="disproofOracle.h" alt="" coords="3592,239,3717,265"><area shape="rect" href="oracleDisprover_8h.html" title="oracleDisprover.h" alt="" coords="3613,316,3744,343"><area shape="rect" href="oracleProver_8h.html" title="oracleProver.h" alt="" coords="3792,239,3904,265"><area shape="rect" href="quiescenceSearch_8h.html" title="quiescenceSearch.h" alt="" coords="3928,239,4077,265"><area shape="rect" href="quiescenceSearch2_8h.html" title="quiescenceSearch2.h" alt="" coords="4101,239,4259,265"><area shape="rect" href="pathEncoding_8cc.html" title="pathEncoding.cc" alt="" coords="2592,239,2717,265"><area shape="rect" href="checkHashPerf_8cc.html" title="checkHashPerf.cc" alt="" coords="2741,239,2875,265"></map>
+</div>
+
+<p>
+<a href="carray2d_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html">osl::misc</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1misc_1_1CArray2dProxy.html">osl::misc::CArray2dProxy&lt; T, Capacity2 &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1CArray2d.html">osl::misc::CArray2d&lt; T, Capacity1, Capacity2 &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1misc_1_1CArray.html" title="boost::array のまね。operator[] に assert をいれたかったので。">CArray</a> の2次元版  <a href="classosl_1_1misc_1_1CArray2d.html#_details">[詳細]</a><br></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

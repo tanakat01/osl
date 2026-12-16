@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>allMoves.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>allMoves.h</h1><a href="allMoves_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _GENERATE_ALL_MOVES_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _GENERATE_ALL_MOVES_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="loki_8h.html">osl/misc/loki.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="direction_8h.html">osl/direction.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="piece_8h.html">osl/piece.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="move__action_2concept_8h.html">osl/move_action/concept.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="bitXmask_8h.html">osl/container/bitXmask.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;boost/static_assert.hpp&gt;</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <span class="comment">// AllMoves&lt;PawnMaskState, StoreMoveAction&gt; 以外の組み合わせで使う場合は</span>
+<a name="l00014"></a>00014 <span class="comment">// generateAllMoves.tcc も include すること (但しコンパイル時間がかかるので推奨しない)</span>
+<a name="l00015"></a>00015 
+<a name="l00016"></a>00016 <span class="keyword">namespace </span>osl
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018   <span class="keyword">namespace </span>container
+<a name="l00019"></a>00019   {    
+<a name="l00020"></a>00020     <span class="keyword">class </span>MoveVector;
+<a name="l00021"></a>00021   }
+<a name="l00022"></a>00022   <span class="keyword">namespace </span>move_generator
+<a name="l00023"></a>00023   {
+<a name="l00029"></a>00029     <span class="keyword">template</span>&lt;<span class="keyword">class</span> State,<span class="keyword">class</span> Action&gt;
+<a name="l00030"></a><a class="code" href="classosl_1_1move__generator_1_1AllMoves.html">00030</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="全ての手を生成">AllMoves</a>
+<a name="l00031"></a>00031     {
+<a name="l00032"></a>00032       <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html">BOOST_CLASS_REQUIRE</a>(Action,osl::move_action,<a class="code" href="structosl_1_1move__action_1_1Concept.html" title="MoveAction の制約.">Concept</a>);
+<a name="l00033"></a>00033       <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html">BOOST_STATIC_ASSERT</a>(<span class="keyword">sizeof</span>(<span class="keyword">typename</span> State::simple_board_t));
+<a name="l00034"></a>00034     <span class="keyword">public</span>:
+<a name="l00035"></a>00035       <span class="keyword">template</span>&lt;Player P,Ptype Type&gt;
+<a name="l00036"></a>00036       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html">generateMovesPtype</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, Action&amp; <a class="code" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>);
+<a name="l00037"></a>00037 
+<a name="l00043"></a>00043       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00044"></a>00044       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="StateがpawnMaskを持たない時に pawnMaskを作りながら手を生成する pawn限定">generateMovesPawn</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; state, Action&amp; action,BitXmask&amp; pawnMask);
+<a name="l00045"></a>00045 
+<a name="l00046"></a>00046       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00047"></a>00047       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="すべての手を生成する StateがpawnMaskを持つかどうかで dispatchする">generateMoves</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; state, Action&amp; action);
+<a name="l00048"></a>00048 
+<a name="l00049"></a>00049       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00050"></a>00050       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="すべての手を生成する StateがpawnMaskを持つかどうかで dispatchする">generateMoves</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; state, Action&amp; action,Int2Type&lt;true&gt; stateHasPawnMask);
+<a name="l00051"></a>00051       <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00052"></a>00052       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="すべての手を生成する StateがpawnMaskを持つかどうかで dispatchする">generateMoves</a>(<span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; state, Action&amp; action,Int2Type&lt;false&gt; stateHasPawnMask);
+<a name="l00053"></a>00053 
+<a name="l00054"></a>00054 
+<a name="l00055"></a><a class="code" href="classosl_1_1move__generator_1_1AllMoves.html">00055</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1move__generator_1_1AllMoves.html" title="すべての手を生成する StateがpawnMaskを持つかどうかで dispatchする">generateMoves</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, <span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; state, Action&amp; action)
+<a name="l00056"></a>00056       {
+<a name="l00057"></a>00057         <span class="keywordflow">if</span>(p==<a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00058"></a>00058           generateMoves&lt;BLACK&gt;(state,action);
+<a name="l00059"></a>00059         <span class="keywordflow">else</span>
+<a name="l00060"></a>00060           generateMoves&lt;WHITE&gt;(state,action);
+<a name="l00061"></a>00061       }
+<a name="l00062"></a>00062     };
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064   } <span class="comment">// namespace move_generator</span>
+<a name="l00065"></a>00065 
+<a name="l00066"></a><a class="code" href="structosl_1_1GenerateAllMoves.html">00066</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1GenerateAllMoves.html">GenerateAllMoves</a>
+<a name="l00067"></a>00067   {
+<a name="l00068"></a>00068     <span class="keyword">template</span> &lt;<span class="keyword">class</span> State&gt;
+<a name="l00069"></a>00069     <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1GenerateAllMoves.html">generate</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> p, <span class="keyword">const</span> <a class="code" href="structState.html">State</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1container_1_1MoveVector.html">container::MoveVector</a>&amp;);
+<a name="l00070"></a>00070   };
+<a name="l00071"></a>00071 } <span class="comment">// namespace osl</span>
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <span class="preprocessor">#endif </span><span class="comment">/* _GENERATE_ALL_MOVES_H */</span>
+<a name="l00074"></a>00074 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00075"></a>00075 <span class="comment">// ;;; mode:c++</span>
+<a name="l00076"></a>00076 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00077"></a>00077 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

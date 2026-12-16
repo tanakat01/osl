@@ -1,0 +1,902 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::brinkmate::Searcher</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1brinkmate.html">brinkmate</a>::<a class="el" href="classosl_1_1brinkmate_1_1Searcher.html">Searcher</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::brinkmate::Searcher</h1><!-- doxytag: class="osl::brinkmate::Searcher" --><a class="el" href="namespaceosl_1_1brinkmate.html">brinkmate</a> searcher with iterative deepening  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="searcher_8h-source.html">searcher.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::brinkmate::Searcherのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1brinkmate_1_1Searcher__coll__graph.gif" border="0" usemap="#osl_1_1brinkmate_1_1Searcher__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1brinkmate_1_1Searcher__coll__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋." alt="" coords="1093,297,1621,324"><area shape="rect" href="classosl_1_1brinkmate_1_1BrinkmateState.html" title="osl::brinkmate::BrinkmateState" alt="" coords="1767,159,1988,185"><area shape="rect" href="structosl_1_1checkmate_1_1DualCheckmateSearcher_1_1CheckmatorWithOracle.html" title="osl::checkmate::DualCheckmateSearcher\&lt; Table, HEstimator, CostEstimator \&gt;::CheckmatorWithOracle" alt="" coords="228,297,908,324"><area shape="rect" href="classosl_1_1search_1_1BigramKillerMove.html" title="相手の指手に基づくkiller move" alt="" coords="1773,360,1981,387"><area shape="rect" href="structosl_1_1brinkmate_1_1Configuration.html" title="osl::brinkmate::Configuration" alt="" coords="1775,411,1980,437"><area shape="rect" href="classosl_1_1brinkmate_1_1BrinkmateTable.html" title="osl::brinkmate::BrinkmateTable" alt="" coords="1768,461,1987,488"><area shape="rect" href="classosl_1_1brinkmate_1_1ThreatmatePool.html" title="nominate candidates for threatmate move" alt="" coords="1767,512,1988,539"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="1291,109,1424,136"><area shape="rect" href="classosl_1_1hash_1_1HashState.html" title="osl::hash::HashState\&lt; NumEffectState \&gt;" alt="" coords="1215,160,1500,187"><area shape="rect" href="classosl_1_1hash_1_1HashKey.html" title="osl::hash::HashKey" alt="" coords="5,180,147,207"><area shape="rect" href="classosl_1_1hash_1_1HashState.html" title="osl::hash::HashState\&lt; State \&gt;" alt="" coords="459,225,677,252"><area shape="rect" href="structState.html" title="State" alt="" coords="48,245,104,272"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1brinkmate_1_1Searcher-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#7c0d0e1500891ff217d547ddfb1798bc">Searcher</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attack, size_t capacity, int <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#65643a9e55c99a49cee1e55593b4db74">verbose</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#3e17c2eac3d13bb5eb14f7879a265ece">~Searcher</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#cb0deb1612f3d671c9a53ebb3128dd6b">search</a> (HashEffectState &amp;, int <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#a6dfad56e2910677a264b6a6dedf7a43">max_depth</a>)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">iterative deepening, widening  <a href="#cb0deb1612f3d671c9a53ebb3128dd6b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="namespaceosl_1_1brinkmate.html#dc5ad8ce2bd62740562f7f344c1d3c4d">BrinkmateResult</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#5276b91ea6275f39780f4d138f391f4d">search</a> (HashEffectState &amp;, int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>, int tnode, int cnode, int dcm, int rnode)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="namespaceosl_1_1brinkmate.html#dc5ad8ce2bd62740562f7f344c1d3c4d">BrinkmateResult</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#6601aa1e9c045f409eb99492572b80ec">attack</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="namespaceosl_1_1brinkmate.html#dc5ad8ce2bd62740562f7f344c1d3c4d">BrinkmateResult</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#b04d5a6d86f0a79b1dafcfe8d6f1de76">defense</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#d0b1a0b42083b94cb28a676275b68eb5">setStopFlag</a> (volatile int *flag)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#2466dfd71346b4ce15a56e62521a66ba">depthLeft</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#7c4e495ba774d1a0dbb5c1eee7fb76e3">provedByRecord</a> (const <a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> &amp;) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#8567d302ffd3303128ab97c4728e040e">disprovedByRecord</a> (const <a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> &amp;) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#b0e27adce4c403b383b0e8dfbbea99e0">showBestMoves</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#3ddd094abf69ec89500ac6b82df99527">showTree</a> (const HashKey &amp;, int <a class="el" href="quiescencestat_8cc.html#cb5ba97551079e0b072c62c21d784ac5">depth</a>=1) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#0825c0deadda32da1920204569c9a311">getCount</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#cc20a6552b08dc7681316aa14378738e">threatmateCandidate</a> (const <a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">BrinkmateState</a> &amp;, <a class="el" href="classosl_1_1Move.html">Move</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#adaea039ac3f2d5580a47aec21588b84">threatmateCandidate</a> (const <a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">BrinkmateState</a> &amp;, <a class="el" href="classosl_1_1Move.html">Move</a>, <a class="el" href="classosl_1_1Position.html">Position</a> centered_king)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#9d69adc98d2c91cf9be5319c879c03a6">attack</a> (<a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *, <a class="el" href="classosl_1_1Move.html">Move</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#671be4939e55b25f20accaa75848719d">defense</a> (<a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *, <a class="el" href="classosl_1_1Move.html">Move</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#1fc54e082790efecfc97b703647e60ec">setUpAttack</a> (<a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *record)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#49d4fd8b77afd70d389445575797d900">setUpDefense</a> (<a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *record)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1brinkmate_1_1BrinkmateTable.html">BrinkmateTable</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#9e276101f6e9054a1b78086e6ba0d1c8">table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">BrinkmateState</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#6fedd372db0700605c3ea5922b2dfa0c">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">BrinkmateState::checkmate_t</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#daf58eb9c68b599478c037e14a981207">checkmator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1brinkmate_1_1Configuration.html">Configuration</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#0b3a2c660ddfdf84611b2dbe0d63c306">root_conf</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1brinkmate_1_1ThreatmatePool.html">ThreatmatePool</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#8ef154378a170c451ab43aac226f586b">pool</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">search::BigramKillerMove</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#0b41cf37dfed7e2c576ee95825d4dd49">killer_moves</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile int *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#156933751111c6dbd40e555c6052f782">stop_flag</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#eccbae390692629ac41969b6f1e3a852">count</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#a6dfad56e2910677a264b6a6dedf7a43">max_depth</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#65643a9e55c99a49cee1e55593b4db74">verbose</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<a class="el" href="namespaceosl_1_1brinkmate.html">brinkmate</a> searcher with iterative deepening 
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00020">20</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="7c0d0e1500891ff217d547ddfb1798bc"></a><!-- doxytag: member="osl::brinkmate::Searcher::Searcher" ref="7c0d0e1500891ff217d547ddfb1798bc" args="(Player attack, size_t capacity, int verbose)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Searcher::Searcher           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attack</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>capacity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>verbose</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searcher_8h-source.html#l00024">checkmator</a>, <a class="el" href="brinkmateState_8cc-source.html#l00018">osl::brinkmate::BrinkmateState::init()</a>, と <a class="el" href="searcher_8h-source.html#l00023">state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3e17c2eac3d13bb5eb14f7879a265ece"></a><!-- doxytag: member="osl::brinkmate::Searcher::~Searcher" ref="3e17c2eac3d13bb5eb14f7879a265ece" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Searcher::~Searcher           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00032">32</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="cb0deb1612f3d671c9a53ebb3128dd6b"></a><!-- doxytag: member="osl::brinkmate::Searcher::search" ref="cb0deb1612f3d671c9a53ebb3128dd6b" args="(HashEffectState &amp;, int max_depth)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> Searcher::search           </td>
+          <td>(</td>
+          <td class="paramtype">HashEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>max_depth</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+iterative deepening, widening 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>move to <a class="el" href="namespaceosl_1_1brinkmate.html">brinkmate</a> if exists, <a class="el" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID()</a> otherwise. </dd></dl>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00037">37</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="searcher_8h-source.html#l00029">count</a>, <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00027">osl::brinkmate::isAttackSuccess()</a>, <a class="el" href="searcher_8h-source.html#l00030">max_depth</a>, <a class="el" href="searcher_8cc-source.html#l00019">max_threshold</a>, <a class="el" href="searcher_8cc-source.html#l00619">showBestMoves()</a>, <a class="el" href="searcher_8h-source.html#l00022">table</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00019">osl::brinkmate::UNKNOWN</a>, と <a class="el" href="searcher_8h-source.html#l00031">verbose</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="5276b91ea6275f39780f4d138f391f4d"></a><!-- doxytag: member="osl::brinkmate::Searcher::search" ref="5276b91ea6275f39780f4d138f391f4d" args="(HashEffectState &amp;, int depth, int tnode, int cnode, int dcm, int rnode)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl_1_1brinkmate.html#dc5ad8ce2bd62740562f7f344c1d3c4d">osl::brinkmate::BrinkmateResult</a> Searcher::search           </td>
+          <td>(</td>
+          <td class="paramtype">HashEffectState &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>tnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>cnode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>dcm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>rnode</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>例外:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>TableFull</em>&nbsp;</td><td></td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00129">129</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, <a class="el" href="configuration_8h-source.html#l00017">osl::brinkmate::Configuration::checkmate_node</a>, <a class="el" href="bigramKillerMove_8cc-source.html#l00018">osl::search::BigramKillerMove::clear()</a>, <a class="el" href="configuration_8h-source.html#l00021">osl::brinkmate::Configuration::defense_checkmate_node</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="move_8h-source.html#l00052">osl::Move::init()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00035">osl::brinkmate::isSearchResult()</a>, <a class="el" href="searcher_8h-source.html#l00027">killer_moves</a>, <a class="el" href="searcher_8cc-source.html#l00018">report_do_undo</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="configuration_8h-source.html#l00015">osl::brinkmate::Configuration::threatmate_node</a>, と <a class="el" href="searcher_8h-source.html#l00031">verbose</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6601aa1e9c045f409eb99492572b80ec"></a><!-- doxytag: member="osl::brinkmate::Searcher::attack" ref="6601aa1e9c045f409eb99492572b80ec" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl_1_1brinkmate.html#dc5ad8ce2bd62740562f7f344c1d3c4d">osl::brinkmate::BrinkmateResult</a> Searcher::attack           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00343">343</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="brinkmateTable_8h-source.html#l00016">osl::brinkmate::BrinkmateTable::attacker</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00016">osl::brinkmate::CHECKMATE</a>, <a class="el" href="configuration_8h-source.html#l00017">osl::brinkmate::Configuration::checkmate_node</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="searcher_8h-source.html#l00029">count</a>, <a class="el" href="configuration_8h-source.html#l00021">osl::brinkmate::Configuration::defense_checkmate_node</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="searcher_8cc-source.html#l00605">disprovedByRecord()</a>, <a class="el" href="ratingstat_8cc-source.html#l00219">osl::find()</a>, <a class="el" href="bigramKillerMove_8cc-source.html#l00026">osl::search::BigramKillerMove::getMove()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00057">osl::brinkmate::BrinkmateRecord::is_visited</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00162">osl::brinkmate::BrinkmateState::isWinningState()</a>, <a class="el" href="searcher_8h-source.html#l00027">killer_moves</a>, <a class="el" href="brinkmateState_8h-source.html#l00051">osl::brinkmate::BrinkmateState::lastMove()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00022">osl::brinkmate::LOOP_DETECTION</a>, <a class="el" href="searcher_8cc-source.html#l00019">max_threshold</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00052">osl::brinkmate::BrinkmateRecord::moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00021">osl::brinkmate::NOT_BRINKMATE</a>, <a class="el" href="searcher_8cc-source.html#l00591">provedByRecord()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="searcher_8cc-source.html#l00212">setUpAttack()</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, <a class="el" href="searcher_8h-source.html#l00028">stop_flag</a>, <a class="el" href="searcher_8h-source.html#l00022">table</a>, <a class="el" href="brinkmateState_8h-source.html#l00050">osl::brinkmate::BrinkmateState::turn()</a>, と <a class="el" href="brinkmateRecord_8h-source.html#l00056">osl::brinkmate::BrinkmateRecord::visit_count</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00451">defense()</a>, と <a class="el" href="searcher_8cc-source.html#l00129">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b04d5a6d86f0a79b1dafcfe8d6f1de76"></a><!-- doxytag: member="osl::brinkmate::Searcher::defense" ref="b04d5a6d86f0a79b1dafcfe8d6f1de76" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl_1_1brinkmate.html#dc5ad8ce2bd62740562f7f344c1d3c4d">osl::brinkmate::BrinkmateResult</a> Searcher::defense           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00512">512</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="brinkmateTable_8h-source.html#l00016">osl::brinkmate::BrinkmateTable::attacker</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00044">osl::brinkmate::betterForDefense()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00018">osl::brinkmate::BRINKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00016">osl::brinkmate::CHECKMATE</a>, <a class="el" href="searcher_8h-source.html#l00029">count</a>, <a class="el" href="configuration_8h-source.html#l00021">osl::brinkmate::Configuration::defense_checkmate_node</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="searcher_8cc-source.html#l00605">disprovedByRecord()</a>, <a class="el" href="ratingstat_8cc-source.html#l00219">osl::find()</a>, <a class="el" href="bigramKillerMove_8cc-source.html#l00026">osl::search::BigramKillerMove::getMove()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00023">osl::brinkmate::INVERSE_CHECKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00057">osl::brinkmate::BrinkmateRecord::is_visited</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="proofDisproof_8h-source.html#l00087">osl::checkmate::ProofDisproof::isUnknown()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00162">osl::brinkmate::BrinkmateState::isWinningState()</a>, <a class="el" href="searcher_8h-source.html#l00027">killer_moves</a>, <a class="el" href="brinkmateState_8h-source.html#l00051">osl::brinkmate::BrinkmateState::lastMove()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00022">osl::brinkmate::LOOP_DETECTION</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00052">osl::brinkmate::BrinkmateRecord::moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00021">osl::brinkmate::NOT_BRINKMATE</a>, <a class="el" href="searcher_8cc-source.html#l00591">provedByRecord()</a>, <a class="el" href="searcher_8cc-source.html#l00018">report_do_undo</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="searcher_8cc-source.html#l00404">setUpDefense()</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, <a class="el" href="searcher_8h-source.html#l00022">table</a>, <a class="el" href="brinkmateState_8cc-source.html#l00127">osl::brinkmate::BrinkmateState::testWinningState()</a>, <a class="el" href="brinkmateState_8h-source.html#l00050">osl::brinkmate::BrinkmateState::turn()</a>, <a class="el" href="searcher_8h-source.html#l00031">verbose</a>, と <a class="el" href="brinkmateRecord_8h-source.html#l00056">osl::brinkmate::BrinkmateRecord::visit_count</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00311">attack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d0b1a0b42083b94cb28a676275b68eb5"></a><!-- doxytag: member="osl::brinkmate::Searcher::setStopFlag" ref="d0b1a0b42083b94cb28a676275b68eb5" args="(volatile int *flag)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::brinkmate::Searcher::setStopFlag           </td>
+          <td>(</td>
+          <td class="paramtype">volatile int *&nbsp;</td>
+          <td class="paramname"> <em>flag</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00048">48</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searcher_8h-source.html#l00028">stop_flag</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2466dfd71346b4ce15a56e62521a66ba"></a><!-- doxytag: member="osl::brinkmate::Searcher::depthLeft" ref="2466dfd71346b4ce15a56e62521a66ba" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::brinkmate::Searcher::depthLeft           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00053">53</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="brinkmateState_8h-source.html#l00046">osl::brinkmate::BrinkmateState::effectiveDepth()</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, と <a class="el" href="searcher_8h-source.html#l00023">state</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>, <a class="el" href="searcher_8cc-source.html#l00605">disprovedByRecord()</a>, <a class="el" href="searcher_8cc-source.html#l00591">provedByRecord()</a>, <a class="el" href="searcher_8cc-source.html#l00212">setUpAttack()</a>, と <a class="el" href="searcher_8cc-source.html#l00404">setUpDefense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7c4e495ba774d1a0dbb5c1eee7fb76e3"></a><!-- doxytag: member="osl::brinkmate::Searcher::provedByRecord" ref="7c4e495ba774d1a0dbb5c1eee7fb76e3" args="(const BrinkmateRecord &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Searcher::provedByRecord           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>record</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00591">591</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="brinkmateRecord_8h-source.html#l00018">osl::brinkmate::BRINKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00016">osl::brinkmate::CHECKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="configuration_8h-source.html#l00021">osl::brinkmate::Configuration::defense_checkmate_node</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, と <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, と <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8567d302ffd3303128ab97c4728e040e"></a><!-- doxytag: member="osl::brinkmate::Searcher::disprovedByRecord" ref="8567d302ffd3303128ab97c4728e040e" args="(const BrinkmateRecord &amp;) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Searcher::disprovedByRecord           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>record</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00605">605</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="configuration_8h-source.html#l00017">osl::brinkmate::Configuration::checkmate_node</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00023">osl::brinkmate::INVERSE_CHECKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00022">osl::brinkmate::LOOP_DETECTION</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00021">osl::brinkmate::NOT_BRINKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, と <a class="el" href="configuration_8h-source.html#l00015">osl::brinkmate::Configuration::threatmate_node</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, と <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b0e27adce4c403b383b0e8dfbbea99e0"></a><!-- doxytag: member="osl::brinkmate::Searcher::showBestMoves" ref="b0e27adce4c403b383b0e8dfbbea99e0" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Searcher::showBestMoves           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00619">619</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00016">osl::brinkmate::CHECKMATE</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00023">osl::brinkmate::INVERSE_CHECKMATE</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searcher_8h-source.html#l00030">max_depth</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00052">osl::brinkmate::BrinkmateRecord::moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, と <a class="el" href="searcher_8h-source.html#l00022">table</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00037">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3ddd094abf69ec89500ac6b82df99527"></a><!-- doxytag: member="osl::brinkmate::Searcher::showTree" ref="3ddd094abf69ec89500ac6b82df99527" args="(const HashKey &amp;, int depth=1) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Searcher::showTree           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>depth</em> = <code>1</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00655">655</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="searcher_8h-source.html#l00030">max_depth</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00052">osl::brinkmate::BrinkmateRecord::moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, <a class="el" href="searcher_8h-source.html#l00022">table</a>, <a class="el" href="configuration_8h-source.html#l00015">osl::brinkmate::Configuration::threatmate_node</a>, と <a class="el" href="brinkmateRecord_8h-source.html#l00056">osl::brinkmate::BrinkmateRecord::visit_count</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0825c0deadda32da1920204569c9a311"></a><!-- doxytag: member="osl::brinkmate::Searcher::getCount" ref="0825c0deadda32da1920204569c9a311" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::brinkmate::Searcher::getCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="searcher_8h-source.html#l00029">count</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cc20a6552b08dc7681316aa14378738e"></a><!-- doxytag: member="osl::brinkmate::Searcher::threatmateCandidate" ref="cc20a6552b08dc7681316aa14378738e" args="(const BrinkmateState &amp;, Move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::brinkmate::Searcher::threatmateCandidate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">BrinkmateState</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00212">setUpAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="adaea039ac3f2d5580a47aec21588b84"></a><!-- doxytag: member="osl::brinkmate::Searcher::threatmateCandidate" ref="adaea039ac3f2d5580a47aec21588b84" args="(const BrinkmateState &amp;, Move, Position centered_king)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Searcher::threatmateCandidate           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">BrinkmateState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>centered_king</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00167">167</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="move_8h-source.html#l00150">osl::Move::capturePtype()</a>, <a class="el" href="piece_8h-source.html#l00029">osl::Piece::EMPTY()</a>, <a class="el" href="boardTable_8h-source.html#l00041">osl::BoardTable::getOffset()</a>, <a class="el" href="addEffect8Table_8cc-source.html#l00028">osl::hasEffect()</a>, <a class="el" href="ptypeTable_8h-source.html#l00067">osl::PtypeTable::hasLongMove()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="neighboring8_8h-source.html#l00012">osl::Neighboring8::isNeighboring8()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="piece_8h-source.html#l00224">osl::Piece::isPiece()</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="brinkmateState_8h-source.html#l00051">osl::brinkmate::BrinkmateState::lastMove()</a>, <a class="el" href="piece_8h-source.html#l00225">osl::Piece::owner()</a>, <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="piece_8h-source.html#l00046">osl::Piece::ptype()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="ptype_8h-source.html#l00015">osl::PTYPE_EMPTY</a>, <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>, <a class="el" href="move_8h-source.html#l00132">osl::Move::ptypeO()</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="direction_8h-source.html#l00010">osl::U</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, <a class="el" href="position_8h-source.html#l00065">osl::Position::x()</a>, と <a class="el" href="position_8h-source.html#l00069">osl::Position::y()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9d69adc98d2c91cf9be5319c879c03a6"></a><!-- doxytag: member="osl::brinkmate::Searcher::attack" ref="9d69adc98d2c91cf9be5319c879c03a6" args="(BrinkmateRecord *, Move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Searcher::attack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>todo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>cut できる </dd></dl>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00311">311</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00040">osl::brinkmate::betterForAttack()</a>, <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>, <a class="el" href="brinkmateState_8h-source.html#l00044">osl::brinkmate::BrinkmateState::depth()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00057">osl::brinkmate::BrinkmateRecord::is_visited</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00027">osl::brinkmate::isAttackSuccess()</a>, <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00035">osl::brinkmate::isSearchResult()</a>, <a class="el" href="searcher_8h-source.html#l00027">killer_moves</a>, <a class="el" href="brinkmateState_8h-source.html#l00051">osl::brinkmate::BrinkmateState::lastMove()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00040">osl::brinkmate::BrinkmateState::pop()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00031">osl::brinkmate::BrinkmateState::push()</a>, <a class="el" href="searcher_8cc-source.html#l00018">report_do_undo</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="bigramKillerMove_8h-source.html#l00027">osl::search::BigramKillerMove::setMove()</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, <a class="el" href="brinkmateState_8h-source.html#l00050">osl::brinkmate::BrinkmateState::turn()</a>, と <a class="el" href="searcher_8h-source.html#l00031">verbose</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="671be4939e55b25f20accaa75848719d"></a><!-- doxytag: member="osl::brinkmate::Searcher::defense" ref="671be4939e55b25f20accaa75848719d" args="(BrinkmateRecord *, Move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Searcher::defense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>todo</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>cut できる </dd></dl>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00451">451</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00054">osl::brinkmate::BrinkmateRecord::best_move</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00044">osl::brinkmate::betterForDefense()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00018">osl::brinkmate::BRINKMATE</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="brinkmateState_8h-source.html#l00045">osl::brinkmate::BrinkmateState::defenseCheckCount()</a>, <a class="el" href="brinkmateState_8h-source.html#l00044">osl::brinkmate::BrinkmateState::depth()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00057">osl::brinkmate::BrinkmateRecord::is_visited</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00027">osl::brinkmate::isAttackSuccess()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="neighboring8_8h-source.html#l00012">osl::Neighboring8::isNeighboring8()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00035">osl::brinkmate::isSearchResult()</a>, <a class="el" href="searcher_8h-source.html#l00027">killer_moves</a>, <a class="el" href="brinkmateState_8h-source.html#l00051">osl::brinkmate::BrinkmateState::lastMove()</a>, <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00040">osl::brinkmate::BrinkmateState::pop()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00031">osl::brinkmate::BrinkmateState::push()</a>, <a class="el" href="searcher_8cc-source.html#l00018">report_do_undo</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="bigramKillerMove_8h-source.html#l00027">osl::search::BigramKillerMove::setMove()</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>, と <a class="el" href="searcher_8h-source.html#l00031">verbose</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1fc54e082790efecfc97b703647e60ec"></a><!-- doxytag: member="osl::brinkmate::Searcher::setUpAttack" ref="1fc54e082790efecfc97b703647e60ec" args="(BrinkmateRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Searcher::setUpAttack           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00212">212</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="threatmatePool_8cc-source.html#l00018">osl::brinkmate::ThreatmatePool::add()</a>, <a class="el" href="centering3x3_8h-source.html#l00023">osl::Centering3x3::adjustCenter()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="configuration_8h-source.html#l00017">osl::brinkmate::Configuration::checkmate_node</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="configuration_8h-source.html#l00021">osl::brinkmate::Configuration::defense_checkmate_node</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="brinkmateState_8h-source.html#l00044">osl::brinkmate::BrinkmateState::depth()</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="ratingstat_8cc-source.html#l00219">osl::find()</a>, <a class="el" href="threatmatePool_8h-source.html#l00028">osl::brinkmate::ThreatmatePool::find()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00023">osl::brinkmate::INVERSE_CHECKMATE</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="proofDisproof_8h-source.html#l00087">osl::checkmate::ProofDisproof::isUnknown()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="searcher_8cc-source.html#l00019">max_threshold</a>, <a class="el" href="category__perf_8cc-source.html#l00049">moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00052">osl::brinkmate::BrinkmateRecord::moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00021">osl::brinkmate::NOT_BRINKMATE</a>, <a class="el" href="searcher_8h-source.html#l00026">pool</a>, <a class="el" href="brinkmateState_8cc-source.html#l00040">osl::brinkmate::BrinkmateState::pop()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00031">osl::brinkmate::BrinkmateState::push()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, <a class="el" href="brinkmateState_8cc-source.html#l00094">osl::brinkmate::BrinkmateState::testThreatmateState()</a>, <a class="el" href="configuration_8h-source.html#l00015">osl::brinkmate::Configuration::threatmate_node</a>, <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#cc20a6552b08dc7681316aa14378738e">threatmateCandidate()</a>, <a class="el" href="brinkmateState_8h-source.html#l00050">osl::brinkmate::BrinkmateState::turn()</a>, と <a class="el" href="brinkmateRecord_8h-source.html#l00025">osl::brinkmate::WORST_ATTACK</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="49d4fd8b77afd70d389445575797d900"></a><!-- doxytag: member="osl::brinkmate::Searcher::setUpDefense" ref="49d4fd8b77afd70d389445575797d900" args="(BrinkmateRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Searcher::setUpDefense           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1brinkmate_1_1BrinkmateRecord.html">BrinkmateRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8cc-source.html">searcher.cc</a> の <a class="el" href="searcher_8cc-source.html#l00404">404</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="generatorstat_8cc-source.html#l00058">all_moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00016">osl::brinkmate::CHECKMATE</a>, <a class="el" href="configuration_8h-source.html#l00017">osl::brinkmate::Configuration::checkmate_node</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00053">osl::brinkmate::BrinkmateRecord::conf</a>, <a class="el" href="configuration_8h-source.html#l00021">osl::brinkmate::Configuration::defense_checkmate_node</a>, <a class="el" href="configuration_8h-source.html#l00019">osl::brinkmate::Configuration::defense_checkmove_count</a>, <a class="el" href="configuration_8h-source.html#l00013">osl::brinkmate::Configuration::depth</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="brinkmateState_8cc-source.html#l00050">osl::brinkmate::BrinkmateState::isEffectiveDefense()</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00052">osl::brinkmate::BrinkmateRecord::moves</a>, <a class="el" href="brinkmateRecord_8h-source.html#l00055">osl::brinkmate::BrinkmateRecord::result</a>, <a class="el" href="searcher_8h-source.html#l00025">root_conf</a>, <a class="el" href="brinkmateState_8h-source.html#l00049">osl::brinkmate::BrinkmateState::state()</a>, <a class="el" href="searcher_8h-source.html#l00023">state</a>, <a class="el" href="configuration_8h-source.html#l00015">osl::brinkmate::Configuration::threatmate_node</a>, と <a class="el" href="brinkmateRecord_8h-source.html#l00015">osl::brinkmate::WORST_DEFENSE</a>.</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="9e276101f6e9054a1b78086e6ba0d1c8"></a><!-- doxytag: member="osl::brinkmate::Searcher::table" ref="9e276101f6e9054a1b78086e6ba0d1c8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1brinkmate_1_1BrinkmateTable.html">BrinkmateTable</a> <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#9e276101f6e9054a1b78086e6ba0d1c8">osl::brinkmate::Searcher::table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>, <a class="el" href="searcher_8cc-source.html#l00037">search()</a>, <a class="el" href="searcher_8cc-source.html#l00619">showBestMoves()</a>, と <a class="el" href="searcher_8cc-source.html#l00655">showTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6fedd372db0700605c3ea5922b2dfa0c"></a><!-- doxytag: member="osl::brinkmate::Searcher::state" ref="6fedd372db0700605c3ea5922b2dfa0c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">BrinkmateState</a> <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#6fedd372db0700605c3ea5922b2dfa0c">osl::brinkmate::Searcher::state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00023">23</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00311">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00451">defense()</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="searcher_8cc-source.html#l00022">Searcher()</a>, <a class="el" href="searcher_8cc-source.html#l00212">setUpAttack()</a>, <a class="el" href="searcher_8cc-source.html#l00404">setUpDefense()</a>, と <a class="el" href="searcher_8cc-source.html#l00619">showBestMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="daf58eb9c68b599478c037e14a981207"></a><!-- doxytag: member="osl::brinkmate::Searcher::checkmator" ref="daf58eb9c68b599478c037e14a981207" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html">BrinkmateState::checkmate_t</a> <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#daf58eb9c68b599478c037e14a981207">osl::brinkmate::Searcher::checkmator</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00022">Searcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0b3a2c660ddfdf84611b2dbe0d63c306"></a><!-- doxytag: member="osl::brinkmate::Searcher::root_conf" ref="0b3a2c660ddfdf84611b2dbe0d63c306" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1brinkmate_1_1Configuration.html">Configuration</a> <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#0b3a2c660ddfdf84611b2dbe0d63c306">osl::brinkmate::Searcher::root_conf</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00025">25</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00451">defense()</a>, <a class="el" href="searcher_8h-source.html#l00053">depthLeft()</a>, <a class="el" href="searcher_8cc-source.html#l00605">disprovedByRecord()</a>, <a class="el" href="searcher_8cc-source.html#l00591">provedByRecord()</a>, <a class="el" href="searcher_8cc-source.html#l00129">search()</a>, <a class="el" href="searcher_8cc-source.html#l00212">setUpAttack()</a>, <a class="el" href="searcher_8cc-source.html#l00404">setUpDefense()</a>, と <a class="el" href="searcher_8cc-source.html#l00655">showTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8ef154378a170c451ab43aac226f586b"></a><!-- doxytag: member="osl::brinkmate::Searcher::pool" ref="8ef154378a170c451ab43aac226f586b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1brinkmate_1_1ThreatmatePool.html">ThreatmatePool</a> <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#8ef154378a170c451ab43aac226f586b">osl::brinkmate::Searcher::pool</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00026">26</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00212">setUpAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0b41cf37dfed7e2c576ee95825d4dd49"></a><!-- doxytag: member="osl::brinkmate::Searcher::killer_moves" ref="0b41cf37dfed7e2c576ee95825d4dd49" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1BigramKillerMove.html">search::BigramKillerMove</a> <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#0b41cf37dfed7e2c576ee95825d4dd49">osl::brinkmate::Searcher::killer_moves</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00311">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00451">defense()</a>, と <a class="el" href="searcher_8cc-source.html#l00129">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="156933751111c6dbd40e555c6052f782"></a><!-- doxytag: member="osl::brinkmate::Searcher::stop_flag" ref="156933751111c6dbd40e555c6052f782" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile int* <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#156933751111c6dbd40e555c6052f782">osl::brinkmate::Searcher::stop_flag</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00028">28</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, と <a class="el" href="searcher_8h-source.html#l00048">setStopFlag()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eccbae390692629ac41969b6f1e3a852"></a><!-- doxytag: member="osl::brinkmate::Searcher::count" ref="eccbae390692629ac41969b6f1e3a852" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#eccbae390692629ac41969b6f1e3a852">osl::brinkmate::Searcher::count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00029">29</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00343">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00512">defense()</a>, <a class="el" href="searcher_8h-source.html#l00058">getCount()</a>, と <a class="el" href="searcher_8cc-source.html#l00037">search()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a6dfad56e2910677a264b6a6dedf7a43"></a><!-- doxytag: member="osl::brinkmate::Searcher::max_depth" ref="a6dfad56e2910677a264b6a6dedf7a43" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#a6dfad56e2910677a264b6a6dedf7a43">osl::brinkmate::Searcher::max_depth</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00030">30</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00037">search()</a>, <a class="el" href="searcher_8cc-source.html#l00619">showBestMoves()</a>, と <a class="el" href="searcher_8cc-source.html#l00655">showTree()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="65643a9e55c99a49cee1e55593b4db74"></a><!-- doxytag: member="osl::brinkmate::Searcher::verbose" ref="65643a9e55c99a49cee1e55593b4db74" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1brinkmate_1_1Searcher.html#65643a9e55c99a49cee1e55593b4db74">osl::brinkmate::Searcher::verbose</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searcher_8h-source.html">searcher.h</a> の <a class="el" href="searcher_8h-source.html#l00031">31</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="searcher_8cc-source.html#l00311">attack()</a>, <a class="el" href="searcher_8cc-source.html#l00451">defense()</a>, と <a class="el" href="searcher_8cc-source.html#l00037">search()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searcher_8h-source.html">searcher.h</a><li><a class="el" href="searcher_8cc-source.html">searcher.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

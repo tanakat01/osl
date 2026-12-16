@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>vector.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>vector.h</h1><code>#include &lt;vector&gt;</code><br>
+<code>#include &quot;<a class="el" href="pool__allocator_8h-source.html">osl/stl/pool_allocator.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+vector.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="vector_8h__incl.gif" border="0" usemap="#vector.h_map" alt=""></center>
+<map name="vector.h_map">
+<area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="91,84,253,111"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="vector_8h__dep__incl.gif" border="0" usemap="#vector.hdep_map" alt=""></center>
+<map name="vector.hdep_map">
+<area shape="rect" href="brinkmateRecord_8h.html" title="brinkmateRecord.h" alt="" coords="324,84,465,111"><area shape="rect" href="threatmatePool_8h.html" title="threatmatePool.h" alt="" coords="24,84,157,111"><area shape="rect" href="bigramPosition_8h.html" title="bigramPosition.h" alt="" coords="907,161,1035,188"><area shape="rect" href="checkMoveList_8h.html" title="checkMoveList.h" alt="" coords="1473,84,1599,111"><area shape="rect" href="oraclePool_8cc.html" title="oraclePool.cc" alt="" coords="2069,239,2173,265"><area shape="rect" href="moveStack_8h.html" title="moveStack.h" alt="" coords="633,84,737,111"><area shape="rect" href="moveWithComment_8h.html" title="moveWithComment.h" alt="" coords="1673,84,1833,111"><area shape="rect" href="recordTracer_8h.html" title="recordTracer.h" alt="" coords="1059,161,1171,188"><area shape="rect" href="hashKeyStack_8h.html" title="hashKeyStack.h" alt="" coords="1908,84,2031,111"><area shape="rect" href="repetitionCounter_8h.html" title="repetitionCounter.h" alt="" coords="1923,161,2067,188"><area shape="rect" href="ntesukiSearcher_8h.html" title="ntesukiSearcher.h" alt="" coords="2055,84,2191,111"><area shape="rect" href="rzone_8h.html" title="rzone.h" alt="" coords="2215,84,2284,111"><area shape="rect" href="featureSet_8h.html" title="featureSet.h" alt="" coords="2359,84,2460,111"><area shape="rect" href="ratingstat_8cc.html" title="ratingstat.cc" alt="" coords="2315,161,2416,188"><area shape="rect" href="group_8h.html" title="group.h" alt="" coords="2484,84,2553,111"><area shape="rect" href="compactBoard_8h.html" title="compactBoard.h" alt="" coords="2628,84,2756,111"><area shape="rect" href="openingBookConverter_8cc.html" title="openingBookConverter.cc" alt="" coords="2476,161,2660,188"><area shape="rect" href="openingBook_8h.html" title="openingBook.h" alt="" coords="2881,84,2996,111"><area shape="rect" href="weightTracer_8cc.html" title="weightTracer.cc" alt="" coords="2684,161,2801,188"><area shape="rect" href="winCountTracer_8cc.html" title="winCountTracer.cc" alt="" coords="2825,161,2959,188"><area shape="rect" href="opening-validator_8cc.html" title="opening&#45;validator.cc" alt="" coords="2983,161,3132,188"><area shape="rect" href="openingStatistics_8cc.html" title="openingStatistics.cc" alt="" coords="3156,161,3305,188"><area shape="rect" href="searchInfo_8h.html" title="searchInfo.h" alt="" coords="3121,84,3220,111"><area shape="rect" href="parallelSearch_8h.html" title="parallelSearch.h" alt="" coords="3244,84,3367,111"><area shape="rect" href="quiescenceRecord_8h.html" title="quiescenceRecord.h" alt="" coords="3391,84,3537,111"><area shape="rect" href="sparseInstance_8h.html" title="sparseInstance.h" alt="" coords="3561,84,3692,111"><area shape="rect" href="stack_8h.html" title="stack.h" alt="" coords="1081,84,1148,111"><area shape="rect" href="liberty8Table_8cc.html" title="liberty8Table.cc" alt="" coords="3716,84,3833,111"><area shape="rect" href="piecePairRawTable_8cc.html" title="piecePairRawTable.cc" alt="" coords="3857,84,4009,111"><area shape="rect" href="sparseRegressionMultiplier_8cc.html" title="sparseRegressionMultiplier.cc" alt="" coords="4033,84,4241,111"><area shape="rect" href="brinkmateTable_8h.html" title="brinkmateTable.h" alt="" coords="184,161,315,188"><area shape="rect" href="searcher_8h.html" title="searcher.h" alt="" coords="205,239,293,265"><area shape="rect" href="threatmatePool_8cc.html" title="threatmatePool.cc" alt="" coords="21,161,160,188"><area shape="rect" href="standardMoveGenerator_8h.html" title="standardMoveGenerator.h" alt="" coords="487,239,673,265"><area shape="rect" href="bigramAttack_8h.html" title="bigramAttack.h" alt="" coords="909,239,1029,265"><area shape="rect" href="bigramPosition_8cc.html" title="bigramPosition.cc" alt="" coords="752,239,885,265"><area shape="rect" href="checkHashRecord_8h.html" title="checkHashRecord.h" alt="" coords="1549,161,1696,188"><area shape="rect" href="checkmateSearcher_8tcc.html" title="checkmateSearcher.tcc" alt="" coords="1875,239,2045,265"><area shape="rect" href="checkTableAnalyzer_8cc.html" title="checkTableAnalyzer.cc" alt="" coords="1189,239,1352,265"><area shape="rect" href="checkmateRecorder_8cc.html" title="checkmateRecorder.cc" alt="" coords="1376,239,1541,265"><area shape="rect" href="checkMoveList_8cc.html" title="checkMoveList.cc" alt="" coords="1565,239,1696,265"><area shape="rect" href="disproofPieces_8cc.html" title="disproofPieces.cc" alt="" coords="1720,239,1851,265"><area shape="rect" href="proofPieces_8cc.html" title="proofPieces.cc" alt="" coords="1053,239,1165,265"><area shape="rect" href="checkMoveGenerator_8tcc.html" title="checkMoveGenerator.tcc" alt="" coords="1296,161,1475,188"><area shape="rect" href="brinkmateState_8h.html" title="brinkmateState.h" alt="" coords="749,161,883,188"><area shape="rect" href="addEffect_8h.html" title="addEffect.h" alt="" coords="421,161,515,188"><area shape="rect" href="category_2capture_8h.html" title="capture.h" alt="" coords="539,161,621,188"><area shape="rect" href="category_2escape_8h.html" title="escape.h" alt="" coords="645,161,725,188"><area shape="rect" href="gold_8h.html" title="gold.h" alt="" coords="339,161,397,188"></map>
+</div>
+
+<p>
+<a href="vector_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1stl.html">osl::stl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt; T &gt;</a></td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:14 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

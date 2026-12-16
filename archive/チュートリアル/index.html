@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チュートリアル | OpenShogiLib</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../"><img src="../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../../wiki/Install/">インストール</a> <a href="../../wiki/ReferenceManual/">リファレンス</a> <a href="../">旧 Wiki</a> <a href="../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><p class="archive"><a href="../">旧 OpenShogiLib Wiki</a></p><div class="wiki"><h1 id="content_1_0">チュートリアル</h1>
+<hr class="full_hr">
+<p>工事中</p>
+<div class="contents">
+<a id="contents_1"></a>
+<ul class="list1 list-indent1"><li><a href="#content_1_0">チュートリアル</a>
+<ul class="list2 list-indent1"><li><a href="#content_1_1">ランダムプレイヤー</a></li>
+<li><a href="#content_1_2">目的別手生成</a></li>
+<li><a href="#content_1_3">詰将棋を呼ぶ手順</a></li>
+<li><a href="#content_1_4">探索</a></li>
+<li><a href="#content_1_5">評価関数</a></li>
+<li><a href="#content_1_6">その他</a></li></ul></li></ul>
+</div>
+
+<hr class="full_hr">
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">ランダムプレイヤー</h3>
+<p>sample/random_play.cc 参照
+<a href="../../osl/doc/html/random__play_8cc-source.html" rel="nofollow">http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/osl/doc/html/random__play_8cc-source.html</a></p>
+<ul class="list1 list-indent1"><li>将棋番</li>
+<li>手生成</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">目的別手生成</h3>
+<p><a href="../%E8%A7%A3%E8%AA%AC/%E6%8C%87%E6%89%8B%E7%94%9F%E6%88%90/" class="link_page_passage" data-mtime="2007-04-07T09:19:57+00:00">解説/指手生成</a></p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_3">詰将棋を呼ぶ手順</h3>
+<p><a href="../%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%AE%E7%B4%B9%E4%BB%8B/checkstat/" class="link_page_passage" data-mtime="2007-04-07T09:19:57+00:00">サンプルプログラムの紹介/checkstat</a>も参照．</p>
+<ul class="list1 list-indent1"><li>必要なファイルをincludeしておく</li>
+<li>namespace利用宣言をしておく
+<pre>using namespace osl;
+using namespace osl::checkmate;</pre></li>
+<li>局面を用意する
+<pre>  HashEffectState state;</pre></li>
+<li>パスエンコーディングを用意する
+<pre> const PathEncoding path(state.getTurn());</pre>
+<ul class="list2 list-indent1"><li>なお、真面目にGHI対策をするには指手の履歴からパスエンコーディングを作る必要がある</li></ul></li>
+<li>探索用オブジェクトを用意する
+<pre>DualCheckMateSearcher&lt;HashEffectState,DominanceTable&gt; searcher;</pre></li>
+<li>詰将棋を呼ぶ
+<ul class="list2 list-indent1"><li>先手が後手を詰める手順があるかどうかを調べる場合、は以下のように呼ぶ
+<pre>Move checkMateMove;
+const bool win = searcher.
+  isWinningStateSlow(limit, state, path, checkMateMove);</pre></li>
+<li>真偽値で詰むかどうかの結果が返る</li>
+<li>limit は探索ノード数</li>
+<li>詰む場合はcheckMateMove に指手が代入される</li></ul></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_4">探索</h3>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_5">評価関数</h3>
+<ul class="list1 list-indent1"><li>駒割 <a href="../../osl/doc/html/search.html?query=PieceEval" title="Doxygen:PieceEval" rel="nofollow">Doxygen:PieceEval</a></li>
+<li>駒の関係 <a href="../../osl/doc/html/search.html?query=PiecePairEval" title="Doxygen:PiecePairEval" rel="nofollow">Doxygen:PiecePairEval</a></li>
+<li>定跡 <a href="../../osl/doc/html/search.html?query=OpeningBook" title="Doxygen:OpeningBook" rel="nofollow">Doxygen:OpeningBook</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_6">その他</h3>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2007-04-07">2007-04-07</time></div></footer>
+</body></html>

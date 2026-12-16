@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>sameBoardList.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>sameBoardList.h</h1><a href="sameBoardList_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* sameBoardList.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _SAMEBOARDLIST_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _SAMEBOARDLIST_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="checkHashRecord_8h.html">osl/checkmate/checkHashRecord.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="proofDisproof_8h.html">osl/checkmate/proofDisproof.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="checkAssert_8h.html">osl/checkmate/checkAssert.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00010"></a>00010 <span class="preprocessor"></span><span class="preprocessor">#  include "<a class="code" href="ratio_8h.html">osl/stat/ratio.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#endif</span>
+<a name="l00012"></a>00012 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="slist_8h.html">osl/stl/slist.h</a>"</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">namespace </span>osl
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <span class="keyword">namespace </span>checkmate
+<a name="l00017"></a>00017   {
+<a name="l00022"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html">00022</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html" title="同じ盤面(持駒は異なってよい)に関する CheckHashRecord のリスト.">SameBoardList</a> 
+<a name="l00023"></a>00023     {
+<a name="l00024"></a>00024     <span class="keyword">public</span>:
+<a name="l00025"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#4fbd40b4d63fd13002b9b8eec257caf6">00025</a>       <span class="keyword">typedef</span> slist&lt;CheckHashRecord&gt; <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#4fbd40b4d63fd13002b9b8eec257caf6">list_t</a>;
+<a name="l00026"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#5f37de076b5483efce163fe9634846ca">00026</a>       <span class="keyword">typedef</span> list_t::iterator <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#5f37de076b5483efce163fe9634846ca">iterator</a>;
+<a name="l00027"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7a69cd7e36631f139406197ef37f9376">00027</a>       <span class="keyword">typedef</span> list_t::const_iterator <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7a69cd7e36631f139406197ef37f9376">const_iterator</a>;
+<a name="l00028"></a>00028     <span class="keyword">private</span>:
+<a name="l00029"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">00029</a>       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#4fbd40b4d63fd13002b9b8eec257caf6">list_t</a> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>;
+<a name="l00030"></a>00030     <span class="keyword">public</span>:
+<a name="l00031"></a>00031       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#fb16703959580e190ac37b0acfe045c6">~SameBoardList</a>();
+<a name="l00032"></a>00032       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7d680656dbf67646ac090084aba81a5c">clear</a>();
+<a name="l00033"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#0b4cf61e0ad9ababe149dfbe38c3452d">00033</a>       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#5f37de076b5483efce163fe9634846ca">iterator</a> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#0b4cf61e0ad9ababe149dfbe38c3452d">begin</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>.begin(); }
+<a name="l00034"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#b3ec62c12ef68adb2e474ea0deee9ec9">00034</a>       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#5f37de076b5483efce163fe9634846ca">iterator</a> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#b3ec62c12ef68adb2e474ea0deee9ec9">end</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>.end(); }
+<a name="l00035"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#58007a0a2d5b5f38ffb0b1436a3cdb87">00035</a>       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7a69cd7e36631f139406197ef37f9376">const_iterator</a> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#0b4cf61e0ad9ababe149dfbe38c3452d">begin</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>.begin(); }
+<a name="l00036"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#f5469b6be0d2af9c9b8e77f565b83aaa">00036</a>       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7a69cd7e36631f139406197ef37f9376">const_iterator</a> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#b3ec62c12ef68adb2e474ea0deee9ec9">end</a>()<span class="keyword">   const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>.end(); }
+<a name="l00037"></a>00037 
+<a name="l00038"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#ee86286f3fa1c392589e96ee6d2d4beb">00038</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#ee86286f3fa1c392589e96ee6d2d4beb">empty</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>.empty(); }
+<a name="l00039"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#f5243c03f8ccfb42569cdd7b2a25ec42">00039</a>       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#f5243c03f8ccfb42569cdd7b2a25ec42">size</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#dd1a16838afb2c663823d64410a0b1ef">colleagues</a>.size(); }
+<a name="l00040"></a>00040       <span class="keywordtype">size_t</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#1466e213b8e1982e62fb8e1b083b5d95">confirmNoVisitedRecords</a>() <span class="keyword">const</span>;
+<a name="l00041"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#c872d31977e3d5e6058762de74ce35be">00041</a>       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#c872d31977e3d5e6058762de74ce35be">find</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; black_stand)
+<a name="l00042"></a>00042       {
+<a name="l00043"></a>00043         <span class="keywordflow">for</span> (<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#5f37de076b5483efce163fe9634846ca">iterator</a> p=<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#0b4cf61e0ad9ababe149dfbe38c3452d">begin</a>(); p!=<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#b3ec62c12ef68adb2e474ea0deee9ec9">end</a>(); ++p)
+<a name="l00044"></a>00044         {
+<a name="l00045"></a>00045           <span class="keywordflow">if</span> (p-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>) == black_stand)
+<a name="l00046"></a>00046             <span class="keywordflow">return</span> &amp;*p;
+<a name="l00047"></a>00047         }
+<a name="l00048"></a>00048         <span class="keywordflow">return</span> 0; 
+<a name="l00049"></a>00049       }
+<a name="l00050"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#4f0f1439e6dbfcb1447dc3134df2d999">00050</a>       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#c872d31977e3d5e6058762de74ce35be">find</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; black_stand)<span class="keyword"> const</span>
+<a name="l00051"></a>00051 <span class="keyword">      </span>{
+<a name="l00052"></a>00052         <span class="keywordflow">for</span> (<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#7a69cd7e36631f139406197ef37f9376">const_iterator</a> p=<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#0b4cf61e0ad9ababe149dfbe38c3452d">begin</a>(); p!=<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#b3ec62c12ef68adb2e474ea0deee9ec9">end</a>(); ++p)
+<a name="l00053"></a>00053         {
+<a name="l00054"></a>00054           <span class="keywordflow">if</span> (p-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>) == black_stand)
+<a name="l00055"></a>00055             <span class="keywordflow">return</span> &amp;*p;
+<a name="l00056"></a>00056         }
+<a name="l00057"></a>00057         <span class="keywordflow">return</span> 0; 
+<a name="l00058"></a>00058       }
+<a name="l00059"></a>00059     <span class="keyword">private</span>:
+<a name="l00060"></a>00060       <span class="keyword">inline</span> <span class="keyword">static</span>
+<a name="l00061"></a>00061       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#bcb625cf9d757d90127d5dc6c96d15a0">setMoreProvable</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; proofLL, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; disproofUL,
+<a name="l00062"></a>00062                            <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *&amp; final_by_dominance, 
+<a name="l00063"></a>00063                            <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record);
+<a name="l00064"></a>00064       <span class="keyword">inline</span> <span class="keyword">static</span>
+<a name="l00065"></a>00065       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#997f2c4b4f3a1ca14f18cfe4d1c20f8e">setLessProvable</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; proofUL, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>&amp; disproofLL, 
+<a name="l00066"></a>00066                            <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *&amp; final_by_dominance,
+<a name="l00067"></a>00067                            <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record);
+<a name="l00068"></a>00068     <span class="keyword">public</span>:
+<a name="l00069"></a>00069       <span class="keyword">template</span> &lt;Player Attacker&gt;
+<a name="l00070"></a>00070       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#9d36e842e8bb9e025a92cb02da2df42b">allocate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; black_stand,
+<a name="l00071"></a>00071                                 <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; white_stand,
+<a name="l00072"></a>00072                                 <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00073"></a>00073                                 <span class="keywordtype">size_t</span>&amp; counter);
+<a name="l00074"></a>00074       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#df998cca5a171307c24d426b673ae6f8">allocateSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker,
+<a name="l00075"></a>00075                                     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; black_stand,
+<a name="l00076"></a>00076                                     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; white_stand,
+<a name="l00077"></a>00077                                     <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path,
+<a name="l00078"></a>00078                                     <span class="keywordtype">size_t</span>&amp; counter);
+<a name="l00083"></a>00083       <span class="keyword">template</span> &lt;Player Attacker&gt;
+<a name="l00084"></a>00084       <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *
+<a name="l00085"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#3f9dd3b63eacdee4b9d856d612916533">00085</a>       <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#3f9dd3b63eacdee4b9d856d612916533" title="盤面が同じで攻方の持駒が多くisVisitedな CheckHashRecord があれば 返す．">findIneffectiveDropLoop</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; black_stand)<span class="keyword"> const</span>
+<a name="l00086"></a>00086 <span class="keyword">      </span>{
+<a name="l00087"></a>00087         <span class="keywordflow">for</span> (list_t::const_iterator p=<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#0b4cf61e0ad9ababe149dfbe38c3452d">begin</a>(); p!=<a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#b3ec62c12ef68adb2e474ea0deee9ec9">end</a>(); ++p)
+<a name="l00088"></a>00088         {
+<a name="l00089"></a>00089           <span class="keywordflow">if</span> (p-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>) == black_stand)
+<a name="l00090"></a>00090             <span class="keywordflow">continue</span>;
+<a name="l00091"></a>00091           <span class="keywordflow">if</span> (p-&gt;stand(<a class="code" href="namespaceosl.html">BLACK</a>).template hasMoreThan&lt;Attacker&gt;(black_stand))
+<a name="l00092"></a>00092           {
+<a name="l00093"></a>00093             <span class="keywordflow">if</span> (p-&gt;isVisited)   <span class="comment">// わざわざ持駒を少なくした</span>
+<a name="l00094"></a>00094             {
+<a name="l00095"></a>00095               <span class="keywordflow">return</span> &amp;*p;
+<a name="l00096"></a>00096             }
+<a name="l00097"></a>00097           }
+<a name="l00098"></a>00098         }
+<a name="l00099"></a>00099         <span class="keywordflow">return</span> 0;
+<a name="l00100"></a>00100       }
+<a name="l00101"></a>00101 
+<a name="l00105"></a>00105       <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> isAttack&gt;
+<a name="l00106"></a><a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#43a7840e82e20955b4e519f5a1bb9dfe">00106</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#43a7840e82e20955b4e519f5a1bb9dfe">updateSlow</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker, 
+<a name="l00107"></a>00107                       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path)
+<a name="l00108"></a>00108       {
+<a name="l00109"></a>00109         <span class="keywordflow">if</span> (attacker == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00110"></a>00110         {
+<a name="l00111"></a>00111           <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(path.<a class="code" href="classosl_1_1PathEncoding.html#a653bad15bfa9fc46deeec4b02c03ba6a">turn</a>() == (isAttack ? <a class="code" href="namespaceosl.html">BLACK</a> : <a class="code" href="namespaceosl.html">WHITE</a>));
+<a name="l00112"></a>00112           update&lt;isAttack,BLACK&gt;(record, path);
+<a name="l00113"></a>00113         }
+<a name="l00114"></a>00114         <span class="keywordflow">else</span>
+<a name="l00115"></a>00115         {
+<a name="l00116"></a>00116           <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(path.<a class="code" href="classosl_1_1PathEncoding.html#a653bad15bfa9fc46deeec4b02c03ba6a">turn</a>() == (isAttack ? <a class="code" href="namespaceosl.html">WHITE</a> : <a class="code" href="namespaceosl.html">BLACK</a>));
+<a name="l00117"></a>00117           update&lt;isAttack,WHITE&gt;(record, path);
+<a name="l00118"></a>00118         }
+<a name="l00119"></a>00119       }
+<a name="l00120"></a>00120       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#43a7840e82e20955b4e519f5a1bb9dfe">updateSlow</a>(<span class="keywordtype">bool</span> is_attack, <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> attacker, 
+<a name="l00121"></a>00121                       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path);
+<a name="l00122"></a>00122       <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> isAttack, Player Attacker&gt;
+<a name="l00123"></a>00123       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1SameBoardList.html#fe24dda532d006a25766e4dea435df74">update</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a>&amp; record, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; path);
+<a name="l00124"></a>00124     };
+<a name="l00125"></a>00125   } <span class="comment">// namespace checkmate</span>
+<a name="l00126"></a>00126 } <span class="comment">// namespace osl</span>
+<a name="l00127"></a>00127 
+<a name="l00128"></a>00128 <span class="preprocessor">#endif </span><span class="comment">/* _SAMEBOARDLIST_H */</span>
+<a name="l00129"></a>00129 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00130"></a>00130 <span class="comment">// ;;; mode:c++</span>
+<a name="l00131"></a>00131 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00132"></a>00132 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:09 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

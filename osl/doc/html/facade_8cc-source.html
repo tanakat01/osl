@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>facade.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>facade.cc</h1><a href="facade_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* facade.c</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="facade_8h.html">osl/c/facade.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="dualCheckmateSearcher_8h.html">osl/checkmate/dualCheckmateSearcher.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="alphaBetaPlayer_8h.html">osl/game_playing/alphaBetaPlayer.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="gameState_8h.html">osl/game_playing/gameState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="simpleHashTable_8h.html">osl/search/simpleHashTable.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="csaString_8h.html">osl/record/csaString.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00012"></a>00012 
+<a name="l00013"></a>00013 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> 
+<a name="l00014"></a><a class="code" href="facade_8cc.html#b0dc39de98048c294d83e0bab855b144">00014</a> <span class="keywordtype">int</span> <a class="code" href="facade_8h.html#f1fe56fb7a450e577cd102e305c2947f">checkmate_attack</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *state_str, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <span class="keywordtype">char</span> *move)
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">osl::DualCheckmateSearcher&lt;&gt;</a> checkmate;
+<a name="l00017"></a>00017   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> checkmate_move;
+<a name="l00018"></a>00018   <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">osl::NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(osl::CsaString(state_str).getInitialState());
+<a name="l00019"></a>00019   osl::HashKey key = osl::HashKey::calcHash(state);
+<a name="l00020"></a>00020   <a class="code" href="classosl_1_1PathEncoding.html">osl::PathEncoding</a> pe(state.getTurn());
+<a name="l00021"></a>00021   <span class="keyword">const</span> <span class="keywordtype">bool</span> win = checkmate.<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#f83d5f3bfa43ce6f25faca5e00f09745">isWinningState</a>(limit, state, key, pe,
+<a name="l00022"></a>00022                                             checkmate_move);
+<a name="l00023"></a>00023   <span class="keywordflow">if</span> (win) {
+<a name="l00024"></a>00024     <span class="keyword">const</span> std::string checkmate_move_str = 
+<a name="l00025"></a>00025       <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::show</a>(checkmate_move);
+<a name="l00026"></a>00026     sprintf(move, <span class="stringliteral">"%s"</span>, checkmate_move_str.c_str());
+<a name="l00027"></a>00027   }
+<a name="l00028"></a>00028   <span class="keywordflow">return</span> win;
+<a name="l00029"></a>00029 }
+<a name="l00030"></a>00030 
+<a name="l00031"></a>00031 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> 
+<a name="l00032"></a><a class="code" href="facade_8cc.html#37adcfa316f2b950fc3dbc5b89ef7907">00032</a> <span class="keywordtype">int</span> <a class="code" href="facade_8h.html#b024d52ccb5de9718e94a4dc9697b409">checkmate_escape</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *state_str, <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>)
+<a name="l00033"></a>00033 {
+<a name="l00034"></a>00034   <a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html" title="両方の Player の詰みを扱える詰将棋.">osl::DualCheckmateSearcher&lt;&gt;</a> checkmate;
+<a name="l00035"></a>00035   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> checkmate_move;
+<a name="l00036"></a>00036   <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">osl::NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(osl::CsaString(state_str).getInitialState());
+<a name="l00037"></a>00037   osl::HashKey key = osl::HashKey::calcHash(state);
+<a name="l00038"></a>00038   <a class="code" href="classosl_1_1PathEncoding.html">osl::PathEncoding</a> pe(state.getTurn());
+<a name="l00039"></a>00039   <span class="keyword">const</span> <span class="keywordtype">bool</span> escape = checkmate.<a class="code" href="classosl_1_1checkmate_1_1DualCheckmateSearcher.html#fcab49547022b1b235671005409d1212">isLosingState</a>(limit, state, key, pe);
+<a name="l00040"></a>00040   <span class="keywordflow">return</span> escape;
+<a name="l00041"></a>00041 }
+<a name="l00042"></a>00042   
+<a name="l00043"></a>00043 <span class="keyword">extern</span> <span class="stringliteral">"C"</span> 
+<a name="l00044"></a><a class="code" href="facade_8cc.html#f00f0fa06264eb3025a87568e326d88b">00044</a> <span class="keywordtype">int</span> <a class="code" href="facade_8h.html#2ea15b3cba6751b37e5655f2b81c4951">search</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *state_str, <span class="keywordtype">int</span> seconds, <span class="keywordtype">int</span> <a class="code" href="oslConfig_8cc.html">verbose</a>, <span class="keywordtype">char</span> *move)
+<a name="l00045"></a>00045 {
+<a name="l00046"></a>00046   <a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html">osl::game_playing::AlphaBeta2Player</a> player;
+<a name="l00047"></a>00047   player.<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#f0717682329799cc8b5216b6a3879deb">setNextIterationCoefficient</a>(1.7);
+<a name="l00048"></a>00048   player.<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#0321e6743611513cba82af2103613e32">setTableLimit</a>(3000000, 0);
+<a name="l00049"></a>00049   player.<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#cad4f0a6c99c0eac98032abb3a9e024d">setVerbose</a>(verbose);
+<a name="l00050"></a>00050   player.<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#fcb34caa497ccb3537f556d0d0884f91">setDepthLimit</a>(2000, 400, 200);
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052   <a class="code" href="classosl_1_1game__playing_1_1GameState.html" title="State と千日手状態などを一元管理">osl::game_playing::GameState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(osl::CsaString(state_str).getInitialState());
+<a name="l00053"></a>00053   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">osl::Move</a> best_move = player.<a class="code" href="classosl_1_1game__playing_1_1AlphaBeta2Player.html#5e3c0f08820697cccdb80cd8f0cc1994">searchWithSecondsForThisMove</a>(state, seconds).move;
+<a name="l00054"></a>00054 
+<a name="l00055"></a>00055   <span class="keyword">const</span> std::string best_move_str = <a class="code" href="namespaceosl_1_1record_1_1csa.html#9c1ab5dfd470702c6639b3c50bddff7e">osl::record::csa::show</a>(best_move);
+<a name="l00056"></a>00056   sprintf(move, <span class="stringliteral">"%s"</span>, best_move_str.c_str());
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058   <span class="keyword">const</span> osl::SimpleHashTable *table = player.<a class="code" href="classosl_1_1game__playing_1_1SearchPlayer.html#f17eca909a0405587ffbec8caec88dcf">table</a>();
+<a name="l00059"></a>00059   <span class="keyword">const</span> osl::HashKey&amp; key = state.<a class="code" href="classosl_1_1game__playing_1_1GameState.html#bbbea0bb9783d7d0899bb273f61b987f">state</a>().getHash();
+<a name="l00060"></a>00060 
+<a name="l00061"></a>00061   <span class="keyword">const</span> osl::SimpleHashRecord *record = table-&gt;find(key);
+<a name="l00062"></a>00062   <span class="keywordtype">int</span> value = record ? record-&gt;lowerBound() : 0;
+<a name="l00063"></a>00063   <span class="keywordflow">return</span> value;
+<a name="l00064"></a>00064 }
+<a name="l00065"></a>00065 
+<a name="l00066"></a>00066 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00068"></a>00068 <span class="comment">// ;;; mode:c++</span>
+<a name="l00069"></a>00069 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00070"></a>00070 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

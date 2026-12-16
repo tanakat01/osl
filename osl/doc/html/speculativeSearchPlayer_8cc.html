@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>speculativeSearchPlayer.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>speculativeSearchPlayer.cc</h1><code>#include &quot;<a class="el" href="speculativeSearchPlayer_8h-source.html">osl/game_playing/speculativeSearchPlayer.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="speculativeAllMoves_8h-source.html">osl/game_playing/speculativeAllMoves.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="gameState_8h-source.html">osl/game_playing/gameState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="searchPlayer_8h-source.html">osl/game_playing/searchPlayer.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveStack_8h-source.html">osl/container/moveStack.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="sennichite_8h-source.html">osl/sennichite.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="nonBlockDelete_8h-source.html">osl/misc/nonBlockDelete.h</a>&quot;</code><br>
+<code>#include &lt;iostream&gt;</code><br>
+<code>#include &lt;ctime&gt;</code><br>
+<code>#include &lt;unistd.h&gt;</code><br>
+
+<p>
+<div class="dynheader">
+speculativeSearchPlayer.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="speculativeSearchPlayer_8cc__incl.gif" border="0" usemap="#speculativeSearchPlayer.cc_map" alt=""></center>
+<map name="speculativeSearchPlayer.cc_map">
+<area shape="rect" href="speculativeSearchPlayer_8h.html" title="osl/game_playing/speculativeSearchPlayer.h" alt="" coords="1753,84,2057,111"><area shape="rect" href="speculativeAllMoves_8h.html" title="osl/game_playing/speculativeAllMoves.h" alt="" coords="2081,84,2356,111"><area shape="rect" href="gameState_8h.html" title="osl/game_playing/gameState.h" alt="" coords="1231,84,1449,111"><area shape="rect" href="searchPlayer_8h.html" title="osl/game_playing/searchPlayer.h" alt="" coords="1491,84,1720,111"><area shape="rect" href="moveStack_8h.html" title="osl/container/moveStack.h" alt="" coords="307,161,499,188"><area shape="rect" href="sennichite_8h.html" title="osl/sennichite.h" alt="" coords="144,471,264,497"><area shape="rect" href="nonBlockDelete_8h.html" title="osl/misc/nonBlockDelete.h" alt="" coords="2797,161,2987,188"><area shape="rect" href="computerPlayer_8h.html" title="osl/game_playing/computerPlayer.h" alt="" coords="1500,239,1748,265"><area shape="rect" href="speculativeModel_8h.html" title="osl/game_playing/speculativeModel.h" alt="" coords="1877,161,2136,188"><area shape="rect" href="moveWithComment_8h.html" title="osl/game_playing/moveWithComment.h" alt="" coords="389,316,664,343"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="712,393,803,420"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1403,393,1531,420"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="395,393,507,420"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="899,548,992,575"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="899,471,989,497"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="669,471,773,497"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="424,471,587,497"><area shape="rect" href="lightMutex_8h.html" title="osl/misc/lightMutex.h" alt="" coords="2675,239,2829,265"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="1549,316,1763,343"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="1656,393,1787,420"><area shape="rect" href="hashEffectState_8h.html" title="osl/state/hashEffectState.h" alt="" coords="904,161,1099,188"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="911,239,1103,265"><area shape="rect" href="hashState_8h.html" title="osl/hash/hashState.h" alt="" coords="732,239,887,265"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1005,316,1197,343"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="1272,316,1475,343"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1064,393,1328,420"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="739,316,880,343"><area shape="rect" href="historyTable_8h.html" title="osl/search/historyTable.h" alt="" coords="1123,161,1299,188"><area shape="rect" href="hasTimer_8h.html" title="osl/search/hasTimer.h" alt="" coords="2363,161,2523,188"><area shape="rect" href="alarm_8h.html" title="osl/misc/alarm.h" alt="" coords="1475,161,1600,188"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="196,239,391,265"><area shape="rect" href="moveLogProbVector_8h.html" title="osl/container/moveLogProbVector.h" alt="" coords="1127,239,1375,265"><area shape="rect" href="realTime_8h.html" title="osl/misc/realTime.h" alt="" coords="2124,548,2268,575"></map>
+</div>
+
+<p>
+<a href="speculativeSearchPlayer_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

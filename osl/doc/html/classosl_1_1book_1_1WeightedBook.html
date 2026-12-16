@@ -1,0 +1,665 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::book::WeightedBook</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1book.html">book</a>      </li>
+      <li><a class="el" href="classosl_1_1book_1_1WeightedBook.html">osl::book::WeightedBook</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a> &#124;
+<a href="#pri-static-attribs">Static Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::book::WeightedBook</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::book::WeightedBook" -->
+<p>StateとWMoveを保持する.  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="openingBook_8h_source.html">openingBook.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1book_1_1WeightedBook-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef std::vector&lt; <a class="el" href="structosl_1_1book_1_1WMove.html">WMove</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a8764291c739ea58a7103bd462c28f4a4">WMoveContainer</a></td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#ad8842437e39ebf5ab40ad3dd03003263">WeightedBook</a> (const char *filename)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#ae674517857323b92c5740cb06b7c2608">~WeightedBook</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a8764291c739ea58a7103bd462c28f4a4">WMoveContainer</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a761f3484edb2bb82f1b45a4e4e07efbe">moves</a> (int stateIndex, const bool zero_include=true)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Return moves from the state of the stateIndex.  <a href="#a761f3484edb2bb82f1b45a4e4e07efbe"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#aba377f9058fe0fb2eb11b185e95ac04d">whiteWinCount</a> (int stateIndex)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a3d40d8339576a27c212f123a58dd9989">blackWinCount</a> (int stateIndex)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1book_1_1CompactBoard.html">CompactBoard</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a8cc983fb76729112d910a18ada5f13e0">compactBoard</a> (int stateIndex)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1SimpleState.html">SimpleState</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a643a6fff38248eb410cf86f9e5caa014">board</a> (int stateIndex)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a3e1d24915b7e89813ea142f2374872a1">totalState</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#af91ce48c3f103f70bd9238c0e671ad5f">startState</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a25a600e639dba68d663c155578eb74fe">validate</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#acd4700dc265d841ad4c8e5acb8f9d43a">parents</a> (const int stateIndex)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">As traversing the 'tree', return all state indices of the state's parents.  <a href="#acd4700dc265d841ad4c8e5acb8f9d43a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#ab5fe1204d2175ea02cb2d3518bc77afe">stateIndex</a> (const <a class="el" href="classosl_1_1SimpleState.html">SimpleState</a> &amp;state, const bool visit_zero=true, const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player=BLACK)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">As traversing the 'tree', find a state index of the state.  <a href="#ab5fe1204d2175ea02cb2d3518bc77afe"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#ad89923db967010121a4317fa72447aea">stateIndex</a> (const std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt; &amp;moves)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">As traversing the 'tree', find a state index of the state reached by applying the moves from the initial state.  <a href="#ad89923db967010121a4317fa72447aea"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#ac45d85340aad82238424483b820cfd27">seek</a> (int offset)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a91ec502714b1f61a673ec9b844e5d5a7">n_states</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#ae43fa570933da7f9b977133cd0ad75fe">n_moves</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a0079ffb5544b050d5786abee02fa1101">start_state</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::ifstream&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a7fc425812146514fc34e46260494b690">ifs</a></td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-attribs"></a>
+Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a4402f066fa9b0b0b5256f3c85b898905">HEADER_SIZE</a> = 16</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a07fd55a7a5e3c461c4687786efea6f54">STATE_SIZE</a> = 16</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a2a00fa2ec356db2004e28c6d60d88bee">MOVE_SIZE</a> = 12</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#aab13553f55940c650725580ac9cba8cd">BOARD_SIZE</a> = 41 * 4</td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>StateとWMoveを保持する. </p>
+<p>Stateはvector&lt;WMove&gt;を保持する WMoveはMoveとそのMoveを採用した時のStateのindexと手番から見た Moveの重み(0-1000)をもつ ファイル形式 version番号 - 4byte state数 - 4byte move数 - 4byte 開始state index - 4byte State - 16byte * state数 + WMoveの開始index + WMoveの数 + 先手の勝数 + 後手の勝数 <a class="el" href="structosl_1_1book_1_1WMove.html">WMove</a> - 12byte * WMove数 + <a class="el" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> (4byte) + Stateのindex + Weight CompactBoard形式の盤面 - 164byte * state数 </p>
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00168">168</a> 行で定義されています。</p>
+<hr/><h2>型定義</h2>
+<a class="anchor" id="a8764291c739ea58a7103bd462c28f4a4"></a><!-- doxytag: member="osl::book::WeightedBook::WMoveContainer" ref="a8764291c739ea58a7103bd462c28f4a4" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::vector&lt;<a class="el" href="structosl_1_1book_1_1WMove.html">WMove</a>&gt; <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a8764291c739ea58a7103bd462c28f4a4">osl::book::WeightedBook::WMoveContainer</a></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00175">175</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="ad8842437e39ebf5ab40ad3dd03003263"></a><!-- doxytag: member="osl::book::WeightedBook::WeightedBook" ref="ad8842437e39ebf5ab40ad3dd03003263" args="(const char *filename)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::book::WeightedBook::WeightedBook </td>
+          <td>(</td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>filename</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00116">116</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00173">ifs</a>, <a class="el" href="openingBook_8h_source.html#l00171">n_moves</a>, <a class="el" href="openingBook_8h_source.html#l00170">n_states</a>, <a class="el" href="openingBook_8cc_source.html#l00007">osl::book::readInt()</a>, と <a class="el" href="openingBook_8h_source.html#l00172">start_state</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae674517857323b92c5740cb06b7c2608"></a><!-- doxytag: member="osl::book::WeightedBook::~WeightedBook" ref="ae674517857323b92c5740cb06b7c2608" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::book::WeightedBook::~WeightedBook </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00136">136</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a3d40d8339576a27c212f123a58dd9989"></a><!-- doxytag: member="osl::book::WeightedBook::blackWinCount" ref="a3d40d8339576a27c212f123a58dd9989" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::book::WeightedBook::blackWinCount </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00194">194</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00223">HEADER_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00173">ifs</a>, <a class="el" href="openingBook_8cc_source.html#l00007">osl::book::readInt()</a>, <a class="el" href="openingBook_8cc_source.html#l00141">seek()</a>, と <a class="el" href="openingBook_8h_source.html#l00224">STATE_SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="bookInMemory_8cc_source.html#l00022">osl::book::BookInMemory::readRecursive()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a643a6fff38248eb410cf86f9e5caa014"></a><!-- doxytag: member="osl::book::WeightedBook::board" ref="a643a6fff38248eb410cf86f9e5caa014" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1SimpleState.html">osl::SimpleState</a> osl::book::WeightedBook::board </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00177">177</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, と <a class="el" href="compactBoard_8cc_source.html#l00058">osl::book::CompactBoard::state()</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00203">validate()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a8cc983fb76729112d910a18ada5f13e0"></a><!-- doxytag: member="osl::book::WeightedBook::compactBoard" ref="a8cc983fb76729112d910a18ada5f13e0" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1book_1_1CompactBoard.html">osl::book::CompactBoard</a> osl::book::WeightedBook::compactBoard </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00167">167</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00226">BOARD_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00223">HEADER_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00173">ifs</a>, <a class="el" href="openingBook_8h_source.html#l00225">MOVE_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00171">n_moves</a>, <a class="el" href="openingBook_8h_source.html#l00170">n_states</a>, <a class="el" href="openingBook_8cc_source.html#l00141">seek()</a>, と <a class="el" href="openingBook_8h_source.html#l00224">STATE_SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00177">board()</a>, と <a class="el" href="openingBook_8cc_source.html#l00242">stateIndex()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a761f3484edb2bb82f1b45a4e4e07efbe"></a><!-- doxytag: member="osl::book::WeightedBook::moves" ref="a761f3484edb2bb82f1b45a4e4e07efbe" args="(int stateIndex, const bool zero_include=true)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1book_1_1WeightedBook.html#a8764291c739ea58a7103bd462c28f4a4">osl::book::WeightedBook::WMoveContainer</a> osl::book::WeightedBook::moves </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool&nbsp;</td>
+          <td class="paramname"> <em>zero_include</em> = <code>true</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>Return moves from the state of the stateIndex. </p>
+<p>If the zero_include is true, all of the moves are returned. Otherwise, the moves that have some weights (i.e. non-zero value) are returned. </p>
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00147">147</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00223">HEADER_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00173">ifs</a>, <a class="el" href="openingBook_8h_source.html#l00225">MOVE_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00170">n_states</a>, <a class="el" href="openingBook_8cc_source.html#l00007">osl::book::readInt()</a>, <a class="el" href="openingBook_8cc_source.html#l00141">seek()</a>, と <a class="el" href="openingBook_8h_source.html#l00224">STATE_SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00318">parents()</a>, <a class="el" href="bookInMemory_8cc_source.html#l00022">osl::book::BookInMemory::readRecursive()</a>, <a class="el" href="openingBook_8cc_source.html#l00242">stateIndex()</a>, と <a class="el" href="openingBook_8cc_source.html#l00203">validate()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acd4700dc265d841ad4c8e5acb8f9d43a"></a><!-- doxytag: member="osl::book::WeightedBook::parents" ref="acd4700dc265d841ad4c8e5acb8f9d43a" args="(const int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; int &gt; osl::book::WeightedBook::parents </td>
+          <td>(</td>
+          <td class="paramtype">const int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>As traversing the 'tree', return all state indices of the state's parents. </p>
+<dl class="return"><dt><b>戻り値:</b></dt><dd>state indexes; empty if there is none. </dd></dl>
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00318">318</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, <a class="el" href="openingBook_8h_source.html#l00190">startState()</a>, <a class="el" href="openingBook_8cc_source.html#l00242">stateIndex()</a>, と <a class="el" href="openingBook_8h_source.html#l00189">totalState()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac45d85340aad82238424483b820cfd27"></a><!-- doxytag: member="osl::book::WeightedBook::seek" ref="ac45d85340aad82238424483b820cfd27" args="(int offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::book::WeightedBook::seek </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00141">141</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00173">ifs</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00194">blackWinCount()</a>, <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, と <a class="el" href="openingBook_8cc_source.html#l00184">whiteWinCount()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af91ce48c3f103f70bd9238c0e671ad5f"></a><!-- doxytag: member="osl::book::WeightedBook::startState" ref="af91ce48c3f103f70bd9238c0e671ad5f" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::book::WeightedBook::startState </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00190">190</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00172">start_state</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00318">parents()</a>, <a class="el" href="bookInMemory_8cc_source.html#l00056">osl::book::BookInMemory::readAll()</a>, と <a class="el" href="openingBook_8cc_source.html#l00242">stateIndex()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad89923db967010121a4317fa72447aea"></a><!-- doxytag: member="osl::book::WeightedBook::stateIndex" ref="ad89923db967010121a4317fa72447aea" args="(const std::vector&lt; Move &gt; &amp;moves)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::book::WeightedBook::stateIndex </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classosl_1_1Move.html">Move</a> &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>moves</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>As traversing the 'tree', find a state index of the state reached by applying the moves from the initial state. </p>
+<p>Note that zero-weighted moves are visited.</p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>moves</em>&nbsp;</td><td>to apply </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>戻り値:</b></dt><dd>state index; if it is not found, return -1. </dd></dl>
+
+</div>
+</div>
+<a class="anchor" id="ab5fe1204d2175ea02cb2d3518bc77afe"></a><!-- doxytag: member="osl::book::WeightedBook::stateIndex" ref="ab5fe1204d2175ea02cb2d3518bc77afe" args="(const SimpleState &amp;state, const bool visit_zero=true, const Player player=BLACK)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::book::WeightedBook::stateIndex </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1SimpleState.html">SimpleState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool&nbsp;</td>
+          <td class="paramname"> <em>visit_zero</em> = <code>true</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em> = <code>BLACK</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>As traversing the 'tree', find a state index of the state. </p>
+<p>If the visit_zero is true zero-weighted moves are visited (in this case, player is ignored). Otherwise, the palyer's zero-weighted moves are not visited.</p>
+<dl><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>state</em>&nbsp;</td><td>to find </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>visit_zero</em>&nbsp;</td><td></td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>player</em>&nbsp;</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>戻り値:</b></dt><dd>a state index of the state; if it is not found, return -1. </dd></dl>
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00242">242</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, <a class="el" href="openingBook_8h_source.html#l00172">start_state</a>, <a class="el" href="openingBook_8h_source.html#l00190">startState()</a>, <a class="el" href="openingBook_8h_source.html#l00189">totalState()</a>, と <a class="el" href="compactBoard_8h_source.html#l00066">osl::book::CompactBoard::turn()</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00318">parents()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3e1d24915b7e89813ea142f2374872a1"></a><!-- doxytag: member="osl::book::WeightedBook::totalState" ref="a3e1d24915b7e89813ea142f2374872a1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::book::WeightedBook::totalState </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00189">189</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00170">n_states</a>.</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00318">parents()</a>, と <a class="el" href="openingBook_8cc_source.html#l00242">stateIndex()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a25a600e639dba68d663c155578eb74fe"></a><!-- doxytag: member="osl::book::WeightedBook::validate" ref="a25a600e639dba68d663c155578eb74fe" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::book::WeightedBook::validate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00203">203</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8cc_source.html#l00177">board()</a>, <a class="el" href="simpleState_8h_source.html#l00021">osl::HIRATE</a>, <a class="el" href="numEffectState_8cc_source.html#l00201">osl::NumEffectState::makeMove()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, <a class="el" href="openingBook_8h_source.html#l00170">n_states</a>, と <a class="el" href="openingBook_8h_source.html#l00172">start_state</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aba377f9058fe0fb2eb11b185e95ac04d"></a><!-- doxytag: member="osl::book::WeightedBook::whiteWinCount" ref="aba377f9058fe0fb2eb11b185e95ac04d" args="(int stateIndex)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::book::WeightedBook::whiteWinCount </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>stateIndex</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8cc_source.html">openingBook.cc</a> の <a class="el" href="openingBook_8cc_source.html#l00184">184</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="openingBook_8h_source.html#l00223">HEADER_SIZE</a>, <a class="el" href="openingBook_8h_source.html#l00173">ifs</a>, <a class="el" href="openingBook_8cc_source.html#l00007">osl::book::readInt()</a>, <a class="el" href="openingBook_8cc_source.html#l00141">seek()</a>, と <a class="el" href="openingBook_8h_source.html#l00224">STATE_SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="bookInMemory_8cc_source.html#l00022">osl::book::BookInMemory::readRecursive()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="aab13553f55940c650725580ac9cba8cd"></a><!-- doxytag: member="osl::book::WeightedBook::BOARD_SIZE" ref="aab13553f55940c650725580ac9cba8cd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#aab13553f55940c650725580ac9cba8cd">osl::book::WeightedBook::BOARD_SIZE</a> = 41 * 4<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00226">226</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4402f066fa9b0b0b5256f3c85b898905"></a><!-- doxytag: member="osl::book::WeightedBook::HEADER_SIZE" ref="a4402f066fa9b0b0b5256f3c85b898905" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a4402f066fa9b0b0b5256f3c85b898905">osl::book::WeightedBook::HEADER_SIZE</a> = 16<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00223">223</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00194">blackWinCount()</a>, <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, と <a class="el" href="openingBook_8cc_source.html#l00184">whiteWinCount()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7fc425812146514fc34e46260494b690"></a><!-- doxytag: member="osl::book::WeightedBook::ifs" ref="a7fc425812146514fc34e46260494b690" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ifstream <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a7fc425812146514fc34e46260494b690">osl::book::WeightedBook::ifs</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00173">173</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00194">blackWinCount()</a>, <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, <a class="el" href="openingBook_8cc_source.html#l00141">seek()</a>, <a class="el" href="openingBook_8cc_source.html#l00116">WeightedBook()</a>, と <a class="el" href="openingBook_8cc_source.html#l00184">whiteWinCount()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2a00fa2ec356db2004e28c6d60d88bee"></a><!-- doxytag: member="osl::book::WeightedBook::MOVE_SIZE" ref="a2a00fa2ec356db2004e28c6d60d88bee" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a2a00fa2ec356db2004e28c6d60d88bee">osl::book::WeightedBook::MOVE_SIZE</a> = 12<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00225">225</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, と <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae43fa570933da7f9b977133cd0ad75fe"></a><!-- doxytag: member="osl::book::WeightedBook::n_moves" ref="ae43fa570933da7f9b977133cd0ad75fe" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#ae43fa570933da7f9b977133cd0ad75fe">osl::book::WeightedBook::n_moves</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00171">171</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, と <a class="el" href="openingBook_8cc_source.html#l00116">WeightedBook()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a91ec502714b1f61a673ec9b844e5d5a7"></a><!-- doxytag: member="osl::book::WeightedBook::n_states" ref="a91ec502714b1f61a673ec9b844e5d5a7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a91ec502714b1f61a673ec9b844e5d5a7">osl::book::WeightedBook::n_states</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00170">170</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, <a class="el" href="openingBook_8h_source.html#l00189">totalState()</a>, <a class="el" href="openingBook_8cc_source.html#l00203">validate()</a>, と <a class="el" href="openingBook_8cc_source.html#l00116">WeightedBook()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0079ffb5544b050d5786abee02fa1101"></a><!-- doxytag: member="osl::book::WeightedBook::start_state" ref="a0079ffb5544b050d5786abee02fa1101" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a0079ffb5544b050d5786abee02fa1101">osl::book::WeightedBook::start_state</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00172">172</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8h_source.html#l00190">startState()</a>, <a class="el" href="openingBook_8cc_source.html#l00242">stateIndex()</a>, <a class="el" href="openingBook_8cc_source.html#l00203">validate()</a>, と <a class="el" href="openingBook_8cc_source.html#l00116">WeightedBook()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a07fd55a7a5e3c461c4687786efea6f54"></a><!-- doxytag: member="osl::book::WeightedBook::STATE_SIZE" ref="a07fd55a7a5e3c461c4687786efea6f54" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="classosl_1_1book_1_1WeightedBook.html#a07fd55a7a5e3c461c4687786efea6f54">osl::book::WeightedBook::STATE_SIZE</a> = 16<code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="openingBook_8h_source.html">openingBook.h</a> の <a class="el" href="openingBook_8h_source.html#l00224">224</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="openingBook_8cc_source.html#l00194">blackWinCount()</a>, <a class="el" href="openingBook_8cc_source.html#l00167">compactBoard()</a>, <a class="el" href="openingBook_8cc_source.html#l00147">moves()</a>, と <a class="el" href="openingBook_8cc_source.html#l00184">whiteWinCount()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="openingBook_8h_source.html">openingBook.h</a></li>
+<li><a class="el" href="openingBook_8cc_source.html">openingBook.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

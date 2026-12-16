@@ -1,0 +1,698 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::game_playing::SpeculativeAllMoves::SearchAllMoves</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1game__playing.html">game_playing</a>::<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html">SpeculativeAllMoves</a>::<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html">SearchAllMoves</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::game_playing::SpeculativeAllMoves::SearchAllMoves</h1><!-- doxytag: class="osl::game_playing::SpeculativeAllMoves::SearchAllMoves" -->指手を生成し，結果をresultsにためる． run を別threadで動かすことを想定しているが，逐次でもテスト可  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::game_playing::SpeculativeAllMoves::SearchAllMovesのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves__coll__graph.gif" border="0" usemap="#osl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves__coll__map">
+<area shape="rect" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html" title="osl::game_playing::SpeculativeAllMoves::ResultVector" alt="" coords="5,103,365,129"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="389,103,469,129"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">Status</a> { <br>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126f6fa95ee89756a9f8a3210980196a95">INITIAL</a>, 
+<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c1216fca8a1085321ee54afb8eda6b3d14c">RUNNING</a>, 
+<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12ea0e396f19df6648e0778cb070a7c3d9">PREDICTION1</a>, 
+<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12c01295c7d6446a34067b3f9f0ef42fbd">PREDICTION2</a>, 
+<br>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126d0091f5437befaee16586945e3fcb8f">SEARCH1</a>, 
+<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c126c15b0c763859c74c4001d88d3ff20b5">SEARCH2</a>, 
+<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c120abf8d18a2bca3df6cf409019311966d">FINISHED</a>
+<br>
+ }</td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#699b9294de6f0d6ed29229f2b7e1c3e2">SearchAllMoves</a> (<a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a> &amp;)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#805357869aa56651cbca2d2ea3806502">~SearchAllMoves</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#3d8d7d43216bf54f64241e71ddc09ffb">setUp</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, const <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &amp;, int standard_seconds, bool <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html#5e489d1e6965d80a3da14f86adbf54e2">has_byoyomi</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#48bd264673ede7c6b1ed3568f6a96151">run</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#e04ad2e5f5cc9956a5f4995a74a4b017">stopNow</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#7e0ecae2ca9b45632c6f9dbbcfdaf80d">stopOtherThan</a> (<a class="el" href="classosl_1_1Move.html">Move</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#2cf0257c10b3d91141a89ae25d94f29d">waitRunning</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#c4e3b021a30c8994d602e463202a7cc9">isFinished</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#a0bffe88e064b1c78642e0d6dad068aa">setStopSchedule</a> (const <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> &amp;timer)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#03960d079d57b0f4ba2590676c5ba89c">currentMove</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#e26facd57a7cfe327745a4262227ed36">currentPlayer</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef boost::mutex&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">Mutex</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">MoveWithComment</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#777596e8039127d46174acc173125ae1">testMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a>)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr&lt; <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#1550bb4e2096ad244a3149c78c36074a">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::shared_ptr&lt; <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#973965ec75e86a4cf5ff2c0e4c3e1a17">player</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_ptr&lt; <a class="el" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1Generator.html">Generator</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#6508bdef3f0600358ea4c98c90c8f6a1">generator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#f1e933f69354553f2656c3b0abdb413a">results</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#7aa591452a4aa0b500c728063086ae5a">current_move</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">Status</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#aeba94ac2aa9bfe727951e022cb6902d">status</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#60e6d931868d4326b3a5964f17a5d91e">seconds</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">Mutex</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#9e51a8404f0a1287d744b50e023d15a7">mutex</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::condition&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#3232beeadbb40abe530caf008dd5b868">condition</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">volatile bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#966917efda6d408f0068560b7a4c6c17">stop_flag</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">true なら次の予想探索にはいらない  <a href="#966917efda6d408f0068560b7a4c6c17"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#366b7823e659ab78d952a7d79662a4d6">Generator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#d881c43e63712d51d560cc776571ae44">SpeculativeAllMoves</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1Generator.html">Generator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1StatusLock.html">StatusLock</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+指手を生成し，結果をresultsにためる． run を別threadで動かすことを想定しているが，逐次でもテスト可 
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00080">80</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="0d28fa4ddc315024b9ee0f8d21b21614"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Mutex" ref="0d28fa4ddc315024b9ee0f8d21b21614" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef boost::mutex <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Mutex</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="5c8b4733ed524c65725622cc8d641c12"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Status" ref="5c8b4733ed524c65725622cc8d641c12" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Status</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c126f6fa95ee89756a9f8a3210980196a95"></a><!-- doxytag: member="INITIAL" ref="5c8b4733ed524c65725622cc8d641c126f6fa95ee89756a9f8a3210980196a95" args="" -->INITIAL</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c1216fca8a1085321ee54afb8eda6b3d14c"></a><!-- doxytag: member="RUNNING" ref="5c8b4733ed524c65725622cc8d641c1216fca8a1085321ee54afb8eda6b3d14c" args="" -->RUNNING</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c12ea0e396f19df6648e0778cb070a7c3d9"></a><!-- doxytag: member="PREDICTION1" ref="5c8b4733ed524c65725622cc8d641c12ea0e396f19df6648e0778cb070a7c3d9" args="" -->PREDICTION1</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c12c01295c7d6446a34067b3f9f0ef42fbd"></a><!-- doxytag: member="PREDICTION2" ref="5c8b4733ed524c65725622cc8d641c12c01295c7d6446a34067b3f9f0ef42fbd" args="" -->PREDICTION2</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c126d0091f5437befaee16586945e3fcb8f"></a><!-- doxytag: member="SEARCH1" ref="5c8b4733ed524c65725622cc8d641c126d0091f5437befaee16586945e3fcb8f" args="" -->SEARCH1</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c126c15b0c763859c74c4001d88d3ff20b5"></a><!-- doxytag: member="SEARCH2" ref="5c8b4733ed524c65725622cc8d641c126c15b0c763859c74c4001d88d3ff20b5" args="" -->SEARCH2</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="5c8b4733ed524c65725622cc8d641c120abf8d18a2bca3df6cf409019311966d"></a><!-- doxytag: member="FINISHED" ref="5c8b4733ed524c65725622cc8d641c120abf8d18a2bca3df6cf409019311966d" args="" -->FINISHED</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00083">83</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="699b9294de6f0d6ed29229f2b7e1c3e2"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::SearchAllMoves" ref="699b9294de6f0d6ed29229f2b7e1c3e2" args="(SpeculativeAllMoves::ResultVector &amp;)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::SearchAllMoves           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00139">139</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="805357869aa56651cbca2d2ea3806502"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::~SearchAllMoves" ref="805357869aa56651cbca2d2ea3806502" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::~SearchAllMoves           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00146">146</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="3d8d7d43216bf54f64241e71ddc09ffb"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::setUp" ref="3d8d7d43216bf54f64241e71ddc09ffb" args="(const GameState &amp;, const SearchPlayer &amp;, int standard_seconds, bool has_byoyomi)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SpeculativeAllMoves::SearchAllMoves::setUp           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>main_state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>main_player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>standard_seconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>has_byoyomi</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00151">151</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="gameState_8cc-source.html#l00133">osl::game_playing::GameState::clone()</a>, <a class="el" href="classosl_1_1game__playing_1_1ComputerPlayer.html#c197c1a14d1deff8a965caeeb5708ba7">osl::game_playing::ComputerPlayer::clone()</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="48bd264673ede7c6b1ed3568f6a96151"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::run" ref="48bd264673ede7c6b1ed3568f6a96151" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SpeculativeAllMoves::SearchAllMoves::run           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00174">174</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00067">osl::Move::isNormal()</a>, と <a class="el" href="speculativeAllMoves_8h-source.html#l00034">osl::game_playing::SpeculativeAllMoves::results</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e04ad2e5f5cc9956a5f4995a74a4b017"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::stopNow" ref="e04ad2e5f5cc9956a5f4995a74a4b017" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SpeculativeAllMoves::SearchAllMoves::stopNow           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00262">262</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7e0ecae2ca9b45632c6f9dbbcfdaf80d"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::stopOtherThan" ref="7e0ecae2ca9b45632c6f9dbbcfdaf80d" args="(Move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SpeculativeAllMoves::SearchAllMoves::stopOtherThan           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>the_move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00247">247</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2cf0257c10b3d91141a89ae25d94f29d"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::waitRunning" ref="2cf0257c10b3d91141a89ae25d94f29d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SpeculativeAllMoves::SearchAllMoves::waitRunning           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00277">277</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c4e3b021a30c8994d602e463202a7cc9"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::isFinished" ref="c4e3b021a30c8994d602e463202a7cc9" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::game_playing::SpeculativeAllMoves::SearchAllMoves::isFinished           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="speculativeAllMoves_8h-source.html#l00084">FINISHED</a>, と <a class="el" href="speculativeAllMoves_8h-source.html#l00095">status</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a0bffe88e064b1c78642e0d6dad068aa"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::setStopSchedule" ref="a0bffe88e064b1c78642e0d6dad068aa" args="(const misc::RealTime &amp;timer)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::game_playing::SpeculativeAllMoves::SearchAllMoves::setStopSchedule           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1misc_1_1RealTime.html">misc::RealTime</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>timer</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00289">289</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="03960d079d57b0f4ba2590676c5ba89c"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::currentMove" ref="03960d079d57b0f4ba2590676c5ba89c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Move.html">osl::Move</a> osl::game_playing::SpeculativeAllMoves::SearchAllMoves::currentMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00299">299</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e26facd57a7cfe327745a4262227ed36"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::currentPlayer" ref="e26facd57a7cfe327745a4262227ed36" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a>* osl::game_playing::SpeculativeAllMoves::SearchAllMoves::currentPlayer           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="speculativeAllMoves_8h-source.html#l00091">player</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="777596e8039127d46174acc173125ae1"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::testMove" ref="777596e8039127d46174acc173125ae1" args="(Move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1game__playing_1_1MoveWithComment.html">osl::game_playing::MoveWithComment</a> osl::game_playing::SpeculativeAllMoves::SearchAllMoves::testMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>predicted_move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a> の <a class="el" href="speculativeAllMoves_8cc-source.html#l00199">199</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00074">osl::Move::INVALID()</a>, <a class="el" href="moveWithComment_8h-source.html#l00014">osl::game_playing::MoveWithComment::move</a>, <a class="el" href="pairdiff_8cc-source.html#l00024">show()</a>, と <a class="el" href="addEffect8_8tcc-source.html#l00334">state</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="366b7823e659ab78d952a7d79662a4d6"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator" ref="366b7823e659ab78d952a7d79662a4d6" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1Generator.html">Generator</a><code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00086">86</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="d881c43e63712d51d560cc776571ae44"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::SpeculativeAllMoves" ref="d881c43e63712d51d560cc776571ae44" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves.html">SpeculativeAllMoves</a><code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00088">88</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="1550bb4e2096ad244a3149c78c36074a"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::state" ref="1550bb4e2096ad244a3149c78c36074a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt;<a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#1550bb4e2096ad244a3149c78c36074a">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00090">90</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="973965ec75e86a4cf5ff2c0e4c3e1a17"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::player" ref="973965ec75e86a4cf5ff2c0e4c3e1a17" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::shared_ptr&lt;<a class="el" href="classosl_1_1game__playing_1_1SearchPlayer.html">SearchPlayer</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#973965ec75e86a4cf5ff2c0e4c3e1a17">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::player</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00091">91</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="speculativeAllMoves_8h-source.html#l00119">currentPlayer()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6508bdef3f0600358ea4c98c90c8f6a1"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::generator" ref="6508bdef3f0600358ea4c98c90c8f6a1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_ptr&lt;<a class="el" href="structosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves_1_1Generator.html">Generator</a>&gt; <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#6508bdef3f0600358ea4c98c90c8f6a1">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::generator</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00092">92</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f1e933f69354553f2656c3b0abdb413a"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::results" ref="f1e933f69354553f2656c3b0abdb413a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1ResultVector.html">SpeculativeAllMoves::ResultVector</a>&amp; <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#f1e933f69354553f2656c3b0abdb413a">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::results</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00093">93</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7aa591452a4aa0b500c728063086ae5a"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::current_move" ref="7aa591452a4aa0b500c728063086ae5a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Move.html">Move</a> <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#7aa591452a4aa0b500c728063086ae5a">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::current_move</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00094">94</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="aeba94ac2aa9bfe727951e022cb6902d"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::status" ref="aeba94ac2aa9bfe727951e022cb6902d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#5c8b4733ed524c65725622cc8d641c12">Status</a> <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#aeba94ac2aa9bfe727951e022cb6902d">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::status</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00095">95</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="speculativeAllMoves_8h-source.html#l00114">isFinished()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="60e6d931868d4326b3a5964f17a5d91e"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::seconds" ref="60e6d931868d4326b3a5964f17a5d91e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#60e6d931868d4326b3a5964f17a5d91e">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::seconds</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00096">96</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9e51a8404f0a1287d744b50e023d15a7"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::mutex" ref="9e51a8404f0a1287d744b50e023d15a7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#0d28fa4ddc315024b9ee0f8d21b21614">Mutex</a> <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#9e51a8404f0a1287d744b50e023d15a7">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::mutex</a><code> [mutable, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3232beeadbb40abe530caf008dd5b868"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::condition" ref="3232beeadbb40abe530caf008dd5b868" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::condition <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#3232beeadbb40abe530caf008dd5b868">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::condition</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00099">99</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="966917efda6d408f0068560b7a4c6c17"></a><!-- doxytag: member="osl::game_playing::SpeculativeAllMoves::SearchAllMoves::stop_flag" ref="966917efda6d408f0068560b7a4c6c17" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool <a class="el" href="classosl_1_1game__playing_1_1SpeculativeAllMoves_1_1SearchAllMoves.html#966917efda6d408f0068560b7a4c6c17">osl::game_playing::SpeculativeAllMoves::SearchAllMoves::stop_flag</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+true なら次の予想探索にはいらない 
+<p>
+
+<p> <a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a> の <a class="el" href="speculativeAllMoves_8h-source.html#l00101">101</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="speculativeAllMoves_8h-source.html">speculativeAllMoves.h</a><li><a class="el" href="speculativeAllMoves_8cc-source.html">speculativeAllMoves.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

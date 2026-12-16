@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::PositionCompressor</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="structosl_1_1PositionCompressor.html">PositionCompressor</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::PositionCompressor</h1><!-- doxytag: class="osl::PositionCompressor" --><a class="el" href="classosl_1_1Position.html">Position</a> を [0.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::PositionCompressorのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1PositionCompressor__coll__graph.gif" border="0" usemap="#osl_1_1PositionCompressor__coll__map" alt="Collaboration graph"></center>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1PositionCompressor-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PositionCompressor.html#f1da43060e0e88193787331ef424a9b6">compress</a> (<a class="el" href="classosl_1_1Position.html">Position</a> pos)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static <a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PositionCompressor.html#7fa40ac41a8688bf1868aa8cae8a9d97">melt</a> (int index)</td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static CArray&lt; signed char, <br>
+Position::SIZE &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PositionCompressor.html#8d1cc771e40d000ded7be7b93f1f12ad">positionToIndex</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">本当はconst にしたいけど初期化が手間なので後回し  <a href="#8d1cc771e40d000ded7be7b93f1f12ad"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PositionCompressor.html#5d26a0aa56303737c594b42e7cdad905">Initializer</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PositionCompressor_1_1Initializer.html">Initializer</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<a class="el" href="classosl_1_1Position.html">Position</a> を [0. 
+<p>
+.81] に圧縮する 0: 駒台，1..81 盤上 
+<p> <a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a> の <a class="el" href="positionCompressor_8h-source.html#l00015">15</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="f1da43060e0e88193787331ef424a9b6"></a><!-- doxytag: member="osl::PositionCompressor::compress" ref="f1da43060e0e88193787331ef424a9b6" args="(Position pos)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::PositionCompressor::compress           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a> の <a class="el" href="positionCompressor_8h-source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="position_8h-source.html#l00070">osl::Position::index()</a>, と <a class="el" href="positionCompressor_8h-source.html#l00019">positionToIndex</a>.</p>
+
+<p>参照元 <a class="el" href="piecePairIndex_8h-source.html#l00052">osl::eval::ppair::PiecePairIndex::positionIndexOf()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7fa40ac41a8688bf1868aa8cae8a9d97"></a><!-- doxytag: member="osl::PositionCompressor::melt" ref="7fa40ac41a8688bf1868aa8cae8a9d97" args="(int index)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classosl_1_1Position.html">Position</a> osl::PositionCompressor::melt           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>index</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a> の <a class="el" href="positionCompressor_8h-source.html#l00034">34</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="position_8h-source.html#l00056">osl::Position::STAND()</a>.</p>
+
+<p>参照元 <a class="el" href="piecePairRawTable_8cc-source.html#l00066">osl::eval::ppair::PiecePairRawTable::loadFromBinaryFile()</a>, <a class="el" href="piecePairIndex_8h-source.html#l00069">osl::eval::ppair::PiecePairIndex::meltIndex()</a>, と <a class="el" href="piecePairRawTable_8cc-source.html#l00042">osl::eval::ppair::PiecePairRawTable::writeInBinaryFile()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="5d26a0aa56303737c594b42e7cdad905"></a><!-- doxytag: member="osl::PositionCompressor::Initializer" ref="5d26a0aa56303737c594b42e7cdad905" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="structosl_1_1PositionCompressor_1_1Initializer.html">Initializer</a><code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a> の <a class="el" href="positionCompressor_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="8d1cc771e40d000ded7be7b93f1f12ad"></a><!-- doxytag: member="osl::PositionCompressor::positionToIndex" ref="8d1cc771e40d000ded7be7b93f1f12ad" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CArray&lt; signed char, Position::SIZE &gt; <a class="el" href="structosl_1_1PositionCompressor.html#8d1cc771e40d000ded7be7b93f1f12ad">osl::PositionCompressor::positionToIndex</a><code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+本当はconst にしたいけど初期化が手間なので後回し 
+<p>
+
+<p> <a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a> の <a class="el" href="positionCompressor_8h-source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="positionCompressor_8h-source.html#l00024">compress()</a>, と <a class="el" href="positionCompressor_8cc-source.html#l00012">osl::PositionCompressor::Initializer::Initializer()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="positionCompressor_8h-source.html">positionCompressor.h</a><li><a class="el" href="positionCompressor_8cc-source.html">positionCompressor.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

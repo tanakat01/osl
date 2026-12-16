@@ -1,0 +1,576 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>featureSet.cc</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#func-members">関数</a> &#124;
+<a href="#var-members">変数</a>  </div>
+  <div class="headertitle">
+<h1>featureSet.cc</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="rating_2featureSet_8h_source.html">osl/rating/featureSet.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="config_8h_source.html">osl/config.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="group_8h_source.html">osl/rating/group.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="captureGroup_8h_source.html">osl/rating/group/captureGroup.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="group_2escape_8h_source.html">osl/rating/group/escape.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="squareGroup_8h_source.html">osl/rating/group/squareGroup.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="patternGroup_8h_source.html">osl/rating/group/patternGroup.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="bigramGroup_8h_source.html">osl/rating/group/bigramGroup.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="king8Group_8h_source.html">osl/rating/group/king8Group.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="checkmateGroup_8h_source.html">osl/rating/group/checkmateGroup.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="pinGroup_8h_source.html">osl/rating/group/pinGroup.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="allMoves_8h_source.html">osl/move_generator/allMoves.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="escape___8h_source.html">osl/move_generator/escape_.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="moveAdaptor_8h_source.html">osl/move_classifier/moveAdaptor.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="safeMove_8h_source.html">osl/move_classifier/safeMove.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="variance_8h_source.html">osl/stat/variance.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="oslConfig_8h_source.html">osl/oslConfig.h</a>&quot;</code><br/>
+<code>#include &lt;boost/format.hpp&gt;</code><br/>
+<code>#include &lt;map&gt;</code><br/>
+<code>#include &lt;iostream&gt;</code><br/>
+<code>#include &lt;fstream&gt;</code><br/>
+<code>#include &lt;sstream&gt;</code><br/>
+<code>#include &lt;iomanip&gt;</code><br/>
+<code>#include &lt;stdexcept&gt;</code><br/>
+<code>#include &lt;cmath&gt;</code><br/>
+<div class="dynheader">
+featureSet.ccのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="featureSet_8cc__incl.gif" border="0" usemap="#featureSet_8cc" alt=""/></div>
+<map name="featureSet_8cc" id="featureSet_8cc">
+<area shape="rect" href="featureSet_8h.html" title="osl/rating/featureSet.h" alt="" coords="437,239,600,265"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="5,316,200,343"><area shape="rect" href="group_8h.html" title="osl/rating/group.h" alt="" coords="519,161,652,188"><area shape="rect" href="moveAdaptor_8h.html" title="osl/move_classifier/moveAdaptor.h" alt="" coords="1793,316,2036,343"><area shape="rect" href="captureGroup_8h.html" title="osl/rating/group/captureGroup.h" alt="" coords="545,84,769,111"><area shape="rect" href="rating_2group_2escape_8h.html" title="osl/rating/group/escape.h" alt="" coords="287,84,471,111"><area shape="rect" href="positionGroup_8h.html" title="osl/rating/group/positionGroup.h" alt="" coords="1793,84,2020,111"><area shape="rect" href="patternGroup_8h.html" title="osl/rating/group/patternGroup.h" alt="" coords="793,84,1017,111"><area shape="rect" href="bigramGroup_8h.html" title="osl/rating/group/bigramGroup.h" alt="" coords="1041,84,1263,111"><area shape="rect" href="king8Group_8h.html" title="osl/rating/group/king8Group.h" alt="" coords="1287,84,1497,111"><area shape="rect" href="checkmateGroup_8h.html" title="osl/rating/group/checkmateGroup.h" alt="" coords="1521,84,1769,111"><area shape="rect" href="pinGroup_8h.html" title="osl/rating/group/pinGroup.h" alt="" coords="68,84,263,111"><area shape="rect" href="allMoves_8h.html" title="osl/move_generator/allMoves.h" alt="" coords="1999,239,2217,265"><area shape="rect" href="escape___8h.html" title="osl/move_generator/escape_.h" alt="" coords="2145,84,2364,111"><area shape="rect" href="safeMove_8h.html" title="osl/move_classifier/safeMove.h" alt="" coords="2328,239,2547,265"><area shape="rect" href="variance_8h.html" title="osl/stat/variance.h" alt="" coords="2439,84,2577,111"><area shape="rect" href="oslConfig_8h.html" title="osl/oslConfig.h" alt="" coords="1737,239,1849,265"><area shape="rect" href="range_8h.html" title="osl/rating/range.h" alt="" coords="571,316,704,343"><area shape="rect" href="ratedMoveVector_8h.html" title="osl/rating/ratedMoveVector.h" alt="" coords="469,393,672,420"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1131,316,1323,343"><area shape="rect" href="moveLogProbVector_8h.html" title="osl/container/moveLogProbVector.h" alt="" coords="325,471,573,497"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="728,316,840,343"><area shape="rect" href="feature_8h.html" title="osl/rating/feature.h" alt="" coords="1156,239,1297,265"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1872,393,1976,420"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2077,393,2168,420"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1869,471,1979,497"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="2243,471,2336,497"><area shape="rect" href="rating_2feature_2capture_8h.html" title="osl/rating/feature/capture.h" alt="" coords="676,161,871,188"><area shape="rect" href="rating_2feature_2escape_8h.html" title="osl/rating/feature/escape.h" alt="" coords="301,161,493,188"><area shape="rect" href="rating_2feature_2position_8h.html" title="osl/rating/feature/position.h" alt="" coords="1809,161,2004,188"><area shape="rect" href="pattern_8h.html" title="osl/rating/feature/pattern.h" alt="" coords="895,161,1087,188"><area shape="rect" href="bigramAttack_8h.html" title="osl/rating/feature/bigramAttack.h" alt="" coords="1111,161,1343,188"><area shape="rect" href="king8_8h.html" title="osl/rating/feature/king8.h" alt="" coords="1367,161,1545,188"><area shape="rect" href="checkmate_8h.html" title="osl/rating/feature/checkmate.h" alt="" coords="1569,161,1785,188"><area shape="rect" href="pinAttack_8h.html" title="osl/rating/feature/pinAttack.h" alt="" coords="69,161,275,188"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1140,393,1249,420"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="2161,316,2249,343"></map>
+</div>
+
+<p><a href="featureSet_8cc_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html">osl::rating::FeatureSet::Statistics</a></td></tr>
+<tr><td colspan="2"><h2><a name="func-members"></a>
+関数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a8a7b7a1ec162b1ed7a68b96ff4bc3e94">make_prob</a> (int score, int order, int limit, int highest, int progress8, bool in_pv_or_all)</td></tr>
+<tr><td colspan="2"><h2><a name="var-members"></a>
+変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">MinRating</a> = -4000</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, 20 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a758eda8ab8bc40f2dc35935024f377d3">order_to_depth</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, 20 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#af9728461aec7e99e099d72bf33f4e14c">order_to_width</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a> = 100</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a> = 18</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a> = -400</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, <a class="el" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, <a class="el" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#abe4bab4d6e97662421030976bf542fc0">score_to_width</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a> = 15</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, <a class="el" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#ad2648c40be879e8b82e5f958f624a42f">relative_score_to_depth</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, <a class="el" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a0d4d2ede239afdbb176e5f0790334914">relative_score_to_width</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#ada49cc5b009be58270cd2da3a65f2403">max_score</a> = 999</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">min_score</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 10 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a1756b675dd497a0246a1c67913397b15">score_to_depth_takeback</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 10 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#ad514ea107001c6d511253cce89305906">score_to_depth_seeplus</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; int, 10 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#ac43b24f5bbecbf3d29408bb60afa034c">score_to_depth_kingescape</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const osl::CArray2d<br class="typebreak"/>
+&lt; int, 8, 16 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a></td></tr>
+</table>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a8a7b7a1ec162b1ed7a68b96ff4bc3e94"></a><!-- doxytag: member="featureSet.cc::make_prob" ref="a8a7b7a1ec162b1ed7a68b96ff4bc3e94" args="(int score, int order, int limit, int highest, int progress8, bool in_pv_or_all)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int make_prob </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>score</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>order</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>highest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>progress8</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>in_pv_or_all</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00301">301</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="evalTraits_8h_source.html#l00084">osl::eval::max()</a>, <a class="el" href="evalTraits_8h_source.html#l00092">osl::eval::min()</a>, <a class="el" href="featureSet_8cc_source.html#l00236">order_to_depth</a>, <a class="el" href="featureSet_8cc_source.html#l00246">order_to_width</a>, <a class="el" href="featureSet_8cc_source.html#l00280">relative_score_to_depth</a>, <a class="el" href="featureSet_8cc_source.html#l00290">relative_score_to_width</a>, <a class="el" href="featureSet_8cc_source.html#l00279">rsc_length</a>, <a class="el" href="featureSet_8cc_source.html#l00257">sc_length</a>, <a class="el" href="featureSet_8cc_source.html#l00257">sc_start</a>, <a class="el" href="featureSet_8cc_source.html#l00257">sc_width</a>, <a class="el" href="featureSet_8cc_source.html#l00258">score_to_depth</a>, と <a class="el" href="featureSet_8cc_source.html#l00268">score_to_width</a>.</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00389">osl::rating::FeatureSet::generateLogProb()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="ada49cc5b009be58270cd2da3a65f2403"></a><!-- doxytag: member="featureSet.cc::max_score" ref="ada49cc5b009be58270cd2da3a65f2403" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#ada49cc5b009be58270cd2da3a65f2403">max_score</a> = 999</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00408">408</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ab00bff8db535808ccdc324b52b980960"></a><!-- doxytag: member="featureSet.cc::min_score" ref="ab00bff8db535808ccdc324b52b980960" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">min_score</a> = 0</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00408">408</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00443">osl::rating::FeatureSet::logProbKingEscape()</a>, <a class="el" href="featureSet_8cc_source.html#l00431">osl::rating::FeatureSet::logProbSeePlus()</a>, と <a class="el" href="featureSet_8cc_source.html#l00420">osl::rating::FeatureSet::logProbTakeBack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a70f203a8ad07c07648b09bf137e4cc9d"></a><!-- doxytag: member="featureSet.cc::MinRating" ref="a70f203a8ad07c07648b09bf137e4cc9d" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">MinRating</a> = -4000</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00036">36</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00200">osl::rating::FeatureSet::generateRating()</a>, と <a class="el" href="featureSet_8cc_source.html#l00573">osl::rating::FeatureSet::makeRateWithCut()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a758eda8ab8bc40f2dc35935024f377d3"></a><!-- doxytag: member="featureSet.cc::order_to_depth" ref="a758eda8ab8bc40f2dc35935024f377d3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int, 8, 20&gt; <a class="el" href="featureSet_8cc.html#a758eda8ab8bc40f2dc35935024f377d3">order_to_depth</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+   186, 213, 243, 247, 249,  255, 252, 258, 263, 269,  267, 279, 295, 295, 295,  295, 295, 295, 295, 295, 
+   191, 245, 283, 300, 313,  315, 319, 323, 326, 339,  321, 347, 334, 346, 328,  368, 328, 328, 328, 328, 
+   183, 250, 304, 328, 346,  352, 373, 366, 365, 379,  396, 379, 392, 416, 420,  374, 423, 378, 395, 399, 
+   184, 253, 312, 346, 358,  378, 389, 407, 409, 403,  404, 421, 432, 395, 421,  444, 444, 461, 411, 408, 
+   190, 256, 319, 350, 373,  397, 397, 403, 420, 431,  415, 450, 424, 416, 436,  447, 456, 439, 429, 428, 
+   197, 262, 324, 357, 374,  390, 407, 423, 415, 425,  436, 444, 458, 455, 439,  474, 451, 466, 464, 457, 
+   202, 268, 332, 360, 381,  386, 416, 416, 418, 433,  447, 446, 452, 462, 479,  468, 467, 486, 483, 459, 
+   205, 270, 330, 361, 383,  394, 410, 418, 427, 438,  438, 452, 446, 445, 447,  463, 475, 472, 483, 485, 
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00236">236</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af9728461aec7e99e099d72bf33f4e14c"></a><!-- doxytag: member="featureSet.cc::order_to_width" ref="af9728461aec7e99e099d72bf33f4e14c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int, 8, 20&gt; <a class="el" href="featureSet_8cc.html#af9728461aec7e99e099d72bf33f4e14c">order_to_width</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+   262, 445, 584, 685, 788,  890, 982,1067,1120,1148, 1137,1156,1182,1231,1259, 1343,1352,1359,1359,1359, 
+   265, 456, 577, 665, 745,  809, 874, 938, 997,1061, 1088,1154,1179,1231,1259, 1343,1352,1359,1359,1359, 
+   260, 467, 596, 680, 751,  807, 872, 908, 951,1003, 1054,1072,1117,1168,1198, 1188,1267,1259,1311,1344, 
+   261, 467, 599, 688, 747,  810, 861, 914, 948, 975, 1008,1055,1092,1084,1142, 1189,1214,1254,1231,1258, 
+   264, 463, 595, 679, 746,  808, 844, 885, 933, 973,  987,1049,1048,1068,1115, 1151,1184,1191,1209,1233, 
+   268, 459, 588, 673, 732,  788, 840, 887, 910, 950,  989,1022,1059,1078,1088, 1144,1144,1180,1201,1216, 
+   271, 459, 587, 664, 727,  771, 835, 866, 899, 942,  984,1006,1037,1069,1105, 1114,1134,1173,1188,1186, 
+   272, 458, 581, 661, 725,  773, 824, 863, 902, 940,  966,1005,1023,1047,1074, 1113,1145,1163,1193,1214, 
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00246">246</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad2648c40be879e8b82e5f958f624a42f"></a><!-- doxytag: member="featureSet.cc::relative_score_to_depth" ref="ad2648c40be879e8b82e5f958f624a42f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int, 8, <a class="el" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a>&gt; <a class="el" href="featureSet_8cc.html#ad2648c40be879e8b82e5f958f624a42f">relative_score_to_depth</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+   193, 220, 235, 249, 256,  263, 268, 274, 279, 284,  283, 279, 292, 267, 272, 
+   220, 243, 263, 273, 287,  300, 306, 308, 317, 325,  328, 339, 319, 336, 323, 
+   215, 242, 267, 287, 302,  314, 329, 340, 347, 360,  367, 364, 349, 387, 374, 
+   209, 243, 267, 293, 317,  332, 347, 360, 372, 383,  387, 387, 395, 398, 405, 
+   216, 244, 276, 303, 322,  344, 360, 374, 378, 397,  405, 414, 408, 400, 424, 
+   220, 251, 278, 307, 331,  355, 365, 381, 398, 406,  418, 423, 414, 433, 403, 
+   226, 254, 284, 311, 336,  354, 378, 390, 408, 418,  420, 448, 414, 446, 408, 
+   219, 250, 283, 310, 333,  356, 377, 391, 403, 417,  426, 426, 440, 445, 452, 
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00280">280</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0d4d2ede239afdbb176e5f0790334914"></a><!-- doxytag: member="featureSet.cc::relative_score_to_width" ref="a0d4d2ede239afdbb176e5f0790334914" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int, 8, <a class="el" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a>&gt; <a class="el" href="featureSet_8cc.html#a0d4d2ede239afdbb176e5f0790334914">relative_score_to_width</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+   214, 285, 357, 442, 520,  596, 669, 742, 816, 881,  928, 972,1045,1079,1143, 
+   237, 302, 374, 442, 519,  595, 662, 731, 799, 870,  925, 994,1031,1112,1159, 
+   230, 294, 367, 442, 517,  595, 675, 746, 815, 884,  951,1012,1060,1149,1185, 
+   224, 292, 361, 441, 524,  602, 682, 758, 833, 904,  964,1028,1105,1164,1223, 
+   231, 295, 369, 449, 525,  611, 692, 771, 839, 922,  985,1041,1094,1150,1239, 
+   235, 301, 370, 450, 532,  616, 690, 769, 851, 920,  991,1054,1100,1194,1217, 
+   240, 300, 373, 448, 527,  607, 693, 768, 845, 919,  981,1066,1094,1191,1218, 
+   233, 294, 364, 435, 511,  591, 674, 753, 832, 917,  993,1065,1157,1224,1300, 
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00290">290</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abdb444f3f80d0705a81a1bff7d4bbd8e"></a><!-- doxytag: member="featureSet.cc::rsc_length" ref="abdb444f3f80d0705a81a1bff7d4bbd8e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a> = 15</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00279">279</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a321985e5b3bb53326e28d736f3f9a187"></a><!-- doxytag: member="featureSet.cc::sc_length" ref="a321985e5b3bb53326e28d736f3f9a187" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a> = 18</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00257">257</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00443">osl::rating::FeatureSet::logProbKingEscape()</a>, <a class="el" href="featureSet_8cc_source.html#l00431">osl::rating::FeatureSet::logProbSeePlus()</a>, <a class="el" href="featureSet_8cc_source.html#l00420">osl::rating::FeatureSet::logProbTakeBack()</a>, と <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac3db8df92b89132a3ecfd85c5a470467"></a><!-- doxytag: member="featureSet.cc::sc_start" ref="ac3db8df92b89132a3ecfd85c5a470467" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a> = -400</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00257">257</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00443">osl::rating::FeatureSet::logProbKingEscape()</a>, <a class="el" href="featureSet_8cc_source.html#l00431">osl::rating::FeatureSet::logProbSeePlus()</a>, <a class="el" href="featureSet_8cc_source.html#l00420">osl::rating::FeatureSet::logProbTakeBack()</a>, と <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3b47e4e23d269dc8e396944674aea3e7"></a><!-- doxytag: member="featureSet.cc::sc_width" ref="a3b47e4e23d269dc8e396944674aea3e7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a> = 100</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00257">257</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00443">osl::rating::FeatureSet::logProbKingEscape()</a>, <a class="el" href="featureSet_8cc_source.html#l00431">osl::rating::FeatureSet::logProbSeePlus()</a>, <a class="el" href="featureSet_8cc_source.html#l00420">osl::rating::FeatureSet::logProbTakeBack()</a>, と <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7b60b45567d6246848833ff2370cab23"></a><!-- doxytag: member="featureSet.cc::score_to_depth" ref="a7b60b45567d6246848833ff2370cab23" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int, 8, <a class="el" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a>&gt; <a class="el" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+   263, 271,  274, 270, 278, 253, 235,  201, 171, 151, 111,  95,   83,  76,  78,  65,  71,   61,
+   330, 334,  328, 316, 312, 304, 284,  256, 218, 188, 159, 136,  113, 103,  92,  87,  82,   71,
+   377, 374,  376, 368, 356, 337, 311,  278, 246, 203, 175, 146,  131, 118, 107,  96,  81,   65,
+   415, 424,  406, 396, 376, 345, 315,  276, 243, 211, 179, 155,  138, 121, 110,  91,  80,   62,
+   423, 422,  433, 423, 405, 381, 341,  313, 276, 243, 210, 182,  158, 142, 123, 104,  85,   73,
+   442, 451,  448, 437, 417, 395, 364,  333, 297, 267, 234, 202,  178, 158, 133, 107,  91,   76,
+   446, 447,  455, 439, 427, 402, 373,  339, 307, 274, 242, 212,  188, 162, 133, 111,  92,   75,
+   467, 468,  469, 453, 433, 412, 389,  365, 334, 301, 268, 236,  205, 177, 153, 131, 116,  101,
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00258">258</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00443">osl::rating::FeatureSet::logProbKingEscape()</a>, <a class="el" href="featureSet_8cc_source.html#l00431">osl::rating::FeatureSet::logProbSeePlus()</a>, <a class="el" href="featureSet_8cc_source.html#l00420">osl::rating::FeatureSet::logProbTakeBack()</a>, と <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac43b24f5bbecbf3d29408bb60afa034c"></a><!-- doxytag: member="featureSet.cc::score_to_depth_kingescape" ref="ac43b24f5bbecbf3d29408bb60afa034c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt;int, 10&gt; <a class="el" href="featureSet_8cc.html#ac43b24f5bbecbf3d29408bb60afa034c">score_to_depth_kingescape</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+  203, 201, 199, 188, 181, 169, 159, 147, 136, 122,
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00415">415</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ad514ea107001c6d511253cce89305906"></a><!-- doxytag: member="featureSet.cc::score_to_depth_seeplus" ref="ad514ea107001c6d511253cce89305906" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt;int, 10&gt; <a class="el" href="featureSet_8cc.html#ad514ea107001c6d511253cce89305906">score_to_depth_seeplus</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+  356, 337, 296, 262, 230, 200, 171, 148, 132, 120,
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00412">412</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a1756b675dd497a0246a1c67913397b15"></a><!-- doxytag: member="featureSet.cc::score_to_depth_takeback" ref="a1756b675dd497a0246a1c67913397b15" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt;int, 10&gt; <a class="el" href="featureSet_8cc.html#a1756b675dd497a0246a1c67913397b15">score_to_depth_takeback</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+  223, 204, 208, 190, 159, 137, 124, 110, 100, 89
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00409">409</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="abe4bab4d6e97662421030976bf542fc0"></a><!-- doxytag: member="featureSet.cc::score_to_width" ref="abe4bab4d6e97662421030976bf542fc0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int, 8, <a class="el" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a>&gt; <a class="el" href="featureSet_8cc.html#abe4bab4d6e97662421030976bf542fc0">score_to_width</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+   978, 880,  786, 676, 586, 475, 383,  302, 239, 208, 167, 153,  134, 127, 126, 100, 100,   82,
+  1020, 935,  836, 730, 634, 549, 472,  412, 351, 312, 269, 232,  190, 167, 143, 127, 112,   95,
+  1095, 998,  910, 810, 715, 623, 543,  471, 407, 338, 291, 246,  216, 189, 160, 140, 115,   90,
+  1106,1031,  929, 829, 730, 635, 551,  469, 402, 341, 290, 249,  217, 186, 159, 127, 108,   85,
+  1185,1092, 1011, 913, 811, 717, 617,  538, 459, 391, 331, 285,  242, 210, 176, 143, 114,   96,
+  1224,1150, 1058, 957, 853, 755, 658,  573, 493, 424, 363, 308,  262, 223, 181, 142, 116,   96,
+  1224,1134, 1057, 953, 857, 759, 666,  579, 501, 432, 373, 315,  267, 220, 178, 141, 115,   93,
+  1296,1201, 1115,1009, 904, 807, 717,  638, 563, 492, 425, 363,  305, 254, 210, 172, 145,  123,
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00268">268</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00301">make_prob()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a49bdd7eab075247195b63900dc5c9ea1"></a><!-- doxytag: member="featureSet.cc::threshold" ref="a49bdd7eab075247195b63900dc5c9ea1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const osl::CArray2d&lt;int,8,16&gt; <a class="el" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<b>初期値:</b><div class="fragment"><pre class="fragment"> {{
+    0, 0, 0, 0, 0, 0,
+    100, 100,  50,   0,   0, -75,-100,-150,-200,-200,
+
+    0, 0, 0, 0, 0, 0,
+    125, 125, 125,  25,  25, -50, -50,-100,-125,-225,
+
+    0, 0, 0, 0, 0, 0,
+    100,  75, 100,  25,   0, -25, -50,-100,-125,-175,
+
+    0, 0, 0, 0, 0, 0,
+     75,  50,  75,   0, -25, -25, -75,-100,-125,-200,
+
+    0, 0, 0, 0, 0, 0,
+    125, 125, 150,  50,  50,  50, -25,   0, -50,-200,
+
+    0, 0, 0, 0, 0, 0,
+    175, 200, 200,  75,  75,  75,   0,   0,-175,-300,
+
+    0, 0, 0, 0, 0, 0,
+    175, 175, 200,  50,  75,  75,  25,   0,-100,-250,
+
+    0, 0, 0, 0, 0, 0,
+    225, 200, 225,  75, 100,  75,  50,   0,   0,-250,
+}}
+</pre></div>
+<p> <a class="el" href="featureSet_8cc_source.html">featureSet.cc</a> の <a class="el" href="featureSet_8cc_source.html#l00518">518</a> 行で定義されています。</p>
+
+</div>
+</div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

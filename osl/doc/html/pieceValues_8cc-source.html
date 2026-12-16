@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pieceValues.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>pieceValues.cc</h1><a href="pieceValues_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">// pieceValues.cc</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="pieceValues_8h.html">osl/container/pieceValues.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iomanip&gt;</span>
+<a name="l00006"></a>00006 
+<a name="l00007"></a>00007 <a class="code" href="classosl_1_1container_1_1PieceValues.html#af8a93fd31133281a882bb33d7b1fbd3">osl::container::</a>
+<a name="l00008"></a><a class="code" href="classosl_1_1container_1_1PieceValues.html#af8a93fd31133281a882bb33d7b1fbd3">00008</a> <a class="code" href="classosl_1_1container_1_1PieceValues.html#af8a93fd31133281a882bb33d7b1fbd3">PieceValues::PieceValues</a>()
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010 }
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <a class="code" href="classosl_1_1container_1_1PieceValues.html#f841d8d1105c8936395d0a08137570e9">osl::container::</a>
+<a name="l00013"></a><a class="code" href="classosl_1_1container_1_1PieceValues.html#f841d8d1105c8936395d0a08137570e9">00013</a> <a class="code" href="classosl_1_1container_1_1PieceValues.html#f841d8d1105c8936395d0a08137570e9">PieceValues::~PieceValues</a>()
+<a name="l00014"></a>00014 {
+<a name="l00015"></a>00015 }
+<a name="l00016"></a>00016 
+<a name="l00017"></a>00017 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1container_1_1PieceValues.html#812302d02d8d993288810e18afdecb93">osl::container::</a>
+<a name="l00018"></a><a class="code" href="classosl_1_1container_1_1PieceValues.html#812302d02d8d993288810e18afdecb93">00018</a> <a class="code" href="classosl_1_1container_1_1PieceValues.html#812302d02d8d993288810e18afdecb93">PieceValues::sum</a>()<span class="keyword"> const</span>
+<a name="l00019"></a>00019 <span class="keyword"></span>{
+<a name="l00020"></a>00020   <span class="keywordtype">int</span> result = 0;
+<a name="l00021"></a>00021   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;size(); ++i)
+<a name="l00022"></a>00022   {
+<a name="l00023"></a>00023     result += operator[](i);
+<a name="l00024"></a>00024   }
+<a name="l00025"></a>00025   <span class="keywordflow">return</span> result;
+<a name="l00026"></a>00026 }
+<a name="l00027"></a>00027 
+<a name="l00028"></a>00028 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1PieceValues.html#d7a531fe8c88cb43e44ce935227f9383">osl::container::</a>
+<a name="l00029"></a>00029 <a class="code" href="classosl_1_1container_1_1PieceValues.html#d7a531fe8c88cb43e44ce935227f9383">PieceValues::showValues</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)<span class="keyword"> const</span>
+<a name="l00030"></a>00030 <span class="keyword"></span>{
+<a name="l00031"></a>00031   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y=1;y&lt;=9;y++) {
+<a name="l00032"></a>00032     os &lt;&lt; y;  
+<a name="l00033"></a>00033     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x=9;x&gt;0;x--) {
+<a name="l00034"></a>00034       <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> piece = state.getPieceOnBoard(<a class="code" href="classosl_1_1Position.html">Position</a>(x,y));
+<a name="l00035"></a>00035       os &lt;&lt; std::setw(7);
+<a name="l00036"></a>00036       <span class="keywordflow">if</span> (piece.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00037"></a>00037         os &lt;&lt; 0;
+<a name="l00038"></a>00038       <span class="keywordflow">else</span>
+<a name="l00039"></a>00039         os &lt;&lt; (*this)[piece.<a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">number</a>()];
+<a name="l00040"></a>00040     }
+<a name="l00041"></a>00041     os &lt;&lt; std::endl;
+<a name="l00042"></a>00042   }
+<a name="l00043"></a>00043   os &lt;&lt; <span class="stringliteral">"black stand: "</span>;
+<a name="l00044"></a>00044   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code" href="classosl_1_1Piece.html#af59ad74b43060c5d1c56efa0fea528fc">Piece::SIZE</a>; ++i)
+<a name="l00045"></a>00045   {
+<a name="l00046"></a>00046     <span class="keyword">const</span> Piece piece = state.getPieceOf(i);
+<a name="l00047"></a>00047     <span class="keywordflow">if</span> ((piece.owner() == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00048"></a>00048         &amp;&amp; (piece.position().isPieceStand()))
+<a name="l00049"></a>00049       os &lt;&lt; piece.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>() &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; (*this)[piece.number()] &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00050"></a>00050   }
+<a name="l00051"></a>00051   os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00052"></a>00052   os &lt;&lt; <span class="stringliteral">"white stand: "</span>;
+<a name="l00053"></a>00053   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;Piece::SIZE; ++i)
+<a name="l00054"></a>00054   {
+<a name="l00055"></a>00055     <span class="keyword">const</span> Piece piece = state.getPieceOf(i);
+<a name="l00056"></a>00056     <span class="keywordflow">if</span> ((piece.owner() == <a class="code" href="namespaceosl.html">WHITE</a>)
+<a name="l00057"></a>00057         &amp;&amp; (piece.position().isPieceStand()))
+<a name="l00058"></a>00058       os &lt;&lt; piece.ptype() &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; (*this)[piece.number()] &lt;&lt; <span class="stringliteral">" "</span>;
+<a name="l00059"></a>00059   }
+<a name="l00060"></a>00060   os &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00061"></a>00061   os &lt;&lt; <span class="stringliteral">"total: "</span> &lt;&lt; <a class="code" href="classosl_1_1container_1_1PieceValues.html#812302d02d8d993288810e18afdecb93">sum</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00062"></a>00062 }
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00065"></a>00065 <span class="comment">// ;;; mode:c++</span>
+<a name="l00066"></a>00066 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

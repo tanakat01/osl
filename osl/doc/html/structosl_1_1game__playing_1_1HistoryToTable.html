@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::game_playing::HistoryToTable</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1game__playing.html">game_playing</a>::<a class="el" href="structosl_1_1game__playing_1_1HistoryToTable.html">HistoryToTable</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::game_playing::HistoryToTable</h1><!-- doxytag: class="osl::game_playing::HistoryToTable" --><code>#include &lt;<a class="el" href="historyToTable_8h-source.html">historyToTable.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1game__playing_1_1HistoryToTable-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1HistoryToTable.html#3c84b5678cc09129f406b3c376a12815">adjustDominance</a> (const <a class="el" href="classosl_1_1hash_1_1HashKey.html">hash::HashKey</a> &amp;key, <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> &amp;table, int black_win, int white_win, const <a class="el" href="classosl_1_1Move.html">Move</a> &amp;good_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">key の局面の持駒の増減させた局面を記録  <a href="#3c84b5678cc09129f406b3c376a12815"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1HistoryToTable.html#0a361ce5f7d608a1d241d8f03e8a63b8">adjustTable</a> (const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;, <a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> &amp;table, int black_win, int draw, int white_win)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">table に千日手情報，水平線対策情報を記録  <a href="#0a361ce5f7d608a1d241d8f03e8a63b8"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1game__playing_1_1HistoryToTable.html#414195971894b2d78aed3ef15a122a31">LIMIT</a> = <a class="el" href="structosl_1_1search_1_1SearchTable.html#f3d4959645808be024bdcf63bb8cb934">osl::search::SearchTable::HistorySpecialDepth</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">table に書き込む深さ  <a href="#414195971894b2d78aed3ef15a122a31"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="historyToTable_8h-source.html">historyToTable.h</a> の <a class="el" href="historyToTable_8h-source.html#l00019">19</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="3c84b5678cc09129f406b3c376a12815"></a><!-- doxytag: member="osl::game_playing::HistoryToTable::adjustDominance" ref="3c84b5678cc09129f406b3c376a12815" args="(const hash::HashKey &amp;key, search::SimpleHashTable &amp;table, int black_win, int white_win, const Move &amp;good_move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::game_playing::HistoryToTable::adjustDominance           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1hash_1_1HashKey.html">hash::HashKey</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>black_win</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>white_win</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>good_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+key の局面の持駒の増減させた局面を記録 
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="0a361ce5f7d608a1d241d8f03e8a63b8"></a><!-- doxytag: member="osl::game_playing::HistoryToTable::adjustTable" ref="0a361ce5f7d608a1d241d8f03e8a63b8" args="(const GameState &amp;, search::SimpleHashTable &amp;table, int black_win, int draw, int white_win)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void osl::game_playing::HistoryToTable::adjustTable           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1game__playing_1_1GameState.html">GameState</a> &amp;&nbsp;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1SimpleHashTable.html">search::SimpleHashTable</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>black_win</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>draw</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>white_win</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+table に千日手情報，水平線対策情報を記録 
+<p>
+
+<p>参照元 <a class="el" href="searchPlayer_8cc-source.html#l00134">osl::game_playing::SearchPlayer::setUpTable()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="414195971894b2d78aed3ef15a122a31"></a><!-- doxytag: member="osl::game_playing::HistoryToTable::LIMIT" ref="414195971894b2d78aed3ef15a122a31" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="structosl_1_1game__playing_1_1HistoryToTable.html#414195971894b2d78aed3ef15a122a31">osl::game_playing::HistoryToTable::LIMIT</a> = <a class="el" href="structosl_1_1search_1_1SearchTable.html#f3d4959645808be024bdcf63bb8cb934">osl::search::SearchTable::HistorySpecialDepth</a><code> [static]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+table に書き込む深さ 
+<p>
+
+<p> <a class="el" href="historyToTable_8h-source.html">historyToTable.h</a> の <a class="el" href="historyToTable_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="historyToTable_8h-source.html">historyToTable.h</a><li><a class="el" href="historyToTable_8cc-source.html">historyToTable.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

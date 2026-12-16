@@ -1,0 +1,1436 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::Square</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="classosl_1_1Square.html">osl::Square</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::Square</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::Square" -->
+<p><code>#include &lt;<a class="el" href="basic__type_8h_source.html">basic_type.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1Square-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1Square.html#a1642c8c330d21f6a3aad5f8f9883f875aa1c12cbea57a1921a12e2cd10c51c509">PIECE_STAND</a> = 0, 
+<a class="el" href="classosl_1_1Square.html#a1642c8c330d21f6a3aad5f8f9883f875aaf0afa9a20c0284d5cd95f4131baad27">MIN</a> = 0, 
+<a class="el" href="classosl_1_1Square.html#a1642c8c330d21f6a3aad5f8f9883f875acf3ce30c343083c4c57b96e730721d07">SIZE</a> = 0x100
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a90e8a59b8a9c85aeb3b32559f28b3d39">Square</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ac2b6a20214d6a3e1c82ee89768287071">Square</a> (int x, int y)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634">x</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">将棋としてのX座標を返す.  <a href="#a5a4ddfb76d4d63310b67bdf1ac25e634"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564">y</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">将棋としてのY座標を返す.  <a href="#a5371aee4ccda30cd1f8fe804193de564"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ab290692ba047636d46b8eed320c3ef6a">y1</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">y+1を返す  <a href="#ab290692ba047636d46b8eed320c3ef6a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ad37c7d7fa68739a209fc3dca703ee3e4">index</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a389ccff11dd3762f15b794e92c9e0159">indexForOffset32</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a565b393b775f8807d9fd8cc73964f095">isPieceStand</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#af50d2fc619325bd48695cbb2a500678c">isOnBoardSlow</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35">isOnBoard</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">盤面上を表すかどうかの判定． 1&lt;=x() &amp;&amp; <a class="el" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x()</a>&lt;=9 &amp;&amp; 1&lt;=y() &amp;&amp; <a class="el" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y()</a>&lt;=9 Squareの内部表現に依存する．  <a href="#ac272af9913307427be50ff5b4cf93b35"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a78c46af2b610407f85995dba10801141">isEdge</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">onBoardから8近傍のオフセットを足した点がedgeかどうかの判定 そこそこ速くなった．  <a href="#a78c46af2b610407f85995dba10801141"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a947677176a547c2a902439a6e0acf66c">isValid</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a5b415890114e6d1e0b0f87fe9394e008">squareForBlack</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player) const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ab1ef05aa8b6896138bb4b30726fc70dd">squareForBlack</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">後手の場合は盤面を引っくり返す.  <a href="#ab1ef05aa8b6896138bb4b30726fc70dd"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a6fde4129e04e86ef9215011787af4f85">rotate180</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a21f2d26215d19791a5089b3880d69a12">rotate180EdgeOK</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ad224d010879d0a5b1f607bbe6a4105cf">rotate180Safe</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a5bacbc0b3c034f76b31f5f5a0371feb1">flipHorizontal</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ac8f2bcf1fbd3d035c322504e4bb24037">isOnBoardRegion</a> () const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">squareがONBOARD_MINとONBOARD_MAXの間にある  <a href="#ac8f2bcf1fbd3d035c322504e4bb24037"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1Square.html">Square</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a9bcecd10eea570be3ecbcad0735aa59b">operator++</a> ()</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#afaa2296c492805ba18d8af3bcb514857">canPromote</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ac6d53d3ef84abaee353068c2801afbe3">canPromote</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a2133fb048df39cb54896b19f246c94e4">isULRD</a> (<a class="el" href="classosl_1_1Square.html">Square</a> sq) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">2つのSquare(onBoardであることが前提)が， xが等しいかyが等しい  <a href="#a2133fb048df39cb54896b19f246c94e4"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a579799317e8583f60433ccd7a91d09af">isUD</a> (<a class="el" href="classosl_1_1Square.html">Square</a> sq) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">2つのSquare(onBoardであることが前提)のxが等しい  <a href="#a579799317e8583f60433ccd7a91d09af"></a><br/></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ae858863fbadd287672bcc96ef805f1a4">isU</a> (<a class="el" href="classosl_1_1Square.html">Square</a> sq) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">sqがPlayer Pにとって上  <a href="#ae858863fbadd287672bcc96ef805f1a4"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#acf7e076acc7d20750e229ecf2f5984ce">isLR</a> (<a class="el" href="classosl_1_1Square.html">Square</a> sq) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">2つのSquare(onBoardであることが前提)のyが等しい  <a href="#acf7e076acc7d20750e229ecf2f5984ce"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1Square.html">Square</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#acd06d69014078f16cb8dee0a8251413e">operator+=</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> offset)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top"><a class="el" href="classosl_1_1Square.html">Square</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a62734a59ee85f4e170083cc5679aa050">operator-=</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> offset)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a2fdc286c5c5839c162fb531d6b790144">operator+</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> offset) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a195547c03f1a7fd11e41444c16b29aab">operator-</a> (<a class="el" href="classosl_1_1Offset.html">Offset</a> offset) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a0ee678d4918f427096b1e7a401e0c9b8">operator-</a> (<a class="el" href="classosl_1_1Square.html">Square</a> other) const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Y&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a7cff27fd5829a8da8d3a8d018d376e72">yEq</a> ()</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Y&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">std::enable_if&lt; Y!=2, bool &gt;::type&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#af3db812c80c8400041da61848a8db3b2">yLe</a> ()</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Y&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">std::enable_if&lt; Y==2, bool &gt;::type&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a309acc398aa576cc76a7736e70426627">yLe</a> ()</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Y&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">std::enable_if&lt; Y!=7, bool &gt;::type&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a5a9fc9e14990189030169ffb49b84c35">yGe</a> ()</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Y&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">std::enable_if&lt; Y==7, bool &gt;::type&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a523ea6d15473f753c26c0634f32671b1">yGe</a> ()</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, Direction D&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#afdadb14eb0d797c4d1870415d592c770">neighbor</a> () const </td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P, Direction D&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a1d19df6da0b2058f9dddd426bd71c757">back</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a28fb4a11cac1cabf6c4e62b2a239e438">neighbor</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> D) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#afe65ef8aade925a618f3590f347bd2c8">back</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> D) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#aa517115b175d536f8f60af80cd9f3b69">isNeighboring8</a> (<a class="el" href="classosl_1_1Square.html">Square</a> to) const </td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">makeDirect</a> (int value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a67475a057200a724175a599daadb848a">STAND</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9">makeNoCheck</a> (int x, int y)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">assertなしに作る  <a href="#a87c3ab3f36e9603e7d87d60e6baa76d9"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#aef96306f3d050f0cb4a684b56b8f2647">nth</a> (unsigned int i)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#abe0f657ca1c049a8d25c90f89a579c2c">indexMax</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a05d55736e5b55fb08e9e61e201dd32f8">onBoardMax</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a4b97bcab18da9d1dd13b71eb93f90e64">onBoardMin</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a5b761660cf38e8fb289c5f8991295919">reverseX</a> (int x)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a662148c6e7a7deea861323aed232339f">reverseY</a> (int y)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#a015088a219e616ad57e216e5345182b6">canPromoteY</a> (int y)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ace25c2bd0d5d16ddf5378c73099344d7">Square</a> (int p)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1Square.html#ab1352dae6999f2be6c21538073b81e18">square</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00530">530</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="a1642c8c330d21f6a3aad5f8f9883f875"></a><!-- doxytag: member="osl::Square::@3" ref="a1642c8c330d21f6a3aad5f8f9883f875" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a1642c8c330d21f6a3aad5f8f9883f875aa1c12cbea57a1921a12e2cd10c51c509"></a><!-- doxytag: member="PIECE_STAND" ref="a1642c8c330d21f6a3aad5f8f9883f875aa1c12cbea57a1921a12e2cd10c51c509" args="" -->PIECE_STAND</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a1642c8c330d21f6a3aad5f8f9883f875aaf0afa9a20c0284d5cd95f4131baad27"></a><!-- doxytag: member="MIN" ref="a1642c8c330d21f6a3aad5f8f9883f875aaf0afa9a20c0284d5cd95f4131baad27" args="" -->MIN</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a1642c8c330d21f6a3aad5f8f9883f875acf3ce30c343083c4c57b96e730721d07"></a><!-- doxytag: member="SIZE" ref="a1642c8c330d21f6a3aad5f8f9883f875acf3ce30c343083c4c57b96e730721d07" args="" -->SIZE</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00537">537</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="ace25c2bd0d5d16ddf5378c73099344d7"></a><!-- doxytag: member="osl::Square::Square" ref="ace25c2bd0d5d16ddf5378c73099344d7" args="(int p)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Square::Square </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>p</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, explicit, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00531">531</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00542">Square()</a>, と <a class="el" href="basic__type_8h_source.html#l00530">square</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a90e8a59b8a9c85aeb3b32559f28b3d39"></a><!-- doxytag: member="osl::Square::Square" ref="a90e8a59b8a9c85aeb3b32559f28b3d39" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Square::Square </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00542">542</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="basic__type_8h_source.html#l00556">nth()</a>, と <a class="el" href="basic__type_8h_source.html#l00531">Square()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac2b6a20214d6a3e1c82ee89768287071"></a><!-- doxytag: member="osl::Square::Square" ref="ac2b6a20214d6a3e1c82ee89768287071" args="(int x, int y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::Square::Square </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00546">546</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a1d19df6da0b2058f9dddd426bd71c757"></a><!-- doxytag: member="osl::Square::back" ref="a1d19df6da0b2058f9dddd426bd71c757" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, Direction D&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::back </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00747">747</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="minorPiece_8cc_source.html#l02830">osl::eval::ml::KnightFork::accumulate()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afe65ef8aade925a618f3590f347bd2c8"></a><!-- doxytag: member="osl::Square::back" ref="afe65ef8aade925a618f3590f347bd2c8" args="(Player P, Direction D) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">osl::Square</a> osl::Square::back </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>D</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00197">197</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00013">osl::alt()</a>, <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, と <a class="el" href="boardTable_8h_source.html#l00061">osl::BoardTable::nextSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afaa2296c492805ba18d8af3bcb514857"></a><!-- doxytag: member="osl::Square::canPromote" ref="afaa2296c492805ba18d8af3bcb514857" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::canPromote </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00656">656</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l01220">osl::eval::ml::MajorCheckWithCapture::addOne()</a>, <a class="el" href="shouldPromoteCut_8h_source.html#l00019">osl::ShouldPromoteCut::canIgnore()</a>, <a class="el" href="see_8cc_source.html#l00112">osl::eval::See::computeValue()</a>, <a class="el" href="effect__action_8h_source.html#l00112">osl::effect_action::BetterToPromote&lt; Action &gt;::doAction()</a>, <a class="el" href="effect__action_8h_source.html#l00042">osl::effect_action::AlwaysMove&lt; Action &gt;::doAction()</a>, <a class="el" href="effect__action_8h_source.html#l00089">osl::effect_action::BetterToPromote&lt; Action &gt;::doActionPtype()</a>, <a class="el" href="effect__action_8h_source.html#l00024">osl::effect_action::AlwaysMove&lt; Action &gt;::doActionPtype()</a>, <a class="el" href="pawnCheckmateMoves_8h_source.html#l00018">osl::checkmate::PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate()</a>, <a class="el" href="majorPiece_8cc_source.html#l00032">osl::eval::ml::RookPawn&lt; Opening &gt;::eval()</a>, <a class="el" href="promote___8tcc_source.html#l00098">osl::move_generator::promote::MayPromoteDir&lt; P, T, noCapture, Dir &gt;::generateIfValid()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00022">osl::move_generator::piece_on_board::generateLong()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00030">osl::move_generator::detail::generateMovePiecePtypeMask()</a>, <a class="el" href="pieceOnBoard_8h_source.html#l00073">osl::move_generator::PieceOnBoard&lt; Action, noCapturePromote &gt;::generatePiecePtypeUnsafe()</a>, <a class="el" href="pieceOnBoard_8h_source.html#l00025">osl::move_generator::PieceOnBoard&lt; Action, noCapturePromote &gt;::generatePieceUnsafe()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00327">osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDirPiece()</a>, <a class="el" href="basic__type_8h_source.html#l01280">osl::Move::ignoreUnpromote()</a>, <a class="el" href="karanari_8h_source.html#l00040">osl::rating::Karanari::index()</a>, <a class="el" href="pattern_8h_source.html#l00069">osl::rating::LongTarget::isPromotable()</a>, <a class="el" href="simpleState_8cc_source.html#l00372">osl::SimpleState::isValidMoveByRule()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00259">osl::checkmate::ProofNumberTable::libertyAfterAllMove()</a>, <a class="el" href="feature___8cc_source.html#l00147">osl::move_probability::BlockLong::makeLongAttackOne()</a>, <a class="el" href="effect5x3_8cc_source.html#l00199">osl::progress::Effect5x3WithBonus::makeProgressAreaBonus()</a>, <a class="el" href="karanari_8h_source.html#l00028">osl::rating::Karanari::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01619">osl::move_probability::PromotionBySacrifice::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01327">osl::move_probability::DropAfterOpposingPawn::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00522">osl::move_probability::PatternBase&lt; TestPromotable &gt;::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00116">osl::move_probability::SeeFeature::match()</a>, <a class="el" href="karanari_8h_source.html#l00017">osl::rating::Karanari::matchGeneral()</a>, <a class="el" href="minorPiece_8cc_source.html#l02333">osl::eval::ml::SilverFork::matchGold()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00665">osl::move_probability::PawnAttack::matchPtype()</a>, <a class="el" href="minorPiece_8cc_source.html#l02303">osl::eval::ml::SilverFork::matchRook()</a>, <a class="el" href="ki2_8cc_source.html#l00167">osl::ki2::show()</a>, <a class="el" href="usi_8cc_source.html#l00058">osl::psn::showXP()</a>, と <a class="el" href="feature___8cc_source.html#l00025">osl::move_probability::PatternCommon::updateCacheOne()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac6d53d3ef84abaee353068c2801afbe3"></a><!-- doxytag: member="osl::Square::canPromote" ref="ac6d53d3ef84abaee353068c2801afbe3" args="(Player player) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::canPromote </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00659">659</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00659">canPromote()</a>.</p>
+
+<p>参照元 <a class="el" href="basic__type_8h_source.html#l00659">canPromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a015088a219e616ad57e216e5345182b6"></a><!-- doxytag: member="osl::Square::canPromoteY" ref="a015088a219e616ad57e216e5345182b6" args="(int y)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::Square::canPromoteY </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00652">652</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a5bacbc0b3c034f76b31f5f5a0371feb1"></a><!-- doxytag: member="osl::Square::flipHorizontal" ref="a5bacbc0b3c034f76b31f5f5a0371feb1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::flipHorizontal </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00625">625</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="simpleState_8cc_source.html#l00518">osl::SimpleState::flipHorizontal()</a>, <a class="el" href="piecePairKing_8h_source.html#l00044">osl::eval::ml::PiecePairKing::indexKing()</a>, と <a class="el" href="piecePairKing_8h_source.html#l00059">osl::eval::ml::PiecePairKing::indexPiece()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad37c7d7fa68739a209fc3dca703ee3e4"></a><!-- doxytag: member="osl::Square::index" ref="ad37c7d7fa68739a209fc3dca703ee3e4" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::Square::index </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">569</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="hashKey_8h_source.html#l00172">osl::hash::HashGenTable::addHashKey()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00490">osl::move_probability::PatternCommon::addOne()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00930">osl::move_probability::BishopAttack::addSquare()</a>, <a class="el" href="centering5x3_8h_source.html#l00023">osl::Centering5x3::adjustCenter()</a>, <a class="el" href="centering3x3_8h_source.html#l00022">osl::Centering3x3::adjustCenter()</a>, <a class="el" href="squareCompressor_8h_source.html#l00024">osl::SquareCompressor::compress()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00286">osl::effect::NumSimpleEffectTable::doBlockAt()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00089">osl::effect::NumSimpleEffectTable::doEffectLong()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00054">osl::effect::NumSimpleEffectTable::doEffectShort()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00219">osl::effect::NumSimpleEffectTable::effectSetAt()</a>, <a class="el" href="patternGroup_8cc_source.html#l00033">osl::rating::PatternGroup::findMatch()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00105">osl::progress::Effect5x3Table::getAttackEffect()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00110">osl::progress::Effect5x3Table::getDefenseEffect()</a>, <a class="el" href="simpleState_8h_source.html#l00169">osl::SimpleState::getPiecePtr()</a>, <a class="el" href="countEffect2_8h_source.html#l00043">osl::rating::CountEffect2::index()</a>, <a class="el" href="boardMask_8h_source.html#l00081">osl::container::BoardMask::index()</a>, <a class="el" href="ptypeProgress_8cc_source.html#l00113">osl::progress::PtypeProgressTable::init()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00369">osl::checkmate::EdgeTable::init()</a>, <a class="el" href="centering3x3_8cc_source.html#l00011">osl::Centering3x3::Table::init()</a>, <a class="el" href="boardMask_8h_source.html#l00133">osl::container::BoardMaskTable5x3Center::mask()</a>, <a class="el" href="boardMask_8h_source.html#l00123">osl::container::BoardMaskTable3x3::mask()</a>, <a class="el" href="boardMask_8h_source.html#l00113">osl::container::BoardMaskTable5x5::mask()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01080">osl::move_probability::BreakThreatmate::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00877">osl::move_probability::LanceAttack::match()</a>, <a class="el" href="stateInfo_8cc_source.html#l00253">osl::move_probability::operator==()</a>, <a class="el" href="patternGroup_8cc_source.html#l00006">osl::rating::PatternGroup::PatternGroup()</a>, <a class="el" href="simpleState_8h_source.html#l00167">osl::SimpleState::pieceAt()</a>, <a class="el" href="ptypeProgress_8h_source.html#l00023">osl::progress::PtypeProgressTable::progress()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00211">osl::checkmate::EdgeTable::resetEdgeFromLiberty()</a>, <a class="el" href="simpleState_8h_source.html#l00119">osl::SimpleState::setBoard()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00177">osl::progress::Effect5x3Table::setupAttackEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00206">osl::progress::Effect5x3Table::setupDefenseEffect()</a>, <a class="el" href="hashKey_8h_source.html#l00176">osl::hash::HashGenTable::subHashKey()</a>, <a class="el" href="centering5x3_8cc_source.html#l00007">osl::Centering5x3::Table::Table()</a>, と <a class="el" href="feature___8cc_source.html#l00025">osl::move_probability::PatternCommon::updateCacheOne()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a389ccff11dd3762f15b794e92c9e0159"></a><!-- doxytag: member="osl::Square::indexForOffset32" ref="a389ccff11dd3762f15b794e92c9e0159" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Square::indexForOffset32 </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00571">571</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00530">square</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abe0f657ca1c049a8d25c90f89a579c2c"></a><!-- doxytag: member="osl::Square::indexMax" ref="abe0f657ca1c049a8d25c90f89a579c2c" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static unsigned int osl::Square::indexMax </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">570</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a78c46af2b610407f85995dba10801141"></a><!-- doxytag: member="osl::Square::isEdge" ref="a78c46af2b610407f85995dba10801141" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isEdge </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>onBoardから8近傍のオフセットを足した点がedgeかどうかの判定 そこそこ速くなった． </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">588</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="pawnDropCheckmate_8h_source.html#l00065">osl::move_classifier::PawnDropCheckmate&lt; P &gt;::canEscape()</a>, と <a class="el" href="effectedNumTable_8cc_source.html#l00014">osl::effect::EffectedNumTable::EffectedNumTable()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acf7e076acc7d20750e229ecf2f5984ce"></a><!-- doxytag: member="osl::Square::isLR" ref="acf7e076acc7d20750e229ecf2f5984ce" args="(Square sq) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isLR </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>sq</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>2つのSquare(onBoardであることが前提)のyが等しい </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">698</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa517115b175d536f8f60af80cd9f3b69"></a><!-- doxytag: member="osl::Square::isNeighboring8" ref="aa517115b175d536f8f60af80cd9f3b69" args="(Square to) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isNeighboring8 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00202">202</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, と <a class="el" href="boardTable_8h_source.html#l00119">osl::BoardTable::getShortOffsetNotKnight()</a>.</p>
+
+<p>参照元 <a class="el" href="proofNumberTable_8h_source.html#l00100">osl::checkmate::ProofNumberTable::countLiberty()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00074">osl::checkmate::ProofNumberTable::countLibertyLong()</a>, <a class="el" href="proofNumberTable_8h_source.html#l00062">osl::checkmate::ProofNumberTable::countLibertyShortNotKnight()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00161">osl::checkmate::FixedDepthSearcher::defenseEstimation()</a>, <a class="el" href="checkmateIfCapture_8cc_source.html#l00021">osl::checkmate::CheckmateIfCapture::effectiveAttackCandidate0()</a>, <a class="el" href="karanari_8h_source.html#l00040">osl::rating::Karanari::index()</a>, <a class="el" href="checkmate_8cc_source.html#l00061">osl::rating::Threatmate::isCandidate()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01042">osl::move_probability::BreakThreatmate::isOpeningKingRoad()</a>, <a class="el" href="karanari_8h_source.html#l00028">osl::rating::Karanari::match()</a>, <a class="el" href="std_2osl_2rating_2feature_2king8_8h_source.html#l00091">osl::rating::DefenseKing8::matchDrop()</a>, と <a class="el" href="std_2osl_2rating_2feature_2king8_8h_source.html#l00101">osl::rating::DefenseKing8::matchMove()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac272af9913307427be50ff5b4cf93b35"></a><!-- doxytag: member="osl::Square::isOnBoard" ref="ac272af9913307427be50ff5b4cf93b35" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isOnBoard </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>盤面上を表すかどうかの判定． 1&lt;=x() &amp;&amp; <a class="el" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x()</a>&lt;=9 &amp;&amp; 1&lt;=y() &amp;&amp; <a class="el" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y()</a>&lt;=9 Squareの内部表現に依存する． </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">580</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="immediateCheckmate_8tcc_source.html#l00054">osl::checkmate::detail::blockingDiagonalAttack()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00019">osl::checkmate::detail::blockingVerticalAttack()</a>, <a class="el" href="minorPiece_8h_source.html#l00784">osl::eval::ml::KnightCheck::canCheck()</a>, <a class="el" href="minorPiece_8h_source.html#l00622">osl::eval::ml::GoldFeatures::canMoveToSide()</a>, <a class="el" href="countEffect2_8h_source.html#l00021">osl::rating::CountEffect2::count()</a>, <a class="el" href="numEffectState_8h_source.html#l00266">osl::NumEffectState::countEffect()</a>, <a class="el" href="countMobility_8h_source.html#l00020">osl::mobility::countMobilityBoth()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00244">osl::checkmate::FixedDepthSearcher::defense()</a>, <a class="el" href="king8_8cc_source.html#l00436">osl::eval::ml::King8EffectAll::effectState()</a>, <a class="el" href="minorPiece_8cc_source.html#l01980">osl::eval::ml::LanceEffectPieceKingRelative::eval()</a>, <a class="el" href="minorPiece_8cc_source.html#l00692">osl::eval::ml::PawnPtypeOPtypeO::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01104">osl::eval::ml::RookRookPiece::eval()</a>, <a class="el" href="minorPiece_8h_source.html#l00553">osl::eval::ml::SilverFeatures::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01120">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::evalOne()</a>, <a class="el" href="minorPiece_8cc_source.html#l00727">osl::eval::ml::PawnPtypeOPtypeO::evalWithUpdate()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00356">osl::move_probability::ToEffect::find()</a>, <a class="el" href="capture___8tcc_source.html#l00035">osl::move_generator::Capture&lt; Action &gt;::generate()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00643">osl::move_generator::detail::generateBishopLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00738">osl::move_generator::detail::generateBishopLongMoveNotKing()</a>, <a class="el" href="escape___8tcc_source.html#l00101">osl::move_generator::Escape&lt; Action &gt;::generateBlocking()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00124">osl::move_generator::detail::generateDir()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00202">osl::move_generator::detail::generateDirNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00328">osl::move_generator::detail::generateKnightDir()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00105">osl::progress::Effect5x3Table::getAttackEffect()</a>, <a class="el" href="effect5x3Table_8h_source.html#l00110">osl::progress::Effect5x3Table::getDefenseEffect()</a>, <a class="el" href="ptypeTable_8h_source.html#l00112">osl::PtypeTable::getEffect()</a>, <a class="el" href="ptypeTable_8h_source.html#l00133">osl::PtypeTable::getEffectNotLongU()</a>, <a class="el" href="boardTable_8h_source.html#l00147">osl::BoardTable::getShort8()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00397">osl::checkmate::ImmediateCheckmate::hasCheckmateMove()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00360">osl::checkmate::ImmediateCheckmate::hasCheckmateMoveDir()</a>, <a class="el" href="neighboring8Direct_8h_source.html#l00031">osl::effect_util::Neighboring8Direct::Table::hasEffect()</a>, <a class="el" href="numEffectState_8h_source.html#l00324">osl::NumEffectState::hasEffectAt()</a>, <a class="el" href="numEffectState_8h_source.html#l00428">osl::NumEffectState::hasEffectByNotPinned()</a>, <a class="el" href="numEffectState_8h_source.html#l00419">osl::NumEffectState::hasEffectByNotPinnedAndKing()</a>, <a class="el" href="numEffectState_8h_source.html#l00450">osl::NumEffectState::hasEffectByPiece()</a>, <a class="el" href="neighboring8Direct_8cc_source.html#l00087">osl::effect_util::Neighboring8Direct::hasEffectFromTo()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00085">osl::checkmate::detail::hasKnightCheckmate()</a>, <a class="el" href="countEffect2_8h_source.html#l00043">osl::rating::CountEffect2::index()</a>, <a class="el" href="kingTable_8h_source.html#l00984">osl::eval::ml::BishopExchangeSilverKing::indexRook()</a>, <a class="el" href="simpleState_8cc_source.html#l00157">osl::SimpleState::isConsistent()</a>, <a class="el" href="simpleState_8h_source.html#l00267">osl::SimpleState::isEmptyBetween()</a>, <a class="el" href="kingOpenMove_8cc_source.html#l00007">osl::move_classifier::KingOpenMove&lt; P &gt;::isMemberMain()</a>, <a class="el" href="pattern_8h_source.html#l00069">osl::rating::LongTarget::isPromotable()</a>, <a class="el" href="basic__type_8cc_source.html#l00246">osl::Move::isValid()</a>, <a class="el" href="basic__type_8cc_source.html#l00184">isValid()</a>, <a class="el" href="basic__type_8h_source.html#l01100">osl::Move::Move()</a>, <a class="el" href="pattern_8cc_source.html#l00040">osl::rating::PatternLong::nextPieceOrEnd()</a>, <a class="el" href="pattern_8h_source.html#l00033">osl::rating::Pattern::nextSquare()</a>, <a class="el" href="boardTable_8h_source.html#l00061">osl::BoardTable::nextSquare()</a>, <a class="el" href="pin_8h_source.html#l00053">osl::eval::ml::PinPtypeAll::pawnAttack()</a>, <a class="el" href="simpleState_8h_source.html#l00170">osl::SimpleState::pieceOnBoard()</a>, と <a class="el" href="piecePair_8cc_source.html#l00396">osl::eval::ml::PiecePair::sanitize()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac8f2bcf1fbd3d035c322504e4bb24037"></a><!-- doxytag: member="osl::Square::isOnBoardRegion" ref="ac8f2bcf1fbd3d035c322504e4bb24037" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isOnBoardRegion </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>squareがONBOARD_MINとONBOARD_MAXの間にある </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">638</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="move__probability_2feature_8h_source.html#l00490">osl::move_probability::PatternCommon::addOne()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af50d2fc619325bd48695cbb2a500678c"></a><!-- doxytag: member="osl::Square::isOnBoardSlow" ref="af50d2fc619325bd48695cbb2a500678c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isOnBoardSlow </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00178">178</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html">x()</a>, と <a class="el" href="basic__type_8h_source.html">y()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a565b393b775f8807d9fd8cc73964f095"></a><!-- doxytag: member="osl::Square::isPieceStand" ref="a565b393b775f8807d9fd8cc73964f095" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isPieceStand </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00573">573</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00540">SIZE</a>.</p>
+
+<p>参照元 <a class="el" href="moveInfo_8cc_source.html#l00047">osl::move_probability::MoveInfo::adhocAdjustBishopFork()</a>, <a class="el" href="libertyEstimator_8h_source.html#l00061">osl::checkmate::LibertyEstimator::attackH()</a>, <a class="el" href="dfpn_8cc_source.html#l00313">osl::checkmate::attackProofCost()</a>, <a class="el" href="shouldPromoteCut_8h_source.html#l00019">osl::ShouldPromoteCut::canIgnore()</a>, <a class="el" href="minorPiece_8cc_source.html#l02542">osl::eval::ml::BishopRookFork::evalOne()</a>, <a class="el" href="piecePair_8cc_source.html#l00461">osl::eval::ml::PiecePair::evalWithUpdate()</a>, <a class="el" href="piecePair_8cc_source.html#l00595">osl::eval::ml::PiecePair::evalWithUpdateCompiled()</a>, <a class="el" href="minorPiece_8cc_source.html#l02461">osl::eval::ml::BishopRookFork::findDropInLine()</a>, <a class="el" href="king8Group_8cc_source.html#l00025">osl::rating::AttackKing8Group::findMatch()</a>, <a class="el" href="promote___8tcc_source.html#l00098">osl::move_generator::promote::MayPromoteDir&lt; P, T, noCapture, Dir &gt;::generateIfValid()</a>, <a class="el" href="promote___8tcc_source.html#l00018">osl::move_generator::promote::AllPromoteDir&lt; P, T, noCapture, Dir &gt;::generateIfValid()</a>, <a class="el" href="numEffectState_8h_source.html#l00088">osl::NumEffectState::inCheck()</a>, <a class="el" href="piecePair_8cc_source.html#l00420">osl::eval::ml::PiecePair::index()</a>, <a class="el" href="rating_2feature_8h_source.html#l00108">osl::rating::CountOpen::index()</a>, <a class="el" href="simpleState_8cc_source.html#l00020">osl::SimpleState::initPawnMask()</a>, <a class="el" href="simpleState_8tcc_source.html#l00010">osl::SimpleState::isAlmostValidDrop()</a>, <a class="el" href="simpleState_8cc_source.html#l00332">osl::SimpleState::isAlmostValidMove()</a>, <a class="el" href="numEffectState_8cc_source.html#l00823">osl::NumEffectState::isAlmostValidMove()</a>, <a class="el" href="simpleState_8cc_source.html#l00157">osl::SimpleState::isConsistent()</a>, <a class="el" href="basic__type_8h_source.html#l01150">osl::Move::isDrop()</a>, <a class="el" href="safeMove_8h_source.html#l00019">osl::move_classifier::SafeMove&lt; P &gt;::isMember()</a>, <a class="el" href="pawnDropCheckmate_8h_source.html#l00028">osl::move_classifier::PawnDropCheckmate&lt; P &gt;::isMember()</a>, <a class="el" href="check___8h_source.html#l00020">osl::move_classifier::Check&lt; P &gt;::isMember()</a>, <a class="el" href="kingOpenMove_8cc_source.html#l00007">osl::move_classifier::KingOpenMove&lt; P &gt;::isMemberMain()</a>, <a class="el" href="basic__type_8h_source.html#l00984">osl::Piece::isOnBoard()</a>, <a class="el" href="basic__type_8cc_source.html#l00184">isValid()</a>, <a class="el" href="numEffectState_8cc_source.html#l00201">osl::NumEffectState::makeMove()</a>, <a class="el" href="numEffectState_8cc_source.html#l00884">osl::NumEffectState::makePinOpen()</a>, <a class="el" href="numEffectState_8h_source.html#l00691">osl::NumEffectState::makeUnmakeMove()</a>, <a class="el" href="std_2osl_2rating_2feature_2king8_8h_source.html#l00025">osl::rating::AttackKing8::match()</a>, <a class="el" href="rating_2feature_8h_source.html#l00200">osl::rating::RookDefense::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00580">osl::move_probability::MoveFromOpposingSliders::match()</a>, <a class="el" href="minorPiece_8cc_source.html#l02333">osl::eval::ml::SilverFork::matchGold()</a>, <a class="el" href="minorPiece_8cc_source.html#l02303">osl::eval::ml::SilverFork::matchRook()</a>, <a class="el" href="openingBook_8h_source.html#l00017">osl::book::OMove::OMove()</a>, <a class="el" href="basic__type_8cc_source.html#l00207">osl::operator&lt;&lt;()</a>, <a class="el" href="piecePair_8cc_source.html#l00650">osl::eval::ml::PiecePair::pieceValueDouble()</a>, <a class="el" href="compactBoard_8cc_source.html#l00007">osl::book::OPiece::position2Bits()</a>, <a class="el" href="numEffectState_8h_source.html#l00998">osl::NumEffectState::recalcPinOpen()</a>, <a class="el" href="simpleState_8cc_source.html#l00114">osl::SimpleState::setPiece()</a>, <a class="el" href="usi_8cc_source.html#l00039">osl::psn::show()</a>, <a class="el" href="ki2_8cc_source.html#l00133">osl::ki2::show()</a>, <a class="el" href="csa_8cc_source.html#l00106">osl::csa::show()</a>, <a class="el" href="usi_8cc_source.html#l00058">osl::psn::showXP()</a>, <a class="el" href="kakinoki_8cc_source.html#l00167">osl::kakinoki::strToMove()</a>, と <a class="el" href="piecePair_8cc_source.html#l00517">osl::eval::ml::PiecePair::valueCompiled()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae858863fbadd287672bcc96ef805f1a4"></a><!-- doxytag: member="osl::Square::isU" ref="ae858863fbadd287672bcc96ef805f1a4" args="(Square sq) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isU </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>sq</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>sqがPlayer Pにとって上 </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">687</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="immediateCheckmate_8tcc_source.html#l00019">osl::checkmate::detail::blockingVerticalAttack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a579799317e8583f60433ccd7a91d09af"></a><!-- doxytag: member="osl::Square::isUD" ref="a579799317e8583f60433ccd7a91d09af" args="(Square sq) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isUD </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>sq</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>2つのSquare(onBoardであることが前提)のxが等しい </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">678</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffectWithEffect_8tcc_source.html#l00202">osl::move_generator::detail::generateDirNotKing()</a>, と <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2133fb048df39cb54896b19f246c94e4"></a><!-- doxytag: member="osl::Square::isULRD" ref="a2133fb048df39cb54896b19f246c94e4" args="(Square sq) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isULRD </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>sq</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>2つのSquare(onBoardであることが前提)が， xが等しいかyが等しい </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">670</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>, と <a class="el" href="addEffectWithEffect_8tcc_source.html#l00528">osl::move_generator::detail::generateRookLongMoveNotKing()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a947677176a547c2a902439a6e0acf66c"></a><!-- doxytag: member="osl::Square::isValid" ref="a947677176a547c2a902439a6e0acf66c" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::isValid </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00184">184</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html">isOnBoard()</a>, と <a class="el" href="basic__type_8h_source.html#l00573">isPieceStand()</a>.</p>
+
+<p>参照元 <a class="el" href="hashKey_8h_source.html#l00172">osl::hash::HashGenTable::addHashKey()</a>, <a class="el" href="basic__type_8cc_source.html#l00246">osl::Move::isValid()</a>, <a class="el" href="basic__type_8h_source.html#l01100">osl::Move::Move()</a>, と <a class="el" href="hashKey_8h_source.html#l00176">osl::hash::HashGenTable::subHashKey()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae08e538ee9fd8718eb6a104b90767750"></a><!-- doxytag: member="osl::Square::makeDirect" ref="ae08e538ee9fd8718eb6a104b90767750" args="(int value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::makeDirect </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00535">535</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="patternGroup_8cc_source.html#l00033">osl::rating::PatternGroup::findMatch()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00738">osl::move_generator::detail::generateBishopLongMoveNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00940">osl::move_generator::detail::generateNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00528">osl::move_generator::detail::generateRookLongMoveNotKing()</a>, <a class="el" href="mobilityTable_8h_source.html#l00039">osl::mobility::MobilityContent::get()</a>, <a class="el" href="numEffectState_8h_source.html#l00183">osl::NumEffectState::kingMobilityAbs()</a>, <a class="el" href="square8_8h_source.html#l00026">osl::container::Square8::operator[]()</a>, <a class="el" href="numEffectState_8h_source.html#l00998">osl::NumEffectState::recalcPinOpen()</a>, と <a class="el" href="boardMask_8h_source.html#l00093">osl::container::BoardMask::toSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a87c3ab3f36e9603e7d87d60e6baa76d9"></a><!-- doxytag: member="osl::Square::makeNoCheck" ref="a87c3ab3f36e9603e7d87d60e6baa76d9" args="(int x, int y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::makeNoCheck </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>assertなしに作る </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">553</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffectWithEffect_8tcc_source.html#l00643">osl::move_generator::detail::generateBishopLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00738">osl::move_generator::detail::generateBishopLongMoveNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>, と <a class="el" href="addEffectWithEffect_8tcc_source.html#l00528">osl::move_generator::detail::generateRookLongMoveNotKing()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a28fb4a11cac1cabf6c4e62b2a239e438"></a><!-- doxytag: member="osl::Square::neighbor" ref="a28fb4a11cac1cabf6c4e62b2a239e438" args="(Player P, Direction D) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">osl::Square</a> osl::Square::neighbor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>P</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a>&nbsp;</td>
+          <td class="paramname"> <em>D</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8cc_source.html">basic_type.cc</a> の <a class="el" href="basic__type_8cc_source.html#l00191">191</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc_source.html#l00095">osl::Board_Table</a>, と <a class="el" href="boardTable_8h_source.html#l00061">osl::BoardTable::nextSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afdadb14eb0d797c4d1870415d592c770"></a><!-- doxytag: member="osl::Square::neighbor" ref="afdadb14eb0d797c4d1870415d592c770" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P, Direction D&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::neighbor </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00743">743</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l01439">osl::eval::ml::AttackMajorsInBase::addOne()</a>, <a class="el" href="minorPiece_8h_source.html#l00640">osl::eval::ml::GoldFeatures::evalOne()</a>, と <a class="el" href="minorPiece_8cc_source.html#l02787">osl::eval::ml::KnightFork::updateSquares()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aef96306f3d050f0cb4a684b56b8f2647"></a><!-- doxytag: member="osl::Square::nth" ref="aef96306f3d050f0cb4a684b56b8f2647" args="(unsigned int i)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::nth </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>i</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00556">556</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00440">osl::Offset::BOARD_HEIGHT</a>, と <a class="el" href="basic__type_8h_source.html#l00542">Square()</a>.</p>
+
+<p>参照元 <a class="el" href="simpleState_8cc_source.html#l00044">osl::SimpleState::init()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a05d55736e5b55fb08e9e61e201dd32f8"></a><!-- doxytag: member="osl::Square::onBoardMax" ref="a05d55736e5b55fb08e9e61e201dd32f8" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::onBoardMax </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00632">632</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a4b97bcab18da9d1dd13b71eb93f90e64"></a><!-- doxytag: member="osl::Square::onBoardMin" ref="a4b97bcab18da9d1dd13b71eb93f90e64" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::onBoardMin </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00633">633</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a2fdc286c5c5839c162fb531d6b790144"></a><!-- doxytag: member="osl::Square::operator+" ref="a2fdc286c5c5839c162fb531d6b790144" args="(Offset offset) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::operator+ </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00711">711</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a9bcecd10eea570be3ecbcad0735aa59b"></a><!-- doxytag: member="osl::Square::operator++" ref="a9bcecd10eea570be3ecbcad0735aa59b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Square.html">Square</a>&amp; osl::Square::operator++ </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00643">643</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="acd06d69014078f16cb8dee0a8251413e"></a><!-- doxytag: member="osl::Square::operator+=" ref="acd06d69014078f16cb8dee0a8251413e" args="(Offset offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Square.html">Square</a>&amp; osl::Square::operator+= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00703">703</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a0ee678d4918f427096b1e7a401e0c9b8"></a><!-- doxytag: member="osl::Square::operator&#45;" ref="a0ee678d4918f427096b1e7a401e0c9b8" args="(Square other) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Offset.html">Offset</a> osl::Square::operator- </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>other</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00719">719</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a195547c03f1a7fd11e41444c16b29aab"></a><!-- doxytag: member="osl::Square::operator&#45;" ref="a195547c03f1a7fd11e41444c16b29aab" args="(Offset offset) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::operator- </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00715">715</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a62734a59ee85f4e170083cc5679aa050"></a><!-- doxytag: member="osl::Square::operator&#45;=" ref="a62734a59ee85f4e170083cc5679aa050" args="(Offset offset)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1Square.html">Square</a>&amp; osl::Square::operator-= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Offset.html">Offset</a>&nbsp;</td>
+          <td class="paramname"> <em>offset</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00707">707</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a5b761660cf38e8fb289c5f8991295919"></a><!-- doxytag: member="osl::Square::reverseX" ref="a5b761660cf38e8fb289c5f8991295919" args="(int x)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::Square::reverseX </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00648">648</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a662148c6e7a7deea861323aed232339f"></a><!-- doxytag: member="osl::Square::reverseY" ref="a662148c6e7a7deea861323aed232339f" args="(int y)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::Square::reverseY </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00649">649</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ptypeTraits_8h_source.html#l00364">osl::PtypePlayerTraits&lt; T, P &gt;::canDropTo()</a>, <a class="el" href="ptypeTable_8cc_source.html#l00021">osl::PtypeTable::initPtypeSub()</a>, と <a class="el" href="ptypeTraits_8h_source.html#l00379">osl::PtypePlayerTraits&lt; T, P &gt;::mayPromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6fde4129e04e86ef9215011787af4f85"></a><!-- doxytag: member="osl::Square::rotate180" ref="a6fde4129e04e86ef9215011787af4f85" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::rotate180 </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00610">610</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00480">osl::eval::ml::BishopEffectBase::evalOne()</a>, <a class="el" href="majorPiece_8cc_source.html#l00209">osl::eval::ml::RookEffectBase::evalOne()</a>, <a class="el" href="piecePairKing_8h_source.html#l00044">osl::eval::ml::PiecePairKing::indexKing()</a>, <a class="el" href="piecePairKing_8h_source.html#l00059">osl::eval::ml::PiecePairKing::indexPiece()</a>, <a class="el" href="mobility_8h_source.html#l00050">osl::eval::ml::RookMobilityAll::indexXKingX()</a>, <a class="el" href="progress_8cc_source.html#l00296">osl::progress::ml::NewProgress::progressOne()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00177">osl::progress::Effect5x3Table::setupAttackEffect()</a>, と <a class="el" href="effect5x3Table_8cc_source.html#l00206">osl::progress::Effect5x3Table::setupDefenseEffect()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a21f2d26215d19791a5089b3880d69a12"></a><!-- doxytag: member="osl::Square::rotate180EdgeOK" ref="a21f2d26215d19791a5089b3880d69a12" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::rotate180EdgeOK </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00614">614</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00480">osl::eval::ml::BishopEffectBase::evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00209">osl::eval::ml::RookEffectBase::evalOne()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad224d010879d0a5b1f607bbe6a4105cf"></a><!-- doxytag: member="osl::Square::rotate180Safe" ref="ad224d010879d0a5b1f607bbe6a4105cf" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::rotate180Safe </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00619">619</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="simpleState_8cc_source.html#l00505">osl::SimpleState::rotate180()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5b415890114e6d1e0b0f87fe9394e008"></a><!-- doxytag: member="osl::Square::squareForBlack" ref="a5b415890114e6d1e0b0f87fe9394e008" args="(Player player) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::squareForBlack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>player</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00595">595</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="piecePairKing_8cc_source.html#l00087">osl::eval::ml::PiecePairKing::add()</a>, <a class="el" href="majorPiece_8cc_source.html#l01439">osl::eval::ml::AttackMajorsInBase::addOne()</a>, <a class="el" href="piecePairKing_8cc_source.html#l00165">osl::eval::ml::PiecePairKing::addSub()</a>, <a class="el" href="piecePairKing_8cc_source.html#l00039">osl::eval::ml::PiecePairKing::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01984">osl::eval::ml::EnterKingDefense::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01943">osl::eval::ml::BishopExchangeSilverKing::evalOne()</a>, <a class="el" href="piecePairKing_8cc_source.html#l00214">osl::eval::ml::PiecePairKing::evalWithUpdateBang()</a>, <a class="el" href="simpleState_8cc_source.html#l00157">osl::SimpleState::isConsistent()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00259">osl::checkmate::ProofNumberTable::libertyAfterAllMove()</a>, <a class="el" href="effect5x3_8cc_source.html#l00292">osl::progress::Effect5x3WithBonus::makeProgressAreaBonus()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00255">osl::move_probability::KingRelativeY::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00200">osl::move_probability::SquareY::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00665">osl::move_probability::PawnAttack::matchPtype()</a>, と <a class="el" href="piecePairKing_8cc_source.html#l00127">osl::eval::ml::PiecePairKing::sub()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab1ef05aa8b6896138bb4b30726fc70dd"></a><!-- doxytag: member="osl::Square::squareForBlack" ref="ab1ef05aa8b6896138bb4b30726fc70dd" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::squareForBlack </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>後手の場合は盤面を引っくり返す. </p>
+<p>PIECE_STANDの場合は扱えない． </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">606</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a67475a057200a724175a599daadb848a"></a><!-- doxytag: member="osl::Square::STAND" ref="a67475a057200a724175a599daadb848a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1Square.html">Square</a> osl::Square::STAND </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00545">545</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="compactBoard_8cc_source.html#l00013">osl::book::OPiece::bits2Square()</a>, <a class="el" href="drop_8tcc_source.html#l00178">osl::move_generator::drop::checkSilver()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00089">osl::effect::NumSimpleEffectTable::doEffectLong()</a>, <a class="el" href="basic__type_8h_source.html#l00797">osl::Piece::EDGE()</a>, <a class="el" href="simpleState_8cc_source.html#l00460">osl::SimpleState::emulateCapture()</a>, <a class="el" href="simpleState_8cc_source.html#l00480">osl::SimpleState::emulateHandPiece()</a>, <a class="el" href="pattern_8cc_source.html#l00105">osl::rating::PatternBlock::find()</a>, <a class="el" href="neighboring8Direct_8h_source.html#l00085">osl::effect_util::Neighboring8Direct::Table::findNearest()</a>, <a class="el" href="openingBook_8h_source.html#l00030">osl::book::OMove::from()</a>, <a class="el" href="simpleState_8cc_source.html#l00044">osl::SimpleState::init()</a>, <a class="el" href="ptypeProgress_8cc_source.html#l00113">osl::progress::PtypeProgressTable::init()</a>, <a class="el" href="centering3x3_8cc_source.html#l00011">osl::Centering3x3::Table::init()</a>, <a class="el" href="numEffectState_8h_source.html#l00676">osl::NumEffectState::makeUnmakePass()</a>, <a class="el" href="squareCompressor_8h_source.html#l00034">osl::SquareCompressor::melt()</a>, <a class="el" href="basic__type_8h_source.html#l01114">osl::Move::Move()</a>, <a class="el" href="hashKey_8cc_source.html#l00069">osl::hash::HashKey::newMakeMove()</a>, <a class="el" href="hashKey_8cc_source.html#l00096">osl::hash::HashKey::newUnmakeMove()</a>, <a class="el" href="miniBoard_8cc_source.html#l00016">osl::book::oposition_sort::operator()()</a>, <a class="el" href="compactBoard_8cc_source.html#l00028">osl::book::opiece_sort::operator()()</a>, <a class="el" href="usi_8cc_source.html#l00318">osl::usi::parse()</a>, <a class="el" href="kakinoki_8cc_source.html#l00021">osl::kakinoki::KakinokiFile::parseLine()</a>, <a class="el" href="numEffectState_8cc_source.html#l00431">osl::NumEffectState::prologueDrop()</a>, <a class="el" href="ptypeProgress_8cc_source.html#l00091">osl::progress::PtypeProgress::PtypeProgress()</a>, <a class="el" href="simpleState_8cc_source.html#l00139">osl::SimpleState::setPieceAll()</a>, <a class="el" href="csa_8cc_source.html#l00048">osl::csa::strToMove()</a>, <a class="el" href="csa_8cc_source.html#l00028">osl::csa::strToPos()</a>, <a class="el" href="centering5x3_8cc_source.html#l00007">osl::Centering5x3::Table::Table()</a>, <a class="el" href="openingBook_8h_source.html#l00036">osl::book::OMove::to()</a>, と <a class="el" href="ptypeProgress_8h_source.html#l00044">osl::progress::PtypeProgress::update()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2992b9945ee8e12a243dfa655f2162a4"></a><!-- doxytag: member="osl::Square::uintValue" ref="a2992b9945ee8e12a243dfa655f2162a4" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::Square::uintValue </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00536">536</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="addEffectWithEffect_8tcc_source.html#l00643">osl::move_generator::detail::generateBishopLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00738">osl::move_generator::detail::generateBishopLongMoveNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00202">osl::move_generator::detail::generateDirNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00528">osl::move_generator::detail::generateRookLongMoveNotKing()</a>, <a class="el" href="boardTable_8h_source.html#l00155">osl::BoardTable::getShort8()</a>, <a class="el" href="boardTable_8h_source.html#l00126">osl::BoardTable::getShort8OffsetUnsafe()</a>, <a class="el" href="boardTable_8h_source.html#l00134">osl::BoardTable::getShort8Unsafe()</a>, <a class="el" href="basic__type_8h_source.html#l01073">osl::Move::init()</a>, <a class="el" href="boardTable_8h_source.html#l00172">osl::BoardTable::isBetween()</a>, <a class="el" href="square8_8h_source.html#l00022">osl::container::Square8::isMember()</a>, <a class="el" href="numEffectState_8h_source.html#l00983">osl::NumEffectState::makePinOpenDir()</a>, <a class="el" href="basic__type_8h_source.html#l01215">osl::Move::newAddFrom()</a>, <a class="el" href="basic__type_8h_source.html#l01267">osl::Move::newAddTo()</a>, <a class="el" href="basic__type_8h_source.html#l01207">osl::Move::newFrom()</a>, <a class="el" href="basic__type_8h_source.html#l00757">osl::operator==()</a>, <a class="el" href="patternGroup_8cc_source.html#l00006">osl::rating::PatternGroup::PatternGroup()</a>, <a class="el" href="square8_8h_source.html#l00018">osl::container::Square8::push_back()</a>, <a class="el" href="numEffectState_8h_source.html#l00998">osl::NumEffectState::recalcPinOpen()</a>, と <a class="el" href="basic__type_8h_source.html#l00840">osl::Piece::setSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5a4ddfb76d4d63310b67bdf1ac25e634"></a><!-- doxytag: member="osl::Square::x" ref="a5a4ddfb76d4d63310b67bdf1ac25e634" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Square::x </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>将棋としてのX座標を返す. </p>
+<p>Squareの内部表現に依存しない． </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">560</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="move__probability_2feature_8h_source.html#l01437">osl::move_probability::King5x5Ptype::addOne()</a>, <a class="el" href="piecePair_8cc_source.html#l00572">osl::eval::ml::PiecePair::adjust12()</a>, <a class="el" href="centering5x3_8cc_source.html#l00041">osl::Centering5x3::adjustCenterNaive()</a>, <a class="el" href="centering3x3_8cc_source.html#l00037">osl::Centering3x3::adjustCenterNaive()</a>, <a class="el" href="rating_2feature_8h_source.html#l00224">osl::rating::BadLance::basicMatch()</a>, <a class="el" href="boardMask_8cc_source.html#l00064">osl::container::BoardMaskTable5x3Center::BoardMaskTable5x3Center()</a>, <a class="el" href="bitXmask_8h_source.html#l00026">osl::container::BitXmask::clear()</a>, <a class="el" href="kisen_8cc_source.html#l00013">osl::record::KisenUtils::convertSquare()</a>, <a class="el" href="majorPiece_8cc_source.html#l00863">osl::eval::ml::NumPiecesBetweenBishopAndKing::countBetween()</a>, <a class="el" href="kingTable_8cc_source.html#l00404">osl::eval::ml::King25Effect::countEffectAndPieces()</a>, <a class="el" href="kingTable_8cc_source.html#l00514">osl::eval::ml::King25EffectBoth::countEffectAndPiecesBoth()</a>, <a class="el" href="rookMobility_8h_source.html#l00103">osl::mobility::RookMobility::countHorizontalAll()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00089">osl::effect::NumSimpleEffectTable::doEffectLong()</a>, <a class="el" href="minorPiece_8cc_source.html#l02945">osl::eval::ml::SilverAdvance26::eval()</a>, <a class="el" href="minorPiece_8cc_source.html#l02046">osl::eval::ml::PtypeYPawnY::eval()</a>, <a class="el" href="minorPiece_8cc_source.html#l01386">osl::eval::ml::KnightHead::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01353">osl::eval::ml::BishopSilverKnight::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01269">osl::eval::ml::RookSilverKnight::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01104">osl::eval::ml::RookRookPiece::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00933">osl::eval::ml::BishopBishopPiece::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00707">osl::eval::ml::BishopHead::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00398">osl::eval::ml::RookPromoteDefense::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00084">osl::eval::ml::RookPawnY::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00032">osl::eval::ml::RookPawn&lt; Opening &gt;::eval()</a>, <a class="el" href="minorPiece_8h_source.html#l00640">osl::eval::ml::GoldFeatures::evalOne()</a>, <a class="el" href="minorPiece_8h_source.html#l00553">osl::eval::ml::SilverFeatures::evalOne()</a>, <a class="el" href="minorPiece_8cc_source.html#l02669">osl::eval::ml::KnightFork::evalOne()</a>, <a class="el" href="minorPiece_8cc_source.html#l00995">osl::eval::ml::PromotedMinorPieces::evalOne()</a>, <a class="el" href="majorPiece_8cc_source.html#l00209">osl::eval::ml::RookEffectBase::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01984">osl::eval::ml::EnterKingDefense::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01637">osl::eval::ml::King25BothSide::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01563">osl::eval::ml::KingMobilitySum::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01425">osl::eval::ml::KingMobility::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01120">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l00993">osl::eval::ml::King25EffectEachBoth::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l00820">osl::eval::ml::King25EffectEach&lt; Stage &gt;::evalOne()</a>, <a class="el" href="king8_8cc_source.html#l01043">osl::eval::ml::AnagumaEmpty::evalOne()</a>, <a class="el" href="eval__pin_8cc_source.html#l00207">osl::eval::ml::CheckShadowPtype::evalOne()</a>, <a class="el" href="eval__pin_8cc_source.html#l00116">osl::eval::ml::PinPtypeAll::evalOne()</a>, <a class="el" href="minorPiece_8h_source.html#l00100">osl::eval::ml::PawnDropBoth::evalWithUpdate()</a>, <a class="el" href="minorPiece_8cc_source.html#l00727">osl::eval::ml::PawnPtypeOPtypeO::evalWithUpdate()</a>, <a class="el" href="kingTable_8cc_source.html#l01319">osl::eval::ml::King3Pieces::evalWithUpdate()</a>, <a class="el" href="kingTable_8cc_source.html#l01154">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::evalWithUpdate()</a>, <a class="el" href="minorPiece_8cc_source.html#l02076">osl::eval::ml::PtypeYPawnY::evalWithUpdateBang()</a>, <a class="el" href="piecePair_8cc_source.html#l00595">osl::eval::ml::PiecePair::evalWithUpdateCompiled()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00224">osl::move_probability::SquareX::fromTo()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00643">osl::move_generator::detail::generateBishopLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00738">osl::move_generator::detail::generateBishopLongMoveNotKing()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00124">osl::move_generator::detail::generateDir()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00202">osl::move_generator::detail::generateDirNotKing()</a>, <a class="el" href="escape___8tcc_source.html#l00019">osl::move_generator::escape::generateDrop()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00528">osl::move_generator::detail::generateRookLongMoveNotKing()</a>, <a class="el" href="boardTable_8h_source.html#l00147">osl::BoardTable::getShort8()</a>, <a class="el" href="neighboring8Direct_8cc_source.html#l00096">osl::effect_util::Neighboring8Direct::hasEffectNaive()</a>, <a class="el" href="progress_8h_source.html#l00113">osl::progress::ml::NewProgress::index()</a>, <a class="el" href="pin_8h_source.html#l00029">osl::eval::ml::Pin::index()</a>, <a class="el" href="piecePair_8cc_source.html#l00420">osl::eval::ml::PiecePair::index()</a>, <a class="el" href="minorPiece_8h_source.html#l01573">osl::eval::ml::GoldAndSilverNearKing::index()</a>, <a class="el" href="minorPiece_8h_source.html#l01523">osl::eval::ml::LanceEffectPieceKingRelative::index()</a>, <a class="el" href="minorPiece_8h_source.html#l00769">osl::eval::ml::PtypeX::index()</a>, <a class="el" href="minorPiece_8h_source.html#l00060">osl::eval::ml::PawnDropBoth::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00488">osl::eval::ml::KingRookBishop::index()</a>, <a class="el" href="kingTable_8h_source.html#l00077">osl::eval::ml::KingPieceRelativeNoSupport::index()</a>, <a class="el" href="kingTable_8h_source.html#l00021">osl::eval::ml::KingPieceRelative::index()</a>, <a class="el" href="kingTable_8cc_source.html#l01096">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::index()</a>, <a class="el" href="kingTable_8cc_source.html#l00795">osl::eval::ml::King25EffectEach&lt; Stage &gt;::index()</a>, <a class="el" href="core_2osl_2eval_2king8_8h_source.html#l00307">osl::eval::ml::KingXBlocked3::index()</a>, <a class="el" href="core_2osl_2eval_2king8_8h_source.html#l00263">osl::eval::ml::KingXBothBlocked::index()</a>, <a class="el" href="king8_8cc_source.html#l01036">osl::eval::ml::AnagumaEmpty::index()</a>, <a class="el" href="king8_8cc_source.html#l00879">osl::eval::ml::KingXBlockedYBase::index()</a>, <a class="el" href="king8_8cc_source.html#l00669">osl::eval::ml::KingXBlockedBase::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00345">osl::eval::ml::BishopEffectBase::index1()</a>, <a class="el" href="majorPiece_8h_source.html#l00205">osl::eval::ml::RookEffectBase::index1()</a>, <a class="el" href="majorPiece_8h_source.html#l00374">osl::eval::ml::BishopEffectBase::index2()</a>, <a class="el" href="majorPiece_8h_source.html#l00234">osl::eval::ml::RookEffectBase::index2()</a>, <a class="el" href="minorPiece_8h_source.html#l01583">osl::eval::ml::GoldAndSilverNearKing::indexCombination()</a>, <a class="el" href="minorPiece_8h_source.html#l00935">osl::eval::ml::NonPawnAttacked::indexK()</a>, <a class="el" href="piecePairKing_8h_source.html#l00044">osl::eval::ml::PiecePairKing::indexKing()</a>, <a class="el" href="kingTable_8h_source.html#l00977">osl::eval::ml::BishopExchangeSilverKing::indexKing()</a>, <a class="el" href="bigramAttack_8h_source.html#l00023">osl::rating::BigramAttack::indexKing()</a>, <a class="el" href="bigramAttack_8h_source.html#l00034">osl::rating::BigramAttack::indexOfMove()</a>, <a class="el" href="progress_8h_source.html#l00167">osl::progress::ml::NewProgress::indexPerEffect()</a>, <a class="el" href="progress_8h_source.html#l00187">osl::progress::ml::NewProgress::indexPerEffectX()</a>, <a class="el" href="progress_8h_source.html#l00177">osl::progress::ml::NewProgress::indexPerEffectY()</a>, <a class="el" href="progress_8h_source.html#l00201">osl::progress::ml::NewProgress::indexRelative()</a>, <a class="el" href="kingTable_8h_source.html#l00984">osl::eval::ml::BishopExchangeSilverKing::indexRook()</a>, <a class="el" href="minorPiece_8h_source.html#l00609">osl::eval::ml::GoldFeatures::indexSideX()</a>, <a class="el" href="kingTable_8h_source.html#l00992">osl::eval::ml::BishopExchangeSilverKing::indexSilver()</a>, <a class="el" href="piecePairKing_8h_source.html#l00040">osl::eval::ml::PiecePairKing::indexWhite()</a>, <a class="el" href="progress_8h_source.html#l00121">osl::progress::ml::NewProgress::indexX()</a>, <a class="el" href="mobility_8h_source.html#l00033">osl::eval::ml::RookMobilityAll::indexX()</a>, <a class="el" href="minorPiece_8h_source.html#l00065">osl::eval::ml::PawnDropBoth::indexX()</a>, <a class="el" href="kingTable_8h_source.html#l00866">osl::eval::ml::King25Mobility::indexX()</a>, <a class="el" href="kingTable_8h_source.html#l00794">osl::eval::ml::King25BothSide::indexX()</a>, <a class="el" href="kingTable_8h_source.html#l00667">osl::eval::ml::King3Pieces::indexX()</a>, <a class="el" href="mobility_8h_source.html#l00050">osl::eval::ml::RookMobilityAll::indexXKingX()</a>, <a class="el" href="progress_8h_source.html#l00138">osl::progress::ml::NewProgress::indexY()</a>, <a class="el" href="minorPiece_8h_source.html#l00053">osl::eval::ml::PawnDropBoth::indexY()</a>, <a class="el" href="majorPiece_8h_source.html#l00096">osl::eval::ml::RookPawnY::indexY()</a>, <a class="el" href="core_2osl_2eval_2king8_8h_source.html#l00326">osl::eval::ml::KingXBlocked3::indexY()</a>, <a class="el" href="core_2osl_2eval_2king8_8h_source.html#l00269">osl::eval::ml::KingXBothBlocked::indexY()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00369">osl::checkmate::EdgeTable::init()</a>, <a class="el" href="simpleState_8cc_source.html#l00020">osl::SimpleState::initPawnMask()</a>, <a class="el" href="minorPiece_8cc_source.html#l02495">osl::eval::ml::BishopRookFork::isBishopForkSquare()</a>, <a class="el" href="king8_8cc_source.html#l00692">osl::eval::ml::KingXBlockedBase::isBlocked()</a>, <a class="el" href="basic__type_8cc_source.html#l00178">isOnBoardSlow()</a>, <a class="el" href="minorPiece_8cc_source.html#l02522">osl::eval::ml::BishopRookFork::isRookForkSquare()</a>, <a class="el" href="checkmate_8cc_source.html#l00025">osl::rating::Threatmate::knight2Step()</a>, <a class="el" href="square_8h_source.html#l00059">osl::rating::RelativeKingX::makeOldX()</a>, <a class="el" href="effect5x3d_8cc_source.html#l00008">osl::progress::Effect5x3d::makeProgress()</a>, <a class="el" href="effect5x3_8cc_source.html#l00026">osl::progress::Effect5x3::makeProgressArea()</a>, <a class="el" href="effect5x3_8cc_source.html#l00199">osl::progress::Effect5x3WithBonus::makeProgressAreaBonus()</a>, <a class="el" href="square_8h_source.html#l00131">osl::rating::SquareX::makeX()</a>, <a class="el" href="square_8h_source.html#l00053">osl::rating::RelativeKingX::makeX()</a>, <a class="el" href="rating_2feature_8h_source.html#l00246">osl::rating::PawnAttack::match()</a>, <a class="el" href="rating_2feature_8h_source.html#l00200">osl::rating::RookDefense::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01490">osl::move_probability::KingBlockade::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01327">osl::move_probability::DropAfterOpposingPawn::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01294">osl::move_probability::OpposingPawn::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00877">osl::move_probability::LanceAttack::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00689">osl::move_probability::PawnAttack::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00291">osl::move_probability::KingRelativeX::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00228">osl::move_probability::SquareX::match()</a>, <a class="el" href="kingTable_8h_source.html#l00735">osl::eval::ml::KingMobility::mobilityDir()</a>, <a class="el" href="offset32_8h_source.html#l00030">osl::Offset32Base&lt; Width, Width2 &gt;::Offset32Base()</a>, <a class="el" href="openingBook_8h_source.html#l00017">osl::book::OMove::OMove()</a>, <a class="el" href="openMidEndingEval_8cc_source.html#l00499">osl::eval::ml::OpenMidEndingEval::OpenMidEndingEval()</a>, <a class="el" href="miniBoard_8cc_source.html#l00016">osl::book::oposition_sort::operator()()</a>, <a class="el" href="compactBoard_8cc_source.html#l00028">osl::book::opiece_sort::operator()()</a>, <a class="el" href="basic__type_8cc_source.html#l00207">osl::operator&lt;&lt;()</a>, <a class="el" href="pin_8h_source.html#l00053">osl::eval::ml::PinPtypeAll::pawnAttack()</a>, <a class="el" href="compactBoard_8cc_source.html#l00007">osl::book::OPiece::position2Bits()</a>, <a class="el" href="progress_8cc_source.html#l00296">osl::progress::ml::NewProgress::progressOne()</a>, <a class="el" href="kanjiMove_8cc_source.html#l00278">osl::record::KanjiMove::selectCandidates()</a>, <a class="el" href="progress_8cc_source.html#l00054">osl::progress::ml::NewProgress::setUp()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00177">osl::progress::Effect5x3Table::setupAttackEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00206">osl::progress::Effect5x3Table::setupDefenseEffect()</a>, <a class="el" href="usi_8cc_source.html#l00009">osl::psn::show()</a>, <a class="el" href="myshogi_8cc_source.html#l00008">osl::record::myshogi::show()</a>, <a class="el" href="ki2_8cc_source.html#l00133">osl::ki2::show()</a>, <a class="el" href="csa_8cc_source.html#l00106">osl::csa::show()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00213">osl::checkmate::ImmediateCheckmate::slowHasCheckmateMoveDirPiece()</a>, <a class="el" href="piecePair_8cc_source.html#l00538">osl::eval::ml::PiecePair::sum12()</a>, <a class="el" href="progress_8cc_source.html#l00336">osl::progress::ml::NewProgress::updateAttack5x5PiecesAndState()</a>, <a class="el" href="feature___8cc_source.html#l00025">osl::move_probability::PatternCommon::updateCacheOne()</a>, <a class="el" href="openMidEndingEval_8h_source.html#l00184">osl::eval::ml::OpenMidEndingEval::updateGoldSilverNearKing()</a>, <a class="el" href="openMidEndingEval_8cc_source.html#l00769">osl::eval::ml::OpenMidEndingEval::updateSub()</a>, と <a class="el" href="piecePair_8cc_source.html#l00517">osl::eval::ml::PiecePair::valueCompiled()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5371aee4ccda30cd1f8fe804193de564"></a><!-- doxytag: member="osl::Square::y" ref="a5371aee4ccda30cd1f8fe804193de564" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Square::y </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>将棋としてのY座標を返す. </p>
+<p>Squareの内部表現に依存しない． </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">564</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="piecePairKing_8cc_source.html#l00087">osl::eval::ml::PiecePairKing::add()</a>, <a class="el" href="majorPiece_8cc_source.html#l01439">osl::eval::ml::AttackMajorsInBase::addOne()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01437">osl::move_probability::King5x5Ptype::addOne()</a>, <a class="el" href="piecePairKing_8cc_source.html#l00165">osl::eval::ml::PiecePairKing::addSub()</a>, <a class="el" href="piecePair_8cc_source.html#l00572">osl::eval::ml::PiecePair::adjust12()</a>, <a class="el" href="centering5x3_8cc_source.html#l00041">osl::Centering5x3::adjustCenterNaive()</a>, <a class="el" href="centering3x3_8cc_source.html#l00037">osl::Centering3x3::adjustCenterNaive()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00096">osl::move_generator::detail::blockingU()</a>, <a class="el" href="boardMask_8cc_source.html#l00064">osl::container::BoardMaskTable5x3Center::BoardMaskTable5x3Center()</a>, <a class="el" href="ptypeTraits_8h_source.html#l00364">osl::PtypePlayerTraits&lt; T, P &gt;::canDropTo()</a>, <a class="el" href="ptypeTable_8h_source.html#l00068">osl::PtypeTable::canDropTo()</a>, <a class="el" href="shouldPromoteCut_8h_source.html#l00019">osl::ShouldPromoteCut::canIgnore()</a>, <a class="el" href="minorPiece_8cc_source.html#l00423">osl::eval::ml::GoldFeatures::canRetreat()</a>, <a class="el" href="minorPiece_8cc_source.html#l00335">osl::eval::ml::SilverFeatures::canRetreat()</a>, <a class="el" href="kisen_8cc_source.html#l00013">osl::record::KisenUtils::convertSquare()</a>, <a class="el" href="lanceMobility_8h_source.html#l00042">osl::mobility::LanceMobility::countAll()</a>, <a class="el" href="bishopMobility_8h_source.html#l00046">osl::mobility::BishopMobility::countAll()</a>, <a class="el" href="bishopMobility_8h_source.html#l00074">osl::mobility::BishopMobility::countAllDir()</a>, <a class="el" href="majorPiece_8cc_source.html#l00863">osl::eval::ml::NumPiecesBetweenBishopAndKing::countBetween()</a>, <a class="el" href="kingTable_8cc_source.html#l00404">osl::eval::ml::King25Effect::countEffectAndPieces()</a>, <a class="el" href="kingTable_8cc_source.html#l00514">osl::eval::ml::King25EffectBoth::countEffectAndPiecesBoth()</a>, <a class="el" href="rookMobility_8h_source.html#l00044">osl::mobility::RookMobility::countVerticalAll()</a>, <a class="el" href="numSimpleEffect_8h_source.html#l00089">osl::effect::NumSimpleEffectTable::doEffectLong()</a>, <a class="el" href="minorPiece_8cc_source.html#l02046">osl::eval::ml::PtypeYPawnY::eval()</a>, <a class="el" href="minorPiece_8cc_source.html#l01386">osl::eval::ml::KnightHead::eval()</a>, <a class="el" href="minorPiece_8cc_source.html#l00692">osl::eval::ml::PawnPtypeOPtypeO::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01353">osl::eval::ml::BishopSilverKnight::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01269">osl::eval::ml::RookSilverKnight::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l01104">osl::eval::ml::RookRookPiece::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00933">osl::eval::ml::BishopBishopPiece::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00707">osl::eval::ml::BishopHead::eval()</a>, <a class="el" href="majorPiece_8cc_source.html#l00398">osl::eval::ml::RookPromoteDefense::eval()</a>, <a class="el" href="minorPiece_8h_source.html#l00640">osl::eval::ml::GoldFeatures::evalOne()</a>, <a class="el" href="minorPiece_8h_source.html#l00553">osl::eval::ml::SilverFeatures::evalOne()</a>, <a class="el" href="minorPiece_8cc_source.html#l02669">osl::eval::ml::KnightFork::evalOne()</a>, <a class="el" href="majorPiece_8cc_source.html#l00209">osl::eval::ml::RookEffectBase::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01984">osl::eval::ml::EnterKingDefense::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01637">osl::eval::ml::King25BothSide::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01563">osl::eval::ml::KingMobilitySum::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01425">osl::eval::ml::KingMobility::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l01120">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l00993">osl::eval::ml::King25EffectEachBoth::evalOne()</a>, <a class="el" href="kingTable_8cc_source.html#l00820">osl::eval::ml::King25EffectEach&lt; Stage &gt;::evalOne()</a>, <a class="el" href="king8_8cc_source.html#l01043">osl::eval::ml::AnagumaEmpty::evalOne()</a>, <a class="el" href="eval__pin_8cc_source.html#l00207">osl::eval::ml::CheckShadowPtype::evalOne()</a>, <a class="el" href="eval__pin_8cc_source.html#l00116">osl::eval::ml::PinPtypeAll::evalOne()</a>, <a class="el" href="minorPiece_8cc_source.html#l00727">osl::eval::ml::PawnPtypeOPtypeO::evalWithUpdate()</a>, <a class="el" href="kingTable_8cc_source.html#l01319">osl::eval::ml::King3Pieces::evalWithUpdate()</a>, <a class="el" href="kingTable_8cc_source.html#l01154">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::evalWithUpdate()</a>, <a class="el" href="kingTable_8cc_source.html#l00351">osl::eval::ml::PtypeYY::evalWithUpdate()</a>, <a class="el" href="piecePairKing_8cc_source.html#l00214">osl::eval::ml::PiecePairKing::evalWithUpdateBang()</a>, <a class="el" href="minorPiece_8cc_source.html#l02076">osl::eval::ml::PtypeYPawnY::evalWithUpdateBang()</a>, <a class="el" href="piecePair_8cc_source.html#l00595">osl::eval::ml::PiecePair::evalWithUpdateCompiled()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00196">osl::move_probability::SquareY::fromTo()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00643">osl::move_generator::detail::generateBishopLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00738">osl::move_generator::detail::generateBishopLongMoveNotKing()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00212">osl::move_generator::piece_on_board::generateLance()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00373">osl::move_generator::detail::generateOpenOrCapture()</a>, <a class="el" href="pieceOnBoard_8h_source.html#l00073">osl::move_generator::PieceOnBoard&lt; Action, noCapturePromote &gt;::generatePiecePtypeUnsafe()</a>, <a class="el" href="pieceOnBoard_8h_source.html#l00025">osl::move_generator::PieceOnBoard&lt; Action, noCapturePromote &gt;::generatePieceUnsafe()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00412">osl::move_generator::detail::generateRookLongMove()</a>, <a class="el" href="addEffectWithEffect_8tcc_source.html#l00528">osl::move_generator::detail::generateRookLongMoveNotKing()</a>, <a class="el" href="boardTable_8h_source.html#l00147">osl::BoardTable::getShort8()</a>, <a class="el" href="neighboring8Direct_8cc_source.html#l00096">osl::effect_util::Neighboring8Direct::hasEffectNaive()</a>, <a class="el" href="basic__type_8h_source.html#l01280">osl::Move::ignoreUnpromote()</a>, <a class="el" href="progress_8h_source.html#l00113">osl::progress::ml::NewProgress::index()</a>, <a class="el" href="pin_8h_source.html#l00029">osl::eval::ml::Pin::index()</a>, <a class="el" href="eval_2pieceStand_8h_source.html#l00122">osl::eval::ml::PieceStandY::index()</a>, <a class="el" href="piecePair_8cc_source.html#l00420">osl::eval::ml::PiecePair::index()</a>, <a class="el" href="minorPiece_8h_source.html#l01573">osl::eval::ml::GoldAndSilverNearKing::index()</a>, <a class="el" href="minorPiece_8h_source.html#l01523">osl::eval::ml::LanceEffectPieceKingRelative::index()</a>, <a class="el" href="minorPiece_8h_source.html#l00747">osl::eval::ml::PtypeY::index()</a>, <a class="el" href="minorPiece_8h_source.html#l00702">osl::eval::ml::KnightAdvance::index()</a>, <a class="el" href="minorPiece_8h_source.html#l00501">osl::eval::ml::PawnAdvanceUtil::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00556">osl::eval::ml::RookRook::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00488">osl::eval::ml::KingRookBishop::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00090">osl::eval::ml::RookPawnY::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00023">osl::eval::ml::MajorY&lt; true, ROOK &gt;::index()</a>, <a class="el" href="kingTable_8h_source.html#l00113">osl::eval::ml::PtypeYY::index()</a>, <a class="el" href="kingTable_8h_source.html#l00077">osl::eval::ml::KingPieceRelativeNoSupport::index()</a>, <a class="el" href="kingTable_8h_source.html#l00021">osl::eval::ml::KingPieceRelative::index()</a>, <a class="el" href="kingTable_8cc_source.html#l01096">osl::eval::ml::King25EmptyAbs&lt; Opening &gt;::index()</a>, <a class="el" href="kingTable_8cc_source.html#l00795">osl::eval::ml::King25EffectEach&lt; Stage &gt;::index()</a>, <a class="el" href="king8_8cc_source.html#l01036">osl::eval::ml::AnagumaEmpty::index()</a>, <a class="el" href="king8_8cc_source.html#l00879">osl::eval::ml::KingXBlockedYBase::index()</a>, <a class="el" href="majorPiece_8h_source.html#l00345">osl::eval::ml::BishopEffectBase::index1()</a>, <a class="el" href="majorPiece_8h_source.html#l00205">osl::eval::ml::RookEffectBase::index1()</a>, <a class="el" href="majorPiece_8h_source.html#l00374">osl::eval::ml::BishopEffectBase::index2()</a>, <a class="el" href="majorPiece_8h_source.html#l00234">osl::eval::ml::RookEffectBase::index2()</a>, <a class="el" href="minorPiece_8h_source.html#l01583">osl::eval::ml::GoldAndSilverNearKing::indexCombination()</a>, <a class="el" href="minorPiece_8h_source.html#l00935">osl::eval::ml::NonPawnAttacked::indexK()</a>, <a class="el" href="piecePairKing_8h_source.html#l00044">osl::eval::ml::PiecePairKing::indexKing()</a>, <a class="el" href="kingTable_8h_source.html#l00977">osl::eval::ml::BishopExchangeSilverKing::indexKing()</a>, <a class="el" href="bigramAttack_8h_source.html#l00023">osl::rating::BigramAttack::indexKing()</a>, <a class="el" href="bigramAttack_8h_source.html#l00034">osl::rating::BigramAttack::indexOfMove()</a>, <a class="el" href="progress_8h_source.html#l00167">osl::progress::ml::NewProgress::indexPerEffect()</a>, <a class="el" href="progress_8h_source.html#l00187">osl::progress::ml::NewProgress::indexPerEffectX()</a>, <a class="el" href="progress_8h_source.html#l00177">osl::progress::ml::NewProgress::indexPerEffectY()</a>, <a class="el" href="piecePairKing_8h_source.html#l00059">osl::eval::ml::PiecePairKing::indexPiece()</a>, <a class="el" href="progress_8h_source.html#l00201">osl::progress::ml::NewProgress::indexRelative()</a>, <a class="el" href="minorPiece_8h_source.html#l00605">osl::eval::ml::GoldFeatures::indexRetreat()</a>, <a class="el" href="minorPiece_8h_source.html#l00545">osl::eval::ml::SilverFeatures::indexRetreat()</a>, <a class="el" href="kingTable_8h_source.html#l00984">osl::eval::ml::BishopExchangeSilverKing::indexRook()</a>, <a class="el" href="minorPiece_8h_source.html#l00614">osl::eval::ml::GoldFeatures::indexSideY()</a>, <a class="el" href="kingTable_8h_source.html#l00992">osl::eval::ml::BishopExchangeSilverKing::indexSilver()</a>, <a class="el" href="piecePairKing_8h_source.html#l00040">osl::eval::ml::PiecePairKing::indexWhite()</a>, <a class="el" href="progress_8h_source.html#l00121">osl::progress::ml::NewProgress::indexX()</a>, <a class="el" href="progress_8h_source.html#l00138">osl::progress::ml::NewProgress::indexY()</a>, <a class="el" href="mobility_8h_source.html#l00042">osl::eval::ml::RookMobilityAll::indexY()</a>, <a class="el" href="minorPiece_8h_source.html#l00901">osl::eval::ml::PromotedMinorPieces::indexY()</a>, <a class="el" href="minorPiece_8h_source.html#l00053">osl::eval::ml::PawnDropBoth::indexY()</a>, <a class="el" href="majorPiece_8h_source.html#l00096">osl::eval::ml::RookPawnY::indexY()</a>, <a class="el" href="kingTable_8h_source.html#l00882">osl::eval::ml::King25Mobility::indexY()</a>, <a class="el" href="kingTable_8h_source.html#l00821">osl::eval::ml::King25BothSide::indexY()</a>, <a class="el" href="kingTable_8h_source.html#l00653">osl::eval::ml::King3Pieces::indexY()</a>, <a class="el" href="core_2osl_2eval_2king8_8h_source.html#l00326">osl::eval::ml::KingXBlocked3::indexY()</a>, <a class="el" href="core_2osl_2eval_2king8_8h_source.html#l00269">osl::eval::ml::KingXBothBlocked::indexY()</a>, <a class="el" href="king8_8cc_source.html#l00089">osl::eval::ml::King8Effect::indexY()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00369">osl::checkmate::EdgeTable::init()</a>, <a class="el" href="minorPiece_8cc_source.html#l02495">osl::eval::ml::BishopRookFork::isBishopForkSquare()</a>, <a class="el" href="king8_8cc_source.html#l00692">osl::eval::ml::KingXBlockedBase::isBlocked()</a>, <a class="el" href="basic__type_8cc_source.html#l00178">isOnBoardSlow()</a>, <a class="el" href="minorPiece_8cc_source.html#l02522">osl::eval::ml::BishopRookFork::isRookForkSquare()</a>, <a class="el" href="checkmate_8cc_source.html#l00025">osl::rating::Threatmate::knight2Step()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00259">osl::checkmate::ProofNumberTable::libertyAfterAllMove()</a>, <a class="el" href="square_8h_source.html#l00099">osl::rating::RelativeKingY::makeOldY()</a>, <a class="el" href="effect5x3d_8cc_source.html#l00008">osl::progress::Effect5x3d::makeProgress()</a>, <a class="el" href="effect5x3_8cc_source.html#l00026">osl::progress::Effect5x3::makeProgressArea()</a>, <a class="el" href="effect5x3_8cc_source.html#l00199">osl::progress::Effect5x3WithBonus::makeProgressAreaBonus()</a>, <a class="el" href="square_8h_source.html#l00153">osl::rating::SquareY::makeY()</a>, <a class="el" href="square_8h_source.html#l00090">osl::rating::RelativeKingY::makeY()</a>, <a class="el" href="rating_2feature_8h_source.html#l00200">osl::rating::RookDefense::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00877">osl::move_probability::LanceAttack::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00255">osl::move_probability::KingRelativeY::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00200">osl::move_probability::SquareY::match()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00665">osl::move_probability::PawnAttack::matchPtype()</a>, <a class="el" href="ptypeTraits_8h_source.html#l00379">osl::PtypePlayerTraits&lt; T, P &gt;::mayPromote()</a>, <a class="el" href="kingTable_8h_source.html#l00735">osl::eval::ml::KingMobility::mobilityDir()</a>, <a class="el" href="offset32_8h_source.html#l00030">osl::Offset32Base&lt; Width, Width2 &gt;::Offset32Base()</a>, <a class="el" href="openingBook_8h_source.html#l00017">osl::book::OMove::OMove()</a>, <a class="el" href="openMidEndingEval_8cc_source.html#l00499">osl::eval::ml::OpenMidEndingEval::OpenMidEndingEval()</a>, <a class="el" href="miniBoard_8cc_source.html#l00016">osl::book::oposition_sort::operator()()</a>, <a class="el" href="compactBoard_8cc_source.html#l00028">osl::book::opiece_sort::operator()()</a>, <a class="el" href="basic__type_8cc_source.html#l00207">osl::operator&lt;&lt;()</a>, <a class="el" href="compactBoard_8cc_source.html#l00007">osl::book::OPiece::position2Bits()</a>, <a class="el" href="progress_8cc_source.html#l00296">osl::progress::ml::NewProgress::progressOne()</a>, <a class="el" href="kanjiMove_8cc_source.html#l00278">osl::record::KanjiMove::selectCandidates()</a>, <a class="el" href="progress_8cc_source.html#l00054">osl::progress::ml::NewProgress::setUp()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00177">osl::progress::Effect5x3Table::setupAttackEffect()</a>, <a class="el" href="effect5x3Table_8cc_source.html#l00206">osl::progress::Effect5x3Table::setupDefenseEffect()</a>, <a class="el" href="usi_8cc_source.html#l00009">osl::psn::show()</a>, <a class="el" href="myshogi_8cc_source.html#l00008">osl::record::myshogi::show()</a>, <a class="el" href="ki2_8cc_source.html#l00133">osl::ki2::show()</a>, <a class="el" href="csa_8cc_source.html#l00106">osl::csa::show()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l00054">osl::move_probability::CheckFeature::sign()</a>, <a class="el" href="immediateCheckmate_8tcc_source.html#l00213">osl::checkmate::ImmediateCheckmate::slowHasCheckmateMoveDirPiece()</a>, <a class="el" href="piecePairKing_8cc_source.html#l00127">osl::eval::ml::PiecePairKing::sub()</a>, <a class="el" href="piecePair_8cc_source.html#l00538">osl::eval::ml::PiecePair::sum12()</a>, <a class="el" href="progress_8cc_source.html#l00336">osl::progress::ml::NewProgress::updateAttack5x5PiecesAndState()</a>, <a class="el" href="feature___8cc_source.html#l00025">osl::move_probability::PatternCommon::updateCacheOne()</a>, <a class="el" href="openMidEndingEval_8h_source.html#l00184">osl::eval::ml::OpenMidEndingEval::updateGoldSilverNearKing()</a>, <a class="el" href="minorPiece_8cc_source.html#l02787">osl::eval::ml::KnightFork::updateSquares()</a>, <a class="el" href="openMidEndingEval_8cc_source.html#l00769">osl::eval::ml::OpenMidEndingEval::updateSub()</a>, と <a class="el" href="piecePair_8cc_source.html#l00517">osl::eval::ml::PiecePair::valueCompiled()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ab290692ba047636d46b8eed320c3ef6a"></a><!-- doxytag: member="osl::Square::y1" ref="ab290692ba047636d46b8eed320c3ef6a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::Square::y1 </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>y+1を返す </p>
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html">568</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="pieceOnBoard_8tcc_source.html#l00022">osl::move_generator::piece_on_board::generateLong()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7cff27fd5829a8da8d3a8d018d376e72"></a><!-- doxytag: member="osl::Square::yEq" ref="a7cff27fd5829a8da8d3a8d018d376e72" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::Square::yEq </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00723">723</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ptypeTraits_8h_source.html#l00426">osl::PtypePlayerTraits&lt; T, P &gt;::checkPromote()</a>, と <a class="el" href="ptypeTraits_8h_source.html#l00393">osl::PtypePlayerTraits&lt; T, P &gt;::mustPromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5a9fc9e14990189030169ffb49b84c35"></a><!-- doxytag: member="osl::Square::yGe" ref="a5a9fc9e14990189030169ffb49b84c35" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::enable_if&lt;Y!=7,bool&gt;::type osl::Square::yGe </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00735">735</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ptypeTraits_8h_source.html#l00409">osl::PtypePlayerTraits&lt; T, P &gt;::canPromote()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00289">osl::move_generator::piece_on_board::generatePawn()</a>, <a class="el" href="ptypeTraits_8h_source.html#l00393">osl::PtypePlayerTraits&lt; T, P &gt;::mustPromote()</a>, と <a class="el" href="ptypeTraits_8h_source.html#l00444">osl::PtypePlayerTraits&lt; T, P &gt;::noPromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a523ea6d15473f753c26c0634f32671b1"></a><!-- doxytag: member="osl::Square::yGe" ref="a523ea6d15473f753c26c0634f32671b1" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::enable_if&lt;Y==7,bool&gt;::type osl::Square::yGe </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00739">739</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="af3db812c80c8400041da61848a8db3b2"></a><!-- doxytag: member="osl::Square::yLe" ref="af3db812c80c8400041da61848a8db3b2" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::enable_if&lt;Y!=2,bool&gt;::type osl::Square::yLe </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00727">727</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ptypeTraits_8h_source.html#l00409">osl::PtypePlayerTraits&lt; T, P &gt;::canPromote()</a>, <a class="el" href="pieceOnBoard_8tcc_source.html#l00289">osl::move_generator::piece_on_board::generatePawn()</a>, <a class="el" href="ptypeTraits_8h_source.html#l00393">osl::PtypePlayerTraits&lt; T, P &gt;::mustPromote()</a>, と <a class="el" href="ptypeTraits_8h_source.html#l00444">osl::PtypePlayerTraits&lt; T, P &gt;::noPromote()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a309acc398aa576cc76a7736e70426627"></a><!-- doxytag: member="osl::Square::yLe" ref="a309acc398aa576cc76a7736e70426627" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Y&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::enable_if&lt;Y==2,bool&gt;::type osl::Square::yLe </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00731">731</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="ab1352dae6999f2be6c21538073b81e18"></a><!-- doxytag: member="osl::Square::square" ref="ab1352dae6999f2be6c21538073b81e18" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int <a class="el" href="classosl_1_1Square.html#ab1352dae6999f2be6c21538073b81e18">osl::Square::square</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="basic__type_8h_source.html">basic_type.h</a> の <a class="el" href="basic__type_8h_source.html#l00530">530</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="basic__type_8h_source.html#l00571">indexForOffset32()</a>, <a class="el" href="move__probability_2feature_8h_source.html#l01171">osl::move_probability::LureDefender::match()</a>, と <a class="el" href="basic__type_8h_source.html#l00531">Square()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="basic__type_8h_source.html">basic_type.h</a></li>
+<li><a class="el" href="basic__type_8cc_source.html">basic_type.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:44に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

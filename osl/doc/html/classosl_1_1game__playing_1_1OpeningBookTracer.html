@@ -1,0 +1,221 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::game_playing::OpeningBookTracer</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1game__playing.html">game_playing</a>::<a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html">OpeningBookTracer</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::game_playing::OpeningBookTracer</h1><!-- doxytag: class="osl::game_playing::OpeningBookTracer" -->定跡の追跡  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="openingBookTracer_8h-source.html">openingBookTracer.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::game_playing::OpeningBookTracerに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1game__playing_1_1OpeningBookTracer__inherit__graph.gif" border="0" usemap="#osl_1_1game__playing_1_1OpeningBookTracer__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1game__playing_1_1OpeningBookTracer__inherit__map">
+<area shape="rect" href="classosl_1_1game__playing_1_1NullBook.html" title="定跡無し" alt="" coords="344,5,544,32"><area shape="rect" href="classosl_1_1game__playing_1_1RecordTracer.html" title="vector&lt;Moves&gt;の追跡" alt="" coords="332,56,556,83"><area shape="rect" href="classosl_1_1game__playing_1_1WeightTracer.html" title="WeightedBookの追跡" alt="" coords="332,107,556,133"><area shape="rect" href="classosl_1_1game__playing_1_1WinCountTracer.html" title="WinCountBookの追跡" alt="" coords="323,157,565,184"><area shape="rect" href="classosl_1_1game__playing_1_1DeterminateWeightTracer.html" title="osl::game_playing::DeterminateWeightTracer" alt="" coords="615,107,919,133"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1game__playing_1_1OpeningBookTracer-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html#493638f4831ef22042de8f2bea5eabfc">~OpeningBookTracer</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual <a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html">OpeningBookTracer</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html#b5d087cfd1065df8f7937af506b4c457">clone</a> () const =0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">new したものを返す  <a href="#b5d087cfd1065df8f7937af506b4c457"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html#b868c4553ef19b2f050f5bf2f8cf8bbe">update</a> (<a class="el" href="classosl_1_1Move.html">Move</a>)=0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">指した手に対応して状態を更新する．  <a href="#b868c4553ef19b2f050f5bf2f8cf8bbe"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual const <a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html#4b0455e3008d6a82744a585c6f5abbf1">selectMove</a> () const =0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">良い手を探す．状態は更新しない．  <a href="#4b0455e3008d6a82744a585c6f5abbf1"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html#7f9b9b02d633e461ac34a7e0a72601cc">isOutOfBook</a> () const =0</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html#c20944eba1bbd3594b80c8bb8bc53593">popMove</a> ()=0</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">一手前の状態に戻す  <a href="#c20944eba1bbd3594b80c8bb8bc53593"></a><br></td></tr>
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+定跡の追跡 
+<p> <a class="el" href="openingBookTracer_8h-source.html">openingBookTracer.h</a> の <a class="el" href="openingBookTracer_8h-source.html#l00015">15</a> 行で定義されています。</p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="493638f4831ef22042de8f2bea5eabfc"></a><!-- doxytag: member="osl::game_playing::OpeningBookTracer::~OpeningBookTracer" ref="493638f4831ef22042de8f2bea5eabfc" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::game_playing::OpeningBookTracer::~OpeningBookTracer           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="openingBookTracer_8cc-source.html">openingBookTracer.cc</a> の <a class="el" href="openingBookTracer_8cc-source.html#l00006">6</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="b5d087cfd1065df8f7937af506b4c457"></a><!-- doxytag: member="osl::game_playing::OpeningBookTracer::clone" ref="b5d087cfd1065df8f7937af506b4c457" args="() const =0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classosl_1_1game__playing_1_1OpeningBookTracer.html">OpeningBookTracer</a>* osl::game_playing::OpeningBookTracer::clone           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+new したものを返す 
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1NullBook.html#7875274ad6b2a0bbaccbe4216c0018d8">osl::game_playing::NullBook</a>, <a class="el" href="classosl_1_1game__playing_1_1RecordTracer.html#fdfc8032feb7c394564fb58e4b7ee5ec">osl::game_playing::RecordTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1WeightTracer.html#b91b1add79b5d05bebd9feb30360bfc3">osl::game_playing::WeightTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1DeterminateWeightTracer.html#c322bf9ba2e49282a1a387d122f1d5c8">osl::game_playing::DeterminateWeightTracer</a>, と <a class="el" href="classosl_1_1game__playing_1_1WinCountTracer.html#74589e682c435bffaa097d2f5eeab766">osl::game_playing::WinCountTracer</a>で実装されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b868c4553ef19b2f050f5bf2f8cf8bbe"></a><!-- doxytag: member="osl::game_playing::OpeningBookTracer::update" ref="b868c4553ef19b2f050f5bf2f8cf8bbe" args="(Move)=0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void osl::game_playing::OpeningBookTracer::update           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+指した手に対応して状態を更新する． 
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1NullBook.html#d5c6ebbec662945f92c99c7eabc8f359">osl::game_playing::NullBook</a>, <a class="el" href="classosl_1_1game__playing_1_1RecordTracer.html#0b99f4183f3e49c8e0f160da07bf17d9">osl::game_playing::RecordTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1WeightTracer.html#6e4476be2977476ca739e15cc6cd008e">osl::game_playing::WeightTracer</a>, と <a class="el" href="classosl_1_1game__playing_1_1WinCountTracer.html#ea830f4c29b86df33b9cefc0d1ead520">osl::game_playing::WinCountTracer</a>で実装されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4b0455e3008d6a82744a585c6f5abbf1"></a><!-- doxytag: member="osl::game_playing::OpeningBookTracer::selectMove" ref="4b0455e3008d6a82744a585c6f5abbf1" args="() const =0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const <a class="el" href="classosl_1_1Move.html">Move</a> osl::game_playing::OpeningBookTracer::selectMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+良い手を探す．状態は更新しない． 
+<p>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>定跡をはずれたら <a class="el" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID()</a> </dd></dl>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1NullBook.html#7e105206105e37e7e7f71c516b5dedeb">osl::game_playing::NullBook</a>, <a class="el" href="classosl_1_1game__playing_1_1RecordTracer.html#8cf1ac92a18e332144cde575932a7ffa">osl::game_playing::RecordTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1WeightTracer.html#ddf0719f67586cb8bb866d83264863d8">osl::game_playing::WeightTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1DeterminateWeightTracer.html#fd21a676250c336abe250cf74d2c2571">osl::game_playing::DeterminateWeightTracer</a>, と <a class="el" href="classosl_1_1game__playing_1_1WinCountTracer.html#6de69e527efbacda740d13bffc0fbcc3">osl::game_playing::WinCountTracer</a>で実装されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7f9b9b02d633e461ac34a7e0a72601cc"></a><!-- doxytag: member="osl::game_playing::OpeningBookTracer::isOutOfBook" ref="7f9b9b02d633e461ac34a7e0a72601cc" args="() const =0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool osl::game_playing::OpeningBookTracer::isOutOfBook           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1NullBook.html#519a6ad37b8cef3f2494debc5a080c1b">osl::game_playing::NullBook</a>, <a class="el" href="classosl_1_1game__playing_1_1RecordTracer.html#e3dcffa118b9d9e54e9a6b302308eb87">osl::game_playing::RecordTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1WeightTracer.html#36f32b2e317e0ff41a487736911609c3">osl::game_playing::WeightTracer</a>, と <a class="el" href="classosl_1_1game__playing_1_1WinCountTracer.html#6b75b4b170ee1d6148319130ed828b5c">osl::game_playing::WinCountTracer</a>で実装されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c20944eba1bbd3594b80c8bb8bc53593"></a><!-- doxytag: member="osl::game_playing::OpeningBookTracer::popMove" ref="c20944eba1bbd3594b80c8bb8bc53593" args="()=0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void osl::game_playing::OpeningBookTracer::popMove           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+一手前の状態に戻す 
+<p>
+
+<p><a class="el" href="classosl_1_1game__playing_1_1NullBook.html#e40374e1466acf4e582ed23a89d1c91a">osl::game_playing::NullBook</a>, <a class="el" href="classosl_1_1game__playing_1_1RecordTracer.html#da60c70d91db9dca0e2d1c2321b8b9da">osl::game_playing::RecordTracer</a>, <a class="el" href="classosl_1_1game__playing_1_1WeightTracer.html#cc15a250c202d02c0ec9998b160a6ee4">osl::game_playing::WeightTracer</a>, と <a class="el" href="classosl_1_1game__playing_1_1WinCountTracer.html#e43608606e152c4cd3b1535858b5138d">osl::game_playing::WinCountTracer</a>で実装されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="openingBookTracer_8h-source.html">openingBookTracer.h</a><li><a class="el" href="openingBookTracer_8cc-source.html">openingBookTracer.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:16 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>effectContent.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>effectContent.h</h1><a href="effectContent_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* effectContent.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _EFFECTCONTENT_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _EFFECTCONTENT_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="offset_8h.html">osl/offset.h</a>"</span>
+<a name="l00007"></a>00007 
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a><a class="code" href="classosl_1_1EffectContent.html">00010</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1EffectContent.html">EffectContent</a>
+<a name="l00011"></a>00011   {
+<a name="l00012"></a><a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">00012</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>;
+<a name="l00013"></a><a class="code" href="classosl_1_1EffectContent.html#a79b9b8f6f8047b8c90b4dfdf03cda797">00013</a>     <a class="code" href="classosl_1_1EffectContent.html#a0a464b2f98ffffba517108f7bcbc1310">EffectContent</a>(<span class="keywordtype">int</span> value) : <a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>(value)
+<a name="l00014"></a>00014     {
+<a name="l00015"></a>00015     }
+<a name="l00016"></a>00016   <span class="keyword">public</span>:
+<a name="l00017"></a><a class="code" href="classosl_1_1EffectContent.html#a0a464b2f98ffffba517108f7bcbc1310">00017</a>     <a class="code" href="classosl_1_1EffectContent.html#a0a464b2f98ffffba517108f7bcbc1310">EffectContent</a>() : <a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>(0)
+<a name="l00018"></a>00018     {
+<a name="l00019"></a>00019     }
+<a name="l00020"></a><a class="code" href="classosl_1_1EffectContent.html#a014ae894d0306e52e1b5418056ba9779">00020</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1EffectContent.html#a0a464b2f98ffffba517108f7bcbc1310">EffectContent</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>)
+<a name="l00021"></a>00021       : <a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>(offset.<a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">intValue</a>() &lt;&lt; 1)
+<a name="l00022"></a>00022     {
+<a name="l00023"></a>00023     }
+<a name="l00024"></a><a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">00024</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> <a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">DIRECT</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1EffectContent.html#a0a464b2f98ffffba517108f7bcbc1310">EffectContent</a>(1); }
+<a name="l00028"></a><a class="code" href="classosl_1_1EffectContent.html#a8566d494425e5d11cc62edcba1996ac1">00028</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> <a class="code" href="classosl_1_1EffectContent.html#af9819c56fe81cbef8e36ca4e905d3f4b">DIRECT</a>(<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>) { 
+<a name="l00029"></a>00029       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1EffectContent.html#a0a464b2f98ffffba517108f7bcbc1310">EffectContent</a>((offset.<a class="code" href="classosl_1_1Offset.html#a4441fd6f1ab4ae91e3b64a2144116c85">intValue</a>() &lt;&lt; 1)|1); 
+<a name="l00030"></a>00030     }
+<a name="l00034"></a><a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b">00034</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>; }
+<a name="l00038"></a><a class="code" href="classosl_1_1EffectContent.html#a2167f9602369cdf64561f98d1a10e707">00038</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1EffectContent.html#a2167f9602369cdf64561f98d1a10e707" title="短い利きがある．長い利きの隣も含む">hasUnblockableEffect</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a> &amp; 1); }
+<a name="l00044"></a><a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7">00044</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> <a class="code" href="classosl_1_1EffectContent.html#afd8cc8f586c85c68a7bb6e33a74c3ab7" title="返り値が0なら長い利きがない, 0以外なら辿るのに必要なoffset (2005/3/25 に仕様変更...">offset</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1Offset.html#ab68d70d85d39bd7cbce6c5084be20ca9">Offset::makeDirect</a>(<a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a> &gt;&gt; 1); }
+<a name="l00048"></a><a class="code" href="classosl_1_1EffectContent.html#aa0712d65956d7773260aa35174381038">00048</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1EffectContent.html#aa0712d65956d7773260aa35174381038" title="2005/3/25に変更.">hasBlockableEffect</a>()<span class="keyword"> const </span>{ 
+<a name="l00049"></a>00049       <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a> &amp; (-<a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>) &amp; ~1) != 0;
+<a name="l00050"></a>00050     }
+<a name="l00051"></a><a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">00051</a>     <span class="keywordtype">int</span> <a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">intValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1EffectContent.html#ad3878d74f81e5bdae91c2af4a2fd5ffe">effect</a>; }
+<a name="l00052"></a>00052   };
+<a name="l00053"></a>00053 
+<a name="l00054"></a><a class="code" href="namespaceosl.html#a70422d432ea203293983c215f392ca94">00054</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a70422d432ea203293983c215f392ca94">operator==</a>(<a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> l, <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> r)
+<a name="l00055"></a>00055   {
+<a name="l00056"></a>00056     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">intValue</a>() == r.<a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">intValue</a>();
+<a name="l00057"></a>00057   }
+<a name="l00058"></a><a class="code" href="namespaceosl.html#a6c9d63268b3baf0225f14dcbc1ff1daa">00058</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a6c9d63268b3baf0225f14dcbc1ff1daa">operator!=</a>(<a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> l, <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> r)
+<a name="l00059"></a>00059   {
+<a name="l00060"></a>00060     <span class="keywordflow">return</span> ! (l == r);
+<a name="l00061"></a>00061   }
+<a name="l00062"></a><a class="code" href="namespaceosl.html#a51efc781e222e1b769630d1eaf6a40e3">00062</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a51efc781e222e1b769630d1eaf6a40e3">operator&lt;</a>(<a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> l, <a class="code" href="classosl_1_1EffectContent.html">EffectContent</a> r)
+<a name="l00063"></a>00063   {
+<a name="l00064"></a>00064     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">intValue</a>() &lt; r.<a class="code" href="classosl_1_1EffectContent.html#aa1b9f2e7f887d0b4e4a810571a891379">intValue</a>();
+<a name="l00065"></a>00065   }
+<a name="l00066"></a>00066   
+<a name="l00067"></a>00067 } <span class="comment">// namespace osl</span>
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="preprocessor">#endif </span><span class="comment">/* _EFFECTCONTENT_H */</span>
+<a name="l00070"></a>00070 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00071"></a>00071 <span class="comment">// ;;; mode:c++</span>
+<a name="l00072"></a>00072 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00073"></a>00073 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

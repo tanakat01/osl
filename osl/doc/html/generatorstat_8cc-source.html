@@ -1,0 +1,346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>generatorstat.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>generatorstat.cc</h1><a href="generatorstat_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#include "<a class="code" href="standardMoveGenerator_8h.html">osl/category/standardMoveGenerator.h</a>"</span>
+<a name="l00002"></a>00002 <span class="preprocessor">#include "<a class="code" href="categoryListUtil_8h.html">osl/category/categoryListUtil.h</a>"</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="categoryUtil_8h.html">osl/category/categoryUtil.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="probOfEachCategory_8h.html">osl/category/analyzer/probOfEachCategory.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="orderOfMove_8h.html">osl/category/analyzer/orderOfMove.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="histogram_8h.html">osl/stat/histogram.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="average_8h.html">osl/stat/average.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="moveLogProbSet_8h.html">osl/container/moveLogProbSet.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="pieceEval_8h.html">osl/eval/pieceEval.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="progressEval_8h.html">osl/eval/progressEval.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="moveLogProb_8h.html">osl/moveLogProb.h</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="csaRecord_8h.html">osl/record/csaRecord.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include "<a class="code" href="csaIOError_8h.html">osl/record/csaIOError.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include "<a class="code" href="kanjiPrint_8h.html">osl/record/kanjiPrint.h</a>"</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#include "<a class="code" href="legalMoves_8h.html">osl/move_generator/legalMoves.h</a>"</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include "<a class="code" href="applyMove_8h.html">osl/apply_move/applyMove.h</a>"</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include &lt;boost/format.hpp&gt;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;boost/version.hpp&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;string&gt;</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;map&gt;</span>
+<a name="l00024"></a>00024 <span class="keyword">using namespace </span>osl;
+<a name="l00025"></a>00025 <span class="keyword">using namespace </span>osl::eval;
+<a name="l00026"></a>00026 <span class="keyword">using namespace </span>osl::category;
+<a name="l00027"></a>00027 <span class="keyword">using namespace </span><a class="code" href="range-vs-nodes_8cc.html#b68f7dcfc065da0fd4295b518c820c87">osl::category::analyzer</a>;
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="preprocessor">#if (BOOST_VERSION / 100) &lt; 1033 // 1033?</span>
+<a name="l00030"></a>00030 <span class="preprocessor"></span><span class="comment">// BOOST_FORMAT did not work in linux x64 in some old version</span>
+<a name="l00031"></a><a class="code" href="generatorstat_8cc.html#2647325da25197da71c4a0a6a1c0fd41">00031</a> <span class="preprocessor">#  define BOOST_FORMAT_BUG</span>
+<a name="l00032"></a>00032 <span class="preprocessor"></span><span class="preprocessor">#endif</span>
+<a name="l00033"></a>00033 <span class="preprocessor"></span>
+<a name="l00039"></a><a class="code" href="generatorstat_8cc.html#364112f4dc61f0649eec6b78e586509d">00039</a> <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *prog)
+<a name="l00040"></a>00040 {
+<a name="l00041"></a>00041   <span class="keyword">using namespace </span>std;
+<a name="l00042"></a>00042   cerr &lt;&lt; <span class="stringliteral">"Usage: "</span> &lt;&lt; prog &lt;&lt; <span class="stringliteral">" [-va] [-l limit] [-O order-limit] [-f skip] csafiles\n"</span>
+<a name="l00043"></a>00043        &lt;&lt; <span class="stringliteral">"-v verbose output\n"</span>
+<a name="l00044"></a>00044        &lt;&lt; <span class="stringliteral">"-V very verbose output\n"</span>
+<a name="l00045"></a>00045        &lt;&lt; <span class="stringliteral">"-a analyze all legal moves\n"</span>
+<a name="l00046"></a>00046        &lt;&lt; endl;
+<a name="l00047"></a>00047   exit(1);
+<a name="l00048"></a>00048 }
+<a name="l00049"></a>00049 
+<a name="l00051"></a><a class="code" href="generatorstat_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">00051</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = 0;
+<a name="l00053"></a><a class="code" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b">00053</a> <span class="keywordtype">int</span> <a class="code" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b" title="print state if generated move has a greater order than this">orderLimit</a>=0;
+<a name="l00055"></a><a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f">00055</a> <span class="keywordtype">size_t</span> <a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f" title="skip first n moves">first_skip</a> = 0;
+<a name="l00056"></a><a class="code" href="generatorstat_8cc.html#b3f078684998b83967d507d0f453f454">00056</a> <span class="keywordtype">bool</span> <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">false</span>;
+<a name="l00057"></a><a class="code" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">00057</a> <span class="keywordtype">bool</span> <a class="code" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a> = <span class="keyword">false</span>;
+<a name="l00058"></a><a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">00058</a> <span class="keywordtype">bool</span> <a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a> = <span class="keyword">false</span>;
+<a name="l00059"></a>00059 
+<a name="l00060"></a><a class="code" href="generatorstat_8cc.html#d23f737e24bc86ae4513de6346c485ec">00060</a> <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> <a class="code" href="generatorstat_8cc.html#d23f737e24bc86ae4513de6346c485ec">totalProbAverage</a>, <a class="code" href="generatorstat_8cc.html#f6c3362c1f9803d9a8dc8855f58c19ed">totalAllProbAverage</a>,
+<a name="l00061"></a>00061   <a class="code" href="generatorstat_8cc.html#99892556a26163cf45ae3bbc5bc91fdf">totalOrderAverage</a>, <a class="code" href="generatorstat_8cc.html#5e746e7716f8929420a708e998edf7b5">totalGeneratedAverage</a>;
+<a name="l00062"></a><a class="code" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">00062</a> <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a> = 200, <a class="code" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>=8;
+<a name="l00064"></a>00064 <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> <a class="code" href="generatorstat_8cc.html#7b9594e4dd7123df2350288d8eb7a827" title="棋譜の指手の確率">totalProbHistogram</a>(<a class="code" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>, <a class="code" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>);
+<a name="l00066"></a>00066 <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> <a class="code" href="generatorstat_8cc.html#e04602da975666007aa8af556fc0fe59" title="作成した全ての指手の確率">totalAllProbHistogram</a>(<a class="code" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>, <a class="code" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>);
+<a name="l00067"></a><a class="code" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">00067</a> <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a> = 10, <a class="code" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>=10;
+<a name="l00068"></a>00068 <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> <a class="code" href="generatorstat_8cc.html#444e81d59f7f07a4a179519b944fbab6">totalOrderHistogram</a>(<a class="code" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="code" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>);
+<a name="l00069"></a>00069 <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> <a class="code" href="generatorstat_8cc.html#78b0b4958477e63ab298d3a51edf78de">totalGeneratedHistogram</a>(<a class="code" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="code" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>);
+<a name="l00070"></a>00070 
+<a name="l00071"></a>00071 <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#9a72c1b3392952b9ba42de766a3ab557">testFile</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *fileName);
+<a name="l00072"></a>00072 
+<a name="l00073"></a><a class="code" href="structCategoryRollBook.html">00073</a> <span class="keyword">struct </span><a class="code" href="structCategoryRollBook.html">CategoryRollBook</a> : <span class="keyword">private</span> <a class="code" href="classosl_1_1category_1_1analyzer_1_1OrderOfMove.html" title="与えられた局面で指手が何番目に生成されるかを調べる">OrderOfMove</a>::<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#10016d8152b7c9cb22ce1964034a7420">Output</a>
+<a name="l00074"></a>00074 {
+<a name="l00075"></a><a class="code" href="structCategoryRollBook_1_1Data.html">00075</a>   <span class="keyword">struct </span><a class="code" href="structCategoryRollBook_1_1Data.html">Data</a>
+<a name="l00076"></a>00076   {
+<a name="l00078"></a><a class="code" href="structCategoryRollBook_1_1Data.html#f42e8b844d2ccf53fd11f588aa2968ea">00078</a>     <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> <a class="code" href="structCategoryRollBook_1_1Data.html#f42e8b844d2ccf53fd11f588aa2968ea" title="カテゴリが正解手に付けた確率">prob</a>;
+<a name="l00080"></a><a class="code" href="structCategoryRollBook_1_1Data.html#af07b96ffcd8dc2bbbac4cbf5fa8415f">00080</a>     <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> <a class="code" href="structCategoryRollBook_1_1Data.html#af07b96ffcd8dc2bbbac4cbf5fa8415f" title="その時の順位">order</a>;
+<a name="l00082"></a><a class="code" href="structCategoryRollBook_1_1Data.html#a5070f03037c293624b5309b17353efb">00082</a>     <span class="keywordtype">int</span> <a class="code" href="structCategoryRollBook_1_1Data.html#a5070f03037c293624b5309b17353efb" title="正解手よりも良い確率の手を作ってしまった数">redherring</a>;
+<a name="l00083"></a><a class="code" href="structCategoryRollBook_1_1Data.html#2b18e06f446d53c0e26b753593cedb75">00083</a>     <a class="code" href="structCategoryRollBook_1_1Data.html#2b18e06f446d53c0e26b753593cedb75">Data</a>() : <a class="code" href="structCategoryRollBook_1_1Data.html#a5070f03037c293624b5309b17353efb" title="正解手よりも良い確率の手を作ってしまった数">redherring</a>(0)
+<a name="l00084"></a>00084     {
+<a name="l00085"></a>00085     }
+<a name="l00086"></a>00086   };
+<a name="l00087"></a>00087 <span class="keyword">private</span>:
+<a name="l00088"></a><a class="code" href="structCategoryRollBook.html#b2cf144612d0a2de75e38230aa1eaeca">00088</a>   <span class="keyword">typedef</span> std::map&lt;std::string, Data&gt; <a class="code" href="repetitionCounter_8cc.html">map_t</a>;
+<a name="l00089"></a><a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">00089</a>   <a class="code" href="repetitionCounter_8cc.html">map_t</a> <a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>;
+<a name="l00090"></a>00090 <span class="keyword">public</span>:
+<a name="l00092"></a><a class="code" href="structCategoryRollBook.html#f4972fe1507e2184de832e782d6c01c1">00092</a>   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="structCategoryRollBook.html#f4972fe1507e2184de832e782d6c01c1" title="一時データ本当は別のクラスに分けるべき">analysisTarget</a>;
+<a name="l00094"></a><a class="code" href="structCategoryRollBook.html#0adc27880c0086afd557f916d41cfdee">00094</a>   <span class="keywordtype">void</span> <a class="code" href="structCategoryRollBook.html#0adc27880c0086afd557f916d41cfdee" title="OrderOfMove::Output としての働き やはり別のクラスに分けるべき">generatorOfEachMove</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#0ee7a7e52b43f1dfbd4c076de322e6dc">name</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&amp; move)
+<a name="l00095"></a>00095   {
+<a name="l00096"></a>00096     <span class="keywordflow">if</span> (<a class="code" href="structCategoryRollBook.html#f4972fe1507e2184de832e782d6c01c1" title="一時データ本当は別のクラスに分けるべき">analysisTarget</a> == move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>())
+<a name="l00097"></a>00097     {
+<a name="l00098"></a>00098       <a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>[name].prob.add(move.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>());
+<a name="l00099"></a>00099       <a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>[name].order.add(<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#684d1a8b7e1db7ef9e73b7c70758961b">order</a>);
+<a name="l00100"></a>00100     }
+<a name="l00101"></a>00101     <span class="keywordflow">else</span>
+<a name="l00102"></a>00102     {
+<a name="l00103"></a>00103       <a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>[name].redherring++;
+<a name="l00104"></a>00104     }
+<a name="l00105"></a>00105   }
+<a name="l00106"></a>00106 <span class="keyword">public</span>:
+<a name="l00107"></a>00107   <a class="code" href="structCategoryRollBook.html#ed28e7ef7a6d981d127ad60c4e8169db">CategoryRollBook</a>();
+<a name="l00108"></a>00108   <span class="keyword">template</span> &lt;<span class="keyword">class</span> MG&gt;
+<a name="l00109"></a><a class="code" href="structCategoryRollBook.html#30eafad14a4692ba14833fc31887b4e3">00109</a>   <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> <a class="code" href="structCategoryRollBook.html#30eafad14a4692ba14833fc31887b4e3">analyzeMove</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,
+<a name="l00110"></a>00110                           <span class="keywordtype">int</span> *<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#684d1a8b7e1db7ef9e73b7c70758961b">order</a>, <span class="keywordtype">int</span> *<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#2dff85578ad0d658f6e4a1c942841126">generated</a>)
+<a name="l00111"></a>00111   {
+<a name="l00112"></a>00112     this-&gt;order = 0;
+<a name="l00113"></a>00113     this-&gt;generated = 0;
+<a name="l00114"></a>00114     <a class="code" href="structCategoryRollBook.html#f4972fe1507e2184de832e782d6c01c1" title="一時データ本当は別のクラスに分けるべき">analysisTarget</a> = target;
+<a name="l00115"></a>00115     <a class="code" href="classosl_1_1category_1_1analyzer_1_1OrderOfMove.html" title="与えられた局面で指手が何番目に生成されるかを調べる">OrderOfMove</a> orderAnalyzer(env, target, *<span class="keyword">this</span>);
+<a name="l00116"></a>00116     <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> result = orderAnalyzer.<a class="code" href="classosl_1_1category_1_1analyzer_1_1OrderOfMove.html#0e4a1d158d130e3e4d65ca3d3039344c">generate</a>(<a class="code" href="structosl_1_1category_1_1StandardMoveGenerator.html">StandardMoveGenerator</a>());
+<a name="l00117"></a>00117     *order = this-&gt;order;
+<a name="l00118"></a>00118     *generated = this-&gt;generated;
+<a name="l00119"></a>00119     <span class="keywordflow">return</span> result;
+<a name="l00120"></a>00120   }
+<a name="l00121"></a>00121   <span class="keyword">typedef</span> std::multimap&lt;int, std::pair&lt;std::string, const Data*&gt;, 
+<a name="l00122"></a><a class="code" href="structCategoryRollBook.html#d7a217823f16fb33c8db961400d6cd16">00122</a>                         std::greater&lt;int&gt; &gt; <a class="code" href="structCategoryRollBook.html#d7a217823f16fb33c8db961400d6cd16">sorter_t</a>;
+<a name="l00123"></a><a class="code" href="structCategoryRollBook.html#ea8c7074173020f7ed3d3673b1d0442a">00123</a>   <span class="keywordtype">void</span> <a class="code" href="structCategoryRollBook.html#ea8c7074173020f7ed3d3673b1d0442a">show</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, <span class="keyword">const</span> <a class="code" href="structCategoryRollBook.html#d7a217823f16fb33c8db961400d6cd16">sorter_t</a>&amp; sorter)<span class="keyword"> const</span>
+<a name="l00124"></a>00124 <span class="keyword">  </span>{
+<a name="l00125"></a>00125     os &lt;&lt; <span class="stringliteral">"\nname 正解生成回数 高確率手作成回数 正解以上の確率の手の正解率 順番 確率\n"</span>;
+<a name="l00126"></a>00126     <span class="keywordflow">for</span> (sorter_t::const_iterator p=sorter.begin(); p!=sorter.end(); ++p)
+<a name="l00127"></a>00127     {
+<a name="l00128"></a>00128       <span class="keyword">const</span> <span class="keywordtype">int</span> hit = p-&gt;first;
+<a name="l00129"></a>00129       <span class="keyword">const</span> <span class="keywordtype">int</span> red = p-&gt;second.second-&gt;redherring;
+<a name="l00130"></a>00130       <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code" href="openingStatistics_8cc.html#a422b0077d0c570937a73aa5b8eb4440">ratio</a> = 100.0*<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(hit)/(hit+red);
+<a name="l00131"></a>00131 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00132"></a>00132 <span class="preprocessor"></span>      os &lt;&lt; boost::format(<span class="stringliteral">"%22s  % 8d  % 8d  %5.1f  % 6.1f  % 6.1f\n"</span>) 
+<a name="l00133"></a>00133         % p-&gt;second.first
+<a name="l00134"></a>00134         % hit % red % ratio
+<a name="l00135"></a>00135         % p-&gt;second.second-&gt;order.getAverage()
+<a name="l00136"></a>00136         % p-&gt;second.second-&gt;prob.getAverage();
+<a name="l00137"></a>00137 <span class="preprocessor">#else</span>
+<a name="l00138"></a>00138 <span class="preprocessor"></span>      os &lt;&lt; p-&gt;second.first
+<a name="l00139"></a>00139          &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt;  hit &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; red &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; ratio
+<a name="l00140"></a>00140          &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt;  p-&gt;second.second-&gt;order.getAverage()
+<a name="l00141"></a>00141          &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt;  p-&gt;second.second-&gt;prob.getAverage() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00142"></a>00142 <span class="preprocessor">#endif</span>
+<a name="l00143"></a>00143 <span class="preprocessor"></span>    }
+<a name="l00144"></a>00144   }
+<a name="l00145"></a><a class="code" href="structCategoryRollBook.html#27323819f8a0b5206cab2f62fa1ad775">00145</a>   <span class="keywordtype">void</span> <a class="code" href="structCategoryRollBook.html#ea8c7074173020f7ed3d3673b1d0442a">show</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>)<span class="keyword"> const</span>
+<a name="l00146"></a>00146 <span class="keyword">  </span>{
+<a name="l00147"></a>00147     <a class="code" href="structCategoryRollBook.html#d7a217823f16fb33c8db961400d6cd16">sorter_t</a> sorter;
+<a name="l00148"></a>00148     <span class="keywordflow">for</span> (map_t::const_iterator p=<a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>.begin(); p!=<a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>.end(); ++p)
+<a name="l00149"></a>00149     {
+<a name="l00150"></a>00150       sorter.insert(std::make_pair(p-&gt;second.order.numElements(),
+<a name="l00151"></a>00151                                    std::make_pair(p-&gt;first, &amp;p-&gt;second)));
+<a name="l00152"></a>00152     }
+<a name="l00153"></a>00153     <a class="code" href="structCategoryRollBook.html#ea8c7074173020f7ed3d3673b1d0442a">show</a>(os, sorter);
+<a name="l00154"></a>00154   }
+<a name="l00155"></a>00155 };
+<a name="l00156"></a><a class="code" href="structCategoryRollBook.html#ed28e7ef7a6d981d127ad60c4e8169db">00156</a> <a class="code" href="structCategoryRollBook.html#ed28e7ef7a6d981d127ad60c4e8169db">CategoryRollBook::CategoryRollBook</a>()
+<a name="l00157"></a>00157 {
+<a name="l00158"></a>00158 }
+<a name="l00159"></a>00159 
+<a name="l00160"></a><a class="code" href="generatorstat_8cc.html#28855c276816f64254ff759c0a761d7f">00160</a> <a class="code" href="structCategoryRollBook.html">CategoryRollBook</a> <a class="code" href="structCategoryRollBook.html#d3980a55d7a1c168667856a136b8a089">book</a>;
+<a name="l00161"></a>00161 
+<a name="l00162"></a><a class="code" href="generatorstat_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">00162</a> <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv)
+<a name="l00163"></a>00163 {
+<a name="l00164"></a>00164   <span class="keyword">const</span> <span class="keywordtype">char</span> *program_name = argv[0];
+<a name="l00165"></a>00165   <span class="keywordtype">bool</span> error_flag = <span class="keyword">false</span>;
+<a name="l00166"></a>00166   <span class="keyword">extern</span> <span class="keywordtype">char</span> *optarg;
+<a name="l00167"></a>00167   <span class="keyword">extern</span> <span class="keywordtype">int</span> optind;
+<a name="l00168"></a>00168     
+<a name="l00169"></a>00169   <span class="keywordtype">char</span> c;
+<a name="l00170"></a>00170   <span class="keywordflow">while</span> ((c = getopt(argc, argv, <span class="stringliteral">"al:f:O:sVvh"</span>)) != EOF)
+<a name="l00171"></a>00171   {
+<a name="l00172"></a>00172     <span class="keywordflow">switch</span>(c)
+<a name="l00173"></a>00173     {
+<a name="l00174"></a>00174     <span class="keywordflow">case</span> <span class="charliteral">'a'</span>:   <a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a> = <span class="keyword">true</span>;
+<a name="l00175"></a>00175       <span class="keywordflow">break</span>;
+<a name="l00176"></a>00176     <span class="keywordflow">case</span> <span class="charliteral">'l'</span>:   <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> = atoi(optarg);
+<a name="l00177"></a>00177       <span class="keywordflow">break</span>;
+<a name="l00178"></a>00178     <span class="keywordflow">case</span> <span class="charliteral">'f'</span>:   <a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f" title="skip first n moves">first_skip</a> = atoi(optarg);
+<a name="l00179"></a>00179       <span class="keywordflow">break</span>;
+<a name="l00180"></a>00180     <span class="keywordflow">case</span> <span class="charliteral">'O'</span>:   <a class="code" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b" title="print state if generated move has a greater order than this">orderLimit</a> = atoi(optarg);
+<a name="l00181"></a>00181       <span class="keywordflow">break</span>;
+<a name="l00182"></a>00182     <span class="keywordflow">case</span> <span class="charliteral">'V'</span>:   <a class="code" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a> = <span class="keyword">true</span>;
+<a name="l00183"></a>00183       <span class="comment">// fall through</span>
+<a name="l00184"></a>00184     <span class="keywordflow">case</span> <span class="charliteral">'v'</span>:   <a class="code" href="oslConfig_8cc.html">verbose</a> = <span class="keyword">true</span>;
+<a name="l00185"></a>00185       <span class="keywordflow">break</span>;
+<a name="l00186"></a>00186     <span class="keywordflow">default</span>:    error_flag = <span class="keyword">true</span>;
+<a name="l00187"></a>00187     }
+<a name="l00188"></a>00188   }
+<a name="l00189"></a>00189   argc -= optind;
+<a name="l00190"></a>00190   argv += optind;
+<a name="l00191"></a>00191 
+<a name="l00192"></a>00192   <span class="keywordflow">if</span> (error_flag || (argc &lt; 1))
+<a name="l00193"></a>00193     <a class="code" href="generate_8cc.html#364112f4dc61f0649eec6b78e586509d">usage</a>(program_name);
+<a name="l00194"></a>00194 
+<a name="l00195"></a>00195   <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;argc; ++i)
+<a name="l00196"></a>00196   {
+<a name="l00197"></a>00197     <span class="keywordflow">if</span> ((! <a class="code" href="oslConfig_8cc.html">verbose</a>) &amp;&amp; (i % 128 == 0))
+<a name="l00198"></a>00198       std::cerr &lt;&lt; <span class="charliteral">'.'</span>;
+<a name="l00199"></a>00199     <a class="code" href="generate_8cc.html#9a72c1b3392952b9ba42de766a3ab557">testFile</a>(argv[i]);
+<a name="l00200"></a>00200   }
+<a name="l00201"></a>00201 
+<a name="l00202"></a>00202   std::cout &lt;&lt; <span class="stringliteral">"\n"</span>
+<a name="l00203"></a>00203             &lt;&lt; <span class="stringliteral">"average order "</span> &lt;&lt; totalOrderAverage.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00204"></a>00204   <a class="code" href="generatorstat_8cc.html#444e81d59f7f07a4a179519b944fbab6">totalOrderHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a324c3aa0e20a49d9d52d8841e49e2e57">show</a>(std::cout);
+<a name="l00205"></a>00205   std::cout &lt;&lt; <span class="stringliteral">"average generated moves "</span> &lt;&lt; totalGeneratedAverage.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00206"></a>00206   <a class="code" href="generatorstat_8cc.html#78b0b4958477e63ab298d3a51edf78de">totalGeneratedHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a324c3aa0e20a49d9d52d8841e49e2e57">show</a>(std::cout);
+<a name="l00207"></a>00207   std::cout &lt;&lt; <span class="stringliteral">"average probability of recorded moves "</span> &lt;&lt; totalProbAverage.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00208"></a>00208   <a class="code" href="generatorstat_8cc.html#7b9594e4dd7123df2350288d8eb7a827" title="棋譜の指手の確率">totalProbHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a324c3aa0e20a49d9d52d8841e49e2e57">show</a>(std::cout);
+<a name="l00209"></a>00209   std::cout &lt;&lt; <span class="stringliteral">"average probability of all moves "</span> &lt;&lt; totalAllProbAverage.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00210"></a>00210   <a class="code" href="generatorstat_8cc.html#e04602da975666007aa8af556fc0fe59" title="作成した全ての指手の確率">totalAllProbHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a324c3aa0e20a49d9d52d8841e49e2e57">show</a>(std::cout);
+<a name="l00211"></a>00211   book.<a class="code" href="structCategoryRollBook.html#ea8c7074173020f7ed3d3673b1d0442a">show</a>(std::cout);
+<a name="l00212"></a>00212 }
+<a name="l00213"></a>00213 
+<a name="l00214"></a><a class="code" href="generatorstat_8cc.html#d65d1b09e303a6869312e1e72955ddd8">00214</a> <span class="keywordtype">void</span> <a class="code" href="generatorstat_8cc.html#d65d1b09e303a6869312e1e72955ddd8">analyze_move</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00215"></a>00215 {
+<a name="l00216"></a>00216   <a class="code" href="namespaceosl.html">csaShow</a>(std::cout, move);
+<a name="l00217"></a>00217   <a class="code" href="structosl_1_1category_1_1analyzer_1_1ProbOfEachCategory_1_1Reporter.html">ProbOfEachCategory::Reporter</a> reporter(std::cout, <a class="code" href="generatorstat_8cc.html#fd3b426225520fe198d44d55191c7b3e">very_verbose</a>);
+<a name="l00218"></a>00218   <span class="keyword">const</span> <span class="keywordtype">int</span> diff
+<a name="l00219"></a>00219     = PieceEval::computeDiffAfterMoveForRP(state, move);
+<a name="l00220"></a>00220   std::cout &lt;&lt; <span class="stringliteral">" soma "</span> &lt;&lt; diff &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00221"></a>00221   <a class="code" href="classosl_1_1category_1_1analyzer_1_1ProbOfEachCategory.html" title="指手に対して各カテゴリがどの確率を付けたかを調べる">ProbOfEachCategory</a> a(env, move, &amp;reporter);
+<a name="l00222"></a>00222   a.<a class="code" href="classosl_1_1category_1_1analyzer_1_1ProbOfEachCategory.html#5d277cabd8534adeb0486103ab1e623d">analyze</a>(<a class="code" href="structosl_1_1category_1_1StandardMoveGenerator.html">StandardMoveGenerator</a>());
+<a name="l00223"></a>00223   std::cout &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00224"></a>00224 }
+<a name="l00225"></a><a class="code" href="generatorstat_8cc.html#15a6a899675d47f7dae93e7d8c98dbd8">00225</a> <span class="keywordtype">void</span> <a class="code" href="generatorstat_8cc.html#15a6a899675d47f7dae93e7d8c98dbd8">analyze_all_moves</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00226"></a>00226 {
+<a name="l00227"></a>00227   <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a> <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>;
+<a name="l00228"></a>00228   LegalMoves::generate(state, moves);
+<a name="l00229"></a>00229 
+<a name="l00230"></a>00230   <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i=0; i&lt;moves.size(); ++i)
+<a name="l00231"></a>00231   {
+<a name="l00232"></a>00232     <a class="code" href="generatorstat_8cc.html#d65d1b09e303a6869312e1e72955ddd8">analyze_move</a>(env, state, moves[i]);
+<a name="l00233"></a>00233   }
+<a name="l00234"></a>00234 }
+<a name="l00235"></a>00235 
+<a name="l00236"></a>00236 <span class="keywordtype">void</span> <a class="code" href="generate_8cc.html#9a72c1b3392952b9ba42de766a3ab557">testFile</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *filename)
+<a name="l00237"></a>00237 {
+<a name="l00238"></a>00238   Record rec;
+<a name="l00239"></a>00239   <span class="keywordflow">try</span>
+<a name="l00240"></a>00240   {
+<a name="l00241"></a>00241     rec = CsaFile(filename).getRecord();
+<a name="l00242"></a>00242   }
+<a name="l00243"></a>00243   <span class="keywordflow">catch</span> (CsaIOError&amp; e)
+<a name="l00244"></a>00244   {
+<a name="l00245"></a>00245     std::cerr &lt;&lt; <span class="stringliteral">"skip "</span> &lt;&lt; filename &lt;&lt;<span class="stringliteral">"\n"</span>;
+<a name="l00246"></a>00246     std::cerr &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00247"></a>00247     <span class="keywordflow">return</span>;
+<a name="l00248"></a>00248   }
+<a name="l00249"></a>00249   <span class="keywordflow">catch</span> (...)
+<a name="l00250"></a>00250   {
+<a name="l00251"></a>00251     <span class="keywordflow">throw</span>;
+<a name="l00252"></a>00252   }
+<a name="l00253"></a>00253   
+<a name="l00254"></a>00254   <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>(rec.getInitialState());
+<a name="l00255"></a>00255   <span class="keyword">const</span> <a class="code" href="structosl_1_1stl_1_1vector.html">osl::stl::vector&lt;osl::Move&gt;</a> <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>=rec.getMoves();
+<a name="l00256"></a>00256 
+<a name="l00257"></a>00257   <a class="code" href="classosl_1_1record_1_1KanjiPrint.html" title="局面を漢字でカラーで表示する.">record::KanjiPrint</a> printer(std::cout);
+<a name="l00258"></a>00258   <a class="code" href="classosl_1_1container_1_1MoveStack.html" title="Move のstack.">MoveStack</a> <a class="code" href="generatorPerf_8cc.html#a55148470fa19ac305f6dd237de51b25">history</a>;
+<a name="l00259"></a>00259   <a class="code" href="classosl_1_1eval_1_1ProgressEval.html">ProgressEval</a> eval(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00260"></a>00260 
+<a name="l00261"></a>00261   <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> probHistogram(<a class="code" href="generatorstat_8cc.html#6b6da701b3ea742bfb4195895ae2d53e">phWidth</a>,<a class="code" href="generatorstat_8cc.html#46918f8143ca7c48d7a8025f409c4077">phLength</a>);
+<a name="l00262"></a>00262   <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> orderHistogram(<a class="code" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="code" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>);
+<a name="l00263"></a>00263   <a class="code" href="classosl_1_1stat_1_1Histogram.html" title="ヒストグラム">stat::Histogram</a> generatedHistogram(<a class="code" href="generatorstat_8cc.html#c30ad12c554d07356c75c39eda6a36c1">ohWidth</a>, <a class="code" href="generatorstat_8cc.html#9017b40e87c1d6695f07f4564d9c31dc">ohLength</a>);
+<a name="l00264"></a>00264   <a class="code" href="classosl_1_1stat_1_1Average.html" title="incrementaly maintain average of data sequence">stat::Average</a> orderAverage, generatedAverage, probAverage;
+<a name="l00265"></a>00265 
+<a name="l00266"></a>00266   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.size(); ++i)
+<a name="l00267"></a>00267   {
+<a name="l00268"></a>00268     <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move = moves[i];
+<a name="l00269"></a>00269     assert(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>.isValidMove(move));
+<a name="l00271"></a>00271     <span class="keywordflow">if</span> (i &gt;= <a class="code" href="generatorstat_8cc.html#5da592809c0dfbe234c28841e91fd34f" title="skip first n moves">first_skip</a>)
+<a name="l00272"></a>00272     {
+<a name="l00273"></a>00273       <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a> env(&amp;<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 2000, &amp;history, eval.progress32());
+<a name="l00274"></a>00274 
+<a name="l00275"></a>00275       <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#684d1a8b7e1db7ef9e73b7c70758961b">order</a>=0, <a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#2dff85578ad0d658f6e4a1c942841126">generated</a> = 0;
+<a name="l00276"></a>00276       <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> found = 
+<a name="l00277"></a>00277         book.<a class="code" href="structCategoryRollBook.html#30eafad14a4692ba14833fc31887b4e3">analyzeMove</a>&lt;<a class="code" href="structosl_1_1category_1_1StandardMoveGenerator.html">StandardMoveGenerator</a>&gt;(env, move, &amp;order, &amp;<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#2dff85578ad0d658f6e4a1c942841126">generated</a>);
+<a name="l00278"></a>00278 
+<a name="l00279"></a>00279       assert(found.<a class="code" href="classosl_1_1MoveLogProb.html#a1863cde2e07e4abaf4ff96298200afee">validMove</a>() 
+<a name="l00280"></a>00280              || (std::cerr &lt;&lt; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a> &lt;&lt; move &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; found &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; filename &lt;&lt; <span class="stringliteral">"\n"</span>,0));
+<a name="l00281"></a>00281       orderHistogram.add(order);
+<a name="l00282"></a>00282       orderAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(order);
+<a name="l00283"></a>00283       generatedHistogram.add(<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#2dff85578ad0d658f6e4a1c942841126">generated</a>);
+<a name="l00284"></a>00284       generatedAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(<a class="code" href="structosl_1_1category_1_1analyzer_1_1OrderOfMove_1_1Output.html#2dff85578ad0d658f6e4a1c942841126">generated</a>);
+<a name="l00285"></a>00285       probHistogram.add(found.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>());
+<a name="l00286"></a>00286       probAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(found.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>());
+<a name="l00287"></a>00287       <span class="keywordflow">if</span> (<a class="code" href="oslConfig_8cc.html">verbose</a>
+<a name="l00288"></a>00288           || (<a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a> &amp;&amp; (found.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>() &gt; <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>))
+<a name="l00289"></a>00289           || (<a class="code" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b" title="print state if generated move has a greater order than this">orderLimit</a> &amp;&amp; (order &gt; <a class="code" href="generatorstat_8cc.html#d29e96fb2b0c1c4f8a9a3b9bf630ce3b" title="print state if generated move has a greater order than this">orderLimit</a>)))
+<a name="l00290"></a>00290       {
+<a name="l00291"></a>00291         printer.print(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00292"></a>00292         std::cout &lt;&lt; found &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00293"></a>00293         <span class="keywordflow">if</span> (<a class="code" href="generatorstat_8cc.html#c0e93d7807fb9dba5cd0e9f020c57f9a">all_moves</a>)
+<a name="l00294"></a>00294           <a class="code" href="generatorstat_8cc.html#15a6a899675d47f7dae93e7d8c98dbd8">analyze_all_moves</a>(env, <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00295"></a>00295         <span class="keywordflow">else</span>
+<a name="l00296"></a>00296           <a class="code" href="generatorstat_8cc.html#d65d1b09e303a6869312e1e72955ddd8">analyze_move</a>(env, <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, move);
+<a name="l00297"></a>00297       }
+<a name="l00298"></a>00298 
+<a name="l00299"></a>00299       <a class="code" href="structosl_1_1container_1_1MoveLogProbSet.html">MoveLogProbSet</a> allMoves;
+<a name="l00300"></a>00300       CategoryListUtil::gatherAllMoves&lt;StandardMoveGenerator&gt;(env, allMoves);
+<a name="l00301"></a>00301       <span class="keywordflow">for</span> (MoveLogProbSet::const_iterator p=allMoves.begin(); 
+<a name="l00302"></a>00302            p!=allMoves.end(); ++p)
+<a name="l00303"></a>00303       {
+<a name="l00304"></a>00304         <a class="code" href="generatorstat_8cc.html#e04602da975666007aa8af556fc0fe59" title="作成した全ての指手の確率">totalAllProbHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#a4271bc23422ce322a634724951165a8c">add</a>(p-&gt;getLogProb());
+<a name="l00305"></a>00305         totalAllProbAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a266cabea850411d47c302abd07cb443c" title="Add an element x">add</a>(p-&gt;getLogProb());
+<a name="l00306"></a>00306       }
+<a name="l00307"></a>00307     }
+<a name="l00308"></a>00308     ApplyMoveOfTurn::doMove(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, move);
+<a name="l00309"></a>00309     eval.update(<a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, move);
+<a name="l00310"></a>00310     history.<a class="code" href="classosl_1_1container_1_1MoveStack.html#a791f388f71dcc024a97de81a4ba62741">push</a>(move);
+<a name="l00311"></a>00311   }
+<a name="l00312"></a>00312   <span class="keywordflow">if</span> (<a class="code" href="oslConfig_8cc.html">verbose</a>)
+<a name="l00313"></a>00313   {
+<a name="l00314"></a>00314     std::cout &lt;&lt; <span class="stringliteral">"arevage order "</span> &lt;&lt; orderAverage.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\t"</span>;
+<a name="l00315"></a>00315     std::cout &lt;&lt; <span class="stringliteral">"arevage prob. "</span> &lt;&lt; probAverage.<a class="code" href="classosl_1_1stat_1_1Average.html">getAverage</a>() &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00316"></a>00316   }
+<a name="l00317"></a>00317   
+<a name="l00318"></a>00318   totalOrderAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(orderAverage);
+<a name="l00319"></a>00319   <a class="code" href="generatorstat_8cc.html#444e81d59f7f07a4a179519b944fbab6">totalOrderHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#afd56c301a2c33453cf2046ad021070a3" title="結果を合算する length や width が異なっていたら何もしない">merge</a>(orderHistogram);
+<a name="l00320"></a>00320   totalGeneratedAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(generatedAverage);
+<a name="l00321"></a>00321   <a class="code" href="generatorstat_8cc.html#78b0b4958477e63ab298d3a51edf78de">totalGeneratedHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#afd56c301a2c33453cf2046ad021070a3" title="結果を合算する length や width が異なっていたら何もしない">merge</a>(generatedHistogram);
+<a name="l00322"></a>00322   totalProbAverage.<a class="code" href="classosl_1_1stat_1_1Average.html#a18ca0730c749c8a194bbde024e2aa5cf">merge</a>(probAverage);
+<a name="l00323"></a>00323   <a class="code" href="generatorstat_8cc.html#7b9594e4dd7123df2350288d8eb7a827" title="棋譜の指手の確率">totalProbHistogram</a>.<a class="code" href="classosl_1_1stat_1_1Histogram.html#afd56c301a2c33453cf2046ad021070a3" title="結果を合算する length や width が異なっていたら何もしない">merge</a>(probHistogram);
+<a name="l00324"></a>00324 }
+<a name="l00325"></a>00325 
+<a name="l00326"></a>00326 
+<a name="l00327"></a>00327 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00328"></a>00328 <span class="comment">// ;;; mode:c++</span>
+<a name="l00329"></a>00329 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00330"></a>00330 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ntesukiExceptions.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>ntesukiExceptions.h</h1><code>#include &lt;iostream&gt;</code><br>
+<code>#include &lt;stdexcept&gt;</code><br>
+
+<p>
+<div class="dynheader">
+ntesukiExceptions.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="ntesukiExceptions_8h__incl.gif" border="0" usemap="#ntesukiExceptions.h_map" alt=""></center>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="ntesukiExceptions_8h__dep__incl.gif" border="0" usemap="#ntesukiExceptions.hdep_map" alt=""></center>
+<map name="ntesukiExceptions.hdep_map">
+<area shape="rect" href="ntesukiMove_8h.html" title="ntesukiMove.h" alt="" coords="1304,84,1416,111"><area shape="rect" href="ntesukiMoveList_8h.html" title="ntesukiMoveList.h" alt="" coords="948,161,1084,188"><area shape="rect" href="ntesukiSearcher_8h.html" title="ntesukiSearcher.h" alt="" coords="195,625,331,652"><area shape="rect" href="ntesukiSimulationSearcher_8h.html" title="ntesukiSimulationSearcher.h" alt="" coords="1123,548,1325,575"><area shape="rect" href="ntesukiSimulationSearcherDisproof_8tcc.html" title="ntesukiSimulationSearcherDisproof.tcc" alt="" coords="1451,625,1717,652"><area shape="rect" href="ntesukiSimulationSearcherProof_8tcc.html" title="ntesukiSimulationSearcherProof.tcc" alt="" coords="1128,625,1376,652"><area shape="rect" href="rzone_8h.html" title="rzone.h" alt="" coords="957,316,1027,343"><area shape="rect" href="ntesukiRecord_8h.html" title="ntesukiRecord.h" alt="" coords="904,393,1027,420"><area shape="rect" href="ntesukiMove_8tcc.html" title="ntesukiMove.tcc" alt="" coords="1359,471,1481,497"><area shape="rect" href="ntesukiMove_8cc.html" title="ntesukiMove.cc" alt="" coords="1501,548,1621,575"><area shape="rect" href="ntesukiSearcher_8tcc.html" title="ntesukiSearcher.tcc" alt="" coords="111,703,257,729"><area shape="rect" href="ntesukiTable_8h.html" title="ntesukiTable.h" alt="" coords="859,471,971,497"><area shape="rect" href="ntesukiMoveGenerator_8h.html" title="ntesukiMoveGenerator.h" alt="" coords="832,239,1008,265"><area shape="rect" href="ntesukiMoveList_8cc.html" title="ntesukiMoveList.cc" alt="" coords="667,239,808,265"><area shape="rect" href="ntesukiRecord_8tcc.html" title="ntesukiRecord.tcc" alt="" coords="499,548,632,575"><area shape="rect" href="ntesukiSimulationSearcher_8cc.html" title="ntesukiSimulationSearcher.cc" alt="" coords="1308,703,1519,729"><area shape="rect" href="ntesukiTable_8tcc.html" title="ntesukiTable.tcc" alt="" coords="925,548,1048,575"><area shape="rect" href="oracleProverLight_8tcc.html" title="oracleProverLight.tcc" alt="" coords="355,625,509,652"><area shape="rect" href="ntesuki_2oracleProverLight_8cc.html" title="oracleProverLight.cc" alt="" coords="357,703,507,729"><area shape="rect" href="ntesukiMoveGenerator_8cc.html" title="ntesukiMoveGenerator.cc" alt="" coords="397,471,581,497"><area shape="rect" href="ntesukiMoveGeneratorAttack_8cc.html" title="ntesukiMoveGeneratorAttack.cc" alt="" coords="397,316,621,343"><area shape="rect" href="ntesukiMoveGeneratorDefense_8cc.html" title="ntesukiMoveGeneratorDefense.cc" alt="" coords="645,316,883,343"><area shape="rect" href="ntesukiRecord_8cc.html" title="ntesukiRecord.cc" alt="" coords="533,625,661,652"><area shape="rect" href="ntesukiTable_8cc.html" title="ntesukiTable.cc" alt="" coords="867,703,984,729"><area shape="rect" href="ntesukiSearcher_8cc.html" title="ntesukiSearcher.cc" alt="" coords="113,780,255,807"><area shape="rect" href="ntesuki_2oracleProverLight_8h.html" title="oracleProverLight.h" alt="" coords="707,548,851,575"></map>
+</div>
+
+<p>
+<a href="ntesukiExceptions_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1ntesuki.html">osl::ntesuki</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1ntesuki_1_1DfpnError.html">osl::ntesuki::DfpnError</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">Throwed when something wrong happend with the df-pn <a class="el" href="namespaceosl_1_1search.html" title="探索関係">search</a>.  <a href="structosl_1_1ntesuki_1_1DfpnError.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ntesukiExceptions_8h.html#7045161f30a40821171bbdac3898cc90">ntesuki_assert</a>(assertion)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ntesukiExceptions_8h.html#9e5204336eecc07078e0ff4a6920d40a">TRY_DFPN</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="ntesukiExceptions_8h.html#95b2711760094397ff1a95f6fff84ca1">CATCH_DFPN</a></td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="95b2711760094397ff1a95f6fff84ca1"></a><!-- doxytag: member="ntesukiExceptions.h::CATCH_DFPN" ref="95b2711760094397ff1a95f6fff84ca1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CATCH_DFPN          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment">}\
+<span class="keywordflow">catch</span> (DfpnError err)\
+{\
+ <a class="code" href="ntesukiExceptions_8h.html#7045161f30a40821171bbdac3898cc90">ntesuki_assert</a>(<span class="keyword">false</span>);\
+}
+</pre></div>
+<p> <a class="el" href="ntesukiExceptions_8h-source.html">ntesukiExceptions.h</a> の <a class="el" href="ntesukiExceptions_8h-source.html#l00021">21</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProverLight_8tcc-source.html#l00109">osl::ntesuki::OracleProverLight::attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">osl::ntesuki::NtesukiSearcher::attack()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00092">osl::ntesuki::NtesukiSimulationSearcher::attackForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00143">osl::ntesuki::NtesukiSimulationSearcher::attackForProof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">osl::ntesuki::NtesukiSearcher::attackWithOrder()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00192">osl::ntesuki::OracleProverLight::defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">osl::ntesuki::NtesukiSearcher::defense()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00252">osl::ntesuki::NtesukiSimulationSearcher::defenseForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00304">osl::ntesuki::NtesukiSimulationSearcher::defenseForProof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">osl::ntesuki::NtesukiSearcher::defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">osl::ntesuki::NtesukiSearcher::handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">osl::ntesuki::NtesukiSearcher::handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">osl::ntesuki::NtesukiSearcher::handleTonshi()</a>, <a class="el" href="ntesukiRecord_8cc-source.html#l00101">osl::ntesuki::NtesukiRecord::lookup_same_board_list()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00056">osl::ntesuki::NtesukiRecord::propagate_disproof()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00017">osl::ntesuki::NtesukiRecord::propagate_proof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">osl::ntesuki::NtesukiSearcher::selectMoveAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">osl::ntesuki::NtesukiSearcher::selectMoveDefense()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00661">osl::ntesuki::NtesukiRecord::setFinal()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00181">osl::ntesuki::NtesukiRecord::setUpAttackNode()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00241">osl::ntesuki::NtesukiRecord::setUpDefenseNode()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">osl::ntesuki::NtesukiSearcher::simulateSiblingsFail()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">osl::ntesuki::NtesukiSearcher::simulateSiblingsSuccess()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00265">osl::ntesuki::OracleProverLight::startFromAttack()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00396">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00494">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackProof()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00302">osl::ntesuki::OracleProverLight::startFromDefense()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00424">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseDisproof()</a>, と <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00573">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseProof()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7045161f30a40821171bbdac3898cc90"></a><!-- doxytag: member="ntesukiExceptions.h::ntesuki_assert" ref="7045161f30a40821171bbdac3898cc90" args="(assertion)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ntesuki_assert          </td>
+          <td>(</td>
+          <td class="paramtype">assertion&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">if</span> (!(assertion))\
+ <span class="keywordflow">throw</span> DfpnError(<span class="stringliteral">"assertion failed"</span>, __FILE__, __LINE__);
+</pre></div>
+<p> <a class="el" href="ntesukiExceptions_8h-source.html">ntesukiExceptions.h</a> の <a class="el" href="ntesukiExceptions_8h-source.html#l00009">9</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="ntesukiRecord_8h-source.html#l00485">osl::ntesuki::NtesukiRecord::addNewParent()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00047">addWithSaturation()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00109">osl::ntesuki::OracleProverLight::attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">osl::ntesuki::NtesukiSearcher::attack()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00092">osl::ntesuki::NtesukiSimulationSearcher::attackForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00143">osl::ntesuki::NtesukiSimulationSearcher::attackForProof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">osl::ntesuki::NtesukiSearcher::attackWithOrder()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00460">osl::ntesuki::NtesukiRecord::calcProofPiecesAnd()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00436">osl::ntesuki::NtesukiRecord::calcProofPiecesOr()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00192">osl::ntesuki::OracleProverLight::defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">osl::ntesuki::NtesukiSearcher::defense()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00252">osl::ntesuki::NtesukiSimulationSearcher::defenseForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00304">osl::ntesuki::NtesukiSimulationSearcher::defenseForProof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">osl::ntesuki::NtesukiSearcher::defenseWithPlayer()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00303">osl::ntesuki::NtesukiRecord::generateMoves()</a>, <a class="el" href="ntesukiMoveGenerator_8cc-source.html#l00142">osl::ntesuki::NtesukiMoveGenerator::generateWithRzone()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00946">osl::ntesuki::NtesukiRecord::getValueOr()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">osl::ntesuki::NtesukiSearcher::handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">osl::ntesuki::NtesukiSearcher::handleNonAttack()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00032">osl::ntesuki::NtesukiMove::is_fail_flag()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00020">osl::ntesuki::NtesukiMove::is_success_flag()</a>, <a class="el" href="ntesukiMoveList_8cc-source.html#l00012">osl::ntesuki::NtesukiMoveList::NtesukiMoveList()</a>, <a class="el" href="ntesukiTable_8cc-source.html#l00269">RecordPrinter2::operator()()</a>, <a class="el" href="ntesukiTable_8cc-source.html#l00160">RecordPrinter::operator()()</a>, <a class="el" href="rzone_8h-source.html#l00073">osl::ntesuki::Rzone::operator-()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00056">osl::ntesuki::NtesukiRecord::propagate_disproof()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00017">osl::ntesuki::NtesukiRecord::propagate_proof()</a>, <a class="el" href="rzone_8h-source.html#l00028">osl::ntesuki::Rzone::Rzone()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02141">osl::ntesuki::NtesukiSearcher::search()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">osl::ntesuki::NtesukiSearcher::selectMoveAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">osl::ntesuki::NtesukiSearcher::selectMoveDefense()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00063">osl::ntesuki::NtesukiMove::setCheck()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00061">osl::ntesuki::NtesukiMove::setCheckmateFail()</a>, <a class="el" href="ntesukiMove_8tcc-source.html#l00045">osl::ntesuki::NtesukiMove::setCheckmateSuccess()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00558">osl::ntesuki::NtesukiRecord::setDisproofPieces()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00661">osl::ntesuki::NtesukiRecord::setFinal()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00103">osl::ntesuki::NtesukiMove::setInterpose()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00116">osl::ntesuki::NtesukiMove::setLameLong()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00090">osl::ntesuki::NtesukiMove::setNoPromote()</a>, <a class="el" href="ntesukiMove_8cc-source.html#l00076">osl::ntesuki::NtesukiMove::setOrder()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00516">osl::ntesuki::NtesukiRecord::setProofPieces()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00756">osl::ntesuki::NtesukiRecord::setResult()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00144">osl::ntesuki::NtesukiRecord::setUpNode()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">osl::ntesuki::NtesukiSearcher::simulateSiblingsFail()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">osl::ntesuki::NtesukiSearcher::simulateSiblingsSuccess()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00265">osl::ntesuki::OracleProverLight::startFromAttack()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00396">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00494">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackProof()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00302">osl::ntesuki::OracleProverLight::startFromDefense()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00424">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseDisproof()</a>, と <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00573">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseProof()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9e5204336eecc07078e0ff4a6920d40a"></a><!-- doxytag: member="ntesukiExceptions.h::TRY_DFPN" ref="9e5204336eecc07078e0ff4a6920d40a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TRY_DFPN          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">try</span>\
+{\
+</pre></div>
+<p> <a class="el" href="ntesukiExceptions_8h-source.html">ntesukiExceptions.h</a> の <a class="el" href="ntesukiExceptions_8h-source.html#l00017">17</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="oracleProverLight_8tcc-source.html#l00109">osl::ntesuki::OracleProverLight::attack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00390">osl::ntesuki::NtesukiSearcher::attack()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00092">osl::ntesuki::NtesukiSimulationSearcher::attackForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00143">osl::ntesuki::NtesukiSimulationSearcher::attackForProof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00524">osl::ntesuki::NtesukiSearcher::attackWithOrder()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00192">osl::ntesuki::OracleProverLight::defense()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01165">osl::ntesuki::NtesukiSearcher::defense()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00252">osl::ntesuki::NtesukiSimulationSearcher::defenseForDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00304">osl::ntesuki::NtesukiSimulationSearcher::defenseForProof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01272">osl::ntesuki::NtesukiSearcher::defenseWithPlayer()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02070">osl::ntesuki::NtesukiSearcher::handleInterpose()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01083">osl::ntesuki::NtesukiSearcher::handleNonAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01955">osl::ntesuki::NtesukiSearcher::handleTonshi()</a>, <a class="el" href="ntesukiRecord_8cc-source.html#l00101">osl::ntesuki::NtesukiRecord::lookup_same_board_list()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00056">osl::ntesuki::NtesukiRecord::propagate_disproof()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00017">osl::ntesuki::NtesukiRecord::propagate_proof()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00783">osl::ntesuki::NtesukiSearcher::selectMoveAttack()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l01626">osl::ntesuki::NtesukiSearcher::selectMoveDefense()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00661">osl::ntesuki::NtesukiRecord::setFinal()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00181">osl::ntesuki::NtesukiRecord::setUpAttackNode()</a>, <a class="el" href="ntesukiRecord_8tcc-source.html#l00241">osl::ntesuki::NtesukiRecord::setUpDefenseNode()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l00300">osl::ntesuki::NtesukiSearcher::simulateSiblingsFail()</a>, <a class="el" href="ntesukiSearcher_8tcc-source.html#l02007">osl::ntesuki::NtesukiSearcher::simulateSiblingsSuccess()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00265">osl::ntesuki::OracleProverLight::startFromAttack()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00396">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackDisproof()</a>, <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00494">osl::ntesuki::NtesukiSimulationSearcher::startFromAttackProof()</a>, <a class="el" href="oracleProverLight_8tcc-source.html#l00302">osl::ntesuki::OracleProverLight::startFromDefense()</a>, <a class="el" href="ntesukiSimulationSearcherDisproof_8tcc-source.html#l00424">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseDisproof()</a>, と <a class="el" href="ntesukiSimulationSearcherProof_8tcc-source.html#l00573">osl::ntesuki::NtesukiSimulationSearcher::startFromDefenseProof()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,1016 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>logging.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>logging.h</h1><code>#include &quot;<a class="el" href="lib_2third__party_2tcmalloc-0_893_2config_8h-source.html">config.h</a>&quot;</code><br>
+<code>#include &lt;stdarg.h&gt;</code><br>
+<code>#include &lt;stdlib.h&gt;</code><br>
+<code>#include &lt;stdio.h&gt;</code><br>
+<code>#include &lt;string.h&gt;</code><br>
+<code>#include &lt;assert.h&gt;</code><br>
+<code>#include &lt;errno.h&gt;</code><br>
+<code>#include &quot;<a class="el" href="tcmalloc-0_893_2base_2commandlineflags_8h-source.html">base/commandlineflags.h</a>&quot;</code><br>
+<code>#include &lt;unistd.h&gt;</code><br>
+<code>#include &lt;sys/syscall.h&gt;</code><br>
+
+<p>
+<div class="dynheader">
+logging.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="logging_8h__incl.gif" border="0" usemap="#logging.h_map" alt=""></center>
+<map name="logging.h_map">
+<area shape="rect" href="lib_2third__party_2tcmalloc-0_893_2config_8h.html" title="config.h" alt="" coords="469,239,541,265"><area shape="rect" href="tcmalloc-0_893_2base_2commandlineflags_8h.html" title="base/commandlineflags.h" alt="" coords="539,84,723,111"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="459,316,552,343"><area shape="rect" href="tcmalloc-0_893_2base_2basictypes_8h.html" title="base/basictypes.h" alt="" coords="623,161,759,188"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="logging_8h__dep__incl.gif" border="0" usemap="#logging.hdep_map" alt=""></center>
+<map name="logging.hdep_map">
+<area shape="rect" href="atomicops-internals-x86_8cc.html" title="atomicops&#45;internals&#45;x86.cc" alt="" coords="5,84,200,111"><area shape="rect" href="tcmalloc-0_893_2malloc__hook_8cc.html" title="malloc_hook.cc" alt="" coords="224,84,344,111"><area shape="rect" href="packed-cache-inl_8h.html" title="packed&#45;cache&#45;inl.h" alt="" coords="368,84,509,111"><area shape="rect" href="tcmalloc-0_893_2system-alloc_8cc.html" title="system&#45;alloc.cc" alt="" coords="533,84,653,111"><area shape="rect" href="tcmalloc-0_893_2tcmalloc_8cc.html" title="tcmalloc.cc" alt="" coords="392,161,485,188"></map>
+</div>
+
+<p>
+<a href="logging_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#3e7aa55fb9194721039219070697319b">WRITE_TO_STDERR</a>(buf, len)&nbsp;&nbsp;&nbsp;write(STDERR_FILENO, buf, len)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#3e1cfef60e774a81f30eaddf26a3a274">CHECK</a>(condition)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#f612d531fe17adbbafa907a798e27c90">RAW_CHECK</a>(condition, message)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#791abe51d9a64e98d30631fdf23e33da">RAW_DCHECK</a>(condition, message)&nbsp;&nbsp;&nbsp;RAW_CHECK(condition, message)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#cd390a47656c861c03f4f4cdf1dbfb81">PCHECK</a>(condition)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#96cf66dd59d6ed5696c870d67b2841a3">CHECK_OP</a>(op, val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#7c0ce053b28d53aa4eaf3eb7fb71663b">CHECK_EQ</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_OP(==, val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#b25e01a2942b821d66371fc68d53f2eb">CHECK_NE</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_OP(!=, val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#e4db23f10f5d4aad6d735f5a74cd6f8c">CHECK_LE</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_OP(&lt;=, val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#4bd2e815ca2f702a4b6aa744b1ff3b82">CHECK_LT</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_OP(&lt; , val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#7cc25402ecd7591b4c39934dd656b1f9">CHECK_GE</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_OP(&gt;=, val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#7e03ec13560fa94a8fea569960d7efc6">CHECK_GT</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_OP(&gt; , val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#2a0246a68dfbe2ec0465fec56513f8e3">CHECK_ERR</a>(invocation)&nbsp;&nbsp;&nbsp;PCHECK((invocation) != -1)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#e89df3243bbb8341130c7b3f44145ea0">DCHECK_EQ</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_EQ(val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#46e69120fbd3b36e6960e096d23b66f0">DCHECK_NE</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_NE(val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#4395e95bab44e222cb2e77251017a0e2">DCHECK_LE</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_LE(val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#b62f5ed8f2d48e29802be0cbbcd1359a">DCHECK_LT</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_LT(val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#ae2dc65d9ea248d54bf39daa986dd295">DCHECK_GE</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_GE(val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#b4f56aa24c4c9cddc47a6abd2d747f9a">DCHECK_GT</a>(val1, val2)&nbsp;&nbsp;&nbsp;CHECK_GT(val1, val2)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#1d4f4eaf8c5a444e847367fe57e643a4">VLOG_IS_ON</a>(severity)&nbsp;&nbsp;&nbsp;(FLAGS_verbose &gt;= severity)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#8ba64a4e9cdecaaaf3c416a405901aec">LOG_PRINTF</a>(severity, pat)</td></tr>
+
+<tr><td colspan="2"><br><h2>列挙型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="logging_8h.html#1f9aebf1de3ebbf4283a4dcf73308562224b1ac1c255111031af41d6c7ce01b6">DEBUG_MODE</a> =  1
+ }</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="logging_8h.html#77867ab4129f63159b37bca3b652a798748005382152808a72b1a9177d9dc806">INFO</a> =  -1, 
+<a class="el" href="logging_8h.html#77867ab4129f63159b37bca3b652a798984de77c680eaff141ec910e25568a81">WARNING</a> =  -2, 
+<a class="el" href="logging_8h.html#77867ab4129f63159b37bca3b652a7982fd6f336d08340583bd620a7f5694c90">ERROR</a> =  -3, 
+<a class="el" href="logging_8h.html#77867ab4129f63159b37bca3b652a798651d8a47a6976d6fe05c0e03fb4cd2d0">FATAL</a> =  -4
+ }</td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#eaa3209b39f86bf431eda97b35bb0022">DECLARE_int32</a> (<a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#4453aa702a507f4c5547bd520fda568e">LogPrintf</a> (int severity, const char *pat, va_list ap)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#b3d40b9863338640874b3debac29a7f8">RAW_LOG</a> (int lvl, const char *pat,...)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#dbbe808b97688758134368f19162129d">RAW_VLOG</a> (int lvl, const char *pat,...)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#98b6aaef3352116a4d44dc1dbac8b77e">LOG</a> (int lvl, const char *pat,...)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#27d697989824fe136447c98c76aa74a5">VLOG</a> (int lvl, const char *pat,...)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="logging_8h.html#dcce42d122fa8d8f6510994823312d91">LOG_IF</a> (int lvl, bool cond, const char *pat,...)</td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="3e1cfef60e774a81f30eaddf26a3a274"></a><!-- doxytag: member="logging.h::CHECK" ref="3e1cfef60e774a81f30eaddf26a3a274" args="(condition)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK          </td>
+          <td>(</td>
+          <td class="paramtype">condition&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">do</span> {                                                                  \
+    <span class="keywordflow">if</span> (!(condition)) {                                                 \
+      <a class="code" href="logging_8h.html#3e7aa55fb9194721039219070697319b">WRITE_TO_STDERR</a>(<span class="stringliteral">"Check failed: "</span> #condition <span class="stringliteral">"\n"</span>,                 \
+                      <span class="keyword">sizeof</span>(<span class="stringliteral">"Check failed: "</span> #condition <span class="stringliteral">"\n"</span>)-1);      \
+      exit(1);                                                          \
+    }                                                                   \
+  } <span class="keywordflow">while</span> (0)
+</pre></div>
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2system-alloc_8cc-source.html#l00125">RegisterSystemAllocator()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7c0ce053b28d53aa4eaf3eb7fb71663b"></a><!-- doxytag: member="logging.h::CHECK_EQ" ref="7c0ce053b28d53aa4eaf3eb7fb71663b" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_EQ          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_OP(==, val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00132">132</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2a0246a68dfbe2ec0465fec56513f8e3"></a><!-- doxytag: member="logging.h::CHECK_ERR" ref="2a0246a68dfbe2ec0465fec56513f8e3" args="(invocation)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_ERR          </td>
+          <td>(</td>
+          <td class="paramtype">invocation&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;PCHECK((invocation) != -1)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00140">140</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7cc25402ecd7591b4c39934dd656b1f9"></a><!-- doxytag: member="logging.h::CHECK_GE" ref="7cc25402ecd7591b4c39934dd656b1f9" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_GE          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_OP(&gt;=, val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00136">136</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7e03ec13560fa94a8fea569960d7efc6"></a><!-- doxytag: member="logging.h::CHECK_GT" ref="7e03ec13560fa94a8fea569960d7efc6" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_GT          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_OP(&gt; , val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00137">137</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e4db23f10f5d4aad6d735f5a74cd6f8c"></a><!-- doxytag: member="logging.h::CHECK_LE" ref="e4db23f10f5d4aad6d735f5a74cd6f8c" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_LE          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_OP(&lt;=, val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00134">134</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4bd2e815ca2f702a4b6aa744b1ff3b82"></a><!-- doxytag: member="logging.h::CHECK_LT" ref="4bd2e815ca2f702a4b6aa744b1ff3b82" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_LT          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_OP(&lt; , val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00135">135</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b25e01a2942b821d66371fc68d53f2eb"></a><!-- doxytag: member="logging.h::CHECK_NE" ref="b25e01a2942b821d66371fc68d53f2eb" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_NE          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_OP(!=, val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00133">133</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="96cf66dd59d6ed5696c870d67b2841a3"></a><!-- doxytag: member="logging.h::CHECK_OP" ref="96cf66dd59d6ed5696c870d67b2841a3" args="(op, val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_OP          </td>
+          <td>(</td>
+          <td class="paramtype">op,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">do</span> {                                                                  \
+    <span class="keywordflow">if</span> (!((val1) op (val2))) {                                          \
+      fprintf(stderr, <span class="stringliteral">"Check failed: %s %s %s\n"</span>, #val1, #op, #val2);   \
+      exit(1);                                                          \
+    }                                                                   \
+  } <span class="keywordflow">while</span> (0)
+</pre></div>
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00124">124</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e89df3243bbb8341130c7b3f44145ea0"></a><!-- doxytag: member="logging.h::DCHECK_EQ" ref="e89df3243bbb8341130c7b3f44145ea0" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DCHECK_EQ          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_EQ(val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00151">151</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="packed-cache-inl_8h-source.html#l00166">PackedCache&lt; kKeybits, T &gt;::Clear()</a>, <a class="el" href="packed-cache-inl_8h-source.html#l00156">PackedCache&lt; kKeybits, T &gt;::GetOrDefault()</a>, <a class="el" href="packed-cache-inl_8h-source.html#l00151">PackedCache&lt; kKeybits, T &gt;::Has()</a>, <a class="el" href="packed-cache-inl_8h-source.html#l00145">PackedCache&lt; kKeybits, T &gt;::Put()</a>, と <a class="el" href="packed-cache-inl_8h-source.html#l00195">PackedCache&lt; kKeybits, T &gt;::UpperToPartialKey()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ae2dc65d9ea248d54bf39daa986dd295"></a><!-- doxytag: member="logging.h::DCHECK_GE" ref="ae2dc65d9ea248d54bf39daa986dd295" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DCHECK_GE          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_GE(val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00155">155</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b4f56aa24c4c9cddc47a6abd2d747f9a"></a><!-- doxytag: member="logging.h::DCHECK_GT" ref="b4f56aa24c4c9cddc47a6abd2d747f9a" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DCHECK_GT          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_GT(val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00156">156</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4395e95bab44e222cb2e77251017a0e2"></a><!-- doxytag: member="logging.h::DCHECK_LE" ref="4395e95bab44e222cb2e77251017a0e2" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DCHECK_LE          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_LE(val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00153">153</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b62f5ed8f2d48e29802be0cbbcd1359a"></a><!-- doxytag: member="logging.h::DCHECK_LT" ref="b62f5ed8f2d48e29802be0cbbcd1359a" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DCHECK_LT          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_LT(val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00154">154</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="46e69120fbd3b36e6960e096d23b66f0"></a><!-- doxytag: member="logging.h::DCHECK_NE" ref="46e69120fbd3b36e6960e096d23b66f0" args="(val1, val2)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DCHECK_NE          </td>
+          <td>(</td>
+          <td class="paramtype">val1,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">val2&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;CHECK_NE(val1, val2)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00152">152</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8ba64a4e9cdecaaaf3c416a405901aec"></a><!-- doxytag: member="logging.h::LOG_PRINTF" ref="8ba64a4e9cdecaaaf3c416a405901aec" args="(severity, pat)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LOG_PRINTF          </td>
+          <td>(</td>
+          <td class="paramtype">severity,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">pat&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">do</span> {          \
+  <span class="keywordflow">if</span> (<a class="code" href="logging_8h.html#1d4f4eaf8c5a444e847367fe57e643a4">VLOG_IS_ON</a>(severity)) {                   \
+    va_list ap;                                 \
+    va_start(ap, pat);                          \
+    <a class="code" href="logging_8h.html#4453aa702a507f4c5547bd520fda568e">LogPrintf</a>(severity, pat, ap);               \
+    va_end(ap);                                 \
+  }                                             \
+} <span class="keywordflow">while</span> (0)
+</pre></div>
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00186">186</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="logging_8h-source.html#l00198">LOG()</a>, <a class="el" href="logging_8h-source.html#l00200">LOG_IF()</a>, <a class="el" href="logging_8h-source.html#l00196">RAW_LOG()</a>, <a class="el" href="logging_8h-source.html#l00197">RAW_VLOG()</a>, と <a class="el" href="logging_8h-source.html#l00199">VLOG()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cd390a47656c861c03f4f4cdf1dbfb81"></a><!-- doxytag: member="logging.h::PCHECK" ref="cd390a47656c861c03f4f4cdf1dbfb81" args="(condition)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PCHECK          </td>
+          <td>(</td>
+          <td class="paramtype">condition&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">do</span> {                                                                  \
+    <span class="keywordflow">if</span> (!(condition)) {                                                 \
+      <span class="keyword">const</span> <span class="keywordtype">int</span> err_no = errno;                                         \
+      <a class="code" href="logging_8h.html#3e7aa55fb9194721039219070697319b">WRITE_TO_STDERR</a>(<span class="stringliteral">"Check failed: "</span> #condition <span class="stringliteral">": "</span>,                 \
+                      <span class="keyword">sizeof</span>(<span class="stringliteral">"Check failed: "</span> #condition <span class="stringliteral">": "</span>)-1);      \
+      <a class="code" href="logging_8h.html#3e7aa55fb9194721039219070697319b">WRITE_TO_STDERR</a>(strerror(err_no), strlen(strerror(err_no)));      \
+      <a class="code" href="logging_8h.html#3e7aa55fb9194721039219070697319b">WRITE_TO_STDERR</a>(<span class="stringliteral">"\n"</span>, <span class="keyword">sizeof</span>(<span class="stringliteral">"\n"</span>)-1);                            \
+      exit(1);                                                          \
+    }                                                                   \
+  } <span class="keywordflow">while</span> (0)
+</pre></div>
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00103">103</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f612d531fe17adbbafa907a798e27c90"></a><!-- doxytag: member="logging.h::RAW_CHECK" ref="f612d531fe17adbbafa907a798e27c90" args="(condition, message)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RAW_CHECK          </td>
+          <td>(</td>
+          <td class="paramtype">condition,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">message&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<b>値:</b><div class="fragment"><pre class="fragment"><span class="keywordflow">do</span> {                                                                         \
+    <span class="keywordflow">if</span> (!(condition)) {                                                        \
+      <a class="code" href="logging_8h.html#3e7aa55fb9194721039219070697319b">WRITE_TO_STDERR</a>(<span class="stringliteral">"Check failed: "</span> #condition <span class="stringliteral">": "</span> message <span class="stringliteral">"\n"</span>,           \
+                      <span class="keyword">sizeof</span>(<span class="stringliteral">"Check failed: "</span> #condition <span class="stringliteral">": "</span> message <span class="stringliteral">"\n"</span>)-1);\
+      exit(1);                                                                 \
+    }                                                                          \
+  } <span class="keywordflow">while</span> (0)
+</pre></div>
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00083">83</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="791abe51d9a64e98d30631fdf23e33da"></a><!-- doxytag: member="logging.h::RAW_DCHECK" ref="791abe51d9a64e98d30631fdf23e33da" args="(condition, message)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RAW_DCHECK          </td>
+          <td>(</td>
+          <td class="paramtype">condition,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">message&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;RAW_CHECK(condition, message)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00098">98</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1d4f4eaf8c5a444e847367fe57e643a4"></a><!-- doxytag: member="logging.h::VLOG_IS_ON" ref="1d4f4eaf8c5a444e847367fe57e643a4" args="(severity)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VLOG_IS_ON          </td>
+          <td>(</td>
+          <td class="paramtype">severity&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;(FLAGS_verbose &gt;= severity)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00183">183</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3e7aa55fb9194721039219070697319b"></a><!-- doxytag: member="logging.h::WRITE_TO_STDERR" ref="3e7aa55fb9194721039219070697319b" args="(buf, len)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WRITE_TO_STDERR          </td>
+          <td>(</td>
+          <td class="paramtype">buf,         <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">len&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;write(STDERR_FILENO, buf, len)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="logging_8h-source.html#l00166">LogPrintf()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="1f9aebf1de3ebbf4283a4dcf73308562"></a><!-- doxytag: member="logging.h::@37" ref="1f9aebf1de3ebbf4283a4dcf73308562" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="1f9aebf1de3ebbf4283a4dcf73308562224b1ac1c255111031af41d6c7ce01b6"></a><!-- doxytag: member="DEBUG_MODE" ref="1f9aebf1de3ebbf4283a4dcf73308562224b1ac1c255111031af41d6c7ce01b6" args="" -->DEBUG_MODE</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="77867ab4129f63159b37bca3b652a798"></a><!-- doxytag: member="logging.h::@38" ref="77867ab4129f63159b37bca3b652a798" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="77867ab4129f63159b37bca3b652a798748005382152808a72b1a9177d9dc806"></a><!-- doxytag: member="INFO" ref="77867ab4129f63159b37bca3b652a798748005382152808a72b1a9177d9dc806" args="" -->INFO</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="77867ab4129f63159b37bca3b652a798984de77c680eaff141ec910e25568a81"></a><!-- doxytag: member="WARNING" ref="77867ab4129f63159b37bca3b652a798984de77c680eaff141ec910e25568a81" args="" -->WARNING</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="77867ab4129f63159b37bca3b652a7982fd6f336d08340583bd620a7f5694c90"></a><!-- doxytag: member="ERROR" ref="77867ab4129f63159b37bca3b652a7982fd6f336d08340583bd620a7f5694c90" args="" -->ERROR</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="77867ab4129f63159b37bca3b652a798651d8a47a6976d6fe05c0e03fb4cd2d0"></a><!-- doxytag: member="FATAL" ref="77867ab4129f63159b37bca3b652a798651d8a47a6976d6fe05c0e03fb4cd2d0" args="" -->FATAL</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00163">163</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="eaa3209b39f86bf431eda97b35bb0022"></a><!-- doxytag: member="logging.h::DECLARE_int32" ref="eaa3209b39f86bf431eda97b35bb0022" args="(verbose)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DECLARE_int32           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ratingstat_8cc.html#0b2caeb4b6f130be43e5a2f0267dd453">verbose</a>&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="98b6aaef3352116a4d44dc1dbac8b77e"></a><!-- doxytag: member="logging.h::LOG" ref="98b6aaef3352116a4d44dc1dbac8b77e" args="(int lvl, const char *pat,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LOG           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>lvl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>pat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname"> <em>...</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00198">198</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00186">LOG_PRINTF</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dcce42d122fa8d8f6510994823312d91"></a><!-- doxytag: member="logging.h::LOG_IF" ref="dcce42d122fa8d8f6510994823312d91" args="(int lvl, bool cond, const char *pat,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LOG_IF           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>lvl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>cond</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>pat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname"> <em>...</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00200">200</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00186">LOG_PRINTF</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4453aa702a507f4c5547bd520fda568e"></a><!-- doxytag: member="logging.h::LogPrintf" ref="4453aa702a507f4c5547bd520fda568e" args="(int severity, const char *pat, va_list ap)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LogPrintf           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>severity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>pat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">va_list&nbsp;</td>
+          <td class="paramname"> <em>ap</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00166">166</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00163">FATAL</a>, と <a class="el" href="logging_8h-source.html#l00059">WRITE_TO_STDERR</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b3d40b9863338640874b3debac29a7f8"></a><!-- doxytag: member="logging.h::RAW_LOG" ref="b3d40b9863338640874b3debac29a7f8" args="(int lvl, const char *pat,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void RAW_LOG           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>lvl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>pat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname"> <em>...</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00196">196</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00186">LOG_PRINTF</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00162">CheckInHookCaller()</a>, と <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00183">MallocHook::GetCallerStackTrace()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="dbbe808b97688758134368f19162129d"></a><!-- doxytag: member="logging.h::RAW_VLOG" ref="dbbe808b97688758134368f19162129d" args="(int lvl, const char *pat,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void RAW_VLOG           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>lvl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>pat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname"> <em>...</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00197">197</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00186">LOG_PRINTF</a>.</p>
+
+<p>参照元 <a class="el" href="tcmalloc-0_893_2malloc__hook_8cc-source.html#l00183">MallocHook::GetCallerStackTrace()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="27d697989824fe136447c98c76aa74a5"></a><!-- doxytag: member="logging.h::VLOG" ref="27d697989824fe136447c98c76aa74a5" args="(int lvl, const char *pat,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VLOG           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>lvl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&nbsp;</td>
+          <td class="paramname"> <em>pat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname"> <em>...</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="logging_8h-source.html">logging.h</a> の <a class="el" href="logging_8h-source.html#l00199">199</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="logging_8h-source.html#l00186">LOG_PRINTF</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oraclePoolLastMove.cc</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>oraclePoolLastMove.cc</h1><code>#include &quot;<a class="el" href="oraclePoolLastMove_8h-source.html">osl/checkmate/oraclePoolLastMove.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="checkHashRecord_8h-source.html">osl/checkmate/checkHashRecord.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="simpleState_8h-source.html">osl/state/simpleState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hash__map_8h-source.html">osl/stl/hash_map.h</a>&quot;</code><br>
+<code>#include &lt;algorithm&gt;</code><br>
+
+<p>
+<div class="dynheader">
+oraclePoolLastMove.ccのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="oraclePoolLastMove_8cc__incl.gif" border="0" usemap="#oraclePoolLastMove.cc_map" alt=""></center>
+<map name="oraclePoolLastMove.cc_map">
+<area shape="rect" href="oraclePoolLastMove_8h.html" title="osl/checkmate/oraclePoolLastMove.h" alt="" coords="1536,316,1792,343"><area shape="rect" href="checkHashRecord_8h.html" title="osl/checkmate/checkHashRecord.h" alt="" coords="1925,84,2168,111"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="847,316,1015,343"><area shape="rect" href="hash__map_8h.html" title="osl/stl/hash_map.h" alt="" coords="2960,84,3101,111"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2179,471,2269,497"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1856,393,1984,420"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1095,703,1188,729"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1016,548,1107,575"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1475,548,1579,575"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="748,625,841,652"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="1417,703,1527,729"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="1259,625,1349,652"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="472,471,600,497"><area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="2445,393,2661,420"><area shape="rect" href="checkMoveList_8h.html" title="osl/checkmate/checkMoveList.h" alt="" coords="2707,161,2931,188"><area shape="rect" href="checkAssert_8h.html" title="osl/checkmate/checkAssert.h" alt="" coords="2019,239,2227,265"><area shape="rect" href="twinList_8h.html" title="osl/checkmate/twinList.h" alt="" coords="2280,161,2456,188"><area shape="rect" href="twinTable_8h.html" title="osl/checkmate/twinTable.h" alt="" coords="2019,161,2205,188"><area shape="rect" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="1395,161,1597,188"><area shape="rect" href="disproofPieces_8h.html" title="osl/checkmate/disproofPieces.h" alt="" coords="1621,161,1843,188"><area shape="rect" href="checkMove_8h.html" title="osl/checkmate/checkMove.h" alt="" coords="2425,316,2625,343"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="2837,239,2949,265"><area shape="rect" href="pool__allocator_8h.html" title="osl/stl/pool_allocator.h" alt="" coords="2837,316,3000,343"><area shape="rect" href="twinEntry_8h.html" title="osl/checkmate/twinEntry.h" alt="" coords="2251,239,2437,265"><area shape="rect" href="slist_8h.html" title="osl/stl/slist.h" alt="" coords="2563,239,2661,265"><area shape="rect" href="proofPiecesUtil_8h.html" title="osl/checkmate/proofPiecesUtil.h" alt="" coords="1619,239,1843,265"><area shape="rect" href="unblockableCheck_8h.html" title="osl/effect_util/unblockableCheck.h" alt="" coords="1360,239,1595,265"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="871,625,980,652"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="472,393,595,420"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1035,471,1157,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1579,471,1667,497"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="211,471,397,497"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1312,471,1453,497"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1019,393,1131,420"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="1528,393,1731,420"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="308,625,572,652"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="1155,393,1453,420"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="720,393,843,420"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="1181,471,1288,497"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="584,548,707,575"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1131,548,1275,575"><area shape="rect" href="hash_8h.html" title="osl/stl/hash.h" alt="" coords="3024,161,3128,188"></map>
+</div>
+
+<p>
+<a href="oraclePoolLastMove_8cc-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1OraclePoolLastMove_1_1Table.html">osl::checkmate::OraclePoolLastMove::Table</a></td></tr>
+
+<tr><td colspan="2"><br><h2>型定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef osl::hash_map&lt; int, <br>
+const <br>
+<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">osl::checkmate::CheckHashRecord</a> <br>
+*, __gnu_cxx::hash&lt; int &gt; &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="oraclePoolLastMove_8cc.html#c358b4d65743cb5c3769bd3e970bd172">hash_map_t</a></td></tr>
+
+</table>
+<hr><h2>型定義</h2>
+<a class="anchor" name="c358b4d65743cb5c3769bd3e970bd172"></a><!-- doxytag: member="oraclePoolLastMove.cc::hash_map_t" ref="c358b4d65743cb5c3769bd3e970bd172" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef osl::hash_map&lt;int,const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">osl::checkmate::CheckHashRecord</a>*, __gnu_cxx::hash&lt;int&gt; &gt; <a class="el" href="oraclePoolLastMove_8cc.html#c358b4d65743cb5c3769bd3e970bd172">hash_map_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="oraclePoolLastMove_8cc-source.html">oraclePoolLastMove.cc</a> の <a class="el" href="oraclePoolLastMove_8cc-source.html#l00017">17</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

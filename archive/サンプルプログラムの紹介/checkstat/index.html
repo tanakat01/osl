@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンプルプログラムの紹介/checkstat | OpenShogiLib</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head><body>
+<header id="navigator"><div class="wrapper bar">
+<a class="brand" href="../../../"><img src="../../../assets/osl.png" alt="">OpenShogiLib</a>
+<nav aria-label="主要ページ"><a href="../../../wiki/Install/">インストール</a> <a href="../../../wiki/ReferenceManual/">リファレンス</a> <a href="../../">旧 Wiki</a> <a href="../../../../gpsshogi/">GPS将棋</a> <a href="https://github.com/tanakat01/osl">GitHub</a></nav></div></header>
+<main class="wrapper"><article><p class="archive"><a href="../../">旧 OpenShogiLib Wiki</a></p><h1>サンプルプログラムの紹介/checkstat</h1><div class="wiki"><p><a href="../" class="link_page_passage" data-mtime="2007-04-07T09:19:57+00:00">サンプルプログラムの紹介</a></p>
+<h2 id="content_1_0">詰将棋を解かせる (checkstat)</h2>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_1">ファイル</h3>
+<p><a href="../../../osl/doc/html/checkstat_8cc-source.html" rel="nofollow">sample/checkstat.cc</a></p>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_2">内容</h3>
+<ul class="list1 list-indent1"><li>詰将棋を実行するプログラム</li>
+<li>問題は<a href="http://www.computer-shogi.org/wcsc14/record.html" rel="nofollow">CSA形式</a>のファイルで与える</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_3">コンパイル</h3>
+<ol class="list1 list-indent1"><li>osl/release でmake しておく</li>
+<li>osl/sampleに移動
+<pre>make checkstat RELEASE=yes</pre></li></ol>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_4">実行例</h3>
+<pre>./checkstat -v filename</pre>
+
+<div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_5">高度な利用法</h3>
+<ul class="list1 list-indent1"><li>証明木のグラフ化<br>
+オプション-pでgraphviz形式で木を記述する．dotコマンドでpsにすれば
+閲覧可能．
+<pre>./checkstat -o tmp.dot -v -p ../data/www/town/nankai/41.csa
+dot -Tps -o tmp.ps tmp.dot
+gv tmp.ps</pre></li></ul>
+</div>
+
+</article></main><footer><div class="wrapper">最終更新 <time datetime="2007-04-07">2007-04-07</time></div></footer>
+</body></html>

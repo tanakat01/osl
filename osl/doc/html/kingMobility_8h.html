@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>kingMobility.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a> &#124;
+<a href="#define-members">マクロ定義</a> &#124;
+<a href="#typedef-members">型定義</a>  </div>
+  <div class="headertitle">
+<h1>kingMobility.h</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="basic__type_8h_source.html">osl/basic_type.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="container_8h_source.html">osl/container.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="config_8h_source.html">osl/config.h</a>&quot;</code><br/>
+<code>#include &lt;cassert&gt;</code><br/>
+<div class="dynheader">
+kingMobility.hのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="kingMobility_8h__incl.gif" border="0" usemap="#kingMobility_8h" alt=""/></div>
+<map name="kingMobility_8h" id="kingMobility_8h">
+<area shape="rect" id="node3" href="basic__type_8h.html" title="osl/basic_type.h" alt="" coords="197,160,320,189"/><area shape="rect" id="node5" href="config_8h.html" title="osl/config.h" alt="" coords="5,237,99,267"/><area shape="rect" id="node18" href="container_8h.html" title="osl/container.h" alt="" coords="379,83,493,112"/><area shape="rect" id="node15" href="directionTraits_8h.html" title="bits/directionTraits.h" alt="" coords="208,237,357,267"/><area shape="rect" id="node22" href="construct_8h.html" title="osl/bits/construct.h" alt="" coords="781,160,923,189"/></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="kingMobility_8h__dep__incl.gif" border="0" usemap="#kingMobility_8hdep" alt=""/></div>
+<map name="kingMobility_8hdep" id="kingMobility_8hdep">
+<area shape="rect" id="node3" href="numEffectState_8h.html" title="numEffectState.h" alt="" coords="2171,83,2304,112"/><area shape="rect" id="node5" href="additionalEffect_8h.html" title="additionalEffect.h" alt="" coords="256,160,387,189"/><area shape="rect" id="node7" href="king8Info_8cc.html" title="king8Info.cc" alt="" coords="216,315,312,344"/><area shape="rect" id="node9" href="king8Info_8h.html" title="king8Info.h" alt="" coords="397,237,488,267"/><area shape="rect" id="node12" href="fixedDepthSearcher_8h.html" title="fixedDepthSearcher.h" alt="" coords="427,315,587,344"/><area shape="rect" id="node14" href="fixedDepthSearcher_8tcc.html" title="fixedDepthSearcher.tcc" alt="" coords="669,392,840,421"/><area shape="rect" id="node16" href="core_2osl_2eval_2king8_8h.html" title="king8.h" alt="" coords="336,315,403,344"/><area shape="rect" id="node18" href="eval_2pieceStand_8h.html" title="pieceStand.h" alt="" coords="611,315,717,344"/><area shape="rect" id="node20" href="pawnDropCheckmate_8h.html" title="pawnDropCheckmate.h" alt="" coords="1171,315,1341,344"/><area shape="rect" id="node22" href="numEffectState_8cc.html" title="numEffectState.cc" alt="" coords="2663,392,2801,421"/><area shape="rect" id="node24" href="additionalOrShadow_8h.html" title="additionalOrShadow.h" alt="" coords="715,160,875,189"/><area shape="rect" id="node28" href="bookInMemory_8cc.html" title="bookInMemory.cc" alt="" coords="913,237,1044,267"/><area shape="rect" id="node30" href="openingBook_8h.html" title="openingBook.h" alt="" coords="899,160,1016,189"/><area shape="rect" id="node35" href="immediateCheckmate_8h.html" title="immediateCheckmate.h" alt="" coords="5,237,181,267"/><area shape="rect" id="node38" href="csa_8h.html" title="csa.h" alt="" coords="1141,160,1197,189"/><area shape="rect" id="node40" href="enterKing_8h.html" title="enterKing.h" alt="" coords="1221,160,1315,189"/><area shape="rect" id="node43" href="kingTable_8h.html" title="kingTable.h" alt="" coords="1339,160,1429,189"/><area shape="rect" id="node45" href="majorPiece_8h.html" title="majorPiece.h" alt="" coords="1453,160,1557,189"/><area shape="rect" id="node47" href="minorPiece_8h.html" title="minorPiece.h" alt="" coords="613,237,717,267"/><area shape="rect" id="node50" href="mobility_8h.html" title="mobility.h" alt="" coords="1632,160,1715,189"/><area shape="rect" id="node52" href="openMidEndingEval_8h.html" title="openMidEndingEval.h" alt="" coords="1997,237,2155,267"/><area shape="rect" id="node54" href="piecePair_8h.html" title="piecePair.h" alt="" coords="1859,160,1949,189"/><area shape="rect" id="node56" href="piecePairKing_8h.html" title="piecePairKing.h" alt="" coords="1973,160,2091,189"/><area shape="rect" id="node59" href="pin_8h.html" title="pin.h" alt="" coords="2115,160,2168,189"/><area shape="rect" id="node61" href="ptypeEval_8h.html" title="ptypeEval.h" alt="" coords="1739,160,1835,189"/><area shape="rect" id="node64" href="see_8h.html" title="see.h" alt="" coords="2243,160,2299,189"/><area shape="rect" id="node66" href="countMobility_8h.html" title="countMobility.h" alt="" coords="2323,160,2437,189"/><area shape="rect" id="node68" href="kingOpenMove_8cc.html" title="kingOpenMove.cc" alt="" coords="2229,237,2363,267"/><area shape="rect" id="node70" href="kingOpenMove_8h.html" title="kingOpenMove.h" alt="" coords="2779,160,2907,189"/><area shape="rect" id="node73" href="openCheck_8h.html" title="openCheck.h" alt="" coords="2387,237,2491,267"/><area shape="rect" id="node75" href="safeMove_8h.html" title="safeMove.h" alt="" coords="2515,237,2608,267"/><area shape="rect" id="node78" href="move__action_8h.html" title="move_action.h" alt="" coords="3184,237,3299,267"/><area shape="rect" id="node81" href="addEffectWithEffect_8h.html" title="addEffectWithEffect.h" alt="" coords="1365,315,1523,344"/><area shape="rect" id="node84" href="allMoves_8h.html" title="allMoves.h" alt="" coords="3081,315,3169,344"/><area shape="rect" id="node86" href="allMoves_8tcc.html" title="allMoves.tcc" alt="" coords="3309,392,3408,421"/><area shape="rect" id="node90" href="capture___8cc.html" title="capture_.cc" alt="" coords="3159,392,3255,421"/><area shape="rect" id="node92" href="capture___8h.html" title="capture_.h" alt="" coords="2916,315,3007,344"/><area shape="rect" id="node95" href="drop_8cc.html" title="drop.cc" alt="" coords="3460,392,3529,421"/><area shape="rect" id="node97" href="drop_8h.html" title="drop.h" alt="" coords="3396,315,3457,344"/><area shape="rect" id="node101" href="open_8h.html" title="open.h" alt="" coords="3583,315,3649,344"/><area shape="rect" id="node103" href="promote___8cc.html" title="promote_.cc" alt="" coords="3772,392,3873,421"/><area shape="rect" id="node105" href="promote___8h.html" title="promote_.h" alt="" coords="3775,315,3871,344"/><area shape="rect" id="node109" href="numEffectState_8tcc.html" title="numEffectState.tcc" alt="" coords="2776,237,2920,267"/><area shape="rect" id="node112" href="moveAdaptor_8h.html" title="moveAdaptor.h" alt="" coords="2632,237,2752,267"/><area shape="rect" id="node125" href="effect__action_8h.html" title="effect_action.h" alt="" coords="2944,237,3059,267"/><area shape="rect" id="node128" href="escape___8cc.html" title="escape_.cc" alt="" coords="3709,160,3803,189"/><area shape="rect" id="node132" href="pieceOnBoard_8h.html" title="pieceOnBoard.h" alt="" coords="3555,237,3677,267"/><area shape="rect" id="node140" href="progress_8h.html" title="progress.h" alt="" coords="2461,160,2552,189"/><area shape="rect" id="node143" href="usi_8h.html" title="usi.h" alt="" coords="3945,160,3996,189"/></map>
+</div>
+
+<p><a href="kingMobility_8h_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1mobility_1_1KingMobility.html">osl::mobility::KingMobility</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">union &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="unionosl_1_1mobility_1_1KingMobility_1_1b128.html">osl::mobility::KingMobility::b128</a></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1mobility.html">osl::mobility</a></td></tr>
+<tr><td colspan="2"><h2><a name="define-members"></a>
+マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="kingMobility_8h.html#a1c2305efe186be391d1a66b6ea5a7b23">OSL_USE_SSE</a>&nbsp;&nbsp;&nbsp;1</td></tr>
+<tr><td colspan="2"><h2><a name="typedef-members"></a>
+型定義</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">typedef long long v2di&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1mobility.html#a6824fb21ef64e3de6948998bc933db4a">osl::mobility::__attribute__</a> ((vector_size(16)))</td></tr>
+</table>
+<hr/><h2>マクロ定義</h2>
+<a class="anchor" id="a1c2305efe186be391d1a66b6ea5a7b23"></a><!-- doxytag: member="kingMobility.h::OSL_USE_SSE" ref="a1c2305efe186be391d1a66b6ea5a7b23" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define OSL_USE_SSE&nbsp;&nbsp;&nbsp;1</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="kingMobility_8h_source.html">kingMobility.h</a> の <a class="el" href="kingMobility_8h_source.html#l00013">13</a> 行で定義されています。</p>
+
+</div>
+</div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

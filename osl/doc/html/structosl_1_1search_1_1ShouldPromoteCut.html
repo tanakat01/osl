@@ -1,0 +1,199 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::search::ShouldPromoteCut</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="structosl_1_1search_1_1ShouldPromoteCut.html">ShouldPromoteCut</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::search::ShouldPromoteCut</h1><!-- doxytag: class="osl::search::ShouldPromoteCut" -->探索で前向き枝刈して良い条件を一時的に書いておく  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="structosl_1_1search_1_1ShouldPromoteCut-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1ShouldPromoteCut.html#0cd1d69cb2ad652cf450c63829740265">canIgnore</a> (<a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a> ptype, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player Moving&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1ShouldPromoteCut.html#b7ac59252b3931b150e6c6406f55dd2e">canIgnoreMove</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">dropでないことが確定している場合  <a href="#b7ac59252b3931b150e6c6406f55dd2e"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player Moving&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1ShouldPromoteCut.html#db6660987faca6da2a49d09194e643e1">canIgnoreAndNotDrop</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">drop は通すチェック有り  <a href="#db6660987faca6da2a49d09194e643e1"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1ShouldPromoteCut.html#db6660987faca6da2a49d09194e643e1">canIgnoreAndNotDrop</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move)</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+探索で前向き枝刈して良い条件を一時的に書いておく 
+<p>
+効果を把握したら手生成の段階で cut するのが better TODO: あと，2段目への香は必ず成るチェックをいれる 
+<p> <a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a> の <a class="el" href="shouldPromoteCut_8h-source.html#l00019">19</a> 行で定義されています。</p>
+<hr><h2>関数</h2>
+<a class="anchor" name="0cd1d69cb2ad652cf450c63829740265"></a><!-- doxytag: member="osl::search::ShouldPromoteCut::canIgnore" ref="0cd1d69cb2ad652cf450c63829740265" args="(Ptype ptype, Position from, Position to)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::search::ShouldPromoteCut::canIgnore           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660">Ptype</a>&nbsp;</td>
+          <td class="paramname"> <em>ptype</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Position.html">Position</a>&nbsp;</td>
+          <td class="paramname"> <em>to</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a> の <a class="el" href="shouldPromoteCut_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="ptype_8h-source.html#l00058">osl::isBasic()</a>, <a class="el" href="ptypeTable_8h-source.html#l00071">osl::PtypeTable::isBetterToPromote()</a>, <a class="el" href="position_8h-source.html#l00074">osl::Position::isPieceStand()</a>, と <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b7ac59252b3931b150e6c6406f55dd2e"></a><!-- doxytag: member="osl::search::ShouldPromoteCut::canIgnoreMove" ref="b7ac59252b3931b150e6c6406f55dd2e" args="(Move move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player Moving&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::search::ShouldPromoteCut::canIgnoreMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+dropでないことが確定している場合 
+<p>
+
+<p> <a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a> の <a class="el" href="shouldPromoteCut_8h-source.html#l00033">33</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00102">osl::Move::from()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, と <a class="el" href="move_8h-source.html#l00109">osl::Move::to()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="db6660987faca6da2a49d09194e643e1"></a><!-- doxytag: member="osl::search::ShouldPromoteCut::canIgnoreAndNotDrop" ref="db6660987faca6da2a49d09194e643e1" args="(Move move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Player Moving&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::search::ShouldPromoteCut::canIgnoreAndNotDrop           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+drop は通すチェック有り 
+<p>
+
+<p> <a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a> の <a class="el" href="shouldPromoteCut_8h-source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>.</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="db6660987faca6da2a49d09194e643e1"></a><!-- doxytag: member="osl::search::ShouldPromoteCut::canIgnoreAndNotDrop" ref="db6660987faca6da2a49d09194e643e1" args="(Move move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool osl::search::ShouldPromoteCut::canIgnoreAndNotDrop           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a> の <a class="el" href="shouldPromoteCut_8h-source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, と <a class="el" href="move_8h-source.html#l00165">osl::Move::player()</a>.</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="shouldPromoteCut_8h-source.html">shouldPromoteCut.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:19 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

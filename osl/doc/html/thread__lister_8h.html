@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>thread_lister.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>thread_lister.h</h1><code>#include &lt;stdarg.h&gt;</code><br>
+<code>#include &lt;sys/types.h&gt;</code><br>
+
+<p>
+<div class="dynheader">
+thread_lister.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="thread__lister_8h__incl.gif" border="0" usemap="#thread_lister.h_map" alt=""></center>
+</div>
+
+<p>
+<a href="thread__lister_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>型定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef int(*&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__lister_8h.html#c897a685d2c047c09ebe9ee28da15c11">ListAllProcessThreadsCallBack</a> )(void *parameter, int num_threads, pid_t *thread_pids, va_list ap)</td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__lister_8h.html#0319a1a3094d6de45e8232dd1c1749f7">ListAllProcessThreads</a> (void *parameter, <a class="el" href="thread__lister_8h.html#c897a685d2c047c09ebe9ee28da15c11">ListAllProcessThreadsCallBack</a> callback,...)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__lister_8h.html#f79c70a1da22df98e269fa1d0732ee6b">ResumeAllProcessThreads</a> (int num_threads, pid_t *thread_pids)</td></tr>
+
+</table>
+<hr><h2>型定義</h2>
+<a class="anchor" name="c897a685d2c047c09ebe9ee28da15c11"></a><!-- doxytag: member="thread_lister.h::ListAllProcessThreadsCallBack" ref="c897a685d2c047c09ebe9ee28da15c11" args=")(void *parameter, int num_threads, pid_t *thread_pids, va_list ap)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int(* <a class="el" href="thread__lister_8h.html#c897a685d2c047c09ebe9ee28da15c11">ListAllProcessThreadsCallBack</a>)(void *parameter, int num_threads, pid_t *thread_pids, va_list ap)          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="thread__lister_8h-source.html">thread_lister.h</a> の <a class="el" href="thread__lister_8h-source.html#l00044">44</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="0319a1a3094d6de45e8232dd1c1749f7"></a><!-- doxytag: member="thread_lister.h::ListAllProcessThreads" ref="0319a1a3094d6de45e8232dd1c1749f7" args="(void *parameter, ListAllProcessThreadsCallBack callback,...)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ListAllProcessThreads           </td>
+          <td>(</td>
+          <td class="paramtype">void *&nbsp;</td>
+          <td class="paramname"> <em>parameter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="thread__lister_8h.html#c897a685d2c047c09ebe9ee28da15c11">ListAllProcessThreadsCallBack</a>&nbsp;</td>
+          <td class="paramname"> <em>callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname"> <em>...</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+<a class="anchor" name="f79c70a1da22df98e269fa1d0732ee6b"></a><!-- doxytag: member="thread_lister.h::ResumeAllProcessThreads" ref="f79c70a1da22df98e269fa1d0732ee6b" args="(int num_threads, pid_t *thread_pids)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ResumeAllProcessThreads           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>num_threads</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">pid_t *&nbsp;</td>
+          <td class="paramname"> <em>thread_pids</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

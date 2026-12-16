@@ -1,0 +1,421 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::search::JobPool</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1JobPool.html">JobPool</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::search::JobPool</h1><!-- doxytag: class="osl::search::JobPool" --><code>#include &lt;<a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a>&gt;</code>
+<p>
+
+<p>
+<a href="classosl_1_1search_1_1JobPool-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef std::list&lt; <a class="el" href="classosl_1_1search_1_1Job.html">Job</a> &gt;::<a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef std::list&lt; <a class="el" href="classosl_1_1search_1_1Job.html">Job</a> &gt;<br>
+::<a class="el" href="classosl_1_1search_1_1JobPool.html#b45e204a1dc00fd6d485a36ec82f5b5a">const_iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#b45e204a1dc00fd6d485a36ec82f5b5a">const_iterator</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#16767f1d6476ec3e4608fb88b5d16ece">push_back</a> (<a class="el" href="classosl_1_1search_1_1Job.html">Job</a> job)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#3951c9e24e1351f20d94a69085db431d">pop_back</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#a5fee14b06de173fe151c0c45868c0af">pop_back</a> (<a class="el" href="classosl_1_1search_1_1JobContent.html">JobContent</a> *content)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#7cbe88d6df7e7d563cc11b69301783aa">getPriority</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#7c9a208b6eb98b43a9a4b862ada35770">getPriorityMax</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1Job.html">Job</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#7a1adae2d6376d9688f28f3a74268474">getJob</a> (<a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *worker)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">call with shared_mutex locked  <a href="#7a1adae2d6376d9688f28f3a74268474"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#417fa819fbf7a1f65cd76f58d5c28d8b">getBlockingJob</a> (uint64_t, uint64_t)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1search_1_1Job.html">Job</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#10666a43b0eb16287ce5e7883e4d3d16">getJob</a> (<a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *worker, <a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a> p)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#896a8e33086e010f4735f425f4d0ba1f">end</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#7260382208e011f3b2b605b46ee79334">clear</a> ()</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::list&lt; <a class="el" href="classosl_1_1search_1_1Job.html">Job</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#f87d3cbc88e89718bdf05f4cf945dbcc">jobs</a></td></tr>
+
+<tr><td colspan="2"><br><h2>フレンド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1JobPool.html#435362b4ca683dc3d6498548432bf892">ParallelSearch</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00152">152</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="386c351fe103304175c30b274394718b"></a><!-- doxytag: member="osl::search::JobPool::iterator" ref="386c351fe103304175c30b274394718b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::list&lt;<a class="el" href="classosl_1_1search_1_1Job.html">Job</a>&gt;::<a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a> <a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">osl::search::JobPool::iterator</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00157">157</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="b45e204a1dc00fd6d485a36ec82f5b5a"></a><!-- doxytag: member="osl::search::JobPool::const_iterator" ref="b45e204a1dc00fd6d485a36ec82f5b5a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef std::list&lt;<a class="el" href="classosl_1_1search_1_1Job.html">Job</a>&gt;::<a class="el" href="classosl_1_1search_1_1JobPool.html#b45e204a1dc00fd6d485a36ec82f5b5a">const_iterator</a> <a class="el" href="classosl_1_1search_1_1JobPool.html#b45e204a1dc00fd6d485a36ec82f5b5a">osl::search::JobPool::const_iterator</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00158">158</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="16767f1d6476ec3e4608fb88b5d16ece"></a><!-- doxytag: member="osl::search::JobPool::push_back" ref="16767f1d6476ec3e4608fb88b5d16ece" args="(Job job)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::JobPool::push_back           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1Job.html">Job</a>&nbsp;</td>
+          <td class="paramname"> <em>job</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00159">159</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3951c9e24e1351f20d94a69085db431d"></a><!-- doxytag: member="osl::search::JobPool::pop_back" ref="3951c9e24e1351f20d94a69085db431d" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::JobPool::pop_back           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00162">162</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a5fee14b06de173fe151c0c45868c0af"></a><!-- doxytag: member="osl::search::JobPool::pop_back" ref="a5fee14b06de173fe151c0c45868c0af" args="(JobContent *content)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::search::JobPool::pop_back           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1JobContent.html">JobContent</a> *&nbsp;</td>
+          <td class="paramname"> <em>content</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00168">168</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7cbe88d6df7e7d563cc11b69301783aa"></a><!-- doxytag: member="osl::search::JobPool::getPriority" ref="7cbe88d6df7e7d563cc11b69301783aa" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::JobPool::getPriority           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00177">177</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>, と <a class="el" href="parallelSearch_8h-source.html#l00036">osl::search::JobContent::NotFoundPriority</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7c9a208b6eb98b43a9a4b862ada35770"></a><!-- doxytag: member="osl::search::JobPool::getPriorityMax" ref="7c9a208b6eb98b43a9a4b862ada35770" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::search::JobPool::getPriorityMax           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00182">182</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a1adae2d6376d9688f28f3a74268474"></a><!-- doxytag: member="osl::search::JobPool::getJob" ref="7a1adae2d6376d9688f28f3a74268474" args="(Worker *worker)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1Job.html">Job</a> osl::search::JobPool::getJob           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *&nbsp;</td>
+          <td class="paramname"> <em>worker</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+call with shared_mutex locked 
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00188">188</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>, と <a class="el" href="parallelSearch_8h-source.html#l00125">osl::search::Job::setWorker()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="417fa819fbf7a1f65cd76f58d5c28d8b"></a><!-- doxytag: member="osl::search::JobPool::getBlockingJob" ref="417fa819fbf7a1f65cd76f58d5c28d8b" args="(uint64_t, uint64_t)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">osl::search::JobPool::iterator</a> osl::search::JobPool::getBlockingJob           </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&nbsp;</td>
+          <td class="paramname"> <em>blocking</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&nbsp;</td>
+          <td class="paramname"> <em>sibling</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8cc-source.html">parallelSearch.cc</a> の <a class="el" href="parallelSearch_8cc-source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00206">end()</a>, と <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="10666a43b0eb16287ce5e7883e4d3d16"></a><!-- doxytag: member="osl::search::JobPool::getJob" ref="10666a43b0eb16287ce5e7883e4d3d16" args="(Worker *worker, iterator p)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1search_1_1Job.html">Job</a> osl::search::JobPool::getJob           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1Worker.html">Worker</a> *&nbsp;</td>
+          <td class="paramname"> <em>worker</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a>&nbsp;</td>
+          <td class="paramname"> <em>p</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00198">198</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="896a8e33086e010f4735f425f4d0ba1f"></a><!-- doxytag: member="osl::search::JobPool::end" ref="896a8e33086e010f4735f425f4d0ba1f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1search_1_1JobPool.html#386c351fe103304175c30b274394718b">iterator</a> osl::search::JobPool::end           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00206">206</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+<p>参照元 <a class="el" href="parallelSearch_8cc-source.html#l00111">getBlockingJob()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7260382208e011f3b2b605b46ee79334"></a><!-- doxytag: member="osl::search::JobPool::clear" ref="7260382208e011f3b2b605b46ee79334" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::JobPool::clear           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00207">207</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="parallelSearch_8h-source.html#l00154">jobs</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>フレンドと関連する関数</h2>
+<a class="anchor" name="435362b4ca683dc3d6498548432bf892"></a><!-- doxytag: member="osl::search::JobPool::ParallelSearch" ref="435362b4ca683dc3d6498548432bf892" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1search_1_1ParallelSearch.html">ParallelSearch</a><code> [friend]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00155">155</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="f87d3cbc88e89718bdf05f4cf945dbcc"></a><!-- doxytag: member="osl::search::JobPool::jobs" ref="f87d3cbc88e89718bdf05f4cf945dbcc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::list&lt;<a class="el" href="classosl_1_1search_1_1Job.html">Job</a>&gt; <a class="el" href="classosl_1_1search_1_1JobPool.html#f87d3cbc88e89718bdf05f4cf945dbcc">osl::search::JobPool::jobs</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a> の <a class="el" href="parallelSearch_8h-source.html#l00154">154</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="parallelSearch_8h-source.html#l00207">clear()</a>, <a class="el" href="parallelSearch_8h-source.html#l00206">end()</a>, <a class="el" href="parallelSearch_8cc-source.html#l00111">getBlockingJob()</a>, <a class="el" href="parallelSearch_8h-source.html#l00188">getJob()</a>, <a class="el" href="parallelSearch_8h-source.html#l00177">getPriority()</a>, <a class="el" href="parallelSearch_8h-source.html#l00182">getPriorityMax()</a>, <a class="el" href="parallelSearch_8h-source.html#l00162">pop_back()</a>, と <a class="el" href="parallelSearch_8h-source.html#l00159">push_back()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="parallelSearch_8h-source.html">parallelSearch.h</a><li><a class="el" href="parallelSearch_8cc-source.html">parallelSearch.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

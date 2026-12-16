@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>proofDisproof.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>proofDisproof.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="proofDisproof_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _PROOF_DISPROOF_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _PROOF_DISPROOF_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="basic__type_8h.html">osl/basic_type.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00007"></a>00007 <span class="keyword">namespace </span>osl
+<a name="l00008"></a>00008 {
+<a name="l00009"></a>00009   <span class="keyword">namespace </span>checkmate
+<a name="l00010"></a>00010   {
+<a name="l00016"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html">00016</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>
+<a name="l00017"></a>00017     {
+<a name="l00018"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">00018</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>;
+<a name="l00019"></a>00019     <span class="keyword">public</span>:
+<a name="l00020"></a>00020       <span class="keyword">enum</span> {
+<a name="l00021"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ae45f266174436fce83c4525358ffc4dd">00021</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ae45f266174436fce83c4525358ffc4dd">PROOF_SHIFT</a> = 32,
+<a name="l00022"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aff43b48a404aea15b16be957263208f1">00022</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aff43b48a404aea15b16be957263208f1">DISPROOF_MASK</a> = 0xffffffffu,
+<a name="l00023"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">00023</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> = (0xffffffffu / 16),
+<a name="l00024"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">00024</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a> = (0xffffffffu / 16),
+<a name="l00026"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a110959bec898e6b33253446f35be666d">00026</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a110959bec898e6b33253446f35be666d" title="反証数の定数: 詰んだ時には，詰の種類の区別に利用">NO_ESCAPE_DISPROOF</a>  = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a> - 1),
+<a name="l00027"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ac404208e8f72b3bede8a4d5ff1802fc3">00027</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ac404208e8f72b3bede8a4d5ff1802fc3">CHECK_MATE_DISPROOF</a> = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a> - 2),
+<a name="l00029"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aa7dbcdee1ccc2b7e604bccc64f14ac01">00029</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aa7dbcdee1ccc2b7e604bccc64f14ac01" title="証明数の定数: 反証された時には，不詰の種類の区別に利用">NO_CHECK_MATE_PROOF</a>   = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> - 1),
+<a name="l00030"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a049c6762a793ea55d9ac02eb3f646357">00030</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a049c6762a793ea55d9ac02eb3f646357">PAWN_CHECK_MATE_PROOF</a> = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> - 2),
+<a name="l00031"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9af72988b1391bd5f55205964dc4610fd7">00031</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9af72988b1391bd5f55205964dc4610fd7">LOOP_DETECTION_PROOF</a>  = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> - 3),
+<a name="l00032"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a23041a51a048771c90a2ff68a04286fa">00032</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a23041a51a048771c90a2ff68a04286fa">ATTACK_BACK_PROOF</a>  = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> - 4),
+<a name="l00033"></a>00033       };
+<a name="l00034"></a>00034     <span class="keyword">private</span>:
+<a name="l00035"></a>00035       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#abd15cf7cc57cb6b7dcce18d64899f61a">testConsistency</a>();
+<a name="l00036"></a>00036     <span class="keyword">public</span>:
+<a name="l00037"></a>00037       <span class="keyword">enum</span> {
+<a name="l00039"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a24f30d63fca81f30f455b5ac897217eb">00039</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a24f30d63fca81f30f455b5ac897217eb" title="通常の反証数の上限">DISPROOF_LIMIT</a> = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a> - 3),
+<a name="l00041"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a18c1db5bfacdeb5f219a5a9aebd50178">00041</a>         <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a18c1db5bfacdeb5f219a5a9aebd50178" title="通常の証明数の上限">PROOF_LIMIT</a>           = (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> - 5),
+<a name="l00042"></a>00042       };
+<a name="l00043"></a>00043     <span class="keyword">private</span>:
+<a name="l00044"></a>00044       <span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span>
+<a name="l00045"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a28a53752869a43e89fa422aeaad5b018">00045</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a28a53752869a43e89fa422aeaad5b018">compose</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>, <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>) 
+<a name="l00046"></a>00046       {
+<a name="l00047"></a>00047         <span class="keywordflow">return</span> (proof &lt;&lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ae45f266174436fce83c4525358ffc4dd">PROOF_SHIFT</a>) + disproof;
+<a name="l00048"></a>00048       }
+<a name="l00050"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a76d69c0051147da0a9a5a615037d5ddc">00050</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> value) : <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>(value)
+<a name="l00051"></a>00051       {
+<a name="l00052"></a>00052       }
+<a name="l00053"></a>00053       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>
+<a name="l00054"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ada69dd454fde9c5a1ff5c40e1eca3ce6">00054</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ada69dd454fde9c5a1ff5c40e1eca3ce6">make</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>)
+<a name="l00055"></a>00055       {
+<a name="l00056"></a>00056         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a28a53752869a43e89fa422aeaad5b018">compose</a>(proof, disproof));
+<a name="l00057"></a>00057       }
+<a name="l00058"></a>00058     <span class="keyword">public</span>:
+<a name="l00059"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">00059</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>() : <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a28a53752869a43e89fa422aeaad5b018">compose</a>(1, 1))
+<a name="l00060"></a>00060       {
+<a name="l00061"></a>00061       }
+<a name="l00062"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a7bf8ba0c5ec95f0a1bff4cc765fb4ddc">00062</a>       <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>)
+<a name="l00063"></a>00063         : <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a28a53752869a43e89fa422aeaad5b018">compose</a>(proof,disproof))
+<a name="l00064"></a>00064       {
+<a name="l00065"></a>00065         assert(proof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a>);
+<a name="l00066"></a>00066         assert(disproof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a>);
+<a name="l00067"></a>00067         assert(proof || disproof);
+<a name="l00068"></a>00068         assert((proof == 0) ^ (disproof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a24f30d63fca81f30f455b5ac897217eb" title="通常の反証数の上限">DISPROOF_LIMIT</a>));
+<a name="l00069"></a>00069         assert((disproof == 0) ^ (proof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a18c1db5bfacdeb5f219a5a9aebd50178" title="通常の証明数の上限">PROOF_LIMIT</a>));
+<a name="l00070"></a>00070       }
+<a name="l00071"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a766aa50e2db4ade833eca97e4e8929df">00071</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a766aa50e2db4ade833eca97e4e8929df">makeDirect</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> value) { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(value); }
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073       <span class="comment">// constants</span>
+<a name="l00074"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5b129a559b5b1d1b722aa1b7437d8ce5">00074</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5b129a559b5b1d1b722aa1b7437d8ce5">NoEscape</a>()  { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(0, <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a110959bec898e6b33253446f35be666d" title="反証数の定数: 詰んだ時には，詰の種類の区別に利用">NO_ESCAPE_DISPROOF</a>); }
+<a name="l00075"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">00075</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">Checkmate</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(0, <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ac404208e8f72b3bede8a4d5ff1802fc3">CHECK_MATE_DISPROOF</a>); }
+<a name="l00076"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c1ddc209c3fedfc193628ee79ddbdd6">00076</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c1ddc209c3fedfc193628ee79ddbdd6">NoCheckmate</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aa7dbcdee1ccc2b7e604bccc64f14ac01" title="証明数の定数: 反証された時には，不詰の種類の区別に利用">NO_CHECK_MATE_PROOF</a>,   0); }
+<a name="l00077"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a14aa152a0bae4bc82bb4309a7de7e31e">00077</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a14aa152a0bae4bc82bb4309a7de7e31e">PawnCheckmate</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a049c6762a793ea55d9ac02eb3f646357">PAWN_CHECK_MATE_PROOF</a>, 0); }
+<a name="l00078"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a32324753718cee0f342dced33506667a">00078</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a32324753718cee0f342dced33506667a">LoopDetection</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9af72988b1391bd5f55205964dc4610fd7">LOOP_DETECTION_PROOF</a>,  0); }
+<a name="l00079"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a1fdd91f48572959e9831649f889ea9ed">00079</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a1fdd91f48572959e9831649f889ea9ed">AttackBack</a>() { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a23041a51a048771c90a2ff68a04286fa">ATTACK_BACK_PROOF</a>,  0); }
+<a name="l00080"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">00080</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">Unknown</a> () { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a>(1, 1); }
+<a name="l00082"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a48e47cd59b9aeb83c028e8c6e479d243">00082</a>       <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a48e47cd59b9aeb83c028e8c6e479d243" title="攻方にも受方にも不都合な仮想的な数">Bottom</a>    () { <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ada69dd454fde9c5a1ff5c40e1eca3ce6">make</a>(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a>, <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a>); }
+<a name="l00083"></a>00083 
+<a name="l00084"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">00084</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>()<span class="keyword">    const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a> &gt;&gt; PROOF_SHIFT; }
+<a name="l00085"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">00085</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a> &amp; DISPROOF_MASK; }
+<a name="l00086"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">00086</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>()==0; }
+<a name="l00087"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">00087</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>()==0; }
+<a name="l00088"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">00088</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>() || <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>(); }
+<a name="l00089"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a62af510cd99909e2f36339e879453dfd">00089</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a62af510cd99909e2f36339e879453dfd">isUnknown</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>(); }
+<a name="l00090"></a>00090 
+<a name="l00092"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae714f896eaa35ce7fb056e80bd45f46e">00092</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae714f896eaa35ce7fb056e80bd45f46e" title="打歩詰めなら真">isPawnDropFoul</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00093"></a>00093 <span class="keyword">      </span>{
+<a name="l00094"></a>00094         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a> == <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5b129a559b5b1d1b722aa1b7437d8ce5">NoEscape</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>) &amp;&amp; move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>() &amp;&amp; move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>() 
+<a name="l00095"></a>00095           &amp;&amp; (move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>()==PAWN);
+<a name="l00096"></a>00096       }
+<a name="l00097"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a553e46d7249872b9e25f55f8e9a17471">00097</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a553e46d7249872b9e25f55f8e9a17471">isLoopDetection</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a> == <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a32324753718cee0f342dced33506667a">LoopDetection</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>; }
+<a name="l00098"></a>00098       
+<a name="l00099"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">00099</a>       <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">ulonglongValue</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a>; }
+<a name="l00100"></a>00100 
+<a name="l00101"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a67333f46b7e4795ecb5c05cf597722d3">00101</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a67333f46b7e4795ecb5c05cf597722d3">BigProofNumber</a>=PROOF_MAX;
+<a name="l00102"></a>00102 
+<a name="l00106"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6b6e62bc4f6a82e15fdedde37a4d9e26">00106</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6b6e62bc4f6a82e15fdedde37a4d9e26" title="this が r より攻方に都合が良い時に真">isBetterForAttack</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)<span class="keyword"> const</span>
+<a name="l00107"></a>00107 <span class="keyword">      </span>{
+<a name="l00108"></a>00108         <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> lp = <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>();
+<a name="l00109"></a>00109         <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> rp = r.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>();
+<a name="l00110"></a>00110         <span class="keywordflow">if</span> (lp != rp)
+<a name="l00111"></a>00111           <span class="keywordflow">return</span> lp &lt; rp;
+<a name="l00112"></a>00112         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>() &gt; r.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>();
+<a name="l00113"></a>00113       }
+<a name="l00117"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0878556cd50b43cef6d6b96f8cdcbe3b">00117</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0878556cd50b43cef6d6b96f8cdcbe3b" title="this が r より受方に都合が良い時に真">isBetterForDefense</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)<span class="keyword"> const</span>
+<a name="l00118"></a>00118 <span class="keyword">      </span>{
+<a name="l00119"></a>00119         <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ld = <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>();
+<a name="l00120"></a>00120         <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> rd = r.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>();
+<a name="l00121"></a>00121         <span class="keywordflow">if</span> (ld != rd)
+<a name="l00122"></a>00122           <span class="keywordflow">return</span> ld &lt; rd;
+<a name="l00123"></a>00123         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>() &gt; r.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>();
+<a name="l00124"></a>00124       }
+<a name="l00128"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#acffb15eeb53eed07111b6b52033e168a">00128</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#acffb15eeb53eed07111b6b52033e168a" title="攻方に都合が良い方を返す">betterForAttack</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)<span class="keyword"> const</span>
+<a name="l00129"></a>00129 <span class="keyword">      </span>{
+<a name="l00130"></a>00130         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6b6e62bc4f6a82e15fdedde37a4d9e26" title="this が r より攻方に都合が良い時に真">isBetterForAttack</a>(r) ? *<span class="keyword">this</span> : r);
+<a name="l00131"></a>00131       }
+<a name="l00135"></a><a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7acb6805b4b8cf752540b23a68d3e4e">00135</a>       <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7acb6805b4b8cf752540b23a68d3e4e" title="受方に都合が良い方を返す">betterForDefense</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)<span class="keyword"> const</span>
+<a name="l00136"></a>00136 <span class="keyword">      </span>{
+<a name="l00137"></a>00137         <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0878556cd50b43cef6d6b96f8cdcbe3b" title="this が r より受方に都合が良い時に真">isBetterForDefense</a>(r) ? *<span class="keyword">this</span> : r);
+<a name="l00138"></a>00138       }
+<a name="l00139"></a>00139     };
+<a name="l00140"></a><a class="code" href="namespaceosl_1_1checkmate.html#ab752430a445a34f10a16a498b3e25882">00140</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1checkmate.html#ab752430a445a34f10a16a498b3e25882">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)
+<a name="l00141"></a>00141     {
+<a name="l00142"></a>00142       <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">ulonglongValue</a>() == r.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">ulonglongValue</a>();
+<a name="l00143"></a>00143     }
+<a name="l00144"></a><a class="code" href="namespaceosl_1_1checkmate.html#a65f50b0a82e285a30d843c5eaf446fe3">00144</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1checkmate.html#a65f50b0a82e285a30d843c5eaf446fe3">operator!=</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)
+<a name="l00145"></a>00145     {
+<a name="l00146"></a>00146       <span class="keywordflow">return</span> ! (l == r);
+<a name="l00147"></a>00147     }
+<a name="l00148"></a><a class="code" href="namespaceosl_1_1checkmate.html#ab967c3f10363cbea34173f207fd5ac4e">00148</a>     <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl_1_1checkmate.html#ab967c3f10363cbea34173f207fd5ac4e">operator&lt;</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; l, <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; r)
+<a name="l00149"></a>00149     {
+<a name="l00150"></a>00150       <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">ulonglongValue</a>() &lt; r.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">ulonglongValue</a>();
+<a name="l00151"></a>00151     }
+<a name="l00152"></a>00152   
+<a name="l00153"></a>00153     std::ostream&amp; <a class="code" href="namespaceosl_1_1checkmate.html#a5a13ce162df11465cd9373c9dfde6f71">operator&lt;&lt;</a>(std::ostream&amp; os,
+<a name="l00154"></a>00154                              <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; proofDisproof);
+<a name="l00155"></a>00155   } <span class="comment">// namespace checkmate</span>
+<a name="l00156"></a>00156 
+<a name="l00157"></a>00157   <span class="keyword">using</span> checkmate::ProofDisproof;
+<a name="l00158"></a>00158 } <span class="comment">// namespace osl</span>
+<a name="l00159"></a>00159 <span class="preprocessor">#endif // _PROOF_DISPROOF_H</span>
+<a name="l00160"></a>00160 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00161"></a>00161 <span class="comment">// ;;; mode:c++</span>
+<a name="l00162"></a>00162 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00163"></a>00163 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

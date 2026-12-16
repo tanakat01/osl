@@ -1,0 +1,1057 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>addEffectWithEffect.tcc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>addEffectWithEffect.tcc</h1>  </div>
+</div>
+<div class="contents">
+<a href="addEffectWithEffect_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _GENERATER_ADD_EFFECT_WITH_EFFECT_TCC</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _GENERATER_ADD_EFFECT_WITH_EFFECT_TCC</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="addEffectWithEffect_8h.html">osl/move_generator/addEffectWithEffect.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &quot;<a class="code" href="open_8h.html">osl/move_generator/open.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="open_8tcc.html">osl/move_generator/open.tcc</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="pieceOnBoard_8tcc.html">osl/move_generator/pieceOnBoard.tcc</a>&quot;</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="comment">//#define GENERATE_PAWNDROP_CHECKMATE</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="keyword">namespace </span>osl
+<a name="l00012"></a>00012 {
+<a name="l00013"></a>00013   <span class="keyword">namespace </span>move_generator
+<a name="l00014"></a>00014   {
+<a name="l00015"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html">00015</a>     <span class="keyword">namespace </span>detail
+<a name="l00016"></a>00016     {
+<a name="l00029"></a>00029       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00030"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af45529eeba15b35df068885ec443cc4f">00030</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af45529eeba15b35df068885ec443cc4f" title="マスtoに移動可能な駒pを移動する手を生成する． ptypeMaskで指定されたptypeになる場合以外は手を生成しない．">generateMovePiecePtypeMask</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> toP,Action&amp; action,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ptypeMask)
+<a name="l00031"></a>00031       {
+<a name="l00032"></a>00032         assert(p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;());
+<a name="l00033"></a>00033         assert(toP==state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(to));
+<a name="l00034"></a>00034         <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=p.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>();
+<a name="l00035"></a>00035         <a class="code" href="classosl_1_1Square.html">Square</a> from=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>();
+<a name="l00036"></a>00036         <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a4f808a703646b5fe1899e1c0fc846cf4" title="ptypeがpromote可能な型かどうかのチェック promote済みの場合はfalseを返す">canPromote</a>(ptype) &amp;&amp;
+<a name="l00037"></a>00037            (to.<a class="code" href="classosl_1_1Square.html#afaa2296c492805ba18d8af3bcb514857">canPromote</a>&lt;P&gt;() || from.<a class="code" href="classosl_1_1Square.html#afaa2296c492805ba18d8af3bcb514857">canPromote</a>&lt;P&gt;())){
+<a name="l00038"></a>00038           <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> pptype=<a class="code" href="namespaceosl.html#af13cd3e41f8245a1906d0e7729706e1a" title="promote可能なptypeに対して，promote後の型を返す promote不可のptypeを与えてはいけない．">osl::promote</a>(ptype);
+<a name="l00039"></a>00039           <span class="keywordflow">if</span>(((1&lt;&lt;pptype)&amp;ptypeMask)!=0)
+<a name="l00040"></a>00040             action.unknownMove(from,to,toP,pptype,<span class="keyword">true</span>,P);
+<a name="l00041"></a>00041           <span class="keywordflow">if</span>(Move::ignoreUnpromote&lt;P&gt;(ptype,from,to)) <span class="keywordflow">return</span>;
+<a name="l00042"></a>00042         }
+<a name="l00043"></a>00043         <span class="comment">// </span>
+<a name="l00044"></a>00044         <span class="keywordflow">if</span>(((1&lt;&lt;ptype)&amp;ptypeMask)!=0)
+<a name="l00045"></a>00045           action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),to,toP,ptype,<span class="keyword">false</span>,P);
+<a name="l00046"></a>00046       }
+<a name="l00057"></a>00057       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00058"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a5c893d50c99b11894c2e23ffefdcc57d">00058</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a5c893d50c99b11894c2e23ffefdcc57d" title="あるマスに利きを持つすべての駒の中で， ptypeMaskで指定されたptypeになる場合は移動する手を生成する">generateMoveToPtypeMaskWithPieceMask</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> toP,Action&amp; action,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ptypeMask,<a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> pieceMask)
+<a name="l00059"></a>00059       {
+<a name="l00060"></a>00060         <span class="keywordflow">if</span>(pieceMask.<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(<a class="code" href="structosl_1_1KingTraits.html">KingTraits&lt;P&gt;::index</a>)){
+<a name="l00061"></a>00061           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00062"></a>00062           <span class="keywordflow">if</span>(!state.<a class="code" href="classosl_1_1NumEffectState.html#a6eeb9992d00a3637367f2cfba3a08432" title="対象とするマスにあるプレイヤーの利きがあるかどうか.">hasEffectAt</a>&lt;altP&gt;(to)){
+<a name="l00063"></a>00063             action.unknownMove(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;(),to,toP,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a76f0ad48ebf870acf30ca5db728842d4">KING</a>,<span class="keyword">false</span>,P);
+<a name="l00064"></a>00064           }
+<a name="l00065"></a>00065           pieceMask.<a class="code" href="classosl_1_1PieceMask.html#afd172418fb7bfdd017249a752197b9f7">reset</a>(<a class="code" href="structosl_1_1KingTraits.html">KingTraits&lt;P&gt;::index</a>);
+<a name="l00066"></a>00066         }
+<a name="l00067"></a>00067         <span class="keywordflow">while</span> (pieceMask.<a class="code" href="classosl_1_1PieceMask.html#af1ed56c9fd65ecd7d35ba15d6dbcdd6d">any</a>()){
+<a name="l00068"></a>00068           <span class="keyword">const</span> <span class="keywordtype">int</span> num=pieceMask.takeOneBit();
+<a name="l00069"></a>00069           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00070"></a>00070           <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num)){
+<a name="l00071"></a>00071             <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d=state.<a class="code" href="classosl_1_1NumEffectState.html#a74b352d1a257f05c6e427b9c2b95d6df" title="pinされた駒がPのKingから見てどの方向か? Pから見たdirectionを返す">pinnedDir</a>&lt;P&gt;(p);
+<a name="l00072"></a>00072             <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.template getShort8Unsafe&lt;P&gt;(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),to);
+<a name="l00073"></a>00073             <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#ac56cd901a0a66d58fd4adf93d49c9453" title="8方向について，primitiveな4方向を求める">primDir</a>(d)!=<a class="code" href="namespaceosl.html#a6a56d4f9dd31e4ffdc05f24b9185bc62" title="8方向について，primitiveな4方向を求める dとしてknight, INVALIDなども来る">primDirUnsafe</a>(d1)) <span class="keywordflow">continue</span>;
+<a name="l00074"></a>00074           }
+<a name="l00075"></a>00075           generateMovePiecePtypeMask&lt;P,Action&gt;(state,p,to,toP,action,ptypeMask);
+<a name="l00076"></a>00076         }
+<a name="l00077"></a>00077       }
+<a name="l00078"></a>00078       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00079"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a88298112dfc67f8e907401fce67bfb31">00079</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a88298112dfc67f8e907401fce67bfb31">generateMoveToPtypeMask</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> to,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> toP,Action&amp; action,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> ptypeMask)
+<a name="l00080"></a>00080       {
+<a name="l00081"></a>00081         <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> pieceMask=state.<a class="code" href="classosl_1_1NumEffectState.html#af30dbcef12637ba7f2c103c1ac328feb">piecesOnBoard</a>(P)&amp;state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(to);
+<a name="l00082"></a>00082         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00083"></a>00083         pieceMask.<a class="code" href="classosl_1_1PieceMask.html#afd172418fb7bfdd017249a752197b9f7">reset</a>(<a class="code" href="structosl_1_1KingTraits.html">KingTraits&lt;P&gt;::index</a>); <span class="comment">// 玉は除く</span>
+<a name="l00084"></a>00084         pieceMask &amp;= ~state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(altP); <span class="comment">// open atackからのものを除く</span>
+<a name="l00085"></a>00085         generateMoveToPtypeMaskWithPieceMask&lt;P,Action&gt;(state,to,toP,action,ptypeMask,pieceMask);
+<a name="l00086"></a>00086       }
+<a name="l00087"></a>00087 <span class="preprocessor">#ifndef GENERATE_PAWNDROP_CHECKMATE</span>
+<a name="l00088"></a>00088 <span class="preprocessor"></span>
+<a name="l00091"></a>00091       <span class="keyword">template</span>&lt;osl::Player P&gt;
+<a name="l00092"></a>00092       <span class="keywordtype">bool</span>
+<a name="l00093"></a>00093 <span class="preprocessor">#ifdef __GNUC__</span>
+<a name="l00094"></a>00094 <span class="preprocessor"></span>        <a class="code" href="namespaceosl_1_1mobility.html#a6824fb21ef64e3de6948998bc933db4a">__attribute__</a> ((pure))
+<a name="l00095"></a>00095 <span class="preprocessor">#endif</span>
+<a name="l00096"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af1e04025b431248ae2a715ae55c7a7c9">00096</a> <span class="preprocessor"></span>      <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af1e04025b431248ae2a715ae55c7a7c9" title="敵玉の前に歩を置いた場合に遮った利きで敵玉にlibertyが生まれるかどうか?">blockingU</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> pos)
+<a name="l00097"></a>00097       {
+<a name="l00098"></a>00098         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">osl::Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00099"></a>00099         NumBitmapEffect effect=state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos);
+<a name="l00100"></a>00100         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask=(effect.getMask(1)&amp; NumBitmapEffect::longEffectMask());
+<a name="l00101"></a>00101         mask&amp;=state.<a class="code" href="classosl_1_1NumEffectState.html#af30dbcef12637ba7f2c103c1ac328feb">piecesOnBoard</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a89ff14f19399a1ee4176c4dc42b173da">getMask</a>(1)&lt;&lt;8; <span class="comment">// ROOK, BISHOPの利きのみのはず</span>
+<a name="l00102"></a>00102         <span class="keywordflow">while</span>(mask.any()){
+<a name="l00103"></a>00103           <span class="keywordtype">int</span> num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
+<a name="l00104"></a>00104           <a class="code" href="classosl_1_1Square.html">Square</a> from=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num).<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>();
+<a name="l00105"></a>00105           <span class="keywordflow">if</span>( (P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? from.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()&gt;=pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() : pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()&gt;=from.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) ){
+<a name="l00106"></a>00106             <a class="code" href="classosl_1_1Square.html">Square</a> shadowPos=pos+<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a897cf86536cc4b44d0487ee7f12315b4" title="Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを Shortの利きのoffsetの場合はそれ自身を返す.">getShortOffset</a>(<a class="code" href="namespaceosl.html#a9670df7eb78edd8476793a9e38b141f1">Offset32</a>(pos,from));
+<a name="l00107"></a>00107             assert((P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? shadowPos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()&lt;=pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>() : pos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()&lt;=shadowPos.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()) );
+<a name="l00108"></a>00108             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(shadowPos);
+<a name="l00109"></a>00109             <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;altP&gt;() &amp;&amp; !state.<a class="code" href="classosl_1_1NumEffectState.html#a1a555d1fd4ebe75f40cb52eb8fbafba2" title="二つ以上の駒から利きがある.">hasMultipleEffectAt</a>(P,shadowPos)){
+<a name="l00110"></a>00110               <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00111"></a>00111             }
+<a name="l00112"></a>00112           }
+<a name="l00113"></a>00113         }
+<a name="l00114"></a>00114         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00115"></a>00115       }
+<a name="l00116"></a>00116 <span class="preprocessor">#endif</span>
+<a name="l00117"></a>00117 <span class="preprocessor"></span>
+<a name="l00123"></a>00123       <span class="keyword">template</span>&lt;osl::Player P,<span class="keywordtype">int</span> DirType,<span class="keyword">class</span> Action&gt;
+<a name="l00124"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a59753251021765935c147d6f8ed2bc60">00124</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a59753251021765935c147d6f8ed2bc60" title="int DirType : 0 - U 1 - LRD 2 - UL,UR,DL,DR dirOffset = DirectionPlayerTraits&amp;lt;Dir,P&amp;gt;::offset()">generateDir</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">bool</span>&amp; hasPawnCheckmate,<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> dirOffset,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> Dir,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> <a class="code" href="namespaceosl.html#ac56cd901a0a66d58fd4adf93d49c9453" title="8方向について，primitiveな4方向を求める">primDir</a>,<span class="keywordtype">int</span> ptypeMaskNotKing)
+<a name="l00125"></a>00125       {
+<a name="l00126"></a>00126         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00127"></a>00127         <a class="code" href="classosl_1_1Square.html">Square</a> pos=target-dirOffset;
+<a name="l00128"></a>00128         <span class="keywordflow">if</span>(!pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()) <span class="keywordflow">return</span>;
+<a name="l00129"></a>00129         <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00130"></a>00130         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00131"></a>00131           <span class="keywordflow">if</span>(DirType==0 &amp;&amp; state.<a class="code" href="classosl_1_1NumEffectState.html#aa89307b05c3ccbff4940a50517a10c6a" title="あるマスにPTYPEの長い利きがあるかどうか.">hasLongEffectAt</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>&gt;(P,pos)){
+<a name="l00132"></a>00132             <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generate&lt;P,true&gt;(state,p,action,1&lt;&lt;primDir);
+<a name="l00133"></a>00133           }
+<a name="l00134"></a>00134           <span class="keywordflow">return</span>;
+<a name="l00135"></a>00135         }
+<a name="l00136"></a>00136         <span class="keywordflow">if</span>((state.<a class="code" href="classosl_1_1NumEffectState.html#a94821cafe5ce30bf9dce96fa6e308ae6">Iking8Info</a>(altP)&amp;(1ull&lt;&lt;(40+Dir)))!=0){
+<a name="l00137"></a>00137           <span class="comment">// - posに利きがある</span>
+<a name="l00138"></a>00138           <span class="comment">// TODO safe moveではない</span>
+<a name="l00139"></a>00139           generateMoveToPtypeMask&lt;P,Action&gt;(state,pos,p,action,
+<a name="l00140"></a>00140                                             ptypeMaskNotKing);
+<a name="l00141"></a>00141         }
+<a name="l00142"></a>00142         <span class="keywordflow">if</span>(DirType !=0) <span class="keywordflow">return</span>;
+<a name="l00143"></a>00143         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00144"></a>00144           <a class="code" href="classosl_1_1Square.html">Square</a> pos1=state.<a class="code" href="classosl_1_1NumEffectState.html#ad5fb43776a72c0f4731fc6f9a3b7ca18" title="玉がd方向にどこまで動けるかを返す">kingMobilityOfPlayer</a>(altP,Dir);
+<a name="l00145"></a>00145           <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> lance_mask=state.<a class="code" href="classosl_1_1NumEffectState.html#ad145739604df0a4e6b3a14d4baa3e738">longEffectAt</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>&gt;(pos1,P);
+<a name="l00146"></a>00146           <span class="keywordflow">if</span>(lance_mask.any()){
+<a name="l00147"></a>00147             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos1);
+<a name="l00148"></a>00148             <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00149"></a>00149               <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generate&lt;P,true&gt;(state,p1,action,1&lt;&lt;primDir);
+<a name="l00150"></a>00150               <span class="comment">// </span>
+<a name="l00151"></a>00151               <span class="keywordflow">if</span>(state.hasEffectByPiece(p1,pos)){
+<a name="l00152"></a>00152                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiece&lt;P&gt;(state,p1,pos,<a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>(),action);
+<a name="l00153"></a>00153               }
+<a name="l00154"></a>00154             }
+<a name="l00155"></a>00155             <span class="keywordflow">else</span> <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;altP&gt;()){
+<a name="l00156"></a>00156               assert(!lance_mask.hasMultipleBit());
+<a name="l00157"></a>00157               <span class="keywordtype">int</span> num=lance_mask.bsf()+<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;LANCE&gt;::indexNum</a>*32;
+<a name="l00158"></a>00158               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p2=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00159"></a>00159               <span class="keywordflow">if</span>(!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) ||
+<a name="l00160"></a>00160                  state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;().isUD(p2.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>())){
+<a name="l00161"></a>00161                 action.unknownMove(p2.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos1,p1,LANCE,<span class="keyword">false</span>,P);
+<a name="l00162"></a>00162               }
+<a name="l00163"></a>00163             }
+<a name="l00164"></a>00164           }
+<a name="l00165"></a>00165           <span class="comment">// - PAWN, LANCEはここで調べる?</span>
+<a name="l00166"></a>00166           <span class="comment">//  + ただしPAWNはつみは禁止</span>
+<a name="l00167"></a>00167           <span class="keywordflow">if</span>(! state.<a class="code" href="classosl_1_1SimpleState.html#a71ef01623d7048238aae428526e7aefe">isPawnMaskSet</a>&lt;P&gt;(target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) &amp;&amp;
+<a name="l00168"></a>00168              state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>&gt;(P)){
+<a name="l00169"></a>00169             <span class="comment">// 利きをさえぎるパターンの検証</span>
+<a name="l00170"></a>00170 <span class="preprocessor">#ifndef GENERATE_PAWNDROP_CHECKMATE</span>
+<a name="l00171"></a>00171 <span class="preprocessor"></span>            <span class="keywordflow">if</span>(((state.<a class="code" href="classosl_1_1NumEffectState.html#a94821cafe5ce30bf9dce96fa6e308ae6">Iking8Info</a>(altP)&amp;(0xff00ull|(1ull&lt;&lt;(U+24))))^(1ull&lt;&lt;(U+24)))!=0 || blockingU&lt;P&gt;(state,pos))
+<a name="l00172"></a>00172               action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>,P);
+<a name="l00173"></a>00173             <span class="keywordflow">else</span>
+<a name="l00174"></a>00174               hasPawnCheckmate=<span class="keyword">true</span>;
+<a name="l00175"></a>00175 <span class="preprocessor">#else</span>
+<a name="l00176"></a>00176 <span class="preprocessor"></span>            action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>,P);
+<a name="l00177"></a>00177 <span class="preprocessor">#endif</span>
+<a name="l00178"></a>00178 <span class="preprocessor"></span>          }
+<a name="l00179"></a>00179           <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>&gt;(P)){
+<a name="l00180"></a>00180             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>,P);
+<a name="l00181"></a>00181             <span class="keywordflow">for</span>(pos-=DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00182"></a>00182                 pos!=pos1;pos-=DirectionPlayerTraits&lt;U,P&gt;::offset()){
+<a name="l00183"></a>00183               action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>,P);
+<a name="l00184"></a>00184             }
+<a name="l00185"></a>00185           }
+<a name="l00186"></a>00186         }
+<a name="l00187"></a>00187       }
+<a name="l00188"></a>00188 
+<a name="l00189"></a>00189       <span class="keyword">template</span>&lt;osl::Player P,<span class="keywordtype">int</span> DirType,<span class="keyword">class</span> Action,Direction Dir&gt;
+<a name="l00190"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a0ff6f9f19bbbc2c1eba62f0699436afa">00190</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a59753251021765935c147d6f8ed2bc60" title="int DirType : 0 - U 1 - LRD 2 - UL,UR,DL,DR dirOffset = DirectionPlayerTraits&amp;lt;Dir,P&amp;gt;::offset()">generateDir</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">bool</span>&amp; hasPawnCheckmate)
+<a name="l00191"></a>00191       {
+<a name="l00192"></a>00192         generateDir&lt;P,DirType,Action&gt;(state,target,action,hasPawnCheckmate,
+<a name="l00193"></a>00193                                       DirectionPlayerTraits&lt;Dir,P&gt;::offset(),Dir,<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::primDir</a>,<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::ptypeMaskNotKing</a>);
+<a name="l00194"></a>00194       }
+<a name="l00201"></a>00201       <span class="keyword">template</span>&lt;osl::Player P,<span class="keywordtype">int</span> DirType,<span class="keyword">class</span> Action&gt;
+<a name="l00202"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a957696bfa2741c7265d0b358ec5d3e4f">00202</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a957696bfa2741c7265d0b358ec5d3e4f" title="int DirType : 0 - U 1 - LRD 2 - UL,UR,DL,DR dirOffset = DirectionPlayerTraits&amp;lt;Dir,P&amp;gt;::offset()">generateDirNotKing</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,8&gt;</a>&amp; pieceMobility, <span class="keywordtype">int</span>&amp; spaces, <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> <span class="keyword">const</span>&amp; notPieceMask,<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> dirOffset,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> Dir,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> <a class="code" href="namespaceosl.html#ac56cd901a0a66d58fd4adf93d49c9453" title="8方向について，primitiveな4方向を求める">primDir</a>,<span class="keywordtype">int</span> ptypeMask,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dirByBlack
+<a name="l00203"></a>00203         )
+<a name="l00204"></a>00204       {
+<a name="l00205"></a>00205         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00206"></a>00206         <a class="code" href="classosl_1_1Square.html">Square</a> pos=target-dirOffset;
+<a name="l00207"></a>00207         <span class="keywordflow">if</span>(!pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()){
+<a name="l00208"></a>00208           pieceMobility[dirByBlack]=pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>();
+<a name="l00209"></a>00209           <span class="keywordflow">return</span>;
+<a name="l00210"></a>00210         }
+<a name="l00211"></a>00211         <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00212"></a>00212         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;()){
+<a name="l00213"></a>00213           <span class="comment">// - posに利きがある</span>
+<a name="l00214"></a>00214           <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> pieceMask=state.<a class="code" href="classosl_1_1NumEffectState.html#af30dbcef12637ba7f2c103c1ac328feb">piecesOnBoard</a>(P)&amp;state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos)&amp;notPieceMask &amp; ~state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(target);
+<a name="l00215"></a>00215           <span class="keywordflow">if</span>(pieceMask.<a class="code" href="classosl_1_1PieceMask.html#af1ed56c9fd65ecd7d35ba15d6dbcdd6d">any</a>())
+<a name="l00216"></a>00216             detail:: template generateMoveToPtypeMaskWithPieceMask&lt;P,Action&gt;(state,pos,p,action,
+<a name="l00217"></a>00217                                                                              ptypeMask,pieceMask);
+<a name="l00218"></a>00218         }
+<a name="l00219"></a>00219         <a class="code" href="classosl_1_1Square.html">Square</a> nextSquare=pos;
+<a name="l00220"></a>00220         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00221"></a>00221           spaces|=(1u&lt;&lt;Dir);
+<a name="l00222"></a>00222           <span class="keywordflow">if</span>(DirType==0 &amp;&amp; ! state.<a class="code" href="classosl_1_1SimpleState.html#a71ef01623d7048238aae428526e7aefe">isPawnMaskSet</a>&lt;P&gt;(target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()) &amp;&amp;
+<a name="l00223"></a>00223              state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>&gt;(P))
+<a name="l00224"></a>00224             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>,P);
+<a name="l00225"></a>00225           <span class="keywordflow">do</span>{
+<a name="l00226"></a>00226             pos-=dirOffset;
+<a name="l00227"></a>00227             p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00228"></a>00228           } <span class="keywordflow">while</span>(p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>());
+<a name="l00229"></a>00229         }
+<a name="l00230"></a>00230         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;() &amp;&amp; state.<a class="code" href="classosl_1_1NumEffectState.html#a64e595fa06b4d814b49af2bd83fc8b7b" title="駒attack が target に利きを持つか (旧hasEffectToと統合)">hasEffectByPiece</a>(p,target)){
+<a name="l00231"></a>00231           <span class="keywordflow">for</span>(;;){
+<a name="l00232"></a>00232             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1NumEffectState.html#a83fe1378a6a591bb193fb099fdc878a7" title="pieceのd方向から長い利きがある場合にその駒を返す。">findLongAttackAt</a>(P,p,<a class="code" href="namespaceosl.html#afa635247b89cc0b5a361a6723637149e">inverse</a>(Dir));
+<a name="l00233"></a>00233             <span class="keywordflow">if</span>(!p1.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00234"></a>00234               <span class="keywordflow">break</span>;
+<a name="l00235"></a>00235             }
+<a name="l00236"></a>00236             p=p1;
+<a name="l00237"></a>00237           } 
+<a name="l00238"></a>00238           pos=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>()-dirOffset;
+<a name="l00239"></a>00239           <span class="keywordflow">while</span>((p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos)).isEmpty())
+<a name="l00240"></a>00240             pos-=dirOffset;
+<a name="l00241"></a>00241         }
+<a name="l00242"></a>00242         <span class="keywordflow">else</span> <span class="keywordflow">if</span> (p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;altP&gt;() &amp;&amp; state.<a class="code" href="classosl_1_1NumEffectState.html#a64e595fa06b4d814b49af2bd83fc8b7b" title="駒attack が target に利きを持つか (旧hasEffectToと統合)">hasEffectByPiece</a>(p,target)){
+<a name="l00243"></a>00243           <span class="comment">// shadowは1つだけ見る</span>
+<a name="l00244"></a>00244           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1NumEffectState.html#a83fe1378a6a591bb193fb099fdc878a7" title="pieceのd方向から長い利きがある場合にその駒を返す。">findLongAttackAt</a>(altP,p,Dir);
+<a name="l00245"></a>00245           <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00246"></a>00246             <span class="keywordflow">if</span>(pos!=nextSquare){
+<a name="l00247"></a>00247               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>()==LANCE){
+<a name="l00248"></a>00248                 <span class="keywordtype">int</span> num=p1.<a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">number</a>();
+<a name="l00249"></a>00249                 <span class="keywordflow">if</span>(!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) ||
+<a name="l00250"></a>00250                    p1.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a579799317e8583f60433ccd7a91d09af" title="2つのSquare(onBoardであることが前提)のxが等しい">isUD</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;())){
+<a name="l00251"></a>00251                   action.unknownMove(p1.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p,LANCE,<span class="keyword">false</span>,P);
+<a name="l00252"></a>00252                 }
+<a name="l00253"></a>00253               }
+<a name="l00254"></a>00254               <span class="keywordflow">else</span>
+<a name="l00255"></a>00255                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiece&lt;P&gt;(state,p1,pos,p,action);
+<a name="l00256"></a>00256             }
+<a name="l00257"></a>00257             pos=p1.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>();
+<a name="l00258"></a>00258             p=p1;
+<a name="l00259"></a>00259           }
+<a name="l00260"></a>00260           <span class="keywordflow">else</span>{
+<a name="l00261"></a>00261             pos=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>()-dirOffset;
+<a name="l00262"></a>00262             <span class="keywordflow">while</span>((p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos)).isEmpty())
+<a name="l00263"></a>00263               pos-=dirOffset;
+<a name="l00264"></a>00264           }
+<a name="l00265"></a>00265         }
+<a name="l00266"></a>00266         pieceMobility[dirByBlack]=pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>();
+<a name="l00267"></a>00267         <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00268"></a>00268           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1NumEffectState.html#a83fe1378a6a591bb193fb099fdc878a7" title="pieceのd方向から長い利きがある場合にその駒を返す。">findLongAttackAt</a>(P,p,<a class="code" href="namespaceosl.html#afa635247b89cc0b5a361a6723637149e">inverse</a>(Dir));
+<a name="l00269"></a>00269           <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()){
+<a name="l00270"></a>00270             <a class="code" href="classosl_1_1move__generator_1_1Open.html" title="長い利きを止めている駒を動かして, 利きを伸ばす.">Open&lt;Action&gt;::template</a> generate&lt;P&gt;(state,p,action,target,primDir);
+<a name="l00271"></a>00271           }
+<a name="l00272"></a>00272         }
+<a name="l00273"></a>00273         <span class="keywordflow">else</span> <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;altP&gt;() &amp;&amp; pos!=nextSquare){
+<a name="l00274"></a>00274           <span class="keywordflow">if</span>(DirType==0){
+<a name="l00275"></a>00275             <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> lance_mask=state.<a class="code" href="classosl_1_1NumEffectState.html#ad145739604df0a4e6b3a14d4baa3e738">longEffectAt</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>&gt;(pos,P);
+<a name="l00276"></a>00276             <span class="keywordflow">if</span>(lance_mask.any()){
+<a name="l00277"></a>00277               assert(!lance_mask.hasMultipleBit());
+<a name="l00278"></a>00278               <span class="keywordtype">int</span> num=lance_mask.bsf()+<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;LANCE&gt;::indexNum</a>*32;
+<a name="l00279"></a>00279               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p2=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00280"></a>00280               <span class="keywordflow">if</span>(!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) || 
+<a name="l00281"></a>00281                  state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;().isUD(p2.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>())){
+<a name="l00282"></a>00282                 action.unknownMove(p2.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p,LANCE,<span class="keyword">false</span>,P);
+<a name="l00283"></a>00283               }
+<a name="l00284"></a>00284             }
+<a name="l00285"></a>00285           }
+<a name="l00286"></a>00286           <span class="keywordflow">if</span>(DirType &lt;= 1){
+<a name="l00287"></a>00287             <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> rook_mask=state.<a class="code" href="classosl_1_1NumEffectState.html#a79d00fbb0313ebb0743e129682b56e92">allEffectAt</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>&gt;(P,pos);
+<a name="l00288"></a>00288             <span class="keywordflow">while</span>(rook_mask.any()){
+<a name="l00289"></a>00289               <span class="keywordtype">int</span> num=rook_mask.takeOneBit()+<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;ROOK&gt;::indexNum</a>*32;
+<a name="l00290"></a>00290               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p2=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00291"></a>00291               <span class="keywordflow">if</span>(p2.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>()==target) <span class="keywordflow">continue</span>;
+<a name="l00292"></a>00292               <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiece&lt;P&gt;(state,p2,pos,p,action);
+<a name="l00293"></a>00293             }
+<a name="l00294"></a>00294           }
+<a name="l00295"></a>00295           <span class="keywordflow">if</span>(DirType == 2){
+<a name="l00296"></a>00296             <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> bishop_mask=state.<a class="code" href="classosl_1_1NumEffectState.html#a79d00fbb0313ebb0743e129682b56e92">allEffectAt</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>&gt;(P,pos);
+<a name="l00297"></a>00297             <span class="comment">// 利きをチェックする必要あり</span>
+<a name="l00298"></a>00298             <span class="keywordflow">while</span>(bishop_mask.any()){
+<a name="l00299"></a>00299               <span class="keywordtype">int</span> num=bishop_mask.takeOneBit()+<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;BISHOP&gt;::indexNum</a>*32;
+<a name="l00300"></a>00300               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p2=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00301"></a>00301               <span class="keywordflow">if</span>(p2.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>()==target) <span class="keywordflow">continue</span>;
+<a name="l00302"></a>00302               <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiece&lt;P&gt;(state,p2,pos,p,action);
+<a name="l00303"></a>00303             }
+<a name="l00304"></a>00304           }
+<a name="l00305"></a>00305         }
+<a name="l00306"></a>00306 
+<a name="l00307"></a>00307         <span class="comment">// - PAWN, LANCEはここで調べる?</span>
+<a name="l00308"></a>00308         <span class="comment">//  + ただしPAWNはつみは禁止</span>
+<a name="l00309"></a>00309         <span class="keywordflow">if</span>(DirType == 0){
+<a name="l00310"></a>00310           <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>&gt;(P)){
+<a name="l00311"></a>00311             <span class="keywordflow">for</span>(pos+=DirectionPlayerTraits&lt;U,P&gt;::offset();
+<a name="l00312"></a>00312                 pos!=target;pos+=DirectionPlayerTraits&lt;U,P&gt;::offset()){
+<a name="l00313"></a>00313               <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00314"></a>00314                 action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>,P);
+<a name="l00315"></a>00315             }
+<a name="l00316"></a>00316           }
+<a name="l00317"></a>00317         }
+<a name="l00318"></a>00318       }
+<a name="l00319"></a>00319 
+<a name="l00320"></a>00320       <span class="keyword">template</span>&lt;osl::Player P,<span class="keywordtype">int</span> DirType,<span class="keyword">class</span> Action,Direction Dir&gt;
+<a name="l00321"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af97236c6da3aabe5da833f7bd4c73fb5">00321</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a957696bfa2741c7265d0b358ec5d3e4f" title="int DirType : 0 - U 1 - LRD 2 - UL,UR,DL,DR dirOffset = DirectionPlayerTraits&amp;lt;Dir,P&amp;gt;::offset()">generateDirNotKing</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,8&gt;</a>&amp; pieceMobility, <span class="keywordtype">int</span>&amp; spaces, <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> <span class="keyword">const</span>&amp; notPieceMask)
+<a name="l00322"></a>00322       {
+<a name="l00323"></a>00323         generateDirNotKing&lt;P,DirType,Action&gt;(state,target,action,pieceMobility,spaces,notPieceMask,
+<a name="l00324"></a>00324                                              DirectionPlayerTraits&lt;Dir,P&gt;::offset(),Dir,<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::primDir</a>,<a class="code" href="structosl_1_1DirectionTraits.html">DirectionTraits&lt;Dir&gt;::ptypeMask</a>,DirectionPlayerTraits&lt;Dir,P&gt;::directionByBlack);
+<a name="l00325"></a>00325         
+<a name="l00326"></a>00326       }
+<a name="l00327"></a>00327       <span class="keyword">template</span>&lt;osl::Player P,osl::Direction Dir,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> hasKnight&gt;
+<a name="l00328"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af7f4e0e16487be48c83def514a9d74e9">00328</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#af7f4e0e16487be48c83def514a9d74e9">generateKnightDir</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action)
+<a name="l00329"></a>00329       {
+<a name="l00330"></a>00330         <a class="code" href="classosl_1_1Square.html">Square</a> pos=target-DirectionPlayerTraits&lt;Dir,P&gt;::offset();
+<a name="l00331"></a>00331         <span class="keywordflow">if</span>(!pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()) <span class="keywordflow">return</span>;
+<a name="l00332"></a>00332         <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00333"></a>00333         <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;()) <span class="keywordflow">return</span>;
+<a name="l00334"></a>00334         <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> mask=state.<a class="code" href="classosl_1_1NumEffectState.html#a79d00fbb0313ebb0743e129682b56e92">allEffectAt</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>&gt;(P, pos);
+<a name="l00335"></a>00335         mask &amp;= ~state.<a class="code" href="classosl_1_1NumEffectState.html#a62e38ce34c0472fed075cf803a08243b">promotedPieces</a>().<a class="code" href="classosl_1_1PieceMask.html#a89ff14f19399a1ee4176c4dc42b173da">getMask</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>&gt;();
+<a name="l00336"></a>00336         <span class="comment">// pinnedなknightは動けない</span>
+<a name="l00337"></a>00337         mask &amp;= ~state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a89ff14f19399a1ee4176c4dc42b173da">getMask</a>(<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;KNIGHT&gt;::indexNum</a>);
+<a name="l00338"></a>00338         <span class="keywordflow">while</span>(mask.any()){
+<a name="l00339"></a>00339           <span class="keyword">const</span> <span class="keywordtype">int</span> num = mask.takeOneBit()+<a class="code" href="structosl_1_1PtypeFuns.html">PtypeFuns&lt;KNIGHT&gt;::indexNum</a>*32;
+<a name="l00340"></a>00340           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00341"></a>00341           action.unknownMove(p1.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p,KNIGHT,<span class="keyword">false</span>,P);
+<a name="l00342"></a>00342         }
+<a name="l00343"></a>00343         <span class="keywordflow">if</span>(hasKnight &amp;&amp; p.<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>()){
+<a name="l00344"></a>00344           action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>,P);
+<a name="l00345"></a>00345         }
+<a name="l00346"></a>00346       }
+<a name="l00347"></a>00347       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00348"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a94ece2534b34f7b21232f32f64585457">00348</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a94ece2534b34f7b21232f32f64585457">generateKnightAll</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action)
+<a name="l00349"></a>00349       {
+<a name="l00350"></a>00350         <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>&gt;(P)){
+<a name="l00351"></a>00351           detail::generateKnightDir&lt;P,UUL,Action,true&gt;(state,target,action);
+<a name="l00352"></a>00352           detail::generateKnightDir&lt;P,UUR,Action,true&gt;(state,target,action);
+<a name="l00353"></a>00353         }
+<a name="l00354"></a>00354         <span class="keywordflow">else</span>{
+<a name="l00355"></a>00355           detail::generateKnightDir&lt;P,UUL,Action,false&gt;(state,target,action);
+<a name="l00356"></a>00356           detail::generateKnightDir&lt;P,UUR,Action,false&gt;(state,target,action);
+<a name="l00357"></a>00357         }
+<a name="l00358"></a>00358       }
+<a name="l00359"></a>00359       <span class="keyword">template</span> &lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00360"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a129acd338e7c9de6f5d274d54422bf12">00360</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a129acd338e7c9de6f5d274d54422bf12">generateDrop</a>(<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">int</span> spaceMask,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">osl::Ptype</a> T,<span class="keywordtype">int</span> dirMask,<a class="code" href="classosl_1_1Offset.html" title="座標の差分">Offset</a> offset)
+<a name="l00361"></a>00361       {
+<a name="l00362"></a>00362         <span class="keywordflow">if</span>((spaceMask&amp;dirMask)!=0){
+<a name="l00363"></a>00363           <a class="code" href="classosl_1_1Square.html">Square</a> pos=target-offset;
+<a name="l00364"></a>00364           action.dropMove(pos,T,P);
+<a name="l00365"></a>00365         }
+<a name="l00366"></a>00366       }
+<a name="l00367"></a>00367       <span class="keyword">template</span> &lt;osl::Player P,<span class="keyword">class</span> Action,Direction Dir&gt;
+<a name="l00368"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a733dff414fb4140c00fa4443d6810755">00368</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a733dff414fb4140c00fa4443d6810755">generateDropDir</a>(<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">int</span> spaceMask,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">osl::Ptype</a> T)
+<a name="l00369"></a>00369       {
+<a name="l00370"></a>00370         generateDrop&lt;P,Action&gt;(target,action,spaceMask,T,(1&lt;&lt;Dir),DirectionPlayerTraits&lt;Dir,P&gt;::offset());
+<a name="l00371"></a>00371       }
+<a name="l00372"></a>00372       <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> mustCareSilver&gt;
+<a name="l00373"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a86f31bc7eeffb94e7e353516f540f981">00373</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a86f31bc7eeffb94e7e353516f540f981">generateOpenOrCapture</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,<span class="keywordtype">int</span> num,Action&amp; action)
+<a name="l00374"></a>00374       {
+<a name="l00375"></a>00375         <span class="comment">// TODO: pin, captureを作る</span>
+<a name="l00376"></a>00376         <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.template getShort8&lt;P&gt;(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),target);
+<a name="l00377"></a>00377         <a class="code" href="classosl_1_1Square.html">Square</a> mid=state.<a class="code" href="classosl_1_1NumEffectState.html#ae3a7f05afff76509b06f6082f1385700">mobilityOf</a>((P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? d : <a class="code" href="namespaceosl.html#afa635247b89cc0b5a361a6723637149e">inverse</a>(d)),num);
+<a name="l00378"></a>00378         assert(mid.isOnBoard());
+<a name="l00379"></a>00379         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00380"></a>00380         <a class="code" href="classosl_1_1Square.html">Square</a> mid1=state.<a class="code" href="classosl_1_1NumEffectState.html#ad5fb43776a72c0f4731fc6f9a3b7ca18" title="玉がd方向にどこまで動けるかを返す">kingMobilityOfPlayer</a>(altP,d);
+<a name="l00381"></a>00381         <span class="keywordflow">if</span>(mid==mid1){
+<a name="l00382"></a>00382           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(mid);
+<a name="l00383"></a>00383           assert(p1.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>());
+<a name="l00384"></a>00384           <a class="code" href="classosl_1_1Square.html">Square</a> target_next=target-<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a7d20be546e292034ff798f6e7fee16cb" title="8方向にいない場合も適当なものを返す．">getShort8OffsetUnsafe</a>(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),target);
+<a name="l00385"></a>00385           <span class="keywordflow">if</span>((P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? p1.<a class="code" href="classosl_1_1Piece.html#acfb36dea19503f35a3cce2a950f66a7e" title="pieceであることが分かっている時に，更にBlackかどうかをチェックする．">pieceIsBlack</a>() : !p1.<a class="code" href="classosl_1_1Piece.html#acfb36dea19503f35a3cce2a950f66a7e" title="pieceであることが分かっている時に，更にBlackかどうかをチェックする．">pieceIsBlack</a>())){
+<a name="l00386"></a>00386             <span class="comment">// open attack</span>
+<a name="l00387"></a>00387             <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generate&lt;P,true&gt;(state,p1,action,(1&lt;&lt;<a class="code" href="namespaceosl.html#ac56cd901a0a66d58fd4adf93d49c9453" title="8方向について，primitiveな4方向を求める">primDir</a>(d)));
+<a name="l00388"></a>00388             <span class="comment">// p1がtarget_nextに利きを持つ</span>
+<a name="l00389"></a>00389             <span class="keywordflow">if</span>(state.hasEffectByPiece(p1,target_next)){
+<a name="l00390"></a>00390               <span class="comment">// silverが斜め下に利きを持つ場合は「成らず」しか生成しない</span>
+<a name="l00391"></a>00391               <span class="keywordflow">if</span>(mustCareSilver &amp;&amp; p1.ptype()==<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a> &amp;&amp; 
+<a name="l00392"></a>00392                  (P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()&gt;mid.y() : target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()&lt;mid.y())){
+<a name="l00393"></a>00393                 <span class="comment">// pinの場合は動ける可能性はない </span>
+<a name="l00394"></a>00394                 <span class="keywordflow">if</span>(!state.pinOrOpen(P).test(p1.number())){
+<a name="l00395"></a>00395                   action.unknownMove(mid,target_next,<a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>(),<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a>,<span class="keyword">false</span>,P);
+<a name="l00396"></a>00396                 }
+<a name="l00397"></a>00397               }
+<a name="l00398"></a>00398               <span class="keywordflow">else</span>
+<a name="l00399"></a>00399                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiece&lt;P&gt;(state,p1,target_next,<a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>(),action);
+<a name="l00400"></a>00400             }
+<a name="l00401"></a>00401           }
+<a name="l00402"></a>00402           <span class="keywordflow">else</span>{
+<a name="l00403"></a>00403             <span class="comment">// 隣の場合はすでに作っている</span>
+<a name="l00404"></a>00404             <span class="keywordflow">if</span>(mid==target_next)
+<a name="l00405"></a>00405               <span class="keywordflow">return</span>;
+<a name="l00406"></a>00406             <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiece&lt;P&gt;(state,p,mid,p1,action);
+<a name="l00407"></a>00407           }
+<a name="l00408"></a>00408         }
+<a name="l00409"></a>00409       }
+<a name="l00410"></a>00410 
+<a name="l00411"></a>00411       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00412"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#aa6b79f9d081bf75c1eab95a678c843fb">00412</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#aa6b79f9d081bf75c1eab95a678c843fb">generateRookLongMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action)
+<a name="l00413"></a>00413       {
+<a name="l00414"></a>00414         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00415"></a>00415         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=<a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a1f4711a99113e599603759acc6cb5fce">PtypeTraits&lt;ROOK&gt;::indexMin</a>;num&lt;PtypeTraits&lt;ROOK&gt;::indexLimit;num++){
+<a name="l00416"></a>00416           <span class="comment">// pinの場合はすでに作っている</span>
+<a name="l00417"></a>00417           <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(altP).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num)) <span class="keywordflow">continue</span>;
+<a name="l00418"></a>00418           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00419"></a>00419           <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()) <span class="keywordflow">continue</span>;
+<a name="l00420"></a>00420           <span class="keywordflow">if</span>(target.<a class="code" href="classosl_1_1Square.html#a2133fb048df39cb54896b19f246c94e4" title="2つのSquare(onBoardであることが前提)が， xが等しいかyが等しい">isULRD</a>(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>())){
+<a name="l00421"></a>00421             generateOpenOrCapture&lt;P,Action,false&gt;(state,target,p,num,action);
+<a name="l00422"></a>00422             <span class="keywordflow">continue</span>;
+<a name="l00423"></a>00423           }
+<a name="l00424"></a>00424           <span class="keywordtype">int</span> target_x=target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00425"></a>00425           <span class="keywordtype">int</span> target_y=target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00426"></a>00426           <span class="keywordtype">int</span> rook_x=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00427"></a>00427           <span class="keywordtype">int</span> rook_y=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00428"></a>00428           <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>()){
+<a name="l00429"></a>00429             <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_x-rook_x+1)&gt;2u){ <span class="comment">// abs(target_x-rook_x)&gt;1</span>
+<a name="l00430"></a>00430               <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_y-rook_y+1)&gt;2u){ <span class="comment">// abs(target_y-rook_y)&gt;1</span>
+<a name="l00431"></a>00431                 {
+<a name="l00432"></a>00432                   <a class="code" href="classosl_1_1Square.html">Square</a> pos(rook_x,target_y);
+<a name="l00433"></a>00433                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00434"></a>00434                   <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num) &amp;&amp;
+<a name="l00435"></a>00435                      p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00436"></a>00436                      state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00437"></a>00437                      pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00438"></a>00438                      (!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) ||
+<a name="l00439"></a>00439                       p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a579799317e8583f60433ccd7a91d09af" title="2つのSquare(onBoardであることが前提)のxが等しい">isUD</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;()))
+<a name="l00440"></a>00440                     ){
+<a name="l00441"></a>00441                     action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">false</span>,P);
+<a name="l00442"></a>00442                   }
+<a name="l00443"></a>00443                 }
+<a name="l00444"></a>00444                 {
+<a name="l00445"></a>00445                   <a class="code" href="classosl_1_1Square.html">Square</a> pos(target_x,rook_y);
+<a name="l00446"></a>00446                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00447"></a>00447                   <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num) &amp;&amp;
+<a name="l00448"></a>00448                      p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00449"></a>00449                      state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00450"></a>00450                      pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00451"></a>00451                      (!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) ||
+<a name="l00452"></a>00452                       p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#acf7e076acc7d20750e229ecf2f5984ce" title="2つのSquare(onBoardであることが前提)のyが等しい">isLR</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;()))
+<a name="l00453"></a>00453                     ){
+<a name="l00454"></a>00454                     action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">false</span>,P);
+<a name="l00455"></a>00455                   }
+<a name="l00456"></a>00456                 }
+<a name="l00457"></a>00457               }
+<a name="l00458"></a>00458               <span class="keywordflow">else</span>{ <span class="comment">// (abs(target_x-rook_x)&gt;1 &amp;&amp; abs(target_y-rook_y)==1</span>
+<a name="l00459"></a>00459                 <span class="keywordtype">int</span> min_x=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>).<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00460"></a>00460                 <span class="keywordtype">int</span> max_x=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>).<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00461"></a>00461                 <span class="keywordflow">if</span>(target_x&gt;rook_x) max_x=target_x-2;
+<a name="l00462"></a>00462                 <span class="keywordflow">else</span> min_x=target_x+2;
+<a name="l00463"></a>00463                 min_x=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_x,rook_x-1);
+<a name="l00464"></a>00464                 max_x=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_x,rook_x+1);
+<a name="l00465"></a>00465                 <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x=min_x;x&lt;=max_x;x++){
+<a name="l00466"></a>00466                   <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(x,target_y);
+<a name="l00467"></a>00467                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00468"></a>00468                   <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00469"></a>00469                     <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,PROOK&gt;(state,p,pos,p1,action);
+<a name="l00470"></a>00470                 }
+<a name="l00471"></a>00471               }
+<a name="l00472"></a>00472             }
+<a name="l00473"></a>00473             <span class="keywordflow">else</span> <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_y-rook_y+1)&gt;2u){ <span class="comment">// abs(target_y-rook_y)&gt;1, abs(target_x-rook_x)==1</span>
+<a name="l00474"></a>00474               <span class="keywordtype">int</span> min_y=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>).<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00475"></a>00475               <span class="keywordtype">int</span> max_y=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>).<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00476"></a>00476               <span class="keywordflow">if</span>(target_y&gt;rook_y) max_y=target_y-2;
+<a name="l00477"></a>00477               <span class="keywordflow">else</span> min_y=target_y+2;
+<a name="l00478"></a>00478               min_y=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_y,rook_y-1);
+<a name="l00479"></a>00479               max_y=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_y,rook_y+1);
+<a name="l00480"></a>00480               <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y=min_y;y&lt;=max_y;y++){
+<a name="l00481"></a>00481                 <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(target_x,y);
+<a name="l00482"></a>00482                 <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00483"></a>00483                 <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00484"></a>00484                   <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,PROOK&gt;(state,p,pos,p1,action);
+<a name="l00485"></a>00485               }
+<a name="l00486"></a>00486             }
+<a name="l00487"></a>00487           }
+<a name="l00488"></a>00488           <span class="keywordflow">else</span>{ <span class="comment">// ROOK</span>
+<a name="l00489"></a>00489             <span class="comment">// vertical move</span>
+<a name="l00490"></a>00490             <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_x-rook_x+1)&gt;2u){ <span class="comment">// abs(target_x-rook_x)&gt;1</span>
+<a name="l00491"></a>00491               <a class="code" href="classosl_1_1Square.html">Square</a> pos(rook_x,target_y);
+<a name="l00492"></a>00492               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00493"></a>00493               <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num) &amp;&amp;
+<a name="l00494"></a>00494                  p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00495"></a>00495                  state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00496"></a>00496                  pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00497"></a>00497                  (!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) ||
+<a name="l00498"></a>00498                   p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a579799317e8583f60433ccd7a91d09af" title="2つのSquare(onBoardであることが前提)のxが等しい">isUD</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;()))
+<a name="l00499"></a>00499                 ){
+<a name="l00500"></a>00500                 <span class="keywordflow">if</span>(Square::canPromoteY&lt;P&gt;(rook_y) || Square::canPromoteY&lt;P&gt;(target_y)){
+<a name="l00501"></a>00501                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">true</span>,P);
+<a name="l00502"></a>00502                 }
+<a name="l00503"></a>00503                 <span class="keywordflow">else</span> action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,ROOK,<span class="keyword">false</span>,P);
+<a name="l00504"></a>00504               }
+<a name="l00505"></a>00505             }
+<a name="l00506"></a>00506             <span class="comment">// horizontal move</span>
+<a name="l00507"></a>00507             <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_y-rook_y+1)&gt;2u){ <span class="comment">// abs(target_y-rook_y)&gt;1</span>
+<a name="l00508"></a>00508               <a class="code" href="classosl_1_1Square.html">Square</a> pos(target_x,rook_y);
+<a name="l00509"></a>00509               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00510"></a>00510               <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num) &amp;&amp;
+<a name="l00511"></a>00511                  p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00512"></a>00512                  state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00513"></a>00513                  pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00514"></a>00514                  (!state.<a class="code" href="classosl_1_1NumEffectState.html#a0ffc0757f2eb89300da4664507a3c21e">pinOrOpen</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num) ||
+<a name="l00515"></a>00515                   p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#acf7e076acc7d20750e229ecf2f5984ce" title="2つのSquare(onBoardであることが前提)のyが等しい">isLR</a>(state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>&lt;P&gt;()))
+<a name="l00516"></a>00516                 ){
+<a name="l00517"></a>00517                 <span class="keywordflow">if</span>(Square::canPromoteY&lt;P&gt;(rook_y)){
+<a name="l00518"></a>00518                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">true</span>,P);
+<a name="l00519"></a>00519                 }
+<a name="l00520"></a>00520                 <span class="keywordflow">else</span>
+<a name="l00521"></a>00521                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,ROOK,<span class="keyword">false</span>,P);
+<a name="l00522"></a>00522               }
+<a name="l00523"></a>00523             }
+<a name="l00524"></a>00524           }
+<a name="l00525"></a>00525         }
+<a name="l00526"></a>00526       }
+<a name="l00527"></a>00527       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00528"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a9c67d96facd3e7a69bf70cef1528478d">00528</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a9c67d96facd3e7a69bf70cef1528478d">generateRookLongMoveNotKing</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,8&gt;</a> <span class="keyword">const</span>&amp; pieceMobility)
+<a name="l00529"></a>00529       {
+<a name="l00530"></a>00530         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=<a class="code" href="structosl_1_1PtypeTraits_3_01ROOK_01_4.html#a1f4711a99113e599603759acc6cb5fce">PtypeTraits&lt;ROOK&gt;::indexMin</a>;num&lt;PtypeTraits&lt;ROOK&gt;::indexLimit;num++){
+<a name="l00531"></a>00531           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.<a class="code" href="classosl_1_1SimpleState.html#a07cc287034f1a3985564c788a0fdb00d">pieceOf</a>(num);
+<a name="l00532"></a>00532           <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()) <span class="keywordflow">continue</span>;
+<a name="l00533"></a>00533           <span class="keywordflow">if</span>(target.<a class="code" href="classosl_1_1Square.html#a2133fb048df39cb54896b19f246c94e4" title="2つのSquare(onBoardであることが前提)が， xが等しいかyが等しい">isULRD</a>(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>())){
+<a name="l00534"></a>00534             <span class="keywordflow">continue</span>;
+<a name="l00535"></a>00535           }
+<a name="l00536"></a>00536           <span class="keywordtype">int</span> dirMask=0; <span class="comment">// can move to all direction </span>
+<a name="l00537"></a>00537           <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#a353e47ce373b0503a73588ac1e1dd9c7">pin</a>(P).<a class="code" href="classosl_1_1PieceMask.html#a58779d1694b2c095adab6586032cbe14">test</a>(num)){
+<a name="l00538"></a>00538             <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> d=state.<a class="code" href="classosl_1_1NumEffectState.html#a74b352d1a257f05c6e427b9c2b95d6df" title="pinされた駒がPのKingから見てどの方向か? Pから見たdirectionを返す">pinnedDir</a>&lt;P&gt;(p);
+<a name="l00539"></a>00539             dirMask=(~(1&lt;&lt;<a class="code" href="namespaceosl.html#ac56cd901a0a66d58fd4adf93d49c9453" title="8方向について，primitiveな4方向を求める">primDir</a>(d)));
+<a name="l00540"></a>00540           }
+<a name="l00541"></a>00541           <span class="keywordtype">int</span> target_x=target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00542"></a>00542           <span class="keywordtype">int</span> target_y=target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00543"></a>00543           <span class="keywordtype">int</span> rook_x=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00544"></a>00544           <span class="keywordtype">int</span> rook_y=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00545"></a>00545           <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>()){
+<a name="l00546"></a>00546             <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_x-rook_x+1)&gt;2u){ <span class="comment">// abs(target_x-rook_x)&gt;1</span>
+<a name="l00547"></a>00547               <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_y-rook_y+1)&gt;2u){ <span class="comment">// abs(target_y-rook_y)&gt;1</span>
+<a name="l00548"></a>00548                 {
+<a name="l00549"></a>00549                   <a class="code" href="classosl_1_1Square.html">Square</a> pos(rook_x,target_y);
+<a name="l00550"></a>00550                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00551"></a>00551                   <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00552"></a>00552                      pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>] &gt; pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00553"></a>00553                      pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt; pieceMobility[L] &amp;&amp;
+<a name="l00554"></a>00554                      (dirMask&amp;(1&lt;&lt;U))==0 &amp;&amp;
+<a name="l00555"></a>00555                      state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num)
+<a name="l00556"></a>00556                     ){
+<a name="l00557"></a>00557                     action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">false</span>,P);
+<a name="l00558"></a>00558                   }
+<a name="l00559"></a>00559                 }
+<a name="l00560"></a>00560                 {
+<a name="l00561"></a>00561                   <a class="code" href="classosl_1_1Square.html">Square</a> pos(target_x,rook_y);
+<a name="l00562"></a>00562                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00563"></a>00563                   <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00564"></a>00564                      pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>] &gt; pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00565"></a>00565                      pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt; pieceMobility[D] &amp;&amp;
+<a name="l00566"></a>00566                      (dirMask&amp;(1&lt;&lt;L))==0 &amp;&amp;
+<a name="l00567"></a>00567                      state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num)){
+<a name="l00568"></a>00568                     action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">false</span>,P);
+<a name="l00569"></a>00569                   }
+<a name="l00570"></a>00570                 }
+<a name="l00571"></a>00571               }
+<a name="l00572"></a>00572               <span class="keywordflow">else</span>{ <span class="comment">// (abs(target_x-rook_x)&gt;1 &amp;&amp; abs(target_y-rook_y)==1</span>
+<a name="l00573"></a>00573                 <span class="keywordtype">int</span> min_x=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>]).<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()+1;
+<a name="l00574"></a>00574                 <span class="keywordtype">int</span> max_x=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>]).<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-1;
+<a name="l00575"></a>00575                 <span class="keywordflow">if</span>(target_x&gt;rook_x) max_x=target_x-2;
+<a name="l00576"></a>00576                 <span class="keywordflow">else</span> min_x=target_x+2;
+<a name="l00577"></a>00577                 min_x=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_x,rook_x-1);
+<a name="l00578"></a>00578                 max_x=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_x,rook_x+1);
+<a name="l00579"></a>00579                 <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x=min_x;x&lt;=max_x;x++){
+<a name="l00580"></a>00580                   <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(x,target_y);
+<a name="l00581"></a>00581                   <span class="keywordflow">if</span>(((1&lt;&lt;<a class="code" href="namespaceosl.html#a6a56d4f9dd31e4ffdc05f24b9185bc62" title="8方向について，primitiveな4方向を求める dとしてknight, INVALIDなども来る">primDirUnsafe</a>(<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a3140236e54d853beb73eeba9e8f11f31" title="8方向にいない場合も適当なものを返す．">getShort8Unsafe</a>&lt;P&gt;(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos)))&amp;dirMask)!=0) <span class="keywordflow">continue</span>;
+<a name="l00582"></a>00582                   <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00583"></a>00583                   <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00584"></a>00584                     action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">false</span>,P);
+<a name="l00585"></a>00585                 }
+<a name="l00586"></a>00586               }
+<a name="l00587"></a>00587             }
+<a name="l00588"></a>00588             <span class="keywordflow">else</span> <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_y-rook_y+1)&gt;2u){ <span class="comment">// abs(target_y-rook_y)&gt;1, abs(target_x-rook_x)==1</span>
+<a name="l00589"></a>00589               <span class="keywordtype">int</span> min_y=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>]).<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()+1;
+<a name="l00590"></a>00590               <span class="keywordtype">int</span> max_y=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>]).<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-1;
+<a name="l00591"></a>00591               <span class="keywordflow">if</span>(target_y&gt;rook_y) max_y=target_y-2;
+<a name="l00592"></a>00592               <span class="keywordflow">else</span> min_y=target_y+2;
+<a name="l00593"></a>00593               min_y=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_y,rook_y-1);
+<a name="l00594"></a>00594               max_y=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_y,rook_y+1);
+<a name="l00595"></a>00595               <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y=min_y;y&lt;=max_y;y++){
+<a name="l00596"></a>00596                 <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(target_x,y);
+<a name="l00597"></a>00597                 <span class="keywordflow">if</span>(((1&lt;&lt;<a class="code" href="namespaceosl.html#a6a56d4f9dd31e4ffdc05f24b9185bc62" title="8方向について，primitiveな4方向を求める dとしてknight, INVALIDなども来る">primDirUnsafe</a>(<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a3140236e54d853beb73eeba9e8f11f31" title="8方向にいない場合も適当なものを返す．">getShort8Unsafe</a>&lt;P&gt;(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos)))&amp;dirMask)!=0) <span class="keywordflow">continue</span>;
+<a name="l00598"></a>00598                 <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00599"></a>00599                 <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00600"></a>00600                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">false</span>,P);
+<a name="l00601"></a>00601               }
+<a name="l00602"></a>00602             }
+<a name="l00603"></a>00603           }
+<a name="l00604"></a>00604           <span class="keywordflow">else</span>{ <span class="comment">// ROOK</span>
+<a name="l00605"></a>00605             <span class="comment">// vertical move</span>
+<a name="l00606"></a>00606             <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_x-rook_x+1)&gt;2u){ <span class="comment">// abs(target_x-rook_x)&gt;1</span>
+<a name="l00607"></a>00607               <a class="code" href="classosl_1_1Square.html">Square</a> pos(rook_x,target_y);
+<a name="l00608"></a>00608               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00609"></a>00609               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00610"></a>00610                  pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>] &gt; pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00611"></a>00611                  pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt; pieceMobility[L] &amp;&amp;
+<a name="l00612"></a>00612                  (dirMask&amp;(1&lt;&lt;U))==0 &amp;&amp;
+<a name="l00613"></a>00613                  state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num)
+<a name="l00614"></a>00614                 ){
+<a name="l00615"></a>00615                 <span class="keywordflow">if</span>(Square::canPromoteY&lt;P&gt;(rook_y) || Square::canPromoteY&lt;P&gt;(target_y)){
+<a name="l00616"></a>00616                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">true</span>,P);
+<a name="l00617"></a>00617                 }
+<a name="l00618"></a>00618                 <span class="keywordflow">else</span>
+<a name="l00619"></a>00619                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,ROOK,<span class="keyword">false</span>,P);
+<a name="l00620"></a>00620               }
+<a name="l00621"></a>00621             }
+<a name="l00622"></a>00622             <span class="comment">// horizontal move</span>
+<a name="l00623"></a>00623             <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_y-rook_y+1)&gt;2u){ <span class="comment">// abs(target_y-rook_y)&gt;1</span>
+<a name="l00624"></a>00624               <a class="code" href="classosl_1_1Square.html">Square</a> pos(target_x,rook_y);
+<a name="l00625"></a>00625               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00626"></a>00626               <span class="keywordflow">if</span>(p1.template canMoveOn&lt;P&gt;() &amp;&amp;
+<a name="l00627"></a>00627                  pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>] &gt; pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00628"></a>00628                  pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt; pieceMobility[D] &amp;&amp;
+<a name="l00629"></a>00629                  (dirMask&amp;(1&lt;&lt;L))==0 &amp;&amp;
+<a name="l00630"></a>00630                  state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num)
+<a name="l00631"></a>00631                 ){
+<a name="l00632"></a>00632                 <span class="keywordflow">if</span>(Square::canPromoteY&lt;P&gt;(rook_y)){
+<a name="l00633"></a>00633                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,PROOK,<span class="keyword">true</span>,P);
+<a name="l00634"></a>00634                 }
+<a name="l00635"></a>00635                 <span class="keywordflow">else</span>
+<a name="l00636"></a>00636                   action.unknownMove(p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>(),pos,p1,ROOK,<span class="keyword">false</span>,P);
+<a name="l00637"></a>00637               }
+<a name="l00638"></a>00638             }
+<a name="l00639"></a>00639           }
+<a name="l00640"></a>00640         }
+<a name="l00641"></a>00641       }
+<a name="l00642"></a>00642       <span class="keyword">template</span>&lt;Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00643"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a512d95ac56d8dd660bbda40194665ce1">00643</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a512d95ac56d8dd660bbda40194665ce1">generateBishopLongMove</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,<span class="keywordtype">int</span> num)
+<a name="l00644"></a>00644       {
+<a name="l00645"></a>00645         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00646"></a>00646         <span class="keywordtype">int</span> target_x=target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00647"></a>00647         <span class="keywordtype">int</span> target_y=target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00648"></a>00648         <span class="keywordtype">int</span> target_xPy=target_x+target_y;
+<a name="l00649"></a>00649         <span class="keywordtype">int</span> target_xMy=target_x-target_y;
+<a name="l00650"></a>00650         <span class="keywordtype">int</span> bishop_x=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00651"></a>00651         <span class="keywordtype">int</span> bishop_y=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00652"></a>00652         <span class="keywordtype">int</span> bishop_xPy=bishop_x+bishop_y;
+<a name="l00653"></a>00653         <span class="keywordtype">int</span> bishop_xMy=bishop_x-bishop_y;
+<a name="l00654"></a>00654         <span class="keywordflow">if</span>(((target_xPy^bishop_xPy)&amp;1)!=0){
+<a name="l00655"></a>00655           <span class="keywordflow">if</span>(T==<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>) <span class="keywordflow">return</span>;
+<a name="l00656"></a>00656           <span class="comment">// 市松模様のparityの違う場合も，隣ならOK?</span>
+<a name="l00657"></a>00657           <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xPy-bishop_xPy+1)&lt;=2u){ <span class="comment">// abs(target_xPy-bishop_xPy)==1</span>
+<a name="l00658"></a>00658             <a class="code" href="classosl_1_1Square.html">Square</a> ul=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>);
+<a name="l00659"></a>00659             <a class="code" href="classosl_1_1Square.html">Square</a> dr=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>);
+<a name="l00660"></a>00660             <span class="keywordtype">int</span> min_xMy=ul.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-ul.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00661"></a>00661             <span class="keywordtype">int</span> max_xMy=dr.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-dr.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00662"></a>00662             <span class="keywordflow">if</span>(target_xMy&gt;bishop_xMy) max_xMy=target_xMy-4;
+<a name="l00663"></a>00663             <span class="keywordflow">else</span> min_xMy=target_xMy+4;
+<a name="l00664"></a>00664             min_xMy=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_xMy,bishop_xMy-1);
+<a name="l00665"></a>00665             max_xMy=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_xMy,bishop_xMy+1);
+<a name="l00666"></a>00666             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> xMy=min_xMy;xMy&lt;=max_xMy;xMy+=2){
+<a name="l00667"></a>00667               <span class="keywordtype">int</span> pos_x=(target_xPy+xMy)&gt;&gt;1;
+<a name="l00668"></a>00668               <span class="keywordtype">int</span> pos_y=(target_xPy-xMy)&gt;&gt;1;
+<a name="l00669"></a>00669               <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00670"></a>00670               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00671"></a>00671               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00672"></a>00672                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00673"></a>00673             }
+<a name="l00674"></a>00674           }
+<a name="l00675"></a>00675           <span class="keywordflow">else</span> <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xMy-bishop_xMy+1)&lt;=2u){ <span class="comment">// abs(target_xMy-bishop_xMy)==1</span>
+<a name="l00676"></a>00676             <a class="code" href="classosl_1_1Square.html">Square</a> dl=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>);
+<a name="l00677"></a>00677             <a class="code" href="classosl_1_1Square.html">Square</a> ur=state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>);
+<a name="l00678"></a>00678             <span class="keywordtype">int</span> min_xPy=dl.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()+dl.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00679"></a>00679             <span class="keywordtype">int</span> max_xPy=ur.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()+ur.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00680"></a>00680             <span class="keywordflow">if</span>(target_xPy&gt;bishop_xPy) max_xPy=target_xPy-4;
+<a name="l00681"></a>00681             <span class="keywordflow">else</span> min_xPy=target_xPy+4;
+<a name="l00682"></a>00682             min_xPy=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_xPy,bishop_xPy-1);
+<a name="l00683"></a>00683             max_xPy=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_xPy,bishop_xPy+1);
+<a name="l00684"></a>00684             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> xPy=min_xPy;xPy&lt;=max_xPy;xPy+=2){
+<a name="l00685"></a>00685               <span class="keywordtype">int</span> pos_x=(xPy+target_xMy)&gt;&gt;1;
+<a name="l00686"></a>00686               <span class="keywordtype">int</span> pos_y=(xPy-target_xMy)&gt;&gt;1;
+<a name="l00687"></a>00687               <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00688"></a>00688               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00689"></a>00689               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00690"></a>00690                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00691"></a>00691             }
+<a name="l00692"></a>00692           }
+<a name="l00693"></a>00693           <span class="keywordflow">return</span>;
+<a name="l00694"></a>00694         }
+<a name="l00695"></a>00695         <span class="comment">//  / 方向(dx==dy)から王手をかける</span>
+<a name="l00696"></a>00696         <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xPy-bishop_xPy+2)&gt;4u){ <span class="comment">// abs(target_xPy-bishop_xPy)&gt;2</span>
+<a name="l00697"></a>00697           <span class="keywordtype">int</span> pos_x=(bishop_xPy+target_xMy)&gt;&gt;1;
+<a name="l00698"></a>00698           <span class="keywordtype">int</span> pos_y=(bishop_xPy-target_xMy)&gt;&gt;1;
+<a name="l00699"></a>00699           <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00700"></a>00700           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()){
+<a name="l00701"></a>00701             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00702"></a>00702             <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num) &amp;&amp;
+<a name="l00703"></a>00703                p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00704"></a>00704                state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00705"></a>00705                pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>()
+<a name="l00706"></a>00706               ){
+<a name="l00707"></a>00707               <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00708"></a>00708             }
+<a name="l00709"></a>00709           }
+<a name="l00710"></a>00710         }
+<a name="l00711"></a>00711         <span class="keywordflow">else</span> <span class="keywordflow">if</span>(target_xPy==bishop_xPy){
+<a name="l00712"></a>00712           generateOpenOrCapture&lt;P,Action,true&gt;(state,target,p,num,action);
+<a name="l00713"></a>00713           <span class="keywordflow">return</span>;
+<a name="l00714"></a>00714         }
+<a name="l00715"></a>00715         <span class="comment">//  \ 方向(dx== -dy)から王手をかける</span>
+<a name="l00716"></a>00716         <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xMy-bishop_xMy+2)&gt;4u){ <span class="comment">// abs(target_xMy-bishop_xMy)&gt;2</span>
+<a name="l00717"></a>00717           <span class="keywordtype">int</span> pos_x=(target_xPy+bishop_xMy)&gt;&gt;1;
+<a name="l00718"></a>00718           <span class="keywordtype">int</span> pos_y=(target_xPy-bishop_xMy)&gt;&gt;1;
+<a name="l00719"></a>00719           <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00720"></a>00720           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()){
+<a name="l00721"></a>00721             <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00722"></a>00722             <span class="keywordflow">if</span>(state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num) &amp;&amp;
+<a name="l00723"></a>00723                p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;() &amp;&amp;
+<a name="l00724"></a>00724                state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00725"></a>00725                pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt;= state.<a class="code" href="classosl_1_1NumEffectState.html#ad2e1a2d7f8f57a513e66a4b55b591bae">kingMobilityAbs</a>(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>).<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>()
+<a name="l00726"></a>00726               ){
+<a name="l00727"></a>00727               <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00728"></a>00728             }
+<a name="l00729"></a>00729           }
+<a name="l00730"></a>00730         }
+<a name="l00731"></a>00731         <span class="keywordflow">else</span> <span class="keywordflow">if</span>(target_xMy==bishop_xMy){
+<a name="l00732"></a>00732           generateOpenOrCapture&lt;P,Action,true&gt;(state,target,p,num,action);
+<a name="l00733"></a>00733           <span class="keywordflow">return</span>;
+<a name="l00734"></a>00734         }
+<a name="l00735"></a>00735 
+<a name="l00736"></a>00736       }
+<a name="l00737"></a>00737       <span class="keyword">template</span>&lt;osl::Player P,Ptype T,<span class="keyword">class</span> Action&gt;
+<a name="l00738"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a20d5609c245cce3b84f79286dc08b20d">00738</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a20d5609c245cce3b84f79286dc08b20d">generateBishopLongMoveNotKing</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,8&gt;</a> <span class="keyword">const</span>&amp; pieceMobility,<a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p,<span class="keywordtype">int</span> num)
+<a name="l00739"></a>00739       {
+<a name="l00740"></a>00740         <span class="keywordtype">int</span> target_x=target.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00741"></a>00741         <span class="keywordtype">int</span> target_y=target.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00742"></a>00742         <span class="keywordtype">int</span> target_xPy=target_x+target_y;
+<a name="l00743"></a>00743         <span class="keywordtype">int</span> target_xMy=target_x-target_y;
+<a name="l00744"></a>00744         <span class="keywordtype">int</span> bishop_x=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00745"></a>00745         <span class="keywordtype">int</span> bishop_y=p.<a class="code" href="classosl_1_1Piece.html#a804b3927225a40a9b0e58861345d676c">square</a>().<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00746"></a>00746         <span class="keywordtype">int</span> bishop_xPy=bishop_x+bishop_y;
+<a name="l00747"></a>00747         <span class="keywordtype">int</span> bishop_xMy=bishop_x-bishop_y;
+<a name="l00748"></a>00748         <span class="keywordflow">if</span>(((target_xPy^bishop_xPy)&amp;1)!=0){
+<a name="l00749"></a>00749           <span class="keywordflow">if</span>(T!=<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660acd1a1c5340b5fc4ba48ad651e80ad43d">PBISHOP</a>) <span class="keywordflow">return</span>;
+<a name="l00750"></a>00750           <span class="comment">// 市松模様のparityの違う場合も，隣ならOK?</span>
+<a name="l00751"></a>00751           <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xPy-bishop_xPy+1)&lt;=2u){ <span class="comment">// abs(target_xPy-bishop_xPy)==1</span>
+<a name="l00752"></a>00752             <a class="code" href="classosl_1_1Square.html">Square</a> ul=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>]);
+<a name="l00753"></a>00753             <a class="code" href="classosl_1_1Square.html">Square</a> dr=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>]);
+<a name="l00754"></a>00754             <span class="keywordtype">int</span> min_xMy=ul.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-ul.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()+2;
+<a name="l00755"></a>00755             <span class="keywordtype">int</span> max_xMy=dr.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()-dr.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-2;
+<a name="l00756"></a>00756             <span class="keywordflow">if</span>(target_xMy&gt;bishop_xMy) max_xMy=target_xMy-4;
+<a name="l00757"></a>00757             <span class="keywordflow">else</span> min_xMy=target_xMy+4;
+<a name="l00758"></a>00758             min_xMy=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_xMy,bishop_xMy-1);
+<a name="l00759"></a>00759             max_xMy=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_xMy,bishop_xMy+1);
+<a name="l00760"></a>00760             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> xMy=min_xMy;xMy&lt;=max_xMy;xMy+=2){
+<a name="l00761"></a>00761               <span class="keywordtype">int</span> pos_x=(target_xPy+xMy)&gt;&gt;1;
+<a name="l00762"></a>00762               <span class="keywordtype">int</span> pos_y=(target_xPy-xMy)&gt;&gt;1;
+<a name="l00763"></a>00763               <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00764"></a>00764               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00765"></a>00765               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00766"></a>00766                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00767"></a>00767             }
+<a name="l00768"></a>00768             <span class="keywordflow">return</span>;
+<a name="l00769"></a>00769           }
+<a name="l00770"></a>00770           <span class="keywordflow">else</span> <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xMy-bishop_xMy+1)&lt;=2u){ <span class="comment">// abs(target_xMy-bishop_xMy)==1</span>
+<a name="l00771"></a>00771             <a class="code" href="classosl_1_1Square.html">Square</a> dl=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>]);
+<a name="l00772"></a>00772             <a class="code" href="classosl_1_1Square.html">Square</a> ur=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>]);
+<a name="l00773"></a>00773             <span class="keywordtype">int</span> min_xPy=dl.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()+dl.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()+2;
+<a name="l00774"></a>00774             <span class="keywordtype">int</span> max_xPy=ur.<a class="code" href="classosl_1_1Square.html#a5a4ddfb76d4d63310b67bdf1ac25e634" title="将棋としてのX座標を返す.">x</a>()+ur.<a class="code" href="classosl_1_1Square.html#a5371aee4ccda30cd1f8fe804193de564" title="将棋としてのY座標を返す.">y</a>()-2;
+<a name="l00775"></a>00775             <span class="keywordflow">if</span>(target_xPy&gt;bishop_xPy) max_xPy=target_xPy-4;
+<a name="l00776"></a>00776             <span class="keywordflow">else</span> min_xPy=target_xPy+4;
+<a name="l00777"></a>00777             min_xPy=<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(min_xPy,bishop_xPy-1);
+<a name="l00778"></a>00778             max_xPy=<a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_xPy,bishop_xPy+1);
+<a name="l00779"></a>00779             <span class="keywordflow">for</span>(<span class="keywordtype">int</span> xPy=min_xPy;xPy&lt;=max_xPy;xPy+=2){
+<a name="l00780"></a>00780               <span class="keywordtype">int</span> pos_x=(xPy+target_xMy)&gt;&gt;1;
+<a name="l00781"></a>00781               <span class="keywordtype">int</span> pos_y=(xPy-target_xMy)&gt;&gt;1;
+<a name="l00782"></a>00782               <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00783"></a>00783               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00784"></a>00784               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00785"></a>00785                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00786"></a>00786             }
+<a name="l00787"></a>00787           }
+<a name="l00788"></a>00788           <span class="keywordflow">return</span>;
+<a name="l00789"></a>00789         }
+<a name="l00790"></a>00790         <span class="comment">//  / 方向(dx==dy)から王手をかける</span>
+<a name="l00791"></a>00791         <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xPy-bishop_xPy+2)&gt;4u){ <span class="comment">// abs(target_xPy-bishop_xPy)&gt;2</span>
+<a name="l00792"></a>00792           <span class="keywordtype">int</span> pos_x=(bishop_xPy+target_xMy)&gt;&gt;1;
+<a name="l00793"></a>00793           <span class="keywordtype">int</span> pos_y=(bishop_xPy-target_xMy)&gt;&gt;1;
+<a name="l00794"></a>00794           <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00795"></a>00795           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()){
+<a name="l00796"></a>00796             <span class="keywordflow">if</span>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>] &gt; pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00797"></a>00797                pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt; pieceMobility[DL] &amp;&amp;
+<a name="l00798"></a>00798                state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num)){
+<a name="l00799"></a>00799               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00800"></a>00800               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00801"></a>00801                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00802"></a>00802             }
+<a name="l00803"></a>00803           }
+<a name="l00804"></a>00804         }
+<a name="l00805"></a>00805         <span class="comment">//  \ 方向(dx== -dy)から王手をかける</span>
+<a name="l00806"></a>00806         <span class="keywordflow">if</span>((<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)(target_xMy-bishop_xMy+2)&gt;4u){ <span class="comment">// abs(target_xMy-bishop_xMy)&gt;2</span>
+<a name="l00807"></a>00807           <span class="keywordtype">int</span> pos_x=(target_xPy+bishop_xMy)&gt;&gt;1;
+<a name="l00808"></a>00808           <span class="keywordtype">int</span> pos_y=(target_xPy-bishop_xMy)&gt;&gt;1;
+<a name="l00809"></a>00809           <a class="code" href="classosl_1_1Square.html">Square</a> pos=<a class="code" href="classosl_1_1Square.html#a87c3ab3f36e9603e7d87d60e6baa76d9" title="assertなしに作る">Square::makeNoCheck</a>(pos_x,pos_y);
+<a name="l00810"></a>00810           <span class="keywordflow">if</span>(pos.<a class="code" href="classosl_1_1Square.html#ac272af9913307427be50ff5b4cf93b35" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y() &amp;amp;&amp;amp; y()&amp;lt;=9 Squareの内部表現に依...">isOnBoard</a>()){
+<a name="l00811"></a>00811             <span class="keywordflow">if</span>(pieceMobility[<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>] &gt; pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &amp;&amp;
+<a name="l00812"></a>00812                pos.<a class="code" href="classosl_1_1Square.html#a2992b9945ee8e12a243dfa655f2162a4">uintValue</a>() &gt; pieceMobility[UL] &amp;&amp;
+<a name="l00813"></a>00813                state.<a class="code" href="classosl_1_1NumEffectState.html#afb049f870eed0a145d91b493979b8791">effectSetAt</a>(pos).test(num)
+<a name="l00814"></a>00814               ){
+<a name="l00815"></a>00815               <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p1=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos);
+<a name="l00816"></a>00816               <span class="keywordflow">if</span>(p1.<a class="code" href="classosl_1_1Piece.html#a7120c5c1ef3fdd342a03570b2347dc27" title="Player Pの駒が，thisの上に移動できるか? PIECE_EMPTY 0x00008000 BLACK_PIECE 0x000XxxYY X&amp;gt;=2, YY&amp;gt;0 PIECE_EDGE ...">canMoveOn</a>&lt;P&gt;())
+<a name="l00817"></a>00817                 <a class="code" href="structosl_1_1move__generator_1_1PieceOnBoard.html" title="特定のpieceを動かす手を生成">PieceOnBoard&lt;Action&gt;::template</a> generatePiecePtype&lt;P,T&gt;(state,p,pos,p1,action);
+<a name="l00818"></a>00818             }
+<a name="l00819"></a>00819           }
+<a name="l00820"></a>00820         }
+<a name="l00821"></a>00821       }
+<a name="l00822"></a>00822     
+<a name="l00823"></a>00823       <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00824"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a518e9ca4468e356660ed0f1daa4c43eb">00824</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a518e9ca4468e356660ed0f1daa4c43eb">generateDropGold</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">int</span> spaces)
+<a name="l00825"></a>00825       {
+<a name="l00826"></a>00826         <span class="keywordflow">if</span>(!state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ac2d875c23ac57cb33f08f0ca4c4f5f04">GOLD</a>&gt;(P)) <span class="keywordflow">return</span>;
+<a name="l00827"></a>00827         <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> gold_mask=spaces&amp;((1&lt;&lt;U)|(1&lt;&lt;<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>)|(1&lt;&lt;UL)|(1&lt;&lt;<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>)|(1&lt;&lt;R)|(1&lt;&lt;<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>));
+<a name="l00828"></a>00828         <span class="keywordflow">if</span>(gold_mask==0) <span class="keywordflow">return</span>;
+<a name="l00829"></a>00829         generateDropDir&lt;P,Action,U&gt;(target,action,gold_mask,GOLD);
+<a name="l00830"></a>00830         generateDropDir&lt;P,Action,UL&gt;(target,action,gold_mask,GOLD);
+<a name="l00831"></a>00831         generateDropDir&lt;P,Action,UR&gt;(target,action,gold_mask,GOLD);
+<a name="l00832"></a>00832         generateDropDir&lt;P,Action,L&gt;(target,action,gold_mask,GOLD);
+<a name="l00833"></a>00833         generateDropDir&lt;P,Action,R&gt;(target,action,gold_mask,GOLD);
+<a name="l00834"></a>00834         generateDropDir&lt;P,Action,D&gt;(target,action,gold_mask,GOLD);
+<a name="l00835"></a>00835       }
+<a name="l00836"></a>00836       <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00837"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#adfa07d79cf13ffd9161c37ab9636d707">00837</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#adfa07d79cf13ffd9161c37ab9636d707">generateDropSilver</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">int</span> spaces)
+<a name="l00838"></a>00838       {
+<a name="l00839"></a>00839         <span class="keywordflow">if</span>(!state.<a class="code" href="classosl_1_1SimpleState.html#a0c8ba4d94013ebb919032c91314cb0e7">hasPieceOnStand</a>&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a>&gt;(P)) <span class="keywordflow">return</span>;
+<a name="l00840"></a>00840         <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> silver_mask=spaces&amp;((1&lt;&lt;U)|(1&lt;&lt;<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>)|(1&lt;&lt;UL)|(1&lt;&lt;<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>)|(1&lt;&lt;DR));
+<a name="l00841"></a>00841         <span class="keywordflow">if</span>(silver_mask ==0) <span class="keywordflow">return</span>;
+<a name="l00842"></a>00842 
+<a name="l00843"></a>00843         generateDropDir&lt;P,Action,DL&gt;(target,action,silver_mask,SILVER);
+<a name="l00844"></a>00844         generateDropDir&lt;P,Action,DR&gt;(target,action,silver_mask,SILVER);
+<a name="l00845"></a>00845         generateDropDir&lt;P,Action,U&gt;(target,action,silver_mask,SILVER);
+<a name="l00846"></a>00846         generateDropDir&lt;P,Action,UL&gt;(target,action,silver_mask,SILVER);
+<a name="l00847"></a>00847         generateDropDir&lt;P,Action,UR&gt;(target,action,silver_mask,SILVER);
+<a name="l00848"></a>00848       }
+<a name="l00852"></a>00852       <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> allEmpty&gt;
+<a name="l00853"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a2420b2137270b8e9471170870446c817">00853</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a2420b2137270b8e9471170870446c817" title="allEmpty - shadow attackを生成する場合は，posがemptyでないこともある．">generateDropBishop</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1Square.html">Square</a> ul,<a class="code" href="classosl_1_1Square.html">Square</a> dr,<a class="code" href="classosl_1_1Square.html">Square</a> ur,<a class="code" href="classosl_1_1Square.html">Square</a> dl)
+<a name="l00854"></a>00854       {
+<a name="l00855"></a>00855         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=dl+DirectionPlayerTraits&lt;DL,P&gt;::offset();
+<a name="l00856"></a>00856             pos!=target;pos+=DirectionPlayerTraits&lt;DL,P&gt;::offset())
+<a name="l00857"></a>00857           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00858"></a>00858             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>,P);
+<a name="l00859"></a>00859         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=dr-DirectionPlayerTraits&lt;UL,P&gt;::offset();
+<a name="l00860"></a>00860             pos!=target;pos-=DirectionPlayerTraits&lt;UL,P&gt;::offset())
+<a name="l00861"></a>00861           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00862"></a>00862             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>,P);
+<a name="l00863"></a>00863         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=ul+DirectionPlayerTraits&lt;UL,P&gt;::offset();
+<a name="l00864"></a>00864             pos!=target;pos+=DirectionPlayerTraits&lt;UL,P&gt;::offset())
+<a name="l00865"></a>00865           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00866"></a>00866             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>,P);
+<a name="l00867"></a>00867         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=ur-DirectionPlayerTraits&lt;DL,P&gt;::offset();
+<a name="l00868"></a>00868             pos!=target;pos-=DirectionPlayerTraits&lt;DL,P&gt;::offset())
+<a name="l00869"></a>00869           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00870"></a>00870             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>,P);
+<a name="l00871"></a>00871       }
+<a name="l00872"></a>00872 
+<a name="l00873"></a>00873       <span class="keyword">template</span>&lt;Player P,<span class="keyword">class</span> Action,<span class="keywordtype">bool</span> allEmpty&gt;
+<a name="l00874"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a58b989061e9543cc81ed4a68737866fe">00874</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a58b989061e9543cc81ed4a68737866fe">generateDropRook</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<a class="code" href="classosl_1_1Square.html">Square</a> l,<a class="code" href="classosl_1_1Square.html">Square</a> r,<a class="code" href="classosl_1_1Square.html">Square</a> d,<a class="code" href="classosl_1_1Square.html">Square</a> u)
+<a name="l00875"></a>00875       {
+<a name="l00876"></a>00876         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=u-DirectionPlayerTraits&lt;D,P&gt;::offset();
+<a name="l00877"></a>00877             pos!=target;pos-=DirectionPlayerTraits&lt;D,P&gt;::offset())
+<a name="l00878"></a>00878           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00879"></a>00879             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>,P);
+<a name="l00880"></a>00880         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=l+DirectionPlayerTraits&lt;L,P&gt;::offset();
+<a name="l00881"></a>00881             pos!=target;pos+=DirectionPlayerTraits&lt;L,P&gt;::offset())
+<a name="l00882"></a>00882           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00883"></a>00883             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>,P);
+<a name="l00884"></a>00884         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=r-DirectionPlayerTraits&lt;L,P&gt;::offset();
+<a name="l00885"></a>00885             pos!=target;pos-=DirectionPlayerTraits&lt;L,P&gt;::offset())
+<a name="l00886"></a>00886           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00887"></a>00887             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>,P);
+<a name="l00888"></a>00888         <span class="keywordflow">for</span>(<a class="code" href="classosl_1_1Square.html">Square</a> pos=d+DirectionPlayerTraits&lt;D,P&gt;::offset();
+<a name="l00889"></a>00889             pos!=target;pos+=DirectionPlayerTraits&lt;D,P&gt;::offset())
+<a name="l00890"></a>00890           <span class="keywordflow">if</span>(allEmpty || state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(pos).<a class="code" href="classosl_1_1Piece.html#a8cc9e4fb3f24d49fd5f3cff961b5d5b7">isEmpty</a>())
+<a name="l00891"></a>00891             action.dropMove(pos,<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>,P);
+<a name="l00892"></a>00892       }
+<a name="l00893"></a>00893       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00894"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a1a2cf24f7a4f915cede7386e13584903">00894</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a1a2cf24f7a4f915cede7386e13584903">generateKing</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">bool</span> &amp;hasPawnCheckmate)
+<a name="l00895"></a>00895       {
+<a name="l00896"></a>00896         
+<a name="l00897"></a>00897         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> altP=<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(P);
+<a name="l00898"></a>00898         assert(target==state.<a class="code" href="classosl_1_1SimpleState.html#a7cabdcb664e400a22a8d35ccfcbf205f">kingSquare</a>(altP));
+<a name="l00899"></a>00899         generateDir&lt;P,0,Action,U&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00900"></a>00900         generateKnightAll&lt;P,Action&gt;(state,target,action);
+<a name="l00901"></a>00901         generateDir&lt;P,2,Action,UL&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00902"></a>00902         generateDir&lt;P,2,Action,UR&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00903"></a>00903         generateDir&lt;P,1,Action,L&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00904"></a>00904         generateDir&lt;P,1,Action,R&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00905"></a>00905         generateDir&lt;P,1,Action,D&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00906"></a>00906         generateDir&lt;P,2,Action,DL&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00907"></a>00907         generateDir&lt;P,2,Action,DR&gt;(state,target,action,hasPawnCheckmate);
+<a name="l00908"></a>00908         detail::generateRookLongMove&lt;P,Action&gt;(state,target,action);
+<a name="l00909"></a>00909         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=<a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a0a3ce987e70dfa26b5d153ca44cdb43a">PtypeTraits&lt;BISHOP&gt;::indexMin</a>;num&lt;PtypeTraits&lt;BISHOP&gt;::indexLimit;num++){
+<a name="l00910"></a>00910           <span class="comment">// pinの場合はすでに作っている</span>
+<a name="l00911"></a>00911           <span class="keywordflow">if</span>(state.pinOrOpen(altP).test(num)) <span class="keywordflow">continue</span>;
+<a name="l00912"></a>00912           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.pieceOf(num);
+<a name="l00913"></a>00913           <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()) <span class="keywordflow">continue</span>;
+<a name="l00914"></a>00914           <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>())
+<a name="l00915"></a>00915             generateBishopLongMove&lt;P,PBISHOP,Action&gt;(state,target,action,p,num);
+<a name="l00916"></a>00916           <span class="keywordflow">else</span>
+<a name="l00917"></a>00917             generateBishopLongMove&lt;P,BISHOP,Action&gt;(state,target,action,p,num);
+<a name="l00918"></a>00918         }
+<a name="l00919"></a>00919         <span class="keywordtype">int</span> spaces=<a class="code" href="classosl_1_1checkmate_1_1King8Info.html" title="敵玉の8近傍の状態を表す.">King8Info</a>(state.Iking8Info(altP)).spaces();
+<a name="l00920"></a>00920         generateDropGold&lt;P,Action&gt;(state,target,action,spaces);
+<a name="l00921"></a>00921         generateDropSilver&lt;P,Action&gt;(state,target,action,spaces);
+<a name="l00922"></a>00922         <span class="comment">// bishop</span>
+<a name="l00923"></a>00923         <span class="keywordflow">if</span>(state.hasPieceOnStand&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>&gt;(P)){
+<a name="l00924"></a>00924           generateDropBishop&lt;P,Action,true&gt;(state,target,action,
+<a name="l00925"></a>00925                                             state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>),
+<a name="l00926"></a>00926                                             state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>),
+<a name="l00927"></a>00927                                             state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>),
+<a name="l00928"></a>00928                                             state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>));
+<a name="l00929"></a>00929         }
+<a name="l00930"></a>00930         <span class="keywordflow">if</span>(state.hasPieceOnStand&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>&gt;(P)){
+<a name="l00931"></a>00931           <a class="code" href="classosl_1_1Square.html">Square</a> l,r,d,u;
+<a name="l00932"></a>00932           l=state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>);
+<a name="l00933"></a>00933           r=state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>);
+<a name="l00934"></a>00934           d=state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>);
+<a name="l00935"></a>00935           u=state.kingMobilityOfPlayer(altP,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>);
+<a name="l00936"></a>00936           generateDropRook&lt;P,Action,true&gt;(state,target,action,l,r,d,u);
+<a name="l00937"></a>00937         }
+<a name="l00938"></a>00938       }
+<a name="l00939"></a>00939       <span class="keyword">template</span>&lt;osl::Player P,<span class="keyword">class</span> Action&gt;
+<a name="l00940"></a><a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a51dd708db0ead25ac71786bcd951dc18">00940</a>       <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1detail.html#a51dd708db0ead25ac71786bcd951dc18">generateNotKing</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action)
+<a name="l00941"></a>00941       {
+<a name="l00942"></a>00942         <span class="keywordtype">int</span> spaces=0;
+<a name="l00943"></a>00943         <a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,8&gt;</a> pieceMobility;
+<a name="l00944"></a>00944         <a class="code" href="classosl_1_1PieceMask.html" title="駒番号のビットセット.">PieceMask</a> notPieceMask;
+<a name="l00945"></a>00945         notPieceMask.setAll();
+<a name="l00946"></a>00946         <span class="keywordtype">int</span> num=state.<a class="code" href="classosl_1_1SimpleState.html#abc5ceb7c416641742f5eb6b0f57a2f84">pieceAt</a>(target).<a class="code" href="classosl_1_1Piece.html#a72f6a5e9fd1c9b43ec9c4d4f02e68354">number</a>();
+<a name="l00947"></a>00947         <span class="keywordflow">if</span>(num != <a class="code" href="namespaceosl.html#a332c299610dca8ffb3d020aa648e117a">EMPTY_NUM</a>){
+<a name="l00948"></a>00948           notPieceMask.<a class="code" href="classosl_1_1PieceMask.html#afd172418fb7bfdd017249a752197b9f7">reset</a>(num);
+<a name="l00949"></a>00949         }
+<a name="l00950"></a>00950         generateDirNotKing&lt;P,0,Action,U&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00951"></a>00951         generateKnightAll&lt;P,Action&gt;(state,target,action);
+<a name="l00952"></a>00952         generateDirNotKing&lt;P,2,Action,UL&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00953"></a>00953         generateDirNotKing&lt;P,2,Action,UR&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00954"></a>00954         generateDirNotKing&lt;P,1,Action,L&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00955"></a>00955         generateDirNotKing&lt;P,1,Action,R&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00956"></a>00956         generateDirNotKing&lt;P,1,Action,D&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00957"></a>00957         generateDirNotKing&lt;P,2,Action,DL&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00958"></a>00958         generateDirNotKing&lt;P,2,Action,DR&gt;(state,target,action,pieceMobility,spaces,notPieceMask);
+<a name="l00959"></a>00959         <span class="comment">// rookが移動する手</span>
+<a name="l00960"></a>00960         generateRookLongMoveNotKing&lt;P,Action&gt;(state,target,action,pieceMobility);
+<a name="l00961"></a>00961         <span class="comment">// bishopが移動する手</span>
+<a name="l00962"></a>00962         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> num=<a class="code" href="structosl_1_1PtypeTraits_3_01BISHOP_01_4.html#a0a3ce987e70dfa26b5d153ca44cdb43a">PtypeTraits&lt;BISHOP&gt;::indexMin</a>;num&lt;PtypeTraits&lt;BISHOP&gt;::indexLimit;num++){
+<a name="l00963"></a>00963           <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> p=state.pieceOf(num);
+<a name="l00964"></a>00964           <span class="keywordflow">if</span>(!p.<a class="code" href="classosl_1_1Piece.html#a326adc7b0fe56ae062f067e57aff6c15" title="piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.">isOnBoardByOwner</a>&lt;P&gt;()) <span class="keywordflow">continue</span>;
+<a name="l00965"></a>00965           <span class="keywordflow">if</span>(p.<a class="code" href="classosl_1_1Piece.html#a3396fedb16fccc544e651ed4e3ed8c92" title="promoteした駒かどうかをチェックする">isPromoted</a>())
+<a name="l00966"></a>00966             generateBishopLongMoveNotKing&lt;P,PBISHOP,Action&gt;(state,target,action,pieceMobility,p,num);
+<a name="l00967"></a>00967           <span class="keywordflow">else</span>
+<a name="l00968"></a>00968             generateBishopLongMoveNotKing&lt;P,BISHOP,Action&gt;(state,target,action,pieceMobility,p,num);
+<a name="l00969"></a>00969         }
+<a name="l00970"></a>00970         generateDropGold&lt;P,Action&gt;(state,target,action,spaces);
+<a name="l00971"></a>00971         generateDropSilver&lt;P,Action&gt;(state,target,action,spaces);
+<a name="l00972"></a>00972         <span class="keywordflow">if</span>(state.hasPieceOnStand&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>&gt;(P)){
+<a name="l00973"></a>00973           <a class="code" href="classosl_1_1Square.html">Square</a> ul,dr,dl,ur;
+<a name="l00974"></a>00974           ul=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a> : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>]);
+<a name="l00975"></a>00975           dr=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? DR : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>]);
+<a name="l00976"></a>00976           ur=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a> : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>]);
+<a name="l00977"></a>00977           dl=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? DL : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>]);
+<a name="l00978"></a>00978           generateDropBishop&lt;P,Action,false&gt;(state,target,action,ul,dr,ur,dl);
+<a name="l00979"></a>00979         }
+<a name="l00980"></a>00980         <span class="keywordflow">if</span>(state.hasPieceOnStand&lt;<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>&gt;(P)){
+<a name="l00981"></a>00981           <a class="code" href="classosl_1_1Square.html">Square</a> l,r,d,u;
+<a name="l00982"></a>00982           l=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a> : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>]);
+<a name="l00983"></a>00983           r=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? R : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>]);
+<a name="l00984"></a>00984           d=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a> : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>]);
+<a name="l00985"></a>00985           u=<a class="code" href="classosl_1_1Square.html#ae08e538ee9fd8718eb6a104b90767750">Square::makeDirect</a>(pieceMobility[P==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a> ? U : <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>]);
+<a name="l00986"></a>00986           generateDropRook&lt;P,Action,false&gt;(state,target,action,l,r,d,u);
+<a name="l00987"></a>00987         }
+<a name="l00988"></a>00988       }
+<a name="l00989"></a>00989     } <span class="comment">// namespace detail</span>
+<a name="l00990"></a>00990     <span class="keyword">template</span> &lt;<span class="keyword">class</span> Action&gt;
+<a name="l00991"></a>00991     <span class="keyword">template</span> &lt;osl::Player P,<span class="keywordtype">bool</span> isAttackToKing&gt;
+<a name="l00992"></a>00992     <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1capture.html#a2cdeb41a2f6b7375c32b8a4131fe6bd1">osl::move_generator::AddEffectWithEffect&lt;Action&gt;::</a>
+<a name="l00993"></a><a class="code" href="classosl_1_1move__generator_1_1AddEffectWithEffect.html#a1c9f3904d627858ed422d5cbb8357a90">00993</a> <a class="code" href="namespaceosl_1_1move__generator_1_1capture.html#a2cdeb41a2f6b7375c32b8a4131fe6bd1">    generate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state,<a class="code" href="classosl_1_1Square.html">Square</a> target,Action&amp; action,<span class="keywordtype">bool</span> &amp;hasPawnCheckmate)
+<a name="l00994"></a>00994     {
+<a name="l00995"></a>00995       <span class="keywordflow">if</span>(!isAttackToKing){
+<a name="l00996"></a>00996         detail::template generateNotKing&lt;P,Action&gt;(state,target,action);
+<a name="l00997"></a>00997       }
+<a name="l00998"></a>00998       <span class="keywordflow">else</span>{
+<a name="l00999"></a>00999         detail::template generateKing&lt;P,Action&gt;(state,target,action,hasPawnCheckmate);
+<a name="l01000"></a>01000       }
+<a name="l01001"></a>01001     }
+<a name="l01002"></a>01002     <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> isAttackToKing&gt;
+<a name="l01003"></a>01003     <span class="keywordtype">void</span> <a class="code" href="namespaceosl_1_1move__generator_1_1capture.html#a2cdeb41a2f6b7375c32b8a4131fe6bd1">osl::move_generator::GenerateAddEffectWithEffect::</a>
+<a name="l01004"></a><a class="code" href="structosl_1_1move__generator_1_1GenerateAddEffectWithEffect.html#a9efc18442f0846df7363cddfdf452a3c">01004</a> <a class="code" href="namespaceosl_1_1move__generator_1_1capture.html#a2cdeb41a2f6b7375c32b8a4131fe6bd1">    generate</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player, <span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <a class="code" href="classosl_1_1Square.html">Square</a> target, 
+<a name="l01005"></a>01005              <a class="code" href="structosl_1_1move__action_1_1Store.html" title="指手を MoveVector に保管">move_action::Store</a>&amp; store)
+<a name="l01006"></a>01006     {
+<a name="l01007"></a>01007       <span class="keyword">using namespace </span>osl::move_action;
+<a name="l01008"></a>01008       <span class="keywordtype">bool</span> dummy;
+<a name="l01009"></a>01009       <span class="keywordflow">if</span>(player==<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>){
+<a name="l01010"></a>01010         <a class="code" href="classosl_1_1move__generator_1_1AddEffectWithEffect.html" title="利きをつける手を生成 利きを持つstateでしか使えない.">AddEffectWithEffect&lt;Store&gt;::generate</a>&lt;BLACK,isAttackToKing&gt;(state,target,store,dummy);
+<a name="l01011"></a>01011       }
+<a name="l01012"></a>01012       <span class="keywordflow">else</span>{
+<a name="l01013"></a>01013         <a class="code" href="classosl_1_1move__generator_1_1AddEffectWithEffect.html" title="利きをつける手を生成 利きを持つstateでしか使えない.">AddEffectWithEffect&lt;Store&gt;::generate</a>&lt;WHITE,isAttackToKing&gt;(state,target,store,dummy);
+<a name="l01014"></a>01014       }
+<a name="l01015"></a>01015     }
+<a name="l01016"></a>01016 
+<a name="l01017"></a>01017   } <span class="comment">// namespace move_generator</span>
+<a name="l01018"></a>01018 } <span class="comment">// namespace osl</span>
+<a name="l01019"></a>01019 <span class="preprocessor">#endif </span><span class="comment">/* _GENERATER_ADD_EFFECT_WITH_EFFECT_TCC */</span>
+<a name="l01020"></a>01020 <span class="comment">// ;;; Local Variables:</span>
+<a name="l01021"></a>01021 <span class="comment">// ;;; mode:c++</span>
+<a name="l01022"></a>01022 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l01023"></a>01023 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:38に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

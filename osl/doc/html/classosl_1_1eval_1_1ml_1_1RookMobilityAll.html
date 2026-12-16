@@ -1,0 +1,575 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::eval::ml::RookMobilityAll</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1eval.html">eval</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1eval_1_1ml.html">ml</a>      </li>
+      <li><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html">osl::eval::ml::RookMobilityAll</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pri-static-methods">Static Private メソッド</a> &#124;
+<a href="#pri-static-attribs">Static Private 変数</a> &#124;
+<a href="#friends">フレンド</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::eval::ml::RookMobilityAll</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::eval::ml::RookMobilityAll" -->
+<p><code>#include &lt;<a class="el" href="mobility_8h_source.html">mobility.h</a>&gt;</code></p>
+<div class="dynheader">
+osl::eval::ml::RookMobilityAllのコラボレーション図</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1eval_1_1ml_1_1RookMobilityAll__coll__graph.gif" border="0" usemap="#osl_1_1eval_1_1ml_1_1RookMobilityAll_coll__map" alt="Collaboration graph"/></div>
+<map name="osl_1_1eval_1_1ml_1_1RookMobilityAll_coll__map" id="osl_1_1eval_1_1ml_1_1RookMobilityAll_coll__map">
+<area shape="rect" id="node2" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 34 \&gt;" alt="" coords="420,5,609,35"/><area shape="rect" id="node4" href="classosl_1_1CArray.html" title="osl::CArray\&lt; T, Capacity \&gt;" alt="" coords="7,116,196,145"/><area shape="rect" id="node6" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 9 *2 *5 *9 \&gt;" alt="" coords="395,60,635,89"/><area shape="rect" id="node9" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 324 \&gt;" alt="" coords="416,116,613,145"/><area shape="rect" id="node12" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 18 \&gt;" alt="" coords="420,171,609,200"/><area shape="rect" id="node15" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 17 *9 \&gt;" alt="" coords="409,227,620,256"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+
+<p><a href="classosl_1_1eval_1_1ml_1_1RookMobilityAll-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Sign&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#afc144d7551a6a2905418f64e83f42e88">adjust</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;, bool promoted, int vertical, int horizontal, <a class="el" href="classosl_1_1Square.html">Square</a> pos, <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a820c60114799cb1bfa627c5c2c0140d3">eval</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;, <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;out)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-methods"></a>
+Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a1cd24ee031eb388cb6d77a53c6660775">indexX</a> (<a class="el" href="classosl_1_1Square.html">Square</a> rook, bool promoted, int count, bool vertical)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Sign&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#ae59cc829bf31414d93a347ccd8600c60">indexY</a> (<a class="el" href="classosl_1_1Square.html">Square</a> rook, bool promoted, int count, bool vertical)</td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;int Sign&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a70a682ebd5b398a0ad955e2d48dc89a8">indexXKingX</a> (<a class="el" href="classosl_1_1Square.html">Square</a> rook, <a class="el" href="classosl_1_1Square.html">Square</a> king, int count, bool vertical)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-attribs"></a>
+Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 18 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a1dbbaeed72f53c11461b5e80136cfb36">rook_vertical_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 18 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#abb87700edc0bee65df16e81f4d137a3b">rook_horizontal_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 34 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a114742109acb9d53861cd83707641875">sum_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 324 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a3bbace44be0a0d5c4c8c72d230e01eef">x_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 324 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a7c4eeb7bb9d11b346728c58568e54347">y_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 17 *9 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a9bbe61c337981755190f3018243a39cd">sumkingx_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 9 *2 *5 *9 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#ac2b41901c2627b906139394a698fc7fd">xkingx_table</a></td></tr>
+<tr><td colspan="2"><h2><a name="friends"></a>
+フレンド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a12ad07ce9f1921ff6df77f4b61963ce7">RookMobility</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a85a2ce4e9ebc9217251e46d7f2ab9f05">RookMobilityX</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a81d146a4f14cb3e4f665aa8f879c01f5">RookMobilityY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a4de3c8b69f0a6c56767d6d8e39e013f3">RookMobilitySum</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a4360e9260820d859e7cc1d42c05bf747">RookMobilitySumKingX</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a7a4777cf73c8354047e34187d4ee9d26">RookMobilityXKingX</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00017">17</a> 行で定義されています。</p>
+<hr/><h2>関数</h2>
+<a class="anchor" id="afc144d7551a6a2905418f64e83f42e88"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::adjust" ref="afc144d7551a6a2905418f64e83f42e88" args="(const NumEffectState &amp;, bool promoted, int vertical, int horizontal, Square pos, MultiInt &amp;value)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Sign&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::eval::ml::RookMobilityAll::adjust </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>promoted</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>vertical</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>horizontal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8cc_source.html">mobility.cc</a> の <a class="el" href="mobility_8cc_source.html#l00103">103</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="mobility_8h_source.html#l00033">indexX()</a>, <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>, <a class="el" href="mobility_8h_source.html#l00060">rook_horizontal_table</a>, <a class="el" href="mobility_8h_source.html#l00059">rook_vertical_table</a>, <a class="el" href="mobility_8h_source.html#l00061">sum_table</a>, <a class="el" href="mobility_8h_source.html#l00064">sumkingx_table</a>, <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>, <a class="el" href="mobility_8h_source.html#l00062">x_table</a>, <a class="el" href="mobility_8h_source.html#l00065">xkingx_table</a>, と <a class="el" href="mobility_8h_source.html#l00063">y_table</a>.</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00145">eval()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a820c60114799cb1bfa627c5c2c0140d3"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::eval" ref="a820c60114799cb1bfa627c5c2c0140d3" args="(const NumEffectState &amp;, MultiInt &amp;out)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::eval::ml::RookMobilityAll::eval </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>out</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8cc_source.html">mobility.cc</a> の <a class="el" href="mobility_8cc_source.html#l00145">145</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, <a class="el" href="ptypeTraits_8h_source.html#l00238">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="basic__type_8h_source.html#l00984">osl::Piece::isOnBoard()</a>, <a class="el" href="basic__type_8h_source.html">osl::Piece::isPromoted()</a>, <a class="el" href="basic__type_8h_source.html#l00962">osl::Piece::owner()</a>, <a class="el" href="simpleState_8h_source.html#l00076">osl::SimpleState::pieceOf()</a>, と <a class="el" href="basic__type_8h_source.html#l00831">osl::Piece::square()</a>.</p>
+
+<p>参照元 <a class="el" href="openMidEndingEval_8cc_source.html#l00499">osl::eval::ml::OpenMidEndingEval::OpenMidEndingEval()</a>, と <a class="el" href="openMidEndingEval_8cc_source.html#l00769">osl::eval::ml::OpenMidEndingEval::updateSub()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1cd24ee031eb388cb6d77a53c6660775"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::indexX" ref="a1cd24ee031eb388cb6d77a53c6660775" args="(Square rook, bool promoted, int count, bool vertical)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookMobilityAll::indexX </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>rook</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>promoted</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>vertical</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00033">33</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>.</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a70a682ebd5b398a0ad955e2d48dc89a8"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::indexXKingX" ref="a70a682ebd5b398a0ad955e2d48dc89a8" args="(Square rook, Square king, int count, bool vertical)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Sign&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookMobilityAll::indexXKingX </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>rook</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>king</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>vertical</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00050">50</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00610">osl::Square::rotate180()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae59cc829bf31414d93a347ccd8600c60"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::indexY" ref="ae59cc829bf31414d93a347ccd8600c60" args="(Square rook, bool promoted, int count, bool vertical)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int Sign&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookMobilityAll::indexY </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>rook</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>promoted</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>vertical</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00042">42</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>フレンドと関連する関数</h2>
+<a class="anchor" id="a12ad07ce9f1921ff6df77f4b61963ce7"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::RookMobility" ref="a12ad07ce9f1921ff6df77f4b61963ce7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobility.html">RookMobility</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00019">19</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a4de3c8b69f0a6c56767d6d8e39e013f3"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::RookMobilitySum" ref="a4de3c8b69f0a6c56767d6d8e39e013f3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilitySum.html">RookMobilitySum</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00022">22</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a4360e9260820d859e7cc1d42c05bf747"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::RookMobilitySumKingX" ref="a4360e9260820d859e7cc1d42c05bf747" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilitySumKingX.html">RookMobilitySumKingX</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00023">23</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a85a2ce4e9ebc9217251e46d7f2ab9f05"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::RookMobilityX" ref="a85a2ce4e9ebc9217251e46d7f2ab9f05" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityX.html">RookMobilityX</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00020">20</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a7a4777cf73c8354047e34187d4ee9d26"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::RookMobilityXKingX" ref="a7a4777cf73c8354047e34187d4ee9d26" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityXKingX.html">RookMobilityXKingX</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00024">24</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a81d146a4f14cb3e4f665aa8f879c01f5"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::RookMobilityY" ref="a81d146a4f14cb3e4f665aa8f879c01f5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityY.html">RookMobilityY</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00021">21</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="abb87700edc0bee65df16e81f4d137a3b"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::rook_horizontal_table" ref="abb87700edc0bee65df16e81f4d137a3b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 18 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#abb87700edc0bee65df16e81f4d137a3b">osl::eval::ml::RookMobilityAll::rook_horizontal_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00032">osl::eval::ml::RookMobility::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a1dbbaeed72f53c11461b5e80136cfb36"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::rook_vertical_table" ref="a1dbbaeed72f53c11461b5e80136cfb36" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 18 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a1dbbaeed72f53c11461b5e80136cfb36">osl::eval::ml::RookMobilityAll::rook_vertical_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00032">osl::eval::ml::RookMobility::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a114742109acb9d53861cd83707641875"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::sum_table" ref="a114742109acb9d53861cd83707641875" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 34 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a114742109acb9d53861cd83707641875">osl::eval::ml::RookMobilityAll::sum_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00053">osl::eval::ml::RookMobilitySum::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9bbe61c337981755190f3018243a39cd"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::sumkingx_table" ref="a9bbe61c337981755190f3018243a39cd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 17 *9 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a9bbe61c337981755190f3018243a39cd">osl::eval::ml::RookMobilityAll::sumkingx_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00064">64</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00092">osl::eval::ml::RookMobilitySumKingX::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3bbace44be0a0d5c4c8c72d230e01eef"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::x_table" ref="a3bbace44be0a0d5c4c8c72d230e01eef" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 324 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a3bbace44be0a0d5c4c8c72d230e01eef">osl::eval::ml::RookMobilityAll::x_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00062">62</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00063">osl::eval::ml::RookMobilityX::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac2b41901c2627b906139394a698fc7fd"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::xkingx_table" ref="ac2b41901c2627b906139394a698fc7fd" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 9 *2 *5 *9 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#ac2b41901c2627b906139394a698fc7fd">osl::eval::ml::RookMobilityAll::xkingx_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00083">osl::eval::ml::RookMobilityXKingX::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7c4eeb7bb9d11b346728c58568e54347"></a><!-- doxytag: member="osl::eval::ml::RookMobilityAll::y_table" ref="a7c4eeb7bb9d11b346728c58568e54347" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 324 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookMobilityAll.html#a7c4eeb7bb9d11b346728c58568e54347">osl::eval::ml::RookMobilityAll::y_table</a><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="mobility_8h_source.html">mobility.h</a> の <a class="el" href="mobility_8h_source.html#l00063">63</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mobility_8cc_source.html#l00103">adjust()</a>, と <a class="el" href="mobility_8cc_source.html#l00073">osl::eval::ml::RookMobilityY::setUp()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="mobility_8h_source.html">mobility.h</a></li>
+<li><a class="el" href="mobility_8cc_source.html">mobility.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:46に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

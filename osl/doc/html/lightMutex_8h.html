@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>lightMutex.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a> &#124;
+<a href="#define-members">マクロ定義</a>  </div>
+  <div class="headertitle">
+<h1>lightMutex.h</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="oslConfig_8h_source.html">osl/oslConfig.h</a>&quot;</code><br/>
+<code>#include &lt;thread&gt;</code><br/>
+<div class="dynheader">
+lightMutex.hのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="lightMutex_8h__incl.gif" border="0" usemap="#lightMutex_8h" alt=""/></div>
+<map name="lightMutex_8h" id="lightMutex_8h">
+<area shape="rect" id="node3" href="oslConfig_8h.html" title="osl/oslConfig.h" alt="" coords="327,83,441,112"/><area shape="rect" id="node5" href="config_8h.html" title="osl/config.h" alt="" coords="5,160,99,189"/></map>
+</div>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dyncontent">
+<div class="center"><img src="lightMutex_8h__dep__incl.gif" border="0" usemap="#lightMutex_8hdep" alt=""/></div>
+<map name="lightMutex_8hdep" id="lightMutex_8hdep">
+<area shape="rect" href="speculativeAllMoves_8h.html" title="speculativeAllMoves.h" alt="" coords="777,161,937,188"><area shape="rect" href="speculativeAllMoves_8cc.html" title="speculativeAllMoves.cc" alt="" coords="656,239,824,265"><area shape="rect" href="atomicCounter_8h.html" title="atomicCounter.h" alt="" coords="572,84,700,111"><area shape="rect" href="parallelSearch_8h.html" title="parallelSearch.h" alt="" coords="457,161,580,188"><area shape="rect" href="hasTimer_8h.html" title="hasTimer.h" alt="" coords="1164,84,1255,111"><area shape="rect" href="alarm_8cc.html" title="alarm.cc" alt="" coords="1279,84,1353,111"><area shape="rect" href="speculativeSearchPlayer_8cc.html" title="speculativeSearchPlayer.cc" alt="" coords="848,239,1043,265"><area shape="rect" href="checkmateSearcherHolder_8tcc.html" title="checkmateSearcherHolder.tcc" alt="" coords="5,239,219,265"><area shape="rect" href="checkMoveListProvider_8cc.html" title="checkMoveListProvider.cc" alt="" coords="243,239,427,265"><area shape="rect" href="parallelSearch_8cc.html" title="parallelSearch.cc" alt="" coords="451,239,581,265"><area shape="rect" href="mtdfPerf_8cc.html" title="mtdfPerf.cc" alt="" coords="1071,316,1164,343"><area shape="rect" href="checkmateSearcherHolder_8cc.html" title="checkmateSearcherHolder.cc" alt="" coords="8,316,216,343"><area shape="rect" href="searchPlayer_8h.html" title="searchPlayer.h" alt="" coords="1217,161,1332,188"><area shape="rect" href="alphaBeta2_8h.html" title="alphaBeta2.h" alt="" coords="1541,161,1648,188"><area shape="rect" href="mtdf_8h.html" title="mtdf.h" alt="" coords="1867,161,1928,188"><area shape="rect" href="hasTimer_8cc.html" title="hasTimer.cc" alt="" coords="1097,161,1193,188"><area shape="rect" href="alphaBetaPlayer_8h.html" title="alphaBetaPlayer.h" alt="" coords="1819,239,1955,265"><area shape="rect" href="mtdfPlayer_8h.html" title="mtdfPlayer.h" alt="" coords="1067,239,1168,265"><area shape="rect" href="searchPlayer_8tcc.html" title="searchPlayer.tcc" alt="" coords="1381,239,1507,265"><area shape="rect" href="searchPlayer_8cc.html" title="searchPlayer.cc" alt="" coords="1433,316,1553,343"><area shape="rect" href="threadForEachMove_8cc.html" title="threadForEachMove.cc" alt="" coords="1192,239,1357,265"><area shape="rect" href="facade_8cc.html" title="facade.cc" alt="" coords="1845,316,1928,343"><area shape="rect" href="alphaBetaPlayer_8cc.html" title="alphaBetaPlayer.cc" alt="" coords="1577,316,1719,343"><area shape="rect" href="mtdfPlayer_8cc.html" title="mtdfPlayer.cc" alt="" coords="1303,316,1409,343"><area shape="rect" href="alphaBeta2_8cc.html" title="alphaBeta2.cc" alt="" coords="1632,239,1744,265"><area shape="rect" href="mtdf_8tcc.html" title="mtdf.tcc" alt="" coords="1979,239,2051,265"><area shape="rect" href="mtdf_8cc.html" title="mtdf.cc" alt="" coords="2017,316,2084,343"></map>
+</div>
+
+<p><a href="lightMutex_8h_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1LightScopedLock.html">osl::misc::LightScopedLock&lt; Mutex &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1LightMutex.html">osl::misc::LightMutex</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1LightMutex_1_1unlockable__lock.html">osl::misc::LightMutex::unlockable_lock</a></td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">requirement: thread local  <a href="classosl_1_1misc_1_1LightMutex_1_1unlockable__lock.html#_details">[詳細]</a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1misc_1_1LightMutexChar.html">osl::misc::LightMutexChar</a></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1misc.html">osl::misc</a></td></tr>
+<tr><td colspan="2"><h2><a name="define-members"></a>
+マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="lightMutex_8h.html#af17b3da51871a728409d0c2122247546">SCOPED_LOCK</a>(lock, m)&nbsp;&nbsp;&nbsp;<a class="el" href="classosl_1_1misc_1_1LightScopedLock.html">osl::misc::LightMutex::scoped_lock</a> lock(m);</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="lightMutex_8h.html#ad7f4aab63a0740a0adec1e5d851b30bc">SCOPED_LOCK_CHAR</a>(lock, m)&nbsp;&nbsp;&nbsp;<a class="el" href="classosl_1_1misc_1_1LightScopedLock.html">osl::misc::LightMutexChar::scoped_lock</a> lock(m);</td></tr>
+</table>
+<hr/><h2>マクロ定義</h2>
+<a class="anchor" id="af17b3da51871a728409d0c2122247546"></a><!-- doxytag: member="lightMutex.h::SCOPED_LOCK" ref="af17b3da51871a728409d0c2122247546" args="(lock, m)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SCOPED_LOCK</td>
+          <td>(</td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname">lock, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname">m</td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td>&nbsp;&nbsp;&nbsp;<a class="el" href="classosl_1_1misc_1_1LightScopedLock.html">osl::misc::LightMutex::scoped_lock</a> lock(m);</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="lightMutex_8h_source.html">lightMutex.h</a> の <a class="el" href="lightMutex_8h_source.html#l00176">176</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01098">osl::checkmate::DfpnTable::addDag()</a>, <a class="el" href="dfpn_8cc_source.html#l00668">osl::checkmate::DfpnTable::List::addDag()</a>, <a class="el" href="dfpn_8cc_source.html#l01157">osl::checkmate::DfpnTable::clear()</a>, <a class="el" href="dfpn_8cc_source.html#l01061">osl::checkmate::DfpnTable::estimateNodeCount()</a>, <a class="el" href="dfpn_8cc_source.html#l00828">osl::checkmate::DfpnTable::List::estimateNodeCount()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">osl::checkmate::DualDfpn::findProof()</a>, <a class="el" href="dfpn_8cc_source.html#l01024">osl::checkmate::DfpnTable::findProofOracle()</a>, <a class="el" href="dfpn_8cc_source.html#l00845">osl::checkmate::DfpnTable::List::findProofOracle()</a>, <a class="el" href="dfpn_8cc_source.html#l01140">osl::checkmate::DfpnTable::leaveWorking()</a>, <a class="el" href="dfpn_8cc_source.html#l00705">osl::checkmate::DfpnTable::List::leaveWorking()</a>, <a class="el" href="dfpn_8cc_source.html#l01002">osl::checkmate::DfpnTable::probe()</a>, <a class="el" href="dfpn_8cc_source.html#l00776">osl::checkmate::DfpnTable::List::probe()</a>, <a class="el" href="dfpnParallel_8h_source.html#l00040">osl::checkmate::DfpnShared::restartThreads()</a>, <a class="el" href="dfpn_8cc_source.html#l01117">osl::checkmate::DfpnTable::setWorking()</a>, <a class="el" href="dfpn_8cc_source.html#l00689">osl::checkmate::DfpnTable::List::setWorking()</a>, <a class="el" href="dfpn_8cc_source.html#l01047">osl::checkmate::DfpnTable::showProofOracles()</a>, <a class="el" href="dfpn_8cc_source.html#l00868">osl::checkmate::DfpnTable::List::showProofOracles()</a>, <a class="el" href="dfpn_8cc_source.html#l01191">osl::checkmate::DfpnTable::smallTreeGC()</a>, <a class="el" href="dfpn_8cc_source.html#l00739">osl::checkmate::DfpnTable::List::smallTreeGC()</a>, <a class="el" href="dfpn_8cc_source.html#l01074">osl::checkmate::DfpnTable::store()</a>, <a class="el" href="dfpn_8cc_source.html#l00633">osl::checkmate::DfpnTable::List::store()</a>, <a class="el" href="dfpn_8cc_source.html#l01169">osl::checkmate::DfpnTable::testTable()</a>, と <a class="el" href="dfpn_8cc_source.html#l00719">osl::checkmate::DfpnTable::List::testTable()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad7f4aab63a0740a0adec1e5d851b30bc"></a><!-- doxytag: member="lightMutex.h::SCOPED_LOCK_CHAR" ref="ad7f4aab63a0740a0adec1e5d851b30bc" args="(lock, m)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SCOPED_LOCK_CHAR</td>
+          <td>(</td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname">lock, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&nbsp;</td>
+          <td class="paramname">m</td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td>&nbsp;&nbsp;&nbsp;<a class="el" href="classosl_1_1misc_1_1LightScopedLock.html">osl::misc::LightMutexChar::scoped_lock</a> lock(m);</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="lightMutex_8h_source.html">lightMutex.h</a> の <a class="el" href="lightMutex_8h_source.html#l00178">178</a> 行で定義されています。</p>
+
+</div>
+</div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:43に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

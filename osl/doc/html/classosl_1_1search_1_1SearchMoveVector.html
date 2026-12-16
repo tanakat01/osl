@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::search::SearchMoveVector</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="classosl_1_1search_1_1SearchMoveVector.html">SearchMoveVector</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::search::SearchMoveVector</h1><!-- doxytag: class="osl::search::SearchMoveVector" --><!-- doxytag: inherits="misc::FixedCapacityVector" --><code>#include &lt;<a class="el" href="searchMoveVector_8h-source.html">searchMoveVector.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::SearchMoveVectorに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SearchMoveVector__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1SearchMoveVector__inherit__map" alt="Inheritance graph"></center>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::search::SearchMoveVectorのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1search_1_1SearchMoveVector__coll__graph.gif" border="0" usemap="#osl_1_1search_1_1SearchMoveVector__coll__map" alt="Collaboration graph"></center>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1search_1_1SearchMoveVector-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#12888d4d97af30989a22b8bf31878634">push_back</a> (const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#1ebef0723e6e60d9b3366d49d769535f">sortByValue</a> (int default_value)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">点数の良い順にsort  <a href="#1ebef0723e6e60d9b3366d49d769535f"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#baf4ced533a402fcb93a95056102ebcc">sortByValueUP</a> (int default_value)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">sortByValue for single thread  <a href="#baf4ced533a402fcb93a95056102ebcc"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#6dd23c9e7e4a43cbf8353d7a9fc22bc2">sortByValueMP</a> (int default_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#f8c58f98d4c32895cd490ac2dfb1b60f">sortByProbability</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">確率が高い順にsort  <a href="#f8c58f98d4c32895cd490ac2dfb1b60f"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#7cf3f092594f574d1fb7e29c5148d08e">sortByProbabilityReverse</a> ()</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">確率が低い順にsort  <a href="#7cf3f092594f574d1fb7e29c5148d08e"></a><br></td></tr>
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef <a class="el" href="namespaceosl_1_1search.html#5e67e21d8820a31f8828498f57dadabb">SearchMoveVectorBase</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#e80c3ff07e71416a9648a10ac9b9f1a0">base_t</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="searchMoveVector_8h-source.html">searchMoveVector.h</a> の <a class="el" href="searchMoveVector_8h-source.html#l00016">16</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="e80c3ff07e71416a9648a10ac9b9f1a0"></a><!-- doxytag: member="osl::search::SearchMoveVector::base_t" ref="e80c3ff07e71416a9648a10ac9b9f1a0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="namespaceosl_1_1search.html#5e67e21d8820a31f8828498f57dadabb">SearchMoveVectorBase</a> <a class="el" href="classosl_1_1search_1_1SearchMoveVector.html#e80c3ff07e71416a9648a10ac9b9f1a0">osl::search::SearchMoveVector::base_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchMoveVector_8h-source.html">searchMoveVector.h</a> の <a class="el" href="searchMoveVector_8h-source.html#l00018">18</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="12888d4d97af30989a22b8bf31878634"></a><!-- doxytag: member="osl::search::SearchMoveVector::push_back" ref="12888d4d97af30989a22b8bf31878634" args="(const SearchMove *move)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchMoveVector::push_back           </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structosl_1_1search_1_1SearchMove.html">SearchMove</a> *&nbsp;</td>
+          <td class="paramname"> <em>move</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchMoveVector_8h-source.html">searchMoveVector.h</a> の <a class="el" href="searchMoveVector_8h-source.html#l00020">20</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>, と <a class="el" href="mtdf_8tcc-source.html#l00877">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::selectBestMoveByHigherF()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1ebef0723e6e60d9b3366d49d769535f"></a><!-- doxytag: member="osl::search::SearchMoveVector::sortByValue" ref="1ebef0723e6e60d9b3366d49d769535f" args="(int default_value)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchMoveVector::sortByValue           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>default_value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+点数の良い順にsort 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>default</em>&nbsp;</td><td>前回の点数が記録されていない手の値 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="searchMoveVector_8cc-source.html">searchMoveVector.cc</a> の <a class="el" href="searchMoveVector_8cc-source.html#l00138">138</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="mtdf_8tcc-source.html#l00279">osl::search::MTDF&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::computeBestMoveOfPlayer()</a>, と <a class="el" href="searchFramework_8tcc-source.html#l00455">osl::search::SearchFramework&lt; Eval, MoveGenerator, Table, Recorder, Probabilities &gt;::searchAllMoves()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="baf4ced533a402fcb93a95056102ebcc"></a><!-- doxytag: member="osl::search::SearchMoveVector::sortByValueUP" ref="baf4ced533a402fcb93a95056102ebcc" args="(int default_value)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchMoveVector::sortByValueUP           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>default_value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+sortByValue for single thread 
+<p>
+
+<p> <a class="el" href="searchMoveVector_8cc-source.html">searchMoveVector.cc</a> の <a class="el" href="searchMoveVector_8cc-source.html#l00110">110</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6dd23c9e7e4a43cbf8353d7a9fc22bc2"></a><!-- doxytag: member="osl::search::SearchMoveVector::sortByValueMP" ref="6dd23c9e7e4a43cbf8353d7a9fc22bc2" args="(int default_value)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchMoveVector::sortByValueMP           </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>default_value</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="searchMoveVector_8cc-source.html">searchMoveVector.cc</a> の <a class="el" href="searchMoveVector_8cc-source.html#l00118">118</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="move_8h-source.html#l00050">osl::Move::MaxUniqMoves</a>, <a class="el" href="reorder_8h-source.html#l00015">osl::misc::Reorder::reorder()</a>, と <a class="el" href="searchMoveVector_8cc-source.html#l00042">osl::search::SearchValueCompare&lt; P &gt;::value()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f8c58f98d4c32895cd490ac2dfb1b60f"></a><!-- doxytag: member="osl::search::SearchMoveVector::sortByProbability" ref="f8c58f98d4c32895cd490ac2dfb1b60f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchMoveVector::sortByProbability           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+確率が高い順にsort 
+<p>
+
+<p> <a class="el" href="searchMoveVector_8cc-source.html">searchMoveVector.cc</a> の <a class="el" href="searchMoveVector_8cc-source.html#l00098">98</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7cf3f092594f574d1fb7e29c5148d08e"></a><!-- doxytag: member="osl::search::SearchMoveVector::sortByProbabilityReverse" ref="7cf3f092594f574d1fb7e29c5148d08e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::search::SearchMoveVector::sortByProbabilityReverse           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+確率が低い順にsort 
+<p>
+
+<p> <a class="el" href="searchMoveVector_8cc-source.html">searchMoveVector.cc</a> の <a class="el" href="searchMoveVector_8cc-source.html#l00103">103</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="searchMoveVector_8h-source.html">searchMoveVector.h</a><li><a class="el" href="searchMoveVector_8cc-source.html">searchMoveVector.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

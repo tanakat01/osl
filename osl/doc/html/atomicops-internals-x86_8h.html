@@ -1,0 +1,813 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>atomicops-internals-x86.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>atomicops-internals-x86.h</h1>
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="atomicops-internals-x86_8h__dep__incl.gif" border="0" usemap="#atomicops-internals-x86.hdep_map" alt=""></center>
+<map name="atomicops-internals-x86.hdep_map">
+<area shape="rect" href="atomicops_8h.html" title="atomicops.h" alt="" coords="169,84,268,111"><area shape="rect" href="atomicops-internals-x86_8cc.html" title="atomicops&#45;internals&#45;x86.cc" alt="" coords="40,161,235,188"><area shape="rect" href="spinlock_8h.html" title="spinlock.h" alt="" coords="259,161,341,188"><area shape="rect" href="spinlock_8cc.html" title="spinlock.cc" alt="" coords="5,239,96,265"><area shape="rect" href="stacktrace__libunwind-inl_8h.html" title="stacktrace_libunwind&#45;inl.h" alt="" coords="120,239,304,265"><area shape="rect" href="tcmalloc-0_893_2system-alloc_8cc.html" title="system&#45;alloc.cc" alt="" coords="328,239,448,265"><area shape="rect" href="tcmalloc-0_893_2tcmalloc_8cc.html" title="tcmalloc.cc" alt="" coords="472,239,565,265"></map>
+</div>
+
+<p>
+<a href="atomicops-internals-x86_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structAtomicOps__x86CPUFeatureStruct.html">AtomicOps_x86CPUFeatureStruct</a></td></tr>
+
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#8ce39531fd42f530932afd438f7353c5">ATOMICOPS_WORD_SUFFIX</a>&nbsp;&nbsp;&nbsp;&quot;l&quot;</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#a3b12a493a95aee6ca06745c0c477145">ATOMICOPS_COMPILER_BARRIER</a>()&nbsp;&nbsp;&nbsp;__asm__ __volatile__(&quot;&quot; : : : &quot;memory&quot;)</td></tr>
+
+<tr><td colspan="2"><br><h2>型定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef intptr_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef int32_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a></td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#c106d16893abc0c65849a4bdedc86176">CompareAndSwap</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> old_value, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#61861a32300ea5ed80a7ebff9c9439fb">AtomicExchange</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#533cde151a234cea07d8193f1c798499">AtomicIncrement</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> increment)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#53acdf47a5b5a046416cd1d4ea82f3f3">Acquire_CompareAndSwap</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> old_value, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#75340878ac3a8e602cdda4e378b8927f">Release_CompareAndSwap</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> old_value, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#8227003ebda7d9b733c44e106e7ab607">MemoryBarrier</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#e6771ec6db21979936d9b38ed32daff2">Acquire_Store</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#653b80f45162c4c500e761431a65ee31">Release_Store</a> (volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr, <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#db0bc1cd9923394b8ba4fa1eccd6ead2">Acquire_Load</a> (volatile const <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#a48370d40c214686da23c2ad4d620931">Release_Load</a> (volatile const <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *ptr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#7929b56ac13ee7a48c5d4c50a3263d2e">CompareAndSwap</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> old_value, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#3786af7543c5fccdb2ce5cbc80b63f1c">AtomicExchange</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#c86ca122abd573f86bebc169a75f470c">AtomicIncrement</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> increment)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#399f1d2e4b6e3258c51cf5b3c8982598">Acquire_CompareAndSwap</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> old_value, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#64cfdbc7563ec95e701f62dd820ea4ea">Release_CompareAndSwap</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> old_value, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> new_value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#fc68313141b486c60a21b2045acea902">Acquire_Store</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#731e905899b30b6d6877147de39a6b39">Release_Store</a> (volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr, <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> value)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#f5c61a0416c41ffad86c0f88d259aff8">Acquire_Load</a> (volatile const <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#bfe398c3ff7eda61cef556bd81551102">Release_Load</a> (volatile const <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *ptr)</td></tr>
+
+<tr><td colspan="2"><br><h2>変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct <br>
+<a class="el" href="structAtomicOps__x86CPUFeatureStruct.html">AtomicOps_x86CPUFeatureStruct</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="atomicops-internals-x86_8h.html#8da6dd36e5712f8e1f1afd513fb11f3c">AtomicOps_Internalx86CPUFeatures</a></td></tr>
+
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="a3b12a493a95aee6ca06745c0c477145"></a><!-- doxytag: member="atomicops-internals-x86.h::ATOMICOPS_COMPILER_BARRIER" ref="a3b12a493a95aee6ca06745c0c477145" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATOMICOPS_COMPILER_BARRIER          </td>
+          <td>(</td>
+&nbsp;</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td>&nbsp;&nbsp;&nbsp;__asm__ __volatile__(&quot;&quot; : : : &quot;memory&quot;)</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="atomicops-internals-x86_8h-source.html#l00148">Release_Store()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8ce39531fd42f530932afd438f7353c5"></a><!-- doxytag: member="atomicops-internals-x86.h::ATOMICOPS_WORD_SUFFIX" ref="8ce39531fd42f530932afd438f7353c5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATOMICOPS_WORD_SUFFIX&nbsp;&nbsp;&nbsp;&quot;l&quot;          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="atomicops-internals-x86_8h-source.html#l00076">AtomicExchange()</a>, <a class="el" href="atomicops-internals-x86_8h-source.html#l00085">AtomicIncrement()</a>, と <a class="el" href="atomicops-internals-x86_8h-source.html#l00065">CompareAndSwap()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="2ed7901bceb772acd55d33551f752dab"></a><!-- doxytag: member="atomicops-internals-x86.h::Atomic32" ref="2ed7901bceb772acd55d33551f752dab" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int32_t <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00042">42</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e5c6c8ee8720723c5370ed15f33cc531"></a><!-- doxytag: member="atomicops-internals-x86.h::AtomicWord" ref="e5c6c8ee8720723c5370ed15f33cc531" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef intptr_t <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00041">41</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="399f1d2e4b6e3258c51cf5b3c8982598"></a><!-- doxytag: member="atomicops-internals-x86.h::Acquire_CompareAndSwap" ref="399f1d2e4b6e3258c51cf5b3c8982598" args="(volatile Atomic32 *ptr, Atomic32 old_value, Atomic32 new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> Acquire_CompareAndSwap           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>old_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00205">205</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h.html#8da6dd36e5712f8e1f1afd513fb11f3c">AtomicOps_Internalx86CPUFeatures</a>, <a class="el" href="atomicops-internals-macosx_8h-source.html#l00064">CompareAndSwap()</a>, と <a class="el" href="atomicops-internals-x86_8h-source.html#l00058">AtomicOps_x86CPUFeatureStruct::has_amd_lock_mb_bug</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="53acdf47a5b5a046416cd1d4ea82f3f3"></a><!-- doxytag: member="atomicops-internals-x86.h::Acquire_CompareAndSwap" ref="53acdf47a5b5a046416cd1d4ea82f3f3" args="(volatile AtomicWord *ptr, AtomicWord old_value, AtomicWord new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> Acquire_CompareAndSwap           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>old_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00097">97</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h.html#8da6dd36e5712f8e1f1afd513fb11f3c">AtomicOps_Internalx86CPUFeatures</a>, <a class="el" href="atomicops-internals-macosx_8h-source.html#l00064">CompareAndSwap()</a>, と <a class="el" href="atomicops-internals-x86_8h-source.html#l00058">AtomicOps_x86CPUFeatureStruct::has_amd_lock_mb_bug</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f5c61a0416c41ffad86c0f88d259aff8"></a><!-- doxytag: member="atomicops-internals-x86.h::Acquire_Load" ref="f5c61a0416c41ffad86c0f88d259aff8" args="(volatile const Atomic32 *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> Acquire_Load           </td>
+          <td>(</td>
+          <td class="paramtype">volatile const <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00238">238</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00060">MemoryBarrier()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="db0bc1cd9923394b8ba4fa1eccd6ead2"></a><!-- doxytag: member="atomicops-internals-x86.h::Acquire_Load" ref="db0bc1cd9923394b8ba4fa1eccd6ead2" args="(volatile const AtomicWord *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> Acquire_Load           </td>
+          <td>(</td>
+          <td class="paramtype">volatile const <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00160">160</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00060">MemoryBarrier()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="fc68313141b486c60a21b2045acea902"></a><!-- doxytag: member="atomicops-internals-x86.h::Acquire_Store" ref="fc68313141b486c60a21b2045acea902" args="(volatile Atomic32 *ptr, Atomic32 value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Acquire_Store           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00221">221</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00060">MemoryBarrier()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="e6771ec6db21979936d9b38ed32daff2"></a><!-- doxytag: member="atomicops-internals-x86.h::Acquire_Store" ref="e6771ec6db21979936d9b38ed32daff2" args="(volatile AtomicWord *ptr, AtomicWord value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Acquire_Store           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00137">137</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00078">AtomicExchange()</a>, <a class="el" href="atomicops-internals-x86_8h.html#8da6dd36e5712f8e1f1afd513fb11f3c">AtomicOps_Internalx86CPUFeatures</a>, と <a class="el" href="atomicops-internals-x86_8h-source.html#l00060">AtomicOps_x86CPUFeatureStruct::has_sse2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3786af7543c5fccdb2ce5cbc80b63f1c"></a><!-- doxytag: member="atomicops-internals-x86.h::AtomicExchange" ref="3786af7543c5fccdb2ce5cbc80b63f1c" args="(volatile Atomic32 *ptr, Atomic32 new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> AtomicExchange           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00187">187</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="61861a32300ea5ed80a7ebff9c9439fb"></a><!-- doxytag: member="atomicops-internals-x86.h::AtomicExchange" ref="61861a32300ea5ed80a7ebff9c9439fb" args="(volatile AtomicWord *ptr, AtomicWord new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> AtomicExchange           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00076">76</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h-source.html#l00050">ATOMICOPS_WORD_SUFFIX</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c86ca122abd573f86bebc169a75f470c"></a><!-- doxytag: member="atomicops-internals-x86.h::AtomicIncrement" ref="c86ca122abd573f86bebc169a75f470c" args="(volatile Atomic32 *ptr, Atomic32 increment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> AtomicIncrement           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>increment</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00196">196</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="533cde151a234cea07d8193f1c798499"></a><!-- doxytag: member="atomicops-internals-x86.h::AtomicIncrement" ref="533cde151a234cea07d8193f1c798499" args="(volatile AtomicWord *ptr, AtomicWord increment)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> AtomicIncrement           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>increment</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h-source.html#l00050">ATOMICOPS_WORD_SUFFIX</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7929b56ac13ee7a48c5d4c50a3263d2e"></a><!-- doxytag: member="atomicops-internals-x86.h::CompareAndSwap" ref="7929b56ac13ee7a48c5d4c50a3263d2e" args="(volatile Atomic32 *ptr, Atomic32 old_value, Atomic32 new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> CompareAndSwap           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>old_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00176">176</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c106d16893abc0c65849a4bdedc86176"></a><!-- doxytag: member="atomicops-internals-x86.h::CompareAndSwap" ref="c106d16893abc0c65849a4bdedc86176" args="(volatile AtomicWord *ptr, AtomicWord old_value, AtomicWord new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> CompareAndSwap           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>old_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h-source.html#l00050">ATOMICOPS_WORD_SUFFIX</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8227003ebda7d9b733c44e106e7ab607"></a><!-- doxytag: member="atomicops-internals-x86.h::MemoryBarrier" ref="8227003ebda7d9b733c44e106e7ab607" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MemoryBarrier           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00078">AtomicExchange()</a>, <a class="el" href="atomicops-internals-x86_8h.html#8da6dd36e5712f8e1f1afd513fb11f3c">AtomicOps_Internalx86CPUFeatures</a>, と <a class="el" href="atomicops-internals-x86_8h-source.html#l00060">AtomicOps_x86CPUFeatureStruct::has_sse2</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="64cfdbc7563ec95e701f62dd820ea4ea"></a><!-- doxytag: member="atomicops-internals-x86.h::Release_CompareAndSwap" ref="64cfdbc7563ec95e701f62dd820ea4ea" args="(volatile Atomic32 *ptr, Atomic32 old_value, Atomic32 new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> Release_CompareAndSwap           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>old_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00215">215</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00064">CompareAndSwap()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="75340878ac3a8e602cdda4e378b8927f"></a><!-- doxytag: member="atomicops-internals-x86.h::Release_CompareAndSwap" ref="75340878ac3a8e602cdda4e378b8927f" args="(volatile AtomicWord *ptr, AtomicWord old_value, AtomicWord new_value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> Release_CompareAndSwap           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>old_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>new_value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00064">CompareAndSwap()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="bfe398c3ff7eda61cef556bd81551102"></a><!-- doxytag: member="atomicops-internals-x86.h::Release_Load" ref="bfe398c3ff7eda61cef556bd81551102" args="(volatile const Atomic32 *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> Release_Load           </td>
+          <td>(</td>
+          <td class="paramtype">volatile const <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00244">244</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00060">MemoryBarrier()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a48370d40c214686da23c2ad4d620931"></a><!-- doxytag: member="atomicops-internals-x86.h::Release_Load" ref="a48370d40c214686da23c2ad4d620931" args="(volatile const AtomicWord *ptr)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> Release_Load           </td>
+          <td>(</td>
+          <td class="paramtype">volatile const <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00166">166</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-macosx_8h-source.html#l00060">MemoryBarrier()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="731e905899b30b6d6877147de39a6b39"></a><!-- doxytag: member="atomicops-internals-x86.h::Release_Store" ref="731e905899b30b6d6877147de39a6b39" args="(volatile Atomic32 *ptr, Atomic32 value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Release_Store           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-macosx_8h.html#2ed7901bceb772acd55d33551f752dab">Atomic32</a>&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00226">226</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h-source.html#l00113">ATOMICOPS_COMPILER_BARRIER</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="653b80f45162c4c500e761431a65ee31"></a><!-- doxytag: member="atomicops-internals-x86.h::Release_Store" ref="653b80f45162c4c500e761431a65ee31" args="(volatile AtomicWord *ptr, AtomicWord value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Release_Store           </td>
+          <td>(</td>
+          <td class="paramtype">volatile <a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a> *&nbsp;</td>
+          <td class="paramname"> <em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="atomicops-internals-x86_8h.html#e5c6c8ee8720723c5370ed15f33cc531">AtomicWord</a>&nbsp;</td>
+          <td class="paramname"> <em>value</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="atomicops-internals-x86_8h-source.html">atomicops-internals-x86.h</a> の <a class="el" href="atomicops-internals-x86_8h-source.html#l00148">148</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="atomicops-internals-x86_8h-source.html#l00113">ATOMICOPS_COMPILER_BARRIER</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="8da6dd36e5712f8e1f1afd513fb11f3c"></a><!-- doxytag: member="atomicops-internals-x86.h::AtomicOps_Internalx86CPUFeatures" ref="8da6dd36e5712f8e1f1afd513fb11f3c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct <a class="el" href="structAtomicOps__x86CPUFeatureStruct.html">AtomicOps_x86CPUFeatureStruct</a> <a class="el" href="atomicops-internals-x86_8h.html#8da6dd36e5712f8e1f1afd513fb11f3c">AtomicOps_Internalx86CPUFeatures</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>参照元 <a class="el" href="atomicops-internals-x86_8h-source.html#l00097">Acquire_CompareAndSwap()</a>, <a class="el" href="atomicops-internals-x86_8h-source.html#l00137">Acquire_Store()</a>, と <a class="el" href="atomicops-internals-x86_8h-source.html#l00128">MemoryBarrier()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

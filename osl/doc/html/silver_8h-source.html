@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>silver.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>silver.h</h1><a href="silver_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* silver.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _SILVER_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _SILVER_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="categoryTraits_8h.html">osl/category/categoryTraits.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="categoryEnv_8h.html">osl/category/categoryEnv.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="moveVector_8h.html">osl/container/moveVector.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>category
+<a name="l00013"></a>00013   {
+<a name="l00017"></a><a class="code" href="structosl_1_1category_1_1StabInTheBack.html">00017</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1StabInTheBack.html" title="割打ち">StabInTheBack</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">FixedProbabilityCategory</a>
+<a name="l00018"></a>00018     {
+<a name="l00019"></a><a class="code" href="structosl_1_1category_1_1StabInTheBack.html#d272fe8120f49dde9c151dc19a653511">00019</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html" title="取り返し値によらない固定確率">FixedValueTable</a> <a class="code" href="structosl_1_1category_1_1StabInTheBack.html#d272fe8120f49dde9c151dc19a653511">probTable</a>; <span class="comment">// { return 274; } // 0.149371</span>
+<a name="l00020"></a><a class="code" href="structosl_1_1category_1_1StabInTheBack.html#32d09c69765699daea730b8c7f29df5b">00020</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1StabInTheBack.html#32d09c69765699daea730b8c7f29df5b">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"StabInTheBack"</span>; }
+<a name="l00021"></a><a class="code" href="structosl_1_1category_1_1StabInTheBack.html#775ea4eed4607ac2cbfb6b17e28f9290">00021</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1StabInTheBack.html#775ea4eed4607ac2cbfb6b17e28f9290">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00022"></a>00022       {
+<a name="l00023"></a>00023         <span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html#a927b9c3f535c1bd8baf89ff73e556d6">CategoryEnv::effect_state_t</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a> = *env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>;
+<a name="l00024"></a>00024         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P = move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>();
+<a name="l00025"></a>00025         <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> backL = 
+<a name="l00026"></a>00026           state.getPieceAt(<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(P, move.<a class="code" href="classosl_1_1Move.html">to</a>(), <a class="code" href="namespaceosl.html">DL</a>));
+<a name="l00027"></a>00027         <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> backR = 
+<a name="l00028"></a>00028           state.getPieceAt(<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(P, move.<a class="code" href="classosl_1_1Move.html">to</a>(), <a class="code" href="namespaceosl.html">DR</a>));
+<a name="l00029"></a>00029         <span class="keywordflow">return</span> (move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() == <a class="code" href="namespaceosl.html">SILVER</a>)
+<a name="l00030"></a>00030           &amp;&amp; move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>()
+<a name="l00031"></a>00031           &amp;&amp; backR.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>()
+<a name="l00032"></a>00032           &amp;&amp; (backR.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>() == <a class="code" href="namespaceosl.html">alt</a>(P))
+<a name="l00033"></a>00033           &amp;&amp; backL.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>()
+<a name="l00034"></a>00034           &amp;&amp; (backL.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>() == <a class="code" href="namespaceosl.html">alt</a>(P))
+<a name="l00035"></a>00035           &amp;&amp; ((backL.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>() == <a class="code" href="namespaceosl.html">GOLD</a>)
+<a name="l00036"></a>00036               || (backL.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>() == <a class="code" href="namespaceosl.html">ROOK</a>))
+<a name="l00037"></a>00037           &amp;&amp; ((backR.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>() == <a class="code" href="namespaceosl.html">GOLD</a>)
+<a name="l00038"></a>00038               || (backR.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>() == <a class="code" href="namespaceosl.html">ROOK</a>))
+<a name="l00039"></a>00039           &amp;&amp; (! state.hasEffectBy(<a class="code" href="namespaceosl.html">alt</a>(P), move.<a class="code" href="classosl_1_1Move.html">to</a>()));
+<a name="l00040"></a>00040       }
+<a name="l00041"></a>00041     };
+<a name="l00042"></a>00042 
+<a name="l00046"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html">00046</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html" title="桂先の銀">SilverHeadOfKnight</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">FixedProbabilityCategory</a>
+<a name="l00047"></a>00047     {
+<a name="l00048"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#be3535f886b435d221614c999a2402f2">00048</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html" title="取り返し値によらない固定確率">FixedValueTable</a> <a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#be3535f886b435d221614c999a2402f2">probTable</a>; 
+<a name="l00049"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#08a35fb39a36fb8f9c44551067eadc59">00049</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#08a35fb39a36fb8f9c44551067eadc59">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"SilverHeadOfKnight"</span>; }
+<a name="l00050"></a>00050 
+<a name="l00051"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#308fee5d5db4b4e721e81685d13303e2">00051</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#308fee5d5db4b4e721e81685d13303e2">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00052"></a>00052       {
+<a name="l00053"></a>00053         <span class="keywordflow">if</span> (! ((move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() == <a class="code" href="namespaceosl.html">SILVER</a>)
+<a name="l00054"></a>00054                &amp;&amp; move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>()))
+<a name="l00055"></a>00055           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00056"></a>00056         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P = move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>();
+<a name="l00057"></a>00057         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> to = move.<a class="code" href="classosl_1_1Move.html">to</a>();
+<a name="l00058"></a>00058         <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> front = 
+<a name="l00059"></a>00059           env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getPieceAt(<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(P, to, <a class="code" href="namespaceosl.html">U</a>));
+<a name="l00060"></a>00060         <span class="keywordflow">return</span> front.<a class="code" href="classosl_1_1Piece.html#a63258a0962ee64fb0b8139659262f9b0">isPiece</a>()
+<a name="l00061"></a>00061           &amp;&amp; (front.<a class="code" href="classosl_1_1Piece.html#ad1f1d65f4b1c1bb471ebf960e37dbe07">owner</a>() == <a class="code" href="namespaceosl.html">alt</a>(P))
+<a name="l00062"></a>00062           &amp;&amp; (front.<a class="code" href="classosl_1_1Piece.html#a108a263c3e7c8ab0ce6064586874a268">ptype</a>() == <a class="code" href="namespaceosl.html">KNIGHT</a>);
+<a name="l00063"></a>00063       }
+<a name="l00064"></a>00064     };
+<a name="l00065"></a>00065 
+<a name="l00069"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html">00069</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html" title="直後の桂先の銀">SilverHeadOfLastKnight</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">FixedProbabilityCategory</a>
+<a name="l00070"></a>00070     {
+<a name="l00071"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#a5bf4c6de020bb499400fc46e22103f3">00071</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html" title="取り返し値によらない固定確率">FixedValueTable</a> <a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#a5bf4c6de020bb499400fc46e22103f3">probTable</a>;
+<a name="l00072"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#20a32b420cc761df7e44d364fa0cb66d">00072</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#20a32b420cc761df7e44d364fa0cb66d">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"SilverHeadOfKnight!"</span>; }
+<a name="l00073"></a>00073 
+<a name="l00074"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#df0ab8c7e327bc5789f351be5c956b46">00074</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#df0ab8c7e327bc5789f351be5c956b46">isEffective</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env)
+<a name="l00075"></a>00075       {
+<a name="l00076"></a>00076         <span class="keywordflow">return</span> env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#4cc4d50d2c3bcf2fb3b946f1add1d1f2" title="今までの指手．top() が last move">history</a>-&gt;<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>().<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>();
+<a name="l00077"></a>00077       }
+<a name="l00078"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#8983a5f4067c143df52974c2e403a9e7">00078</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#8983a5f4067c143df52974c2e403a9e7">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00079"></a>00079       {
+<a name="l00080"></a>00080         <span class="keywordflow">if</span> (! <a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#df0ab8c7e327bc5789f351be5c956b46">isEffective</a>(env))
+<a name="l00081"></a>00081           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00082"></a>00082         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P = move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>();
+<a name="l00083"></a>00083         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#4cc4d50d2c3bcf2fb3b946f1add1d1f2" title="今までの指手．top() が last move">history</a>-&gt;<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>();
+<a name="l00084"></a>00084         assert(last_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00085"></a>00085         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> to = move.<a class="code" href="classosl_1_1Move.html">to</a>();
+<a name="l00086"></a>00086         <span class="keywordflow">return</span> (last_move.<a class="code" href="classosl_1_1Move.html">to</a>() == <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(P, to, <a class="code" href="namespaceosl.html">U</a>))
+<a name="l00087"></a>00087           &amp;&amp; <a class="code" href="structosl_1_1category_1_1SilverHeadOfKnight.html#308fee5d5db4b4e721e81685d13303e2">SilverHeadOfKnight::isInCategory</a>(env, move);
+<a name="l00088"></a>00088       }
+<a name="l00089"></a><a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#d7721a491d48d09194c8e3ad478dedb7">00089</a>       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#d7721a491d48d09194c8e3ad478dedb7">generate</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; <a class="code" href="category__perf_8cc.html#c3c4729c328092b6d221db46ffc0a495">moves</a>)
+<a name="l00090"></a>00090       {
+<a name="l00091"></a>00091         <span class="keywordflow">if</span> (! <a class="code" href="structosl_1_1category_1_1SilverHeadOfLastKnight.html#df0ab8c7e327bc5789f351be5c956b46">isEffective</a>(env))
+<a name="l00092"></a>00092           <span class="keywordflow">return</span>;
+<a name="l00093"></a>00093         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move=env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#4cc4d50d2c3bcf2fb3b946f1add1d1f2" title="今までの指手．top() が last move">history</a>-&gt;<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>();
+<a name="l00094"></a>00094         assert(last_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00095"></a>00095         <span class="keywordflow">if</span> (last_move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() != <a class="code" href="namespaceosl.html">KNIGHT</a>)
+<a name="l00096"></a>00096           <span class="keywordflow">return</span>;
+<a name="l00097"></a>00097         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P = env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getTurn();
+<a name="l00098"></a>00098         <span class="keywordflow">if</span> (! env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;hasPieceOnStand(P, <a class="code" href="namespaceosl.html">SILVER</a>))
+<a name="l00099"></a>00099           <span class="keywordflow">return</span>;
+<a name="l00100"></a>00100         <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> to
+<a name="l00101"></a>00101           = <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(<a class="code" href="namespaceosl.html">alt</a>(P), last_move.<a class="code" href="classosl_1_1Move.html">to</a>(), <a class="code" href="namespaceosl.html">U</a>);
+<a name="l00102"></a>00102         <span class="keywordflow">if</span> (env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getPieceOnBoard(to) != <a class="code" href="classosl_1_1Piece.html#ab315bcbc6c556ce13af00044396a8117">Piece::EMPTY</a>())
+<a name="l00103"></a>00103           <span class="keywordflow">return</span>;
+<a name="l00104"></a>00104         moves.push_back(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>(to, <a class="code" href="namespaceosl.html">SILVER</a>, P));
+<a name="l00105"></a>00105       }
+<a name="l00106"></a>00106     };
+<a name="l00107"></a>00107 
+<a name="l00111"></a><a class="code" href="structosl_1_1category_1_1SilverNextToKing.html">00111</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1SilverNextToKing.html" title="腹銀">SilverNextToKing</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">FixedProbabilityCategory</a>
+<a name="l00112"></a>00112     {
+<a name="l00113"></a><a class="code" href="structosl_1_1category_1_1SilverNextToKing.html#cbeb1049df9f8be35c37a84e0c43fe75">00113</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html" title="取り返し値によらない固定確率">FixedValueTable</a> <a class="code" href="structosl_1_1category_1_1SilverNextToKing.html#cbeb1049df9f8be35c37a84e0c43fe75">probTable</a>;
+<a name="l00114"></a><a class="code" href="structosl_1_1category_1_1SilverNextToKing.html#2bf3fb424a3601bea85d75632e65744d">00114</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1SilverNextToKing.html#2bf3fb424a3601bea85d75632e65744d">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"SilverNextToKing"</span>; }
+<a name="l00115"></a>00115 
+<a name="l00116"></a><a class="code" href="structosl_1_1category_1_1SilverNextToKing.html#cd80e0dd98fb7e3c4ccc159631a95f89">00116</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1SilverNextToKing.html#cd80e0dd98fb7e3c4ccc159631a95f89">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a> &amp;env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00117"></a>00117       {
+<a name="l00118"></a>00118         <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>() != <a class="code" href="namespaceosl.html">SILVER</a>)
+<a name="l00119"></a>00119           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player = move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>();
+<a name="l00122"></a>00122         <span class="keyword">const</span> <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> king = env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;getKingPiece(<a class="code" href="namespaceosl.html">alt</a>(player));
+<a name="l00123"></a>00123         <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() != king.<a class="code" href="classosl_1_1Piece.html">position</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() ||
+<a name="l00124"></a>00124             !env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;hasEffectByPtype&lt;<a class="code" href="namespaceosl.html">KING</a>&gt;(<a class="code" href="namespaceosl.html">alt</a>(player), move.<a class="code" href="classosl_1_1Move.html">to</a>()) ||
+<a name="l00125"></a>00125             env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;countEffect(<a class="code" href="namespaceosl.html">alt</a>(player), move.<a class="code" href="classosl_1_1Move.html">to</a>()) != 1)
+<a name="l00126"></a>00126           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00127"></a>00127         <span class="keywordflow">if</span> (((player == <a class="code" href="namespaceosl.html">BLACK</a> &amp;&amp; move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>()) == 2 ||
+<a name="l00128"></a>00128              (player == <a class="code" href="namespaceosl.html">WHITE</a> &amp;&amp; move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() == 8)) &amp;&amp;
+<a name="l00129"></a>00129             ((move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>() &lt; 4 &amp;&amp; move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>() == king.<a class="code" href="classosl_1_1Piece.html">position</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>() + 1) ||
+<a name="l00130"></a>00130              (move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>() &gt; 6 &amp;&amp; move.<a class="code" href="classosl_1_1Move.html">to</a>().<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>() + 1 == king.<a class="code" href="classosl_1_1Piece.html">position</a>().<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>())))
+<a name="l00131"></a>00131         {
+<a name="l00132"></a>00132           <span class="keywordflow">return</span>
+<a name="l00133"></a>00133             env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;hasEffectBy(player,
+<a name="l00134"></a>00134                                    <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(player, move.<a class="code" href="classosl_1_1Move.html">to</a>(), <a class="code" href="namespaceosl.html">U</a>)) ||
+<a name="l00135"></a>00135             env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>-&gt;hasEffectBy(player,
+<a name="l00136"></a>00136                                    <a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html" title="next position from pos for player P.">nextPosition</a>(player, move.<a class="code" href="classosl_1_1Move.html">to</a>(), <a class="code" href="namespaceosl.html">D</a>));
+<a name="l00137"></a>00137         }
+<a name="l00138"></a>00138         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00139"></a>00139       }
+<a name="l00140"></a>00140     };
+<a name="l00141"></a>00141   } <span class="comment">// namespace category</span>
+<a name="l00142"></a>00142 } <span class="comment">// namespace osl</span>
+<a name="l00143"></a>00143 
+<a name="l00144"></a>00144 
+<a name="l00145"></a>00145 <span class="preprocessor">#endif </span><span class="comment">/* _SILVER_H */</span>
+<a name="l00146"></a>00146 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00147"></a>00147 <span class="comment">// ;;; mode:c++</span>
+<a name="l00148"></a>00148 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00149"></a>00149 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ネームスペース osl::move_generator::without_effect</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li class="current"><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="namespaces.html"><span>ネームスペース一覧</span></a></li>
+      <li><a href="namespacemembers.html"><span>ネームスペースメンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1move__generator.html">move_generator</a>::<a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html">without_effect</a>
+  </div>
+</div>
+<div class="contents">
+<h1>ネームスペース osl::move_generator::without_effect</h1>
+<p>
+<table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1without__effect_1_1GoldKingAction.html">GoldKingAction</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promote不可能な足の短い駒による利きの生成用 Functor  <a href="classosl_1_1move__generator_1_1without__effect_1_1GoldKingAction.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1without__effect_1_1ShortPieceAction.html">ShortPieceAction</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">promote可能な足の短い駒による利きの生成用 Functor  <a href="classosl_1_1move__generator_1_1without__effect_1_1ShortPieceAction.html#_details">[詳細]</a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1move__generator_1_1without__effect_1_1LongPieceAction.html">LongPieceAction</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">足の長い駒による利きの生成用 Functor  <a href="classosl_1_1move__generator_1_1without__effect_1_1LongPieceAction.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action, bool isPromote&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#ec05562b0fc185c863a24fdce799bcbe">generateMove</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#77abaa891f842d2c542dc1c94491a4d2">generateLongMoveDirectNoPromote</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#372781eb169abcee0c7c401ac516ecb6">generateLongMoveDirectCanPromote</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, bool isAttackToKing&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#6b52c5ca1fc82b8e0a870995a2f847f6">isEmptyOrAdditional</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> to, int &amp;count)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action, bool canPromote, bool isAttackToKing&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#0d551d65981ae18a23dee68dad85ece1">generateLongMove</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> from, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;class State, Player P, Ptype T, class Action, bool isLong, bool isAttackToKing&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1move__generator_1_1without__effect.html#0cf2699b73f4ff16db2530a1695b3c56">generateDrop</a> (<a class="el" href="structState.html">State</a> const &amp;<a class="el" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <a class="el" href="classosl_1_1Position.html">Position</a> <a class="el" href="show-effect_8cc.html#1042a35d867202192f5ece0679abd1fd">target</a>, NearMask nearMask, Action &amp;<a class="el" href="addEffect8_8tcc.html#6a378ed2d0c1de3b5da1e983c67f12f1">action</a>)</td></tr>
+
+</table>
+<hr><h2>関数</h2>
+<a class="anchor" name="0cf2699b73f4ff16db2530a1695b3c56"></a><!-- doxytag: member="osl::move_generator::without_effect::generateDrop" ref="0cf2699b73f4ff16db2530a1695b3c56" args="(State const &amp;state, Position target, NearMask nearMask, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State, Player P, Ptype T, class Action, bool isLong, bool isAttackToKing&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::move_generator::without_effect::generateDrop           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+二歩の禁止 
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00287">287</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="piece_8h-source.html#l00223">osl::Piece::isEdge()</a>, <a class="el" href="direction_8h-source.html#l00038">osl::isLong()</a>, と <a class="el" href="ptype_8h-source.html#l00025">osl::PAWN</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0d551d65981ae18a23dee68dad85ece1"></a><!-- doxytag: member="osl::move_generator::without_effect::generateLongMove" ref="0d551d65981ae18a23dee68dad85ece1" args="(State const &amp;state, Position from, Position target, NearMask nearMask, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State, Player P, Ptype T, class Action, bool canPromote, bool isAttackToKing&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::move_generator::without_effect::generateLongMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+longのofsetがある<p>
+同じlineでも可能性はある<p>
+open attack<p>
+capture attack<p>
+LANCEの場合は直前以外は成ってはダメ<p>
+同じlineでない場合 8近傍に移動しての王手<p>
+一方向1position<p>
+中間地点が範囲外のこともある<p>
+一方向2position<p>
+一方向3position 
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00104">104</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00114">osl::move_generator::Add_Effect_Table</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="offset_8h-source.html#l00074">osl::Offset::blackOffset()</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="piece_8h-source.html#l00164">osl::Piece::canMoveOn()</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="ptype_8h-source.html#l00077">osl::canPromote()</a>, <a class="el" href="ptypeTable_8h-source.html#l00135">osl::PtypeTable::getEffect()</a>, <a class="el" href="boardTable_8h-source.html#l00065">osl::BoardTable::getLongDirection()</a>, <a class="el" href="addEffectTable_8h-source.html#l00052">osl::move_generator::AddEffectTable::getNearMaskLong()</a>, <a class="el" href="addEffectTable_8h-source.html#l00066">osl::move_generator::AddEffectTable::getNearMaskPBISHOP()</a>, <a class="el" href="addEffectTable_8h-source.html#l00079">osl::move_generator::AddEffectTable::getNearMaskPROOK()</a>, <a class="el" href="addEffectTable_8h-source.html#l00058">osl::move_generator::AddEffectTable::getOffsetLong()</a>, <a class="el" href="addEffectTable_8h-source.html#l00072">osl::move_generator::AddEffectTable::getOffsetPBISHOP()</a>, <a class="el" href="addEffectTable_8h-source.html#l00085">osl::move_generator::AddEffectTable::getOffsetPROOK()</a>, <a class="el" href="boardTable_8h-source.html#l00084">osl::BoardTable::getShortOffset()</a>, <a class="el" href="effectContent_8h-source.html#l00034">osl::EffectContent::hasEffect()</a>, <a class="el" href="effectContent_8h-source.html#l00038">osl::EffectContent::hasUnblockableEffect()</a>, <a class="el" href="ptype_8h-source.html#l00058">osl::isBasic()</a>, <a class="el" href="piece_8h-source.html#l00223">osl::Piece::isEdge()</a>, <a class="el" href="piece_8h-source.html#l00222">osl::Piece::isEmpty()</a>, <a class="el" href="ptype_8h-source.html#l00026">osl::LANCE</a>, <a class="el" href="direction_8h-source.html#l00044">osl::longToShort()</a>, <a class="el" href="ptype_8h-source.html#l00133">osl::newPtypeO()</a>, <a class="el" href="effectContent_8h-source.html#l00044">osl::EffectContent::offset()</a>, <a class="el" href="ptype_8h-source.html#l00021">osl::PBISHOP</a>, <a class="el" href="ptype_8h-source.html#l00022">osl::PROOK</a>, <a class="el" href="tables_8cc-source.html#l00107">osl::Ptype_Table</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="ptype_8h-source.html#l00087">osl::unpromote()</a>, と <a class="el" href="offset_8h-source.html#l00083">osl::Offset::zero()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="372781eb169abcee0c7c401ac516ecb6"></a><!-- doxytag: member="osl::move_generator::without_effect::generateLongMoveDirectCanPromote" ref="372781eb169abcee0c7c401ac516ecb6" args="(State const &amp;state, Position from, Position target, NearMask nearMask, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State, Player P, Ptype T, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::move_generator::without_effect::generateLongMoveDirectCanPromote           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+間がすべて空白 
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00114">osl::move_generator::Add_Effect_Table</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="addEffectTable_8h-source.html#l00040">osl::move_generator::AddEffectTable::getNearMask()</a>, と <a class="el" href="addEffectTable_8h-source.html#l00046">osl::move_generator::AddEffectTable::getNearMaskWithPromote()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="77abaa891f842d2c542dc1c94491a4d2"></a><!-- doxytag: member="osl::move_generator::without_effect::generateLongMoveDirectNoPromote" ref="77abaa891f842d2c542dc1c94491a4d2" args="(State const &amp;state, Position from, Position target, NearMask nearMask, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State, Player P, Ptype T, class Action&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::move_generator::without_effect::generateLongMoveDirectNoPromote           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p>
+間がすべて空白 
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00044">44</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00114">osl::move_generator::Add_Effect_Table</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, と <a class="el" href="addEffectTable_8h-source.html#l00040">osl::move_generator::AddEffectTable::getNearMask()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ec05562b0fc185c863a24fdce799bcbe"></a><!-- doxytag: member="osl::move_generator::without_effect::generateMove" ref="ec05562b0fc185c863a24fdce799bcbe" args="(State const &amp;state, Position from, Position target, NearMask nearMask, Action &amp;action)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State, Player P, Ptype T, class Action, bool isPromote&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::move_generator::without_effect::generateMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">NearMask&nbsp;</td>
+          <td class="paramname"> <em>nearMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Action &amp;&nbsp;</td>
+          <td class="paramname"> <em>action</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>P(template)</em>&nbsp;</td><td>- 攻撃側のプレイヤー </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>T(template)</em>&nbsp;</td><td>- 攻撃側の駒の種類 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1state.html" title="局面.">state</a></em>&nbsp;</td><td>- 局面 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>from</em>&nbsp;</td><td>- 攻撃しようとする駒の位置 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>target</em>&nbsp;</td><td>- 攻撃しようとするマス すでに攻撃しようとするマスに利きがある場合は何もしない? 当然ながら，自分で動いてもとの位置に利きをつけるなどは考えない </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00025">25</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00114">osl::move_generator::Add_Effect_Table</a>, <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="position_8h-source.html#l00153">osl::Position::canPromote()</a>, <a class="el" href="addEffectTable_8h-source.html#l00040">osl::move_generator::AddEffectTable::getNearMask()</a>, と <a class="el" href="addEffectTable_8h-source.html#l00046">osl::move_generator::AddEffectTable::getNearMaskWithPromote()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6b52c5ca1fc82b8e0a870995a2f847f6"></a><!-- doxytag: member="osl::move_generator::without_effect::isEmptyOrAdditional" ref="6b52c5ca1fc82b8e0a870995a2f847f6" args="(State const &amp;state, Position from, Position to, int &amp;count)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class State, bool isAttackToKing&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::move_generator::without_effect::isEmptyOrAdditional           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structState.html">State</a> const &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Position&nbsp;</td>
+          <td class="paramname"> <em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&nbsp;</td>
+          <td class="paramname"> <em>count</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="addEffect___8tcc-source.html">addEffect_.tcc</a> の <a class="el" href="addEffect___8tcc-source.html#l00086">86</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="tables_8cc-source.html#l00105">osl::Board_Table</a>, <a class="el" href="boardTable_8h-source.html#l00084">osl::BoardTable::getShortOffset()</a>, と <a class="el" href="offset_8h-source.html#l00083">osl::Offset::zero()</a>.</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:17 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

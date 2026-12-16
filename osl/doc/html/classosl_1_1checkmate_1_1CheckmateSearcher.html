@@ -1,0 +1,1186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス テンプレート osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">CheckmateSearcher</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス テンプレート osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</h1><!-- doxytag: class="osl::checkmate::CheckmateSearcher" -->dfpn^+ extension.  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;のコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1CheckmateSearcher__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1CheckmateSearcher_3_01Table_00_01HEstimator_00_01CostEstimator_01_4__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1CheckmateSearcher_3_01Table_00_01HEstimator_00_01CostEstimator_01_4__coll__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="深さ固定で，その深さまで depth first searchで読む詰将棋." alt="" coords="67,103,323,129"><area shape="rect" href="classosl_1_1PathEncoding.html" title="osl::PathEncoding" alt="" coords="347,103,480,129"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1checkmate_1_1CheckmateSearcher-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef NumEffectState&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef Table&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">table_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#8708f3d974f739160ae4b5eda579ff3b">CheckmateSearcher</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a>, Table &amp;t, size_t <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#30f3dd6398580f6881902699d05e8809">~CheckmateSearcher</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#545db28c61c4a8defc142e77aa18a093">totalNodeCount</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#2b589b53bc5f5b8957afd24bc2d58c4f">totalNodeLimit</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a5b9ca44237235ffaac17cd6655ac528">verbose</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#cad727fe2464314a1b1129773917f75c">setVerbose</a> (bool verbose=true)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#ac3a33c19587265f870825bd9e96af45">hasCheckmateMove</a> (<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, const HashKey &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a">search_node_limit</a>, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">stateがPから詰む局面かを返す.  <a href="#ac3a33c19587265f870825bd9e96af45"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#976c2b61e9a5b4ef83ebf26da3e03dff">hasCheckmateMove</a> (<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, const HashKey &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, size_t <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="classosl_1_1Move.html">Move</a> &amp;best_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#897477dc475ef179a6684d93093374ef">hasEscapeMove</a> (<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, const HashKey &amp;, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a">search_node_limit</a>, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">stateがPによって詰んでいる局面かを返す 今のところ打ち歩詰めには対応していない 王手がかかっていない時には呼ばない stateの手番はalt(P)と一致しているという前提 stateはPによって王手がかかっているという前提  <a href="#897477dc475ef179a6684d93093374ef"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#069ed332d17dfaccb39eaadaa31f0c33">hasEscapeMove</a> (<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a>, const HashKey &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a>, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a>, size_t <a class="el" href="generatorPerf_8cc.html#093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="classosl_1_1Move.html">Move</a> last_move)</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#32ef28878b04c084b79d43520f67eeae">attack</a> (unsigned int proofLimit, unsigned int disproofLimit, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *parent, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">attack¦  <a href="#32ef28878b04c084b79d43520f67eeae"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#1107d5ee8d2ece0e2a628c1e3c4a4489">defense</a> (unsigned int proofLimit, unsigned int disproofLimit, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *parent, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">詰みを逃れる手 alt(P)による  <a href="#1107d5ee8d2ece0e2a628c1e3c4a4489"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">table_t</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#33777508f8276478273e17bdf0cb8634">getTable</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#dba702570c5d5f28f824e6560df12c9e">clearNodeCount</a> ()</td></tr>
+
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#f35c1b27b155f145704996b3d4cca233">setUpAttackNode</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">attack の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う  <a href="#f35c1b27b155f145704996b3d4cca233"></a><br></td></tr>
+<tr><td class="memTemplParams" nowrap colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9093798cd6d1429b3bde1a4553801230">setUpDefenseNode</a> (<a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *record)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">defense の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う  <a href="#9093798cd6d1429b3bde1a4553801230"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#cb16682eb1c4382ba702d014e471afb4">exceedNodeCount</a> (unsigned int futureCost) const </td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#28d9fecba4eb8b783129daccbe4aae87">exceedRootTolerance</a> (unsigned int proofNumber, unsigned int disproofNumber, unsigned int continuousNoExpandLoop)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Table &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#14a4984804645a0adfc23a57cc46f05b">table</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html">FixedDepthSearcher</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#baafbb9be11e6cceace6e82223997740">fixed_searcher</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">HashKey&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#7a033a9f4721e0536e812fb10025a323">depth</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#809e14a890eeff578e7531d32ee2f923">node_count</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">現在の探索で消費したノード数  <a href="#809e14a890eeff578e7531d32ee2f923"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a">search_node_limit</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">現在の探索で消費可能なノード数  <a href="#eb8cc1fbbbee35048dfe2b5672c0d79a"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#3a8603d06c882f034fb4565b586c7bc7">total_node_count</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">objectが生成されてから消費したノード数  <a href="#3a8603d06c882f034fb4565b586c7bc7"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a76b27085ee99efbddd6f5e4f8df2f8b">total_node_limit</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">objectが生成されてから消費可能なノード数  <a href="#a76b27085ee99efbddd6f5e4f8df2f8b"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#4648177cdcfc4be1ce82fd33b0d945d1">verbose_destructor</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+<h3>template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt;<br>
+ class osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;</h3>
+
+dfpn^+ extension. 
+<p>
+<ul>
+<li>extension by Kishimoto<ul>
+<li>avoid GHI problem by path-encoding and smulation</li><li>decrease ratio of re-extension of interior nodes</li></ul>
+</li><li>evaluation functions<ul>
+<li>more pieces -&gt; less proof number (Kishimoto) <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>Table</em>&nbsp;</td><td><a class="el" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html" title="詰将棋用のテーブル.">SimpleCheckHashTable</a> とか <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html" title="詰将棋用のテーブル SimpleCheckHashTable の置換">ArrayCheckHashTable</a> など </td></tr>
+  </table>
+</dl>
+</li></ul>
+</li></ul>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00039">39</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="88caafc001655d21b380a513b0cddf12"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::state_t" ref="88caafc001655d21b380a513b0cddf12" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef NumEffectState <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00042">42</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="09982ecc19cd39abef8b11c32eadfd11"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::table_t" ref="09982ecc19cd39abef8b11c32eadfd11" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef Table <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">table_t</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00043">43</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="8708f3d974f739160ae4b5eda579ff3b"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::CheckmateSearcher" ref="8708f3d974f739160ae4b5eda579ff3b" args="(Player attacker, Table &amp;t, size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">CheckmateSearcher</a>           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Table &amp;&nbsp;</td>
+          <td class="paramname"> <em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>limit</em> = <code>CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT</code></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>attacker</em>&nbsp;</td><td>攻撃側プレイヤー (オブジェクトはプレイヤ専用) </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, と <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="30f3dd6398580f6881902699d05e8809"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::~CheckmateSearcher" ref="30f3dd6398580f6881902699d05e8809" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::~<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">CheckmateSearcher</a>           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">129</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00061">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::clearNodeCount()</a>, <a class="el" href="checkmateRecorder_8cc-source.html#l00128">osl::checkmate::CheckmateRecorder::stat()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00056">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_count</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00058">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_limit</a>, と <a class="el" href="checkmateSearcher_8h-source.html#l00059">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::verbose_destructor</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="dba702570c5d5f28f824e6560df12c9e"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::clearNodeCount" ref="dba702570c5d5f28f824e6560df12c9e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::clearNodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00052">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::node_count</a>, と <a class="el" href="checkmateSearcher_8h-source.html#l00056">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_count</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="545db28c61c4a8defc142e77aa18a093"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::totalNodeCount" ref="545db28c61c4a8defc142e77aa18a093" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00056">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_count</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>, と <a class="el" href="dualCheckmateSearcher_8h-source.html#l00210">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::mainNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="2b589b53bc5f5b8957afd24bc2d58c4f"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::totalNodeLimit" ref="2b589b53bc5f5b8957afd24bc2d58c4f" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::totalNodeLimit           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00070">70</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00058">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_limit</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a5b9ca44237235ffaac17cd6655ac528"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::verbose" ref="a5b9ca44237235ffaac17cd6655ac528" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::verbose           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00059">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::verbose_destructor</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8h-source.html#l00072">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setVerbose()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00060">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~DualCheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cad727fe2464314a1b1129773917f75c"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::setVerbose" ref="cad727fe2464314a1b1129773917f75c" args="(bool verbose=true)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::setVerbose           </td>
+          <td>(</td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>verbose</em> = <code>true</code>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00071">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::verbose()</a>, と <a class="el" href="checkmateSearcher_8h-source.html#l00059">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::verbose_destructor</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8h-source.html#l00112">osl::checkmate::DualCheckmateSearcher&lt;  &gt;::setVerbose()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ac3a33c19587265f870825bd9e96af45"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::hasCheckmateMove" ref="ac3a33c19587265f870825bd9e96af45" args="(state_t &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, size_t search_node_limit, Move &amp;best_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>search_node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+stateがPから詰む局面かを返す. 
+<p>
+stateの手番はPと一致しているという前提 <dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>search_node_limit</em>&nbsp;</td><td>探索するnode数の目安 Successの時はbest_moveにその手を </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">833</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00061">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::clearNodeCount()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00822">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedRootTolerance()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00047">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::fixed_searcher</a>, <a class="el" href="pathEncoding_8h-source.html#l00072">osl::PathEncoding::getDepth()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00242">osl::checkmate::CheckHashRecord::hasBestMove()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="move_8cc-source.html#l00011">osl::Move::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00048">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::key</a>, <a class="el" href="proofDisproof_8h-source.html#l00076">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00052">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::node_count</a>, <a class="el" href="checkHashRecord_8h-source.html#l00068">osl::checkmate::CheckHashRecord::parent</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00049">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::path</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00047">ROOT_DISPROOF_TOL</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00045">ROOT_PROOF_TOL</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00050">osl::checkmate::CheckmateRecorder::rootLog()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00040">osl::checkmate::FixedDepthSearcher::setState()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00093">osl::checkmate::CheckmateRecorder::setState()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00045">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::state</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00056">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_count</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00058">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_limit</a>, <a class="el" href="proofDisproof_8h-source.html#l00078">osl::checkmate::ProofDisproof::Unknown()</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="976c2b61e9a5b4ef83ebf26da3e03dff"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::hasCheckmateMove" ref="976c2b61e9a5b4ef83ebf26da3e03dff" args="(state_t &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, size_t limit, Move &amp;best_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>best_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, と <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="897477dc475ef179a6684d93093374ef"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::hasEscapeMove" ref="897477dc475ef179a6684d93093374ef" args="(state_t &amp;state, const HashKey &amp;, const PathEncoding &amp;path, size_t search_node_limit, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>root_key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>search_node_limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+stateがPによって詰んでいる局面かを返す 今のところ打ち歩詰めには対応していない 王手がかかっていない時には呼ばない stateの手番はalt(P)と一致しているという前提 stateはPによって王手がかかっているという前提 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>search_node_limit</em>&nbsp;</td><td>探索するnode数の目安 </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>last_move</em>&nbsp;</td><td>打ち歩詰めの判定に必要 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">920</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00061">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::clearNodeCount()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00822">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedRootTolerance()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00047">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::fixed_searcher</a>, <a class="el" href="pathEncoding_8h-source.html#l00072">osl::PathEncoding::getDepth()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00048">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::key</a>, <a class="el" href="proofDisproof_8h-source.html#l00076">osl::checkmate::ProofDisproof::LoopDetection()</a>, <a class="el" href="evalTraits_8h-source.html#l00092">osl::eval::min()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00052">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::node_count</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00049">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::path</a>, <a class="el" href="proofDisproof_8h-source.html#l00075">osl::checkmate::ProofDisproof::PawnCheckmate()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00047">ROOT_DISPROOF_TOL</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00045">ROOT_PROOF_TOL</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00050">osl::checkmate::CheckmateRecorder::rootLog()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkMoveList_8cc-source.html#l00028">osl::checkmate::CheckMoveListBase::setOne()</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00040">osl::checkmate::FixedDepthSearcher::setState()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00093">osl::checkmate::CheckmateRecorder::setState()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00045">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::state</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00056">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_count</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00058">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::total_node_limit</a>, <a class="el" href="proofDisproof_8h-source.html#l00078">osl::checkmate::ProofDisproof::Unknown()</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="069ed332d17dfaccb39eaadaa31f0c33"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::hasEscapeMove" ref="069ed332d17dfaccb39eaadaa31f0c33" args="(state_t &amp;state, const HashKey &amp;key, const PathEncoding &amp;path, size_t limit, Move last_move)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>last_move</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00107">107</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, と <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="32ef28878b04c084b79d43520f67eeae"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::attack" ref="32ef28878b04c084b79d43520f67eeae" args="(unsigned int proofLimit, unsigned int disproofLimit, CheckHashRecord *parent, CheckHashRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::attack           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>parent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+attack¦ 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1record.html" title="棋譜関係">record</a></em>&nbsp;</td><td>そのノードの <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> のデータ 0 以外で渡すと attack の中でテーブルをひかずに利用する 0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る ポインタの参照なので注意 <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> は record-&gt;proofDisproof() に格納されて帰る </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>parent</em>&nbsp;</td><td>親ノードのポインタ。合流チェック用。 </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">209</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratio_8h-source.html#l00021">osl::stat::Ratio::add()</a>, <a class="el" href="checkMove_8h-source.html#l00069">osl::checkmate::MoveFilter::addTarget()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00375">osl::checkmate::CheckHashRecord::addToSolvedInAttack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00099">osl::checkmate::addWithSaturation()</a>, <a class="el" href="twinEntry_8h-source.html#l00041">osl::checkmate::TwinAgeEntry::age</a>, <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="disproofPieces_8cc-source.html#l00008">osl::checkmate::DisproofPieces::attack()</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkHashRecord_8h-source.html#l00062">osl::checkmate::CheckHashRecord::bestResultInSolved</a>, <a class="el" href="ptype_8h-source.html#l00029">osl::BISHOP</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="twinList_8cc-source.html#l00008">osl::checkmate::TwinList::clear()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00292">osl::checkmate::CheckHashRecord::confirmParent()</a>, <a class="el" href="checkMove_8h-source.html#l00102">osl::checkmate::CheckMove::cost_proof</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00086">osl::checkmate::CheckHashRecord::filter</a>, <a class="el" href="checkHashRecord_8h-source.html#l00496">osl::checkmate::CheckMove::findLoop()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00047">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::fixed_searcher</a>, <a class="el" href="checkMove_8h-source.html#l00100">osl::checkmate::CheckMove::flags</a>, <a class="el" href="fixedDepthSearcher_8h-source.html#l00081">osl::checkmate::FixedDepthSearcher::hasCheckmateMove()</a>, <a class="el" href="pawnCheckmateMoves_8h-source.html#l00036">osl::checkmate::PawnCheckmateMoves::hasParingNoPromote()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00228">osl::checkmate::CheckHashRecord::hasProofPieces()</a>, <a class="el" href="twinEntry_8h-source.html#l00056">osl::checkmate::TwinAgeEntry::hasTwinEntry()</a>, <a class="el" href="checkMove_8h-source.html#l00034">osl::checkmate::MoveFlags::ImmediateCheckmate</a>, <a class="el" href="checkHashRecord_8h-source.html#l00105">osl::checkmate::CheckHashRecord::initialProofDisproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00089">osl::checkmate::CheckHashRecord::isConfluence</a>, <a class="el" href="checkHashRecord_8cc-source.html#l00038">osl::checkmate::CheckHashRecord::isConsistent()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="proofDisproof_8h-source.html#l00095">osl::checkmate::ProofDisproof::isLoopDetection()</a>, <a class="el" href="proofDisproof_8h-source.html#l00090">osl::checkmate::ProofDisproof::isPawnDropFoul()</a>, <a class="el" href="proofDisproof_8h-source.html#l00087">osl::checkmate::ProofDisproof::isUnknown()</a>, <a class="el" href="move_8cc-source.html#l00011">osl::Move::isValid()</a>, <a class="el" href="disproofOracle_8h-source.html#l00264">osl::checkmate::DisproofOracleAttack&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00048">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::key</a>, <a class="el" href="evalTraits_8h-source.html#l00084">osl::eval::max()</a>, <a class="el" href="twinEntry_8h-source.html#l00017">osl::checkmate::TwinEntry::move</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00253">osl::checkmate::CheckHashRecord::needMoveGeneration()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00052">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::node_count</a>, <a class="el" href="move_8h-source.html#l00171">osl::Move::noPromote()</a>, <a class="el" href="checkMove_8h-source.html#l00027">osl::checkmate::MoveFlags::NoPromote</a>, <a class="el" href="checkHashRecord_8h-source.html#l00068">osl::checkmate::CheckHashRecord::parent</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00049">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::path</a>, <a class="el" href="proofDisproof_8h-source.html#l00075">osl::checkmate::ProofDisproof::PawnCheckmate()</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00280">osl::checkmate::CheckHashRecord::propagateNoCheckmate()</a>, <a class="el" href="move_8h-source.html#l00125">osl::Move::ptype()</a>, <a class="el" href="openingStatistics_8cc-source.html#l00036">ratio</a>, <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>, <a class="el" href="ptype_8h-source.html#l00030">osl::ROOK</a>, <a class="el" href="checkHashRecord_8h-source.html#l00074">osl::checkmate::CheckHashRecord::sameBoards</a>, <a class="el" href="checkHashRecord_8cc-source.html#l00073">osl::checkmate::CheckHashRecord::selectBestAttackMove()</a>, <a class="el" href="checkMove_8h-source.html#l00042">osl::checkmate::MoveFlags::set()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00212">osl::checkmate::CheckHashRecord::setDisproofPieces()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00083">osl::checkmate::CheckmateRecorder::setLeaveReason()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00386">osl::checkmate::CheckHashRecord::setLoopDetection()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00421">osl::checkmate::CheckHashRecord::setLoopDetectionInAttack()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00132">osl::checkmate::CheckHashRecord::setProofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00203">osl::checkmate::CheckHashRecord::setProofPiecesAttack()</a>, <a class="el" href="twinList_8h-source.html#l00026">osl::checkmate::TwinList::size()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00188">osl::checkmate::CheckHashRecord::stand()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00045">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::state</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>, <a class="el" href="checkHashRecord_8h-source.html#l00076">osl::checkmate::CheckHashRecord::twins</a>, と <a class="el" href="checkHashRecord_8h-source.html#l00091">osl::checkmate::CheckHashRecord::useMaxInsteadOfSum</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="1107d5ee8d2ece0e2a628c1e3c4a4489"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::defense" ref="1107d5ee8d2ece0e2a628c1e3c4a4489" args="(unsigned int proofLimit, unsigned int disproofLimit, CheckHashRecord *parent, CheckHashRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::defense           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofLimit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>parent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+詰みを逃れる手 alt(P)による 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1record.html" title="棋譜関係">record</a></em>&nbsp;</td><td>そのノードの <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> のデータ 0 以外で渡すと attack の中でテーブルをひかずに利用する 0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> は record-&gt;proofDisproof() に格納されて帰る </td></tr>
+  </table>
+</dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">576</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="ratio_8h-source.html#l00021">osl::stat::Ratio::add()</a>, <a class="el" href="checkMove_8h-source.html#l00069">osl::checkmate::MoveFilter::addTarget()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00099">osl::checkmate::addWithSaturation()</a>, <a class="el" href="twinEntry_8h-source.html#l00041">osl::checkmate::TwinAgeEntry::age</a>, <a class="el" href="checkTableUtil_8h-source.html#l00021">osl::checkmate::CheckTableUtil::allocate()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkHashRecord_8h-source.html#l00062">osl::checkmate::CheckHashRecord::bestResultInSolved</a>, <a class="el" href="checkMove_8h-source.html#l00025">osl::checkmate::MoveFlags::BlockingBySacrifice</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="twinList_8cc-source.html#l00008">osl::checkmate::TwinList::clear()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00292">osl::checkmate::CheckHashRecord::confirmParent()</a>, <a class="el" href="checkMove_8h-source.html#l00102">osl::checkmate::CheckMove::cost_disproof</a>, <a class="el" href="proofPieces_8cc-source.html#l00008">osl::checkmate::ProofPieces::defense()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00148">osl::checkmate::CheckHashRecord::disproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00037">osl::checkmate::ProofDisproof::DISPROOF_LIMIT</a>, <a class="el" href="checkHashRecord_8h-source.html#l00084">osl::checkmate::CheckHashRecord::distance</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00086">osl::checkmate::CheckHashRecord::filter</a>, <a class="el" href="checkHashRecord_8h-source.html#l00192">osl::checkmate::CheckHashRecord::finalByDominance()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00496">osl::checkmate::CheckMove::findLoop()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00470">osl::checkmate::CheckHashRecord::findLoop()</a>, <a class="el" href="twinEntry_8h-source.html#l00056">osl::checkmate::TwinAgeEntry::hasTwinEntry()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00105">osl::checkmate::CheckHashRecord::initialProofDisproof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00089">osl::checkmate::CheckHashRecord::isConfluence</a>, <a class="el" href="checkHashRecord_8cc-source.html#l00038">osl::checkmate::CheckHashRecord::isConsistent()</a>, <a class="el" href="move_8h-source.html#l00123">osl::Move::isDrop()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="checkMove_8h-source.html#l00065">osl::checkmate::MoveFilter::isTarget()</a>, <a class="el" href="disproofOracle_8h-source.html#l00129">osl::checkmate::DisproofOracleDefense&lt; Attacker &gt;::isValid()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00093">osl::checkmate::CheckHashRecord::isVisited</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00048">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::key</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00253">osl::checkmate::CheckHashRecord::needMoveGeneration()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00052">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::node_count</a>, <a class="el" href="checkHashRecord_8h-source.html#l00068">osl::checkmate::CheckHashRecord::parent</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00049">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::path</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00147">osl::checkmate::CheckHashRecord::proof()</a>, <a class="el" href="proofDisproof_8h-source.html#l00039">osl::checkmate::ProofDisproof::PROOF_LIMIT</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00280">osl::checkmate::CheckHashRecord::propagateNoCheckmate()</a>, <a class="el" href="openingStatistics_8cc-source.html#l00036">ratio</a>, <a class="el" href="checkMove_8h-source.html#l00088">osl::checkmate::CheckMoveCore::record</a>, <a class="el" href="checkHashRecord_8h-source.html#l00074">osl::checkmate::CheckHashRecord::sameBoards</a>, <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html#fd29dd1e4c4da921d6d1c223514dc2b0">osl::checkmate::CheckHashRecord::selectBestDefenseMove()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00219">osl::checkmate::CheckHashRecord::setDisproofPiecesDefense()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00083">osl::checkmate::CheckmateRecorder::setLeaveReason()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00386">osl::checkmate::CheckHashRecord::setLoopDetection()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00394">osl::checkmate::CheckHashRecord::setLoopDetectionTryMerge()</a>, <a class="el" href="checkmateRecorder_8h-source.html#l00073">osl::checkmate::CheckmateRecorder::setNextMove()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00132">osl::checkmate::CheckHashRecord::setProofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, <a class="el" href="twinList_8h-source.html#l00026">osl::checkmate::TwinList::size()</a>, <a class="el" href="checkMove_8h-source.html#l00023">osl::checkmate::MoveFlags::Solved</a>, <a class="el" href="checkHashRecord_8h-source.html#l00188">osl::checkmate::CheckHashRecord::stand()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00045">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::state</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>, <a class="el" href="checkHashRecord_8h-source.html#l00076">osl::checkmate::CheckHashRecord::twins</a>, <a class="el" href="checkMove_8h-source.html#l00032">osl::checkmate::MoveFlags::Upward</a>, と <a class="el" href="checkHashRecord_8h-source.html#l00091">osl::checkmate::CheckHashRecord::useMaxInsteadOfSum</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="33777508f8276478273e17bdf0cb8634"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::getTable" ref="33777508f8276478273e17bdf0cb8634" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#09982ecc19cd39abef8b11c32eadfd11">table_t</a>&amp; <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::getTable           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00140">140</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>.</p>
+
+<p>参照元 <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00309">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isLosingState()</a>, と <a class="el" href="dualCheckmateSearcher_8tcc-source.html#l00189">osl::checkmate::DualCheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::isWinningState()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="f35c1b27b155f145704996b3d4cca233"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::setUpAttackNode" ref="f35c1b27b155f145704996b3d4cca233" args="(CheckHashRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::setUpAttackNode           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+attack の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1record.html" title="棋譜関係">record</a></em>&nbsp;</td><td>呼び出し時は0, 呼び出し後は確保したデータへのポインタ </td></tr>
+  </table>
+</dl>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>true ならlimit over </dd></dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00149">149</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="pieceStand_8h-source.html#l00071">osl::PieceStand::add()</a>, <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofDisproof_8h-source.html#l00073">osl::checkmate::ProofDisproof::Checkmate()</a>, <a class="el" href="checkMoveList_8h-source.html#l00051">osl::checkmate::CheckMoveListBase::empty()</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="checkMove_8h-source.html#l00100">osl::checkmate::CheckMove::flags</a>, <a class="el" href="checkMove_8h-source.html#l00034">osl::checkmate::MoveFlags::ImmediateCheckmate</a>, <a class="el" href="disproofPieces_8h-source.html#l00014">osl::checkmate::DisproofPieces::leaf()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00253">osl::checkmate::CheckHashRecord::needMoveGeneration()</a>, <a class="el" href="proofDisproof_8h-source.html#l00074">osl::checkmate::ProofDisproof::NoCheckmate()</a>, <a class="el" href="proofDisproof_8h-source.html#l00075">osl::checkmate::ProofDisproof::PawnCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00280">osl::checkmate::CheckHashRecord::propagateNoCheckmate()</a>, <a class="el" href="checkMove_8h-source.html#l00042">osl::checkmate::MoveFlags::set()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00212">osl::checkmate::CheckHashRecord::setDisproofPieces()</a>, <a class="el" href="checkMoveList_8cc-source.html#l00028">osl::checkmate::CheckMoveListBase::setOne()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00188">osl::checkmate::CheckHashRecord::stand()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00045">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::state</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>, と <a class="el" href="checkHashRecord_8h-source.html#l00347">osl::checkmate::CheckHashRecord::updateBestResultInSolvedAttack()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9093798cd6d1429b3bde1a4553801230"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::setUpDefenseNode" ref="9093798cd6d1429b3bde1a4553801230" args="(CheckHashRecord *record)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td>
+          <td class="paramname"> <em>record</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+defense の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う 
+<p>
+<dl compact><dt><b>引数:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="namespaceosl_1_1record.html" title="棋譜関係">record</a></em>&nbsp;</td><td>呼び出し時は0, 呼び出し後は確保したデータへのポインタ </td></tr>
+  </table>
+</dl>
+<dl class="return" compact><dt><b>戻り値:</b></dt><dd>true ならlimit over </dd></dl>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">505</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="player_8h-source.html#l00011">osl::alt()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00060">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attacker</a>, <a class="el" href="checkMoveList_8h-source.html#l00035">osl::checkmate::CheckMoveListBase::begin()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00066">osl::checkmate::CheckHashRecord::bestMove</a>, <a class="el" href="checkAssert_8h-source.html#l00016">check_assert</a>, <a class="el" href="proofDisproof_8h-source.html#l00083">osl::checkmate::ProofDisproof::disproof()</a>, <a class="el" href="checkMoveList_8h-source.html#l00051">osl::checkmate::CheckMoveListBase::empty()</a>, <a class="el" href="checkMoveList_8h-source.html#l00036">osl::checkmate::CheckMoveListBase::end()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00095">osl::checkmate::CheckHashRecord::false_branch_candidate</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00047">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::fixed_searcher</a>, <a class="el" href="fixedDepthSearcher_8tcc-source.html#l00397">osl::checkmate::FixedDepthSearcher::hasEscapeByMove()</a>, <a class="el" href="proofDisproof_8h-source.html#l00085">osl::checkmate::ProofDisproof::isCheckmateFail()</a>, <a class="el" href="proofDisproof_8h-source.html#l00084">osl::checkmate::ProofDisproof::isCheckmateSuccess()</a>, <a class="el" href="checkHashRecord_8cc-source.html#l00038">osl::checkmate::CheckHashRecord::isConsistent()</a>, <a class="el" href="proofDisproof_8h-source.html#l00086">osl::checkmate::ProofDisproof::isFinal()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00048">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::key</a>, <a class="el" href="proofPieces_8h-source.html#l00015">osl::checkmate::ProofPieces::leaf()</a>, <a class="el" href="checkMove_8h-source.html#l00089">osl::checkmate::CheckMoveCore::move</a>, <a class="el" href="checkHashRecord_8h-source.html#l00064">osl::checkmate::CheckHashRecord::moves</a>, <a class="el" href="checkHashRecord_8h-source.html#l00253">osl::checkmate::CheckHashRecord::needMoveGeneration()</a>, <a class="el" href="proofDisproof_8h-source.html#l00072">osl::checkmate::ProofDisproof::NoEscape()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00068">osl::checkmate::CheckHashRecord::parent</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00049">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::path</a>, <a class="el" href="proofDisproof_8h-source.html#l00082">osl::checkmate::ProofDisproof::proof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00146">osl::checkmate::CheckHashRecord::proofDisproof()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00269">osl::checkmate::CheckHashRecord::propagateCheckmate()</a>, <a class="el" href="checkMoveList_8cc-source.html#l00028">osl::checkmate::CheckMoveListBase::setOne()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00196">osl::checkmate::CheckHashRecord::setProofPieces()</a>, <a class="el" href="checkHashRecord_8h-source.html#l00188">osl::checkmate::CheckHashRecord::stand()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00045">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::state</a>, と <a class="el" href="checkmateSearcher_8h-source.html#l00046">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::table</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cb16682eb1c4382ba702d014e471afb4"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::exceedNodeCount" ref="cb16682eb1c4382ba702d014e471afb4" args="(unsigned int futureCost) const " -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>futureCost</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">140</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8h-source.html#l00052">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::node_count</a>, と <a class="el" href="checkmateSearcher_8h-source.html#l00054">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::search_node_limit</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="28d9fecba4eb8b783129daccbe4aae87"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::exceedRootTolerance" ref="28d9fecba4eb8b783129daccbe4aae87" args="(unsigned int proofNumber, unsigned int disproofNumber, unsigned int continuousNoExpandLoop)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table, class HEstimator, class CostEstimator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::exceedRootTolerance           </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proofNumber</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproofNumber</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>continuousNoExpandLoop</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a> の <a class="el" href="checkmateSearcher_8tcc-source.html#l00822">822</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="checkmateSearcher_8tcc-source.html#l00047">ROOT_DISPROOF_TOL</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00043">ROOT_NOEXPAND_TOL</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00045">ROOT_PROOF_TOL</a>.</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="57b139399ec70c37ef9e69772663cf4e"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::state" ref="57b139399ec70c37ef9e69772663cf4e" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#88caafc001655d21b380a513b0cddf12">state_t</a>* <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#57b139399ec70c37ef9e69772663cf4e">state</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00045">45</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00149">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpAttackNode()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="14a4984804645a0adfc23a57cc46f05b"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::table" ref="14a4984804645a0adfc23a57cc46f05b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Table&amp; <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#14a4984804645a0adfc23a57cc46f05b">table</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00046">46</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::getTable()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00149">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpAttackNode()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="baafbb9be11e6cceace6e82223997740"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::fixed_searcher" ref="baafbb9be11e6cceace6e82223997740" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html">FixedDepthSearcher</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#baafbb9be11e6cceace6e82223997740">fixed_searcher</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="9a9d1d01e79d68831154f276aba7bb24"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::key" ref="9a9d1d01e79d68831154f276aba7bb24" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">HashKey <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#9a9d1d01e79d68831154f276aba7bb24">key</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00048">48</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0554efaf5a46645540354442b3437bd7"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::path" ref="0554efaf5a46645540354442b3437bd7" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#0554efaf5a46645540354442b3437bd7">path</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00049">49</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a033a9f4721e0536e812fb10025a323"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::depth" ref="7a033a9f4721e0536e812fb10025a323" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#7a033a9f4721e0536e812fb10025a323">depth</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00050">50</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="809e14a890eeff578e7531d32ee2f923"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::node_count" ref="809e14a890eeff578e7531d32ee2f923" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#809e14a890eeff578e7531d32ee2f923">node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+現在の探索で消費したノード数 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00052">52</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00209">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::attack()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00061">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::clearNodeCount()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00576">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::defense()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="eb8cc1fbbbee35048dfe2b5672c0d79a"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::search_node_limit" ref="eb8cc1fbbbee35048dfe2b5672c0d79a" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#eb8cc1fbbbee35048dfe2b5672c0d79a">search_node_limit</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+現在の探索で消費可能なノード数 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00054">54</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00140">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::exceedNodeCount()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="3a8603d06c882f034fb4565b586c7bc7"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::total_node_count" ref="3a8603d06c882f034fb4565b586c7bc7" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#3a8603d06c882f034fb4565b586c7bc7">total_node_count</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+objectが生成されてから消費したノード数 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00056">56</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8h-source.html#l00061">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::clearNodeCount()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00069">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeCount()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a76b27085ee99efbddd6f5e4f8df2f8b"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::total_node_limit" ref="a76b27085ee99efbddd6f5e4f8df2f8b" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#a76b27085ee99efbddd6f5e4f8df2f8b">total_node_limit</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+objectが生成されてから消費可能なノード数 
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00058">58</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00833">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00920">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00070">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::totalNodeLimit()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="4648177cdcfc4be1ce82fd33b0d945d1"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::verbose_destructor" ref="4648177cdcfc4be1ce82fd33b0d945d1" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#4648177cdcfc4be1ce82fd33b0d945d1">verbose_destructor</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8h-source.html#l00072">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setVerbose()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00071">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::verbose()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="906dec24b10a016332f31d5aaf753478"></a><!-- doxytag: member="osl::checkmate::CheckmateSearcher::attacker" ref="906dec24b10a016332f31d5aaf753478" args="" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Table = CheckHashTable, class HEstimator = LibertyEstimator, class CostEstimator = PieceCost&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html">osl::checkmate::CheckmateSearcher</a>&lt; Table, HEstimator, CostEstimator &gt;::<a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html#906dec24b10a016332f31d5aaf753478">attacker</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a> の <a class="el" href="checkmateSearcher_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="checkmateSearcher_8tcc-source.html#l00119">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::CheckmateSearcher()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00085">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasCheckmateMove()</a>, <a class="el" href="checkmateSearcher_8h-source.html#l00107">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::hasEscapeMove()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00149">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpAttackNode()</a>, <a class="el" href="checkmateSearcher_8tcc-source.html#l00505">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::setUpDefenseNode()</a>, と <a class="el" href="checkmateSearcher_8tcc-source.html#l00129">osl::checkmate::CheckmateSearcher&lt; Table, HEstimator, CostEstimator &gt;::~CheckmateSearcher()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="checkmateSearcher_8h-source.html">checkmateSearcher.h</a><li><a class="el" href="checkmateSearcher_8tcc-source.html">checkmateSearcher.tcc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

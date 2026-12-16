@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>boardBitMask.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>boardBitMask.h</h1><a href="boardBitMask_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* boardBitMask.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _BOARD_BIT_MASK_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _BOARD_BIT_MASK_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="position_8h.html">osl/position.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="carray2d_8h.html">osl/misc/carray2d.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>effect
+<a name="l00013"></a>00013 {
+<a name="l00018"></a>00018 <span class="preprocessor">#ifdef USE_XMM</span>
+<a name="l00019"></a>00019 <span class="preprocessor"></span>    <span class="keyword">typedef</span> <span class="keywordtype">int</span> v4sf __attribute__ ((mode(V4SF))); <span class="comment">// works</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#endif</span>
+<a name="l00021"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html">00021</a> <span class="preprocessor"></span>  <span class="keyword">struct </span><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>{
+<a name="l00022"></a>00022 <span class="preprocessor">#ifdef USE_XMM</span>
+<a name="l00023"></a>00023 <span class="preprocessor"></span>    <span class="keyword">union </span>{
+<a name="l00024"></a>00024       v4sf xmm;
+<a name="l00025"></a>00025       CArray&lt;unsigned long long,2&gt; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>;
+<a name="l00026"></a>00026       CArray&lt;unsigned char,16&gt; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#abfca1409a3bb525a06da08d876821f9">bMask</a>;
+<a name="l00027"></a>00027     };
+<a name="l00028"></a>00028 <span class="preprocessor">#else</span>
+<a name="l00029"></a>00029 <span class="preprocessor"></span>    <span class="keyword">union </span>{
+<a name="l00030"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">00030</a>       CArray&lt;unsigned long long,2&gt; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>;
+<a name="l00031"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#abfca1409a3bb525a06da08d876821f9">00031</a>       CArray&lt;unsigned char,16&gt; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#abfca1409a3bb525a06da08d876821f9">bMask</a>;
+<a name="l00032"></a>00032     };
+<a name="l00033"></a>00033 <span class="preprocessor">#endif</span>
+<a name="l00034"></a>00034 <span class="preprocessor"></span>    <span class="keyword">friend</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#252a15a84762bba6d6bd3416d51d8b88">operator&amp;=</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; lhs,<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; rhs);
+<a name="l00035"></a>00035     <span class="keyword">friend</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#f7245211e1d4e788ca5b2237a85b9676">operator^=</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; lhs,<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; rhs);
+<a name="l00036"></a>00036     <span class="keyword">friend</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#e199884a92e3249f5cf67e10bef798f5">operator^</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; src1,<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; src2);
+<a name="l00037"></a>00037   <span class="keyword">public</span>:
+<a name="l00038"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#db2210e74cf97147f3929f8d376ad30a">00038</a>     <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#db2210e74cf97147f3929f8d376ad30a">BoardBitMask</a>(){}
+<a name="l00039"></a>00039     <span class="keyword">template</span>&lt;<span class="keyword">class</span> State&gt;
+<a name="l00040"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#c59503e44f9dffe668703b524ceec841">00040</a>     <span class="keyword">explicit</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#db2210e74cf97147f3929f8d376ad30a">BoardBitMask</a>(<a class="code" href="structState.html">State</a> <span class="keyword">const</span>&amp; st){
+<a name="l00041"></a>00041       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#05165e0db6badf9092c21a862adfee16" title="すべてのビットが0のものを作る">clearAll</a>();
+<a name="l00042"></a>00042       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> y=1;y&lt;=9;y++){
+<a name="l00043"></a>00043         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> x=1;x&lt;=9;x++){
+<a name="l00044"></a>00044           <a class="code" href="classosl_1_1Position.html">Position</a> position(x,y);
+<a name="l00045"></a>00045           <span class="keywordflow">if</span> (st.getPieceAt(position).isEmpty())
+<a name="l00046"></a>00046             <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#20cd886247bbc4faea48e56328438d52">setBit</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#498edad119294be7b26a4d104ccfaefa" title="0-8 11-19 22-30 33-41 44-52 55-63 66-74 77-85 88-96 でやってみる 香車と角の利きをなんとかするアイデ･...">positionToOffset</a>(position));
+<a name="l00047"></a>00047         }
+<a name="l00048"></a>00048       }
+<a name="l00049"></a>00049     }
+<a name="l00053"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#05165e0db6badf9092c21a862adfee16">00053</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#05165e0db6badf9092c21a862adfee16" title="すべてのビットが0のものを作る">clearAll</a>(){<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0]=<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1]=0ull;}
+<a name="l00054"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#b0a81b348e51348945a6459432f896af">00054</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#b0a81b348e51348945a6459432f896af">setAll</a>(){<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0]=<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1]=<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(-1ll);}
+<a name="l00062"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#498edad119294be7b26a4d104ccfaefa">00062</a>     <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#498edad119294be7b26a4d104ccfaefa" title="0-8 11-19 22-30 33-41 44-52 55-63 66-74 77-85 88-96 でやってみる 香車と角の利きをなんとかするアイデ･...">positionToOffset</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos){
+<a name="l00063"></a>00063       assert(pos.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00064"></a>00064       <span class="keyword">const</span> <span class="keywordtype">int</span> x=pos.<a class="code" href="classosl_1_1Position.html#020126b1b4dd23b7f7fb3af1c8190a4f" title="将棋としてのX座標を返す.">x</a>();
+<a name="l00065"></a>00065       <span class="keyword">const</span> <span class="keywordtype">int</span> y=pos.<a class="code" href="classosl_1_1Position.html#dc2b0f441d3d4811c345951991ffbc4a" title="将棋としてのY座標を返す.">y</a>();
+<a name="l00066"></a>00066       <span class="keywordflow">return</span> (x-1)*11+(y-1);
+<a name="l00067"></a>00067     }
+<a name="l00071"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#20cd886247bbc4faea48e56328438d52">00071</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#20cd886247bbc4faea48e56328438d52">setBit</a>(<span class="keywordtype">int</span> offset){
+<a name="l00072"></a>00072       assert(0&lt;=offset &amp;&amp; offset&lt;=96);
+<a name="l00073"></a>00073       <span class="keywordtype">int</span> index=offset&gt;&gt;6;
+<a name="l00074"></a>00074       <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> tmpMask=1ull&lt;&lt;(offset&amp;63);
+<a name="l00075"></a>00075       assert((index == 0) || (index == 1));
+<a name="l00076"></a>00076       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[index]|= tmpMask;
+<a name="l00077"></a>00077     }
+<a name="l00078"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#1ccb2ccba6e5533b7d833d5c1faaa807">00078</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#20cd886247bbc4faea48e56328438d52">setBit</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos){
+<a name="l00079"></a>00079       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#20cd886247bbc4faea48e56328438d52">setBit</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#498edad119294be7b26a4d104ccfaefa" title="0-8 11-19 22-30 33-41 44-52 55-63 66-74 77-85 88-96 でやってみる 香車と角の利きをなんとかするアイデ･...">positionToOffset</a>(pos));
+<a name="l00080"></a>00080     }
+<a name="l00084"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#1289ae8c15d19f1db8eeb8eb6b88ba19">00084</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#1289ae8c15d19f1db8eeb8eb6b88ba19">clearBit</a>(<span class="keywordtype">int</span> offset){
+<a name="l00085"></a>00085       assert(0&lt;=offset &amp;&amp; offset&lt;=96);
+<a name="l00086"></a>00086       <span class="keywordtype">int</span> index=offset&gt;&gt;6;
+<a name="l00087"></a>00087       <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> tmpMask=1ull&lt;&lt;(offset&amp;63);
+<a name="l00088"></a>00088       assert((index == 0) || (index == 1));
+<a name="l00089"></a>00089       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[index]&amp;= ~tmpMask;
+<a name="l00090"></a>00090     }
+<a name="l00091"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#aba5cf4ec61015afbdf29a34824d9697">00091</a>     <span class="keywordtype">void</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#1289ae8c15d19f1db8eeb8eb6b88ba19">clearBit</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos){
+<a name="l00092"></a>00092       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#1289ae8c15d19f1db8eeb8eb6b88ba19">clearBit</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#498edad119294be7b26a4d104ccfaefa" title="0-8 11-19 22-30 33-41 44-52 55-63 66-74 77-85 88-96 でやってみる 香車と角の利きをなんとかするアイデ･...">positionToOffset</a>(pos));
+<a name="l00093"></a>00093     }
+<a name="l00094"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#304be9f63c191197afc61370cedfaa8f">00094</a>     <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#304be9f63c191197afc61370cedfaa8f">isZero</a>()<span class="keyword"> const</span>{
+<a name="l00095"></a>00095       <span class="keywordflow">return</span> (<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0]|<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1])==0ull;
+<a name="l00096"></a>00096     }
+<a name="l00097"></a><a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#310f87e7abc73e501794ddc14a090525">00097</a>     <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#310f87e7abc73e501794ddc14a090525">operator=</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; rhs){
+<a name="l00098"></a>00098       <span class="keywordflow">if</span> (<span class="keyword">this</span> == &amp;rhs)
+<a name="l00099"></a>00099         <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00100"></a>00100       
+<a name="l00101"></a>00101 <span class="preprocessor">#ifdef USE_XMM</span>
+<a name="l00102"></a>00102 <span class="preprocessor"></span>      xmm=rhs.xmm;
+<a name="l00103"></a>00103 <span class="preprocessor">#else</span>
+<a name="l00104"></a>00104 <span class="preprocessor"></span>      <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0]=rhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0];
+<a name="l00105"></a>00105       <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1]=rhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1];
+<a name="l00106"></a>00106 <span class="preprocessor">#endif</span>
+<a name="l00107"></a>00107 <span class="preprocessor"></span>      <span class="keywordflow">return</span> *<span class="keyword">this</span>;
+<a name="l00108"></a>00108     }
+<a name="l00109"></a>00109 
+<a name="l00110"></a>00110   };
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112                       
+<a name="l00113"></a><a class="code" href="namespaceosl_1_1effect.html">00113</a>   <span class="keyword">inline</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="namespaceosl_1_1effect.html">operator^=</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; lhs,<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; rhs){
+<a name="l00114"></a>00114 <span class="preprocessor">#ifdef USE_XMM</span>
+<a name="l00115"></a>00115 <span class="preprocessor"></span>    lhs.xmm=__builtin_ia32_xorps(lhs.xmm,rhs.xmm);
+<a name="l00116"></a>00116 <span class="preprocessor">#else</span>
+<a name="l00117"></a>00117 <span class="preprocessor"></span>    lhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0]^=rhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0];
+<a name="l00118"></a>00118     lhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1]^=rhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1];
+<a name="l00119"></a>00119 <span class="preprocessor">#endif</span>
+<a name="l00120"></a>00120 <span class="preprocessor"></span>    <span class="keywordflow">return</span> lhs;
+<a name="l00121"></a>00121   }
+<a name="l00122"></a>00122 
+<a name="l00123"></a><a class="code" href="namespaceosl_1_1effect.html">00123</a>   <span class="keyword">inline</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <a class="code" href="namespaceosl_1_1effect.html">operator^</a>(<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; lhs,<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> <span class="keyword">const</span>&amp; rhs){
+<a name="l00124"></a>00124 <span class="preprocessor">#ifdef USE_XMM</span>
+<a name="l00125"></a>00125 <span class="preprocessor"></span>    <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> ret=lhs;
+<a name="l00126"></a>00126     ret.xmm=__builtin_ia32_xorps(lhs.xmm,rhs.xmm);
+<a name="l00127"></a>00127     <span class="keywordflow">return</span> ret;
+<a name="l00128"></a>00128 <span class="preprocessor">#else</span>
+<a name="l00129"></a>00129 <span class="preprocessor"></span>    <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a> ret=lhs;
+<a name="l00130"></a>00130     ret.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0]^=rhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[0];
+<a name="l00131"></a>00131     ret.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1]^=rhs.<a class="code" href="structosl_1_1effect_1_1BoardBitMask.html#fec4c400b1712a704cd3d3db6ae4b10e">mask</a>[1];
+<a name="l00132"></a>00132     <span class="keywordflow">return</span> ret;
+<a name="l00133"></a>00133 <span class="preprocessor">#endif</span>
+<a name="l00134"></a>00134 <span class="preprocessor"></span>  }
+<a name="l00135"></a>00135   std::ostream&amp; <a class="code" href="namespaceosl_1_1effect.html">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,BoardBitMask <span class="keyword">const</span>&amp; boardBitMask);
+<a name="l00136"></a>00136 
+<a name="l00137"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html">00137</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html">BoardBitMaskTable</a>{
+<a name="l00138"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#f3ffe1a00085a986f1ad8c737ed6e11c">00138</a>     CArray&lt;BoardBitMask, Position::SIZE&gt; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#f3ffe1a00085a986f1ad8c737ed6e11c">maskOfPosition</a>;
+<a name="l00143"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#8a62281d38f2504afd4ba1f68ca5d1cc">00143</a>     CArray2d&lt;BoardBitMask,Position::SIZE,Position::SIZE&gt; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#8a62281d38f2504afd4ba1f68ca5d1cc" title="lanceに関しては作らなくても良いかも lanceBetweenMask[from][to] が non all 0 なら黒からの利きがある...">rookBetweenMask</a>;
+<a name="l00147"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#2b556ba6f4b23e9f458277747055befa">00147</a>     CArray2d&lt;BoardBitMask, Position::SIZE,Position::SIZE&gt; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#2b556ba6f4b23e9f458277747055befa">lanceBetweenMask</a>;
+<a name="l00148"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#2aab7f96b26935b5c584b554a55a3bc7">00148</a>     CArray2d&lt;BoardBitMask, Position::SIZE,Position::SIZE&gt; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#2aab7f96b26935b5c584b554a55a3bc7">bishopBetweenMask</a>;
+<a name="l00149"></a>00149   <span class="keyword">private</span>:
+<a name="l00150"></a>00150     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#423cc5eacad9eb8173d755e40bd93aa5">initMaskOfPosition</a>();
+<a name="l00151"></a>00151     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#fe371e18e35e3bb53b69a7708501423a">initBetweenMask</a>();
+<a name="l00152"></a>00152   <span class="keyword">public</span>:
+<a name="l00153"></a>00153     <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#c104f0252e536fc6f24f978c4d5c3c8d">BoardBitMaskTable</a>();
+<a name="l00154"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#fb22c15c25602937df0cfb00aa9c83ea">00154</a>     <span class="keyword">const</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#fb22c15c25602937df0cfb00aa9c83ea">getMask</a>(<a class="code" href="classosl_1_1Position.html">Position</a> pos)<span class="keyword"> const</span>{
+<a name="l00155"></a>00155       assert(pos.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00156"></a>00156       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#f3ffe1a00085a986f1ad8c737ed6e11c">maskOfPosition</a>[pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()];
+<a name="l00157"></a>00157     }
+<a name="l00158"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#add7a14cf3bb1859a31c43c085e9f0ab">00158</a>     <span class="keyword">const</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#add7a14cf3bb1859a31c43c085e9f0ab">getRookMask</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00159"></a>00159       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00160"></a>00160       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#8a62281d38f2504afd4ba1f68ca5d1cc" title="lanceに関しては作らなくても良いかも lanceBetweenMask[from][to] が non all 0 なら黒からの利きがある...">rookBetweenMask</a>[from.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()][to.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()];
+<a name="l00161"></a>00161     }
+<a name="l00162"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#8de9d0d4176fc2782d50f14759863fe4">00162</a>     <span class="keyword">const</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#8de9d0d4176fc2782d50f14759863fe4">getBishopMask</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00163"></a>00163       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00164"></a>00164       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#2aab7f96b26935b5c584b554a55a3bc7">bishopBetweenMask</a>[from.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()][to.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()];
+<a name="l00165"></a>00165     }
+<a name="l00166"></a><a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#3519aba64f6ed81e104d55335d65d919">00166</a>     <span class="keyword">const</span> <a class="code" href="structosl_1_1effect_1_1BoardBitMask.html" title="SSE2も可なのだが，あまり良い方法が見つからない">BoardBitMask</a>&amp; <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#3519aba64f6ed81e104d55335d65d919">getLanceMask</a>(<a class="code" href="classosl_1_1Position.html">Position</a> from,<a class="code" href="classosl_1_1Position.html">Position</a> to)<span class="keyword"> const</span>{
+<a name="l00167"></a>00167       assert(from.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>() &amp;&amp; to.<a class="code" href="classosl_1_1Position.html#d504593acab58a33c7327d3dd7dc0651" title="盤面上を表すかどうかの判定． 1&amp;lt;=x() &amp;amp;&amp;amp; x()&amp;lt;=9 &amp;amp;&amp;amp; 1&amp;lt;=y()...">isOnBoard</a>());
+<a name="l00168"></a>00168       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1effect_1_1BoardBitMaskTable.html#2b556ba6f4b23e9f458277747055befa">lanceBetweenMask</a>[from.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()][to.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()];
+<a name="l00169"></a>00169     }
+<a name="l00170"></a>00170   };
+<a name="l00171"></a>00171 <span class="preprocessor">#if 0</span>
+<a name="l00172"></a>00172 <span class="preprocessor"></span>  <span class="comment">// テーブル削除予定</span>
+<a name="l00173"></a>00173   <span class="keyword">extern</span> <span class="keyword">const</span> BoardBitMaskTable Board_Bit_Mask_Table;
+<a name="l00174"></a>00174 <span class="preprocessor">#endif</span>
+<a name="l00175"></a>00175 <span class="preprocessor"></span>} <span class="comment">// namespace effect</span>
+<a name="l00176"></a>00176 } <span class="comment">// namespace osl</span>
+<a name="l00177"></a>00177 <span class="preprocessor">#endif // _BOARD_BIT_MASK_H</span>
+<a name="l00178"></a>00178 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00179"></a>00179 <span class="comment">// ;;; mode:c++</span>
+<a name="l00180"></a>00180 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00181"></a>00181 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

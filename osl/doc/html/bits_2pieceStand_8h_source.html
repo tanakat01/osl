@@ -1,0 +1,301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>pieceStand.h ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>pieceStand.h</h1>  </div>
+</div>
+<div class="contents">
+<a href="bits_2pieceStand_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* pieceStand.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef OSL_PIECESTAND_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define OSL_PIECESTAND_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span><span class="preprocessor">#include &quot;<a class="code" href="basic__type_8h.html">osl/basic_type.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="container_8h.html">osl/container.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">class </span>SimpleState;
+<a name="l00037"></a><a class="code" href="classosl_1_1PieceStand.html">00037</a>   <span class="keyword">class </span><a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>
+<a name="l00038"></a>00038   {
+<a name="l00039"></a>00039   <span class="keyword">public</span>:
+<a name="l00041"></a><a class="code" href="classosl_1_1PieceStand.html#ace47703cb0fb7a3f1f3f399d19c176bf">00041</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;Ptype,7&gt;</a> <a class="code" href="classosl_1_1PieceStand.html#ace47703cb0fb7a3f1f3f399d19c176bf" title="持駒の表示で良く使われる順番.">order</a>;
+<a name="l00042"></a><a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">00042</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a> = 0x48822224;
+<a name="l00043"></a>00043   <span class="keyword">private</span>:
+<a name="l00044"></a><a class="code" href="classosl_1_1PieceStand.html#a056d0ff09bf6cf1a5dd84c22353337ba">00044</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,PTYPE_MAX+1&gt;</a> <a class="code" href="classosl_1_1PieceStand.html#a056d0ff09bf6cf1a5dd84c22353337ba">shift</a>;
+<a name="l00045"></a><a class="code" href="classosl_1_1PieceStand.html#a4aa4882d7b5fa1b0529b53f3adc3e930">00045</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">CArray&lt;unsigned char,PTYPE_MAX+1&gt;</a> <a class="code" href="classosl_1_1PieceStand.html#a4aa4882d7b5fa1b0529b53f3adc3e930">mask</a>;
+<a name="l00046"></a><a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">00046</a>     <span class="keyword">mutable</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>;
+<a name="l00047"></a>00047   <span class="keyword">public</span>:
+<a name="l00048"></a><a class="code" href="classosl_1_1PieceStand.html#a80aa6fbb3663b51bc74ffed69c1df60d">00048</a>     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1PieceStand.html#a80aa6fbb3663b51bc74ffed69c1df60d">PieceStand</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> value=0) : <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>(value)
+<a name="l00049"></a>00049     {
+<a name="l00050"></a>00050     }
+<a name="l00051"></a>00051     <span class="keyword">explicit</span> <a class="code" href="classosl_1_1PieceStand.html#a80aa6fbb3663b51bc74ffed69c1df60d">PieceStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1SimpleState.html">SimpleState</a>&amp;);
+<a name="l00052"></a><a class="code" href="classosl_1_1PieceStand.html#afab225ef7af449c6db4d67306cd12292">00052</a>     <a class="code" href="classosl_1_1PieceStand.html#a80aa6fbb3663b51bc74ffed69c1df60d">PieceStand</a>(<span class="keywordtype">int</span> pawnCount, <span class="keywordtype">int</span> lanceCount, 
+<a name="l00053"></a>00053                <span class="keywordtype">int</span> knightCount, <span class="keywordtype">int</span> silverCount,
+<a name="l00054"></a>00054                <span class="keywordtype">int</span> goldCount, <span class="keywordtype">int</span> bishopCount,
+<a name="l00055"></a>00055                <span class="keywordtype">int</span> rookCount, <span class="keywordtype">int</span> kingCount) 
+<a name="l00056"></a>00056       : <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>(0)
+<a name="l00057"></a>00057     {
+<a name="l00058"></a>00058       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">PAWN</a>, pawnCount);
+<a name="l00059"></a>00059       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>, lanceCount);
+<a name="l00060"></a>00060       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a88d702c2a2b5853b95bb002c3753f78a">KNIGHT</a>, knightCount);
+<a name="l00061"></a>00061       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a9833213a170425466076fa75beeab588">SILVER</a>, silverCount);
+<a name="l00062"></a>00062       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ac2d875c23ac57cb33f08f0ca4c4f5f04">GOLD</a>, goldCount);
+<a name="l00063"></a>00063       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>, bishopCount);
+<a name="l00064"></a>00064       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>, rookCount);
+<a name="l00065"></a>00065       <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a76f0ad48ebf870acf30ca5db728842d4">KING</a>, kingCount);
+<a name="l00066"></a>00066     }
+<a name="l00067"></a>00067 
+<a name="l00068"></a><a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">00068</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> type, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> num=1)
+<a name="l00069"></a>00069     {
+<a name="l00070"></a>00070       assert(<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>(type));
+<a name="l00071"></a>00071       assert(num == (num &amp; <a class="code" href="classosl_1_1PieceStand.html#a4aa4882d7b5fa1b0529b53f3adc3e930">mask</a>[type]));
+<a name="l00072"></a>00072       <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> += (num &lt;&lt; (<a class="code" href="classosl_1_1PieceStand.html#a056d0ff09bf6cf1a5dd84c22353337ba">shift</a>[type]));
+<a name="l00073"></a>00073       assert(<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>() == 0);       <span class="comment">// overflow 検出</span>
+<a name="l00074"></a>00074     }    
+<a name="l00075"></a><a class="code" href="classosl_1_1PieceStand.html#acf3e68eebecd63ce399c3ae770107373">00075</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#acf3e68eebecd63ce399c3ae770107373">sub</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> type, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> num=1)
+<a name="l00076"></a>00076     {
+<a name="l00077"></a>00077       assert(<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">isBasic</a>(type));
+<a name="l00078"></a>00078       assert(num == (num &amp; <a class="code" href="classosl_1_1PieceStand.html#a4aa4882d7b5fa1b0529b53f3adc3e930">mask</a>[type]));
+<a name="l00079"></a>00079       assert(<span class="keyword">get</span>(type) &gt;= num);
+<a name="l00080"></a>00080       <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> -= (num &lt;&lt; (<a class="code" href="classosl_1_1PieceStand.html#a056d0ff09bf6cf1a5dd84c22353337ba">shift</a>[type]));
+<a name="l00081"></a>00081     }
+<a name="l00082"></a>00082 
+<a name="l00087"></a>00087     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#a4a6aa9f74608a3bcb5161c8294021b5e" title="加算可能なら加える.">tryAdd</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> type);
+<a name="l00088"></a>00088     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#a78170a17147811ea806ca496ab6e2f22">canAdd</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> type) <span class="keyword">const</span>;
+<a name="l00092"></a><a class="code" href="classosl_1_1PieceStand.html#a4ec705c15bbf897218a597e9d8552be8">00092</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#a4ec705c15bbf897218a597e9d8552be8" title="1枚以上持っていれば減らす">trySub</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> type)
+<a name="l00093"></a>00093     {
+<a name="l00094"></a>00094       <span class="keywordflow">if</span> (<span class="keyword">get</span>(type))
+<a name="l00095"></a>00095         <a class="code" href="classosl_1_1PieceStand.html#acf3e68eebecd63ce399c3ae770107373">sub</a>(type);
+<a name="l00096"></a>00096     }
+<a name="l00097"></a>00097 
+<a name="l00101"></a>00101     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#a0d9d705f89fd6cd82ecabd259e19acbb" title="一種類の駒しかない">atMostOneKind</a>() <span class="keyword">const</span>;
+<a name="l00102"></a>00102 
+<a name="l00108"></a><a class="code" href="classosl_1_1PieceStand.html#abf64b253f0ab56f1bf3b37bf23802ffe">00108</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#abf64b253f0ab56f1bf3b37bf23802ffe" title="pieceStand同士の加算，減算.">addAtmostOnePiece</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <span class="keyword">const</span>&amp; ps){
+<a name="l00109"></a>00109 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00110"></a>00110 <span class="preprocessor"></span>      <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> copy(*<span class="keyword">this</span>);
+<a name="l00111"></a>00111 <span class="preprocessor">#endif</span>
+<a name="l00112"></a>00112 <span class="preprocessor"></span>      assert(! ps.<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>());
+<a name="l00113"></a>00113       assert(ps.<a class="code" href="classosl_1_1PieceStand.html#a0d9d705f89fd6cd82ecabd259e19acbb" title="一種類の駒しかない">atMostOneKind</a>());
+<a name="l00114"></a>00114       <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> += ps.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>();
+<a name="l00115"></a>00115       assert(<a class="code" href="classosl_1_1PieceStand.html#a9a500b9b8c9e33003f7b481aeb833ff4">carryUnchangedAfterAdd</a>(copy, ps));
+<a name="l00116"></a>00116     }
+<a name="l00117"></a>00117 
+<a name="l00118"></a><a class="code" href="classosl_1_1PieceStand.html#a5171819cd7c23e2881995ef3087e4d8d">00118</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#a5171819cd7c23e2881995ef3087e4d8d">subAtmostOnePiece</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <span class="keyword">const</span>&amp; ps){
+<a name="l00119"></a>00119 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00120"></a>00120 <span class="preprocessor"></span>      <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> copy(*<span class="keyword">this</span>);
+<a name="l00121"></a>00121 <span class="preprocessor">#endif</span>
+<a name="l00122"></a>00122 <span class="preprocessor"></span>      assert(! ps.<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>());
+<a name="l00123"></a>00123       assert(ps.<a class="code" href="classosl_1_1PieceStand.html#a0d9d705f89fd6cd82ecabd259e19acbb" title="一種類の駒しかない">atMostOneKind</a>());
+<a name="l00124"></a>00124       <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> -= ps.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>();
+<a name="l00125"></a>00125       assert(<a class="code" href="classosl_1_1PieceStand.html#a454af375c3939119949e0e7b4c3c4ae6">carryUnchangedAfterSub</a>(copy, ps));
+<a name="l00126"></a>00126     }
+<a name="l00127"></a>00127   <span class="keyword">private</span>:
+<a name="l00128"></a>00128     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#a9a500b9b8c9e33003f7b481aeb833ff4">carryUnchangedAfterAdd</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; original, <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; other) <span class="keyword">const</span>;
+<a name="l00129"></a>00129     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#a454af375c3939119949e0e7b4c3c4ae6">carryUnchangedAfterSub</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; original, <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; other) <span class="keyword">const</span>;
+<a name="l00130"></a>00130   <span class="keyword">public</span>:
+<a name="l00131"></a><a class="code" href="classosl_1_1PieceStand.html#a9a8da4554f881611c3012e5c550d1d9e">00131</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <span class="keyword">get</span>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> type) <span class="keyword">const</span>
+<a name="l00132"></a>00132     {
+<a name="l00133"></a>00133       <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> &gt;&gt; (<a class="code" href="classosl_1_1PieceStand.html#a056d0ff09bf6cf1a5dd84c22353337ba">shift</a>[type])) &amp; <a class="code" href="classosl_1_1PieceStand.html#a4aa4882d7b5fa1b0529b53f3adc3e930">mask</a>[type];
+<a name="l00134"></a>00134     }
+<a name="l00135"></a><a class="code" href="classosl_1_1PieceStand.html#a12ea994754e3390b676d8f74a78b9ece">00135</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#a12ea994754e3390b676d8f74a78b9ece">carriesOff</a>()<span class="keyword"> const </span>{ <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> &amp;= (~<a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>); }
+<a name="l00136"></a><a class="code" href="classosl_1_1PieceStand.html#ae476214e4ab0aab079a45610d786267d">00136</a>     <span class="keywordtype">void</span> <a class="code" href="classosl_1_1PieceStand.html#ae476214e4ab0aab079a45610d786267d">carriesOn</a>()<span class="keyword">  const </span>{ <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> |= <a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>; }
+<a name="l00137"></a><a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">00137</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> &amp; <a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>); }
+<a name="l00138"></a><a class="code" href="classosl_1_1PieceStand.html#a26d94a8bbc76dc7c65ddb2d6d94d9e98">00138</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#a26d94a8bbc76dc7c65ddb2d6d94d9e98">isSuperiorOrEqualTo</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> other)<span class="keyword"> const</span>
+<a name="l00139"></a>00139 <span class="keyword">    </span>{
+<a name="l00140"></a>00140       <a class="code" href="classosl_1_1PieceStand.html#ae476214e4ab0aab079a45610d786267d">carriesOn</a>();
+<a name="l00141"></a>00141       other.<a class="code" href="classosl_1_1PieceStand.html#a12ea994754e3390b676d8f74a78b9ece">carriesOff</a>();
+<a name="l00142"></a>00142       <span class="keyword">const</span> <span class="keywordtype">bool</span> result = (((<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a> - other.<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>) &amp; <a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>) == <a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>);
+<a name="l00143"></a>00143       <a class="code" href="classosl_1_1PieceStand.html#a12ea994754e3390b676d8f74a78b9ece">carriesOff</a>();
+<a name="l00144"></a>00144       <span class="keywordflow">return</span> result;
+<a name="l00145"></a>00145     }
+<a name="l00150"></a>00150     <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00151"></a><a class="code" href="classosl_1_1PieceStand.html#ab6c18d87206ae26b5cf0794e2676c9a8">00151</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#ab6c18d87206ae26b5cf0794e2676c9a8" title="this と other が BLACK の持駒と考えた時に， this の方が同じか沢山持っていれば真.">hasMoreThan</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> other)<span class="keyword"> const</span>
+<a name="l00152"></a>00152 <span class="keyword">    </span>{
+<a name="l00153"></a>00153       <span class="keywordflow">if</span> (P == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>)
+<a name="l00154"></a>00154         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a26d94a8bbc76dc7c65ddb2d6d94d9e98">isSuperiorOrEqualTo</a>(other);
+<a name="l00155"></a>00155       <span class="keywordflow">else</span>
+<a name="l00156"></a>00156         <span class="keywordflow">return</span> other.<a class="code" href="classosl_1_1PieceStand.html#a26d94a8bbc76dc7c65ddb2d6d94d9e98">isSuperiorOrEqualTo</a>(*<span class="keyword">this</span>);
+<a name="l00157"></a>00157     }
+<a name="l00158"></a><a class="code" href="classosl_1_1PieceStand.html#a7424543e43937f9dc5130ef0335ac00f">00158</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#ab6c18d87206ae26b5cf0794e2676c9a8" title="this と other が BLACK の持駒と考えた時に， this の方が同じか沢山持っていれば真.">hasMoreThan</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> P, <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> other)<span class="keyword"> const</span>
+<a name="l00159"></a>00159 <span class="keyword">    </span>{
+<a name="l00160"></a>00160       <span class="keywordflow">if</span> (P == <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>)
+<a name="l00161"></a>00161         <span class="keywordflow">return</span> hasMoreThan&lt;BLACK&gt;(other);
+<a name="l00162"></a>00162       <span class="keywordflow">else</span>
+<a name="l00163"></a>00163         <span class="keywordflow">return</span> hasMoreThan&lt;WHITE&gt;(other);
+<a name="l00164"></a>00164     }
+<a name="l00165"></a><a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">00165</a>     <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>; }
+<a name="l00167"></a><a class="code" href="classosl_1_1PieceStand.html#af014907403aadd153bb0d314c3c405e3">00167</a>     <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1PieceStand.html#af014907403aadd153bb0d314c3c405e3" title="どれかの駒を一枚でも持っている">any</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>; }
+<a name="l00171"></a><a class="code" href="classosl_1_1PieceStand.html#ab14c6da264a7c861e0cd7f379e20d0b4">00171</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1PieceStand.html#ab14c6da264a7c861e0cd7f379e20d0b4" title="種類毎に this と other の持駒の多い方を取る">max</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> other)<span class="keyword"> const</span>
+<a name="l00172"></a>00172 <span class="keyword">    </span>{
+<a name="l00173"></a>00173       <span class="comment">// other以上の数持っているptypeに対応するcarryが1になる．</span>
+<a name="l00174"></a>00174       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask0 = ((<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>|<a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>)-other.<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>) &amp; <a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>;
+<a name="l00175"></a>00175       <span class="comment">// ROOK BISHOP KING用のMASKを作る</span>
+<a name="l00176"></a>00176       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> my_mask = mask0-((mask0&amp;0x40000024)&gt;&gt;2);
+<a name="l00177"></a>00177       <span class="comment">// GOLD SILVER KNIGHT LANCE用のMASKを作る</span>
+<a name="l00178"></a>00178       my_mask -= (mask0&amp;0x08022200)&gt;&gt;3;
+<a name="l00179"></a>00179       <span class="comment">// PAWN用のMASKのみ残す</span>
+<a name="l00180"></a>00180       my_mask -= (mask0&amp;0x00800000)&gt;&gt;5;
+<a name="l00181"></a>00181       <span class="comment">// my_mask が1のptypeの数は自分から，0のptypeはotherのところの値を</span>
+<a name="l00182"></a>00182       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a80aa6fbb3663b51bc74ffed69c1df60d">PieceStand</a>((<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>&amp;my_mask)|(other.<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>&amp;~my_mask));
+<a name="l00183"></a>00183     }     
+<a name="l00187"></a><a class="code" href="classosl_1_1PieceStand.html#acc4f6f4c7da0915a24dc4a4998ac54cf">00187</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1PieceStand.html#acc4f6f4c7da0915a24dc4a4998ac54cf" title="種類毎に this と other の持駒の多い方を取る (max のalternative)">max2</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> other)<span class="keyword"> const</span>
+<a name="l00188"></a>00188 <span class="keyword">    </span>{
+<a name="l00189"></a>00189       <span class="comment">// other以上の数持っているptypeに対応するcarryが1になる．</span>
+<a name="l00190"></a>00190       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> diff0=((<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>|<a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>)-other.<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>);
+<a name="l00191"></a>00191       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask0=diff0&amp;<a class="code" href="classosl_1_1PieceStand.html#a17487b0a8ef9d21bd90855a450d8da1f">carryMask</a>;
+<a name="l00192"></a>00192 
+<a name="l00193"></a>00193       <span class="comment">// ROOK BISHOP KING GOLD SILVER KNIGHT LANCE用のMASKを作る</span>
+<a name="l00194"></a>00194       <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask02=(mask0&amp;0x40000024u)+(mask0&amp;0x48022224u);
+<a name="l00195"></a>00195       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> my_mask=mask0-(mask02&gt;&gt;3);
+<a name="l00196"></a>00196 
+<a name="l00197"></a>00197       <span class="comment">// PAWN用のMASKのみ残す</span>
+<a name="l00198"></a>00198       my_mask -= (mask0&amp;0x00800000)&gt;&gt;5;
+<a name="l00199"></a>00199       <span class="comment">// my_mask が1のptypeの数は自分から，0のptypeはotherのところの値を</span>
+<a name="l00200"></a>00200       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a80aa6fbb3663b51bc74ffed69c1df60d">PieceStand</a>((other.<a class="code" href="classosl_1_1PieceStand.html#a818511154ca3a20681477fb2805af323">flags</a>+(diff0&amp;my_mask))&amp;~carryMask);
+<a name="l00201"></a>00201     }     
+<a name="l00202"></a>00202 
+<a name="l00203"></a><a class="code" href="classosl_1_1PieceStand.html#a9ebcd3260a3676252564eaf1b2c0c771">00203</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1PieceStand.html#a9ebcd3260a3676252564eaf1b2c0c771">nextStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00204"></a>00204 <span class="keyword">    </span>{
+<a name="l00205"></a>00205       assert(move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00206"></a>00206       <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> result = *<span class="keyword">this</span>;
+<a name="l00207"></a>00207       <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == pl)
+<a name="l00208"></a>00208       {
+<a name="l00209"></a>00209         <span class="keywordflow">if</span> (<span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>())
+<a name="l00210"></a>00210         {
+<a name="l00211"></a>00211           result.<a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(<a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す">unpromote</a>(ptype));
+<a name="l00212"></a>00212         }
+<a name="l00213"></a>00213         <span class="keywordflow">else</span> <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>())
+<a name="l00214"></a>00214         {
+<a name="l00215"></a>00215           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>();
+<a name="l00216"></a>00216           assert(<span class="keyword">get</span>(ptype));
+<a name="l00217"></a>00217           result.sub(ptype);
+<a name="l00218"></a>00218         }
+<a name="l00219"></a>00219       }
+<a name="l00220"></a>00220       <span class="keywordflow">return</span> result;
+<a name="l00221"></a>00221     }
+<a name="l00222"></a><a class="code" href="classosl_1_1PieceStand.html#a95c3972d91d659a5369c52bff369a4b7">00222</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1PieceStand.html#a9ebcd3260a3676252564eaf1b2c0c771">nextStand</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00223"></a>00223 <span class="keyword">    </span>{
+<a name="l00224"></a>00224       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a9ebcd3260a3676252564eaf1b2c0c771">nextStand</a>(move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>(), move);
+<a name="l00225"></a>00225     }
+<a name="l00226"></a><a class="code" href="classosl_1_1PieceStand.html#a6b88df557fe682dbfe4310d235b680ed">00226</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1PieceStand.html#a6b88df557fe682dbfe4310d235b680ed">previousStand</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> pl, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00227"></a>00227 <span class="keyword">    </span>{
+<a name="l00228"></a>00228       assert(move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00229"></a>00229       <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> result = *<span class="keyword">this</span>;
+<a name="l00230"></a>00230       <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == pl)
+<a name="l00231"></a>00231       {
+<a name="l00232"></a>00232         <span class="keywordflow">if</span> (<span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>())
+<a name="l00233"></a>00233         {
+<a name="l00234"></a>00234           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> before = <a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す">unpromote</a>(ptype);
+<a name="l00235"></a>00235           assert(<span class="keyword">get</span>(before));
+<a name="l00236"></a>00236           result.sub(before);
+<a name="l00237"></a>00237         }
+<a name="l00238"></a>00238         <span class="keywordflow">else</span> <span class="keywordflow">if</span> (move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>())
+<a name="l00239"></a>00239         {
+<a name="l00240"></a>00240           <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>();
+<a name="l00241"></a>00241           result.add(ptype);
+<a name="l00242"></a>00242         }
+<a name="l00243"></a>00243       }
+<a name="l00244"></a>00244       <span class="keywordflow">return</span> result;
+<a name="l00245"></a>00245     }
+<a name="l00246"></a><a class="code" href="classosl_1_1PieceStand.html#a2edae2e27410ab03a064e691c4df2029">00246</a>     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> <a class="code" href="classosl_1_1PieceStand.html#a6b88df557fe682dbfe4310d235b680ed">previousStand</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00247"></a>00247 <span class="keyword">    </span>{
+<a name="l00248"></a>00248       <span class="keywordflow">return</span> <a class="code" href="classosl_1_1PieceStand.html#a6b88df557fe682dbfe4310d235b680ed">previousStand</a>(move.<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>(), move);
+<a name="l00249"></a>00249     }
+<a name="l00250"></a>00250   };
+<a name="l00251"></a>00251 
+<a name="l00252"></a><a class="code" href="namespaceosl.html#a7f0e89b16e74cdd02c1c30828645ead9">00252</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#afabd164fac062806cc4e0d7ba2eb5e22">operator==</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> l, <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> r)
+<a name="l00253"></a>00253   {
+<a name="l00254"></a>00254     assert(! l.<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>());
+<a name="l00255"></a>00255     assert(! r.<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>());
+<a name="l00256"></a>00256     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>() == r.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>();
+<a name="l00257"></a>00257   }
+<a name="l00258"></a><a class="code" href="namespaceosl.html#ad154e18dcb3041279aa74f8a187a045f">00258</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a9cd837ba0b09d4d0ebdd8184c13fab10">operator!=</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> l, <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> r)
+<a name="l00259"></a>00259   {
+<a name="l00260"></a>00260     <span class="keywordflow">return</span> ! (l == r);
+<a name="l00261"></a>00261   }
+<a name="l00262"></a><a class="code" href="namespaceosl.html#af7335b11c970df2ac2e98319dda7bcb5">00262</a>   <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a74f7938009ee0221be11e6630e87b12b">operator&lt;</a>(<a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> l, <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> r)
+<a name="l00263"></a>00263   {
+<a name="l00264"></a>00264     assert(! l.<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>());
+<a name="l00265"></a>00265     assert(! r.<a class="code" href="classosl_1_1PieceStand.html#ad0ba43c93de78f3adf2957dcd06bdaf3">testCarries</a>());
+<a name="l00266"></a>00266     <span class="keywordflow">return</span> l.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>() &lt; r.<a class="code" href="classosl_1_1PieceStand.html#a56b0783aa8c473460247647ce7160605">getFlags</a>();
+<a name="l00267"></a>00267   }
+<a name="l00268"></a>00268   std::ostream&amp; <a class="code" href="namespaceosl.html#af84199039ceeca10f20a398e5cfb649e">operator&lt;&lt;</a>(std::ostream&amp;, PieceStand l);
+<a name="l00269"></a>00269 
+<a name="l00270"></a><a class="code" href="structosl_1_1PieceStandIO.html">00270</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1PieceStandIO.html">PieceStandIO</a>
+<a name="l00271"></a>00271   {
+<a name="l00275"></a>00275     <span class="keyword">static</span> std::ostream&amp; <a class="code" href="structosl_1_1PieceStandIO.html#a1bf62475ea3a0c9c4e78d3d65750216b" title="持駒の数を空白区切で出力する.">writeNumbers</a>(std::ostream&amp;, <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; stand);
+<a name="l00276"></a>00276     <span class="keyword">static</span> std::istream&amp; <a class="code" href="structosl_1_1PieceStandIO.html#a327d3bb342ed94984f8c3160a6e7d791">readNumbers</a>(std::istream&amp;, <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a>&amp; stand);
+<a name="l00277"></a>00277   };
+<a name="l00278"></a>00278 } <span class="comment">// namespace osl</span>
+<a name="l00279"></a>00279 
+<a name="l00280"></a>00280 <span class="preprocessor">#endif </span><span class="comment">/* OSL_PIECESTAND_H */</span>
+<a name="l00281"></a>00281 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00282"></a>00282 <span class="comment">// ;;; mode:c++</span>
+<a name="l00283"></a>00283 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00284"></a>00284 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:41に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

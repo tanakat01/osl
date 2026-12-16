@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oracleProverLight.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oracleProverLight.h</h1><a href="ntesuki_2oracleProverLight_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oracleProverLight.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _NTESUKI_ORACLE_PROVER_LIGHT_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _NTESUKI_ORACLE_PROVER_LIGHT_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="ntesukiTable_8h.html">osl/ntesuki/ntesukiTable.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="numEffectState_8h.html">osl/state/numEffectState.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="hashKey_8h.html">osl/hash/hashKey.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="player_8h.html">osl/player.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="pathEncoding_8h.html">osl/pathEncoding.h</a>"</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a>00012 <span class="keyword">namespace </span>osl
+<a name="l00013"></a>00013 {
+<a name="l00014"></a>00014   <span class="keyword">namespace </span>ntesuki
+<a name="l00015"></a>00015   {
+<a name="l00016"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html">00016</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html">OracleProverLight</a>
+<a name="l00017"></a>00017     {
+<a name="l00018"></a>00018     <span class="keyword">public</span>:
+<a name="l00019"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#ece3d527f1304b2511b0d3cdc339354c">00019</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord.">NtesukiTable</a> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord.">table_t</a>;
+<a name="l00020"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">00020</a>       <span class="keyword">typedef</span> <a class="code" href="namespaceosl_1_1state.html#b023a4bd7b8f1635e2d91de9ffaadabf">NumEffectState</a> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a>;
+<a name="l00021"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#0c75b0faad112c6e59518ae5d77f3603">00021</a>       <span class="keyword">typedef</span> <a class="code" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class.">NtesukiMoveGenerator</a> <a class="code" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class.">gen_t</a>;
+<a name="l00022"></a>00022     <span class="keyword">private</span>:
+<a name="l00023"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#d03315200da99076fd25589b41940b5d">00023</a>       <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a>&amp; <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#d03315200da99076fd25589b41940b5d">state</a>;
+<a name="l00024"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#30a5affbe8cd82e19fc25b4098a46df0">00024</a>       <a class="code" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class.">gen_t</a> *<a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#30a5affbe8cd82e19fc25b4098a46df0">mg</a>;
+<a name="l00025"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e0e76feb7b2322b0e3b458733fab5515">00025</a>       <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e0e76feb7b2322b0e3b458733fab5515">path</a>;
+<a name="l00026"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#59f774ede5d0a1d3eb87f6d1c720a6b4">00026</a>       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord.">table_t</a>&amp; <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#59f774ede5d0a1d3eb87f6d1c720a6b4">table</a>;
+<a name="l00027"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">00027</a>       <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">isscheme</a>;
+<a name="l00028"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#19512506d024d1eb303df50cfd32c3af">00028</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#19512506d024d1eb303df50cfd32c3af">fixed_search_depth</a>;
+<a name="l00029"></a>00029 
+<a name="l00030"></a>00030       <span class="keyword">template</span>&lt;<span class="keyword">class</span> Searcher, Player P&gt; <span class="keyword">class </span>AttackHelper;
+<a name="l00031"></a>00031       <span class="keyword">template</span>&lt;<span class="keyword">class</span> Searcher, Player P&gt; <span class="keyword">class </span>DefenseHelper;
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033     <span class="keyword">public</span>:
+<a name="l00034"></a><a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#8c6ecb7dd744f8ca22f2a0cd981a3b32">00034</a>       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#8c6ecb7dd744f8ca22f2a0cd981a3b32">OracleProverLight</a>(<a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#214228588806be5b1e06963b99ef2d72">state_t</a>&amp; s,
+<a name="l00035"></a>00035                                  <a class="code" href="structosl_1_1ntesuki_1_1NtesukiMoveGenerator.html" title="ntesuki で使う move generator の base class.">gen_t</a> *g,
+<a name="l00036"></a>00036                                  <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> p,
+<a name="l00037"></a>00037                                  <a class="code" href="classosl_1_1ntesuki_1_1NtesukiTable.html" title="A table to hold ntesukiRecord.">table_t</a>&amp; t,
+<a name="l00038"></a>00038                                  <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac211">NtesukiRecord::ISScheme</a> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">isscheme</a> = <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html#ca8f9eb86e7334a77e5e375d6cdac2113c5ee01ee216dc577100a252c2159810">NtesukiRecord::no_is</a>)
+<a name="l00039"></a>00039         : <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#d03315200da99076fd25589b41940b5d">state</a>(s), <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#30a5affbe8cd82e19fc25b4098a46df0">mg</a>(g), <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e0e76feb7b2322b0e3b458733fab5515">path</a>(p), <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#59f774ede5d0a1d3eb87f6d1c720a6b4">table</a>(t), <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">isscheme</a>(<a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#c23616ce3da5bdc2f4413b5494780c1a">isscheme</a>)
+<a name="l00040"></a>00040       {
+<a name="l00041"></a>00041       }
+<a name="l00042"></a>00042       
+<a name="l00043"></a>00043       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00044"></a>00044       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#6bac2ffffdbb32ae5e1c220b4d0f7d8d">startFromAttack</a>(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a>* record,
+<a name="l00045"></a>00045                            <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a>* record_orig,
+<a name="l00046"></a>00046                            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> pass_left);
+<a name="l00047"></a>00047       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00048"></a>00048       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#e5b43480463ee61218a429720354c661">startFromDefense</a>(<a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a>* record,
+<a name="l00049"></a>00049                             <span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a>* record_orig,
+<a name="l00050"></a>00050                             <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> pass_left);
+<a name="l00051"></a>00051 
+<a name="l00052"></a>00052     <span class="keyword">private</span>:
+<a name="l00053"></a>00053       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00054"></a>00054       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#a776b1b5a707be65c6e511db4e433cf8">attack</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a> *oracle,
+<a name="l00055"></a>00055                   <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> pass_left);
+<a name="l00056"></a>00056       <span class="keyword">template</span> &lt;Player P&gt;
+<a name="l00057"></a>00057       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1ntesuki_1_1OracleProverLight.html#6d46f158bd69e08fb57ff70a04de75a0">defense</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1ntesuki_1_1NtesukiRecord.html" title="ある局面について，その局面を n手すきで探索した場合の 結果を保持しておくクラス.">NtesukiRecord</a> *oracle,
+<a name="l00058"></a>00058                    <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> pass_left);
+<a name="l00059"></a>00059 
+<a name="l00060"></a>00060     };
+<a name="l00061"></a>00061   } <span class="comment">// namespace ntesuki</span>
+<a name="l00062"></a>00062 } <span class="comment">// namespace osl</span>
+<a name="l00063"></a>00063 
+<a name="l00064"></a>00064 <span class="preprocessor">#endif </span><span class="comment">/* _NTESUKI_ORACLE_PROVER_LIGHT_H */</span>
+<a name="l00065"></a>00065 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00066"></a>00066 <span class="comment">// ;;; mode:c++</span>
+<a name="l00067"></a>00067 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00068"></a>00068 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

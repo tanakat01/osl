@@ -1,0 +1,789 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::eval::ml::RookEffectBase</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1eval.html">eval</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1eval_1_1ml.html">ml</a>      </li>
+      <li><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html">osl::eval::ml::RookEffectBase</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pro-static-methods">Static Protected メソッド</a> &#124;
+<a href="#pro-static-attribs">Static Protected 変数</a> &#124;
+<a href="#friends">フレンド</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::eval::ml::RookEffectBase</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::eval::ml::RookEffectBase" -->
+<p><code>#include &lt;<a class="el" href="majorPiece_8h_source.html">majorPiece.h</a>&gt;</code></p>
+<div class="dynheader">
+osl::eval::ml::RookEffectBaseに対する継承グラフ</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1eval_1_1ml_1_1RookEffectBase__inherit__graph.gif" border="0" usemap="#osl_1_1eval_1_1ml_1_1RookEffectBase_inherit__map" alt="Inheritance graph"/></div>
+<map name="osl_1_1eval_1_1ml_1_1RookEffectBase_inherit__map" id="osl_1_1eval_1_1ml_1_1RookEffectBase_inherit__map">
+<area shape="rect" id="node3" href="classosl_1_1eval_1_1ml_1_1RookEffect.html" title="osl::eval::ml::RookEffect" alt="" coords="316,5,487,35"/><area shape="rect" id="node5" href="classosl_1_1eval_1_1ml_1_1RookEffectPieceKingRelative.html" title="osl::eval::ml::RookEffectPieceKingRelative" alt="" coords="260,59,543,88"/><area shape="rect" id="node7" href="classosl_1_1eval_1_1ml_1_1RookPromoteDefense.html" title="osl::eval::ml::RookPromoteDefense" alt="" coords="280,112,523,141"/><area shape="rect" id="node9" href="classosl_1_1eval_1_1ml_1_1RookPromoteDefenseRookH.html" title="osl::eval::ml::RookPromoteDefenseRookH" alt="" coords="260,165,543,195"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+<div class="dynheader">
+osl::eval::ml::RookEffectBaseのコラボレーション図</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1eval_1_1ml_1_1RookEffectBase__coll__graph.gif" border="0" usemap="#osl_1_1eval_1_1ml_1_1RookEffectBase_coll__map" alt="Collaboration graph"/></div>
+<map name="osl_1_1eval_1_1ml_1_1RookEffectBase_coll__map" id="osl_1_1eval_1_1ml_1_1RookEffectBase_coll__map">
+<area shape="rect" id="node2" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 612 \&gt;" alt="" coords="380,25,577,55"/><area shape="rect" id="node4" href="classosl_1_1CArray.html" title="osl::CArray\&lt; T, Capacity \&gt;" alt="" coords="7,127,196,156"/><area shape="rect" id="node6" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 722 \&gt;" alt="" coords="380,92,577,121"/><area shape="rect" id="node9" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 23104 \&gt;" alt="" coords="372,159,585,188"/><area shape="rect" id="node12" href="classosl_1_1CArray.html" title="osl::CArray\&lt; MultiInt, 32 \&gt;" alt="" coords="384,240,573,269"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+
+<p><a href="classosl_1_1eval_1_1ml_1_1RookEffectBase-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#aa50aa7dd65fc9ff8bccd4c1dc970f3c5aa96a626e57212766ad790ae80b1ba0f7">ONE_DIM</a> =  612, 
+<a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#aa50aa7dd65fc9ff8bccd4c1dc970f3c5a371e3c270e2f8f1e18606a87c8889373">DIM</a> =  ONE_DIM * 2
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a781d78b0c92882b0e32ea89f81014719">eval</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state)</td></tr>
+<tr><td colspan="2"><h2><a name="pro-static-methods"></a>
+Static Protected メソッド</h2></td></tr>
+<tr><td class="memTemplParams" colspan="2">template&lt;Player P&gt; </td></tr>
+<tr><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>&nbsp;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a5683ad0da848409459e378f2c818daec">evalOne</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, <a class="el" href="classosl_1_1Square.html">Square</a> rook, <a class="el" href="classosl_1_1Square.html">Square</a> myKing, <a class="el" href="classosl_1_1Square.html">Square</a> opKing, <a class="el" href="classosl_1_1Square.html">Square</a> up, <a class="el" href="classosl_1_1Square.html">Square</a> dp, <a class="el" href="classosl_1_1Square.html">Square</a> rp, <a class="el" href="classosl_1_1Square.html">Square</a> lp, bool isP)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#ad0ce1d6280b4e547eb6747b72e5b3f1a">index</a> (int abs_x_diff, int y_diff, bool horizontal, bool is_promoted)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">(abs_x_diff, y_diff) - 玉を原点とした時の空マスの相対位置 horizontal - 飛車の横利きがある場合 is_promoted - 竜の場合  <a href="#ad0ce1d6280b4e547eb6747b72e5b3f1a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a2fc794aa77a7b105e42f9a8028581c43">index0</a> (int abs_x_diff, int y_diff, <a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeO, bool horizontal, bool promoted)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">黒の飛車(竜)から利きのある駒 (abs_x_diff, y_diff) - 駒を基準にした玉の相対位置 abs_x_diffは絶対値 ptypeO - 駒のptypeO, 白からの場合は反転 horizontal - 飛車の横利きがある場合 is_promoted - 竜の場合  <a href="#a2fc794aa77a7b105e42f9a8028581c43"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#acf8eb9b2ad57529d97d96f91e830de06">index1</a> (<a class="el" href="classosl_1_1Square.html">Square</a> king, <a class="el" href="classosl_1_1Square.html">Square</a> from, <a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeO, bool isP)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">黒の飛車(竜)からの利きのある駒のindex {attack,defense}_{u,r,l,d} へのアクセスに使う from - 駒の位置 king - 玉の位置 ptypeO - 駒の種類，白からの利きの場合は反転． (BLACK,PTYPE_EDGE)もあり得る isP - 竜の場合  <a href="#acf8eb9b2ad57529d97d96f91e830de06"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a181cef2b6426c10b2c1b54749491a509">index1</a> (int x_diff, int y_diff, <a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a> ptypeO, bool isP)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">黒の飛車(竜)からの利きのある駒のindex {attack,defense}_{u,r,l,d} へのアクセスに使う (x_diff, y_diff) - 玉を基準に見た駒の相対位置 ptypeO - 駒の種類，白からの利きの場合は反転． (BLACK,PTYPE_EDGE)もあり得る isP - 竜の場合  <a href="#a181cef2b6426c10b2c1b54749491a509"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#ac2a8f9e312cb8cf4e9a0fc1e8609eeee">index2</a> (<a class="el" href="classosl_1_1Square.html">Square</a> king, <a class="el" href="classosl_1_1Square.html">Square</a> from, bool isP)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">黒の飛車(竜)がある場所は空マスでないのでその分を補正するテーブル {attack,defense}_nospace へのアクセス king - 玉の位置 from - 飛車(竜)の位置 isP - 竜の場合  <a href="#ac2a8f9e312cb8cf4e9a0fc1e8609eeee"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a9597492682bf83d3d0c5579d0c3a42f0">index2</a> (int x_diff, int y_diff, bool isP)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">黒の飛車(竜)がある場所は空マスでないのでその分を補正するテーブル {attack,defense}_nospace へのアクセス (x_diff, y_diff) - 玉を基準にしてみた飛車(竜)の相対位置 isP - 竜の場合  <a href="#a9597492682bf83d3d0c5579d0c3a42f0"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pro-static-attribs"></a>
+Static Protected 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 612 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a2dac0624946a8b7918d0eb0af68ea3e1">attack_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 612 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a90d55c566153b4fa4821787cccf1c95f">defense_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 32 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#ad9efb1d15fe02ed09099fcbbf5ba9b77">piece_table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a3bd7c7426162d9b79028087f3b97935b">attack_u</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a0949cf72080b71e049a97e786f936d98">attack_d</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a4517600cd209f7fbf04895a939b0a840">attack_l</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a55ec3e2d0c4d83356bfbdbe809a3dd95">attack_r</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a24cf67f04b9b9113d009fc24c51f292b">defense_u</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a2475cc888641efedad9f5380883caa4f">defense_d</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#af7efbce5dc855e4eeeb5382dd4fd0ef2">defense_l</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a7318589364adbcf441998a4a3ff76191">defense_r</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 722 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a57b60d48227ecf65f0c4166bec43c735">attack_nospace</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classosl_1_1CArray.html">CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 722 &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a6ece3e5906a17e1df8ab27ac7610fb2a">defense_nospace</a></td></tr>
+<tr><td colspan="2"><h2><a name="friends"></a>
+フレンド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#aa52dcd7153f86c6a3cbb36b70e837700">RookEffectPiece</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00155">155</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="aa50aa7dd65fc9ff8bccd4c1dc970f3c5"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::@67" ref="aa50aa7dd65fc9ff8bccd4c1dc970f3c5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="aa50aa7dd65fc9ff8bccd4c1dc970f3c5aa96a626e57212766ad790ae80b1ba0f7"></a><!-- doxytag: member="ONE_DIM" ref="aa50aa7dd65fc9ff8bccd4c1dc970f3c5aa96a626e57212766ad790ae80b1ba0f7" args="" -->ONE_DIM</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="aa50aa7dd65fc9ff8bccd4c1dc970f3c5a371e3c270e2f8f1e18606a87c8889373"></a><!-- doxytag: member="DIM" ref="aa50aa7dd65fc9ff8bccd4c1dc970f3c5a371e3c270e2f8f1e18606a87c8889373" args="" -->DIM</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00159">159</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a781d78b0c92882b0e32ea89f81014719"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::eval" ref="a781d78b0c92882b0e32ea89f81014719" args="(const NumEffectState &amp;state)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> osl::eval::ml::RookEffectBase::eval </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p><a class="el" href="classosl_1_1eval_1_1ml_1_1RookPromoteDefense.html#a9f7e49d8d39321eb20d8fecae310cdf1">osl::eval::ml::RookPromoteDefense</a>で再定義されています。</p>
+
+<p> <a class="el" href="majorPiece_8cc_source.html">majorPiece.cc</a> の <a class="el" href="majorPiece_8cc_source.html#l00254">254</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00009">osl::BLACK</a>, <a class="el" href="basic__type_8h_source.html#l00319">osl::D</a>, <a class="el" href="ptypeTraits_8h_source.html#l00238">osl::PtypeTraits&lt; ROOK &gt;::indexMin</a>, <a class="el" href="basic__type_8h_source.html#l00984">osl::Piece::isOnBoard()</a>, <a class="el" href="basic__type_8h_source.html">osl::Piece::isPromoted()</a>, <a class="el" href="simpleState_8h_source.html#l00094">osl::SimpleState::kingSquare()</a>, <a class="el" href="basic__type_8h_source.html#l00316">osl::L</a>, <a class="el" href="numEffectState_8h_source.html#l00175">osl::NumEffectState::mobilityOf()</a>, <a class="el" href="basic__type_8h_source.html#l00962">osl::Piece::owner()</a>, <a class="el" href="simpleState_8h_source.html#l00076">osl::SimpleState::pieceOf()</a>, <a class="el" href="basic__type_8h_source.html#l00317">osl::R</a>, <a class="el" href="basic__type_8h_source.html#l00831">osl::Piece::square()</a>, <a class="el" href="basic__type_8h_source.html#l00314">osl::U</a>, と <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>.</p>
+
+<p>参照元 <a class="el" href="openMidEndingEval_8cc_source.html#l00499">osl::eval::ml::OpenMidEndingEval::OpenMidEndingEval()</a>, と <a class="el" href="openMidEndingEval_8cc_source.html#l00769">osl::eval::ml::OpenMidEndingEval::updateSub()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5683ad0da848409459e378f2c818daec"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::evalOne" ref="a5683ad0da848409459e378f2c818daec" args="(const NumEffectState &amp;state, Square rook, Square myKing, Square opKing, Square up, Square dp, Square rp, Square lp, bool isP)" -->
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;osl::Player P&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a> osl::eval::ml::RookEffectBase::evalOne </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>rook</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>myKing</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>opKing</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>up</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>dp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>rp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>lp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isP</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8cc_source.html">majorPiece.cc</a> の <a class="el" href="majorPiece_8cc_source.html#l00209">209</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="majorPiece_8h_source.html#l00257">attack_d</a>, <a class="el" href="majorPiece_8h_source.html#l00258">attack_l</a>, <a class="el" href="majorPiece_8h_source.html#l00264">attack_nospace</a>, <a class="el" href="majorPiece_8h_source.html#l00259">attack_r</a>, <a class="el" href="majorPiece_8h_source.html#l00256">attack_u</a>, <a class="el" href="majorPiece_8h_source.html#l00261">defense_d</a>, <a class="el" href="majorPiece_8h_source.html#l00262">defense_l</a>, <a class="el" href="majorPiece_8h_source.html#l00265">defense_nospace</a>, <a class="el" href="majorPiece_8h_source.html#l00263">defense_r</a>, <a class="el" href="majorPiece_8h_source.html#l00260">defense_u</a>, <a class="el" href="majorPiece_8h_source.html#l00205">index1()</a>, <a class="el" href="majorPiece_8h_source.html#l00234">index2()</a>, <a class="el" href="simpleState_8h_source.html#l00167">osl::SimpleState::pieceAt()</a>, <a class="el" href="basic__type_8h_source.html#l00823">osl::Piece::ptypeO()</a>, <a class="el" href="basic__type_8h_source.html#l00610">osl::Square::rotate180()</a>, <a class="el" href="basic__type_8h_source.html#l00614">osl::Square::rotate180EdgeOK()</a>, <a class="el" href="basic__type_8h_source.html#l00010">osl::WHITE</a>, <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad0ce1d6280b4e547eb6747b72e5b3f1a"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::index" ref="ad0ce1d6280b4e547eb6747b72e5b3f1a" args="(int abs_x_diff, int y_diff, bool horizontal, bool is_promoted)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookEffectBase::index </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>abs_x_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>horizontal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>is_promoted</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>(abs_x_diff, y_diff) - 玉を原点とした時の空マスの相対位置 horizontal - 飛車の横利きがある場合 is_promoted - 竜の場合 </p>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00177">177</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00398">osl::eval::ml::RookPromoteDefense::eval()</a>, <a class="el" href="majorPiece_8h_source.html#l00219">index1()</a>, <a class="el" href="majorPiece_8h_source.html#l00246">index2()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2fc794aa77a7b105e42f9a8028581c43"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::index0" ref="a2fc794aa77a7b105e42f9a8028581c43" args="(int abs_x_diff, int y_diff, PtypeO ptypeO, bool horizontal, bool promoted)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookEffectBase::index0 </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>abs_x_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeO</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>horizontal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>promoted</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>黒の飛車(竜)から利きのある駒 (abs_x_diff, y_diff) - 駒を基準にした玉の相対位置 abs_x_diffは絶対値 ptypeO - 駒のptypeO, 白からの場合は反転 horizontal - 飛車の横利きがある場合 is_promoted - 竜の場合 </p>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00190">190</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acf8eb9b2ad57529d97d96f91e830de06"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::index1" ref="acf8eb9b2ad57529d97d96f91e830de06" args="(Square king, Square from, PtypeO ptypeO, bool isP)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookEffectBase::index1 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>king</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeO</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isP</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>黒の飛車(竜)からの利きのある駒のindex {attack,defense}_{u,r,l,d} へのアクセスに使う from - 駒の位置 king - 玉の位置 ptypeO - 駒の種類，白からの利きの場合は反転． (BLACK,PTYPE_EDGE)もあり得る isP - 竜の場合 </p>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00205">205</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a181cef2b6426c10b2c1b54749491a509"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::index1" ref="a181cef2b6426c10b2c1b54749491a509" args="(int x_diff, int y_diff, PtypeO ptypeO, bool isP)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookEffectBase::index1 </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267">PtypeO</a>&nbsp;</td>
+          <td class="paramname"> <em>ptypeO</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isP</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>黒の飛車(竜)からの利きのある駒のindex {attack,defense}_{u,r,l,d} へのアクセスに使う (x_diff, y_diff) - 玉を基準に見た駒の相対位置 ptypeO - 駒の種類，白からの利きの場合は反転． (BLACK,PTYPE_EDGE)もあり得る isP - 竜の場合 </p>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00219">219</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l00217">osl::getPtype()</a>, <a class="el" href="majorPiece_8h_source.html#l00177">index()</a>, と <a class="el" href="basic__type_8h_source.html#l00085">osl::PTYPE_EMPTY</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9597492682bf83d3d0c5579d0c3a42f0"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::index2" ref="a9597492682bf83d3d0c5579d0c3a42f0" args="(int x_diff, int y_diff, bool isP)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookEffectBase::index2 </td>
+          <td>(</td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>x_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>y_diff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isP</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>黒の飛車(竜)がある場所は空マスでないのでその分を補正するテーブル {attack,defense}_nospace へのアクセス (x_diff, y_diff) - 玉を基準にしてみた飛車(竜)の相対位置 isP - 竜の場合 </p>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00246">246</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="majorPiece_8h_source.html#l00177">index()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ac2a8f9e312cb8cf4e9a0fc1e8609eeee"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::index2" ref="ac2a8f9e312cb8cf4e9a0fc1e8609eeee" args="(Square king, Square from, bool isP)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int osl::eval::ml::RookEffectBase::index2 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>king</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Square.html">Square</a>&nbsp;</td>
+          <td class="paramname"> <em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&nbsp;</td>
+          <td class="paramname"> <em>isP</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>黒の飛車(竜)がある場所は空マスでないのでその分を補正するテーブル {attack,defense}_nospace へのアクセス king - 玉の位置 from - 飛車(竜)の位置 isP - 竜の場合 </p>
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00234">234</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html">osl::Square::x()</a>, と <a class="el" href="basic__type_8h_source.html">osl::Square::y()</a>.</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>フレンドと関連する関数</h2>
+<a class="anchor" id="aa52dcd7153f86c6a3cbb36b70e837700"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::RookEffectPiece" ref="aa52dcd7153f86c6a3cbb36b70e837700" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectPiece.html">RookEffectPiece</a><code> [friend]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00157">157</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="a0949cf72080b71e049a97e786f936d98"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::attack_d" ref="a0949cf72080b71e049a97e786f936d98" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a0949cf72080b71e049a97e786f936d98">osl::eval::ml::RookEffectBase::attack_d</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00257">257</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a4517600cd209f7fbf04895a939b0a840"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::attack_l" ref="a4517600cd209f7fbf04895a939b0a840" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a4517600cd209f7fbf04895a939b0a840">osl::eval::ml::RookEffectBase::attack_l</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00258">258</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a57b60d48227ecf65f0c4166bec43c735"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::attack_nospace" ref="a57b60d48227ecf65f0c4166bec43c735" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 722 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a57b60d48227ecf65f0c4166bec43c735">osl::eval::ml::RookEffectBase::attack_nospace</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00264">264</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a55ec3e2d0c4d83356bfbdbe809a3dd95"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::attack_r" ref="a55ec3e2d0c4d83356bfbdbe809a3dd95" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a55ec3e2d0c4d83356bfbdbe809a3dd95">osl::eval::ml::RookEffectBase::attack_r</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00259">259</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2dac0624946a8b7918d0eb0af68ea3e1"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::attack_table" ref="a2dac0624946a8b7918d0eb0af68ea3e1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 612 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a2dac0624946a8b7918d0eb0af68ea3e1">osl::eval::ml::RookEffectBase::attack_table</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00253">253</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00280">osl::eval::ml::RookEffect::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3bd7c7426162d9b79028087f3b97935b"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::attack_u" ref="a3bd7c7426162d9b79028087f3b97935b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a3bd7c7426162d9b79028087f3b97935b">osl::eval::ml::RookEffectBase::attack_u</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00256">256</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2475cc888641efedad9f5380883caa4f"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::defense_d" ref="a2475cc888641efedad9f5380883caa4f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a2475cc888641efedad9f5380883caa4f">osl::eval::ml::RookEffectBase::defense_d</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00261">261</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af7efbce5dc855e4eeeb5382dd4fd0ef2"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::defense_l" ref="af7efbce5dc855e4eeeb5382dd4fd0ef2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#af7efbce5dc855e4eeeb5382dd4fd0ef2">osl::eval::ml::RookEffectBase::defense_l</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00262">262</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6ece3e5906a17e1df8ab27ac7610fb2a"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::defense_nospace" ref="a6ece3e5906a17e1df8ab27ac7610fb2a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 722 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a6ece3e5906a17e1df8ab27ac7610fb2a">osl::eval::ml::RookEffectBase::defense_nospace</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00265">265</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7318589364adbcf441998a4a3ff76191"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::defense_r" ref="a7318589364adbcf441998a4a3ff76191" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a7318589364adbcf441998a4a3ff76191">osl::eval::ml::RookEffectBase::defense_r</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00263">263</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a90d55c566153b4fa4821787cccf1c95f"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::defense_table" ref="a90d55c566153b4fa4821787cccf1c95f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 612 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a90d55c566153b4fa4821787cccf1c95f">osl::eval::ml::RookEffectBase::defense_table</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00254">254</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00280">osl::eval::ml::RookEffect::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a24cf67f04b9b9113d009fc24c51f292b"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::defense_u" ref="a24cf67f04b9b9113d009fc24c51f292b" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 23104 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#a24cf67f04b9b9113d009fc24c51f292b">osl::eval::ml::RookEffectBase::defense_u</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00260">260</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00209">evalOne()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad9efb1d15fe02ed09099fcbbf5ba9b77"></a><!-- doxytag: member="osl::eval::ml::RookEffectBase::piece_table" ref="ad9efb1d15fe02ed09099fcbbf5ba9b77" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classosl_1_1CArray.html">osl::CArray</a>&lt; <a class="el" href="namespaceosl.html#a94aab68435cf14884723813d444828c2">MultiInt</a>, 32 &gt; <a class="el" href="classosl_1_1eval_1_1ml_1_1RookEffectBase.html#ad9efb1d15fe02ed09099fcbbf5ba9b77">osl::eval::ml::RookEffectBase::piece_table</a><code> [static, protected]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="majorPiece_8h_source.html">majorPiece.h</a> の <a class="el" href="majorPiece_8h_source.html#l00255">255</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="majorPiece_8cc_source.html#l00299">osl::eval::ml::RookEffectPieceKingRelative::setUp()</a>, と <a class="el" href="majorPiece_8cc_source.html#l00289">osl::eval::ml::RookEffectPiece::setUp()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="majorPiece_8h_source.html">majorPiece.h</a></li>
+<li><a class="el" href="majorPiece_8cc_source.html">majorPiece.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:46に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

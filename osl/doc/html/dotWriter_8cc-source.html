@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>dotWriter.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>dotWriter.cc</h1><a href="dotWriter_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* dotWriter.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="dotWriter_8h.html">osl/search/analyzer/dotWriter.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="recordSet___8h.html">osl/search/analyzer/recordSet_.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include "<a class="code" href="simpleHashRecord_8h.html">osl/search/simpleHashRecord.h</a>"</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="csa_8h.html">osl/record/csa.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;boost/format.hpp&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;sstream&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00011"></a>00011 
+<a name="l00012"></a><a class="code" href="dotWriter_8cc.html#2647325da25197da71c4a0a6a1c0fd41">00012</a> <span class="preprocessor">#define BOOST_FORMAT_BUG</span>
+<a name="l00013"></a>00013 <span class="preprocessor"></span>
+<a name="l00014"></a>00014 <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#69328edf5efc627d17efe23c6da1f2e8">osl::search::analyzer::DotWriter::</a>
+<a name="l00015"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#69328edf5efc627d17efe23c6da1f2e8">00015</a> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#69328edf5efc627d17efe23c6da1f2e8">DotWriter</a>(std::ostream&amp; o)
+<a name="l00016"></a>00016     : written(new <a class="code" href="structosl_1_1search_1_1analyzer_1_1RecordSet.html">RecordSet</a>()), <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>(o)
+<a name="l00017"></a>00017 {
+<a name="l00018"></a>00018   <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; <span class="stringliteral">"digraph OSL_DotWriter {\n"</span>;
+<a name="l00019"></a>00019 }
+<a name="l00020"></a>00020 
+<a name="l00021"></a>00021 <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#d7a266f75d2c40ec88db005803e90857">osl::search::analyzer::DotWriter::</a>
+<a name="l00022"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#d7a266f75d2c40ec88db005803e90857">00022</a> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#d7a266f75d2c40ec88db005803e90857">~DotWriter</a>()
+<a name="l00023"></a>00023 {
+<a name="l00024"></a>00024   <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; <span class="stringliteral">"}\n"</span> &lt;&lt; std::flush;
+<a name="l00025"></a>00025 }
+<a name="l00026"></a>00026 
+<a name="l00027"></a>00027 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#94598e8e07308697a918e1fac9aaee3b">osl::search::analyzer::DotWriter::</a>
+<a name="l00028"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#94598e8e07308697a918e1fac9aaee3b">00028</a> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#94598e8e07308697a918e1fac9aaee3b">showComment</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *line)<span class="keyword"> const</span>
+<a name="l00029"></a>00029 <span class="keyword"></span>{
+<a name="l00030"></a>00030   <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; <span class="stringliteral">"// "</span> &lt;&lt; line &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00031"></a>00031 }
+<a name="l00032"></a>00032 
+<a name="l00033"></a>00033 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#93bfcb3e29d477c6d1f7ccc41b16eea4">osl::search::analyzer::DotWriter::</a>
+<a name="l00034"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#93bfcb3e29d477c6d1f7ccc41b16eea4">00034</a> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#93bfcb3e29d477c6d1f7ccc41b16eea4">showNode</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record,
+<a name="l00035"></a>00035          <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <a class="code" href="classosl_1_1search_1_1analyzer_1_1LogWriter.html#722335967db2ee3ba00b96cf7f9c5c6e">NodeType</a> type)<span class="keyword"> const</span>
+<a name="l00036"></a>00036 <span class="keyword"></span>{
+<a name="l00037"></a>00037   <span class="keyword">const</span> <span class="keywordtype">bool</span> black_turn = turn == <a class="code" href="namespaceosl.html">BLACK</a>;
+<a name="l00038"></a>00038   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;find(record) != <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;end())
+<a name="l00039"></a>00039     <span class="keywordflow">return</span>;
+<a name="l00040"></a>00040   <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;insert(record);
+<a name="l00041"></a>00041   assert(record);
+<a name="l00042"></a>00042   std::stringstream range;
+<a name="l00043"></a>00043   <span class="keywordtype">int</span> lower_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#cc21b7ac354e201de7ee226aa59d8f06" title="lowerBound を記録したときのlimit">lowerLimit</a>();
+<a name="l00044"></a>00044   <span class="keywordtype">int</span> lower_bound = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#de1efd5c5f637c1ce5edc687f98127a8" title="手番のプレイヤからみた評価値の下限">lowerBound</a>();
+<a name="l00045"></a>00045   <span class="keywordtype">int</span> upper_limit = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#abbc2c90d54bcdfd7069ec53195d41c1" title="upperBound を記録したときのlimit">upperLimit</a>();
+<a name="l00046"></a>00046   <span class="keywordtype">int</span> upper_bound = record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#53414c7b46e1218a19cd50d69bbb80e3" title="手番のプレイヤからみた評価値の上限">upperBound</a>();
+<a name="l00047"></a>00047   <span class="keywordflow">if</span> (! black_turn)
+<a name="l00048"></a>00048   {
+<a name="l00049"></a>00049     std::swap(lower_limit, upper_limit);
+<a name="l00050"></a>00050     std::swap(lower_bound, upper_bound);
+<a name="l00051"></a>00051   }
+<a name="l00052"></a>00052   <span class="keywordtype">int</span> bound = 0;
+<a name="l00053"></a>00053   <span class="keywordflow">if</span> (lower_limit &gt;= 0) 
+<a name="l00054"></a>00054   {
+<a name="l00055"></a>00055     ++bound;
+<a name="l00056"></a>00056 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00057"></a>00057 <span class="preprocessor"></span>    range &lt;&lt; (boost::format(<span class="stringliteral">"%d(%d)"</span>) % lower_bound % lower_limit);
+<a name="l00058"></a>00058 <span class="preprocessor">#else</span>
+<a name="l00059"></a>00059 <span class="preprocessor"></span>    range &lt;&lt; lower_bound &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; lower_limit &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00060"></a>00060 <span class="preprocessor">#endif</span>
+<a name="l00061"></a>00061 <span class="preprocessor"></span>  }
+<a name="l00062"></a>00062   range &lt;&lt; <span class="charliteral">'&lt;'</span>; 
+<a name="l00063"></a>00063   <span class="keywordflow">if</span> (upper_limit &gt;= 0) 
+<a name="l00064"></a>00064   {
+<a name="l00065"></a>00065     ++bound;
+<a name="l00066"></a>00066 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00067"></a>00067 <span class="preprocessor"></span>    range &lt;&lt; (boost::format(<span class="stringliteral">"%d(%d)"</span>) % upper_bound % upper_limit);
+<a name="l00068"></a>00068 <span class="preprocessor">#else</span>
+<a name="l00069"></a>00069 <span class="preprocessor"></span>    range &lt;&lt; upper_bound &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; upper_limit &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00070"></a>00070 <span class="preprocessor">#endif</span>
+<a name="l00071"></a>00071 <span class="preprocessor"></span>  }
+<a name="l00072"></a>00072   <span class="keyword">const</span> <span class="keywordtype">char</span> *color = 0;
+<a name="l00073"></a>00073   <span class="keywordflow">switch</span> (type)
+<a name="l00074"></a>00074   {
+<a name="l00075"></a>00075   <span class="keywordflow">case</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1LogWriter.html#722335967db2ee3ba00b96cf7f9c5c6e2868c068a27a1b3fabf2539893869d1c">IMPORTANT</a>:
+<a name="l00076"></a>00076     color = <span class="stringliteral">"blue"</span>;
+<a name="l00077"></a>00077     <span class="keywordflow">break</span>;
+<a name="l00078"></a>00078   <span class="keywordflow">case</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1LogWriter.html#722335967db2ee3ba00b96cf7f9c5c6e7f7028a13f1a7507573ef6b714f610b6">ABNORMAL</a>:
+<a name="l00079"></a>00079     color = <span class="stringliteral">"magenta"</span>;
+<a name="l00080"></a>00080     <span class="keywordflow">break</span>;
+<a name="l00081"></a>00081   <span class="keywordflow">default</span>:
+<a name="l00082"></a>00082     color = (bound == 2) ? <span class="stringliteral">"red"</span> : <span class="stringliteral">"black"</span>;
+<a name="l00083"></a>00083   }
+<a name="l00084"></a>00084   std::stringstream bestMove;
+<a name="l00085"></a>00085   <a class="code" href="namespaceosl.html">csaShow</a>(bestMove, record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#0799b730a198f9f36921f891ef9b787c">bestMove</a>().<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>());
+<a name="l00086"></a>00086 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00087"></a>00087 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; (boost::format(<span class="stringliteral">"N%x [label=\"l=%d\\n%s\\n%s\",color=%s,shape=box]\n"</span>)
+<a name="l00088"></a>00088          % record % limit % range.str() % bestMove.str()
+<a name="l00089"></a>00089          % color);
+<a name="l00090"></a>00090 <span class="preprocessor">#else</span>
+<a name="l00091"></a>00091 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; <span class="stringliteral">"N"</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">" [label=\"l="</span> &lt;&lt; limit &lt;&lt; <span class="stringliteral">"\\n"</span> &lt;&lt; range.str() 
+<a name="l00092"></a>00092      &lt;&lt; <span class="stringliteral">"\\n"</span> &lt;&lt; bestMove.str()
+<a name="l00093"></a>00093      &lt;&lt; <span class="stringliteral">"\",color="</span> &lt;&lt; color &lt;&lt; <span class="stringliteral">",shape=box]\n"</span>;
+<a name="l00094"></a>00094 <span class="preprocessor">#endif</span>
+<a name="l00095"></a>00095 <span class="preprocessor"></span>}
+<a name="l00096"></a>00096 
+<a name="l00097"></a>00097 <span class="comment">// TODO: 選手権後に showNode と共通部分をまとめる</span>
+<a name="l00098"></a>00098 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#cfc092fc6327212c9fbe8ddcacbdf6c0">osl::search::analyzer::DotWriter::</a>
+<a name="l00099"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#cfc092fc6327212c9fbe8ddcacbdf6c0">00099</a> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#cfc092fc6327212c9fbe8ddcacbdf6c0">showNodeQuiescence</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> turn, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *record,
+<a name="l00100"></a>00100                    <span class="keywordtype">int</span> <a class="code" href="generate_8cc.html#093d9695bc7f56e2e457d8ccf15652c1" title="move generation limit">limit</a>, <a class="code" href="classosl_1_1search_1_1analyzer_1_1LogWriter.html#722335967db2ee3ba00b96cf7f9c5c6e">NodeType</a> type)<span class="keyword"> const</span>
+<a name="l00101"></a>00101 <span class="keyword"></span>{
+<a name="l00102"></a>00102   <span class="keywordtype">bool</span> black_turn = (turn == <a class="code" href="namespaceosl.html">BLACK</a>);
+<a name="l00103"></a>00103   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;find(record) != <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;end())
+<a name="l00104"></a>00104     <span class="keywordflow">return</span>;
+<a name="l00105"></a>00105   <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;insert(record);
+<a name="l00106"></a>00106   assert(record);
+<a name="l00107"></a>00107   <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html" title="QuiescenceSearch で表に保存するデータ">QuiescenceRecord</a> *qrecord = &amp;record-&gt;<a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html#d8b4850dd372a1d98e927e1060d605c3" title="取り合いで使うデータ">qrecord</a>;
+<a name="l00108"></a>00108   std::stringstream range;
+<a name="l00109"></a>00109   <span class="keywordtype">int</span> lower_limit = qrecord-&gt;<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#f91ac3e161999aa039716dca211013bb">lowerDepth</a>();
+<a name="l00110"></a>00110   <span class="keywordtype">int</span> lower_bound = qrecord-&gt;<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#5915767e694e58b9d48b14f75c66e635">lowerBound</a>();
+<a name="l00111"></a>00111   <span class="keywordtype">int</span> upper_limit = qrecord-&gt;<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#68eeacb9bd4f80faccc9afb776acebc7">upperDepth</a>();
+<a name="l00112"></a>00112   <span class="keywordtype">int</span> upper_bound = qrecord-&gt;<a class="code" href="classosl_1_1search_1_1QuiescenceRecord.html#217f6cdf2e69ec7149eb001ead3c3f6e">upperBound</a>();
+<a name="l00113"></a>00113   <span class="keywordflow">if</span> (! black_turn)
+<a name="l00114"></a>00114   {
+<a name="l00115"></a>00115     std::swap(lower_limit, upper_limit);
+<a name="l00116"></a>00116     std::swap(lower_bound, upper_bound);
+<a name="l00117"></a>00117   }
+<a name="l00118"></a>00118   <span class="keywordtype">int</span> bound = 0;
+<a name="l00119"></a>00119   <span class="keywordflow">if</span> (lower_limit &gt;= 0) 
+<a name="l00120"></a>00120   {
+<a name="l00121"></a>00121     ++bound;
+<a name="l00122"></a>00122 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00123"></a>00123 <span class="preprocessor"></span>    range &lt;&lt; (boost::format(<span class="stringliteral">"%d(%d)"</span>) % lower_bound % lower_limit);
+<a name="l00124"></a>00124 <span class="preprocessor">#else</span>
+<a name="l00125"></a>00125 <span class="preprocessor"></span>    range &lt;&lt; lower_bound &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; lower_limit &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00126"></a>00126 <span class="preprocessor">#endif</span>
+<a name="l00127"></a>00127 <span class="preprocessor"></span>  }
+<a name="l00128"></a>00128   range &lt;&lt; <span class="charliteral">'&lt;'</span>; 
+<a name="l00129"></a>00129   <span class="keywordflow">if</span> (upper_limit &gt;= 0) 
+<a name="l00130"></a>00130   {
+<a name="l00131"></a>00131     ++bound;
+<a name="l00132"></a>00132 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00133"></a>00133 <span class="preprocessor"></span>    range &lt;&lt; (boost::format(<span class="stringliteral">"%d(%d)"</span>) % upper_bound % upper_limit);
+<a name="l00134"></a>00134 <span class="preprocessor">#else</span>
+<a name="l00135"></a>00135 <span class="preprocessor"></span>    range &lt;&lt; upper_bound &lt;&lt; <span class="stringliteral">"("</span> &lt;&lt; upper_limit &lt;&lt; <span class="stringliteral">")"</span>;
+<a name="l00136"></a>00136 <span class="preprocessor">#endif</span>
+<a name="l00137"></a>00137 <span class="preprocessor"></span>  }
+<a name="l00138"></a>00138   <span class="keyword">const</span> <span class="keywordtype">char</span> *color = 0;
+<a name="l00139"></a>00139   <span class="keywordflow">switch</span> (type)
+<a name="l00140"></a>00140   {
+<a name="l00141"></a>00141   <span class="keywordflow">case</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1LogWriter.html#722335967db2ee3ba00b96cf7f9c5c6e2868c068a27a1b3fabf2539893869d1c">IMPORTANT</a>:
+<a name="l00142"></a>00142     color = <span class="stringliteral">"blue"</span>;
+<a name="l00143"></a>00143     <span class="keywordflow">break</span>;
+<a name="l00144"></a>00144   <span class="keywordflow">case</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1LogWriter.html#722335967db2ee3ba00b96cf7f9c5c6e7f7028a13f1a7507573ef6b714f610b6">ABNORMAL</a>:
+<a name="l00145"></a>00145     color = <span class="stringliteral">"magenta"</span>;
+<a name="l00146"></a>00146     <span class="keywordflow">break</span>;
+<a name="l00147"></a>00147   <span class="keywordflow">default</span>:
+<a name="l00148"></a>00148     color = (bound == 2) ? <span class="stringliteral">"burlywood"</span> : <span class="stringliteral">"cyan"</span>;
+<a name="l00149"></a>00149   }
+<a name="l00150"></a>00150 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00151"></a>00151 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; (boost::format(<span class="stringliteral">"N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n"</span>)
+<a name="l00152"></a>00152          % record % limit % range.str() 
+<a name="l00153"></a>00153          % color);
+<a name="l00154"></a>00154 <span class="preprocessor">#else</span>
+<a name="l00155"></a>00155 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; <span class="stringliteral">"N"</span> &lt;&lt; record &lt;&lt; <span class="stringliteral">" [label=\"l="</span> &lt;&lt; limit &lt;&lt; <span class="stringliteral">"\\n"</span> &lt;&lt; range.str() 
+<a name="l00156"></a>00156      &lt;&lt; <span class="stringliteral">"\",color="</span> &lt;&lt; color &lt;&lt; <span class="stringliteral">",shape=box]\n"</span>;
+<a name="l00157"></a>00157 <span class="preprocessor">#endif</span>
+<a name="l00158"></a>00158 <span class="preprocessor"></span>}
+<a name="l00159"></a>00159 
+<a name="l00160"></a>00160 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#9c6e79b64802f533fc21c2ae23284fc1">osl::search::analyzer::DotWriter::</a>
+<a name="l00161"></a><a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#9c6e79b64802f533fc21c2ae23284fc1">00161</a> <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#9c6e79b64802f533fc21c2ae23284fc1">showArc</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *from, <span class="keyword">const</span> <a class="code" href="classosl_1_1search_1_1SimpleHashRecord.html" title="SimpleHashTable の中に記録するエントリ">SimpleHashRecord</a> *to,
+<a name="l00162"></a>00162         <span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&amp; move, <span class="keywordtype">bool</span> important)<span class="keyword"> const</span>
+<a name="l00163"></a>00163 <span class="keyword"></span>{
+<a name="l00164"></a>00164   <span class="keywordflow">if</span> ((<a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;find(from) != <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;end())
+<a name="l00165"></a>00165       &amp;&amp; (<a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;find(to) != <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#880b648617e75bd381e15f75f4d82aed" title="既に書いたノードを保存.">written</a>-&gt;end()))
+<a name="l00166"></a>00166     <span class="keywordflow">return</span>;
+<a name="l00167"></a>00167   assert(from);
+<a name="l00168"></a>00168   assert(to);
+<a name="l00169"></a>00169   std::stringstream move_string;
+<a name="l00170"></a>00170   <a class="code" href="namespaceosl.html">csaShow</a>(move_string, move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>());
+<a name="l00171"></a>00171   <span class="keyword">const</span> <span class="keywordtype">char</span> *color = 0;
+<a name="l00172"></a>00172   <span class="keywordflow">if</span> (important)
+<a name="l00173"></a>00173     color = <span class="stringliteral">"blue"</span>;
+<a name="l00174"></a>00174   <span class="keywordflow">else</span>
+<a name="l00175"></a>00175     color = (move.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>() &lt;= 100) ? <span class="stringliteral">"red"</span> : <span class="stringliteral">"black"</span>;
+<a name="l00176"></a>00176 <span class="preprocessor">#ifndef BOOST_FORMAT_BUG</span>
+<a name="l00177"></a>00177 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; (boost::format(<span class="stringliteral">"N%x -&gt; N%x [label=\"%s (%d)\", color=%s, style=bold]\n"</span>)
+<a name="l00178"></a>00178          % from % to % move_string.str() % move.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>() % color);
+<a name="l00179"></a>00179 <span class="preprocessor">#else</span>
+<a name="l00180"></a>00180 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1search_1_1analyzer_1_1DotWriter.html#1b6b04cc85fd3710e0020db6abc186ed">os</a> &lt;&lt; <span class="stringliteral">"N"</span> &lt;&lt; from &lt;&lt;  <span class="stringliteral">" -&gt; N"</span> &lt;&lt; to &lt;&lt; <span class="stringliteral">" [label=\""</span> &lt;&lt; move_string.str()
+<a name="l00181"></a>00181      &lt;&lt; <span class="stringliteral">" ("</span> &lt;&lt; move.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>() &lt;&lt; <span class="stringliteral">")\", color="</span> &lt;&lt; color
+<a name="l00182"></a>00182      &lt;&lt; <span class="stringliteral">", style=bold]\n"</span>;
+<a name="l00183"></a>00183 <span class="preprocessor">#endif</span>
+<a name="l00184"></a>00184 <span class="preprocessor"></span>}
+<a name="l00185"></a>00185 
+<a name="l00186"></a>00186 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00187"></a>00187 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00188"></a>00188 <span class="comment">// ;;; mode:c++</span>
+<a name="l00189"></a>00189 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00190"></a>00190 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:06 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypePosition.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ptypePosition.h</h1><a href="ptypePosition_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ptypePosition.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _PTYPEPOSITION_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _PTYPEPOSITION_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="categoryEnv_8h.html">osl/category/categoryEnv.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="categoryTraits_8h.html">osl/category/categoryTraits.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00009"></a>00009 
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>category
+<a name="l00013"></a>00013   {
+<a name="l00014"></a><a class="code" href="structosl_1_1category_1_1PtypePositionTable.html">00014</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1PtypePositionTable.html">PtypePositionTable</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1category_1_1ProbTable.html">ProbTable</a>&lt;32*256*256&gt;
+<a name="l00015"></a>00015     {
+<a name="l00016"></a><a class="code" href="structosl_1_1category_1_1PtypePositionTable.html#079380b6962a26e4721851fad9d1a236">00016</a>       <span class="keyword">typedef</span> <a class="code" href="classosl_1_1category_1_1ProbTable.html">ProbTable&lt;32*256*256&gt;</a> <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>;
+<a name="l00017"></a><a class="code" href="structosl_1_1category_1_1PtypePositionTable.html#9ada80307348f39aec41527c47b6d613">00017</a>       <a class="code" href="structosl_1_1category_1_1PtypePositionTable.html#9ada80307348f39aec41527c47b6d613">PtypePositionTable</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *h, <span class="keyword">const</span> <span class="keywordtype">char</span> *n)
+<a name="l00018"></a>00018         : <a class="code" href="classosl_1_1category_1_1ProbTable.html">base_t</a>(h,n)
+<a name="l00019"></a>00019       {
+<a name="l00020"></a>00020       }
+<a name="l00021"></a><a class="code" href="structosl_1_1category_1_1PtypePositionTable.html#478ced725890b5954d2d2ce7e128438b">00021</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="structosl_1_1category_1_1PtypePositionTable.html#478ced725890b5954d2d2ce7e128438b">getIndex</a>(<a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00022"></a>00022       {
+<a name="l00023"></a>00023         <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeO=move.<a class="code" href="classosl_1_1Move.html#a06f33c3c016fa5c8d0d5fc5b23f7afcf" title="移動後のPtype, i.e., 成る手だった場合成った後">ptypeO</a>();
+<a name="l00024"></a>00024         <a class="code" href="classosl_1_1Position.html">Position</a> from=move.<a class="code" href="classosl_1_1Move.html">from</a>();
+<a name="l00025"></a>00025         <a class="code" href="classosl_1_1Position.html">Position</a> to=move.<a class="code" href="classosl_1_1Move.html">to</a>();
+<a name="l00026"></a>00026         <span class="keywordtype">size_t</span> index=(ptypeO-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>)*256*256+from.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()*256+to.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>();
+<a name="l00027"></a>00027         <span class="keywordflow">return</span> index;
+<a name="l00028"></a>00028       }
+<a name="l00029"></a>00029     };
+<a name="l00030"></a>00030 
+<a name="l00034"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html">00034</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1PtypePosition.html" title="ptypeo, from, toに基づいた実現確率">PtypePosition</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1TableProbabilityCategory.html">TableProbabilityCategory</a>
+<a name="l00035"></a>00035     {
+<a name="l00036"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html#e9977e9ecc9d747ffb47166fd49ba0d6">00036</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1Interpolator.html">Interpolator&lt;PtypePositionTable&gt;</a> <a class="code" href="structosl_1_1category_1_1PtypePosition.html#e9977e9ecc9d747ffb47166fd49ba0d6">probTable</a>;
+<a name="l00037"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html#3fb340bc75200b313adabbf19d7d8140">00037</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1PtypePosition.html#3fb340bc75200b313adabbf19d7d8140">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"PtypePosition"</span>; }
+<a name="l00038"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html#19e277d5c147f897fea76fa640e0a87a">00038</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1PtypePosition.html#19e277d5c147f897fea76fa640e0a87a" title="先に使うカテゴリに当てはまっていたら使わない.">FirstMatchOnly</a> = <span class="keyword">true</span>;
+<a name="l00039"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html#075f8c290ad6ef40bdac0f1dc0ec8573">00039</a>       <span class="keyword">static</span> <span class="keywordtype">size_t</span> <a class="code" href="structosl_1_1category_1_1PtypePosition.html#075f8c290ad6ef40bdac0f1dc0ec8573">getIndex</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp;, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m)
+<a name="l00040"></a>00040       {
+<a name="l00041"></a>00041         <span class="keywordflow">return</span> <a class="code" href="structosl_1_1category_1_1PtypePositionTable.html#478ced725890b5954d2d2ce7e128438b">PtypePositionTable::getIndex</a>(m);
+<a name="l00042"></a>00042       }
+<a name="l00043"></a>00043       <span class="keyword">static</span> std::pair&lt;bool,size_t&gt;
+<a name="l00044"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html#f7b7220ef261ad6c2bfedec2e68f6018">00044</a>       <a class="code" href="structosl_1_1category_1_1PtypePosition.html#f7b7220ef261ad6c2bfedec2e68f6018">getIndexIf</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; e, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> m, <span class="keywordtype">int</span> <span class="comment">/*piece_value*/</span>)
+<a name="l00045"></a>00045       {
+<a name="l00046"></a>00046         <span class="keywordflow">return</span> std::make_pair(<span class="keyword">true</span>, <a class="code" href="structosl_1_1category_1_1PtypePosition.html#075f8c290ad6ef40bdac0f1dc0ec8573">getIndex</a>(e,m));
+<a name="l00047"></a>00047       }
+<a name="l00048"></a><a class="code" href="structosl_1_1category_1_1PtypePosition.html#20a95fecdc9b48ccd5c3c5a1b777e3b9">00048</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1PtypePosition.html#20a95fecdc9b48ccd5c3c5a1b777e3b9">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp;, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>) 
+<a name="l00049"></a>00049       {
+<a name="l00050"></a>00050         <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00051"></a>00051       }
+<a name="l00052"></a>00052     };
+<a name="l00053"></a>00053   } <span class="comment">// namespace category</span>
+<a name="l00054"></a>00054 } <span class="comment">// namespace osl</span>
+<a name="l00055"></a>00055 
+<a name="l00056"></a>00056 <span class="preprocessor">#endif </span><span class="comment">/* _PTYPEPOSITION_H */</span>
+<a name="l00057"></a>00057 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00058"></a>00058 <span class="comment">// ;;; mode:c++</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

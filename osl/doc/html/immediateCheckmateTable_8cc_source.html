@@ -1,0 +1,201 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>immediateCheckmateTable.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>immediateCheckmateTable.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="immediateCheckmateTable_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* immediateCheckmateTable.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="immediateCheckmateTable_8h.html">osl/checkmate/immediateCheckmateTable.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="boardTable_8h.html">osl/bits/boardTable.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &quot;<a class="code" href="ptypeTable_8h.html">osl/bits/ptypeTable.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="keyword">namespace</span>
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keywordtype">bool</span> canCheckmate(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">osl::Ptype</a> ptype,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">osl::Direction</a> dir,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask)
+<a name="l00009"></a>00009   {
+<a name="l00010"></a>00010     <span class="comment">// 王はdropできない, 打ち歩詰め</span>
+<a name="l00011"></a>00011     <span class="keywordflow">if</span>(ptype==<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a76f0ad48ebf870acf30ca5db728842d4">osl::KING</a> || ptype==<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a61e395ae2e063cfa9e4210f10ea75417">osl::PAWN</a>) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00012"></a>00012     <span class="comment">// ptypeがdir方向に利きを持たない == 王手をかけられない</span>
+<a name="l00013"></a>00013     <span class="keywordflow">if</span>(!(<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">osl::Ptype_Table</a>.getMoveMask(ptype)&amp;
+<a name="l00014"></a>00014          (<a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">osl::dirToMask</a>(dir) | <a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">osl::dirToMask</a>(<a class="code" href="namespaceosl.html#ae21f6c279b08b6854e68dca34a0e8b31" title="引数に longDirを与えてはいけない">osl::shortToLong</a>(dir))))) <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00015"></a>00015     <span class="keywordtype">int</span> dx=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">osl::Board_Table</a>.getDxForBlack(dir);
+<a name="l00016"></a>00016     <span class="keywordtype">int</span> dy=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">osl::Board_Table</a>.getDyForBlack(dir);
+<a name="l00017"></a>00017     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> l=0;l&lt;8;l++){
+<a name="l00018"></a>00018       <span class="keywordflow">if</span>((mask&amp;(1&lt;&lt;l))==0) <span class="keywordflow">continue</span>;
+<a name="l00019"></a>00019       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">osl::Direction</a> dir1=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">osl::Direction</a><span class="keyword">&gt;</span>(l);
+<a name="l00020"></a>00020       <span class="keywordtype">int</span> dx1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">osl::Board_Table</a>.getDxForBlack(dir1);
+<a name="l00021"></a>00021       <span class="keywordtype">int</span> dy1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">osl::Board_Table</a>.getDyForBlack(dir1);
+<a name="l00022"></a>00022       <a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">osl::Offset32</a> o32(dx-dx1,dy-dy1);
+<a name="l00023"></a>00023       <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">osl::Ptype_Table</a>.getEffect(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">osl::newPtypeO</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">osl::BLACK</a>,ptype),o32).hasEffect())
+<a name="l00024"></a>00024         <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00025"></a>00025     }
+<a name="l00026"></a>00026     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00027"></a>00027   }
+<a name="l00028"></a>00028 }
+<a name="l00029"></a>00029 
+<a name="l00030"></a><a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmateTable.html#aa50286f906ed089dc5454f925841bb94">00030</a> <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmateTable.html#aa50286f906ed089dc5454f925841bb94">osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable</a>()
+<a name="l00031"></a>00031 {
+<a name="l00032"></a>00032   <span class="comment">// ptypeDropMaskの初期化</span>
+<a name="l00033"></a>00033   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;0x100;i++){
+<a name="l00034"></a>00034     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ab6066e14877ae9157f46d78b7c8ff1bc">PTYPE_BASIC_MIN</a>;k&lt;=PTYPE_MAX;k++){
+<a name="l00035"></a>00035       <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> mask=0;
+<a name="l00036"></a>00036       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00037"></a>00037       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=0;j&lt;8;j++){
+<a name="l00038"></a>00038         <span class="comment">// 玉の逃げ道がある</span>
+<a name="l00039"></a>00039         <span class="keywordflow">if</span>((i&amp;(0x1&lt;&lt;j))!=0)<span class="keywordflow">continue</span>;
+<a name="l00040"></a>00040         <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00041"></a>00041         <span class="keywordflow">if</span>(canCheckmate(ptype,dir,i))
+<a name="l00042"></a>00042           mask|=(1&lt;&lt;j);
+<a name="l00043"></a>00043       }
+<a name="l00044"></a>00044       <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmateTable.html#a83a62dbd79ad7648894e8fc81b2e4dbd">ptypeDropMasks</a>[i][ptype]=mask;
+<a name="l00045"></a>00045     }
+<a name="l00046"></a>00046   }
+<a name="l00047"></a>00047   <span class="comment">// dropPtypeMaskの初期化</span>
+<a name="l00048"></a>00048   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i=0;i&lt;0x10000;i++){
+<a name="l00049"></a>00049     <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> ptypeMask=0;
+<a name="l00050"></a>00050     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ab6066e14877ae9157f46d78b7c8ff1bc">PTYPE_BASIC_MIN</a>;k&lt;=PTYPE_MAX;k++){
+<a name="l00051"></a>00051       <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00052"></a>00052       <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=0;j&lt;8;j++){
+<a name="l00053"></a>00053         <span class="comment">// 空白でない</span>
+<a name="l00054"></a>00054         <span class="keywordflow">if</span>((i&amp;(0x1&lt;&lt;j))==0) <span class="keywordflow">continue</span>;
+<a name="l00055"></a>00055         <span class="comment">// 玉の逃げ道がある</span>
+<a name="l00056"></a>00056         <span class="keywordflow">if</span>((i&amp;(0x100&lt;&lt;j))!=0)<span class="keywordflow">continue</span>;
+<a name="l00057"></a>00057         <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00058"></a>00058         <span class="keywordflow">if</span>(canCheckmate(ptype,dir,(i&gt;&gt;8)&amp;0xff)){
+<a name="l00059"></a>00059           ptypeMask|=1u&lt;&lt;(k-PTYPE_BASIC_MIN);
+<a name="l00060"></a>00060           <span class="keywordflow">goto</span> nextPtype;
+<a name="l00061"></a>00061         }
+<a name="l00062"></a>00062       }
+<a name="l00063"></a>00063     nextPtype:;
+<a name="l00064"></a>00064     }
+<a name="l00065"></a>00065     <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmateTable.html#a5f38dc2940e2479f2c812be06d7ac307">dropPtypeMasks</a>[i]=ptypeMask;
+<a name="l00066"></a>00066   }
+<a name="l00067"></a>00067   <span class="comment">// blockingMaskの初期化</span>
+<a name="l00068"></a>00068   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ab6066e14877ae9157f46d78b7c8ff1bc">PTYPE_BASIC_MIN</a>;k&lt;=PTYPE_MAX;k++){
+<a name="l00069"></a>00069     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00070"></a>00070     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=0;j&lt;8;j++){
+<a name="l00071"></a>00071       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask=0;
+<a name="l00072"></a>00072       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00073"></a>00073       <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(ptype)&amp;
+<a name="l00074"></a>00074          (<a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">dirToMask</a>(dir) | <a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">dirToMask</a>(<a class="code" href="namespaceosl.html#ae21f6c279b08b6854e68dca34a0e8b31" title="引数に longDirを与えてはいけない">shortToLong</a>(dir)))){
+<a name="l00075"></a>00075         <span class="keywordtype">int</span> dx=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir);
+<a name="l00076"></a>00076         <span class="keywordtype">int</span> dy=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir);
+<a name="l00077"></a>00077         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> l=0;l&lt;8;l++){
+<a name="l00078"></a>00078           <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir1=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(l);
+<a name="l00079"></a>00079           <span class="keywordtype">int</span> dx1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir1);
+<a name="l00080"></a>00080           <span class="keywordtype">int</span> dy1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir1);
+<a name="l00081"></a>00081           <a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">Offset32</a> o32(dx-dx1,dy-dy1);
+<a name="l00082"></a>00082           <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a13e2c439db4bbfd10fb873a6ea461e38" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>,ptype),o32).<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>()){
+<a name="l00083"></a>00083             <span class="keywordflow">if</span>(!<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a20ec53ca6104f835e778c71641944c96" title="Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを Knight以外のShortの利きのoffsetの場合はそれ自身を返す.">getShortOffsetNotKnight</a>(o32).<a class="code" href="classosl_1_1Offset.html#a3e7da224cf5883746546a3668038bcd8">zero</a>() &amp;&amp;
+<a name="l00084"></a>00084                !(dx==-dx1 &amp;&amp; dy==-dy1)
+<a name="l00085"></a>00085                ){
+<a name="l00086"></a>00086               mask|=1&lt;&lt;l;
+<a name="l00087"></a>00087             }
+<a name="l00088"></a>00088           }
+<a name="l00089"></a>00089         }
+<a name="l00090"></a>00090       }
+<a name="l00091"></a>00091       <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmateTable.html#a970d01d3611d1afd32fe8944c816af48">blockingMasks</a>[ptype][dir]=mask;
+<a name="l00092"></a>00092     }
+<a name="l00093"></a>00093   }
+<a name="l00094"></a>00094   <span class="comment">// effectMaskの初期化</span>
+<a name="l00095"></a>00095   <span class="keywordflow">for</span>(<span class="keywordtype">int</span> k=<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a0e20efb443f3cbe576e21ae50e5a55c9">PTYPE_PIECE_MIN</a>;k&lt;=PTYPE_MAX;k++){
+<a name="l00096"></a>00096     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a><span class="keyword">&gt;</span>(k);
+<a name="l00097"></a>00097     <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j=0;j&lt;8;j++){
+<a name="l00098"></a>00098       <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> mask=0x1ff;
+<a name="l00099"></a>00099       <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(j);
+<a name="l00100"></a>00100       <span class="keywordflow">if</span>(<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a032de8e548805cbbf8092f5abee89bed">getMoveMask</a>(ptype)&amp;
+<a name="l00101"></a>00101          (<a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">dirToMask</a>(dir) | <a class="code" href="namespaceosl.html#a2d7d514986c432cdad0ea808f3967692">dirToMask</a>(<a class="code" href="namespaceosl.html#ae21f6c279b08b6854e68dca34a0e8b31" title="引数に longDirを与えてはいけない">shortToLong</a>(dir)))){ <span class="comment">// 王手をかけられる</span>
+<a name="l00102"></a>00102         mask=0;
+<a name="l00103"></a>00103         <span class="keywordtype">int</span> dx=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir);
+<a name="l00104"></a>00104         <span class="keywordtype">int</span> dy=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir);
+<a name="l00105"></a>00105         <span class="keywordflow">for</span>(<span class="keywordtype">int</span> l=0;l&lt;8;l++){
+<a name="l00106"></a>00106           <a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a> dir1=<span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2">Direction</a><span class="keyword">&gt;</span>(l);
+<a name="l00107"></a>00107           <span class="keywordtype">int</span> dx1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#ac6d2f604fbb83588f3603f34ab360455">getDxForBlack</a>(dir1);
+<a name="l00108"></a>00108           <span class="keywordtype">int</span> dy1=<a class="code" href="namespaceosl.html#a64d7e74383027c620f8a4fb8cdda6938">Board_Table</a>.<a class="code" href="classosl_1_1BoardTable.html#a8a5e88ee8302496824d68ab67b1fca82">getDyForBlack</a>(dir1);
+<a name="l00109"></a>00109           <a class="code" href="classosl_1_1Offset32Base.html" title="差が uniqになるような座標の差分.">Offset32</a> o32(dx-dx1,dy-dy1);
+<a name="l00110"></a>00110           <span class="keywordflow">if</span>(dir!= dir1 &amp;&amp;
+<a name="l00111"></a>00111              !<a class="code" href="namespaceosl.html#a0b6833ec9b7237d2b0cd81501d6dee97">Ptype_Table</a>.<a class="code" href="classosl_1_1PtypeTable.html#a13e2c439db4bbfd10fb873a6ea461e38" title="fromにいるptypeoがtoに利きを持つか?">getEffect</a>(<a class="code" href="namespaceosl.html#ae67814aef6d03a9d67e0dbaffc575dbc">newPtypeO</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060baa6999b3bd7768a98e4734e279befed406">BLACK</a>,ptype),o32).<a class="code" href="classosl_1_1EffectContent.html#a58a2245a9acd9e45552966422950c79b" title="短い利きがあるか，間がemptyなら長い利きがある">hasEffect</a>()){
+<a name="l00112"></a>00112             mask|=1&lt;&lt;l;
+<a name="l00113"></a>00113           }
+<a name="l00114"></a>00114         }
+<a name="l00115"></a>00115       }
+<a name="l00116"></a>00116       <a class="code" href="classosl_1_1checkmate_1_1ImmediateCheckmateTable.html#a316cadddf696c4fef1fee3ed946c9f07">noEffectMasks</a>[ptype][dir]=mask;
+<a name="l00117"></a>00117     }
+<a name="l00118"></a>00118   }
+<a name="l00119"></a>00119 }
+<a name="l00120"></a>00120 
+<a name="l00121"></a>00121 
+<a name="l00122"></a>00122 
+<a name="l00123"></a>00123 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00124"></a>00124 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00125"></a>00125 <span class="comment">// ;;; mode:c++</span>
+<a name="l00126"></a>00126 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00127"></a>00127 <span class="comment">// ;;; End:</span>
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129 
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

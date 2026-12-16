@@ -1,0 +1,593 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>oracleProver.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>oracleProver.tcc</h1><a href="oracleProver_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* oracleProver.tcc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _ORACLEPROVER_TCC</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _ORACLEPROVER_TCC</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="oracleProver_8h.html">osl/checkmate/oracleProver.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="checkHashTable_8h.html">osl/checkmate/checkHashTable.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="checkMoveGenerator_8h.html">osl/checkmate/checkMoveGenerator.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="checkTableUtil_8h.html">osl/checkmate/checkTableUtil.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="checkmateRecorder_8h.html">osl/checkmate/checkmateRecorder.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="proofPieces_8h.html">osl/checkmate/proofPieces.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include "<a class="code" href="immediateCheckmate_8h.html">osl/checkmate/immediateCheckmate.h</a>"</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include "<a class="code" href="fixedDepthSearcher_8tcc.html">osl/checkmate/fixedDepthSearcher.tcc</a>"</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include "<a class="code" href="oracleAdjust_8h.html">osl/checkmate/oracleAdjust.h</a>"</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include "<a class="code" href="applyMoveWithPath_8h.html">osl/apply_move/applyMoveWithPath.h</a>"</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include "<a class="code" href="effectUtil_8h.html">osl/effect_util/effectUtil.h</a>"</span>
+<a name="l00017"></a>00017 
+<a name="l00018"></a>00018 
+<a name="l00019"></a>00019 <span class="comment">// 不変条件: (! record-&gt;needMoveGeneration()) の時は手生成が終了していること</span>
+<a name="l00020"></a>00020 <span class="keyword">namespace </span>osl
+<a name="l00021"></a>00021 {
+<a name="l00022"></a>00022   <span class="keyword">namespace </span>checkmate
+<a name="l00023"></a>00023   {
+<a name="l00027"></a>00027     <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Prover&gt;
+<a name="l00028"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html">00028</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html" title="OracleProver::defense を呼ぶhelper">OracleProverDefense</a>
+<a name="l00029"></a>00029     {
+<a name="l00030"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#333f2e8bf960b5bf3ef5808c4d44f6db">00030</a>       Prover *<a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#333f2e8bf960b5bf3ef5808c4d44f6db">prover</a>;
+<a name="l00031"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#9cc0367e54acfb9a3747cf67de7299ae">00031</a>       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#9cc0367e54acfb9a3747cf67de7299ae">record</a>;
+<a name="l00032"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#2e5d0e7a5eb46818f2641471db950156">00032</a>       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;P&gt;</a> <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#2e5d0e7a5eb46818f2641471db950156">oracle</a>;
+<a name="l00033"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#73011f841e08d1341883ff3b34bcfc77">00033</a>       <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#73011f841e08d1341883ff3b34bcfc77">OracleProverDefense</a>(Prover *p, 
+<a name="l00034"></a>00034                           <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *r, <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;P&gt;</a> o)
+<a name="l00035"></a>00035         : <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#333f2e8bf960b5bf3ef5808c4d44f6db">prover</a>(p), <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#9cc0367e54acfb9a3747cf67de7299ae">record</a>(r), <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#2e5d0e7a5eb46818f2641471db950156">oracle</a>(o)
+<a name="l00036"></a>00036       {
+<a name="l00037"></a>00037       }
+<a name="l00038"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#52c7c271fc84e2cd035c7a43c7840c32">00038</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#52c7c271fc84e2cd035c7a43c7840c32">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00039"></a>00039       {
+<a name="l00040"></a>00040         (*prover).template defense&lt;P&gt;(<a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#9cc0367e54acfb9a3747cf67de7299ae">record</a>, <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html#2e5d0e7a5eb46818f2641471db950156">oracle</a>);
+<a name="l00041"></a>00041         record-&gt;isVisited = <span class="keyword">false</span>;
+<a name="l00042"></a>00042       }
+<a name="l00043"></a>00043     };
+<a name="l00044"></a>00044 
+<a name="l00048"></a>00048     <span class="keyword">template</span> &lt;Player P, <span class="keyword">class</span> Prover&gt;
+<a name="l00049"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html">00049</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html" title="OracleProver::attack を呼ぶhelper">OracleProverAttack</a>
+<a name="l00050"></a>00050     {
+<a name="l00051"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#e999e733dae687c2489f78699bced80e">00051</a>       Prover *<a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#e999e733dae687c2489f78699bced80e">prover</a>;
+<a name="l00052"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#d1b30c3b099dfb8b130a6570bda5d61c">00052</a>       <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *<a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#d1b30c3b099dfb8b130a6570bda5d61c">record</a>;
+<a name="l00053"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#5980a7c11de25e96bdfc0d3530116163">00053</a>       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;P&gt;</a> <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#5980a7c11de25e96bdfc0d3530116163">oracle</a>;
+<a name="l00054"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#a935c65c00d48bafcd07e90a0cbe10ef">00054</a>       <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#a935c65c00d48bafcd07e90a0cbe10ef">OracleProverAttack</a>(Prover *p, 
+<a name="l00055"></a>00055                          <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *r, <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;P&gt;</a> o)
+<a name="l00056"></a>00056         : <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#e999e733dae687c2489f78699bced80e">prover</a>(p), <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#d1b30c3b099dfb8b130a6570bda5d61c">record</a>(r), <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#5980a7c11de25e96bdfc0d3530116163">oracle</a>(o)
+<a name="l00057"></a>00057       {
+<a name="l00058"></a>00058       }
+<a name="l00059"></a><a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#ac8df1e366e3e937f6d8704baa4ca28d">00059</a>       <span class="keywordtype">void</span> <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#ac8df1e366e3e937f6d8704baa4ca28d">operator()</a>(<a class="code" href="classosl_1_1Position.html">Position</a>)
+<a name="l00060"></a>00060       {
+<a name="l00061"></a>00061         (*prover).template attack&lt;P&gt;(<a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#d1b30c3b099dfb8b130a6570bda5d61c">record</a>, <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html#5980a7c11de25e96bdfc0d3530116163">oracle</a>);
+<a name="l00062"></a>00062         record-&gt;isVisited = <span class="keyword">false</span>;
+<a name="l00063"></a>00063       }
+<a name="l00064"></a>00064     };
+<a name="l00065"></a>00065 
+<a name="l00066"></a>00066   } <span class="comment">// namespace checkmate</span>
+<a name="l00067"></a>00067 } <span class="comment">// namespace osl</span>
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00070"></a>00070 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00071"></a>00071 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00072"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1">00072</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, <span class="keyword">const</span> HashKey&amp; key, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; root_path, 
+<a name="l00073"></a>00073          <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;P&gt;</a> oracle, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move)
+<a name="l00074"></a>00074 {
+<a name="l00075"></a>00075   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#ec7c7556e486165fe7435cb383ce5db8">isValid</a>());
+<a name="l00076"></a>00076   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(state.getTurn() == P);
+<a name="l00077"></a>00077   <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a> = root_path;
+<a name="l00078"></a>00078   this-&gt;state = &amp;state;
+<a name="l00079"></a>00079   <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a>.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html#aaa66a61ddb84bdd52fddf7ffa171dc09">setState</a>(state);
+<a name="l00080"></a>00080   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#6204e9d289b48f1df7ec5745922e9d9d">CheckmateRecorder::setState</a>(&amp;state);
+<a name="l00081"></a>00081   this-&gt;key = key;
+<a name="l00082"></a>00082 
+<a name="l00083"></a>00083   <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.find(key);
+<a name="l00084"></a>00084   <span class="keywordflow">if</span> (! record)
+<a name="l00085"></a>00085   {
+<a name="l00086"></a>00086     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> white_stand(<a class="code" href="namespaceosl.html">WHITE</a>, state);
+<a name="l00087"></a>00087     <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *root = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.root();
+<a name="l00088"></a>00088     root-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9904e37af4684b09e1a69c0b70fdf38f" title="root からの最短パスの距離">distance</a> = path.getDepth()-1;
+<a name="l00089"></a>00089     <a class="code" href="structosl_1_1checkmate_1_1CheckTableUtil.html#d2544e7d6cda3183aa521cd75c5a37eb">CheckTableUtil::allocate</a>(record, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>, key, white_stand, path, root);
+<a name="l00090"></a>00090   }
+<a name="l00091"></a>00091   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>()
+<a name="l00092"></a>00092       &amp;&amp; (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(path, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable())))
+<a name="l00093"></a>00093   {
+<a name="l00094"></a>00094     <span class="keyword">const</span> <span class="keywordtype">bool</span> visitedBeforeAttack = record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a>;
+<a name="l00095"></a>00095     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#342b75f692c52913689ba5dc6d563ca5">CheckmateRecorder::setNextMove</a>(0);
+<a name="l00096"></a>00096     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a> = <span class="keyword">false</span>;
+<a name="l00097"></a>00097     attack&lt;P&gt;(record, oracle);
+<a name="l00098"></a>00098     record-&gt;isVisited = visitedBeforeAttack;
+<a name="l00099"></a>00099   }
+<a name="l00100"></a>00100   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00101"></a>00101   {
+<a name="l00102"></a>00102     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>());
+<a name="l00103"></a>00103     best_move = record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>;
+<a name="l00104"></a>00104     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(best_move.isValid());
+<a name="l00105"></a>00105     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(best_move.player() == P);
+<a name="l00106"></a>00106     assert(state.isValidMove(best_move));
+<a name="l00107"></a>00107     <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00108"></a>00108   }
+<a name="l00109"></a>00109   <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00110"></a>00110 }
+<a name="l00111"></a>00111 
+<a name="l00112"></a>00112 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00113"></a>00113 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00114"></a>00114 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00115"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570">00115</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <span class="keyword">const</span> HashKey&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; root_path, 
+<a name="l00116"></a>00116           <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;P&gt;</a> oracle, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)
+<a name="l00117"></a>00117 {
+<a name="l00118"></a>00118   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#489a43cef702880cc0865208b7c79e03">isValid</a>());
+<a name="l00119"></a>00119   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(state.getTurn() == <a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00120"></a>00120   <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a> = root_path;
+<a name="l00121"></a>00121   this-&gt;state = &amp;state;
+<a name="l00122"></a>00122   <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a>.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html#aaa66a61ddb84bdd52fddf7ffa171dc09">setState</a>(state);
+<a name="l00123"></a>00123   <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#6204e9d289b48f1df7ec5745922e9d9d">CheckmateRecorder::setState</a>(&amp;state);
+<a name="l00124"></a>00124   this-&gt;key = key;
+<a name="l00125"></a>00125 
+<a name="l00126"></a>00126   <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.find(key);
+<a name="l00127"></a>00127   <span class="keywordflow">if</span> (! record)
+<a name="l00128"></a>00128   {
+<a name="l00129"></a>00129     <span class="keyword">const</span> <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> white_stand(<a class="code" href="namespaceosl.html">WHITE</a>, state);
+<a name="l00130"></a>00130     <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *root = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.root();
+<a name="l00131"></a>00131     root-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9904e37af4684b09e1a69c0b70fdf38f" title="root からの最短パスの距離">distance</a> = path.getDepth()-1;
+<a name="l00132"></a>00132     <a class="code" href="structosl_1_1checkmate_1_1CheckTableUtil.html#d2544e7d6cda3183aa521cd75c5a37eb">CheckTableUtil::allocate</a>(record, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>, key, white_stand, path, root);
+<a name="l00133"></a>00133   }
+<a name="l00134"></a>00134   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(path, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable()))
+<a name="l00135"></a>00135     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00136"></a>00136   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>())
+<a name="l00137"></a>00137   {
+<a name="l00138"></a>00138     <span class="keyword">const</span> <span class="keywordtype">bool</span> visitedBeforeDefense = record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a>;
+<a name="l00139"></a>00139     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#342b75f692c52913689ba5dc6d563ca5">CheckmateRecorder::setNextMove</a>(0);
+<a name="l00140"></a>00140     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a> = <span class="keyword">false</span>;
+<a name="l00141"></a>00141     defense&lt;P&gt;(record, oracle);
+<a name="l00142"></a>00142     record-&gt;isVisited = visitedBeforeDefense;
+<a name="l00143"></a>00143   }
+<a name="l00144"></a>00144   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae714f896eaa35ce7fb056e80bd45f46e" title="打歩詰めなら真">isPawnDropFoul</a>(last_move))
+<a name="l00145"></a>00145     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00146"></a>00146   <span class="keywordflow">return</span> record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>();
+<a name="l00147"></a>00147 }
+<a name="l00148"></a>00148 
+<a name="l00149"></a>00149 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00150"></a>00150 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00151"></a>00151 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#ac508526d25f6fedcb7fe5def265cfb0">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00152"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#ac508526d25f6fedcb7fe5def265cfb0">00152</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#ac508526d25f6fedcb7fe5def265cfb0">testFixedDepthAttack</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> guide)
+<a name="l00153"></a>00153 {
+<a name="l00154"></a>00154   <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> proof_pieces;
+<a name="l00155"></a>00155   <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> pdp;
+<a name="l00156"></a>00156   <span class="keywordflow">if</span> (guide.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>())
+<a name="l00157"></a>00157     pdp = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a>.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="guide を最初に試す． guide.isNormal() である必要はあるが，その局面でvalid でなくても良い...">hasCheckmateWithGuide</a>&lt;P&gt;(2, guide, proof_pieces);
+<a name="l00158"></a>00158   <span class="keywordflow">else</span>
+<a name="l00159"></a>00159     pdp = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a>.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="stateがPから詰む局面かを返す.">hasCheckmateMove</a>&lt;P&gt;(2, guide, proof_pieces);
+<a name="l00160"></a>00160   <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00161"></a>00161   {
+<a name="l00162"></a>00162     <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a> *<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14c125f37a14e3fd13911ea732374233">attack</a> = record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveList.html#6189afe7cf5d823672f272d8c05fc472">find</a>(guide);
+<a name="l00163"></a>00163     <span class="keywordflow">if</span> (attack == 0) {
+<a name="l00164"></a>00164       <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a> best_move(guide);
+<a name="l00165"></a>00165       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#4f33954e7d510bec40adb28916f00164">setOne</a>(best_move, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.listProvider());
+<a name="l00166"></a>00166       attack = &amp;*(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#6e1a028dce10344d3ad98928ff5a4326">begin</a>());
+<a name="l00167"></a>00167     }
+<a name="l00168"></a>00168     attack-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#535472f937bdbc6893e89354adeb6bdf">set</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd" title="この手で一手詰.">MoveFlags::ImmediateCheckmate</a>);
+<a name="l00169"></a>00169     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = attack;
+<a name="l00170"></a>00170     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#56f3ca96ede762ce2c70e2d5a78ac3a7">setProofPieces</a>(proof_pieces);
+<a name="l00171"></a>00171     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#119f2e8d872cd522c759b67d834701fe" title="詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateCheckmate</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>());
+<a name="l00172"></a>00172   }
+<a name="l00173"></a>00173   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>())
+<a name="l00174"></a>00174   {
+<a name="l00175"></a>00175     <span class="comment">// 反証駒があれば登録できる</span>
+<a name="l00176"></a>00176   }
+<a name="l00177"></a>00177   <span class="keywordflow">else</span>
+<a name="l00178"></a>00178   {
+<a name="l00179"></a>00179     assert(pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a62af510cd99909e2f36339e879453dfd">isUnknown</a>());
+<a name="l00180"></a>00180     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#ec2cf26a2fb23292726a1d88dce8c744">setProofDisproof</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>(), record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#0a31e0d09da5ddfad661730d160fe6e2">proof</a>()),
+<a name="l00181"></a>00181                              <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>(), record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b7c6dceab223cd36115b83dd72f274ab">disproof</a>()));
+<a name="l00182"></a>00182   }
+<a name="l00183"></a>00183 }
+<a name="l00184"></a>00184 
+<a name="l00185"></a>00185 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00186"></a>00186 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00187"></a>00187 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#a37e7eee8c12688c71ae5225b1ac5abb">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00188"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#a37e7eee8c12688c71ae5225b1ac5abb">00188</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#a37e7eee8c12688c71ae5225b1ac5abb">testFixedDepthDefense</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a>&amp; next_move)
+<a name="l00189"></a>00189 {
+<a name="l00190"></a>00190   <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> proof_pieces;
+<a name="l00191"></a>00191   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> check_move;
+<a name="l00192"></a>00192   <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a> pdp
+<a name="l00193"></a>00193     = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#d988ed979667d49e6ec07be4873e88c9">fixed_searcher</a>.<a class="code" href="classosl_1_1checkmate_1_1FixedDepthSearcher.html" title="next_move を指して逃げられるかどうかを調べる">hasEscapeByMove</a>&lt;P&gt;(next_move.<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>, 2, check_move, 
+<a name="l00194"></a>00194                                         proof_pieces);
+<a name="l00195"></a>00195   <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00196"></a>00196   {
+<a name="l00197"></a>00197     CheckTableUtil::registerImmediateCheckmateInDefense&lt;P,Table&gt;
+<a name="l00198"></a>00198         (<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, record, next_move, pdp, check_move, proof_pieces, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>);
+<a name="l00199"></a>00199   }
+<a name="l00200"></a>00200   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>())
+<a name="l00201"></a>00201   {
+<a name="l00202"></a>00202     <span class="comment">// 反証駒があれば登録できる</span>
+<a name="l00203"></a>00203   }
+<a name="l00204"></a>00204   <span class="keywordflow">else</span>
+<a name="l00205"></a>00205   {
+<a name="l00206"></a>00206     assert(pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a62af510cd99909e2f36339e879453dfd">isUnknown</a>());
+<a name="l00207"></a>00207     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#ec2cf26a2fb23292726a1d88dce8c744">setProofDisproof</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>(), record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#0a31e0d09da5ddfad661730d160fe6e2">proof</a>()),
+<a name="l00208"></a>00208                              <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>(), record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b7c6dceab223cd36115b83dd72f274ab">disproof</a>()));
+<a name="l00209"></a>00209   }
+<a name="l00210"></a>00210 }
+<a name="l00211"></a>00211 
+<a name="l00212"></a>00212 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00213"></a>00213 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00214"></a>00214 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14c125f37a14e3fd13911ea732374233">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00215"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14c125f37a14e3fd13911ea732374233">00215</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14c125f37a14e3fd13911ea732374233">attack</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;P&gt;</a> oracle)
+<a name="l00216"></a>00216 {
+<a name="l00217"></a>00217   ++<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a>;
+<a name="l00218"></a>00218 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00219"></a>00219 <span class="preprocessor"></span>  <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1NullTracer.html">CheckmateRecorder::Tracer</a> tracer(<span class="stringliteral">"oracle attack "</span>, record, 
+<a name="l00220"></a>00220                                    <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, 0, 0);
+<a name="l00221"></a>00221 <span class="preprocessor">#endif</span>
+<a name="l00222"></a>00222 <span class="preprocessor"></span>  <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>-&gt;getTurn() == P);
+<a name="l00223"></a>00223   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record);
+<a name="l00224"></a>00224   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>());
+<a name="l00225"></a>00225   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable()));
+<a name="l00226"></a>00226   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a>);
+<a name="l00227"></a>00227   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#ec7c7556e486165fe7435cb383ce5db8">isValid</a>());
+<a name="l00228"></a>00228   record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a> = <span class="keyword">true</span>;
+<a name="l00229"></a>00229 <span class="preprocessor">#ifdef CHECKMATE_DEBUG</span>
+<a name="l00230"></a>00230 <span class="preprocessor"></span>  <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> targetKingPosition
+<a name="l00231"></a>00231     =(*state).template getKingPosition&lt;PlayerTraits&lt;P&gt;::opponent&gt;();
+<a name="l00232"></a>00232   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>-&gt;hasEffectBy(P,targetKingPosition)); <span class="comment">// 逃げる手になっていなかった</span>
+<a name="l00233"></a>00233 <span class="preprocessor">#endif</span>
+<a name="l00234"></a>00234 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#efb7cd78bf872b9d2da0936583f86d44">needMoveGeneration</a>())
+<a name="l00235"></a>00235   {
+<a name="l00236"></a>00236     <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> check_move;
+<a name="l00237"></a>00237     <span class="keywordflow">if</span> ((! EffectUtil::isKingInCheck(P, *<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>))
+<a name="l00238"></a>00238         &amp;&amp; ImmediateCheckmate::hasCheckmateMove&lt;P&gt;(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, check_move))
+<a name="l00239"></a>00239     {
+<a name="l00240"></a>00240       <a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMove</a> best_move(check_move);
+<a name="l00241"></a>00241       best_move.<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#535472f937bdbc6893e89354adeb6bdf">set</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd" title="この手で一手詰.">MoveFlags::ImmediateCheckmate</a>);
+<a name="l00242"></a>00242       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#4f33954e7d510bec40adb28916f00164">setOne</a>(best_move, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.listProvider());
+<a name="l00243"></a>00243       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = &amp;*(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#6e1a028dce10344d3ad98928ff5a4326">begin</a>());
+<a name="l00244"></a>00244       <a class="code" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス.">PieceStand</a> proof_pieces;
+<a name="l00245"></a>00245       <span class="keywordflow">if</span> (check_move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>())
+<a name="l00246"></a>00246         proof_pieces.<a class="code" href="classosl_1_1PieceStand.html#a0c2bdc4bf3c261d9fa0c6912b77624b6">add</a>(check_move.<a class="code" href="classosl_1_1Move.html#af64b9af0071f81d631d463b55c38b22f">ptype</a>());
+<a name="l00247"></a>00247       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#56f3ca96ede762ce2c70e2d5a78ac3a7">setProofPieces</a>(proof_pieces);
+<a name="l00248"></a>00248       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#119f2e8d872cd522c759b67d834701fe" title="詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateCheckmate</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>());
+<a name="l00249"></a>00249       <span class="keywordflow">return</span>;
+<a name="l00250"></a>00250     }
+<a name="l00251"></a>00251     <span class="keywordflow">if</span> (oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#69420390d5820beb061af51e824e5680">guide</a> &amp;&amp; oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#69420390d5820beb061af51e824e5680">guide</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>() 
+<a name="l00252"></a>00252         &amp;&amp; oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#69420390d5820beb061af51e824e5680">guide</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#ac7b2d1d777f4b428d3edf2c8b4ad0b0">flags</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#369af31fdb4dbcb567fef2cd79d6823e">isSet</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e3e4e1b89eb859eec1a0a8c96db1da6fd" title="この手で一手詰.">MoveFlags::ImmediateCheckmate</a>))
+<a name="l00253"></a>00253     {
+<a name="l00254"></a>00254       testFixedDepthAttack&lt;P&gt;(record, oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#69420390d5820beb061af51e824e5680">guide</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a>);
+<a name="l00255"></a>00255       <span class="keywordflow">return</span>;
+<a name="l00256"></a>00256     }
+<a name="l00257"></a>00257   }
+<a name="l00258"></a>00258   <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;P&gt;</a> new_oracle = oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#462b1f463238b30cbfb4c1caccdc21df">expandOracle</a>();
+<a name="l00259"></a>00259   <span class="keywordflow">if</span> (! new_oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#489a43cef702880cc0865208b7c79e03">isValid</a>()) {
+<a name="l00260"></a>00260     testFixedDepthAttack&lt;P&gt;(record, <a class="code" href="classosl_1_1Move.html#a0f6f272095866f47cc65c3b5de3f3cd5">Move::INVALID</a>());
+<a name="l00261"></a>00261     <span class="keywordflow">return</span>;
+<a name="l00262"></a>00262   }
+<a name="l00263"></a>00263   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#d39078b26939096335d4179ffd470a96">oracle</a>().<a class="code" href="classosl_1_1Move.html#a3ef2d821383cf6428b69a4e67a6c896f">player</a>() == P);
+<a name="l00264"></a>00264   <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> check_move = <a class="code" href="structosl_1_1checkmate_1_1OracleAdjust.html#a3a3b09373d7895bdb263338f2054dcbc">OracleAdjust::attack</a>(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#d39078b26939096335d4179ffd470a96">oracle</a>());
+<a name="l00265"></a>00265   <span class="keywordflow">if</span> (! check_move.isNormal())
+<a name="l00266"></a>00266     <span class="keywordflow">return</span>;
+<a name="l00267"></a>00267   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#23f6f331706c076f6b53e32ea7ffcafc">empty</a>())
+<a name="l00268"></a>00268     <a class="code" href="structosl_1_1checkmate_1_1CheckMoveGenerator.html" title="CheckmateSearcher と OracleProver で共通に使う move generator">CheckMoveGenerator&lt;P&gt;::generateAttack</a>(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.listProvider(),
+<a name="l00269"></a>00269                                           record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>);
+<a name="l00270"></a>00270   
+<a name="l00271"></a>00271   record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = 0;
+<a name="l00272"></a>00272   <span class="keywordflow">for</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMoveList::iterator</a> p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#6e1a028dce10344d3ad98928ff5a4326">begin</a>();
+<a name="l00273"></a>00273        p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#31e314b78735b5985956f05640241f44">end</a>(); ++p)
+<a name="l00274"></a>00274   {
+<a name="l00275"></a>00275     <span class="keywordflow">if</span> (p-&gt;move == check_move)
+<a name="l00276"></a>00276     {
+<a name="l00277"></a>00277       <span class="keywordflow">if</span> (! p-&gt;flags.isSet(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57ef9f290ac95ed2e9e7fa732dcb65ab2ae" title="手番に*否定的*な結果が判明した指手">MoveFlags::Solved</a>))
+<a name="l00278"></a>00278         record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = &amp;*p;
+<a name="l00279"></a>00279       <span class="keywordflow">break</span>;
+<a name="l00280"></a>00280     }
+<a name="l00281"></a>00281   }
+<a name="l00282"></a>00282   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> best_move_proof = 1;
+<a name="l00283"></a>00283   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> best_move_disproof = 1;
+<a name="l00284"></a>00284   HashKey new_key;
+<a name="l00285"></a>00285   <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> new_path;
+<a name="l00286"></a>00286 
+<a name="l00287"></a>00287   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>()) <span class="comment">// 合法な王手でなかった場合など</span>
+<a name="l00288"></a>00288     <span class="keywordflow">goto</span> failure_end;
+<a name="l00289"></a>00289 
+<a name="l00290"></a>00290   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>()
+<a name="l00291"></a>00291                &amp;&amp; (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#90d5004bd32705908c2b8a78f883dc49">move</a> == check_move));
+<a name="l00292"></a>00292   new_key = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>.newHashWithMove(check_move);
+<a name="l00293"></a>00293   new_path = <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, check_move);
+<a name="l00294"></a>00294   
+<a name="l00295"></a>00295   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>)
+<a name="l00296"></a>00296   {
+<a name="l00297"></a>00297     <a class="code" href="structosl_1_1checkmate_1_1CheckTableUtil.html#d2544e7d6cda3183aa521cd75c5a37eb">CheckTableUtil::allocate</a>(check_move, record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>,
+<a name="l00298"></a>00298                              new_key, new_path, record);
+<a name="l00299"></a>00299     <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>())
+<a name="l00300"></a>00300     {
+<a name="l00301"></a>00301       <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00302"></a>00302         <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>());
+<a name="l00303"></a>00303       <span class="keywordflow">return</span>;
+<a name="l00304"></a>00304     }
+<a name="l00305"></a>00305   }
+<a name="l00306"></a>00306 
+<a name="l00307"></a>00307   <span class="keywordflow">if</span> ((! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a>)
+<a name="l00308"></a>00308       &amp;&amp; (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html#5ea8ed7cb70a4804daff17d03c815d76" title="path の後に this を指した後に LoopDetection かどうか CheckHashRecord.h で定義">findLoop</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable())))
+<a name="l00309"></a>00309   {
+<a name="l00310"></a>00310     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; pdp = record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>();
+<a name="l00311"></a>00311     <span class="keywordflow">if</span> (! pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>())
+<a name="l00312"></a>00312     {
+<a name="l00313"></a>00313       <a class="code" href="structosl_1_1checkmate_1_1OracleProverDefense.html" title="OracleProver::defense を呼ぶhelper">OracleProverDefense&lt;P,OracleProver&gt;</a> 
+<a name="l00314"></a>00314         oracle_prover(<span class="keyword">this</span>, record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>()-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>, new_oracle);
+<a name="l00315"></a>00315       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#342b75f692c52913689ba5dc6d563ca5">CheckmateRecorder::setNextMove</a>(&amp;*record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#9f75118edbd676bcd5b7f7cf19f3cc8a">getBestMove</a>());
+<a name="l00316"></a>00316 
+<a name="l00317"></a>00317       std::swap(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, new_key);
+<a name="l00318"></a>00318       std::swap(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, new_path);
+<a name="l00319"></a>00319       
+<a name="l00320"></a>00320       ApplyMove&lt;P&gt;::doUndoMove(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, check_move, oracle_prover);
+<a name="l00321"></a>00321 
+<a name="l00322"></a>00322       <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a> = new_key;
+<a name="l00323"></a>00323       <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a> = new_path;
+<a name="l00324"></a>00324 
+<a name="l00325"></a>00325       <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>())
+<a name="l00326"></a>00326       {
+<a name="l00327"></a>00327         <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00328"></a>00328           <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6c3a1a3fd1f847b68cc2dbed8aab94c8">hasBestMove</a>());
+<a name="l00329"></a>00329         <span class="keywordflow">return</span>;
+<a name="l00330"></a>00330       }
+<a name="l00331"></a>00331     }
+<a name="l00332"></a>00332     <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>() &amp;&amp; (! pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae714f896eaa35ce7fb056e80bd45f46e" title="打歩詰めなら真">isPawnDropFoul</a>(check_move)))
+<a name="l00333"></a>00333     {
+<a name="l00334"></a>00334       <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>()) 
+<a name="l00335"></a>00335       {
+<a name="l00336"></a>00336         <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckMoveCore.html#4a05706be4b32d2f15ea524316da03c2" title="move を指した後のrecord">record</a>-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#e4a50c76646861e45c663a4941486e46">hasProofPieces</a>());
+<a name="l00337"></a>00337         record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#658161fb325eb8878f7070d8bf299f65" title="bestMove をもとに証明駒を設定">setProofPiecesAttack</a>(P);
+<a name="l00338"></a>00338         record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#119f2e8d872cd522c759b67d834701fe" title="詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateCheckmate</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">ProofDisproof::Checkmate</a>());
+<a name="l00339"></a>00339         <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#088f47dceca39db0fc60eedd728de8a0">isConsistent</a>());
+<a name="l00340"></a>00340       }
+<a name="l00341"></a>00341       <span class="keywordflow">return</span>;
+<a name="l00342"></a>00342     }
+<a name="l00343"></a>00343     <span class="keywordflow">if</span> (! pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>())
+<a name="l00344"></a>00344     {
+<a name="l00345"></a>00345       <span class="comment">// 打歩詰か不詰は除く</span>
+<a name="l00346"></a>00346       best_move_proof = pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>();
+<a name="l00347"></a>00347       best_move_disproof = pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>();
+<a name="l00348"></a>00348     }
+<a name="l00349"></a>00349   }
+<a name="l00350"></a>00350   record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = 0;
+<a name="l00351"></a>00351 failure_end:
+<a name="l00352"></a>00352   <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#23f6f331706c076f6b53e32ea7ffcafc">empty</a>())
+<a name="l00353"></a>00353   {
+<a name="l00354"></a>00354     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#8b0e4088fdfd2de32253e7417c094332">setDisproofPieces</a>(<a class="code" href="structosl_1_1checkmate_1_1DisproofPieces.html#a0c3e9f765c3330cad043ee3fab7b0a52">DisproofPieces::leaf</a>(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <a class="code" href="namespaceosl.html">alt</a>(P), 
+<a name="l00355"></a>00355                                                    record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#156dea27e35c235615b3a03dee49f992">stand</a>(<a class="code" href="namespaceosl.html">alt</a>(P))));
+<a name="l00356"></a>00356     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6cc0ae47cece4682c517263ee5053208" title="不詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateNoCheckmate</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c1ddc209c3fedfc193628ee79ddbdd6">ProofDisproof::NoCheckmate</a>());
+<a name="l00357"></a>00357   }
+<a name="l00358"></a>00358   <span class="keywordflow">else</span>
+<a name="l00359"></a>00359   {
+<a name="l00360"></a>00360     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(best_move_proof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の証明数の上限">ProofDisproof::PROOF_LIMIT</a>);
+<a name="l00361"></a>00361     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(best_move_disproof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の反証数の上限">ProofDisproof::DISPROOF_LIMIT</a>);
+<a name="l00362"></a>00362     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>());
+<a name="l00363"></a>00363     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#ec2cf26a2fb23292726a1d88dce8c744">setProofDisproof</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#0a31e0d09da5ddfad661730d160fe6e2">proof</a>(),
+<a name="l00364"></a>00364                                       best_move_proof/4), 
+<a name="l00365"></a>00365                              <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>((<span class="keywordtype">size_t</span>)record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b7c6dceab223cd36115b83dd72f274ab">disproof</a>(),
+<a name="l00366"></a>00366                                       best_move_disproof + record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#234945fd9df9d28554c3ee080d5a16e2">size</a>()));
+<a name="l00367"></a>00367   }
+<a name="l00368"></a>00368   <span class="keywordflow">return</span>;
+<a name="l00369"></a>00369 }
+<a name="l00370"></a>00370 
+<a name="l00371"></a>00371 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00372"></a>00372 <span class="keyword">template</span> &lt;osl::Player P&gt;
+<a name="l00373"></a>00373 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#b8978bb42a6734c87014306de700c267">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00374"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#b8978bb42a6734c87014306de700c267">00374</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#b8978bb42a6734c87014306de700c267">defense</a>(<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;P&gt;</a> oracle)
+<a name="l00375"></a>00375 {
+<a name="l00376"></a>00376   ++<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#14f2d75530f52f1216caf80daea91e46">node_count</a>;
+<a name="l00377"></a>00377 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00378"></a>00378 <span class="preprocessor"></span>  <a class="code" href="structosl_1_1checkmate_1_1CheckmateRecorder_1_1NullTracer.html">CheckmateRecorder::Tracer</a> tracer(<span class="stringliteral">"oracle defense"</span>, record, 
+<a name="l00379"></a>00379                                    <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, 0, 0);
+<a name="l00380"></a>00380 <span class="preprocessor">#endif</span>
+<a name="l00381"></a>00381 <span class="preprocessor"></span>  <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#489a43cef702880cc0865208b7c79e03">isValid</a>());
+<a name="l00382"></a>00382   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record);
+<a name="l00383"></a>00383   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6af71ce8d6c6ec5adc8f57f9a86b6a2e" title="全てのtwin entry を調べて，loopがあるかどうかを判定する.">findLoop</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable()));
+<a name="l00384"></a>00384   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>());
+<a name="l00385"></a>00385   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a>);
+<a name="l00386"></a>00386   record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fe1a2c05f76c926eb54738571100997" title="探索中に書き換えられる">isVisited</a> = <span class="keyword">true</span>;
+<a name="l00387"></a>00387 <span class="preprocessor">#ifndef NDEBUG</span>
+<a name="l00388"></a>00388 <span class="preprocessor"></span>  <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> attack_king_position=(*state).template getKingPosition&lt;P&gt;();
+<a name="l00389"></a>00389   <span class="keyword">const</span> <a class="code" href="classosl_1_1Position.html">Position</a> defense_king_position=(*state).template getKingPosition&lt;PlayerTraits&lt;P&gt;::opponent&gt;();
+<a name="l00390"></a>00390   <span class="comment">// 王手をかけたら自玉が取られる状態 or 王手になっていなかった場合</span>
+<a name="l00391"></a>00391   <span class="comment">// 今はないはず</span>
+<a name="l00392"></a>00392   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>((attack_king_position.<a class="code" href="classosl_1_1Position.html#83a8e6917c063d69abe2ca548c569f9a">isPieceStand</a>()
+<a name="l00393"></a>00393                 || ! <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>-&gt;hasEffectBy(<a class="code" href="namespaceosl.html">alt</a>(P),attack_king_position))
+<a name="l00394"></a>00394                &amp;&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>-&gt;hasEffectBy(P,defense_king_position));
+<a name="l00395"></a>00395 <span class="preprocessor">#endif</span>
+<a name="l00396"></a>00396 <span class="preprocessor"></span>  <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#efb7cd78bf872b9d2da0936583f86d44">needMoveGeneration</a>())
+<a name="l00397"></a>00397   {
+<a name="l00398"></a>00398     <a class="code" href="structosl_1_1checkmate_1_1CheckMoveGenerator.html" title="CheckmateSearcher と OracleProver で共通に使う move generator">CheckMoveGenerator&lt;P&gt;::generateEscape</a>(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.listProvider(),
+<a name="l00399"></a>00399                                           record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>);
+<a name="l00400"></a>00400     <span class="keywordflow">if</span> (record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#23f6f331706c076f6b53e32ea7ffcafc">empty</a>()) 
+<a name="l00401"></a>00401     {
+<a name="l00402"></a>00402       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#56f3ca96ede762ce2c70e2d5a78ac3a7">setProofPieces</a>(<a class="code" href="structosl_1_1checkmate_1_1ProofPieces.html#a304b3f65aa1f2b116fc2a0f681910c68">ProofPieces::leaf</a>(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, P, record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#156dea27e35c235615b3a03dee49f992">stand</a>(P)));
+<a name="l00403"></a>00403       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#119f2e8d872cd522c759b67d834701fe" title="詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateCheckmate</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5b129a559b5b1d1b722aa1b7437d8ce5">ProofDisproof::NoEscape</a>());
+<a name="l00404"></a>00404       <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#088f47dceca39db0fc60eedd728de8a0">isConsistent</a>());
+<a name="l00405"></a>00405       <span class="keywordflow">return</span>;
+<a name="l00406"></a>00406     }
+<a name="l00407"></a>00407     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#234945fd9df9d28554c3ee080d5a16e2">size</a>());
+<a name="l00408"></a>00408     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#ec2cf26a2fb23292726a1d88dce8c744">setProofDisproof</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>((<span class="keywordtype">size_t</span>)record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>(),
+<a name="l00409"></a>00409                                       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#234945fd9df9d28554c3ee080d5a16e2">size</a>()), 
+<a name="l00410"></a>00410                              record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>());
+<a name="l00411"></a>00411   }
+<a name="l00412"></a>00412 examine_moves:
+<a name="l00413"></a>00413   <span class="keywordtype">int</span> proved = 0;               <span class="comment">// このループで証明が判明した数</span>
+<a name="l00414"></a>00414   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> sum_proof = 0;   <span class="comment">// 証明失敗があったかどうかにも使う</span>
+<a name="l00415"></a>00415   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> min_disproof = <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の反証数の上限">ProofDisproof::DISPROOF_LIMIT</a>;
+<a name="l00416"></a>00416   <span class="keywordflow">for</span> (<a class="code" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手">CheckMoveList::iterator</a> p=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#6e1a028dce10344d3ad98928ff5a4326">begin</a>(); 
+<a name="l00417"></a>00417        p!=record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>.<a class="code" href="classosl_1_1checkmate_1_1CheckMoveListBase.html#31e314b78735b5985956f05640241f44">end</a>(); ++p)
+<a name="l00418"></a>00418   {
+<a name="l00419"></a>00419     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(p-&gt;move.player() == <a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00420"></a>00420     <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(p-&gt;flags)) <span class="comment">// 中合など</span>
+<a name="l00421"></a>00421       <span class="keywordflow">continue</span>;
+<a name="l00422"></a>00422 
+<a name="l00423"></a>00423     HashKey new_key = <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>.newHashWithMove(p-&gt;move);
+<a name="l00424"></a>00424     <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a> new_path(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, p-&gt;move);
+<a name="l00425"></a>00425     <span class="keywordflow">if</span> (! p-&gt;record)
+<a name="l00426"></a>00426     {
+<a name="l00427"></a>00427       <a class="code" href="structosl_1_1checkmate_1_1CheckTableUtil.html#d2544e7d6cda3183aa521cd75c5a37eb">CheckTableUtil::allocate</a>(p-&gt;move, p-&gt;record, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>, 
+<a name="l00428"></a>00428                                new_key, new_path, record);
+<a name="l00429"></a>00429     }
+<a name="l00430"></a>00430     <span class="keywordflow">if</span> (p-&gt;record-&gt;isVisited)
+<a name="l00431"></a>00431     {
+<a name="l00432"></a>00432       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = &amp;*p;
+<a name="l00433"></a>00433       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#711e45c87a1f8948de1e3574daca98f7">setLoopDetection</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, *p, p-&gt;record);
+<a name="l00434"></a>00434       <span class="keywordflow">return</span>;
+<a name="l00435"></a>00435     }
+<a name="l00436"></a>00436     <span class="keywordflow">if</span> (<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a> *loop = p-&gt;findLoop(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable()))
+<a name="l00437"></a>00437     {
+<a name="l00438"></a>00438       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = &amp;*p;
+<a name="l00439"></a>00439       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#250b711152ff85396b5e5049dd38d7b2">setLoopDetectionTryMerge</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, *p, loop-&gt;loopTo);
+<a name="l00440"></a>00440       <span class="keywordflow">return</span>;
+<a name="l00441"></a>00441     }
+<a name="l00442"></a>00442     <span class="keyword">const</span> <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number).">ProofDisproof</a>&amp; pdp = p-&gt;record-&gt;proofDisproof();
+<a name="l00443"></a>00443     <span class="keywordflow">if</span> (! pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>())
+<a name="l00444"></a>00444     {
+<a name="l00445"></a>00445       <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;P&gt;</a> new_oracle = oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html#711215e5ff093d0e9ac3c8295c60b811" title="bestMove の後に受方が defense をしたときのoracle">expandOracle</a>(p-&gt;move);
+<a name="l00446"></a>00446       <span class="keywordflow">if</span> (! new_oracle.<a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html#ec7c7556e486165fe7435cb383ce5db8">isValid</a>()) {
+<a name="l00447"></a>00447         testFixedDepthDefense&lt;P&gt;(record, *p);
+<a name="l00448"></a>00448         <span class="keywordflow">if</span> (record-&gt;proofDisproof().isCheckmateSuccess())
+<a name="l00449"></a>00449           <span class="keywordflow">continue</span>;
+<a name="l00450"></a>00450         <span class="keywordflow">return</span>;
+<a name="l00451"></a>00451       }
+<a name="l00452"></a>00452       <a class="code" href="structosl_1_1checkmate_1_1OracleProverAttack.html" title="OracleProver::attack を呼ぶhelper">OracleProverAttack&lt;P,OracleProver&gt;</a> 
+<a name="l00453"></a>00453         oracle_prover(<span class="keyword">this</span>, p-&gt;record, new_oracle);
+<a name="l00454"></a>00454       <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#342b75f692c52913689ba5dc6d563ca5">CheckmateRecorder::setNextMove</a>(&amp;*p);
+<a name="l00455"></a>00455 
+<a name="l00456"></a>00456       std::swap(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a>, new_key);
+<a name="l00457"></a>00457       std::swap(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, new_path);
+<a name="l00458"></a>00458 
+<a name="l00459"></a>00459       ApplyMove&lt;PlayerTraits&lt;P&gt;::opponent&gt;::
+<a name="l00460"></a>00460         doUndoMove(*<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, p-&gt;move, oracle_prover);
+<a name="l00461"></a>00461 
+<a name="l00462"></a>00462       <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a> = new_key;
+<a name="l00463"></a>00463       <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a> = new_path;
+<a name="l00464"></a>00464     }
+<a name="l00465"></a>00465     <span class="keywordflow">if</span> (! pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00466"></a>00466     {
+<a name="l00467"></a>00467       record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = &amp;*p;
+<a name="l00468"></a>00468       <span class="keywordflow">if</span> (pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>())
+<a name="l00469"></a>00469       {
+<a name="l00470"></a>00470         <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a>())
+<a name="l00471"></a>00471         {
+<a name="l00472"></a>00472           assert(! pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a553e46d7249872b9e25f55f8e9a17471">isLoopDetection</a>());
+<a name="l00473"></a>00473           record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#853b6062fa700476e2540cdd13a0e724" title="bestMove をもとに反証駒を設定">setDisproofPiecesDefense</a>(<a class="code" href="namespaceosl.html">alt</a>(P));
+<a name="l00474"></a>00474           record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#6cc0ae47cece4682c517263ee5053208" title="不詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateNoCheckmate</a>&lt;P&gt;(pdp);
+<a name="l00475"></a>00475         }
+<a name="l00476"></a>00476         <span class="keywordflow">return</span>;
+<a name="l00477"></a>00477       }
+<a name="l00478"></a>00478       <span class="keywordflow">if</span> (<span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1TwinEntry.html">TwinEntry</a> *loop = p-&gt;findLoop(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#c9f0f0aba99ffafa63e9689234ae8684">table</a>.getTwinTable()))
+<a name="l00479"></a>00479       {
+<a name="l00480"></a>00480         record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2b462571a53ee9b4cbb104073dd709ae" title="詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある...">bestMove</a> = &amp;*p;
+<a name="l00481"></a>00481         record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#250b711152ff85396b5e5049dd38d7b2">setLoopDetectionTryMerge</a>&lt;P&gt;(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>, *p, loop-&gt;loopTo);
+<a name="l00482"></a>00482         <span class="keywordflow">return</span>;
+<a name="l00483"></a>00483       }
+<a name="l00484"></a>00484       sum_proof += pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a>();
+<a name="l00485"></a>00485       min_disproof = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(min_disproof, pdp.<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a>());
+<a name="l00486"></a>00486       <span class="keywordflow">continue</span>;
+<a name="l00487"></a>00487     }
+<a name="l00488"></a>00488     ++proved;
+<a name="l00489"></a>00489     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#2fcefa9ee013cd17ba534381eb51c237">addToSolvedInDefense</a>(*p, p-&gt;record-&gt;proofDisproof());
+<a name="l00490"></a>00490   }
+<a name="l00491"></a>00491   <span class="keywordflow">if</span> (sum_proof &amp;&amp; (proved == 0))
+<a name="l00492"></a>00492   {
+<a name="l00493"></a>00493     <a class="code" href="classosl_1_1checkmate_1_1CheckmateRecorder.html#7383837cd1916d9056c4a21fd024c1f7">CheckmateRecorder::setLeaveReason</a>(<span class="stringliteral">"no checkmate found"</span>);
+<a name="l00494"></a>00494     assert(min_disproof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の反証数の上限">ProofDisproof::DISPROOF_LIMIT</a>);
+<a name="l00495"></a>00495     assert(sum_proof &lt; <a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="通常の証明数の上限">ProofDisproof::PROOF_LIMIT</a>);
+<a name="l00496"></a>00496     <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a>());
+<a name="l00497"></a>00497     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#ec2cf26a2fb23292726a1d88dce8c744">setProofDisproof</a>(<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#0a31e0d09da5ddfad661730d160fe6e2">proof</a>(), sum_proof),
+<a name="l00498"></a>00498                              <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b7c6dceab223cd36115b83dd72f274ab">disproof</a>(), min_disproof));
+<a name="l00499"></a>00499     <span class="keywordflow">return</span>;
+<a name="l00500"></a>00500   }
+<a name="l00501"></a>00501   <span class="keywordflow">if</span> (sum_proof)
+<a name="l00502"></a>00502     <span class="keywordflow">goto</span> examine_moves;
+<a name="l00503"></a>00503   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57eba5de695fb07a0ee4bbc230b37df6ed5" title="歩以外の中合いリスト.">MoveFlags::BlockingBySacrifice</a>))
+<a name="l00504"></a>00504   {
+<a name="l00505"></a>00505     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#2fc3d2316e19fca8987ad2100860097e">addTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57eba5de695fb07a0ee4bbc230b37df6ed5" title="歩以外の中合いリスト.">MoveFlags::BlockingBySacrifice</a>);
+<a name="l00506"></a>00506     <span class="keywordflow">goto</span> examine_moves;
+<a name="l00507"></a>00507   }
+<a name="l00508"></a>00508   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#a84e82ea4df38bb9953b3e50df9ac459">isTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e590c8d9915e078927b69f30cb6320c9e" title="深さの浅い子供へのリンク.">MoveFlags::Upward</a>))
+<a name="l00509"></a>00509   {
+<a name="l00510"></a>00510     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#da9e20a0cd7e089f9f8d388b387cc81f" title="現在対象とする指手の種類">filter</a>.<a class="code" href="classosl_1_1checkmate_1_1MoveFilter.html#2fc3d2316e19fca8987ad2100860097e">addTarget</a>(<a class="code" href="classosl_1_1checkmate_1_1MoveFlags.html#9ee7d1a1aee3a71adf97fe71d33ae57e590c8d9915e078927b69f30cb6320c9e" title="深さの浅い子供へのリンク.">MoveFlags::Upward</a>);
+<a name="l00511"></a>00511     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#d7c8467be3afb2e4e4632a8a11a6b5ec" title="真なら sum の代わりにmax を取る (loop/dag 対策)">useMaxInsteadOfSum</a> = <span class="keyword">true</span>;
+<a name="l00512"></a>00512     <span class="keywordflow">goto</span> examine_moves;
+<a name="l00513"></a>00513   }
+<a name="l00514"></a>00514 
+<a name="l00515"></a>00515   <span class="keywordflow">if</span> (! record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>())
+<a name="l00516"></a>00516   {
+<a name="l00517"></a>00517     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#56f3ca96ede762ce2c70e2d5a78ac3a7">setProofPieces</a>(<a class="code" href="structosl_1_1checkmate_1_1ProofPieces.html">ProofPieces::defense</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#a6265bcb1c6e1458711a2ecd147070fc" title="現在探索中のリスト">moves</a>, *<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>,
+<a name="l00518"></a>00518                                                 record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#156dea27e35c235615b3a03dee49f992">stand</a>(P)));
+<a name="l00519"></a>00519     record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#119f2e8d872cd522c759b67d834701fe" title="詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播">propagateCheckmate</a>&lt;P&gt;(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#b6a17689666049a70470e7d971effd04" title="手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.">bestResultInSolved</a>);
+<a name="l00520"></a>00520   }
+<a name="l00521"></a>00521   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#36f1d3cb8e0c96f4deca96d774eda5a3">proofDisproof</a>().<a class="code" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a>());
+<a name="l00522"></a>00522   <a class="code" href="checkAssert_8h.html#f384437db0970c1596bc23f4b5b04fbe">check_assert</a>(record-&gt;<a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html#088f47dceca39db0fc60eedd728de8a0">isConsistent</a>());
+<a name="l00523"></a>00523   <span class="keywordflow">return</span>;
+<a name="l00524"></a>00524 }
+<a name="l00525"></a>00525 
+<a name="l00526"></a>00526 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00527"></a>00527 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00528"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#608854dcf50eaf75c8c7554b609a70a5">00528</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>,
+<a name="l00529"></a>00529          <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a>&amp; best_move)
+<a name="l00530"></a>00530 {
+<a name="l00531"></a>00531   <span class="keyword">const</span> HashKey <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a> = HashKey::calcHash(state);
+<a name="l00532"></a>00532   <span class="keywordflow">if</span> (state.getTurn() == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00533"></a>00533   {
+<a name="l00534"></a>00534     <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;BLACK&gt;</a> oracle(record);
+<a name="l00535"></a>00535     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(state, key, path, oracle, best_move);
+<a name="l00536"></a>00536   }
+<a name="l00537"></a>00537   <span class="keywordflow">else</span>
+<a name="l00538"></a>00538   {
+<a name="l00539"></a>00539     <a class="code" href="structosl_1_1checkmate_1_1ProofOracleAttack.html" title="詰む類似局面 (攻方).">ProofOracleAttack&lt;WHITE&gt;</a> oracle(record);
+<a name="l00540"></a>00540     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#85b0658c9b9a1e100cebc2ea2e9f29e1" title="oracle に基づき詰められるかどうかを判定する">proofWin</a>(state, key, path, oracle, best_move);
+<a name="l00541"></a>00541   }
+<a name="l00542"></a>00542 }
+<a name="l00543"></a>00543 
+<a name="l00544"></a>00544 <span class="keyword">template</span> &lt;<span class="keyword">class</span> Table&gt;
+<a name="l00545"></a>00545 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">osl::checkmate::OracleProver&lt;Table&gt;::</a>
+<a name="l00546"></a><a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#94bb171feb807de9128097db969f7c06">00546</a> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(<a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#e3fa9e5f8ef6476823347e0eb9ac0f47">state_t</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#98efa4783e22b9fe8d6e118cc7409ae0">state</a>, <span class="keyword">const</span> <a class="code" href="classosl_1_1PathEncoding.html">PathEncoding</a>&amp; <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#9b79c80d6b6fec203c08dda1f4b041bc">path</a>,
+<a name="l00547"></a>00547           <span class="keyword">const</span> <a class="code" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ">CheckHashRecord</a> *record, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move)
+<a name="l00548"></a>00548 {
+<a name="l00549"></a>00549   <span class="keyword">const</span> HashKey <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#01a761f949fbf8c2346d28dc2f4e239c">key</a> = HashKey::calcHash(state);
+<a name="l00550"></a>00550   <span class="keywordflow">if</span> (state.getTurn() == <a class="code" href="namespaceosl.html">BLACK</a>)
+<a name="l00551"></a>00551   {
+<a name="l00552"></a>00552     <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;WHITE&gt;</a> oracle(record);
+<a name="l00553"></a>00553     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(state, key, path, oracle, last_move);
+<a name="l00554"></a>00554   }
+<a name="l00555"></a>00555   <span class="keywordflow">else</span>
+<a name="l00556"></a>00556   {
+<a name="l00557"></a>00557     <a class="code" href="structosl_1_1checkmate_1_1ProofOracleDefense.html" title="詰む類似局面 (受方).">ProofOracleDefense&lt;BLACK&gt;</a> oracle(record);
+<a name="l00558"></a>00558     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1checkmate_1_1OracleProver.html#3a8c536ca5e1490d95cf41ad098b1570" title="oracle に基づき詰んでいるかどうかを判定する">proofLose</a>(state, key, path, oracle, last_move);
+<a name="l00559"></a>00559   }
+<a name="l00560"></a>00560 }
+<a name="l00561"></a>00561 
+<a name="l00562"></a>00562 
+<a name="l00563"></a>00563 <span class="preprocessor">#endif </span><span class="comment">/* _ORACLEPROVER_TCC */</span>
+<a name="l00564"></a>00564 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00565"></a>00565 <span class="comment">// ;;; mode:c++</span>
+<a name="l00566"></a>00566 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00567"></a>00567 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>checkMoveGenerator.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>checkMoveGenerator.h</h1><code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &lt;cstddef&gt;</code><br>
+
+<p>
+<div class="dynheader">
+checkMoveGenerator.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="checkMoveGenerator_8h__incl.gif" border="0" usemap="#checkMoveGenerator.h_map" alt=""></center>
+<map name="checkMoveGenerator.h_map">
+<area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="2020,84,2212,111"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="1900,161,2092,188"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="2265,316,2468,343"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="708,316,887,343"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="2355,625,2448,652"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1369,393,1497,420"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="195,393,493,420"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="2620,393,2884,420"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1365,239,1533,265"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="572,548,681,575"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="2253,471,2344,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1791,393,1879,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="2004,393,2095,420"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="1847,316,1959,343"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="1040,471,1144,497"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="948,625,1057,652"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="824,548,915,575"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="1005,316,1128,343"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="1121,393,1244,420"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="1891,471,2077,497"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="825,393,967,420"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="1417,316,1620,343"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1220,316,1343,343"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="991,393,1097,420"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="2076,625,2169,652"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="1828,548,1951,575"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="771,471,915,497"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="1929,625,2052,652"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="1521,393,1665,420"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="2289,393,2495,420"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="checkMoveGenerator_8h__dep__incl.gif" border="0" usemap="#checkMoveGenerator.hdep_map" alt=""></center>
+<map name="checkMoveGenerator.hdep_map">
+<area shape="rect" href="checkmateSearcher_8tcc.html" title="checkmateSearcher.tcc" alt="" coords="105,84,276,111"><area shape="rect" href="checkMoveGenerator_8tcc.html" title="checkMoveGenerator.tcc" alt="" coords="665,84,844,111"><area shape="rect" href="checkMoveGenerator_8cc.html" title="checkMoveGenerator.cc" alt="" coords="640,161,813,188"><area shape="rect" href="oracleDisprover_8tcc.html" title="oracleDisprover.tcc" alt="" coords="300,84,444,111"><area shape="rect" href="oracleProver_8tcc.html" title="oracleProver.tcc" alt="" coords="468,84,591,111"><area shape="rect" href="checkHashRecord_8cc.html" title="checkHashRecord.cc" alt="" coords="868,84,1020,111"><area shape="rect" href="checkmateSearcher_8cc.html" title="checkmateSearcher.cc" alt="" coords="5,161,173,188"><area shape="rect" href="checkstat_8cc.html" title="checkstat.cc" alt="" coords="360,161,461,188"><area shape="rect" href="oracleDisprover_8cc.html" title="oracleDisprover.cc" alt="" coords="197,161,336,188"><area shape="rect" href="oracleProver_8cc.html" title="oracleProver.cc" alt="" coords="485,161,603,188"></map>
+</div>
+
+<p>
+<a href="checkMoveGenerator_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1CheckMoveGenerator.html">osl::checkmate::CheckMoveGenerator&lt; P &gt;</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight"><a class="el" href="classosl_1_1checkmate_1_1CheckmateSearcher.html" title="dfpn^+ extension.">CheckmateSearcher</a> と <a class="el" href="classosl_1_1checkmate_1_1OracleProver.html" title="Simulationによる詰の確認.">OracleProver</a> で共通に使う move generator  <a href="structosl_1_1checkmate_1_1CheckMoveGenerator.html#_details">[詳細]</a><br></td></tr>
+<tr><td colspan="2"><br><h2>マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkMoveGenerator_8h.html#280339c981e75905f9e3a81411888435">DELAY_INTERPOSE</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">定義すると必要になるまで中合いを考慮しない.  <a href="#280339c981e75905f9e3a81411888435"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="checkMoveGenerator_8h.html#0e20db66f69ce8b0e4ef571781c47e66">PAWN_CHECKMATE_SENSITIVE</a></td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">打歩詰と普通の不詰を区別するときに定義.  <a href="#0e20db66f69ce8b0e4ef571781c47e66"></a><br></td></tr>
+</table>
+<hr><h2>マクロ定義</h2>
+<a class="anchor" name="280339c981e75905f9e3a81411888435"></a><!-- doxytag: member="checkMoveGenerator.h::DELAY_INTERPOSE" ref="280339c981e75905f9e3a81411888435" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DELAY_INTERPOSE          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+定義すると必要になるまで中合いを考慮しない. 
+<p>
+(CheckmateSearcher と CheckMoveGenerator の両方の協調が必要) 
+<p> <a class="el" href="checkMoveGenerator_8h-source.html">checkMoveGenerator.h</a> の <a class="el" href="checkMoveGenerator_8h-source.html#l00014">14</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0e20db66f69ce8b0e4ef571781c47e66"></a><!-- doxytag: member="checkMoveGenerator.h::PAWN_CHECKMATE_SENSITIVE" ref="0e20db66f69ce8b0e4ef571781c47e66" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PAWN_CHECKMATE_SENSITIVE          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+打歩詰と普通の不詰を区別するときに定義. 
+<p>
+定義しないと PawnCheckmate を返すべきところで NoCheckmate が帰ることがある 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要) 
+<p> <a class="el" href="checkMoveGenerator_8h-source.html">checkMoveGenerator.h</a> の <a class="el" href="checkMoveGenerator_8h-source.html#l00022">22</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:11 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

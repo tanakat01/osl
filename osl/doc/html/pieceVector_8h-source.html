@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pieceVector.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>pieceVector.h</h1><a href="pieceVector_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _PIECE_VECTOR_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _PIECE_VECTOR_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include "<a class="code" href="piece_8h.html">osl/piece.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="fixedCapacityVector_8h.html">osl/misc/fixedCapacityVector.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00006"></a>00006 <span class="keyword">namespace </span>osl
+<a name="l00007"></a>00007 {
+<a name="l00008"></a>00008   <span class="keyword">namespace </span>container
+<a name="l00009"></a>00009   {
+<a name="l00010"></a><a class="code" href="classosl_1_1container_1_1PieceVector.html">00010</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1container_1_1PieceVector.html">PieceVector</a> : <span class="keyword">public</span> FixedCapacityVector&lt;Piece,Piece::SIZE&gt;
+<a name="l00011"></a>00011     {
+<a name="l00012"></a>00012     <span class="keyword">public</span>:
+<a name="l00017"></a>00017       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1PieceVector.html#e35929a54afdfbdd2392a20d0ec4cfc9" title="駒の価値の小さい順に並び替える.">sortByBasic</a>();
+<a name="l00022"></a>00022       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1container_1_1PieceVector.html#cf87bc95a2a64881f758ca6c16c041cf" title="駒の価値の大きい順に並び替える.">sortByPtype</a>();
+<a name="l00023"></a>00023     };
+<a name="l00024"></a>00024     std::ostream&amp; <a class="code" href="namespaceosl_1_1container.html#aefa871c382fe80a81aa93876d13f5fa5">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<span class="keyword">const</span> <a class="code" href="classosl_1_1container_1_1PieceVector.html">PieceVector</a>&amp;);
+<a name="l00025"></a>00025   } <span class="comment">// namespace container</span>
+<a name="l00026"></a>00026   <span class="keyword">using</span> <a class="code" href="classosl_1_1container_1_1PieceVector.html">container::PieceVector</a>;
+<a name="l00027"></a>00027 } <span class="comment">// namespace osl</span>
+<a name="l00028"></a>00028 <span class="preprocessor">#endif // _PIECE_VECTOR_H</span>
+<a name="l00029"></a>00029 <span class="preprocessor"></span><span class="comment">// ;;; Local Variables:</span>
+<a name="l00030"></a>00030 <span class="comment">// ;;; mode:c++</span>
+<a name="l00031"></a>00031 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00032"></a>00032 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

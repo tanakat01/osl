@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>ptypeProgress.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>ptypeProgress.h</h1><a href="ptypeProgress_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* ptpeProgress.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef PROGRESS_PTYPE_PROGRESS_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define PROGRESS_PTYPE_PROGRESS_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="ptype_8h.html">osl/ptype.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="simpleState_8h.html">osl/state/simpleState.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="carray_8h.html">osl/misc/carray.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00010"></a>00010 <span class="keyword">namespace </span>osl
+<a name="l00011"></a>00011 {
+<a name="l00012"></a>00012   <span class="keyword">namespace </span>progress
+<a name="l00013"></a>00013   {
+<a name="l00016"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">00016</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html" title="ゲームの進行度を駒が自陣からどの程度前に進んでいるかの和で表現">PtypeProgressTable</a>
+<a name="l00017"></a>00017     {
+<a name="l00018"></a>00018     <span class="keyword">private</span>:
+<a name="l00019"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html#ab5468a1e9dd4fa6ba37d0b69ce42d876">00019</a>       CArray&lt;int,PTYPE_SIZE&gt; <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html#ab5468a1e9dd4fa6ba37d0b69ce42d876">ptype2Val</a>;
+<a name="l00020"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">00020</a>       CArray2d&lt;int,PTYPEO_SIZE,Position::SIZE&gt; <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">pos2Val</a>;
+<a name="l00021"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html#a3c54e9fa7806e1c17eb94d2f1443947f">00021</a>       <span class="keyword">static</span> <span class="keyword">const</span> CArray&lt;int,10&gt; <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html#a3c54e9fa7806e1c17eb94d2f1443947f" title="y 座標に対応した進行度の係数、最初は0 (使用しない)">yVals</a>;
+<a name="l00022"></a>00022     <span class="keyword">public</span>:
+<a name="l00023"></a>00023       <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">PtypeProgressTable</a>();
+<a name="l00024"></a>00024       <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html#a189ddbc7fe5d190805b12b1eefb900d9">~PtypeProgressTable</a>();
+<a name="l00025"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">00025</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(<a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo,<a class="code" href="classosl_1_1Position.html">Position</a> pos)<span class="keyword"> const</span>{
+<a name="l00026"></a>00026         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">pos2Val</a>[ptypeo-<a class="code" href="namespaceosl.html">PTYPEO_MIN</a>][pos.<a class="code" href="classosl_1_1Position.html#d919359a86ceb3f3ffa84a846728ea50">index</a>()];
+<a name="l00027"></a>00027       }
+<a name="l00028"></a>00028     };
+<a name="l00029"></a>00029     <span class="keyword">extern</span> <span class="keyword">const</span> PtypeProgressTable <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>;
+<a name="l00030"></a>00030 
+<a name="l00031"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html">00031</a>     <span class="keyword">class </span><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html">PtypeProgress</a>
+<a name="l00032"></a>00032     {
+<a name="l00033"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">00033</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a>;
+<a name="l00034"></a>00034     <span class="keyword">public</span>:
+<a name="l00035"></a>00035       <span class="keyword">explicit</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#aa87b6d8aa0e89558c5ecba4cf2c10306">PtypeProgress</a>(SimpleState <span class="keyword">const</span>&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>);
+<a name="l00036"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a0aa69cc712778d12be8629ff5882460f">00036</a>       <span class="keywordtype">int</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a0aa69cc712778d12be8629ff5882460f">progress</a>()<span class="keyword"> const</span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a>; }
+<a name="l00037"></a>00037     <span class="keyword">private</span>:
+<a name="l00038"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a02f96285c14aca43a9b88997012763c8">00038</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a02f96285c14aca43a9b88997012763c8">addVal</a>(<span class="keywordtype">int</span> d) { <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a>+=d; }
+<a name="l00039"></a>00039     <span class="keyword">public</span>:
+<a name="l00040"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a6aec09298320c696281d244ecb9381e6">00040</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a6aec09298320c696281d244ecb9381e6">changeTurn</a>() {}
+<a name="l00041"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#ab8a76bc4ced01f2277dda5f1fd1ec0cf">00041</a>       <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#ab8a76bc4ced01f2277dda5f1fd1ec0cf">getProgress</a>(<span class="keyword">const</span> SimpleState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>)
+<a name="l00042"></a>00042       {
+<a name="l00043"></a>00043         <span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html">PtypeProgress</a> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a0aa69cc712778d12be8629ff5882460f">progress</a>(state);
+<a name="l00044"></a>00044         <span class="keywordflow">return</span> progress.<a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a0aa69cc712778d12be8629ff5882460f">progress</a>();
+<a name="l00045"></a>00045       }
+<a name="l00046"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html">00046</a>       <span class="keywordtype">void</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html">update</a>(<span class="keyword">const</span> SimpleState&amp; new_state, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_move) 
+<a name="l00047"></a>00047       {
+<a name="l00048"></a>00048         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#ac0f6302d0c49883dbe2cac8d75df4267" title="Player + Ptype [-15, 15] PtypeO の O は Owner の O">PtypeO</a> ptypeo = last_move.<a class="code" href="classosl_1_1Move.html#a06f33c3c016fa5c8d0d5fc5b23f7afcf" title="移動後のPtype, i.e., 成る手だった場合成った後">ptypeO</a>();
+<a name="l00049"></a>00049         <span class="keywordflow">if</span> (last_move.<a class="code" href="classosl_1_1Move.html#a30d2f341c88147cc794b19c49544d9e6">isDrop</a>()) {
+<a name="l00050"></a>00050           <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a> += <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>.<a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(ptypeo,last_move.<a class="code" href="classosl_1_1Move.html">to</a>())
+<a name="l00051"></a>00051             - <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>.<a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(ptypeo,<a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>());
+<a name="l00052"></a>00052           <span class="keywordflow">return</span>;
+<a name="l00053"></a>00053         }
+<a name="l00054"></a>00054         <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a> += <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>.<a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(ptypeo,last_move.<a class="code" href="classosl_1_1Move.html">to</a>())
+<a name="l00055"></a>00055           - <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>.<a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(ptypeo,last_move.<a class="code" href="classosl_1_1Move.html">from</a>());
+<a name="l00056"></a>00056         <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype = last_move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>();
+<a name="l00057"></a>00057         <span class="keywordflow">if</span> (ptype != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>) 
+<a name="l00058"></a>00058           <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a> += <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>.<a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(last_move.<a class="code" href="classosl_1_1Move.html#a69f799d7c3fcf824c3630f7ee2a242a4">capturePtypeO</a>(), <a class="code" href="classosl_1_1Position.html#15d9a37804a3135123bcfe4b2237d0b5">Position::STAND</a>())
+<a name="l00059"></a>00059             - <a class="code" href="namespaceosl_1_1progress.html">Ptype_Progress_Table</a>.<a class="code" href="classosl_1_1progress_1_1PtypeProgressTable.html">progress</a>(last_move.<a class="code" href="classosl_1_1Move.html#a69f799d7c3fcf824c3630f7ee2a242a4">capturePtypeO</a>(), last_move.<a class="code" href="classosl_1_1Move.html">to</a>());
+<a name="l00060"></a>00060       }
+<a name="l00061"></a>00061 
+<a name="l00062"></a><a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a8f21f5be01c03aea17543c13c62ba252">00062</a>       <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a8f21f5be01c03aea17543c13c62ba252">operator==</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html">PtypeProgress</a> rhs)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a> == rhs.<a class="code" href="classosl_1_1progress_1_1PtypeProgress.html#a775b85a592946c0f791b77d0963033d1">val</a>; }
+<a name="l00063"></a>00063     };
+<a name="l00064"></a>00064     std::ostream&amp; <a class="code" href="namespaceosl_1_1progress.html#a79f6dca225d97844c8f463fb7155afe5">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, PtypeProgress prog);
+<a name="l00065"></a>00065   } <span class="comment">// namespace progress</span>
+<a name="l00066"></a>00066   <span class="keyword">using</span> progress::PtypeProgress;
+<a name="l00067"></a>00067 } <span class="comment">// namespace osl</span>
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069 
+<a name="l00070"></a>00070 <span class="preprocessor">#endif </span><span class="comment">/* PROGRESS_PTYPE_PROGRESS_H */</span>
+<a name="l00071"></a>00071 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00072"></a>00072 <span class="comment">// ;;; mode:c++</span>
+<a name="l00073"></a>00073 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00074"></a>00074 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

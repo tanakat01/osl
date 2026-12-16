@@ -1,0 +1,951 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::checkmate::ProofDisproof</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>      </li>
+      <li><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">osl::checkmate::ProofDisproof</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 型</a> &#124;
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-static-methods">Static Public メソッド</a> &#124;
+<a href="#pub-static-attribs">Static Public 変数</a> &#124;
+<a href="#pri-methods">Private メソッド</a> &#124;
+<a href="#pri-static-methods">Static Private メソッド</a> &#124;
+<a href="#pri-attribs">Private 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::checkmate::ProofDisproof</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::checkmate::ProofDisproof" -->
+<p>証明数(proof number)と反証数(disproof number).  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a>&gt;</code></p>
+
+<p><a href="classosl_1_1checkmate_1_1ProofDisproof-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-types"></a>
+Public 型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ae45f266174436fce83c4525358ffc4dd">PROOF_SHIFT</a> =  32, 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aff43b48a404aea15b16be957263208f1">DISPROOF_MASK</a> =  0xffffffffu, 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1">PROOF_MAX</a> =  (0xffffffffu / 16), 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3">DISPROOF_MAX</a> =  (0xffffffffu / 16), 
+<br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a110959bec898e6b33253446f35be666d">NO_ESCAPE_DISPROOF</a> =  (DISPROOF_MAX - 1), 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9ac404208e8f72b3bede8a4d5ff1802fc3">CHECK_MATE_DISPROOF</a> =  (DISPROOF_MAX - 2), 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9aa7dbcdee1ccc2b7e604bccc64f14ac01">NO_CHECK_MATE_PROOF</a> =  (PROOF_MAX - 1), 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a049c6762a793ea55d9ac02eb3f646357">PAWN_CHECK_MATE_PROOF</a> =  (PROOF_MAX - 2), 
+<br/>
+&nbsp;&nbsp;<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9af72988b1391bd5f55205964dc4610fd7">LOOP_DETECTION_PROOF</a> =  (PROOF_MAX - 3), 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c0f285e6a0621cd8f87f08c51d54ea9a23041a51a048771c90a2ff68a04286fa">ATTACK_BACK_PROOF</a> =  (PROOF_MAX - 4)
+<br/>
+ }</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a24f30d63fca81f30f455b5ac897217eb">DISPROOF_LIMIT</a> =  (DISPROOF_MAX - 3), 
+<a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a8cb608045a8bf54b6dafb201184d17d5a18c1db5bfacdeb5f219a5a9aebd50178">PROOF_LIMIT</a> =  (PROOF_MAX - 5)
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a52f89577ab0bd906bbcba7e507a46f87">ProofDisproof</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a7bf8ba0c5ec95f0a1bff4cc765fb4ddc">ProofDisproof</a> (unsigned int proof, unsigned int disproof)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#aaaadaec4135e0acf001a3ddcf7a406f6">proof</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7d2d782e304648faca2983f86b98da7">disproof</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a2ad099a2eabaa2de1de23bff870a4e2b">isCheckmateSuccess</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae23a48cf3233baa2b0f1b604bc6b6b18">isCheckmateFail</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0a368fa8f8682dd54655bb38b920e7af">isFinal</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a62af510cd99909e2f36339e879453dfd">isUnknown</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae714f896eaa35ce7fb056e80bd45f46e">isPawnDropFoul</a> (<a class="el" href="classosl_1_1Move.html">Move</a> move) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">打歩詰めなら真  <a href="#ae714f896eaa35ce7fb056e80bd45f46e"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a553e46d7249872b9e25f55f8e9a17471">isLoopDetection</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned long long&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a781c8fb9f7fa7bc47a032420889aff40">ulonglongValue</a> () const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6b6e62bc4f6a82e15fdedde37a4d9e26">isBetterForAttack</a> (const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;r) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">this が r より攻方に都合が良い時に真  <a href="#a6b6e62bc4f6a82e15fdedde37a4d9e26"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a0878556cd50b43cef6d6b96f8cdcbe3b">isBetterForDefense</a> (const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;r) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">this が r より受方に都合が良い時に真  <a href="#a0878556cd50b43cef6d6b96f8cdcbe3b"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#acffb15eeb53eed07111b6b52033e168a">betterForAttack</a> (const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;r) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">攻方に都合が良い方を返す  <a href="#acffb15eeb53eed07111b6b52033e168a"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#aa7acb6805b4b8cf752540b23a68d3e4e">betterForDefense</a> (const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;r) const </td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">受方に都合が良い方を返す  <a href="#aa7acb6805b4b8cf752540b23a68d3e4e"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-methods"></a>
+Static Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a766aa50e2db4ade833eca97e4e8929df">makeDirect</a> (unsigned long long value)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5b129a559b5b1d1b722aa1b7437d8ce5">NoEscape</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#ae2431033b487830959fb59ef77116dc9">Checkmate</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a5c1ddc209c3fedfc193628ee79ddbdd6">NoCheckmate</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a14aa152a0bae4bc82bb4309a7de7e31e">PawnCheckmate</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a32324753718cee0f342dced33506667a">LoopDetection</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a1fdd91f48572959e9831649f889ea9ed">AttackBack</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#af7d13202360f3afb855613a59121fba5">Unknown</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a48e47cd59b9aeb83c028e8c6e479d243">Bottom</a> ()</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">攻方にも受方にも不都合な仮想的な数  <a href="#a48e47cd59b9aeb83c028e8c6e479d243"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pub-static-attribs"></a>
+Static Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a67333f46b7e4795ecb5c05cf597722d3">BigProofNumber</a> = PROOF_MAX</td></tr>
+<tr><td colspan="2"><h2><a name="pri-methods"></a>
+Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a76d69c0051147da0a9a5a615037d5ddc">ProofDisproof</a> (unsigned long long value)</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">range check をしない private バージョン  <a href="#a76d69c0051147da0a9a5a615037d5ddc"></a><br/></td></tr>
+<tr><td colspan="2"><h2><a name="pri-static-methods"></a>
+Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#abd15cf7cc57cb6b7dcce18d64899f61a">testConsistency</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static unsigned long long&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a28a53752869a43e89fa422aeaad5b018">compose</a> (unsigned long long proof, unsigned long long disproof)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#ada69dd454fde9c5a1ff5c40e1eca3ce6">make</a> (unsigned int proof, unsigned int disproof)</td></tr>
+<tr><td colspan="2"><h2><a name="pri-attribs"></a>
+Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">unsigned long long&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">pdp</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>証明数(proof number)と反証数(disproof number). </p>
+<p>詰み局面と確定した時は proofNumber=0 不詰み局面と確定した時は disproofNumber=0 </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00016">16</a> 行で定義されています。</p>
+<hr/><h2>列挙型</h2>
+<a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::@6" ref="a5c0f285e6a0621cd8f87f08c51d54ea9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9ae45f266174436fce83c4525358ffc4dd"></a><!-- doxytag: member="PROOF_SHIFT" ref="a5c0f285e6a0621cd8f87f08c51d54ea9ae45f266174436fce83c4525358ffc4dd" args="" -->PROOF_SHIFT</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9aff43b48a404aea15b16be957263208f1"></a><!-- doxytag: member="DISPROOF_MASK" ref="a5c0f285e6a0621cd8f87f08c51d54ea9aff43b48a404aea15b16be957263208f1" args="" -->DISPROOF_MASK</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1"></a><!-- doxytag: member="PROOF_MAX" ref="a5c0f285e6a0621cd8f87f08c51d54ea9aec6bbddcb0c98aace921a829607b08e1" args="" -->PROOF_MAX</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3"></a><!-- doxytag: member="DISPROOF_MAX" ref="a5c0f285e6a0621cd8f87f08c51d54ea9a67aacd7331603253aff3899eee8493f3" args="" -->DISPROOF_MAX</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9a110959bec898e6b33253446f35be666d"></a><!-- doxytag: member="NO_ESCAPE_DISPROOF" ref="a5c0f285e6a0621cd8f87f08c51d54ea9a110959bec898e6b33253446f35be666d" args="" -->NO_ESCAPE_DISPROOF</em>&nbsp;</td><td>
+<p>反証数の定数: 詰んだ時には，詰の種類の区別に利用 </p>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9ac404208e8f72b3bede8a4d5ff1802fc3"></a><!-- doxytag: member="CHECK_MATE_DISPROOF" ref="a5c0f285e6a0621cd8f87f08c51d54ea9ac404208e8f72b3bede8a4d5ff1802fc3" args="" -->CHECK_MATE_DISPROOF</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9aa7dbcdee1ccc2b7e604bccc64f14ac01"></a><!-- doxytag: member="NO_CHECK_MATE_PROOF" ref="a5c0f285e6a0621cd8f87f08c51d54ea9aa7dbcdee1ccc2b7e604bccc64f14ac01" args="" -->NO_CHECK_MATE_PROOF</em>&nbsp;</td><td>
+<p>証明数の定数: 反証された時には，不詰の種類の区別に利用 </p>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9a049c6762a793ea55d9ac02eb3f646357"></a><!-- doxytag: member="PAWN_CHECK_MATE_PROOF" ref="a5c0f285e6a0621cd8f87f08c51d54ea9a049c6762a793ea55d9ac02eb3f646357" args="" -->PAWN_CHECK_MATE_PROOF</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9af72988b1391bd5f55205964dc4610fd7"></a><!-- doxytag: member="LOOP_DETECTION_PROOF" ref="a5c0f285e6a0621cd8f87f08c51d54ea9af72988b1391bd5f55205964dc4610fd7" args="" -->LOOP_DETECTION_PROOF</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a5c0f285e6a0621cd8f87f08c51d54ea9a23041a51a048771c90a2ff68a04286fa"></a><!-- doxytag: member="ATTACK_BACK_PROOF" ref="a5c0f285e6a0621cd8f87f08c51d54ea9a23041a51a048771c90a2ff68a04286fa" args="" -->ATTACK_BACK_PROOF</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00020">20</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a8cb608045a8bf54b6dafb201184d17d5"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::@7" ref="a8cb608045a8bf54b6dafb201184d17d5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl><dt><b>列挙型の値: </b></dt><dd><table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" id="a8cb608045a8bf54b6dafb201184d17d5a24f30d63fca81f30f455b5ac897217eb"></a><!-- doxytag: member="DISPROOF_LIMIT" ref="a8cb608045a8bf54b6dafb201184d17d5a24f30d63fca81f30f455b5ac897217eb" args="" -->DISPROOF_LIMIT</em>&nbsp;</td><td>
+<p>通常の反証数の上限 </p>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" id="a8cb608045a8bf54b6dafb201184d17d5a18c1db5bfacdeb5f219a5a9aebd50178"></a><!-- doxytag: member="PROOF_LIMIT" ref="a8cb608045a8bf54b6dafb201184d17d5a18c1db5bfacdeb5f219a5a9aebd50178" args="" -->PROOF_LIMIT</em>&nbsp;</td><td>
+<p>通常の証明数の上限 </p>
+</td></tr>
+</table>
+</dd>
+</dl>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00037">37</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="a76d69c0051147da0a9a5a615037d5ddc"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::ProofDisproof" ref="a76d69c0051147da0a9a5a615037d5ddc" args="(unsigned long long value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::ProofDisproof::ProofDisproof </td>
+          <td>(</td>
+          <td class="paramtype">unsigned long long&nbsp;</td>
+          <td class="paramname"> <em>value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>range check をしない private バージョン </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00050">50</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a52f89577ab0bd906bbcba7e507a46f87"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::ProofDisproof" ref="a52f89577ab0bd906bbcba7e507a46f87" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::ProofDisproof::ProofDisproof </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00059">59</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00079">AttackBack()</a>, <a class="el" href="proofDisproof_8h_source.html#l00075">Checkmate()</a>, <a class="el" href="proofDisproof_8h_source.html#l00078">LoopDetection()</a>, <a class="el" href="proofDisproof_8h_source.html#l00054">make()</a>, <a class="el" href="proofDisproof_8h_source.html#l00071">makeDirect()</a>, <a class="el" href="proofDisproof_8h_source.html#l00076">NoCheckmate()</a>, <a class="el" href="proofDisproof_8h_source.html#l00074">NoEscape()</a>, <a class="el" href="proofDisproof_8h_source.html#l00077">PawnCheckmate()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00080">Unknown()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7bf8ba0c5ec95f0a1bff4cc765fb4ddc"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::ProofDisproof" ref="a7bf8ba0c5ec95f0a1bff4cc765fb4ddc" args="(unsigned int proof, unsigned int disproof)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::ProofDisproof::ProofDisproof </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproof</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00062">62</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00039">DISPROOF_LIMIT</a>, <a class="el" href="proofDisproof_8h_source.html#l00024">DISPROOF_MAX</a>, <a class="el" href="proofDisproof_8h_source.html#l00041">PROOF_LIMIT</a>, と <a class="el" href="proofDisproof_8h_source.html#l00023">PROOF_MAX</a>.</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="a1fdd91f48572959e9831649f889ea9ed"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::AttackBack" ref="a1fdd91f48572959e9831649f889ea9ed" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::AttackBack </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00079">79</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00032">ATTACK_BACK_PROOF</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acffb15eeb53eed07111b6b52033e168a"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::betterForAttack" ref="acffb15eeb53eed07111b6b52033e168a" args="(const ProofDisproof &amp;r) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&amp; osl::checkmate::ProofDisproof::betterForAttack </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>攻方に都合が良い方を返す </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00128">128</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00106">isBetterForAttack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa7acb6805b4b8cf752540b23a68d3e4e"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::betterForDefense" ref="aa7acb6805b4b8cf752540b23a68d3e4e" args="(const ProofDisproof &amp;r) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a>&amp; osl::checkmate::ProofDisproof::betterForDefense </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>受方に都合が良い方を返す </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00135">135</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00117">isBetterForDefense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a48e47cd59b9aeb83c028e8c6e479d243"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::Bottom" ref="a48e47cd59b9aeb83c028e8c6e479d243" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::Bottom </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>攻方にも受方にも不都合な仮想的な数 </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00024">DISPROOF_MAX</a>, <a class="el" href="proofDisproof_8h_source.html#l00054">make()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00023">PROOF_MAX</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae2431033b487830959fb59ef77116dc9"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::Checkmate" ref="ae2431033b487830959fb59ef77116dc9" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::Checkmate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00075">75</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00027">CHECK_MATE_DISPROOF</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00077">osl::checkmate::FixedDepthSearcher::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>, <a class="el" href="dfpn_8cc_source.html#l02746">osl::checkmate::Dfpn::proofOracleAttack()</a>, と <a class="el" href="dfpn_8cc_source.html#l00424">osl::checkmate::Dfpn::Node::setCheckmateDefense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a28a53752869a43e89fa422aeaad5b018"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::compose" ref="a28a53752869a43e89fa422aeaad5b018" args="(unsigned long long proof, unsigned long long disproof)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static unsigned long long osl::checkmate::ProofDisproof::compose </td>
+          <td>(</td>
+          <td class="paramtype">unsigned long long&nbsp;</td>
+          <td class="paramname"> <em>proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned long long&nbsp;</td>
+          <td class="paramname"> <em>disproof</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00045">45</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00021">PROOF_SHIFT</a>.</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00054">make()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa7d2d782e304648faca2983f86b98da7"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::disproof" ref="aa7d2d782e304648faca2983f86b98da7" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::ProofDisproof::disproof </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00018">pdp</a>.</p>
+
+<p>参照元 <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00077">osl::checkmate::FixedDepthSearcher::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="dfpnRecord_8h_source.html#l00079">osl::checkmate::DfpnRecord::disproof()</a>, <a class="el" href="proofDisproof_8h_source.html#l00106">isBetterForAttack()</a>, <a class="el" href="proofDisproof_8h_source.html#l00117">isBetterForDefense()</a>, <a class="el" href="proofDisproof_8h_source.html#l00087">isCheckmateFail()</a>, と <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6b6e62bc4f6a82e15fdedde37a4d9e26"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isBetterForAttack" ref="a6b6e62bc4f6a82e15fdedde37a4d9e26" args="(const ProofDisproof &amp;r) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isBetterForAttack </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>this が r より攻方に都合が良い時に真 </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00106">106</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00085">disproof()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00084">proof()</a>.</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00128">betterForAttack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0878556cd50b43cef6d6b96f8cdcbe3b"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isBetterForDefense" ref="a0878556cd50b43cef6d6b96f8cdcbe3b" args="(const ProofDisproof &amp;r) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isBetterForDefense </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>r</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>this が r より受方に都合が良い時に真 </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00117">117</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00085">disproof()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00084">proof()</a>.</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00135">betterForDefense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae23a48cf3233baa2b0f1b604bc6b6b18"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isCheckmateFail" ref="ae23a48cf3233baa2b0f1b604bc6b6b18" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isCheckmateFail </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00087">87</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00085">disproof()</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="proofDisproof_8h_source.html#l00088">isFinal()</a>, <a class="el" href="dfpn_8cc_source.html#l00776">osl::checkmate::DfpnTable::List::probe()</a>, <a class="el" href="dfpn_8cc_source.html#l00436">osl::checkmate::Dfpn::Node::setNoCheckmateAttack()</a>, <a class="el" href="dfpn_8cc_source.html#l00412">osl::checkmate::Dfpn::Node::setNoCheckmateDefense()</a>, と <a class="el" href="dfpn_8cc_source.html#l00719">osl::checkmate::DfpnTable::List::testTable()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2ad099a2eabaa2de1de23bff870a4e2b"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isCheckmateSuccess" ref="a2ad099a2eabaa2de1de23bff870a4e2b" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isCheckmateSuccess </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00086">86</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00084">proof()</a>.</p>
+
+<p>参照元 <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00077">osl::checkmate::FixedDepthSearcher::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l03046">osl::checkmate::Dfpn::blockingSimulation()</a>, <a class="el" href="checkmateIfCapture_8cc_source.html#l00133">osl::checkmate::CheckmateIfCapture::cannotCapture()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">osl::checkmate::DualDfpn::findProof()</a>, <a class="el" href="dfpn_8cc_source.html#l00845">osl::checkmate::DfpnTable::List::findProofOracle()</a>, <a class="el" href="stateInfo_8cc_source.html#l00222">osl::move_probability::StateInfo::findShortThreatmate()</a>, <a class="el" href="dfpn_8cc_source.html#l03096">osl::checkmate::Dfpn::grandParentSimulation()</a>, <a class="el" href="dfpn_8cc_source.html#l01339">osl::checkmate::Dfpn::hasCheckmateMove()</a>, <a class="el" href="proofDisproof_8h_source.html#l00088">isFinal()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00551">osl::checkmate::DualDfpn::isLosingState()</a>, <a class="el" href="dualDfpn_8h_source.html#l00051">osl::checkmate::DualDfpn::isWinningState()</a>, <a class="el" href="proofTreeDepthDfpn_8cc_source.html#l00115">osl::checkmate::ProofTreeDepthDfpn::orNode()</a>, <a class="el" href="dfpn_8cc_source.html#l00776">osl::checkmate::DfpnTable::List::probe()</a>, <a class="el" href="dfpn_8cc_source.html#l02746">osl::checkmate::Dfpn::proofOracleAttack()</a>, <a class="el" href="dfpn_8cc_source.html#l00401">osl::checkmate::Dfpn::Node::setCheckmateAttack()</a>, <a class="el" href="dfpn_8cc_source.html#l00424">osl::checkmate::Dfpn::Node::setCheckmateDefense()</a>, <a class="el" href="dfpn_8cc_source.html#l00868">osl::checkmate::DfpnTable::List::showProofOracles()</a>, と <a class="el" href="dfpn_8cc_source.html#l00719">osl::checkmate::DfpnTable::List::testTable()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a0a368fa8f8682dd54655bb38b920e7af"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isFinal" ref="a0a368fa8f8682dd54655bb38b920e7af" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isFinal </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00088">88</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00087">isCheckmateFail()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00086">isCheckmateSuccess()</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">osl::checkmate::DualDfpn::findProof()</a>, <a class="el" href="stateInfo_8cc_source.html#l00222">osl::move_probability::StateInfo::findShortThreatmate()</a>, <a class="el" href="dfpn_8cc_source.html#l01339">osl::checkmate::Dfpn::hasCheckmateMove()</a>, <a class="el" href="proofDisproof_8h_source.html#l00089">isUnknown()</a>, <a class="el" href="dfpn_8cc_source.html#l02746">osl::checkmate::Dfpn::proofOracleAttack()</a>, <a class="el" href="dfpn_8cc_source.html#l02872">osl::checkmate::Dfpn::proofOracleDefense()</a>, <a class="el" href="dfpn_8cc_source.html#l00378">osl::checkmate::Dfpn::Node::setLoopDetection()</a>, <a class="el" href="dfpn_8cc_source.html#l00633">osl::checkmate::DfpnTable::List::store()</a>, と <a class="el" href="dfpn_8cc_source.html#l01413">osl::checkmate::Dfpn::tryProofMain()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a553e46d7249872b9e25f55f8e9a17471"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isLoopDetection" ref="a553e46d7249872b9e25f55f8e9a17471" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isLoopDetection </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00097">97</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00078">LoopDetection()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00018">pdp</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01098">osl::checkmate::DfpnTable::addDag()</a>, <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">osl::checkmate::DualDfpn::findProof()</a>, <a class="el" href="dfpn_8cc_source.html#l02872">osl::checkmate::Dfpn::proofOracleDefense()</a>, <a class="el" href="dfpn_8cc_source.html#l00378">osl::checkmate::Dfpn::Node::setLoopDetection()</a>, <a class="el" href="dfpn_8cc_source.html#l00436">osl::checkmate::Dfpn::Node::setNoCheckmateAttack()</a>, <a class="el" href="dfpn_8cc_source.html#l00412">osl::checkmate::Dfpn::Node::setNoCheckmateDefense()</a>, と <a class="el" href="dfpn_8cc_source.html#l01074">osl::checkmate::DfpnTable::store()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae714f896eaa35ce7fb056e80bd45f46e"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isPawnDropFoul" ref="ae714f896eaa35ce7fb056e80bd45f46e" args="(Move move) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isPawnDropFoul </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>move</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>打歩詰めなら真 </p>
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00092">92</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="basic__type_8h_source.html#l01150">osl::Move::isDrop()</a>, <a class="el" href="basic__type_8h_source.html#l01088">osl::Move::isNormal()</a>, <a class="el" href="proofDisproof_8h_source.html#l00074">NoEscape()</a>, <a class="el" href="proofDisproof_8h_source.html#l00018">pdp</a>, と <a class="el" href="basic__type_8h_source.html#l01155">osl::Move::ptype()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a62af510cd99909e2f36339e879453dfd"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::isUnknown" ref="a62af510cd99909e2f36339e879453dfd" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::checkmate::ProofDisproof::isUnknown </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00089">89</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00088">isFinal()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a32324753718cee0f342dced33506667a"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::LoopDetection" ref="a32324753718cee0f342dced33506667a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::LoopDetection </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00078">78</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00031">LOOP_DETECTION_PROOF</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="dualDfpn_8cc_source.html#l00378">osl::checkmate::DualDfpn::findProof()</a>, <a class="el" href="dfpn_8cc_source.html#l01339">osl::checkmate::Dfpn::hasCheckmateMove()</a>, <a class="el" href="dfpn_8cc_source.html#l01469">osl::checkmate::Dfpn::hasEscapeMove()</a>, <a class="el" href="proofDisproof_8h_source.html#l00097">isLoopDetection()</a>, <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>, と <a class="el" href="dfpn_8cc_source.html#l01413">osl::checkmate::Dfpn::tryProofMain()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ada69dd454fde9c5a1ff5c40e1eca3ce6"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::make" ref="ada69dd454fde9c5a1ff5c40e1eca3ce6" args="(unsigned int proof, unsigned int disproof)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::make </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>proof</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&nbsp;</td>
+          <td class="paramname"> <em>disproof</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00054">54</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00045">compose()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00082">Bottom()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a766aa50e2db4ade833eca97e4e8929df"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::makeDirect" ref="a766aa50e2db4ade833eca97e4e8929df" args="(unsigned long long value)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::makeDirect </td>
+          <td>(</td>
+          <td class="paramtype">unsigned long long&nbsp;</td>
+          <td class="paramname"> <em>value</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5c1ddc209c3fedfc193628ee79ddbdd6"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::NoCheckmate" ref="a5c1ddc209c3fedfc193628ee79ddbdd6" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::NoCheckmate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00076">76</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00029">NO_CHECK_MATE_PROOF</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00077">osl::checkmate::FixedDepthSearcher::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00244">osl::checkmate::FixedDepthSearcher::defense()</a>, <a class="el" href="dfpn_8cc_source.html#l01469">osl::checkmate::Dfpn::hasEscapeMove()</a>, <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>, <a class="el" href="dfpn_8cc_source.html#l02872">osl::checkmate::Dfpn::proofOracleDefense()</a>, と <a class="el" href="dfpn_8cc_source.html#l01311">osl::checkmate::Dfpn::setIllegal()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a5b129a559b5b1d1b722aa1b7437d8ce5"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::NoEscape" ref="a5b129a559b5b1d1b722aa1b7437d8ce5" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::NoEscape </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00026">NO_ESCAPE_DISPROOF</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00064">osl::checkmate::FixedDepthSearcher::attackMayUnsafe()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00244">osl::checkmate::FixedDepthSearcher::defense()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00161">osl::checkmate::FixedDepthSearcher::defenseEstimation()</a>, <a class="el" href="dfpn_8cc_source.html#l01469">osl::checkmate::Dfpn::hasEscapeMove()</a>, <a class="el" href="proofDisproof_8h_source.html#l00092">isPawnDropFoul()</a>, <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>, <a class="el" href="dfpn_8cc_source.html#l02746">osl::checkmate::Dfpn::proofOracleAttack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02872">osl::checkmate::Dfpn::proofOracleDefense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a14aa152a0bae4bc82bb4309a7de7e31e"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::PawnCheckmate" ref="a14aa152a0bae4bc82bb4309a7de7e31e" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::PawnCheckmate </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00077">77</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00030">PAWN_CHECK_MATE_PROOF</a>, と <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+<p>参照元 <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00077">osl::checkmate::FixedDepthSearcher::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00244">osl::checkmate::FixedDepthSearcher::defense()</a>, <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00161">osl::checkmate::FixedDepthSearcher::defenseEstimation()</a>, <a class="el" href="dfpn_8cc_source.html#l01469">osl::checkmate::Dfpn::hasEscapeMove()</a>, <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>, と <a class="el" href="dfpn_8cc_source.html#l02746">osl::checkmate::Dfpn::proofOracleAttack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aaaadaec4135e0acf001a3ddcf7a406f6"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::proof" ref="aaaadaec4135e0acf001a3ddcf7a406f6" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int osl::checkmate::ProofDisproof::proof </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00018">pdp</a>.</p>
+
+<p>参照元 <a class="el" href="fixedDepthSearcher_8tcc_source.html#l00077">osl::checkmate::FixedDepthSearcher::attack()</a>, <a class="el" href="dfpn_8cc_source.html#l03046">osl::checkmate::Dfpn::blockingSimulation()</a>, <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, <a class="el" href="dfpn_8cc_source.html#l03096">osl::checkmate::Dfpn::grandParentSimulation()</a>, <a class="el" href="proofDisproof_8h_source.html#l00106">isBetterForAttack()</a>, <a class="el" href="proofDisproof_8h_source.html#l00117">isBetterForDefense()</a>, <a class="el" href="proofDisproof_8h_source.html#l00086">isCheckmateSuccess()</a>, <a class="el" href="proofNumberTable_8cc_source.html#l00362">osl::checkmate::ProofNumberTable::libertyAfterAllCheck()</a>, <a class="el" href="proofDisproof_8cc_source.html#l00012">osl::checkmate::operator&lt;&lt;()</a>, と <a class="el" href="dfpnRecord_8h_source.html#l00078">osl::checkmate::DfpnRecord::proof()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abd15cf7cc57cb6b7dcce18d64899f61a"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::testConsistency" ref="abd15cf7cc57cb6b7dcce18d64899f61a" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::ProofDisproof::testConsistency </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8cc_source.html">proofDisproof.cc</a> の <a class="el" href="proofDisproof_8cc_source.html#l00005">5</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00101">BigProofNumber</a>, <a class="el" href="proofDisproof_8h_source.html#l00029">NO_CHECK_MATE_PROOF</a>, <a class="el" href="proofDisproof_8h_source.html#l00030">PAWN_CHECK_MATE_PROOF</a>, と <a class="el" href="namespaceosl.html#aa66cf0ec9da6800c9b1a60846197bdf2">osl::static_assert()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a781c8fb9f7fa7bc47a032420889aff40"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::ulonglongValue" ref="a781c8fb9f7fa7bc47a032420889aff40" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned long long osl::checkmate::ProofDisproof::ulonglongValue </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00099">99</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00018">pdp</a>.</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00148">osl::checkmate::operator&lt;()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00140">osl::checkmate::operator==()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="af7d13202360f3afb855613a59121fba5"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::Unknown" ref="af7d13202360f3afb855613a59121fba5" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html">ProofDisproof</a> osl::checkmate::ProofDisproof::Unknown </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00080">80</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="proofDisproof_8h_source.html#l00059">ProofDisproof()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="a67333f46b7e4795ecb5c05cf597722d3"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::BigProofNumber" ref="a67333f46b7e4795ecb5c05cf597722d3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a67333f46b7e4795ecb5c05cf597722d3">osl::checkmate::ProofDisproof::BigProofNumber</a> = PROOF_MAX<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00101">101</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8cc_source.html#l00005">testConsistency()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6cd8ce827cc65c11999b3323fdbd0271"></a><!-- doxytag: member="osl::checkmate::ProofDisproof::pdp" ref="a6cd8ce827cc65c11999b3323fdbd0271" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned long long <a class="el" href="classosl_1_1checkmate_1_1ProofDisproof.html#a6cd8ce827cc65c11999b3323fdbd0271">osl::checkmate::ProofDisproof::pdp</a><code> [private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a> の <a class="el" href="proofDisproof_8h_source.html#l00018">18</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="proofDisproof_8h_source.html#l00085">disproof()</a>, <a class="el" href="proofDisproof_8h_source.html#l00097">isLoopDetection()</a>, <a class="el" href="proofDisproof_8h_source.html#l00092">isPawnDropFoul()</a>, <a class="el" href="proofDisproof_8h_source.html#l00084">proof()</a>, と <a class="el" href="proofDisproof_8h_source.html#l00099">ulonglongValue()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="proofDisproof_8h_source.html">proofDisproof.h</a></li>
+<li><a class="el" href="proofDisproof_8cc_source.html">proofDisproof.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:45に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

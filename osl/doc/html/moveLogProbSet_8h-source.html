@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>moveLogProbSet.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>moveLogProbSet.h</h1><a href="moveLogProbSet_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* moveLogProbSet.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _MOVELOGPROBSET_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _MOVELOGPROBSET_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="linearMoveMap_8h.html">osl/container/linearMoveMap.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="moveLogProb_8h.html">osl/moveLogProb.h</a>"</span>
+<a name="l00008"></a>00008 
+<a name="l00009"></a>00009 <span class="keyword">namespace </span>osl
+<a name="l00010"></a>00010 {
+<a name="l00011"></a>00011   <span class="keyword">namespace </span>container
+<a name="l00012"></a>00012   {
+<a name="l00013"></a><a class="code" href="structosl_1_1container_1_1MoveLogProbSet.html">00013</a>   <span class="keyword">struct </span><a class="code" href="structosl_1_1container_1_1MoveLogProbSet.html">MoveLogProbSet</a> : <span class="keyword">public</span> <a class="code" href="classosl_1_1container_1_1LinearMoveMap.html" title="Move と T のmap をvectorに詰めたもの．">LinearMoveMap</a>&lt;MoveLogProb&gt;
+<a name="l00014"></a>00014   {
+<a name="l00019"></a><a class="code" href="structosl_1_1container_1_1MoveLogProbSet.html#77c5f18b6b8240ceb7f0219c72995126">00019</a>     <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1container_1_1MoveLogProbSet.html#77c5f18b6b8240ceb7f0219c72995126" title="未登録だったり，実現確率がより高かったら登録する">assignIfBetter</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>&amp; move, <span class="keywordtype">int</span> margin=0)
+<a name="l00020"></a>00020     {
+<a name="l00021"></a>00021       <a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a> *recordedMove = <a class="code" href="classosl_1_1container_1_1LinearMoveMap.html#4f913675fe10c8f9f0c2c88201fd8d8a">find</a>(move.<a class="code" href="classosl_1_1MoveLogProb.html">getMove</a>());
+<a name="l00022"></a>00022       <span class="keywordflow">if</span> (recordedMove)
+<a name="l00023"></a>00023       {
+<a name="l00024"></a>00024         <span class="comment">// 既により高い確率の手が入っていたら登録しない</span>
+<a name="l00025"></a>00025         <span class="comment">// 低い確率の手は上書きする</span>
+<a name="l00026"></a>00026         <span class="keywordflow">if</span> (recordedMove-&gt;<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>() &lt;= move.<a class="code" href="classosl_1_1MoveLogProb.html">getLogProb</a>() + margin)
+<a name="l00027"></a>00027           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00028"></a>00028         *recordedMove = move;
+<a name="l00029"></a>00029       }
+<a name="l00030"></a>00030       <span class="keywordflow">else</span>
+<a name="l00031"></a>00031       {
+<a name="l00032"></a>00032         <a class="code" href="classosl_1_1container_1_1LinearMoveMap.html#6aefd6b00ec0fbf651720b1144bd1152" title="既に同じ要素がないことを前提に，新規にエントリを作る 前提が満たされていない場合 map...">insertNoCheck</a>(move);
+<a name="l00033"></a>00033       }
+<a name="l00034"></a>00034       <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00035"></a>00035     }
+<a name="l00036"></a>00036   };
+<a name="l00037"></a>00037 
+<a name="l00038"></a>00038   } <span class="comment">// namespace container</span>
+<a name="l00039"></a>00039   <span class="keyword">using</span> container::MoveLogProbSet;
+<a name="l00040"></a>00040 } <span class="comment">// namespace osl</span>
+<a name="l00041"></a>00041 
+<a name="l00042"></a>00042 
+<a name="l00043"></a>00043 <span class="preprocessor">#endif </span><span class="comment">/* _MOVELOGPROBSET_H */</span>
+<a name="l00044"></a>00044 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00045"></a>00045 <span class="comment">// ;;; mode:c++</span>
+<a name="l00046"></a>00046 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00047"></a>00047 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:07 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>brinkmateState.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>brinkmateState.h</h1><code>#include &quot;<a class="el" href="dualCheckmateSearcher_8h-source.html">osl/checkmate/dualCheckmateSearcher.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="hashEffectState_8h-source.html">osl/state/hashEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="doUndoMoveStack_8h-source.html">osl/apply_move/doUndoMoveStack.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="moveStack_8h-source.html">osl/container/moveStack.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="stack_8h-source.html">osl/stl/stack.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+brinkmateState.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="brinkmateState_8h__incl.gif" border="0" usemap="#brinkmateState.h_map" alt=""></center>
+<map name="brinkmateState.h_map">
+<area shape="rect" href="dualCheckmateSearcher_8h.html" title="osl/checkmate/dualCheckmateSearcher.h" alt="" coords="1259,84,1547,111"><area shape="rect" href="hashEffectState_8h.html" title="osl/state/hashEffectState.h" alt="" coords="139,161,333,188"><area shape="rect" href="doUndoMoveStack_8h.html" title="osl/apply_move/doUndoMoveStack.h" alt="" coords="2749,161,3005,188"><area shape="rect" href="stack_8h.html" title="osl/stl/stack.h" alt="" coords="2888,239,2995,265"><area shape="rect" href="moveStack_8h.html" title="osl/container/moveStack.h" alt="" coords="3028,239,3220,265"><area shape="rect" href="checkmateSearcher_8h.html" title="osl/checkmate/checkmateSearcher.h" alt="" coords="869,161,1128,188"><area shape="rect" href="checkHashTable_8h.html" title="osl/checkmate/checkHashTable.h" alt="" coords="273,239,505,265"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="1941,471,2069,497"><area shape="rect" href="oraclePool_8h.html" title="osl/checkmate/oraclePool.h" alt="" coords="580,239,775,265"><area shape="rect" href="oraclePoolLastMove_8h.html" title="osl/checkmate/oraclePoolLastMove.h" alt="" coords="1763,316,2019,343"><area shape="rect" href="oracleProver_8h.html" title="osl/checkmate/oracleProver.h" alt="" coords="1423,161,1631,188"><area shape="rect" href="checkmate_2oracleProverLight_8h.html" title="osl/checkmate/oracleProverLight.h" alt="" coords="1159,161,1399,188"><area shape="rect" href="oracleDisprover_8h.html" title="osl/checkmate/oracleDisprover.h" alt="" coords="2017,161,2247,188"><area shape="rect" href="oracleAges_8h.html" title="osl/checkmate/oracleAges.h" alt="" coords="363,161,563,188"><area shape="rect" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="1181,393,1397,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="1395,471,1485,497"><area shape="rect" href="checkHashRecord_8h.html" title="osl/checkmate/checkHashRecord.h" alt="" coords="1496,316,1739,343"><area shape="rect" href="fixedDepthSearcher_8h.html" title="osl/checkmate/fixedDepthSearcher.h" alt="" coords="1156,239,1412,265"><area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="912,316,1104,343"><area shape="rect" href="hashKey_8h.html" title="osl/hash/hashKey.h" alt="" coords="1331,316,1472,343"><area shape="rect" href="pathEncoding_8h.html" title="osl/pathEncoding.h" alt="" coords="1877,393,2019,420"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="915,625,1008,652"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="832,548,923,575"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="593,548,697,575"><area shape="rect" href="dominanceTable_8h.html" title="osl/checkmate/dominanceTable.h" alt="" coords="251,316,483,343"><area shape="rect" href="pieceStand_8h.html" title="osl/pieceStand.h" alt="" coords="1573,393,1701,420"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="149,393,341,420"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="467,393,669,420"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="573,471,872,497"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="123,471,387,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="411,471,499,497"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="1773,471,1917,497"><area shape="rect" href="proofOracle_8h.html" title="osl/checkmate/proofOracle.h" alt="" coords="1588,239,1791,265"><area shape="rect" href="disproofOracle_8h.html" title="osl/checkmate/disproofOracle.h" alt="" coords="2195,239,2416,265"><area shape="rect" href="hashState_8h.html" title="osl/hash/hashState.h" alt="" coords="39,239,193,265"><area shape="rect" href="doUndoMoveLock_8h.html" title="osl/apply_move/doUndoMoveLock.h" alt="" coords="2245,316,2493,343"><area shape="rect" href="vector_8h.html" title="osl/stl/vector.h" alt="" coords="2901,316,3013,343"><area shape="rect" href="moveVector_8h.html" title="osl/container/moveVector.h" alt="" coords="3037,316,3232,343"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="2957,393,3171,420"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="brinkmateState_8h__dep__incl.gif" border="0" usemap="#brinkmateState.hdep_map" alt=""></center>
+<map name="brinkmateState.hdep_map">
+<area shape="rect" href="searcher_8h.html" title="searcher.h" alt="" coords="8,84,96,111"><area shape="rect" href="brinkmateState_8cc.html" title="brinkmateState.cc" alt="" coords="120,84,259,111"><area shape="rect" href="searcher_8cc.html" title="searcher.cc" alt="" coords="5,161,99,188"></map>
+</div>
+
+<p>
+<a href="brinkmateState_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1brinkmate.html">osl::brinkmate</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1brinkmate_1_1BrinkmateState.html">osl::brinkmate::BrinkmateState</a></td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:10 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

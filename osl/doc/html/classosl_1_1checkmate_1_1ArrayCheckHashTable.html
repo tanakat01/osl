@@ -1,0 +1,516 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>クラス osl::checkmate::ArrayCheckHashTable</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1checkmate.html">checkmate</a>::<a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html">ArrayCheckHashTable</a>
+  </div>
+</div>
+<div class="contents">
+<h1>クラス osl::checkmate::ArrayCheckHashTable</h1><!-- doxytag: class="osl::checkmate::ArrayCheckHashTable" --><!-- doxytag: inherits="osl::checkmate::TwinTableHolder,osl::checkmate::VisitedCounter" -->詰将棋用のテーブル <a class="el" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html" title="詰将棋用のテーブル.">SimpleCheckHashTable</a> の置換  
+<a href="#_details">[詳細]</a>
+<p>
+<code>#include &lt;<a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::checkmate::ArrayCheckHashTableに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1ArrayCheckHashTable__inherit__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1ArrayCheckHashTable__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1checkmate_1_1ArrayCheckHashTable__inherit__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1TwinTableHolder.html" title="osl::checkmate::TwinTableHolder" alt="" coords="5,84,229,111"><area shape="rect" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル." alt="" coords="25,7,209,33"><area shape="rect" href="classosl_1_1checkmate_1_1VisitedCounter.html" title="外部からvisitedを書き込んだ数を記録しておく．" alt="" coords="253,84,472,111"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+<div class="dynheader">
+osl::checkmate::ArrayCheckHashTableのコラボレーション図</div>
+<div class="dynsection">
+<p><center><img src="classosl_1_1checkmate_1_1ArrayCheckHashTable__coll__graph.gif" border="0" usemap="#osl_1_1checkmate_1_1ArrayCheckHashTable__coll__map" alt="Collaboration graph"></center>
+<map name="osl_1_1checkmate_1_1ArrayCheckHashTable__coll__map">
+<area shape="rect" href="classosl_1_1checkmate_1_1TwinTableHolder.html" title="osl::checkmate::TwinTableHolder" alt="" coords="1127,5,1351,32"><area shape="rect" href="classosl_1_1checkmate_1_1TwinTable.html" title="詰将棋のGHI対策用テーブル." alt="" coords="727,5,911,32"><area shape="rect" href="classosl_1_1checkmate_1_1VisitedCounter.html" title="外部からvisitedを書き込んだ数を記録しておく．" alt="" coords="1129,56,1348,83"><area shape="rect" href="structosl_1_1checkmate_1_1CheckHashRecord.html" title="詰将棋でノードごとにテーブルに保持するデータ" alt="" coords="1119,183,1359,209"><area shape="rect" href="structosl_1_1checkmate_1_1CheckMoveCore.html" title="詰将棋で使う指手" alt="" coords="1487,253,1716,280"><area shape="rect" href="classosl_1_1checkmate_1_1SameBoardList.html" title="同じ盤面(持駒は異なってよい)に関する CheckHashRecord のリスト." alt="" coords="707,67,931,93"><area shape="rect" href="classosl_1_1checkmate_1_1CheckMoveList.html" title="詰将棋で使う指手" alt="" coords="2389,160,2611,187"><area shape="rect" href="classosl_1_1checkmate_1_1CheckMoveListBase.html" title="osl::checkmate::CheckMoveListBase" alt="" coords="2085,196,2339,223"><area shape="rect" href="structosl_1_1checkmate_1_1CheckMove.html" title="詰将棋で使う指手" alt="" coords="1813,219,2013,245"><area shape="rect" href="classosl_1_1Move.html" title="圧縮していない moveの表現 ." alt="" coords="1199,277,1279,304"><area shape="rect" href="classosl_1_1checkmate_1_1MoveFlags.html" title="osl::checkmate::MoveFlags" alt="" coords="1505,304,1697,331"><area shape="rect" href="classosl_1_1checkmate_1_1MoveFilter.html" title="osl::checkmate::MoveFilter" alt="" coords="724,117,913,144"><area shape="rect" href="classosl_1_1checkmate_1_1ProofDisproof.html" title="証明数(proof number)と反証数(disproof number)." alt="" coords="713,183,924,209"><area shape="rect" href="classosl_1_1PieceStand.html" title="片方の手番の持駒の枚数を記録するクラス." alt="" coords="759,264,879,291"><area shape="rect" href="classosl_1_1checkmate_1_1TwinList.html" title="osl::checkmate::TwinList" alt="" coords="732,315,905,341"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="classosl_1_1checkmate_1_1ArrayCheckHashTable-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#5c97c6f2febf93c4e90690fdadbddd31">ArrayCheckHashTable</a> (<a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#67b1cc14e43b13ee69c97b91e6106aae">attacker</a>)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#ca7fb59aabdb5c51356a2df2fcfc0bb0">~ArrayCheckHashTable</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#19a08455fd91fac8b9b11716af7c69b2">find</a> (const HashKey &amp;key)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#ea27df9a235724784b1573670ec1e51a">allocate</a> (const HashKey &amp;key, const <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;white_stand, const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;path)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#a6b9e666d550a514f95e032d37e8c13b">root</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#0a47041434d5abba57674f8fad64b78f">clear</a> ()</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#6f32f67a1e438f673c5b6484ed4744f4">find</a> (const HashKey &amp;key) const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#49fe29fe2f8958d1294e2729a397506a">size</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#cbc03005a5182d402a3cec72e8193ba1">getAttacker</a> () const </td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7646ad092e1d2cadcaf407e6c7bab23a">confirmNoVisitedRecords</a> () const </td></tr>
+
+<tr><td colspan="2"><br><h2>Private 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">typedef slist&lt; <a class="el" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html">BoardEntry</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#10972de393b00a0e9e13be2a42e8ea2f">list_t</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private メソッド</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#e0c1ba321c00638f9c10fc1dabf8a851">makeHash</a> (const HashKey &amp;key)</td></tr>
+
+<tr><td colspan="2"><br><h2>Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">boost::scoped_array&lt; <a class="el" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html">ElementList</a> &gt;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7a6760206058a6b7eec0b54308764cf5">buckets</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#8b9835759b4c24aed5a2fb90dadc0abb">numElements</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#67b1cc14e43b13ee69c97b91e6106aae">attacker</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#078c480c45d97365c3b40868f2eac1ba">rootNode</a></td></tr>
+
+<tr><td colspan="2"><br><h2>Static Private 変数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">static const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#27d6e7331fbc458da62190082ab318b7">bucketSize</a> = 786433ul</td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html">BoardEntry</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html">ElementList</a></td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+詰将棋用のテーブル <a class="el" href="classosl_1_1checkmate_1_1SimpleCheckHashTable.html" title="詰将棋用のテーブル.">SimpleCheckHashTable</a> の置換 
+<p>
+<ul>
+<li>bucket の先頭に要素を一つ配置しているところが普通のchain <a class="el" href="namespaceosl_1_1hash.html" title="ハッシュ">hash</a> と違う</li><li>類似局面を利用するために、まず盤上の駒で分類し、次に持駒で分類する </li></ul>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00027">27</a> 行で定義されています。</p>
+<hr><h2>型定義</h2>
+<a class="anchor" name="10972de393b00a0e9e13be2a42e8ea2f"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::list_t" ref="10972de393b00a0e9e13be2a42e8ea2f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef slist&lt;<a class="el" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1BoardEntry.html">BoardEntry</a>&gt; <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#10972de393b00a0e9e13be2a42e8ea2f">osl::checkmate::ArrayCheckHashTable::list_t</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00060">60</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" name="5c97c6f2febf93c4e90690fdadbddd31"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::ArrayCheckHashTable" ref="5c97c6f2febf93c4e90690fdadbddd31" args="(Player attacker)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::ArrayCheckHashTable::ArrayCheckHashTable           </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>&nbsp;</td>
+          <td class="paramname"> <em>attacker</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [explicit]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8cc-source.html">arrayCheckHashTable.cc</a> の <a class="el" href="arrayCheckHashTable_8cc-source.html#l00004">4</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ca7fb59aabdb5c51356a2df2fcfc0bb0"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable" ref="ca7fb59aabdb5c51356a2df2fcfc0bb0" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8cc-source.html">arrayCheckHashTable.cc</a> の <a class="el" href="arrayCheckHashTable_8cc-source.html#l00008">8</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8cc-source.html#l00027">confirmNoVisitedRecords()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>関数</h2>
+<a class="anchor" name="e0c1ba321c00638f9c10fc1dabf8a851"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::makeHash" ref="e0c1ba321c00638f9c10fc1dabf8a851" args="(const HashKey &amp;key)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">static unsigned int osl::checkmate::ArrayCheckHashTable::makeHash           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline, static, private]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00115">115</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00111">bucketSize</a>.</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8h-source.html#l00150">allocate()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00137">find()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="19a08455fd91fac8b9b11716af7c69b2"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::find" ref="19a08455fd91fac8b9b11716af7c69b2" args="(const HashKey &amp;key)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> * osl::checkmate::ArrayCheckHashTable::find           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00143">143</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00112">buckets</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00088">osl::checkmate::ArrayCheckHashTable::ElementList::find()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00115">makeHash()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="ea27df9a235724784b1573670ec1e51a"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::allocate" ref="ea27df9a235724784b1573670ec1e51a" args="(const HashKey &amp;key, const PieceStand &amp;white_stand, const PathEncoding &amp;path)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> * osl::checkmate::ArrayCheckHashTable::allocate           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PieceStand.html">PieceStand</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>white_stand</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1PathEncoding.html">PathEncoding</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>path</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00150">150</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00067">osl::checkmate::ArrayCheckHashTable::ElementList::allocate()</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00114">attacker</a>, <a class="el" href="player_8h-source.html#l00007">osl::BLACK</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00112">buckets</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00115">makeHash()</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00113">numElements</a>, と <a class="el" href="player_8h-source.html#l00008">osl::WHITE</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="a6b9e666d550a514f95e032d37e8c13b"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::root" ref="a6b9e666d550a514f95e032d37e8c13b" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a>* osl::checkmate::ArrayCheckHashTable::root           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00127">127</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00119">rootNode</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="0a47041434d5abba57674f8fad64b78f"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::clear" ref="0a47041434d5abba57674f8fad64b78f" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::ArrayCheckHashTable::clear           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1checkmate_1_1TwinTableHolder.html#c3c8efd2f007cc4d3c45b89798734341">osl::checkmate::TwinTableHolder</a>を再定義しています。</p>
+
+<p> <a class="el" href="arrayCheckHashTable_8cc-source.html">arrayCheckHashTable.cc</a> の <a class="el" href="arrayCheckHashTable_8cc-source.html#l00015">15</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00112">buckets</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00111">bucketSize</a>, <a class="el" href="sameBoardList_8cc-source.html#l00011">osl::checkmate::SameBoardList::clear()</a>, <a class="el" href="twinTable_8cc-source.html#l00118">osl::checkmate::TwinTableHolder::clear()</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00032">osl::checkmate::ArrayCheckHashTable::BoardEntry::colleagues</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00063">osl::checkmate::ArrayCheckHashTable::ElementList::elem</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00064">osl::checkmate::ArrayCheckHashTable::ElementList::list</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00113">numElements</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="6f32f67a1e438f673c5b6484ed4744f4"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::find" ref="6f32f67a1e438f673c5b6484ed4744f4" args="(const HashKey &amp;key) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> * osl::checkmate::ArrayCheckHashTable::find           </td>
+          <td>(</td>
+          <td class="paramtype">const HashKey &amp;&nbsp;</td>
+          <td class="paramname"> <em>key</em>          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00137">137</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00112">buckets</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00088">osl::checkmate::ArrayCheckHashTable::ElementList::find()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00115">makeHash()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="49fe29fe2f8958d1294e2729a397506a"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::size" ref="49fe29fe2f8958d1294e2729a397506a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t osl::checkmate::ArrayCheckHashTable::size           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p><a class="el" href="classosl_1_1checkmate_1_1TwinTable.html#a320a3b45424d9dac0c01436ff0a6244">osl::checkmate::TwinTable</a>を再定義しています。</p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00131">131</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00113">numElements</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="cbc03005a5182d402a3cec72e8193ba1"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::getAttacker" ref="cbc03005a5182d402a3cec72e8193ba1" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> osl::checkmate::ArrayCheckHashTable::getAttacker           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00132">132</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00114">attacker</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7646ad092e1d2cadcaf407e6c7bab23a"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords" ref="7646ad092e1d2cadcaf407e6c7bab23a" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords           </td>
+          <td>(</td>
+          <td class="paramname">          </td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8cc-source.html">arrayCheckHashTable.cc</a> の <a class="el" href="arrayCheckHashTable_8cc-source.html#l00027">27</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="arrayCheckHashTable_8h-source.html#l00031">osl::checkmate::ArrayCheckHashTable::BoardEntry::board_key</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00112">buckets</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00111">bucketSize</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00032">osl::checkmate::ArrayCheckHashTable::BoardEntry::colleagues</a>, <a class="el" href="sameBoardList_8cc-source.html#l00017">osl::checkmate::SameBoardList::confirmNoVisitedRecords()</a>, <a class="el" href="arrayCheckHashTable_8h-source.html#l00063">osl::checkmate::ArrayCheckHashTable::ElementList::elem</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00064">osl::checkmate::ArrayCheckHashTable::ElementList::list</a>.</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8cc-source.html#l00008">~ArrayCheckHashTable()</a>.</p>
+
+</div>
+</div><p>
+<hr><h2>変数</h2>
+<a class="anchor" name="27d6e7331fbc458da62190082ab318b7"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::bucketSize" ref="27d6e7331fbc458da62190082ab318b7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#27d6e7331fbc458da62190082ab318b7">osl::checkmate::ArrayCheckHashTable::bucketSize</a> = 786433ul<code> [static, private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00111">111</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8cc-source.html#l00015">clear()</a>, <a class="el" href="arrayCheckHashTable_8cc-source.html#l00027">confirmNoVisitedRecords()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00115">makeHash()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="7a6760206058a6b7eec0b54308764cf5"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::buckets" ref="7a6760206058a6b7eec0b54308764cf5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boost::scoped_array&lt;<a class="el" href="structosl_1_1checkmate_1_1ArrayCheckHashTable_1_1ElementList.html">ElementList</a>&gt; <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#7a6760206058a6b7eec0b54308764cf5">osl::checkmate::ArrayCheckHashTable::buckets</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00112">112</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8h-source.html#l00150">allocate()</a>, <a class="el" href="arrayCheckHashTable_8cc-source.html#l00015">clear()</a>, <a class="el" href="arrayCheckHashTable_8cc-source.html#l00027">confirmNoVisitedRecords()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00137">find()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="8b9835759b4c24aed5a2fb90dadc0abb"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::numElements" ref="8b9835759b4c24aed5a2fb90dadc0abb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#8b9835759b4c24aed5a2fb90dadc0abb">osl::checkmate::ArrayCheckHashTable::numElements</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00113">113</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8h-source.html#l00150">allocate()</a>, <a class="el" href="arrayCheckHashTable_8cc-source.html#l00015">clear()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00131">size()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="67b1cc14e43b13ee69c97b91e6106aae"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::attacker" ref="67b1cc14e43b13ee69c97b91e6106aae" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#67b1cc14e43b13ee69c97b91e6106aae">osl::checkmate::ArrayCheckHashTable::attacker</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00114">114</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8h-source.html#l00150">allocate()</a>, と <a class="el" href="arrayCheckHashTable_8h-source.html#l00132">getAttacker()</a>.</p>
+
+</div>
+</div><p>
+<a class="anchor" name="078c480c45d97365c3b40868f2eac1ba"></a><!-- doxytag: member="osl::checkmate::ArrayCheckHashTable::rootNode" ref="078c480c45d97365c3b40868f2eac1ba" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structosl_1_1checkmate_1_1CheckHashRecord.html">CheckHashRecord</a> <a class="el" href="classosl_1_1checkmate_1_1ArrayCheckHashTable.html#078c480c45d97365c3b40868f2eac1ba">osl::checkmate::ArrayCheckHashTable::rootNode</a><code> [private]</code>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+
+<p> <a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a> の <a class="el" href="arrayCheckHashTable_8h-source.html#l00119">119</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="arrayCheckHashTable_8h-source.html#l00127">root()</a>.</p>
+
+</div>
+</div><p>
+<hr>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="arrayCheckHashTable_8h-source.html">arrayCheckHashTable.h</a><li><a class="el" href="arrayCheckHashTable_8cc-source.html">arrayCheckHashTable.cc</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:15 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

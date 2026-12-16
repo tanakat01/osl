@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>player.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>player.h</h1><code>#include &lt;cassert&gt;</code><br>
+<code>#include &lt;iosfwd&gt;</code><br>
+
+<p>
+<div class="dynheader">
+player.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="player_8h__incl.gif" border="0" usemap="#player.h_map" alt=""></center>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="player_8h__dep__incl.gif" border="0" usemap="#player.hdep_map" alt=""></center>
+<map name="player.hdep_map">
+<area shape="rect" href="applyDoUndoXMove_8h.html" title="applyDoUndoXMove.h" alt="" coords="1053,161,1213,188"><area shape="rect" href="pawnMaskState_8h.html" title="pawnMaskState.h" alt="" coords="881,316,1015,343"><area shape="rect" href="simpleState_8h.html" title="simpleState.h" alt="" coords="848,239,957,265"><area shape="rect" href="dominanceTable_8h.html" title="dominanceTable.h" alt="" coords="45,84,181,111"><area shape="rect" href="nullCost_8h.html" title="nullCost.h" alt="" coords="307,84,389,111"><area shape="rect" href="oracleDisprover_8h.html" title="oracleDisprover.h" alt="" coords="413,84,544,111"><area shape="rect" href="oracleProver_8h.html" title="oracleProver.h" alt="" coords="568,84,680,111"><area shape="rect" href="checkmate_2oracleProverLight_8h.html" title="oracleProverLight.h" alt="" coords="704,84,848,111"><area shape="rect" href="numBitmapEffect_8h.html" title="numBitmapEffect.h" alt="" coords="1288,161,1432,188"><area shape="rect" href="alwaysMove_8h.html" title="alwaysMove.h" alt="" coords="1515,316,1624,343"><area shape="rect" href="capture___8tcc.html" title="capture_.tcc" alt="" coords="1520,393,1619,420"><area shape="rect" href="eval_2concept_8h.html" title="concept.h" alt="" coords="1024,84,1107,111"><area shape="rect" href="evalTraits_8h.html" title="evalTraits.h" alt="" coords="1131,84,1221,111"><area shape="rect" href="csaLogger_8h.html" title="csaLogger.h" alt="" coords="1245,84,1344,111"><area shape="rect" href="timeKeeper_8h.html" title="timeKeeper.h" alt="" coords="1368,84,1472,111"><area shape="rect" href="move_8h.html" title="move.h" alt="" coords="859,161,928,188"><area shape="rect" href="searchRecorder_8h.html" title="searchRecorder.h" alt="" coords="361,239,492,265"><area shape="rect" href="shouldPromoteCut_8h.html" title="shouldPromoteCut.h" alt="" coords="621,239,773,265"><area shape="rect" href="captureFrom_8h.html" title="captureFrom.h" alt="" coords="2027,393,2141,420"><area shape="rect" href="checkFilter_8h.html" title="checkFilter.h" alt="" coords="2549,316,2648,343"><area shape="rect" href="move__action_2concept_8h.html" title="concept.h" alt="" coords="2307,239,2389,265"><area shape="rect" href="noEffectFilter_8h.html" title="noEffectFilter.h" alt="" coords="2240,316,2355,343"><area shape="rect" href="notKingOpenFilter_8h.html" title="notKingOpenFilter.h" alt="" coords="3684,316,3828,343"><area shape="rect" href="safeFilter_8h.html" title="safeFilter.h" alt="" coords="3167,316,3255,343"><area shape="rect" href="toAroundKing24Filter_8h.html" title="toAroundKing24Filter.h" alt="" coords="3360,316,3523,343"><area shape="rect" href="toAroundKing8Filter_8h.html" title="toAroundKing8Filter.h" alt="" coords="2827,316,2981,343"><area shape="rect" href="allMoves_8h.html" title="allMoves.h" alt="" coords="1820,316,1908,343"><area shape="rect" href="simpleMovePerf_8cc.html" title="simpleMovePerf.cc" alt="" coords="1749,393,1888,420"><area shape="rect" href="capture___8h.html" title="capture_.h" alt="" coords="1648,316,1736,343"><area shape="rect" href="drop_8h.html" title="drop.h" alt="" coords="2095,316,2156,343"><area shape="rect" href="promote___8h.html" title="promote_.h" alt="" coords="2429,316,2525,343"><area shape="rect" href="directCheck_8h.html" title="directCheck.h" alt="" coords="2003,161,2109,188"><area shape="rect" href="kingOpenMove_8h.html" title="kingOpenMove.h" alt="" coords="3304,161,3432,188"><area shape="rect" href="safeMove_8h.html" title="safeMove.h" alt="" coords="3237,239,3331,265"><area shape="rect" href="pawnDropCheckmate_8h.html" title="pawnDropCheckmate.h" alt="" coords="2464,239,2635,265"><area shape="rect" href="addEffect8_8h.html" title="addEffect8.h" alt="" coords="2691,161,2792,188"><area shape="rect" href="attackToPinned_8h.html" title="attackToPinned.h" alt="" coords="3355,84,3483,111"><area shape="rect" href="safeDropMajorPiece_8h.html" title="safeDropMajorPiece.h" alt="" coords="2816,161,2976,188"><area shape="rect" href="ntesuki_2oracleProverLight_8h.html" title="oracleProverLight.h" alt="" coords="3557,84,3701,111"><area shape="rect" href="offset_8h.html" title="offset.h" alt="" coords="3725,84,3795,111"><area shape="rect" href="piece_8h.html" title="piece.h" alt="" coords="1659,161,1725,188"><area shape="rect" href="ptype_8h.html" title="ptype.h" alt="" coords="2264,84,2333,111"><area shape="rect" href="sennichite_8h.html" title="sennichite.h" alt="" coords="3920,84,4019,111"><area shape="rect" href="ntesukiRecord_8cc.html" title="ntesukiRecord.cc" alt="" coords="4043,84,4171,111"><area shape="rect" href="player_8cc.html" title="player.cc" alt="" coords="4195,84,4272,111"><area shape="rect" href="applyMove_8h.html" title="applyMove.h" alt="" coords="1032,239,1133,265"><area shape="rect" href="numSimpleEffect_8h.html" title="numSimpleEffect.h" alt="" coords="1331,239,1472,265"><area shape="rect" href="hashState_8h.html" title="hashState.h" alt="" coords="1157,239,1256,265"><area shape="rect" href="checkHashTable_8h.html" title="checkHashTable.h" alt="" coords="45,161,181,188"></map>
+</div>
+
+<p>
+<a href="player_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PlayerTraits_3_01BLACK_01_4.html">osl::PlayerTraits&lt; BLACK &gt;</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1PlayerTraits_3_01WHITE_01_4.html">osl::PlayerTraits&lt; WHITE &gt;</a></td></tr>
+
+<tr><td colspan="2"><br><h2>列挙型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">osl::Player</a> { <a class="el" href="namespaceosl.html">osl::BLACK</a> = 0, 
+<a class="el" href="namespaceosl.html">osl::WHITE</a> =  -1
+ }</td></tr>
+
+<tr><td colspan="2"><br><h2>関数</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">Player&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::alt</a> (Player player)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::changeTurn</a> (Player &amp;player)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::playerToIndex</a> (Player player)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::playerToMul</a> (Player player)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl::playerToMask</a> (Player player)</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#a6aa41fb4600af1f572cb075ba8913efa">osl::isValid</a> (Player player)</td></tr>
+
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">cast等で作られたplayerが正しいかどうかを返す  <a href="player_8h.html"></a><br></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">std::ostream &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html#af84199039ceeca10f20a398e5cfb649e">osl::operator&lt;&lt;</a> (std::ostream &amp;<a class="el" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>, Player player)</td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:12 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

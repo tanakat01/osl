@@ -1,0 +1,528 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>クラス osl::rating::Group</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="annotated.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="classes.html"><span>構成索引</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath">
+    <ul>
+      <li><a class="el" href="namespaceosl.html">osl</a>      </li>
+      <li><a class="el" href="namespaceosl_1_1rating.html">rating</a>      </li>
+      <li><a class="el" href="classosl_1_1rating_1_1Group.html">osl::rating::Group</a>      </li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public メソッド</a> &#124;
+<a href="#pub-attribs">Public 変数</a>  </div>
+  <div class="headertitle">
+<h1>クラス osl::rating::Group</h1>  </div>
+</div>
+<div class="contents">
+<!-- doxytag: class="osl::rating::Group" -->
+<p>mutually exclusive set of features  
+<a href="#_details">[詳細]</a></p>
+
+<p><code>#include &lt;<a class="el" href="group_8h_source.html">group.h</a>&gt;</code></p>
+<div class="dynheader">
+osl::rating::Groupに対する継承グラフ</div>
+<div class="dyncontent">
+<div class="center"><img src="classosl_1_1rating_1_1Group__inherit__graph.gif" border="0" usemap="#osl_1_1rating_1_1Group_inherit__map" alt="Inheritance graph"/></div>
+<map name="osl_1_1rating_1_1Group_inherit__map" id="osl_1_1rating_1_1Group_inherit__map">
+<area shape="rect" id="node3" href="structosl_1_1rating_1_1AttackKing8Group.html" title="osl::rating::AttackKing8Group" alt="" coords="221,5,429,35"/><area shape="rect" id="node5" href="structosl_1_1rating_1_1BadLanceGroup.html" title="osl::rating::BadLanceGroup" alt="" coords="228,59,423,88"/><area shape="rect" id="node7" href="classosl_1_1rating_1_1BigramAttackGroup.html" title="osl::rating::BigramAttackGroup" alt="" coords="216,112,435,141"/><area shape="rect" id="node9" href="structosl_1_1rating_1_1BlockGroup.html" title="osl::rating::BlockGroup" alt="" coords="243,165,408,195"/><area shape="rect" id="node11" href="classosl_1_1rating_1_1CaptureGroup.html" title="osl::rating::CaptureGroup" alt="" coords="235,219,416,248"/><area shape="rect" id="node13" href="structosl_1_1rating_1_1ChaseGroup.html" title="osl::rating::ChaseGroup" alt="" coords="240,272,411,301"/><area shape="rect" id="node15" href="structosl_1_1rating_1_1CheckGroup.html" title="osl::rating::CheckGroup" alt="" coords="240,325,411,355"/><area shape="rect" id="node17" href="classosl_1_1rating_1_1CheckmateIfCaptureGroup.html" title="osl::rating::CheckmateIfCaptureGroup" alt="" coords="195,379,456,408"/><area shape="rect" id="node19" href="structosl_1_1rating_1_1ContinueCaptureGroup.html" title="osl::rating::ContinueCaptureGroup" alt="" coords="205,432,445,461"/><area shape="rect" id="node21" href="structosl_1_1rating_1_1DefenseKing8Group.html" title="osl::rating::DefenseKing8Group" alt="" coords="216,485,435,515"/><area shape="rect" id="node23" href="structosl_1_1rating_1_1DropCapturedGroup.html" title="osl::rating::DropCapturedGroup" alt="" coords="215,539,436,568"/><area shape="rect" id="node25" href="structosl_1_1rating_1_1EscapePinGroup.html" title="osl::rating::EscapePinGroup" alt="" coords="227,592,424,621"/><area shape="rect" id="node27" href="structosl_1_1rating_1_1FromEffectGroup.html" title="osl::rating::FromEffectGroup" alt="" coords="225,645,425,675"/><area shape="rect" id="node29" href="structosl_1_1rating_1_1ImmediateAddSupportGroup.html" title="osl::rating::ImmediateAddSupportGroup" alt="" coords="187,699,464,728"/><area shape="rect" id="node31" href="structosl_1_1rating_1_1ImmediateEscapeGroup.html" title="osl::rating::ImmediateEscapeGroup" alt="" coords="203,752,448,781"/><area shape="rect" id="node33" href="structosl_1_1rating_1_1KaranariGroup.html" title="osl::rating::KaranariGroup" alt="" coords="233,805,417,835"/><area shape="rect" id="node35" href="classosl_1_1rating_1_1KingEscapeGroup.html" title="osl::rating::KingEscapeGroup" alt="" coords="223,859,428,888"/><area shape="rect" id="node37" href="structosl_1_1rating_1_1OpenGroup.html" title="osl::rating::OpenGroup" alt="" coords="243,912,408,941"/><area shape="rect" id="node39" href="classosl_1_1rating_1_1PatternBlockGroup.html" title="osl::rating::PatternBlockGroup" alt="" coords="220,965,431,995"/><area shape="rect" id="node41" href="structosl_1_1rating_1_1PatternGroup.html" title="osl::rating::PatternGroup" alt="" coords="236,1019,415,1048"/><area shape="rect" id="node43" href="classosl_1_1rating_1_1PatternLongGroup.html" title="osl::rating::PatternLongGroup" alt="" coords="221,1072,429,1101"/><area shape="rect" id="node45" href="classosl_1_1rating_1_1PatternLongGroup2.html" title="osl::rating::PatternLongGroup2" alt="" coords="217,1125,433,1155"/><area shape="rect" id="node47" href="structosl_1_1rating_1_1PawnAttackGroup.html" title="osl::rating::PawnAttackGroup" alt="" coords="223,1179,428,1208"/><area shape="rect" id="node49" href="structosl_1_1rating_1_1PinGroup.html" title="osl::rating::PinGroup" alt="" coords="251,1232,400,1261"/><area shape="rect" id="node51" href="structosl_1_1rating_1_1PtypeAttackedGroup.html" title="osl::rating::PtypeAttackedGroup" alt="" coords="213,1285,437,1315"/><area shape="rect" id="node53" href="structosl_1_1rating_1_1RelativeKingXGroup.html" title="osl::rating::RelativeKingXGroup" alt="" coords="217,1339,433,1368"/><area shape="rect" id="node55" href="structosl_1_1rating_1_1RelativeKingYGroup.html" title="osl::rating::RelativeKingYGroup" alt="" coords="219,1392,432,1421"/><area shape="rect" id="node57" href="classosl_1_1rating_1_1SendOffGroup.html" title="osl::rating::SendOffGroup" alt="" coords="235,1445,416,1475"/><area shape="rect" id="node59" href="structosl_1_1rating_1_1ShadowEffectGroup.html" title="osl::rating::ShadowEffectGroup" alt="" coords="216,1499,435,1528"/><area shape="rect" id="node61" href="structosl_1_1rating_1_1SquareXGroup.html" title="osl::rating::SquareXGroup" alt="" coords="232,1552,419,1581"/><area shape="rect" id="node63" href="structosl_1_1rating_1_1SquareYGroup.html" title="osl::rating::SquareYGroup" alt="" coords="233,1605,417,1635"/><area shape="rect" id="node65" href="structosl_1_1rating_1_1TakeBackGroup.html" title="osl::rating::TakeBackGroup" alt="" coords="231,1659,420,1688"/><area shape="rect" id="node67" href="structosl_1_1rating_1_1ThreatmateGroup.html" title="osl::rating::ThreatmateGroup" alt="" coords="223,1712,428,1741"/><area shape="rect" id="node69" href="structosl_1_1rating_1_1ToSupportedGroup.html" title="osl::rating::ToSupportedGroup" alt="" coords="220,1765,431,1795"/></map>
+<center><span class="legend">[<a href="graph_legend.html">凡例</a>]</span></center></div>
+
+<p><a href="classosl_1_1rating_1_1Group-members.html">すべてのメンバ一覧</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="pub-methods"></a>
+Public メソッド</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#acd4fef9385950bda291d82ff1425387d">Group</a> (const std::string &amp;name)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#a641af63f2803b529de42d0823953ef1c">Group</a> (<a class="el" href="classosl_1_1rating_1_1Feature.html">Feature</a> *f)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">virtual&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#ad1d711841eb56b0806bdd519729056dc">~Group</a> ()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#ae5063bd958cc22bb09748a70b5f4323f">show</a> (std::ostream &amp;, int name_width, const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;range, const std::vector&lt; double &gt; &amp;weights) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">virtual int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#a432fe31c239318dda5e67e0b26cc1d96">findMatch</a> (const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;state, <a class="el" href="classosl_1_1Move.html">Move</a> m, const <a class="el" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a> &amp;env) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#a2abb983e288cd0d9a22e39675bdd0977">showMinMax</a> (std::ostream &amp;os, int name_width, const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;range, const std::vector&lt; double &gt; &amp;weights) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#ae42c5dac8f296bbcbd57d7906e6c7035">showAll</a> (std::ostream &amp;os, int name_width, const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;range, const std::vector&lt; double &gt; &amp;weights) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#ad2d5d4bd1b52cd3e235077898f37cbcc">showTopN</a> (std::ostream &amp;os, int name_width, const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;range, const std::vector&lt; double &gt; &amp;weights, int n) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#aef24190d0bd81f915186102e3eae4b1c">saveResult</a> (const std::string &amp;directory, const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;range, const std::vector&lt; double &gt; &amp;weights) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#ae5ef513feef0866dd1d8e52469fa7b63">load</a> (const std::string &amp;directory, const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;range, std::vector&lt; double &gt; &amp;weights) const </td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#abe274f94316ae698cbfc86817a755cde">effectiveInCheck</a> () const </td></tr>
+<tr><td colspan="2"><h2><a name="pub-attribs"></a>
+Public 変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1rating_1_1Group.html#ab67b9daa3ba5ae45581d52627edb65f7">group_name</a></td></tr>
+</table>
+<hr/><a name="_details"></a><h2>説明</h2>
+<p>mutually exclusive set of features </p>
+
+<p> <a class="el" href="group_8h_source.html">group.h</a> の <a class="el" href="group_8h_source.html#l00016">16</a> 行で定義されています。</p>
+<hr/><h2>コンストラクタとデストラクタ</h2>
+<a class="anchor" id="acd4fef9385950bda291d82ff1425387d"></a><!-- doxytag: member="osl::rating::Group::Group" ref="acd4fef9385950bda291d82ff1425387d" args="(const std::string &amp;name)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::rating::Group::Group </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>name</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00015">15</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a641af63f2803b529de42d0823953ef1c"></a><!-- doxytag: member="osl::rating::Group::Group" ref="a641af63f2803b529de42d0823953ef1c" args="(Feature *f)" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::rating::Group::Group </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classosl_1_1rating_1_1Feature.html">Feature</a> *&nbsp;</td>
+          <td class="paramname"> <em>f</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [inline]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8h_source.html">group.h</a> の <a class="el" href="group_8h_source.html#l00022">22</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ad1d711841eb56b0806bdd519729056dc"></a><!-- doxytag: member="osl::rating::Group::~Group" ref="ad1d711841eb56b0806bdd519729056dc" args="()" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">osl::rating::Group::~Group </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td><code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00020">20</a> 行で定義されています。</p>
+
+</div>
+</div>
+<hr/><h2>関数</h2>
+<a class="anchor" id="abe274f94316ae698cbfc86817a755cde"></a><!-- doxytag: member="osl::rating::Group::effectiveInCheck" ref="abe274f94316ae698cbfc86817a755cde" args="() const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool osl::rating::Group::effectiveInCheck </td>
+          <td>(</td>
+          <td class="paramname"></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [inline, virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p><a class="el" href="classosl_1_1rating_1_1CaptureGroup.html#a3cee3864bff2cadd08d3f6b2cba5f5a5">osl::rating::CaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1FromEffectGroup.html#ae8814991953952081224081f81000a5e">osl::rating::FromEffectGroup</a>, <a class="el" href="structosl_1_1rating_1_1PtypeAttackedGroup.html#aca8a6cf46ff1e7795a1a8c2a5298f6f1">osl::rating::PtypeAttackedGroup</a>, <a class="el" href="structosl_1_1rating_1_1ToSupportedGroup.html#a44bccb0c62b01175c27051e7bab78dfb">osl::rating::ToSupportedGroup</a>, <a class="el" href="classosl_1_1rating_1_1KingEscapeGroup.html#a997effad8d946103dfc13595e2150da9">osl::rating::KingEscapeGroup</a>, <a class="el" href="structosl_1_1rating_1_1AttackKing8Group.html#a61e5f6b32d8cef0fc1bb1a9bc6ca80e3">osl::rating::AttackKing8Group</a>, <a class="el" href="structosl_1_1rating_1_1PatternGroup.html#aaf4866810b79e7a103694bf118edac49">osl::rating::PatternGroup</a>, <a class="el" href="classosl_1_1rating_1_1PatternLongGroup.html#a8004ed3db537813c7021bf4acb896cb1">osl::rating::PatternLongGroup</a>, <a class="el" href="classosl_1_1rating_1_1PatternLongGroup2.html#ab63b09ab4b6dcd7b5873e2cc990aaba5">osl::rating::PatternLongGroup2</a>, <a class="el" href="structosl_1_1rating_1_1RelativeKingXGroup.html#a8b012e940370b2bfe56fecdc099efb99">osl::rating::RelativeKingXGroup</a>, <a class="el" href="structosl_1_1rating_1_1RelativeKingYGroup.html#ada630c8c3d9d8bda83e4a8c6f6fc203e">osl::rating::RelativeKingYGroup</a>, <a class="el" href="structosl_1_1rating_1_1SquareXGroup.html#a45e8dd78f2923a2c3dd4727a37186e90">osl::rating::SquareXGroup</a>, <a class="el" href="structosl_1_1rating_1_1SquareYGroup.html#a4cf1206ee8e16fc584c195d9ad2c52ba">osl::rating::SquareYGroup</a>, <a class="el" href="structosl_1_1rating_1_1TakeBackGroup.html#ac5398d4c3000353d792368018a329d8b">osl::rating::TakeBackGroup</a>, <a class="el" href="structosl_1_1rating_1_1CheckGroup.html#a64d44a661cb783219389237f346c6f50">osl::rating::CheckGroup</a>, <a class="el" href="structosl_1_1rating_1_1BlockGroup.html#adb8ca98000571a82dff881d9c2ef6c19">osl::rating::BlockGroup</a>, と <a class="el" href="structosl_1_1rating_1_1OpenGroup.html#a9f3b48db01d4cad44c699c215675d4af">osl::rating::OpenGroup</a>で再定義されています。</p>
+
+<p> <a class="el" href="group_8h_source.html">group.h</a> の <a class="el" href="group_8h_source.html#l00039">39</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00101">osl::rating::FeatureSet::addCommon()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a432fe31c239318dda5e67e0b26cc1d96"></a><!-- doxytag: member="osl::rating::Group::findMatch" ref="a432fe31c239318dda5e67e0b26cc1d96" args="(const NumEffectState &amp;state, Move m, const RatingEnv &amp;env) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int osl::rating::Group::findMatch </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1NumEffectState.html">NumEffectState</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classosl_1_1Move.html">Move</a>&nbsp;</td>
+          <td class="paramname"> <em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>env</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<dl class="return"><dt><b>戻り値:</b></dt><dd>-1 if not found </dd></dl>
+
+<p><a class="el" href="classosl_1_1rating_1_1BigramAttackGroup.html#ad46d9aa94854b3001c967350fe797d5b">osl::rating::BigramAttackGroup</a>, <a class="el" href="classosl_1_1rating_1_1CaptureGroup.html#a542dc605207917a642f056b935ff910c">osl::rating::CaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1ShadowEffectGroup.html#a8bc1f7067d8de009ab04a19d07a52d38">osl::rating::ShadowEffectGroup</a>, <a class="el" href="structosl_1_1rating_1_1ContinueCaptureGroup.html#a0c78204a6da093deac0ec707468e5c56">osl::rating::ContinueCaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1DropCapturedGroup.html#a58e379a3f18116e475523441d6aa8f89">osl::rating::DropCapturedGroup</a>, <a class="el" href="classosl_1_1rating_1_1CheckmateIfCaptureGroup.html#a0ae67b3c741b6efab6abf39e0b6a0e0e">osl::rating::CheckmateIfCaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1ThreatmateGroup.html#a5d6d4b7db27c6ad6441d667d831b7d43">osl::rating::ThreatmateGroup</a>, <a class="el" href="structosl_1_1rating_1_1FromEffectGroup.html#aa5e5a6896d31dc14326df211343d4158">osl::rating::FromEffectGroup</a>, <a class="el" href="structosl_1_1rating_1_1PtypeAttackedGroup.html#aeb3d0693f09e2c196c95ddecc19954d7">osl::rating::PtypeAttackedGroup</a>, <a class="el" href="structosl_1_1rating_1_1ToSupportedGroup.html#a7f225006d06cf8114221b9ea45a0cb47">osl::rating::ToSupportedGroup</a>, <a class="el" href="structosl_1_1rating_1_1ImmediateEscapeGroup.html#a9059c56da2703f756ab3934f08206c95">osl::rating::ImmediateEscapeGroup</a>, <a class="el" href="classosl_1_1rating_1_1KingEscapeGroup.html#a0e11542e436e0cc31a2a11fda42d3e3e">osl::rating::KingEscapeGroup</a>, <a class="el" href="structosl_1_1rating_1_1AttackKing8Group.html#a32aa2e8ae1c2473cc1697814ca34e64d">osl::rating::AttackKing8Group</a>, <a class="el" href="structosl_1_1rating_1_1DefenseKing8Group.html#a15f6757ca5e362ff2d447bbc0d7ed647">osl::rating::DefenseKing8Group</a>, <a class="el" href="structosl_1_1rating_1_1PatternGroup.html#a434bf7026c23c2ca46f0986259ce54e2">osl::rating::PatternGroup</a>, <a class="el" href="classosl_1_1rating_1_1PatternLongGroup.html#ad1041b6812af08588e5319c709594631">osl::rating::PatternLongGroup</a>, <a class="el" href="classosl_1_1rating_1_1PatternLongGroup2.html#ab3d6a7e3505338984416afcfd4ed8d9b">osl::rating::PatternLongGroup2</a>, <a class="el" href="classosl_1_1rating_1_1PatternBlockGroup.html#a5e3a21243522cb52cccc308123c4933e">osl::rating::PatternBlockGroup</a>, <a class="el" href="structosl_1_1rating_1_1PinGroup.html#a4d88d6a30dd1165838961cef11bb1e74">osl::rating::PinGroup</a>, <a class="el" href="structosl_1_1rating_1_1EscapePinGroup.html#abef10d54e09c3dc3621e4d29bf3b2ac5">osl::rating::EscapePinGroup</a>, <a class="el" href="structosl_1_1rating_1_1RelativeKingXGroup.html#abcd202cb9d514052f3087a292df19fa6">osl::rating::RelativeKingXGroup</a>, <a class="el" href="structosl_1_1rating_1_1RelativeKingYGroup.html#a52d6abf42ea9308dbe795f7f970c7343">osl::rating::RelativeKingYGroup</a>, <a class="el" href="structosl_1_1rating_1_1SquareXGroup.html#ab4337b0c5f7ced6f3b237d8039055efe">osl::rating::SquareXGroup</a>, <a class="el" href="structosl_1_1rating_1_1SquareYGroup.html#a1d6eef5623ad7ba16aba97c3d09e9399">osl::rating::SquareYGroup</a>, <a class="el" href="structosl_1_1rating_1_1TakeBackGroup.html#a27496582b791dd63c86e6040c9edb9ec">osl::rating::TakeBackGroup</a>, <a class="el" href="structosl_1_1rating_1_1CheckGroup.html#a921d82827e0dabf5ade386d3dc9b32e0">osl::rating::CheckGroup</a>, <a class="el" href="classosl_1_1rating_1_1SendOffGroup.html#a65855bb3afe2dc8746481ca61b115b80">osl::rating::SendOffGroup</a>, <a class="el" href="structosl_1_1rating_1_1BlockGroup.html#ad107e86da34ab86db2aea5a5066f86e2">osl::rating::BlockGroup</a>, <a class="el" href="structosl_1_1rating_1_1OpenGroup.html#aea55bd4b1d7b2e6389dc309dcc9f917b">osl::rating::OpenGroup</a>, <a class="el" href="structosl_1_1rating_1_1ChaseGroup.html#ae51303516a2a7ee175e51f2043f65a50">osl::rating::ChaseGroup</a>, <a class="el" href="structosl_1_1rating_1_1KaranariGroup.html#aba7a1441ba3148b4900ed38d6e9b8950">osl::rating::KaranariGroup</a>, <a class="el" href="structosl_1_1rating_1_1ImmediateAddSupportGroup.html#a1b86c81e737bb170aed0495e33d915e5">osl::rating::ImmediateAddSupportGroup</a>, <a class="el" href="structosl_1_1rating_1_1BadLanceGroup.html#a8f480b2f64b4df4a30c1679d304d939e">osl::rating::BadLanceGroup</a>, と <a class="el" href="structosl_1_1rating_1_1PawnAttackGroup.html#a41556c559c7c27fca9686f96004ffb60">osl::rating::PawnAttackGroup</a>で再定義されています。</p>
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00024">24</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="bradleyTerry_8cc_source.html#l00025">osl::rating::BradleyTerry::addSquare()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae5ef513feef0866dd1d8e52469fa7b63"></a><!-- doxytag: member="osl::rating::Group::load" ref="ae5ef513feef0866dd1d8e52469fa7b63" args="(const std::string &amp;directory, const range_t &amp;range, std::vector&lt; double &gt; &amp;weights) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool osl::rating::Group::load </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>directory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>range</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; double &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00047">47</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="group_8h_source.html#l00019">group_name</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aef24190d0bd81f915186102e3eae4b1c"></a><!-- doxytag: member="osl::rating::Group::saveResult" ref="aef24190d0bd81f915186102e3eae4b1c" args="(const std::string &amp;directory, const range_t &amp;range, const std::vector&lt; double &gt; &amp;weights) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::rating::Group::saveResult </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&nbsp;</td>
+          <td class="paramname"> <em>directory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>range</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00033">33</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="group_8h_source.html#l00019">group_name</a>.</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00649">osl::rating::FeatureSet::save()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae5063bd958cc22bb09748a70b5f4323f"></a><!-- doxytag: member="osl::rating::Group::show" ref="ae5063bd958cc22bb09748a70b5f4323f" args="(std::ostream &amp;, int name_width, const range_t &amp;range, const std::vector&lt; double &gt; &amp;weights) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::rating::Group::show </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>name_width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>range</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const<code> [virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p><a class="el" href="classosl_1_1rating_1_1BigramAttackGroup.html#ad65d9eb8aa7de6826a0ef86a76da5561">osl::rating::BigramAttackGroup</a>, <a class="el" href="classosl_1_1rating_1_1CaptureGroup.html#a960beb488dceab5cd053710b3f3d6196">osl::rating::CaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1ShadowEffectGroup.html#a1b0c58582afd20b619cab3e13ee588ca">osl::rating::ShadowEffectGroup</a>, <a class="el" href="structosl_1_1rating_1_1ContinueCaptureGroup.html#ac2be4e76a2c5a0085b7e9bbbd15f1d6c">osl::rating::ContinueCaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1DropCapturedGroup.html#a460c13d92b0308bced064af18b4ff37b">osl::rating::DropCapturedGroup</a>, <a class="el" href="classosl_1_1rating_1_1CheckmateIfCaptureGroup.html#acbdad2a6a13d8f92967d34733d96a907">osl::rating::CheckmateIfCaptureGroup</a>, <a class="el" href="structosl_1_1rating_1_1ThreatmateGroup.html#ada1fb99c8159836726fb9bdfcc8be420">osl::rating::ThreatmateGroup</a>, <a class="el" href="structosl_1_1rating_1_1FromEffectGroup.html#aa4dab17ffcba789380b24c71e55cf2a4">osl::rating::FromEffectGroup</a>, <a class="el" href="structosl_1_1rating_1_1PtypeAttackedGroup.html#ad27777df43143961c7f6511075067f65">osl::rating::PtypeAttackedGroup</a>, <a class="el" href="structosl_1_1rating_1_1ToSupportedGroup.html#aed39b7571a5794798fbdbf1d780e985b">osl::rating::ToSupportedGroup</a>, <a class="el" href="structosl_1_1rating_1_1ImmediateEscapeGroup.html#a1a5b6ea7333bd35113754d9774ef5066">osl::rating::ImmediateEscapeGroup</a>, <a class="el" href="classosl_1_1rating_1_1KingEscapeGroup.html#aeadf5f2c337257bc2619c1b47fd0d6d6">osl::rating::KingEscapeGroup</a>, <a class="el" href="structosl_1_1rating_1_1AttackKing8Group.html#a560f70f65a6e9ec98e542152b1f54b40">osl::rating::AttackKing8Group</a>, <a class="el" href="structosl_1_1rating_1_1DefenseKing8Group.html#a758b0cfe66ec57095ad3f3d2074478b3">osl::rating::DefenseKing8Group</a>, <a class="el" href="structosl_1_1rating_1_1PatternGroup.html#aa2a61b678c21565df177d617088ebcb9">osl::rating::PatternGroup</a>, <a class="el" href="classosl_1_1rating_1_1PatternLongGroup.html#ae64f9f21e31be129b0bb138a22297a97">osl::rating::PatternLongGroup</a>, <a class="el" href="classosl_1_1rating_1_1PatternLongGroup2.html#ac29d10462ecc695d3458f97d39acebbe">osl::rating::PatternLongGroup2</a>, <a class="el" href="classosl_1_1rating_1_1PatternBlockGroup.html#a2d479c7e0d086a3dc76a4c54be8210c6">osl::rating::PatternBlockGroup</a>, <a class="el" href="structosl_1_1rating_1_1PinGroup.html#ad5983430667d344e1d4ae4107b6a3262">osl::rating::PinGroup</a>, <a class="el" href="structosl_1_1rating_1_1EscapePinGroup.html#a7165a67102109c6fbcc3edbf3a33173c">osl::rating::EscapePinGroup</a>, <a class="el" href="structosl_1_1rating_1_1RelativeKingXGroup.html#a4f5bb5dc69918ae012ab2b5cbb7dba49">osl::rating::RelativeKingXGroup</a>, <a class="el" href="structosl_1_1rating_1_1RelativeKingYGroup.html#ac6de64d802233f579d79e63f200a60eb">osl::rating::RelativeKingYGroup</a>, <a class="el" href="structosl_1_1rating_1_1SquareXGroup.html#a0993b778a23fe01d2e7815deeb026e94">osl::rating::SquareXGroup</a>, <a class="el" href="structosl_1_1rating_1_1SquareYGroup.html#a89ff61d665f9dc2f9067d0f30f6f9044">osl::rating::SquareYGroup</a>, <a class="el" href="structosl_1_1rating_1_1TakeBackGroup.html#a130716e521881a30cdff5bd4ca3c10a9">osl::rating::TakeBackGroup</a>, <a class="el" href="structosl_1_1rating_1_1CheckGroup.html#ae33f2ccf8d64fe54bb085f5f2b64346d">osl::rating::CheckGroup</a>, <a class="el" href="classosl_1_1rating_1_1SendOffGroup.html#a0b5894519e6b1fed7a51af2450ced72d">osl::rating::SendOffGroup</a>, <a class="el" href="structosl_1_1rating_1_1BlockGroup.html#a9a01ea66c06927dd19558c9d8d75bf65">osl::rating::BlockGroup</a>, <a class="el" href="structosl_1_1rating_1_1OpenGroup.html#a3ca8bfe67cf2cd3b9c6f21d99f1a1301">osl::rating::OpenGroup</a>, <a class="el" href="structosl_1_1rating_1_1ChaseGroup.html#abeda69c06bcf91b9e34ff57822768462">osl::rating::ChaseGroup</a>, <a class="el" href="structosl_1_1rating_1_1KaranariGroup.html#ab89f7a566305cacd2bd9784999601f06">osl::rating::KaranariGroup</a>, <a class="el" href="structosl_1_1rating_1_1ImmediateAddSupportGroup.html#a0f7adfe819c4fe4aec4856e0215283f8">osl::rating::ImmediateAddSupportGroup</a>, <a class="el" href="structosl_1_1rating_1_1BadLanceGroup.html#aa0ec8fedc0b7fccbb377e2376c00da09">osl::rating::BadLanceGroup</a>, と <a class="el" href="structosl_1_1rating_1_1PawnAttackGroup.html#a49a8d2a3d9306f2c4aa7a3e36799e1db">osl::rating::PawnAttackGroup</a>で再定義されています。</p>
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00062">62</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="featureSet_8cc_source.html#l00642">osl::rating::FeatureSet::showGroup()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae42c5dac8f296bbcbd57d7906e6c7035"></a><!-- doxytag: member="osl::rating::Group::showAll" ref="ae42c5dac8f296bbcbd57d7906e6c7035" args="(std::ostream &amp;os, int name_width, const range_t &amp;range, const std::vector&lt; double &gt; &amp;weights) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::rating::Group::showAll </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>name_width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>range</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="group_8cc_source.html#l00085">showMinMax()</a>.</p>
+
+<p>参照元 <a class="el" href="group_8h_source.html#l00233">osl::rating::PawnAttackGroup::show()</a>, <a class="el" href="group_8h_source.html#l00211">osl::rating::BadLanceGroup::show()</a>, <a class="el" href="group_8h_source.html#l00178">osl::rating::KaranariGroup::show()</a>, <a class="el" href="group_8h_source.html#l00130">osl::rating::BlockGroup::show()</a>, <a class="el" href="group_8h_source.html#l00106">osl::rating::SendOffGroup::show()</a>, <a class="el" href="group_8h_source.html#l00076">osl::rating::CheckGroup::show()</a>, <a class="el" href="group_8h_source.html#l00050">osl::rating::TakeBackGroup::show()</a>, <a class="el" href="group_2escape_8h_source.html#l00108">osl::rating::KingEscapeGroup::show()</a>, <a class="el" href="group_2escape_8h_source.html#l00060">osl::rating::ToSupportedGroup::show()</a>, <a class="el" href="checkmateGroup_8h_source.html#l00041">osl::rating::ThreatmateGroup::show()</a>, <a class="el" href="checkmateGroup_8h_source.html#l00021">osl::rating::CheckmateIfCaptureGroup::show()</a>, <a class="el" href="captureGroup_8h_source.html#l00074">osl::rating::ContinueCaptureGroup::show()</a>, <a class="el" href="captureGroup_8h_source.html#l00056">osl::rating::ShadowEffectGroup::show()</a>, <a class="el" href="captureGroup_8h_source.html#l00018">osl::rating::CaptureGroup::show()</a>, と <a class="el" href="group_8cc_source.html#l00100">showTopN()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a2abb983e288cd0d9a22e39675bdd0977"></a><!-- doxytag: member="osl::rating::Group::showMinMax" ref="a2abb983e288cd0d9a22e39675bdd0977" args="(std::ostream &amp;os, int name_width, const range_t &amp;range, const std::vector&lt; double &gt; &amp;weights) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::rating::Group::showMinMax </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>name_width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>range</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="group_8h_source.html#l00019">group_name</a>, <a class="el" href="evalTraits_8h_source.html#l00084">osl::eval::max()</a>, と <a class="el" href="evalTraits_8h_source.html#l00092">osl::eval::min()</a>.</p>
+
+<p>参照元 <a class="el" href="group_8cc_source.html#l00074">showAll()</a>, と <a class="el" href="group_8cc_source.html#l00100">showTopN()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad2d5d4bd1b52cd3e235077898f37cbcc"></a><!-- doxytag: member="osl::rating::Group::showTopN" ref="ad2d5d4bd1b52cd3e235077898f37cbcc" args="(std::ostream &amp;os, int name_width, const range_t &amp;range, const std::vector&lt; double &gt; &amp;weights, int n) const " -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void osl::rating::Group::showTopN </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&nbsp;</td>
+          <td class="paramname"> <em>os</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>name_width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">range_t</a> &amp;&nbsp;</td>
+          <td class="paramname"> <em>range</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;&nbsp;</td>
+          <td class="paramname"> <em>weights</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&nbsp;</td>
+          <td class="paramname"> <em>n</em></td><td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td><td> const</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8cc_source.html">group.cc</a> の <a class="el" href="group_8cc_source.html#l00100">100</a> 行で定義されています。</p>
+
+<p>参照先 <a class="el" href="group_8cc_source.html#l00074">showAll()</a>, と <a class="el" href="group_8cc_source.html#l00085">showMinMax()</a>.</p>
+
+<p>参照元 <a class="el" href="squareGroup_8h_source.html#l00070">osl::rating::SquareYGroup::show()</a>, <a class="el" href="squareGroup_8h_source.html#l00052">osl::rating::SquareXGroup::show()</a>, <a class="el" href="squareGroup_8h_source.html#l00035">osl::rating::RelativeKingYGroup::show()</a>, <a class="el" href="squareGroup_8h_source.html#l00017">osl::rating::RelativeKingXGroup::show()</a>, <a class="el" href="pinGroup_8h_source.html#l00056">osl::rating::EscapePinGroup::show()</a>, <a class="el" href="pinGroup_8h_source.html#l00028">osl::rating::PinGroup::show()</a>, <a class="el" href="patternGroup_8h_source.html#l00081">osl::rating::PatternBlockGroup::show()</a>, <a class="el" href="patternGroup_8h_source.html#l00067">osl::rating::PatternLongGroup2::show()</a>, <a class="el" href="patternGroup_8h_source.html#l00044">osl::rating::PatternLongGroup::show()</a>, <a class="el" href="patternGroup_8h_source.html#l00019">osl::rating::PatternGroup::show()</a>, <a class="el" href="king8Group_8h_source.html#l00028">osl::rating::DefenseKing8Group::show()</a>, <a class="el" href="king8Group_8h_source.html#l00016">osl::rating::AttackKing8Group::show()</a>, <a class="el" href="group_8h_source.html#l00189">osl::rating::ImmediateAddSupportGroup::show()</a>, <a class="el" href="group_8h_source.html#l00167">osl::rating::ChaseGroup::show()</a>, <a class="el" href="group_8h_source.html#l00151">osl::rating::OpenGroup::show()</a>, <a class="el" href="group_2escape_8h_source.html#l00078">osl::rating::ImmediateEscapeGroup::show()</a>, <a class="el" href="group_2escape_8h_source.html#l00035">osl::rating::PtypeAttackedGroup::show()</a>, <a class="el" href="group_2escape_8h_source.html#l00016">osl::rating::FromEffectGroup::show()</a>, <a class="el" href="captureGroup_8h_source.html#l00091">osl::rating::DropCapturedGroup::show()</a>, と <a class="el" href="bigramGroup_8h_source.html#l00020">osl::rating::BigramAttackGroup::show()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="ab67b9daa3ba5ae45581d52627edb65f7"></a><!-- doxytag: member="osl::rating::Group::group_name" ref="ab67b9daa3ba5ae45581d52627edb65f7" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classosl_1_1rating_1_1Group.html#ab67b9daa3ba5ae45581d52627edb65f7">osl::rating::Group::group_name</a></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="group_8h_source.html">group.h</a> の <a class="el" href="group_8h_source.html#l00019">19</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="group_8cc_source.html#l00047">load()</a>, <a class="el" href="group_8cc_source.html#l00033">saveResult()</a>, と <a class="el" href="group_8cc_source.html#l00085">showMinMax()</a>.</p>
+
+</div>
+</div>
+<hr/>このクラスの説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="group_8h_source.html">group.h</a></li>
+<li><a class="el" href="group_8cc_source.html">group.cc</a></li>
+</ul>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:48に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

@@ -1,0 +1,779 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>dfpn.cc</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+</div>
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">構成</a> &#124;
+<a href="#namespaces">ネームスペース</a> &#124;
+<a href="#define-members">マクロ定義</a> &#124;
+<a href="#enum-members">列挙型</a> &#124;
+<a href="#func-members">関数</a> &#124;
+<a href="#var-members">変数</a>  </div>
+  <div class="headertitle">
+<h1>dfpn.cc</h1>  </div>
+</div>
+<div class="contents">
+<code>#include &quot;<a class="el" href="dfpn_8h_source.html">osl/checkmate/dfpn.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="dfpnParallel_8h_source.html">osl/checkmate/dfpnParallel.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="dfpnRecord_8h_source.html">osl/checkmate/dfpnRecord.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="immediateCheckmate_8h_source.html">osl/checkmate/immediateCheckmate.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="fixedDepthSolverExt_8h_source.html">osl/checkmate/fixedDepthSolverExt.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="libertyEstimator_8h_source.html">osl/checkmate/libertyEstimator.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="pieceCost_8h_source.html">osl/checkmate/pieceCost.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="proofPieces_8h_source.html">osl/checkmate/proofPieces.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="disproofPieces_8h_source.html">osl/checkmate/disproofPieces.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="oracleAdjust_8h_source.html">osl/checkmate/oracleAdjust.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="pawnCheckmateMoves_8h_source.html">osl/checkmate/pawnCheckmateMoves.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="proofTreeDepthDfpn_8h_source.html">osl/checkmate/proofTreeDepthDfpn.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="escape___8h_source.html">osl/move_generator/escape_.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="addEffectWithEffect_8h_source.html">osl/move_generator/addEffectWithEffect.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="check___8h_source.html">osl/move_classifier/check_.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="moveAdaptor_8h_source.html">osl/move_classifier/moveAdaptor.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="pawnDropCheckmate_8h_source.html">osl/move_classifier/pawnDropCheckmate.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="csa_8h_source.html">osl/csa.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="ratio_8h_source.html">osl/stat/ratio.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="hashRandomPair_8h_source.html">osl/hash/hashRandomPair.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="align16New_8h_source.html">osl/bits/align16New.h</a>&quot;</code><br/>
+<code>#include &quot;<a class="el" href="oslConfig_8h_source.html">osl/oslConfig.h</a>&quot;</code><br/>
+<code>#include &lt;tuple&gt;</code><br/>
+<code>#include &lt;unordered_map&gt;</code><br/>
+<code>#include &lt;vector&gt;</code><br/>
+<code>#include &lt;forward_list&gt;</code><br/>
+<code>#include &lt;iostream&gt;</code><br/>
+<code>#include &lt;iomanip&gt;</code><br/>
+<code>#include &lt;bitset&gt;</code><br/>
+<div class="dynheader">
+dfpn.ccのインクルード依存関係図</div>
+<div class="dyncontent">
+<div class="center"><img src="dfpn_8cc__incl.gif" border="0" usemap="#dfpn_8cc" alt=""/></div>
+<map name="dfpn_8cc" id="dfpn_8cc">
+<area shape="rect" id="node3" href="dfpn_8h.html" title="osl/checkmate/dfpn.h" alt="" coords="521,160,679,189"/><area shape="rect" id="node13" href="align16New_8h.html" title="osl/bits/align16New.h" alt="" coords="3273,392,3428,421"/><area shape="rect" id="node28" href="dfpnParallel_8h.html" title="osl/checkmate/dfpnParallel.h" alt="" coords="655,83,857,112"/><area shape="rect" id="node33" href="oslConfig_8h.html" title="osl/oslConfig.h" alt="" coords="1033,237,1148,267"/><area shape="rect" id="node40" href="dfpnRecord_8h.html" title="osl/checkmate/dfpnRecord.h" alt="" coords="1215,160,1417,189"/><area shape="rect" id="node44" href="immediateCheckmate_8h.html" title="osl/checkmate/immediateCheckmate.h" alt="" coords="3500,160,3772,189"/><area shape="rect" id="node47" href="fixedDepthSolverExt_8h.html" title="osl/checkmate/fixedDepthSolverExt.h" alt="" coords="2189,83,2448,112"/><area shape="rect" id="node56" href="libertyEstimator_8h.html" title="osl/checkmate/libertyEstimator.h" alt="" coords="1932,83,2161,112"/><area shape="rect" id="node63" href="pieceCost_8h.html" title="osl/checkmate/pieceCost.h" alt="" coords="5,237,200,267"/><area shape="rect" id="node66" href="proofPieces_8h.html" title="osl/checkmate/proofPieces.h" alt="" coords="2867,83,3072,112"/><area shape="rect" id="node71" href="disproofPieces_8h.html" title="osl/checkmate/disproofPieces.h" alt="" coords="3096,83,3317,112"/><area shape="rect" id="node74" href="oracleAdjust_8h.html" title="osl/checkmate/oracleAdjust.h" alt="" coords="2236,237,2447,267"/><area shape="rect" id="node77" href="pawnCheckmateMoves_8h.html" title="osl/checkmate/pawnCheckmateMoves.h" alt="" coords="725,315,1003,344"/><area shape="rect" id="node80" href="proofTreeDepthDfpn_8h.html" title="osl/checkmate/proofTreeDepthDfpn.h" alt="" coords="932,160,1191,189"/><area shape="rect" id="node85" href="escape___8h.html" title="osl/move_generator/escape_.h" alt="" coords="2523,83,2741,112"/><area shape="rect" id="node98" href="addEffectWithEffect_8h.html" title="osl/move_generator/addEffectWithEffect.h" alt="" coords="3137,160,3425,189"/><area shape="rect" id="node102" href="check___8h.html" title="osl/move_classifier/check_.h" alt="" coords="1593,160,1796,189"/><area shape="rect" id="node112" href="moveAdaptor_8h.html" title="osl/move_classifier/moveAdaptor.h" alt="" coords="1969,237,2212,267"/><area shape="rect" id="node116" href="pawnDropCheckmate_8h.html" title="osl/move_classifier/pawnDropCheckmate.h" alt="" coords="2473,160,2767,189"/><area shape="rect" id="node120" href="csa_8h.html" title="osl/csa.h" alt="" coords="1223,237,1300,267"/><area shape="rect" id="node125" href="ratio_8h.html" title="osl/stat/ratio.h" alt="" coords="3392,83,3507,112"/><area shape="rect" id="node127" href="hashRandomPair_8h.html" title="osl/hash/hashRandomPair.h" alt="" coords="300,160,497,189"/><area shape="rect" id="node5" href="proofDisproof_8h.html" title="osl/checkmate/proofDisproof.h" alt="" coords="1476,237,1692,267"/><area shape="rect" id="node9" href="config_8h.html" title="osl/config.h" alt="" coords="679,469,772,499"/><area shape="rect" id="node11" href="numEffectState_8h.html" title="osl/numEffectState.h" alt="" coords="2564,315,2719,344"/><area shape="rect" id="node15" href="hashKey_8h.html" title="osl/hashKey.h" alt="" coords="637,237,744,267"/><area shape="rect" id="node18" href="pathEncoding_8h.html" title="osl/pathEncoding.h" alt="" coords="224,237,365,267"/><area shape="rect" id="node7" href="basic__type_8h.html" title="osl/basic_type.h" alt="" coords="803,392,925,421"/><area shape="rect" id="node21" href="container_8h.html" title="osl/container.h" alt="" coords="336,315,451,344"/><area shape="rect" id="node31" href="lightMutex_8h.html" title="osl/misc/lightMutex.h" alt="" coords="703,160,857,189"/><area shape="rect" id="node49" href="fixedDepthSearcher_8h.html" title="osl/checkmate/fixedDepthSearcher.h" alt="" coords="2193,160,2449,189"/><area shape="rect" id="node53" href="king8Info_8h.html" title="osl/bits/king8Info.h" alt="" coords="2572,237,2711,267"/><area shape="rect" id="node58" href="proofNumberTable_8h.html" title="osl/checkmate/proofNumberTable.h" alt="" coords="1921,160,2169,189"/><area shape="rect" id="node68" href="proofPiecesUtil_8h.html" title="osl/checkmate/proofPiecesUtil.h" alt="" coords="3796,160,4023,189"/><area shape="rect" id="node87" href="pieceOnBoard_8h.html" title="osl/move_generator/pieceOnBoard.h" alt="" coords="3108,237,3364,267"/><area shape="rect" id="node90" href="capture___8h.html" title="osl/move_generator/capture_.h" alt="" coords="2791,160,3012,189"/><area shape="rect" id="node92" href="move__action_8h.html" title="osl/move_generator/move_action.h" alt="" coords="2836,237,3084,267"/><area shape="rect" id="node104" href="openCheck_8h.html" title="osl/move_classifier/openCheck.h" alt="" coords="1716,237,1945,267"/><area shape="rect" id="node109" href="directCheck_8h.html" title="osl/move_classifier/directCheck.h" alt="" coords="1296,315,1528,344"/><area shape="rect" id="node106" href="classifierTraits_8h.html" title="osl/move_classifier/classifierTraits.h" alt="" coords="1837,315,2083,344"/></map>
+</div>
+
+<p><a href="dfpn_8cc_source.html">ソースコードを見る。</a></p>
+<table class="memberdecls">
+<tr><td colspan="2"><h2><a name="nested-classes"></a>
+構成</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1SimpleTwinList.html">osl::checkmate::SimpleTwinList</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DfpnPathRecord.html">osl::checkmate::DfpnPathRecord</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DfpnVisitLock.html">osl::checkmate::DfpnVisitLock&lt; Enabled &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DfpnPathList.html">osl::checkmate::DfpnPathList</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">class &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classosl_1_1checkmate_1_1DfpnPathTable.html">osl::checkmate::DfpnPathTable</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1NodeBase.html">osl::checkmate::Dfpn::NodeBase</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1Node.html">osl::checkmate::Dfpn::Node</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1Tree.html">osl::checkmate::Dfpn::Tree</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DfpnTable_1_1List.html">osl::checkmate::DfpnTable::List</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1DfpnTable_1_1Table.html">osl::checkmate::DfpnTable::Table</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1CallAttack.html">osl::checkmate::Dfpn::CallAttack&lt; P &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1CallDefense.html">osl::checkmate::Dfpn::CallDefense&lt; P &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1CallProofOracleAttack.html">osl::checkmate::Dfpn::CallProofOracleAttack&lt; P, UseTable &gt;</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1checkmate_1_1Dfpn_1_1CallProofOracleDefense.html">osl::checkmate::Dfpn::CallProofOracleDefense&lt; P, UseTable &gt;</a></td></tr>
+<tr><td colspan="2"><h2><a name="namespaces"></a>
+ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html">osl::checkmate</a></td></tr>
+<tr><td colspan="2"><h2><a name="define-members"></a>
+マクロ定義</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a3844f31f8f3194f7f477781882af8419">GRAND_PARENT_SIMULATION</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a21e2a46943341a4922e52b69d67765da">GRAND_PARENT_DELAY</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#ac03d3fbb97cf1ec158a68654126cd2f2">INITIAL_DOMINANCE</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#aa2c4316f6ef2490f1e3fc6635f3b1410">ROOT_PROOF_TOL</a>&nbsp;&nbsp;&nbsp;65536ul*1024</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">root で打切る証明数の閾値  <a href="#aa2c4316f6ef2490f1e3fc6635f3b1410"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a04157f7afb34c8fbeecc0cb4f15780b5">ROOT_DISPROOF_TOL</a>&nbsp;&nbsp;&nbsp;65536ul*1024</td></tr>
+<tr><td class="mdescLeft">&nbsp;</td><td class="mdescRight">root で打切る反証数の閾値  <a href="#a04157f7afb34c8fbeecc0cb4f15780b5"></a><br/></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a1d9c0d929ab25aa37c58926de7e82c5c">CHECKMATE_D2</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#acb5990ded3d474b0b36052c41cd4f02a">PROOF_AVERAGE</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a9c977fa79932f37ce92c4382d0b4e53e">DISPROOF_AVERAGE</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#af60e42e37a8ae2ec36f4d3b33db3f187">KAKINOKI_FALSE_BRANCH_SEARCH</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#ab7d00b104d3cbb471d5ca86f79a21f32">IGNORE_MONSTER_CHILD</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a24db82a782c79da3b5564b82826b8cd1">KISHIMOTO_WIDEN_THRESHOLD</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a07d1209b6aca8153607cee026cd6b8e1">ADHOC_SUM_RESTRICTION</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a1d5a05783ddd0f983f2f3216b191c10a">AGGRESSIVE_FIND_DAG</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#abe4d634e03a3c5da2597d0a3dc03185e">AGGRESSIVE_FIND_DAG2</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a175405d78283dc5364501ef220d798c1">CHECKMATE_A3_GOLD</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a483e2e871809559868efe21fed5f26ca">CHECKMATE_A3_SIMULLATION</a></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">#define&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#afc4e915ed10d2876a0241cbdccdfaaea">MEMORIZE_SOLVED_IN_BITSET</a></td></tr>
+<tr><td colspan="2"><h2><a name="enum-members"></a>
+列挙型</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html#ad7f9fbeac7a43c291e829c98812632cb">osl::checkmate::LoopToDominance</a> { <a class="el" href="namespaceosl_1_1checkmate.html#ad7f9fbeac7a43c291e829c98812632cbab03d04745274b816056e5e1431bfe9d1">osl::checkmate::NoLoop</a> = 0, 
+<a class="el" href="namespaceosl_1_1checkmate.html#ad7f9fbeac7a43c291e829c98812632cba4ed171b6ff02510090ddc029a4f56de1">osl::checkmate::BadAttackLoop</a>
+ }</td></tr>
+<tr><td colspan="2"><h2><a name="func-members"></a>
+関数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html#a45dfd22827964acabd87c0a6c7368c4d">osl::checkmate::log2</a> (uint32_t n)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html#a3494d68bfd6e59731c9990e5170d2e54">osl::checkmate::slow_increase</a> (uint32_t n)</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1checkmate.html#acae3171c08ff7a142c6f5b6ec22f7792">osl::checkmate::attackProofCost</a> (Player attacker, const NumEffectState &amp;state, Move move)</td></tr>
+<tr><td colspan="2"><h2><a name="var-members"></a>
+変数</h2></td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#acdf602352e367cca904d364e7919e98a">UpwardWeight</a> = 2</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#aaa070e5f69923f82d08d67a822fbbfc9">SacrificeBlockCount</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a7ce93023b50d2a04c109f9ef5ad69258">LongDropCount</a> = 1</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a7f5a9ea62f16a922d9b6a329f2f7ff82">MaxDagTraceDepth</a> = 1600</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a29a42048d3e4cb6398a88dd2f8dc0b60">NoPromoeIgnoreProofThreshold</a> = 100</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a9144d72dd0ff6de9d3ebcc99be2c417e">NoPromoeIgnoreDisproofThreshold</a> = 200</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a3e2d20127f7ed1f217c30bfcf51cfb42">IgnoreUpwardProofThreshold</a> = 100</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#abbd3eda3e922f77cc027157f451c94a0">IgnoreUpwardDisproofThreshold</a> = 100</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#ad4872cd1ba5811e178936ae6ac366263">InitialDominanceProofMax</a> = 35</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#ae386ce24bfaa7163b83b81056bb2193f">InitialDominanceDisproofMax</a> = 110</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a79e5940330110f8ef54cb61e6a0737ee">DagFindThreshold</a> = 64</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const unsigned int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a6464cfd93708f711c220f97ac9bf93d8">DagFindThreshold2</a> = 256</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a85dac6cc20a35bcfab0c8f6ee7033c21">EnableGCDepth</a> = 512</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#abbfce60be1852f40e553ad657e9b561a">AdHocSumScale</a> = 128</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a546febfe92c3257154456169cebc8fa3">GrowthLimitInfty</a> = std::numeric_limits&lt;size_t&gt;::max()</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const int&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#afa5ac3c79dd37245c8b8ffbfe89acefc">ProofSimulationTolerance</a> = 1024</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a6526d43137d901a7fd00a594be7c7ec1">timer</a> = 0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a76195ae1aace30aa2c0130285a0854d0">debug_time_start</a> = 3851080</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">static const size_t&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="dfpn_8cc.html#a99a0d84451cfabb431fe66db3494f1eb">root_proof_simulation_limit</a> = 999999999</td></tr>
+</table>
+<hr/><h2>マクロ定義</h2>
+<a class="anchor" id="a07d1209b6aca8153607cee026cd6b8e1"></a><!-- doxytag: member="dfpn.cc::ADHOC_SUM_RESTRICTION" ref="a07d1209b6aca8153607cee026cd6b8e1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ADHOC_SUM_RESTRICTION</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00054">54</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a1d5a05783ddd0f983f2f3216b191c10a"></a><!-- doxytag: member="dfpn.cc::AGGRESSIVE_FIND_DAG" ref="a1d5a05783ddd0f983f2f3216b191c10a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define AGGRESSIVE_FIND_DAG</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00055">55</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="abe4d634e03a3c5da2597d0a3dc03185e"></a><!-- doxytag: member="dfpn.cc::AGGRESSIVE_FIND_DAG2" ref="abe4d634e03a3c5da2597d0a3dc03185e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define AGGRESSIVE_FIND_DAG2</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00056">56</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a175405d78283dc5364501ef220d798c1"></a><!-- doxytag: member="dfpn.cc::CHECKMATE_A3_GOLD" ref="a175405d78283dc5364501ef220d798c1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECKMATE_A3_GOLD</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00057">57</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a483e2e871809559868efe21fed5f26ca"></a><!-- doxytag: member="dfpn.cc::CHECKMATE_A3_SIMULLATION" ref="a483e2e871809559868efe21fed5f26ca" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECKMATE_A3_SIMULLATION</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00058">58</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a1d9c0d929ab25aa37c58926de7e82c5c"></a><!-- doxytag: member="dfpn.cc::CHECKMATE_D2" ref="a1d9c0d929ab25aa37c58926de7e82c5c" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECKMATE_D2</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00046">46</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a9c977fa79932f37ce92c4382d0b4e53e"></a><!-- doxytag: member="dfpn.cc::DISPROOF_AVERAGE" ref="a9c977fa79932f37ce92c4382d0b4e53e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DISPROOF_AVERAGE</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00049">49</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a21e2a46943341a4922e52b69d67765da"></a><!-- doxytag: member="dfpn.cc::GRAND_PARENT_DELAY" ref="a21e2a46943341a4922e52b69d67765da" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GRAND_PARENT_DELAY</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00037">37</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a3844f31f8f3194f7f477781882af8419"></a><!-- doxytag: member="dfpn.cc::GRAND_PARENT_SIMULATION" ref="a3844f31f8f3194f7f477781882af8419" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GRAND_PARENT_SIMULATION</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00036">36</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ab7d00b104d3cbb471d5ca86f79a21f32"></a><!-- doxytag: member="dfpn.cc::IGNORE_MONSTER_CHILD" ref="ab7d00b104d3cbb471d5ca86f79a21f32" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define IGNORE_MONSTER_CHILD</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00052">52</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="ac03d3fbb97cf1ec158a68654126cd2f2"></a><!-- doxytag: member="dfpn.cc::INITIAL_DOMINANCE" ref="ac03d3fbb97cf1ec158a68654126cd2f2" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INITIAL_DOMINANCE</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00039">39</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="af60e42e37a8ae2ec36f4d3b33db3f187"></a><!-- doxytag: member="dfpn.cc::KAKINOKI_FALSE_BRANCH_SEARCH" ref="af60e42e37a8ae2ec36f4d3b33db3f187" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define KAKINOKI_FALSE_BRANCH_SEARCH</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00051">51</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a24db82a782c79da3b5564b82826b8cd1"></a><!-- doxytag: member="dfpn.cc::KISHIMOTO_WIDEN_THRESHOLD" ref="a24db82a782c79da3b5564b82826b8cd1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define KISHIMOTO_WIDEN_THRESHOLD</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00053">53</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="afc4e915ed10d2876a0241cbdccdfaaea"></a><!-- doxytag: member="dfpn.cc::MEMORIZE_SOLVED_IN_BITSET" ref="afc4e915ed10d2876a0241cbdccdfaaea" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MEMORIZE_SOLVED_IN_BITSET</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00061">61</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>, と <a class="el" href="dfpn_8cc_source.html#l00526">osl::checkmate::Dfpn::Tree::dump()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="acb5990ded3d474b0b36052c41cd4f02a"></a><!-- doxytag: member="dfpn.cc::PROOF_AVERAGE" ref="acb5990ded3d474b0b36052c41cd4f02a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PROOF_AVERAGE</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00048">48</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="a04157f7afb34c8fbeecc0cb4f15780b5"></a><!-- doxytag: member="dfpn.cc::ROOT_DISPROOF_TOL" ref="a04157f7afb34c8fbeecc0cb4f15780b5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROOT_DISPROOF_TOL&nbsp;&nbsp;&nbsp;65536ul*1024</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>root で打切る反証数の閾値 </p>
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00043">43</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01339">osl::checkmate::Dfpn::hasCheckmateMove()</a>, <a class="el" href="dfpn_8cc_source.html#l01469">osl::checkmate::Dfpn::hasEscapeMove()</a>, と <a class="el" href="dfpn_8cc_source.html#l01413">osl::checkmate::Dfpn::tryProofMain()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="aa2c4316f6ef2490f1e3fc6635f3b1410"></a><!-- doxytag: member="dfpn.cc::ROOT_PROOF_TOL" ref="aa2c4316f6ef2490f1e3fc6635f3b1410" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROOT_PROOF_TOL&nbsp;&nbsp;&nbsp;65536ul*1024</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>root で打切る証明数の閾値 </p>
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00041">41</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01339">osl::checkmate::Dfpn::hasCheckmateMove()</a>, <a class="el" href="dfpn_8cc_source.html#l01469">osl::checkmate::Dfpn::hasEscapeMove()</a>, と <a class="el" href="dfpn_8cc_source.html#l01413">osl::checkmate::Dfpn::tryProofMain()</a>.</p>
+
+</div>
+</div>
+<hr/><h2>変数</h2>
+<a class="anchor" id="abbfce60be1852f40e553ad657e9b561a"></a><!-- doxytag: member="dfpn.cc::AdHocSumScale" ref="abbfce60be1852f40e553ad657e9b561a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#abbfce60be1852f40e553ad657e9b561a">AdHocSumScale</a> = 128<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00084">84</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a79e5940330110f8ef54cb61e6a0737ee"></a><!-- doxytag: member="dfpn.cc::DagFindThreshold" ref="a79e5940330110f8ef54cb61e6a0737ee" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#a79e5940330110f8ef54cb61e6a0737ee">DagFindThreshold</a> = 64<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00081">81</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6464cfd93708f711c220f97ac9bf93d8"></a><!-- doxytag: member="dfpn.cc::DagFindThreshold2" ref="a6464cfd93708f711c220f97ac9bf93d8" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#a6464cfd93708f711c220f97ac9bf93d8">DagFindThreshold2</a> = 256<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00082">82</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a76195ae1aace30aa2c0130285a0854d0"></a><!-- doxytag: member="dfpn.cc::debug_time_start" ref="a76195ae1aace30aa2c0130285a0854d0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="dfpn_8cc.html#a76195ae1aace30aa2c0130285a0854d0">debug_time_start</a> = 3851080</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00092">92</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a85dac6cc20a35bcfab0c8f6ee7033c21"></a><!-- doxytag: member="dfpn.cc::EnableGCDepth" ref="a85dac6cc20a35bcfab0c8f6ee7033c21" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#a85dac6cc20a35bcfab0c8f6ee7033c21">EnableGCDepth</a> = 512<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00083">83</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l01296">osl::checkmate::Dfpn::setTable()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a546febfe92c3257154456169cebc8fa3"></a><!-- doxytag: member="dfpn.cc::GrowthLimitInfty" ref="a546febfe92c3257154456169cebc8fa3" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="dfpn_8cc.html#a546febfe92c3257154456169cebc8fa3">GrowthLimitInfty</a> = std::numeric_limits&lt;size_t&gt;::max()<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00085">85</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01296">osl::checkmate::Dfpn::setTable()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="abbd3eda3e922f77cc027157f451c94a0"></a><!-- doxytag: member="dfpn.cc::IgnoreUpwardDisproofThreshold" ref="abbd3eda3e922f77cc027157f451c94a0" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#abbd3eda3e922f77cc027157f451c94a0">IgnoreUpwardDisproofThreshold</a> = 100<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00074">74</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a3e2d20127f7ed1f217c30bfcf51cfb42"></a><!-- doxytag: member="dfpn.cc::IgnoreUpwardProofThreshold" ref="a3e2d20127f7ed1f217c30bfcf51cfb42" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#a3e2d20127f7ed1f217c30bfcf51cfb42">IgnoreUpwardProofThreshold</a> = 100<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00073">73</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ae386ce24bfaa7163b83b81056bb2193f"></a><!-- doxytag: member="dfpn.cc::InitialDominanceDisproofMax" ref="ae386ce24bfaa7163b83b81056bb2193f" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#ae386ce24bfaa7163b83b81056bb2193f">InitialDominanceDisproofMax</a> = 110<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00080">80</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l00776">osl::checkmate::DfpnTable::List::probe()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="ad4872cd1ba5811e178936ae6ac366263"></a><!-- doxytag: member="dfpn.cc::InitialDominanceProofMax" ref="ad4872cd1ba5811e178936ae6ac366263" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#ad4872cd1ba5811e178936ae6ac366263">InitialDominanceProofMax</a> = 35<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00076">76</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l00776">osl::checkmate::DfpnTable::List::probe()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7ce93023b50d2a04c109f9ef5ad69258"></a><!-- doxytag: member="dfpn.cc::LongDropCount" ref="a7ce93023b50d2a04c109f9ef5ad69258" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#a7ce93023b50d2a04c109f9ef5ad69258">LongDropCount</a> = 1<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a7f5a9ea62f16a922d9b6a329f2f7ff82"></a><!-- doxytag: member="dfpn.cc::MaxDagTraceDepth" ref="a7f5a9ea62f16a922d9b6a329f2f7ff82" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#a7f5a9ea62f16a922d9b6a329f2f7ff82">MaxDagTraceDepth</a> = 1600<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00069">69</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01606">osl::checkmate::Dfpn::findDagSource()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a9144d72dd0ff6de9d3ebcc99be2c417e"></a><!-- doxytag: member="dfpn.cc::NoPromoeIgnoreDisproofThreshold" ref="a9144d72dd0ff6de9d3ebcc99be2c417e" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#a9144d72dd0ff6de9d3ebcc99be2c417e">NoPromoeIgnoreDisproofThreshold</a> = 200<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00072">72</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a29a42048d3e4cb6398a88dd2f8dc0b60"></a><!-- doxytag: member="dfpn.cc::NoPromoeIgnoreProofThreshold" ref="a29a42048d3e4cb6398a88dd2f8dc0b60" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int <a class="el" href="dfpn_8cc.html#a29a42048d3e4cb6398a88dd2f8dc0b60">NoPromoeIgnoreProofThreshold</a> = 100<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00071">71</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="afa5ac3c79dd37245c8b8ffbfe89acefc"></a><!-- doxytag: member="dfpn.cc::ProofSimulationTolerance" ref="afa5ac3c79dd37245c8b8ffbfe89acefc" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#afa5ac3c79dd37245c8b8ffbfe89acefc">ProofSimulationTolerance</a> = 1024</td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00086">86</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l02872">osl::checkmate::Dfpn::proofOracleDefense()</a>, と <a class="el" href="dfpn_8cc_source.html#l01413">osl::checkmate::Dfpn::tryProofMain()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a99a0d84451cfabb431fe66db3494f1eb"></a><!-- doxytag: member="dfpn.cc::root_proof_simulation_limit" ref="a99a0d84451cfabb431fe66db3494f1eb" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const size_t <a class="el" href="dfpn_8cc.html#a99a0d84451cfabb431fe66db3494f1eb">root_proof_simulation_limit</a> = 999999999<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l01408">1408</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="aaa070e5f69923f82d08d67a822fbbfc9"></a><!-- doxytag: member="dfpn.cc::SacrificeBlockCount" ref="aaa070e5f69923f82d08d67a822fbbfc9" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#aaa070e5f69923f82d08d67a822fbbfc9">SacrificeBlockCount</a> = 0<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+<a class="anchor" id="a6526d43137d901a7fd00a594be7c7ec1"></a><!-- doxytag: member="dfpn.cc::timer" ref="a6526d43137d901a7fd00a594be7c7ec1" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="dfpn_8cc.html#a6526d43137d901a7fd00a594be7c7ec1">timer</a> = 0<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00091">91</a> 行で定義されています。</p>
+
+</div>
+</div>
+<a class="anchor" id="acdf602352e367cca904d364e7919e98a"></a><!-- doxytag: member="dfpn.cc::UpwardWeight" ref="acdf602352e367cca904d364e7919e98a" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int <a class="el" href="dfpn_8cc.html#acdf602352e367cca904d364e7919e98a">UpwardWeight</a> = 2<code> [static]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p> <a class="el" href="dfpn_8cc_source.html">dfpn.cc</a> の <a class="el" href="dfpn_8cc_source.html#l00065">65</a> 行で定義されています。</p>
+
+<p>参照元 <a class="el" href="dfpn_8cc_source.html#l01656">osl::checkmate::Dfpn::attack()</a>, と <a class="el" href="dfpn_8cc_source.html#l02183">osl::checkmate::Dfpn::defense()</a>.</p>
+
+</div>
+</div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:42に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

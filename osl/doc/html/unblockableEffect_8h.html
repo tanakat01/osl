@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>unblockableEffect.h</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+</div>
+<div class="contents">
+<h1>unblockableEffect.h</h1><code>#include &quot;<a class="el" href="numEffectState_8h-source.html">osl/state/numEffectState.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceVector_8h-source.html">osl/container/pieceVector.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="pieceEval_8h-source.html">osl/eval/pieceEval.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="boardTable_8h-source.html">osl/boardTable.h</a>&quot;</code><br>
+<code>#include &quot;<a class="el" href="ptypeTraits_8h-source.html">osl/ptypeTraits.h</a>&quot;</code><br>
+
+<p>
+<div class="dynheader">
+unblockableEffect.hのインクルード依存関係図</div>
+<div class="dynsection">
+<p><center><img src="unblockableEffect_8h__incl.gif" border="0" usemap="#unblockableEffect.h_map" alt=""></center>
+<map name="unblockableEffect.h_map">
+<area shape="rect" href="numEffectState_8h.html" title="osl/state/numEffectState.h" alt="" coords="1183,84,1375,111"><area shape="rect" href="boardTable_8h.html" title="osl/boardTable.h" alt="" coords="2437,316,2560,343"><area shape="rect" href="ptypeTraits_8h.html" title="osl/ptypeTraits.h" alt="" coords="2187,393,2309,420"><area shape="rect" href="pieceVector_8h.html" title="osl/container/pieceVector.h" alt="" coords="1877,239,2069,265"><area shape="rect" href="pieceEval_8h.html" title="osl/eval/pieceEval.h" alt="" coords="2717,161,2861,188"><area shape="rect" href="pawnMaskState_8h.html" title="osl/state/pawnMaskState.h" alt="" coords="299,161,491,188"><area shape="rect" href="numSimpleEffect_8h.html" title="osl/effect/numSimpleEffect.h" alt="" coords="988,316,1191,343"><area shape="rect" href="bitXmask_8h.html" title="osl/container/bitXmask.h" alt="" coords="2235,316,2413,343"><area shape="rect" href="player_8h.html" title="osl/player.h" alt="" coords="1388,625,1481,652"><area shape="rect" href="carray_8h.html" title="osl/misc/carray.h" alt="" coords="2565,393,2693,420"><area shape="rect" href="doUndoMoveLockForward_8h.html" title="osl/apply_move/doUndoMoveLockForward.h" alt="" coords="347,393,645,420"><area shape="rect" href="applyDoUndoXMove_8h.html" title="osl/apply_move/applyDoUndoXMove.h" alt="" coords="1216,393,1480,420"><area shape="rect" href="simpleState_8h.html" title="osl/state/simpleState.h" alt="" coords="1592,239,1760,265"><area shape="rect" href="direction_8h.html" title="osl/direction.h" alt="" coords="1917,548,2027,575"><area shape="rect" href="ptype_8h.html" title="osl/ptype.h" alt="" coords="1184,471,1275,497"><area shape="rect" href="piece_8h.html" title="osl/piece.h" alt="" coords="1504,393,1592,420"><area shape="rect" href="move_8h.html" title="osl/move.h" alt="" coords="821,393,912,420"><area shape="rect" href="handicap_8h.html" title="osl/handicap.h" alt="" coords="339,316,451,343"><area shape="rect" href="position_8h.html" title="osl/position.h" alt="" coords="2240,471,2344,497"><area shape="rect" href="loki_8h.html" title="osl/misc/loki.h" alt="" coords="2276,625,2385,652"><area shape="rect" href="offset_8h.html" title="osl/offset.h" alt="" coords="2051,548,2141,575"><area shape="rect" href="pieceMask_8h.html" title="osl/container/pieceMask.h" alt="" coords="923,471,1109,497"><area shape="rect" href="effectContent_8h.html" title="osl/effectContent.h" alt="" coords="1869,393,2011,420"><area shape="rect" href="pieceFilter_8h.html" title="osl/effect_action/pieceFilter.h" alt="" coords="1491,316,1693,343"><area shape="rect" href="ptypeTable_8h.html" title="osl/ptypeTable.h" alt="" coords="1987,316,2109,343"><area shape="rect" href="offset32_8h.html" title="osl/offset32.h" alt="" coords="2384,393,2491,420"><area shape="rect" href="include_2osl_2config_8h.html" title="osl/config.h" alt="" coords="1220,625,1313,652"><area shape="rect" href="mask_8h.html" title="osl/misc/mask.h" alt="" coords="1720,548,1843,575"><area shape="rect" href="directionTraits_8h.html" title="osl/directionTraits.h" alt="" coords="1920,471,2064,497"><area shape="rect" href="bitOp_8h.html" title="osl/misc/bitOp.h" alt="" coords="1895,625,2017,652"><area shape="rect" href="carray2d_8h.html" title="osl/misc/carray2d.h" alt="" coords="2936,393,3080,420"><area shape="rect" href="numBitmapEffect_8h.html" title="osl/effect/numBitmapEffect.h" alt="" coords="987,393,1192,420"><area shape="rect" href="fixedCapacityVector_8h.html" title="osl/misc/fixedCapacityVector.h" alt="" coords="2919,316,3132,343"><area shape="rect" href="cstdint_8h.html" title="osl/misc/cstdint.h" alt="" coords="3155,393,3285,420"><area shape="rect" href="ptypeEvalTraits_8h.html" title="osl/eval/ptypeEvalTraits.h" alt="" coords="1389,239,1568,265"><area shape="rect" href="evalTraits_8h.html" title="osl/eval/evalTraits.h" alt="" coords="2717,393,2861,420"><area shape="rect" href="progress32_8h.html" title="osl/progress/progress32.h" alt="" coords="3512,548,3699,575"><area shape="rect" href="progress16_8h.html" title="osl/progress/progress16.h" alt="" coords="3039,239,3225,265"></map>
+</div>
+
+<p>
+<div class="dynheader">
+このグラフは、どのファイルから直接、間接的にインクルードされているかを示しています。</div>
+<div class="dynsection">
+<p><center><img src="unblockableEffect_8h__dep__incl.gif" border="0" usemap="#unblockableEffect.hdep_map" alt=""></center>
+<map name="unblockableEffect.hdep_map">
+<area shape="rect" href="quiescenceGenerator_8tcc.html" title="quiescenceGenerator.tcc" alt="" coords="45,84,224,111"><area shape="rect" href="quiescenceSearch_8tcc.html" title="quiescenceSearch.tcc" alt="" coords="329,84,489,111"><area shape="rect" href="quiescenceSearch2_8tcc.html" title="quiescenceSearch2.tcc" alt="" coords="555,84,723,111"><area shape="rect" href="quiescenceGenerator_8cc.html" title="quiescenceGenerator.cc" alt="" coords="5,161,181,188"><area shape="rect" href="quiescenceSearch_8cc.html" title="quiescenceSearch.cc" alt="" coords="205,161,360,188"><area shape="rect" href="opening-validator_8cc.html" title="opening&#45;validator.cc" alt="" coords="384,161,533,188"><area shape="rect" href="quiescenceSearch2_8cc.html" title="quiescenceSearch2.cc" alt="" coords="557,161,720,188"><area shape="rect" href="openingStatistics_8cc.html" title="openingStatistics.cc" alt="" coords="744,161,893,188"></map>
+</div>
+
+<p>
+<a href="unblockableEffect_8h-source.html">ソースコードを見る。</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>ネームスペース</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl.html">osl</a></td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">namespace &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceosl_1_1effect__util.html">osl::effect_util</a></td></tr>
+
+<tr><td colspan="2"><br><h2>構成</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">struct &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1effect__util_1_1UnblockableEffect.html">osl::effect_util::UnblockableEffect</a></td></tr>
+
+</table>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:13 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

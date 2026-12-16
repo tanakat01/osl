@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>alarm.cc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>alarm.cc</h1><a href="alarm_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* alarm.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include "<a class="code" href="alarm_8h.html">osl/misc/alarm.h</a>"</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include "<a class="code" href="lightMutex_8h.html">osl/misc/lightMutex.h</a>"</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &lt;stdexcept&gt;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &lt;signal.h&gt;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &lt;unistd.h&gt;</span>
+<a name="l00010"></a>00010 
+<a name="l00011"></a>00011 <span class="keyword">volatile</span> <span class="keywordtype">int</span> * <span class="keyword">volatile</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">osl::misc::Alarm::notify</a> = 0;
+<a name="l00012"></a><a class="code" href="alarm_8cc.html#65effa295c8e471ec2ca288237e39747">00012</a> <span class="keyword">static</span> osl::LightMutex <a class="code" href="alarm_8cc.html#65effa295c8e471ec2ca288237e39747">alarm_mutex</a>;
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#07ef5a41782f45a5912c647140b82a7e">osl::misc::</a>
+<a name="l00015"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#07ef5a41782f45a5912c647140b82a7e">00015</a> <a class="code" href="classosl_1_1misc_1_1Alarm.html#07ef5a41782f45a5912c647140b82a7e">Alarm::catchSignal</a>(<span class="keywordtype">int</span> 
+<a name="l00016"></a>00016 #ifndef NDEBUG
+<a name="l00017"></a>00017         signum
+<a name="l00018"></a>00018 #endif
+<a name="l00019"></a>00019   )
+<a name="l00020"></a>00020 {
+<a name="l00021"></a>00021   assert(SIGALRM == signum);
+<a name="l00022"></a>00022   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">notify</a>)
+<a name="l00023"></a>00023     *<a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">notify</a> = <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e351e319c7d3ec7718047e4a144d92f7c57" title="タイムアウトした">TIMEOUT</a>;
+<a name="l00024"></a>00024   <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">notify</a> = 0;
+<a name="l00025"></a>00025 <span class="preprocessor">#ifdef DEBUG</span>
+<a name="l00026"></a>00026 <span class="preprocessor"></span>  <span class="keyword">const</span> time_t now = time(0);
+<a name="l00027"></a>00027   <span class="keywordtype">char</span> ctime_buf[64];
+<a name="l00028"></a>00028   std::cerr &lt;&lt; <span class="stringliteral">"\asignal alarm "</span> &lt;&lt; ctime_r(&amp;now, ctime_buf);
+<a name="l00029"></a>00029 <span class="preprocessor">#endif</span>
+<a name="l00030"></a>00030 <span class="preprocessor"></span>}
+<a name="l00031"></a>00031 
+<a name="l00032"></a>00032 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#a587603de7cfd6970ce89a0bb6c40fca">osl::misc::</a>
+<a name="l00033"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#a587603de7cfd6970ce89a0bb6c40fca">00033</a> <a class="code" href="classosl_1_1misc_1_1Alarm.html#a587603de7cfd6970ce89a0bb6c40fca">Alarm::set</a>(<span class="keywordtype">int</span> timeout, <a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html">AlarmSwitch</a> <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">notify</a>)
+<a name="l00034"></a>00034 {
+<a name="l00035"></a>00035   assert(notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a>);
+<a name="l00036"></a>00036   assert(timeout &gt; 0);
+<a name="l00037"></a>00037   <span class="keywordflow">if</span> (timeout &lt;= 0)
+<a name="l00038"></a>00038     <span class="keywordflow">throw</span> std::range_error(<span class="stringliteral">"negative or zero seconds in Alarm::set"</span>);
+<a name="l00039"></a>00039   <a class="code" href="classosl_1_1misc_1_1LightMutex_1_1scoped__lock.html">LightMutex::scoped_lock</a> lk(<a class="code" href="alarm_8cc.html#65effa295c8e471ec2ca288237e39747">alarm_mutex</a>);
+<a name="l00040"></a>00040   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a>)
+<a name="l00041"></a>00041   {
+<a name="l00042"></a>00042     std::cerr &lt;&lt; <span class="stringliteral">"Alarm reject "</span> &lt;&lt; notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a> &lt;&lt; <span class="stringliteral">" ("</span> &lt;&lt; <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a> &lt;&lt; <span class="stringliteral">")"</span> &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00043"></a>00043     *notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a> = <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e35248f1fee1bcf88e014f2e44d9d01811a" title="alarm利用不可">UNAVAILABLE</a>;
+<a name="l00044"></a>00044     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00045"></a>00045   }
+<a name="l00046"></a>00046   <span class="keywordflow">if</span> (*notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a> == <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e351e319c7d3ec7718047e4a144d92f7c57" title="タイムアウトした">TIMEOUT</a>)
+<a name="l00047"></a>00047   {
+<a name="l00048"></a>00048     std::cerr &lt;&lt; <span class="stringliteral">"Alarm::set leave already timeout flag\n"</span>;
+<a name="l00049"></a>00049     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00050"></a>00050   }
+<a name="l00051"></a>00051   <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a> = notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a>;
+<a name="l00052"></a>00052   signal(SIGALRM, <a class="code" href="classosl_1_1misc_1_1Alarm.html#07ef5a41782f45a5912c647140b82a7e">catchSignal</a>);
+<a name="l00053"></a>00053   alarm(timeout);
+<a name="l00054"></a>00054   *notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a> = <a class="code" href="classosl_1_1misc_1_1Alarm.html#6ac9b4099fd13d217993b95286c52e35e5fe164e0ab329b9d918d3f4c07e6903" title="監視中">WATCHING</a>;
+<a name="l00055"></a>00055   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00056"></a>00056 }
+<a name="l00057"></a>00057 
+<a name="l00058"></a>00058 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1misc_1_1Alarm.html#56c3822fbcb980a642c109a292097b8a">osl::misc::</a>
+<a name="l00059"></a><a class="code" href="classosl_1_1misc_1_1Alarm.html#56c3822fbcb980a642c109a292097b8a">00059</a> <a class="code" href="classosl_1_1misc_1_1Alarm.html#56c3822fbcb980a642c109a292097b8a">Alarm::reset</a>(<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html">AlarmSwitch</a> <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">notify</a>)
+<a name="l00060"></a>00060 {
+<a name="l00061"></a>00061   <a class="code" href="classosl_1_1misc_1_1LightMutex_1_1scoped__lock.html">LightMutex::scoped_lock</a> lk(<a class="code" href="alarm_8cc.html#65effa295c8e471ec2ca288237e39747">alarm_mutex</a>);
+<a name="l00062"></a>00062   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a> &amp;&amp; notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a> != <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a>)
+<a name="l00063"></a>00063   {
+<a name="l00064"></a>00064     std::cerr &lt;&lt; <span class="stringliteral">"warning: Alarm::reset inconsistency "</span> 
+<a name="l00065"></a>00065               &lt;&lt; <span class="keyword">const_cast&lt;</span><span class="keywordtype">int</span>*<span class="keyword">&gt;</span>(notify.<a class="code" href="structosl_1_1misc_1_1AlarmSwitch.html#a0ee6bf514c2ec18e7cdf14b57ba8c54">notify</a>) &lt;&lt; <span class="stringliteral">" "</span> &lt;&lt; const_cast&lt;int*&gt;(<a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a>) &lt;&lt; <span class="stringliteral">"\n"</span>;
+<a name="l00066"></a>00066     <span class="keywordflow">return</span>;
+<a name="l00067"></a>00067   }
+<a name="l00068"></a>00068   <a class="code" href="classosl_1_1misc_1_1Alarm.html#50a5f6c165352f51e99debfe7c8c8062">Alarm::notify</a> = 0;
+<a name="l00069"></a>00069   alarm(0);
+<a name="l00070"></a>00070 }
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072 
+<a name="l00073"></a>00073 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00074"></a>00074 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00075"></a>00075 <span class="comment">// ;;; mode:c++</span>
+<a name="l00076"></a>00076 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00077"></a>00077 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

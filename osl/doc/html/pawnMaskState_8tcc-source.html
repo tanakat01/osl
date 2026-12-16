@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>pawnMaskState.tcc ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>pawnMaskState.tcc</h1><a href="pawnMaskState_8tcc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* PawnMaskState.tcc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _PAWN_MASK_STATE_TCC</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _PAWN_MASK_STATE_TCC</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="pawnMaskState_8h.html">osl/state/pawnMaskState.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="doUndoMoveLock_8h.html">osl/apply_move/doUndoMoveLock.h</a>"</span>
+<a name="l00008"></a>00008 <span class="keyword">namespace </span>osl
+<a name="l00009"></a>00009 {
+<a name="l00010"></a>00010   <span class="keyword">template</span>&lt;&gt;
+<a name="l00011"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockSimple_3_01PawnMaskState_01_4.html">00011</a>   <span class="keyword">class </span>apply_move::DoUndoMoveLockSimple&lt;PawnMaskState&gt; : <span class="keyword">public</span> apply_move::<a class="code" href="structosl_1_1apply__move_1_1DoUndoMoveLockCleanUp.html">DoUndoMoveLockCleanUp</a>
+<a name="l00012"></a>00012   {
+<a name="l00013"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockSimple_3_01PawnMaskState_01_4.html#3065738f67dbc497907983469981c909">00013</a>     PawnMaskState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00014"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockSimple_3_01PawnMaskState_01_4.html#50766fe7b35fc979fd181ea44b9bdd75">00014</a>     <a class="code" href="classosl_1_1Position.html">Position</a> from, to;
+<a name="l00015"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockSimple_3_01PawnMaskState_01_4.html#7351bbca9a93db7d1133ac5b5a3a7ec6">00015</a>     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> oldPiece;
+<a name="l00016"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockSimple_3_01PawnMaskState_01_4.html#64852d9eacbc1defab3eb4e3bb1a2813">00016</a>     <span class="keywordtype">int</span> num;
+<a name="l00017"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockSimple_3_01PawnMaskState_01_4.html#e7d89597729366c531f8d139143eb361">00017</a>     <span class="keywordtype">bool</span> clearPawn;
+<a name="l00018"></a>00018   <span class="keyword">public</span>:
+<a name="l00019"></a>00019     DoUndoMoveLockSimple(PawnMaskState&amp; s, 
+<a name="l00020"></a>00020                          <a class="code" href="classosl_1_1Position.html">Position</a> f, <a class="code" href="classosl_1_1Position.html">Position</a> t, <span class="keywordtype">int</span> promoteMask);
+<a name="l00021"></a>00021     ~DoUndoMoveLockSimple();
+<a name="l00022"></a>00022   };
+<a name="l00023"></a>00023 
+<a name="l00024"></a>00024   <span class="keyword">template</span>&lt;&gt;
+<a name="l00025"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockDrop_3_01PawnMaskState_01_4.html">00025</a>   <span class="keyword">class </span>apply_move::DoUndoMoveLockDrop&lt;PawnMaskState&gt; : <span class="keyword">public</span> apply_move::<a class="code" href="structosl_1_1apply__move_1_1DoUndoMoveLockCleanUp.html">DoUndoMoveLockCleanUp</a>
+<a name="l00026"></a>00026   {
+<a name="l00027"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockDrop_3_01PawnMaskState_01_4.html#d71d6aab74221b56bb3eb923b0aa665f">00027</a>     PawnMaskState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00028"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockDrop_3_01PawnMaskState_01_4.html#b89b64569a033e7a9854e66416461835">00028</a>     <a class="code" href="classosl_1_1Position.html">Position</a> to;
+<a name="l00029"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockDrop_3_01PawnMaskState_01_4.html#5c16b9a1113a6355a962742466fbe5c5">00029</a>     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> oldPiece;
+<a name="l00030"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockDrop_3_01PawnMaskState_01_4.html#587090b9352420a8c7744b3397c60303">00030</a>     <span class="keywordtype">int</span> num, numIndex, numLow;
+<a name="l00031"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockDrop_3_01PawnMaskState_01_4.html#881099544b5aa95fd862f311f4f2bfab">00031</a>     <span class="keywordtype">bool</span> pawnDrop;
+<a name="l00032"></a>00032   <span class="keyword">public</span>:
+<a name="l00033"></a>00033     DoUndoMoveLockDrop(PawnMaskState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00034"></a>00034                        <a class="code" href="classosl_1_1Position.html">Position</a> to, <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> ptype);
+<a name="l00035"></a>00035     ~DoUndoMoveLockDrop();
+<a name="l00036"></a>00036   };
+<a name="l00037"></a>00037   
+<a name="l00038"></a>00038   <span class="keyword">template</span>&lt;&gt;
+<a name="l00039"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html">00039</a>   <span class="keyword">class </span>apply_move::DoUndoMoveLockCapture&lt;PawnMaskState&gt; : <span class="keyword">public</span> apply_move::<a class="code" href="structosl_1_1apply__move_1_1DoUndoMoveLockCleanUp.html">DoUndoMoveLockCleanUp</a>
+<a name="l00040"></a>00040   {
+<a name="l00041"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#12b169dbeb2371f0e07fa8de10529421">00041</a>     PawnMaskState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>;
+<a name="l00042"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#6c256c974a94c58a00fc9c4e8a8f3fba">00042</a>     <a class="code" href="classosl_1_1Position.html">Position</a> from, to;
+<a name="l00043"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#4e0701ec145377fea040e2f57faee125">00043</a>     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>;
+<a name="l00044"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#af6d1cf361992b6517e5a0e4c9d94516">00044</a>     <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> oldPiece;
+<a name="l00045"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#3c03c166c30e518b6509f3a02e4eb244">00045</a>     <span class="keywordtype">int</span> num0, num1;
+<a name="l00046"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#d25b9c3fb76bdd43717a7a91f6452c83">00046</a>     <span class="keywordtype">int</span> num1Index;
+<a name="l00047"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#98671f761b606434a64d4601c5896685">00047</a>     <a class="code" href="namespaceosl_1_1misc.html#a655afede1a587d274fc78dae8a1e5ab0">mask_t</a> num1Mask;
+<a name="l00048"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#2ffba629b5a1bf3259472ebc1b358f61">00048</a>     <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> capturePtype;
+<a name="l00049"></a><a class="code" href="classosl_1_1apply__move_1_1DoUndoMoveLockCapture_3_01PawnMaskState_01_4.html#18a8bcec4e7bb67769acc14bc0296547">00049</a>     <span class="keywordtype">bool</span> pawnPromotion, pawnCapture;
+<a name="l00050"></a>00050   <span class="keyword">public</span>:
+<a name="l00051"></a>00051     DoUndoMoveLockCapture(PawnMaskState&amp; <a class="code" href="addEffect8_8tcc.html#b1c6b6b041009d2c95b934dffc8ea80b">state</a>, 
+<a name="l00052"></a>00052                           <a class="code" href="classosl_1_1Position.html">Position</a> from, <a class="code" href="classosl_1_1Position.html">Position</a> to, <a class="code" href="classosl_1_1Piece.html" title="駒.">Piece</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a>,
+<a name="l00053"></a>00053                           <span class="keywordtype">int</span> promoteMask);
+<a name="l00054"></a>00054     ~DoUndoMoveLockCapture();
+<a name="l00055"></a>00055   };
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 } <span class="comment">// namespace osl</span>
+<a name="l00058"></a>00058 
+<a name="l00059"></a>00059 <span class="preprocessor">#endif </span><span class="comment">/* _PAWN_MASK_STATE_H */</span>
+<a name="l00060"></a>00060 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00061"></a>00061 <span class="comment">// ;;; mode:c++</span>
+<a name="l00062"></a>00062 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00063"></a>00063 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

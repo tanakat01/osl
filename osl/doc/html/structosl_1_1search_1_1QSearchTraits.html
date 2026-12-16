@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>構造体 osl::search::QSearchTraits</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li class="current"><a href="classes.html"><span>クラス</span></a></li>
+      <li><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+  <div class="tabs">
+    <ul>
+      <li><a href="classes.html"><span>アルファベット順一覧</span></a></li>
+      <li><a href="annotated.html"><span>構成</span></a></li>
+      <li><a href="hierarchy.html"><span>クラス階層</span></a></li>
+      <li><a href="functions.html"><span>構成メンバ</span></a></li>
+    </ul>
+  </div>
+  <div class="navpath"><a class="el" href="namespaceosl.html">osl</a>::<a class="el" href="namespaceosl_1_1search.html">search</a>::<a class="el" href="structosl_1_1search_1_1QSearchTraits.html">QSearchTraits</a>
+  </div>
+</div>
+<div class="contents">
+<h1>構造体 osl::search::QSearchTraits</h1><!-- doxytag: class="osl::search::QSearchTraits" --><code>#include &lt;<a class="el" href="quiescenceRecord_8h-source.html">quiescenceRecord.h</a>&gt;</code>
+<p>
+<div class="dynheader">
+osl::search::QSearchTraitsに対する継承グラフ</div>
+<div class="dynsection">
+<p><center><img src="structosl_1_1search_1_1QSearchTraits__inherit__graph.gif" border="0" usemap="#osl_1_1search_1_1QSearchTraits__inherit__map" alt="Inheritance graph"></center>
+<map name="osl_1_1search_1_1QSearchTraits__inherit__map">
+<area shape="rect" href="classosl_1_1search_1_1QuiescenceSearch.html" title="取り合い探索 (静止探索)." alt="" coords="5,84,285,111"><area shape="rect" href="classosl_1_1search_1_1QuiescenceSearch2.html" title="取り合い探索 (静止探索)." alt="" coords="309,84,597,111"></map>
+<center><font size="2">[<a href="graph_legend.html">凡例</a>]</font></center></div>
+
+<p>
+<a href="structosl_1_1search_1_1QSearchTraits-members.html">すべてのメンバ一覧</a><table border="0" cellpadding="0" cellspacing="0">
+<tr><td></td></tr>
+<tr><td colspan="2"><br><h2>Public 型</h2></td></tr>
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e">MaxDepth</a> =  8, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522">CheckmateSpecialDepth</a> =  127, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#a6f4ce0acf4087254350bc6abb092a86bd03091a051d342a27301a72aec4a723">HistorySpecialDepth</a> =  126
+ }</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="structosl_1_1search_1_1QSearchTraits.html#c00f7856e81e10535b3a3dc1ead6c6e509e5301b93167749738a97b30dec59a6">FirstThreat</a> =  6, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#c00f7856e81e10535b3a3dc1ead6c6e525a0553e226a99f47a3c905728d04f37">SecondThreat</a> =  2
+ }</td></tr>
+
+<tr><td class="memItemLeft" nowrap align="right" valign="top">enum &nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88">MoveType</a> { <br>
+&nbsp;&nbsp;<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88d54582d9c77c44e63794a5fd30305641">UNKNOWN</a>, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c883b1fa2b7c8f76a496560f2ca1875ee47">KING_ESCAPE</a>, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c8844cc1f740f5e87e22cf301813713dc14">CAPTURE</a>, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88f6c15fb20a006f8f04e575e0a00cc4f0">PROMOTE</a>, 
+<br>
+&nbsp;&nbsp;<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c8885ae89a42268308a7d5cd67814ed5871">CHECK</a>, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88680ed499ab06b1a89038fdcd646aed7a">ESCAPE</a>, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88799ffe87cdda1b24d4f6bf1adba24381">ATTACK</a>, 
+<a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88768e29ebf42c54ad0ca936873059fa3d">OTHER</a>
+<br>
+ }</td></tr>
+
+</table>
+<hr><a name="_details"></a><h2>説明</h2>
+
+<p> <a class="el" href="quiescenceRecord_8h-source.html">quiescenceRecord.h</a> の <a class="el" href="quiescenceRecord_8h-source.html#l00023">23</a> 行で定義されています。</p>
+<hr><h2>列挙型</h2>
+<a class="anchor" name="a6f4ce0acf4087254350bc6abb092a86"></a><!-- doxytag: member="osl::search::QSearchTraits::@20" ref="a6f4ce0acf4087254350bc6abb092a86" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e"></a><!-- doxytag: member="MaxDepth" ref="a6f4ce0acf4087254350bc6abb092a86e4f28335fd31b9ee8daae89d3a2b1a3e" args="" -->MaxDepth</em>&nbsp;</td><td>
+通常探索の最大 </td></tr>
+<tr><td valign="top"><em><a class="anchor" name="a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522"></a><!-- doxytag: member="CheckmateSpecialDepth" ref="a6f4ce0acf4087254350bc6abb092a86633f6150a16896fff0f4082907f69522" args="" -->CheckmateSpecialDepth</em>&nbsp;</td><td>
+即詰の深さ </td></tr>
+<tr><td valign="top"><em><a class="anchor" name="a6f4ce0acf4087254350bc6abb092a86bd03091a051d342a27301a72aec4a723"></a><!-- doxytag: member="HistorySpecialDepth" ref="a6f4ce0acf4087254350bc6abb092a86bd03091a051d342a27301a72aec4a723" args="" -->HistorySpecialDepth</em>&nbsp;</td><td>
+駒損ループの深さ </td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="quiescenceRecord_8h-source.html">quiescenceRecord.h</a> の <a class="el" href="quiescenceRecord_8h-source.html#l00025">25</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="c00f7856e81e10535b3a3dc1ead6c6e5"></a><!-- doxytag: member="osl::search::QSearchTraits::@21" ref="c00f7856e81e10535b3a3dc1ead6c6e5" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="c00f7856e81e10535b3a3dc1ead6c6e509e5301b93167749738a97b30dec59a6"></a><!-- doxytag: member="FirstThreat" ref="c00f7856e81e10535b3a3dc1ead6c6e509e5301b93167749738a97b30dec59a6" args="" -->FirstThreat</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="c00f7856e81e10535b3a3dc1ead6c6e525a0553e226a99f47a3c905728d04f37"></a><!-- doxytag: member="SecondThreat" ref="c00f7856e81e10535b3a3dc1ead6c6e525a0553e226a99f47a3c905728d04f37" args="" -->SecondThreat</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="quiescenceRecord_8h-source.html">quiescenceRecord.h</a> の <a class="el" href="quiescenceRecord_8h-source.html#l00033">33</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<a class="anchor" name="46468746eb6abad032e9185f85828c88"></a><!-- doxytag: member="osl::search::QSearchTraits::MoveType" ref="46468746eb6abad032e9185f85828c88" args="" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="structosl_1_1search_1_1QSearchTraits.html#46468746eb6abad032e9185f85828c88">osl::search::QSearchTraits::MoveType</a>          </td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+
+<p>
+<dl compact><dt><b>列挙型の値: </b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c88d54582d9c77c44e63794a5fd30305641"></a><!-- doxytag: member="UNKNOWN" ref="46468746eb6abad032e9185f85828c88d54582d9c77c44e63794a5fd30305641" args="" -->UNKNOWN</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c883b1fa2b7c8f76a496560f2ca1875ee47"></a><!-- doxytag: member="KING_ESCAPE" ref="46468746eb6abad032e9185f85828c883b1fa2b7c8f76a496560f2ca1875ee47" args="" -->KING_ESCAPE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c8844cc1f740f5e87e22cf301813713dc14"></a><!-- doxytag: member="CAPTURE" ref="46468746eb6abad032e9185f85828c8844cc1f740f5e87e22cf301813713dc14" args="" -->CAPTURE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c88f6c15fb20a006f8f04e575e0a00cc4f0"></a><!-- doxytag: member="PROMOTE" ref="46468746eb6abad032e9185f85828c88f6c15fb20a006f8f04e575e0a00cc4f0" args="" -->PROMOTE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c8885ae89a42268308a7d5cd67814ed5871"></a><!-- doxytag: member="CHECK" ref="46468746eb6abad032e9185f85828c8885ae89a42268308a7d5cd67814ed5871" args="" -->CHECK</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c88680ed499ab06b1a89038fdcd646aed7a"></a><!-- doxytag: member="ESCAPE" ref="46468746eb6abad032e9185f85828c88680ed499ab06b1a89038fdcd646aed7a" args="" -->ESCAPE</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c88799ffe87cdda1b24d4f6bf1adba24381"></a><!-- doxytag: member="ATTACK" ref="46468746eb6abad032e9185f85828c88799ffe87cdda1b24d4f6bf1adba24381" args="" -->ATTACK</em>&nbsp;</td><td>
+</td></tr>
+<tr><td valign="top"><em><a class="anchor" name="46468746eb6abad032e9185f85828c88768e29ebf42c54ad0ca936873059fa3d"></a><!-- doxytag: member="OTHER" ref="46468746eb6abad032e9185f85828c88768e29ebf42c54ad0ca936873059fa3d" args="" -->OTHER</em>&nbsp;</td><td>
+</td></tr>
+</table>
+</dl>
+
+<p> <a class="el" href="quiescenceRecord_8h-source.html">quiescenceRecord.h</a> の <a class="el" href="quiescenceRecord_8h-source.html#l00034">34</a> 行で定義されています。</p>
+
+</div>
+</div><p>
+<hr>この構造体の説明は次のファイルから生成されました:<ul>
+<li><a class="el" href="quiescenceRecord_8h-source.html">quiescenceRecord.h</a></ul>
+</div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:18 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

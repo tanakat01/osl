@@ -1,0 +1,879 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<title>featureSet.cc ソースファイル</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javaScript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css"/>
+</head>
+<body onload='searchBox.OnSelectItem(0);'>
+<!-- 作成： Doxygen 1.7.1 -->
+<script type="text/javascript"><!--
+var searchBox = new SearchBox("searchBox", "search",false,'検索');
+--></script>
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="annotated.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+      <li id="searchli">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <img id="MSearchSelect" src="search/mag_sel.png"
+               onmouseover="return searchBox.OnSearchSelectShow()"
+               onmouseout="return searchBox.OnSearchSelectHide()"
+               alt=""/>
+          <input type="text" id="MSearchField" value="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.png" alt=""/></a>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>ファイル一覧</span></a></li>
+      <li><a href="globals.html"><span>ファイルメンバ</span></a></li>
+    </ul>
+  </div>
+<div class="header">
+  <div class="headertitle">
+<h1>featureSet.cc</h1>  </div>
+</div>
+<div class="contents">
+<a href="featureSet_8cc.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* featureSet.cc</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#include &quot;<a class="code" href="rating_2featureSet_8h.html">osl/rating/featureSet.h</a>&quot;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">osl/config.h</a>&quot;</span>
+<a name="l00005"></a>00005 <span class="preprocessor">#include &quot;<a class="code" href="group_8h.html">osl/rating/group.h</a>&quot;</span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include &quot;<a class="code" href="captureGroup_8h.html">osl/rating/group/captureGroup.h</a>&quot;</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include &quot;<a class="code" href="group_2escape_8h.html">osl/rating/group/escape.h</a>&quot;</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include &quot;<a class="code" href="squareGroup_8h.html">osl/rating/group/squareGroup.h</a>&quot;</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include &quot;<a class="code" href="patternGroup_8h.html">osl/rating/group/patternGroup.h</a>&quot;</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include &quot;<a class="code" href="bigramGroup_8h.html">osl/rating/group/bigramGroup.h</a>&quot;</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include &quot;<a class="code" href="king8Group_8h.html">osl/rating/group/king8Group.h</a>&quot;</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &quot;<a class="code" href="checkmateGroup_8h.html">osl/rating/group/checkmateGroup.h</a>&quot;</span>
+<a name="l00013"></a>00013 <span class="preprocessor">#include &quot;<a class="code" href="pinGroup_8h.html">osl/rating/group/pinGroup.h</a>&quot;</span>
+<a name="l00014"></a>00014 <span class="preprocessor">#include &quot;<a class="code" href="allMoves_8h.html">osl/move_generator/allMoves.h</a>&quot;</span>
+<a name="l00015"></a>00015 <span class="preprocessor">#include &quot;<a class="code" href="escape___8h.html">osl/move_generator/escape_.h</a>&quot;</span>
+<a name="l00016"></a>00016 <span class="preprocessor">#include &quot;<a class="code" href="moveAdaptor_8h.html">osl/move_classifier/moveAdaptor.h</a>&quot;</span>
+<a name="l00017"></a>00017 <span class="preprocessor">#include &quot;<a class="code" href="safeMove_8h.html">osl/move_classifier/safeMove.h</a>&quot;</span>
+<a name="l00018"></a>00018 <span class="preprocessor">#include &quot;<a class="code" href="variance_8h.html">osl/stat/variance.h</a>&quot;</span>
+<a name="l00019"></a>00019 <span class="preprocessor">#include &quot;<a class="code" href="oslConfig_8h.html">osl/oslConfig.h</a>&quot;</span>
+<a name="l00020"></a>00020 <span class="preprocessor">#include &lt;boost/format.hpp&gt;</span>
+<a name="l00021"></a>00021 <span class="preprocessor">#include &lt;map&gt;</span>
+<a name="l00022"></a>00022 <span class="preprocessor">#include &lt;iostream&gt;</span>
+<a name="l00023"></a>00023 <span class="preprocessor">#include &lt;fstream&gt;</span>
+<a name="l00024"></a>00024 <span class="preprocessor">#include &lt;sstream&gt;</span>
+<a name="l00025"></a>00025 <span class="preprocessor">#include &lt;iomanip&gt;</span>
+<a name="l00026"></a>00026 <span class="preprocessor">#include &lt;stdexcept&gt;</span>
+<a name="l00027"></a>00027 <span class="preprocessor">#include &lt;cmath&gt;</span>
+<a name="l00028"></a>00028 
+<a name="l00029"></a>00029 <span class="comment">// statistics for each feature</span>
+<a name="l00030"></a>00030 <span class="comment">// #define RATING_STAT</span>
+<a name="l00031"></a>00031 <span class="comment">// show statistics loaded for each feature</span>
+<a name="l00032"></a>00032 <span class="comment">// #define VERBOSE_RATING</span>
+<a name="l00033"></a>00033 <span class="comment">// statistics between rating and limit</span>
+<a name="l00034"></a>00034 <span class="comment">// #define RATING_STAT2</span>
+<a name="l00035"></a>00035 
+<a name="l00036"></a><a class="code" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">00036</a> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">MinRating</a> = -4000;
+<a name="l00037"></a>00037 
+<a name="l00038"></a><a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html">00038</a> <span class="keyword">struct </span><a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html">osl::rating::FeatureSet::Statistics</a>
+<a name="l00039"></a>00039 {
+<a name="l00041"></a><a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#ad1094ebc069d388aeee9bc05d4d2fb2d">00041</a>   <span class="keywordtype">int</span> <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a3793a64e082bc4f5bf89e9e6c207222e" title="group 以降の性質">average_after</a>, <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#ad1094ebc069d388aeee9bc05d4d2fb2d">sigma_after</a>;
+<a name="l00043"></a><a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a0e0a3e2614961b8b743f82f2f490900b">00043</a>   <span class="keywordtype">double</span> <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#ac6da2ca54b09dcfdce9ad3603a5ac667" title="group 単独の性質">average</a>, <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a0e0a3e2614961b8b743f82f2f490900b">variance</a>, <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a9763448d3b47f24bdd6bbb09cf06dfcd">probability</a>;
+<a name="l00044"></a><a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a306f673018a26f4219e4aa20f089514e">00044</a>   <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a306f673018a26f4219e4aa20f089514e">Statistics</a>() : <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a3793a64e082bc4f5bf89e9e6c207222e" title="group 以降の性質">average_after</a>(0), <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#ad1094ebc069d388aeee9bc05d4d2fb2d">sigma_after</a>(0), 
+<a name="l00045"></a>00045                  <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#ac6da2ca54b09dcfdce9ad3603a5ac667" title="group 単独の性質">average</a>(0), <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a0e0a3e2614961b8b743f82f2f490900b">variance</a>(0), <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a9763448d3b47f24bdd6bbb09cf06dfcd">probability</a>(0)
+<a name="l00046"></a>00046   {
+<a name="l00047"></a>00047   }  
+<a name="l00048"></a>00048 };
+<a name="l00049"></a>00049 
+<a name="l00050"></a>00050 
+<a name="l00051"></a>00051 <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a3ed0ecd8ceddd57927f2dd6fc7f49d91">osl::rating::</a>
+<a name="l00052"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a3ed0ecd8ceddd57927f2dd6fc7f49d91">00052</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a3ed0ecd8ceddd57927f2dd6fc7f49d91">FeatureSet::FeatureSet</a>()
+<a name="l00053"></a>00053   : capture_group(-1), checkmate_if_capture_group(-1), sendoff_group(-1)
+<a name="l00054"></a>00054 {
+<a name="l00055"></a>00055 }
+<a name="l00056"></a>00056 
+<a name="l00057"></a>00057 <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4697c13c93c610c9763883e5b6e9bfd0">osl::rating::</a>
+<a name="l00058"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4697c13c93c610c9763883e5b6e9bfd0">00058</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4697c13c93c610c9763883e5b6e9bfd0">FeatureSet::~FeatureSet</a>()
+<a name="l00059"></a>00059 {
+<a name="l00060"></a>00060 <span class="preprocessor">#ifdef RATING_STAT</span>
+<a name="l00061"></a>00061 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9888bfc3dcb52b026906849ac7e7eaa3">showStatistics</a>(std::cerr);
+<a name="l00062"></a>00062 <span class="preprocessor">#endif</span>
+<a name="l00063"></a>00063 <span class="preprocessor"></span>}
+<a name="l00064"></a>00064 
+<a name="l00065"></a>00065 <span class="keyword">const</span> <a class="code" href="namespaceosl_1_1rating.html#a12d66c9880e75c22ed4f7bd2632545ed">osl::rating::range_t</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af65d9dde2fde56749841239c414addb8">osl::rating::</a>
+<a name="l00066"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af65d9dde2fde56749841239c414addb8">00066</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af65d9dde2fde56749841239c414addb8">FeatureSet::makeRange</a>(<span class="keywordtype">size_t</span> group)<span class="keyword"> const</span>
+<a name="l00067"></a>00067 <span class="keyword"></span>{
+<a name="l00068"></a>00068   <span class="keywordtype">int</span> first = 0;
+<a name="l00069"></a>00069   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++i) {
+<a name="l00070"></a>00070     <span class="keywordflow">if</span> (i == group)
+<a name="l00071"></a>00071       <span class="keywordflow">return</span> std::make_pair(first, first+<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[i].size());
+<a name="l00072"></a>00072     first += <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[i].size();
+<a name="l00073"></a>00073   }
+<a name="l00074"></a>00074   assert(0);
+<a name="l00075"></a>00075   abort();
+<a name="l00076"></a>00076 }
+<a name="l00077"></a>00077 
+<a name="l00078"></a>00078 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4186d4ab9dc3aceb74218553401d2ad4">osl::rating::</a>
+<a name="l00079"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4186d4ab9dc3aceb74218553401d2ad4">00079</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4186d4ab9dc3aceb74218553401d2ad4">FeatureSet::addFinished</a>()
+<a name="l00080"></a>00080 {
+<a name="l00081"></a>00081   assert(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.size() == <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size());
+<a name="l00082"></a>00082   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.size(), 1.0);
+<a name="l00083"></a>00083   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.size(), 1);
+<a name="l00084"></a>00084   assert(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>.size() == <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.size());
+<a name="l00085"></a>00085   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af06b96542b5a4bb3550a908f0b6d3c25">ranges</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size());
+<a name="l00086"></a>00086   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++i)
+<a name="l00087"></a>00087     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af06b96542b5a4bb3550a908f0b6d3c25">ranges</a>[i] = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af65d9dde2fde56749841239c414addb8">makeRange</a>(i);
+<a name="l00088"></a>00088   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ac23c0f6019f2e4eea6f30b844178c4ed">variance_match</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size());
+<a name="l00089"></a>00089   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a638dd391fd652a53ed2c800860ae3bf5">variance_all</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size());
+<a name="l00090"></a>00090   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae4e3ca5406824a1688a7716f8f8fe618" title="統計測定用">frequency</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size());
+<a name="l00091"></a>00091   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>.resize(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size());
+<a name="l00092"></a>00092 }
+<a name="l00093"></a>00093 
+<a name="l00094"></a>00094 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">osl::rating::</a>
+<a name="l00095"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">00095</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">FeatureSet::add</a>(<a class="code" href="classosl_1_1rating_1_1Feature.html">Feature</a> *f)
+<a name="l00096"></a>00096 {
+<a name="l00097"></a>00097   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a>(f));
+<a name="l00098"></a>00098 }
+<a name="l00099"></a>00099 
+<a name="l00100"></a>00100 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">osl::rating::</a>
+<a name="l00101"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">00101</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">FeatureSet::addCommon</a>(<a class="code" href="classosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a> *g)
+<a name="l00102"></a>00102 {
+<a name="l00103"></a>00103   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.reserve(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.size()+g-&gt;size());
+<a name="l00104"></a>00104   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;g-&gt;size(); ++i) {
+<a name="l00105"></a>00105     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.push_back(&amp;(*g)[i]);
+<a name="l00106"></a>00106   }
+<a name="l00107"></a>00107   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.push_back(g);
+<a name="l00108"></a>00108   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aa809b5f647e3ed314bd8e4b05d1ffb64">effective_in_check</a>.push_back(g-&gt;<a class="code" href="classosl_1_1rating_1_1Group.html#abe274f94316ae698cbfc86817a755cde">effectiveInCheck</a>());
+<a name="l00109"></a>00109 }
+<a name="l00110"></a>00110 
+<a name="l00111"></a>00111 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">osl::rating::</a>
+<a name="l00112"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88a690793ac240be48ace74c2e46af80">00112</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">FeatureSet::add</a>(<a class="code" href="classosl_1_1rating_1_1Group.html" title="mutually exclusive set of features">Group</a> *g)
+<a name="l00113"></a>00113 {
+<a name="l00114"></a>00114   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.push_back(<span class="keyword">true</span>);
+<a name="l00115"></a>00115   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">addCommon</a>(g);
+<a name="l00116"></a>00116 }
+<a name="l00117"></a>00117 
+<a name="l00118"></a>00118 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">osl::rating::</a>
+<a name="l00119"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a922afe978e63b465bffa8a8608c1ad5d">00119</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">FeatureSet::add</a>(<a class="code" href="classosl_1_1rating_1_1CaptureGroup.html">CaptureGroup</a> *g)
+<a name="l00120"></a>00120 {
+<a name="l00121"></a>00121   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1fe5ada321fc6175bbcf70a84c0e8e82" title="makeRateで特別扱いのgroup">capture_group</a> = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.size();
+<a name="l00122"></a>00122   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.push_back(<span class="keyword">false</span>);
+<a name="l00123"></a>00123   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">addCommon</a>(g);
+<a name="l00124"></a>00124 }
+<a name="l00125"></a>00125 
+<a name="l00126"></a>00126 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">osl::rating::</a>
+<a name="l00127"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#affb2f03632b8f175905dfd025144ef49">00127</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">FeatureSet::add</a>(<a class="code" href="classosl_1_1rating_1_1SendOffGroup.html">SendOffGroup</a> *g)
+<a name="l00128"></a>00128 {
+<a name="l00129"></a>00129   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0661224316ac064a62d2bac5c1584cc9">sendoff_group</a> = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.size();
+<a name="l00130"></a>00130   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.push_back(<span class="keyword">false</span>);
+<a name="l00131"></a>00131   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">addCommon</a>(g);
+<a name="l00132"></a>00132 }
+<a name="l00133"></a>00133 
+<a name="l00134"></a>00134 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">osl::rating::</a>
+<a name="l00135"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aee0aaebebb166a2a11ef9e82cc402e5e">00135</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">FeatureSet::add</a>(<a class="code" href="classosl_1_1rating_1_1CheckmateIfCaptureGroup.html">CheckmateIfCaptureGroup</a> *g)
+<a name="l00136"></a>00136 {
+<a name="l00137"></a>00137   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a715decf8543e632150de972d6f85a78d">checkmate_if_capture_group</a> = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.size();
+<a name="l00138"></a>00138   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>.push_back(<span class="keyword">false</span>);  
+<a name="l00139"></a>00139   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a594b9565bc5d6824ad4b63c32701020e">addCommon</a>(g);
+<a name="l00140"></a>00140 }
+<a name="l00141"></a>00141 
+<a name="l00142"></a>00142 <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ace2bf02b1e4df9ed4a4188de25a53861">osl::rating::</a>
+<a name="l00143"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ace2bf02b1e4df9ed4a4188de25a53861">00143</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ace2bf02b1e4df9ed4a4188de25a53861">FeatureSet::tryLoad</a>(<span class="keyword">const</span> std::string&amp; input_directory) 
+<a name="l00144"></a>00144 {
+<a name="l00145"></a>00145   <span class="keywordtype">bool</span> result = <span class="keyword">true</span>;
+<a name="l00146"></a>00146   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++i) {
+<a name="l00147"></a>00147     <span class="keyword">const</span> <span class="keywordtype">bool</span> success = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[i].load(input_directory, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af06b96542b5a4bb3550a908f0b6d3c25">ranges</a>[i], <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>);
+<a name="l00148"></a>00148     <span class="keywordflow">if</span> (! success &amp;&amp; result)
+<a name="l00149"></a>00149       std::cerr &lt;&lt; <span class="stringliteral">&quot;warning: rating load failed &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[i].group_name &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; i 
+<a name="l00150"></a>00150                 &lt;&lt; <span class="stringliteral">&quot; in &quot;</span> &lt;&lt; input_directory &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00151"></a>00151     result &amp;= success;
+<a name="l00152"></a>00152   }
+<a name="l00153"></a>00153   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a951dd214785a30a43352d31fadaa3af2">features</a>.size(); ++i)
+<a name="l00154"></a>00154     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>[i] = static_cast&lt;int&gt;(400*log10(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>[i]));
+<a name="l00155"></a>00155 <span class="preprocessor">#ifndef RATING_STAT</span>
+<a name="l00156"></a>00156 <span class="preprocessor"></span>  std::string filename = input_directory + <span class="stringliteral">&quot;/statistics.txt&quot;</span>;
+<a name="l00157"></a>00157   std::ifstream is(filename.c_str());
+<a name="l00158"></a>00158   <span class="keyword">typedef</span> std::map&lt;std::string,Statistics&gt; map_t;
+<a name="l00159"></a>00159   map_t table;
+<a name="l00160"></a>00160   std::string name;
+<a name="l00161"></a>00161   <span class="keywordtype">double</span> a, s, p, dummy;
+<a name="l00162"></a>00162   <span class="keywordflow">while</span> (is &gt;&gt; name &gt;&gt; a &gt;&gt; s &gt;&gt; dummy &gt;&gt; dummy &gt;&gt; p) {
+<a name="l00163"></a>00163     <a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html">Statistics</a>&amp; stat = table[name];
+<a name="l00164"></a>00164     stat.<a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#ac6da2ca54b09dcfdce9ad3603a5ac667" title="group 単独の性質">average</a> = a;
+<a name="l00165"></a>00165     stat.<a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a0e0a3e2614961b8b743f82f2f490900b">variance</a> = s*s;
+<a name="l00166"></a>00166     stat.<a class="code" href="structosl_1_1rating_1_1FeatureSet_1_1Statistics.html#a9763448d3b47f24bdd6bbb09cf06dfcd">probability</a> = p;
+<a name="l00167"></a>00167   }
+<a name="l00168"></a>00168   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++i) {
+<a name="l00169"></a>00169     <span class="keywordtype">double</span> a = 0.0, v = 0.0;
+<a name="l00170"></a>00170     <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=i+1; j&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++j) {
+<a name="l00171"></a>00171       map_t::iterator q = table.find(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[j].group_name);
+<a name="l00172"></a>00172       <span class="keywordflow">if</span> (q == table.end()) {
+<a name="l00173"></a>00173         result = <span class="keyword">false</span>;
+<a name="l00174"></a>00174         <span class="keywordflow">break</span>;
+<a name="l00175"></a>00175       }
+<a name="l00176"></a>00176       a += q-&gt;second.probability * q-&gt;second.average;
+<a name="l00177"></a>00177       v += q-&gt;second.probability * q-&gt;second.variance;
+<a name="l00178"></a>00178     }
+<a name="l00179"></a>00179     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[i] = table[<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[i].group_name];
+<a name="l00180"></a>00180     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[i].average_after = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(a);
+<a name="l00181"></a>00181     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[i].sigma_after = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sqrt(v)*3);
+<a name="l00182"></a>00182 <span class="preprocessor">#  ifdef VERBOSE_RATING</span>
+<a name="l00183"></a>00183 <span class="preprocessor"></span>    std::cerr &lt;&lt; groups[i].group_name
+<a name="l00184"></a>00184               &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[i].average_after
+<a name="l00185"></a>00185               &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[i].sigma_after &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00186"></a>00186 <span class="preprocessor">#  endif</span>
+<a name="l00187"></a>00187 <span class="preprocessor"></span>  }
+<a name="l00188"></a>00188 <span class="preprocessor">#endif</span>
+<a name="l00189"></a>00189 <span class="preprocessor"></span>  <span class="keywordflow">return</span> result;
+<a name="l00190"></a>00190 }
+<a name="l00191"></a>00191 
+<a name="l00192"></a>00192 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aacacafdb8bb79ba96f3fa54ea807e090">osl::rating::</a>
+<a name="l00193"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aacacafdb8bb79ba96f3fa54ea807e090">00193</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#aacacafdb8bb79ba96f3fa54ea807e090">FeatureSet::setWeight</a>(<span class="keywordtype">size_t</span> feature_id, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; value)
+<a name="l00194"></a>00194 {
+<a name="l00195"></a>00195   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>[feature_id] = value; 
+<a name="l00196"></a>00196   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>[feature_id] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(400*log10(value));
+<a name="l00197"></a>00197 }
+<a name="l00198"></a>00198 
+<a name="l00199"></a>00199 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1b342d7983098021476beb2ccb4950c1">osl::rating::</a>
+<a name="l00200"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1b342d7983098021476beb2ccb4950c1">00200</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1b342d7983098021476beb2ccb4950c1">FeatureSet::generateRating</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env,
+<a name="l00201"></a>00201                            <span class="keywordtype">int</span> limit, <a class="code" href="classosl_1_1rating_1_1RatedMoveVector.html">RatedMoveVector</a>&amp; out, <span class="keywordtype">bool</span> in_pv_or_all)<span class="keyword"> const</span>
+<a name="l00202"></a>00202 <span class="keyword"></span>{
+<a name="l00203"></a>00203 <span class="preprocessor">#if (defined RATING_STAT) || (defined RATING_STAT2)</span>
+<a name="l00204"></a>00204 <span class="preprocessor"></span>  in_pv_or_all = <span class="keyword">true</span>;
+<a name="l00205"></a>00205 <span class="preprocessor">#endif</span>
+<a name="l00206"></a>00206 <span class="preprocessor"></span>  <a class="code" href="classosl_1_1MoveVector.html">MoveVector</a> moves;
+<a name="l00207"></a>00207   <span class="keyword">const</span> <span class="keywordtype">bool</span> in_check = state.<a class="code" href="classosl_1_1NumEffectState.html#accc6f876654ee7f505846d8a734b4c9b" title="Pの玉が王手状態.">inCheck</a>();
+<a name="l00208"></a>00208   <span class="comment">// generate legal moves except for pawn drop checkmate</span>
+<a name="l00209"></a>00209   <span class="keywordflow">if</span> (in_check)
+<a name="l00210"></a>00210     <a class="code" href="namespaceosl_1_1move__generator_1_1capture.html#a2cdeb41a2f6b7375c32b8a4131fe6bd1">GenerateEscapeKing::generate</a>(state, moves);
+<a name="l00211"></a>00211   <span class="keywordflow">else</span>
+<a name="l00212"></a>00212     <a class="code" href="namespaceosl_1_1move__generator_1_1capture.html#a2cdeb41a2f6b7375c32b8a4131fe6bd1">GenerateAllMoves::generate</a>(state.<a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>(), state, moves);
+<a name="l00213"></a>00213 
+<a name="l00214"></a>00214   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;moves.<a class="code" href="classosl_1_1FixedCapacityVector.html#af34df9aa510e666cfb300cae8186ecee">size</a>(); ++i) {
+<a name="l00215"></a>00215     <span class="keywordflow">if</span> (moves[i].ptype() == KING) {
+<a name="l00216"></a>00216       <span class="keywordflow">if</span> (state.<a class="code" href="classosl_1_1NumEffectState.html#a6eeb9992d00a3637367f2cfba3a08432" title="対象とするマスにあるプレイヤーの利きがあるかどうか.">hasEffectAt</a>(<a class="code" href="namespaceosl.html#ae43e5469b368887de9843c98b8c6317c">alt</a>(state.<a class="code" href="classosl_1_1SimpleState.html#aa81fabda4396e60190db71d6d91aba5a">turn</a>()), moves[i].to()))
+<a name="l00217"></a>00217         <span class="keywordflow">continue</span>;
+<a name="l00218"></a>00218     } <span class="keywordflow">else</span> {
+<a name="l00219"></a>00219       <span class="keywordflow">if</span> (! in_check &amp;&amp; env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#aa7ee91bf5df121f2791cccee977ba3fa">my_pin</a>.<a class="code" href="classosl_1_1PieceMask.html#af1ed56c9fd65ecd7d35ba15d6dbcdd6d">any</a>() &amp;&amp; ! moves[i].isDrop()
+<a name="l00220"></a>00220           &amp;&amp; <a class="code" href="structosl_1_1move__classifier_1_1PlayerMoveAdaptor.html">move_classifier::PlayerMoveAdaptor&lt;move_classifier::KingOpenMove&gt;::isMember</a>(state, moves[i]))
+<a name="l00221"></a>00221         <span class="keywordflow">continue</span>;
+<a name="l00222"></a>00222     }
+<a name="l00223"></a>00223 
+<a name="l00224"></a>00224     <span class="keywordflow">if</span> (in_pv_or_all)
+<a name="l00225"></a>00225       out.<a class="code" href="classosl_1_1FixedCapacityVector.html#a54ee70980116c32a8256124e9bf60356">push_back</a>(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">makeRate</a>(state, in_check, env, moves[i]));
+<a name="l00226"></a>00226     <span class="keywordflow">else</span> {
+<a name="l00227"></a>00227       <a class="code" href="classosl_1_1rating_1_1RatedMove.html">RatedMove</a> r = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0f1ead06890e3eebd23ed5ba3aac1084">makeRateWithCut</a>(state, in_check, env, limit, moves[i]);
+<a name="l00228"></a>00228       <span class="keywordflow">if</span> (r.<a class="code" href="classosl_1_1rating_1_1RatedMove.html#a0f23ab10c12dcf1c68db35b4e1160322">rating</a>() &gt; <a class="code" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">MinRating</a>)
+<a name="l00229"></a>00229         out.<a class="code" href="classosl_1_1FixedCapacityVector.html#a54ee70980116c32a8256124e9bf60356">push_back</a>(r);
+<a name="l00230"></a>00230     }
+<a name="l00231"></a>00231   }
+<a name="l00232"></a>00232   out.<a class="code" href="classosl_1_1rating_1_1RatedMoveVector.html#aa6f13b986ed5b602dee1ea8bd40013bb" title="ratingが高い順にsort">sort</a>();
+<a name="l00233"></a>00233 }
+<a name="l00234"></a>00234 
+<a name="l00235"></a>00235 <span class="comment">// width 4, [0,80]</span>
+<a name="l00236"></a><a class="code" href="featureSet_8cc.html#a758eda8ab8bc40f2dc35935024f377d3">00236</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int, 8, 20&gt; <a class="code" href="featureSet_8cc.html#a758eda8ab8bc40f2dc35935024f377d3">order_to_depth</a> = {{
+<a name="l00237"></a>00237    186, 213, 243, 247, 249,  255, 252, 258, 263, 269,  267, 279, 295, 295, 295,  295, 295, 295, 295, 295, 
+<a name="l00238"></a>00238    191, 245, 283, 300, 313,  315, 319, 323, 326, 339,  321, 347, 334, 346, 328,  368, 328, 328, 328, 328, 
+<a name="l00239"></a>00239    183, 250, 304, 328, 346,  352, 373, 366, 365, 379,  396, 379, 392, 416, 420,  374, 423, 378, 395, 399, 
+<a name="l00240"></a>00240    184, 253, 312, 346, 358,  378, 389, 407, 409, 403,  404, 421, 432, 395, 421,  444, 444, 461, 411, 408, 
+<a name="l00241"></a>00241    190, 256, 319, 350, 373,  397, 397, 403, 420, 431,  415, 450, 424, 416, 436,  447, 456, 439, 429, 428, 
+<a name="l00242"></a>00242    197, 262, 324, 357, 374,  390, 407, 423, 415, 425,  436, 444, 458, 455, 439,  474, 451, 466, 464, 457, 
+<a name="l00243"></a>00243    202, 268, 332, 360, 381,  386, 416, 416, 418, 433,  447, 446, 452, 462, 479,  468, 467, 486, 483, 459, 
+<a name="l00244"></a>00244    205, 270, 330, 361, 383,  394, 410, 418, 427, 438,  438, 452, 446, 445, 447,  463, 475, 472, 483, 485, 
+<a name="l00245"></a>00245 }};
+<a name="l00246"></a><a class="code" href="featureSet_8cc.html#af9728461aec7e99e099d72bf33f4e14c">00246</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int, 8, 20&gt; <a class="code" href="featureSet_8cc.html#af9728461aec7e99e099d72bf33f4e14c">order_to_width</a> = {{
+<a name="l00247"></a>00247    262, 445, 584, 685, 788,  890, 982,1067,1120,1148, 1137,1156,1182,1231,1259, 1343,1352,1359,1359,1359, 
+<a name="l00248"></a>00248    265, 456, 577, 665, 745,  809, 874, 938, 997,1061, 1088,1154,1179,1231,1259, 1343,1352,1359,1359,1359, 
+<a name="l00249"></a>00249    260, 467, 596, 680, 751,  807, 872, 908, 951,1003, 1054,1072,1117,1168,1198, 1188,1267,1259,1311,1344, 
+<a name="l00250"></a>00250    261, 467, 599, 688, 747,  810, 861, 914, 948, 975, 1008,1055,1092,1084,1142, 1189,1214,1254,1231,1258, 
+<a name="l00251"></a>00251    264, 463, 595, 679, 746,  808, 844, 885, 933, 973,  987,1049,1048,1068,1115, 1151,1184,1191,1209,1233, 
+<a name="l00252"></a>00252    268, 459, 588, 673, 732,  788, 840, 887, 910, 950,  989,1022,1059,1078,1088, 1144,1144,1180,1201,1216, 
+<a name="l00253"></a>00253    271, 459, 587, 664, 727,  771, 835, 866, 899, 942,  984,1006,1037,1069,1105, 1114,1134,1173,1188,1186, 
+<a name="l00254"></a>00254    272, 458, 581, 661, 725,  773, 824, 863, 902, 940,  966,1005,1023,1047,1074, 1113,1145,1163,1193,1214, 
+<a name="l00255"></a>00255 }};
+<a name="l00256"></a>00256 
+<a name="l00257"></a><a class="code" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">00257</a> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a> = 100, <a class="code" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a> = 18, <a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a> = -400;
+<a name="l00258"></a><a class="code" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">00258</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int, 8, sc_length&gt; <a class="code" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a> = {{
+<a name="l00259"></a>00259    263, 271,  274, 270, 278, 253, 235,  201, 171, 151, 111,  95,   83,  76,  78,  65,  71,   61,
+<a name="l00260"></a>00260    330, 334,  328, 316, 312, 304, 284,  256, 218, 188, 159, 136,  113, 103,  92,  87,  82,   71,
+<a name="l00261"></a>00261    377, 374,  376, 368, 356, 337, 311,  278, 246, 203, 175, 146,  131, 118, 107,  96,  81,   65,
+<a name="l00262"></a>00262    415, 424,  406, 396, 376, 345, 315,  276, 243, 211, 179, 155,  138, 121, 110,  91,  80,   62,
+<a name="l00263"></a>00263    423, 422,  433, 423, 405, 381, 341,  313, 276, 243, 210, 182,  158, 142, 123, 104,  85,   73,
+<a name="l00264"></a>00264    442, 451,  448, 437, 417, 395, 364,  333, 297, 267, 234, 202,  178, 158, 133, 107,  91,   76,
+<a name="l00265"></a>00265    446, 447,  455, 439, 427, 402, 373,  339, 307, 274, 242, 212,  188, 162, 133, 111,  92,   75,
+<a name="l00266"></a>00266    467, 468,  469, 453, 433, 412, 389,  365, 334, 301, 268, 236,  205, 177, 153, 131, 116,  101,
+<a name="l00267"></a>00267 }};
+<a name="l00268"></a><a class="code" href="featureSet_8cc.html#abe4bab4d6e97662421030976bf542fc0">00268</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int, 8, sc_length&gt; <a class="code" href="featureSet_8cc.html#abe4bab4d6e97662421030976bf542fc0">score_to_width</a> = {{
+<a name="l00269"></a>00269    978, 880,  786, 676, 586, 475, 383,  302, 239, 208, 167, 153,  134, 127, 126, 100, 100,   82,
+<a name="l00270"></a>00270   1020, 935,  836, 730, 634, 549, 472,  412, 351, 312, 269, 232,  190, 167, 143, 127, 112,   95,
+<a name="l00271"></a>00271   1095, 998,  910, 810, 715, 623, 543,  471, 407, 338, 291, 246,  216, 189, 160, 140, 115,   90,
+<a name="l00272"></a>00272   1106,1031,  929, 829, 730, 635, 551,  469, 402, 341, 290, 249,  217, 186, 159, 127, 108,   85,
+<a name="l00273"></a>00273   1185,1092, 1011, 913, 811, 717, 617,  538, 459, 391, 331, 285,  242, 210, 176, 143, 114,   96,
+<a name="l00274"></a>00274   1224,1150, 1058, 957, 853, 755, 658,  573, 493, 424, 363, 308,  262, 223, 181, 142, 116,   96,
+<a name="l00275"></a>00275   1224,1134, 1057, 953, 857, 759, 666,  579, 501, 432, 373, 315,  267, 220, 178, 141, 115,   93,
+<a name="l00276"></a>00276   1296,1201, 1115,1009, 904, 807, 717,  638, 563, 492, 425, 363,  305, 254, 210, 172, 145,  123,
+<a name="l00277"></a>00277 }};
+<a name="l00278"></a>00278 
+<a name="l00279"></a><a class="code" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">00279</a> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a> = 15;
+<a name="l00280"></a><a class="code" href="featureSet_8cc.html#ad2648c40be879e8b82e5f958f624a42f">00280</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int, 8, rsc_length&gt; <a class="code" href="featureSet_8cc.html#ad2648c40be879e8b82e5f958f624a42f">relative_score_to_depth</a> = {{
+<a name="l00281"></a>00281    193, 220, 235, 249, 256,  263, 268, 274, 279, 284,  283, 279, 292, 267, 272, 
+<a name="l00282"></a>00282    220, 243, 263, 273, 287,  300, 306, 308, 317, 325,  328, 339, 319, 336, 323, 
+<a name="l00283"></a>00283    215, 242, 267, 287, 302,  314, 329, 340, 347, 360,  367, 364, 349, 387, 374, 
+<a name="l00284"></a>00284    209, 243, 267, 293, 317,  332, 347, 360, 372, 383,  387, 387, 395, 398, 405, 
+<a name="l00285"></a>00285    216, 244, 276, 303, 322,  344, 360, 374, 378, 397,  405, 414, 408, 400, 424, 
+<a name="l00286"></a>00286    220, 251, 278, 307, 331,  355, 365, 381, 398, 406,  418, 423, 414, 433, 403, 
+<a name="l00287"></a>00287    226, 254, 284, 311, 336,  354, 378, 390, 408, 418,  420, 448, 414, 446, 408, 
+<a name="l00288"></a>00288    219, 250, 283, 310, 333,  356, 377, 391, 403, 417,  426, 426, 440, 445, 452, 
+<a name="l00289"></a>00289 }};
+<a name="l00290"></a><a class="code" href="featureSet_8cc.html#a0d4d2ede239afdbb176e5f0790334914">00290</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int, 8, rsc_length&gt; <a class="code" href="featureSet_8cc.html#a0d4d2ede239afdbb176e5f0790334914">relative_score_to_width</a> = {{
+<a name="l00291"></a>00291    214, 285, 357, 442, 520,  596, 669, 742, 816, 881,  928, 972,1045,1079,1143, 
+<a name="l00292"></a>00292    237, 302, 374, 442, 519,  595, 662, 731, 799, 870,  925, 994,1031,1112,1159, 
+<a name="l00293"></a>00293    230, 294, 367, 442, 517,  595, 675, 746, 815, 884,  951,1012,1060,1149,1185, 
+<a name="l00294"></a>00294    224, 292, 361, 441, 524,  602, 682, 758, 833, 904,  964,1028,1105,1164,1223, 
+<a name="l00295"></a>00295    231, 295, 369, 449, 525,  611, 692, 771, 839, 922,  985,1041,1094,1150,1239, 
+<a name="l00296"></a>00296    235, 301, 370, 450, 532,  616, 690, 769, 851, 920,  991,1054,1100,1194,1217, 
+<a name="l00297"></a>00297    240, 300, 373, 448, 527,  607, 693, 768, 845, 919,  981,1066,1094,1191,1218, 
+<a name="l00298"></a>00298    233, 294, 364, 435, 511,  591, 674, 753, 832, 917,  993,1065,1157,1224,1300, 
+<a name="l00299"></a>00299 }};
+<a name="l00300"></a>00300 
+<a name="l00301"></a><a class="code" href="featureSet_8cc.html#a8a7b7a1ec162b1ed7a68b96ff4bc3e94">00301</a> <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#a8a7b7a1ec162b1ed7a68b96ff4bc3e94">make_prob</a>(<span class="keywordtype">int</span> score, <span class="keywordtype">int</span> order, <span class="keywordtype">int</span> limit, <span class="keywordtype">int</span> highest, <span class="keywordtype">int</span> progress8, <span class="keywordtype">bool</span> in_pv_or_all) 
+<a name="l00302"></a>00302 {
+<a name="l00303"></a>00303   <span class="keyword">const</span> <span class="keywordtype">int</span> order_index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>((<span class="keywordtype">int</span>)order/4, 19);
+<a name="l00304"></a>00304   <span class="keywordtype">int</span> result = limit+1;
+<a name="l00305"></a>00305   <span class="keywordflow">if</span> (<a class="code" href="featureSet_8cc.html#af9728461aec7e99e099d72bf33f4e14c">order_to_width</a>[progress8][order_index] &lt;= limit) {
+<a name="l00306"></a>00306     result = (order == 0) ? 100 : <a class="code" href="featureSet_8cc.html#a758eda8ab8bc40f2dc35935024f377d3">order_to_depth</a>[progress8][order_index];
+<a name="l00307"></a>00307   }  
+<a name="l00308"></a>00308   score = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a>, score);
+<a name="l00309"></a>00309   highest = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a>, highest);
+<a name="l00310"></a>00310   <span class="keyword">const</span> <span class="keywordtype">int</span> score_index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>((score - <a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a>)/<a class="code" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a>, <a class="code" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a>-1);
+<a name="l00311"></a>00311   <span class="keywordflow">if</span> (limit &gt; 600 &amp;&amp; <a class="code" href="featureSet_8cc.html#abe4bab4d6e97662421030976bf542fc0">score_to_width</a>[progress8][score_index] &lt;= limit) {
+<a name="l00312"></a>00312     result = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(result, <a class="code" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a>[progress8][score_index]);
+<a name="l00313"></a>00313   }
+<a name="l00314"></a>00314   <span class="keywordflow">if</span> (limit &gt; 700 &amp;&amp; order &gt; 0 &amp;&amp; in_pv_or_all) {
+<a name="l00315"></a>00315     <span class="keyword">const</span> <span class="keywordtype">int</span> rscore_index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>((highest - score)/100, <a class="code" href="featureSet_8cc.html#abdb444f3f80d0705a81a1bff7d4bbd8e">rsc_length</a>-1);
+<a name="l00316"></a>00316     assert(rscore_index &gt;= 0);
+<a name="l00317"></a>00317     <span class="keywordflow">if</span> (<a class="code" href="featureSet_8cc.html#a0d4d2ede239afdbb176e5f0790334914">relative_score_to_width</a>[progress8][rscore_index] &lt;= limit)
+<a name="l00318"></a>00318       result = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(result, <a class="code" href="featureSet_8cc.html#ad2648c40be879e8b82e5f958f624a42f">relative_score_to_depth</a>[progress8][rscore_index]);
+<a name="l00319"></a>00319   }
+<a name="l00320"></a>00320   <span class="keywordflow">return</span> result;
+<a name="l00321"></a>00321 }
+<a name="l00322"></a>00322 
+<a name="l00323"></a>00323 <span class="preprocessor">#ifdef RATING_STAT2</span>
+<a name="l00324"></a>00324 <span class="preprocessor"></span><span class="keyword">namespace </span>osl
+<a name="l00325"></a>00325 {
+<a name="l00326"></a>00326   <span class="keyword">namespace </span>
+<a name="l00327"></a>00327   {
+<a name="l00328"></a>00328     CArray2d&lt;CArray&lt;stat::Average,8&gt;,14,40&gt; data; <span class="comment">// selected/generated for each range</span>
+<a name="l00329"></a>00329     CArray2d&lt;CArray&lt;double,8&gt;,14,80&gt; selected_all;
+<a name="l00330"></a>00330     <span class="keywordtype">void</span> add_stat(<span class="keywordtype">int</span> limit, <span class="keywordtype">int</span> rating, <span class="keywordtype">bool</span> added, <span class="keywordtype">int</span> progress8) 
+<a name="l00331"></a>00331     {
+<a name="l00332"></a>00332       limit = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(limit, 999);
+<a name="l00333"></a>00333       limit -= 300;
+<a name="l00334"></a>00334       limit = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(limit, 0);
+<a name="l00335"></a>00335       rating = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(-999,rating);
+<a name="l00336"></a>00336       rating = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(999,rating);
+<a name="l00337"></a>00337       data[limit/50][(rating+1000)/50][progress8].add(added);
+<a name="l00338"></a>00338       <span class="keywordflow">if</span> (added)
+<a name="l00339"></a>00339         selected_all[limit/50][(rating+1000)/25][progress8] += 1.0;
+<a name="l00340"></a>00340     }
+<a name="l00341"></a>00341     <span class="keyword">struct </span>Reporter
+<a name="l00342"></a>00342     {
+<a name="l00343"></a>00343       ~Reporter()
+<a name="l00344"></a>00344       {
+<a name="l00345"></a>00345         std::cerr &lt;&lt; <span class="stringliteral">&quot;limit &quot;</span> &lt;&lt; 0*50+300 &lt;&lt; <span class="stringliteral">&quot; - &quot;</span> &lt;&lt; (data.size1()-1)*50+300 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00346"></a>00346         <span class="keywordflow">for</span> (<span class="keywordtype">int</span> p=0; p&lt;8; ++p) 
+<a name="l00347"></a>00347         {
+<a name="l00348"></a>00348           std::cerr &lt;&lt; <span class="stringliteral">&quot;progress8 &quot;</span> &lt;&lt; p &lt;&lt; <span class="stringliteral">&quot;\n  &quot;</span>;
+<a name="l00349"></a>00349           <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;data.size1(); ++j) 
+<a name="l00350"></a>00350           {
+<a name="l00351"></a>00351             <span class="keywordtype">size_t</span> i=0;
+<a name="l00352"></a>00352             <span class="keywordflow">for</span> (; i&lt;data.size2(); ++i)
+<a name="l00353"></a>00353               <span class="keywordflow">if</span> (data[j][i][p].getAverage() &gt; 0.05)
+<a name="l00354"></a>00354                 <span class="keywordflow">break</span>;
+<a name="l00355"></a>00355             std::cerr &lt;&lt; (boost::format(<span class="stringliteral">&quot;%+4d, &quot;</span>) % <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(i)*50-1000);
+<a name="l00356"></a>00356           }
+<a name="l00357"></a>00357           std::cerr &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00358"></a>00358         }
+<a name="l00359"></a>00359         std::cerr &lt;&lt; <span class="stringliteral">&quot;limit &quot;</span> &lt;&lt; 0*50+300 &lt;&lt; <span class="stringliteral">&quot; - &quot;</span> &lt;&lt; (selected_all.size1()-1)*50+300 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00360"></a>00360         CArray&lt;double, 3&gt; prob = {{ 0.01, 0.03, 0.05 }};
+<a name="l00361"></a>00361         <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> pp=0; pp&lt;prob.size(); ++pp) {
+<a name="l00362"></a>00362           std::cerr &lt;&lt; <span class="stringliteral">&quot;prob &quot;</span> &lt;&lt; prob[pp] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00363"></a>00363           <span class="keywordflow">for</span> (<span class="keywordtype">int</span> p=0; p&lt;8; ++p) 
+<a name="l00364"></a>00364           {
+<a name="l00365"></a>00365             std::cerr &lt;&lt; <span class="stringliteral">&quot;progress8 &quot;</span> &lt;&lt; p &lt;&lt; <span class="stringliteral">&quot;\n  &quot;</span>;
+<a name="l00366"></a>00366             <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;selected_all.size1(); ++j) 
+<a name="l00367"></a>00367             {
+<a name="l00368"></a>00368               <span class="keywordtype">double</span> sum = 0;
+<a name="l00369"></a>00369               <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;selected_all.size2(); ++i)
+<a name="l00370"></a>00370                 sum += selected_all[j][i][p];
+<a name="l00371"></a>00371               <span class="keywordtype">size_t</span> i=0
+<a name="l00372"></a>00372               <span class="keywordflow">for</span> (<span class="keywordtype">double</span> so_far = 0; i&lt;selected_all.size2(); ++i) {
+<a name="l00373"></a>00373                 so_far += selected_all[j][i][p];
+<a name="l00374"></a>00374                 <span class="keywordflow">if</span> (so_far &gt; prob[pp]*sum) 
+<a name="l00375"></a>00375                   <span class="keywordflow">break</span>;
+<a name="l00376"></a>00376               }
+<a name="l00377"></a>00377               std::cerr &lt;&lt; (boost::format(<span class="stringliteral">&quot;%+4d, &quot;</span>) % <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(i)*25-1000);
+<a name="l00378"></a>00378             }
+<a name="l00379"></a>00379             std::cerr &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00380"></a>00380           }
+<a name="l00381"></a>00381         }
+<a name="l00382"></a>00382       }
+<a name="l00383"></a>00383     } _reporter;
+<a name="l00384"></a>00384   }
+<a name="l00385"></a>00385 }
+<a name="l00386"></a>00386 <span class="preprocessor">#endif</span>
+<a name="l00387"></a>00387 <span class="preprocessor"></span>
+<a name="l00388"></a>00388 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae5788e61bf36917c7b4bad3cc4f7872b">osl::rating::</a>
+<a name="l00389"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae5788e61bf36917c7b4bad3cc4f7872b">00389</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae5788e61bf36917c7b4bad3cc4f7872b">FeatureSet::generateLogProb</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env,
+<a name="l00390"></a>00390                             <span class="keywordtype">int</span> limit, MoveLogProbVector&amp; out, <span class="keywordtype">bool</span> in_pv_or_all)<span class="keyword"> const</span>
+<a name="l00391"></a>00391 <span class="keyword"></span>{
+<a name="l00392"></a>00392   <a class="code" href="classosl_1_1rating_1_1RatedMoveVector.html">RatedMoveVector</a> score;
+<a name="l00393"></a>00393   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1b342d7983098021476beb2ccb4950c1">generateRating</a>(state, env, limit, score, in_pv_or_all);
+<a name="l00394"></a>00394   <span class="keywordflow">if</span> (score.<a class="code" href="classosl_1_1FixedCapacityVector.html#a723dab1546d13c236de4ef5c8a52fd91">empty</a>())
+<a name="l00395"></a>00395     <span class="keywordflow">return</span>;
+<a name="l00396"></a>00396 
+<a name="l00397"></a>00397   <span class="keyword">const</span> <span class="keywordtype">int</span> highest = score[0].rating();
+<a name="l00398"></a>00398   <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00399"></a>00399   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;score.<a class="code" href="classosl_1_1FixedCapacityVector.html#af34df9aa510e666cfb300cae8186ecee">size</a>(); ++i) {
+<a name="l00400"></a>00400     <span class="keyword">const</span> <span class="keywordtype">int</span> log_prob = <a class="code" href="featureSet_8cc.html#a8a7b7a1ec162b1ed7a68b96ff4bc3e94">make_prob</a>(score[i].<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(), i, limit, highest, progress8, in_pv_or_all);
+<a name="l00401"></a>00401 <span class="preprocessor">#ifdef RATING_STAT2</span>
+<a name="l00402"></a>00402 <span class="preprocessor"></span>    add_stat(limit, score[i].<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(), log_prob &lt;= limit, progress8);
+<a name="l00403"></a>00403 <span class="preprocessor">#endif</span>
+<a name="l00404"></a>00404 <span class="preprocessor"></span>    out.push_back(<a class="code" href="classosl_1_1MoveLogProb.html">MoveLogProb</a>(score[i].move(), log_prob));
+<a name="l00405"></a>00405   }
+<a name="l00406"></a>00406 }
+<a name="l00407"></a>00407 
+<a name="l00408"></a><a class="code" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">00408</a> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code" href="featureSet_8cc.html#ada49cc5b009be58270cd2da3a65f2403">max_score</a> = 999, <a class="code" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">min_score</a> = 0;
+<a name="l00409"></a><a class="code" href="featureSet_8cc.html#a1756b675dd497a0246a1c67913397b15">00409</a> <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">osl::CArray&lt;int, 10&gt;</a> <a class="code" href="featureSet_8cc.html#a1756b675dd497a0246a1c67913397b15">score_to_depth_takeback</a> = {{
+<a name="l00410"></a>00410   223, 204, 208, 190, 159, 137, 124, 110, 100, 89
+<a name="l00411"></a>00411 }};
+<a name="l00412"></a><a class="code" href="featureSet_8cc.html#ad514ea107001c6d511253cce89305906">00412</a> <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">osl::CArray&lt;int, 10&gt;</a> <a class="code" href="featureSet_8cc.html#ad514ea107001c6d511253cce89305906">score_to_depth_seeplus</a> = {{
+<a name="l00413"></a>00413   356, 337, 296, 262, 230, 200, 171, 148, 132, 120,
+<a name="l00414"></a>00414 }};
+<a name="l00415"></a><a class="code" href="featureSet_8cc.html#ac43b24f5bbecbf3d29408bb60afa034c">00415</a> <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="classosl_1_1CArray.html">osl::CArray&lt;int, 10&gt;</a> <a class="code" href="featureSet_8cc.html#ac43b24f5bbecbf3d29408bb60afa034c">score_to_depth_kingescape</a> = {{
+<a name="l00416"></a>00416   203, 201, 199, 188, 181, 169, 159, 147, 136, 122,
+<a name="l00417"></a>00417 }};
+<a name="l00418"></a>00418 
+<a name="l00419"></a>00419 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6015e8bb2e3061d4800d359c98325d52">osl::rating::</a>
+<a name="l00420"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6015e8bb2e3061d4800d359c98325d52">00420</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a6015e8bb2e3061d4800d359c98325d52">FeatureSet::logProbTakeBack</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00421"></a>00421 <span class="keyword"></span>{
+<a name="l00422"></a>00422   <span class="keyword">const</span> <span class="keywordtype">bool</span> in_check = state.<a class="code" href="classosl_1_1NumEffectState.html#accc6f876654ee7f505846d8a734b4c9b" title="Pの玉が王手状態.">inCheck</a>();
+<a name="l00423"></a>00423   <span class="keyword">const</span> <span class="keywordtype">int</span> score = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">makeRate</a>(state, in_check, env, move).<a class="code" href="classosl_1_1rating_1_1RatedMove.html#a0f23ab10c12dcf1c68db35b4e1160322">rating</a>();
+<a name="l00424"></a>00424   <span class="keywordflow">if</span> (score &gt;= 1000) {
+<a name="l00425"></a>00425     <span class="keyword">const</span> <span class="keywordtype">int</span> score_index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>((score - <a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a>)/<a class="code" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a>, <a class="code" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a>-1);
+<a name="l00426"></a>00426     <span class="keywordflow">return</span> <a class="code" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a>[env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2][score_index];
+<a name="l00427"></a>00427   }
+<a name="l00428"></a>00428   <span class="keywordflow">return</span> score_to_depth_takeback[<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">min_score</a>, <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_score, score))/100];
+<a name="l00429"></a>00429 }
+<a name="l00430"></a>00430 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a552ac226f55f960d443049738470675c">osl::rating::</a>
+<a name="l00431"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a552ac226f55f960d443049738470675c">00431</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a552ac226f55f960d443049738470675c">FeatureSet::logProbSeePlus</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env,
+<a name="l00432"></a>00432                            <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00433"></a>00433 <span class="keyword"></span>{
+<a name="l00434"></a>00434   <span class="keyword">const</span> <span class="keywordtype">bool</span> in_check = state.<a class="code" href="classosl_1_1NumEffectState.html#accc6f876654ee7f505846d8a734b4c9b" title="Pの玉が王手状態.">inCheck</a>();
+<a name="l00435"></a>00435   <span class="keyword">const</span> <span class="keywordtype">int</span> score = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">makeRate</a>(state, in_check, env, move).<a class="code" href="classosl_1_1rating_1_1RatedMove.html#a0f23ab10c12dcf1c68db35b4e1160322">rating</a>();
+<a name="l00436"></a>00436   <span class="keywordflow">if</span> (score &gt;= 1000) {
+<a name="l00437"></a>00437     <span class="keyword">const</span> <span class="keywordtype">int</span> score_index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>((score - <a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a>)/<a class="code" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a>, <a class="code" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a>-1);
+<a name="l00438"></a>00438     <span class="keywordflow">return</span> <a class="code" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a>[env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2][score_index];
+<a name="l00439"></a>00439   }
+<a name="l00440"></a>00440   <span class="keywordflow">return</span> score_to_depth_seeplus[<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">min_score</a>, <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_score, score))/100];
+<a name="l00441"></a>00441 }
+<a name="l00442"></a>00442 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a229129aef9b702d064377ee68a03ac11">osl::rating::</a>
+<a name="l00443"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a229129aef9b702d064377ee68a03ac11">00443</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a229129aef9b702d064377ee68a03ac11">FeatureSet::logProbKingEscape</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env,
+<a name="l00444"></a>00444                               <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00445"></a>00445 <span class="keyword"></span>{
+<a name="l00446"></a>00446   <span class="keyword">const</span> <span class="keywordtype">bool</span> in_check = state.<a class="code" href="classosl_1_1NumEffectState.html#accc6f876654ee7f505846d8a734b4c9b" title="Pの玉が王手状態.">inCheck</a>();
+<a name="l00447"></a>00447   <span class="keyword">const</span> <span class="keywordtype">int</span> score = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">makeRate</a>(state, in_check, env, move).<a class="code" href="classosl_1_1rating_1_1RatedMove.html#a0f23ab10c12dcf1c68db35b4e1160322">rating</a>();
+<a name="l00448"></a>00448   <span class="keywordflow">if</span> (score &gt;= 1000) {
+<a name="l00449"></a>00449     <span class="keyword">const</span> <span class="keywordtype">int</span> score_index = <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>((score - <a class="code" href="featureSet_8cc.html#ac3db8df92b89132a3ecfd85c5a470467">sc_start</a>)/<a class="code" href="featureSet_8cc.html#a3b47e4e23d269dc8e396944674aea3e7">sc_width</a>, <a class="code" href="featureSet_8cc.html#a321985e5b3bb53326e28d736f3f9a187">sc_length</a>-1);
+<a name="l00450"></a>00450     <span class="keywordflow">return</span> <a class="code" href="featureSet_8cc.html#a7b60b45567d6246848833ff2370cab23">score_to_depth</a>[env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2][score_index];
+<a name="l00451"></a>00451   }
+<a name="l00452"></a>00452   <span class="keyword">const</span> <span class="keywordtype">int</span> prob = score_to_depth_kingescape[<a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(<a class="code" href="featureSet_8cc.html#ab00bff8db535808ccdc324b52b980960">min_score</a>, <a class="code" href="namespaceosl_1_1eval.html#a5b21deb270fbd847f0faa75616c3a7c2">std::min</a>(max_score, score))/100];
+<a name="l00453"></a>00453   assert(prob &gt; 0);
+<a name="l00454"></a>00454   <span class="keywordflow">return</span> prob;
+<a name="l00455"></a>00455 }
+<a name="l00456"></a>00456 
+<a name="l00457"></a>00457 <span class="keywordtype">int</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">osl::rating::</a>
+<a name="l00458"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">00458</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">FeatureSet::rating</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00459"></a>00459                    <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move, <span class="keywordtype">size_t</span> group_id)<span class="keyword"> const</span>
+<a name="l00460"></a>00460 <span class="keyword"></span>{
+<a name="l00461"></a>00461   <span class="keywordtype">int</span> found = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[group_id].findMatch(state, move, env);
+<a name="l00462"></a>00462   <span class="keywordflow">if</span> (found &lt; 0) {
+<a name="l00463"></a>00463 <span class="preprocessor">#ifdef RATING_STAT</span>
+<a name="l00464"></a>00464 <span class="preprocessor"></span>    <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00465"></a>00465     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae4e3ca5406824a1688a7716f8f8fe618" title="統計測定用">frequency</a>[group_id][progress8].add(0);
+<a name="l00466"></a>00466     <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a638dd391fd652a53ed2c800860ae3bf5">variance_all</a>[group_id].add(0);
+<a name="l00467"></a>00467 <span class="preprocessor">#endif</span>
+<a name="l00468"></a>00468 <span class="preprocessor"></span>    <span class="keywordflow">return</span> 0;
+<a name="l00469"></a>00469   }
+<a name="l00470"></a>00470   found += <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af06b96542b5a4bb3550a908f0b6d3c25">ranges</a>[group_id].first;
+<a name="l00471"></a>00471 <span class="preprocessor">#ifdef RATING_STAT</span>
+<a name="l00472"></a>00472 <span class="preprocessor"></span>  <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00473"></a>00473   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae4e3ca5406824a1688a7716f8f8fe618" title="統計測定用">frequency</a>[group_id][progress8].add(1);
+<a name="l00474"></a>00474   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ac23c0f6019f2e4eea6f30b844178c4ed">variance_match</a>[group_id][progress8].add(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>[found]);
+<a name="l00475"></a>00475   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a638dd391fd652a53ed2c800860ae3bf5">variance_all</a>[group_id].add(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>[found]);
+<a name="l00476"></a>00476 <span class="preprocessor">#endif</span>
+<a name="l00477"></a>00477 <span class="preprocessor"></span>  <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>[found];
+<a name="l00478"></a>00478 }
+<a name="l00479"></a>00479 
+<a name="l00480"></a>00480 <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">osl::rating::RatedMove</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">osl::rating::</a>
+<a name="l00481"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">00481</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">FeatureSet::makeRate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, <span class="keywordtype">bool</span> in_check,
+<a name="l00482"></a>00482                      <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00483"></a>00483 <span class="keyword"></span>{
+<a name="l00484"></a>00484   <span class="keywordtype">int</span> sum = 0;
+<a name="l00485"></a>00485   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++j) {
+<a name="l00486"></a>00486     <span class="keywordflow">if</span> (! <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af26338c88db6020af03217f57e74c7c4">normal_groups</a>[j])
+<a name="l00487"></a>00487       <span class="keywordflow">continue</span>;
+<a name="l00488"></a>00488     <span class="keywordflow">if</span> (in_check &amp;&amp; ! <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">effectiveInCheck</a>(j))
+<a name="l00489"></a>00489       <span class="keywordflow">continue</span>;
+<a name="l00490"></a>00490     sum += <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(state, env, move, j);
+<a name="l00491"></a>00491   }
+<a name="l00492"></a>00492   <span class="keywordtype">int</span> capture = 0;
+<a name="l00493"></a>00493   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1fe5ada321fc6175bbcf70a84c0e8e82" title="makeRateで特別扱いのgroup">capture_group</a> &gt;= 0)
+<a name="l00494"></a>00494     capture = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(state, env, move, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1fe5ada321fc6175bbcf70a84c0e8e82" title="makeRateで特別扱いのgroup">capture_group</a>);
+<a name="l00495"></a>00495   <span class="keywordtype">int</span> checkmate_if_capture = 0;
+<a name="l00496"></a>00496   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a715decf8543e632150de972d6f85a78d">checkmate_if_capture_group</a> &gt;= 0)
+<a name="l00497"></a>00497     checkmate_if_capture = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(state, env, move, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a715decf8543e632150de972d6f85a78d">checkmate_if_capture_group</a>);
+<a name="l00498"></a>00498   sum += checkmate_if_capture;
+<a name="l00499"></a>00499   <span class="keywordtype">int</span> sendoff = 0;
+<a name="l00500"></a>00500   <span class="keywordflow">if</span> (<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0661224316ac064a62d2bac5c1584cc9">sendoff_group</a> &gt;= 0)
+<a name="l00501"></a>00501     sendoff = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(state, env, move, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0661224316ac064a62d2bac5c1584cc9">sendoff_group</a>);
+<a name="l00502"></a>00502   sum += sendoff;
+<a name="l00503"></a>00503 
+<a name="l00504"></a>00504   <span class="keywordflow">if</span> (checkmate_if_capture &gt; 0)
+<a name="l00505"></a>00505     capture = <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(0, capture);
+<a name="l00506"></a>00506   <span class="keywordflow">else</span> <span class="keywordflow">if</span> (sendoff &gt; 0 &amp;&amp; capture &lt; 0)
+<a name="l00507"></a>00507     capture /= 2;
+<a name="l00508"></a>00508   <span class="keyword">const</span> <span class="keywordtype">int</span> optimistic = sum + <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(0, capture);
+<a name="l00509"></a>00509   sum += capture;
+<a name="l00510"></a>00510   
+<a name="l00511"></a>00511   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">RatedMove</a>(move, sum, optimistic);
+<a name="l00512"></a>00512 }
+<a name="l00513"></a>00513 
+<a name="l00514"></a>00514 
+<a name="l00515"></a>00515 <span class="comment">// limit [0-800)</span>
+<a name="l00516"></a>00516 <span class="preprocessor">#if 1</span>
+<a name="l00517"></a>00517 <span class="preprocessor"></span><span class="comment">// 1%</span>
+<a name="l00518"></a><a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">00518</a> <span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int,8,16&gt; <a class="code" href="featureSet_8cc.html#a49bdd7eab075247195b63900dc5c9ea1">threshold</a> = {{
+<a name="l00519"></a>00519     0, 0, 0, 0, 0, 0,
+<a name="l00520"></a>00520     100, 100,  50,   0,   0, -75,-100,-150,-200,-200,
+<a name="l00521"></a>00521 
+<a name="l00522"></a>00522     0, 0, 0, 0, 0, 0,
+<a name="l00523"></a>00523     125, 125, 125,  25,  25, -50, -50,-100,-125,-225,
+<a name="l00524"></a>00524 
+<a name="l00525"></a>00525     0, 0, 0, 0, 0, 0,
+<a name="l00526"></a>00526     100,  75, 100,  25,   0, -25, -50,-100,-125,-175,
+<a name="l00527"></a>00527 
+<a name="l00528"></a>00528     0, 0, 0, 0, 0, 0,
+<a name="l00529"></a>00529      75,  50,  75,   0, -25, -25, -75,-100,-125,-200,
+<a name="l00530"></a>00530 
+<a name="l00531"></a>00531     0, 0, 0, 0, 0, 0,
+<a name="l00532"></a>00532     125, 125, 150,  50,  50,  50, -25,   0, -50,-200,
+<a name="l00533"></a>00533 
+<a name="l00534"></a>00534     0, 0, 0, 0, 0, 0,
+<a name="l00535"></a>00535     175, 200, 200,  75,  75,  75,   0,   0,-175,-300,
+<a name="l00536"></a>00536 
+<a name="l00537"></a>00537     0, 0, 0, 0, 0, 0,
+<a name="l00538"></a>00538     175, 175, 200,  50,  75,  75,  25,   0,-100,-250,
+<a name="l00539"></a>00539 
+<a name="l00540"></a>00540     0, 0, 0, 0, 0, 0,
+<a name="l00541"></a>00541     225, 200, 225,  75, 100,  75,  50,   0,   0,-250,
+<a name="l00542"></a>00542 }};
+<a name="l00543"></a>00543 <span class="preprocessor">#endif</span>
+<a name="l00544"></a>00544 <span class="preprocessor"></span><span class="preprocessor">#if 0</span>
+<a name="l00545"></a>00545 <span class="preprocessor"></span><span class="keyword">static</span> <span class="keyword">const</span> osl::CArray2d&lt;int,8,16&gt; threshold = {{
+<a name="l00546"></a>00546   <span class="comment">// 0, 50, 100, 150, 200, ...</span>
+<a name="l00547"></a>00547     0, 0, 0, 0, 0, 0,
+<a name="l00548"></a>00548     100,100,100,0,0,-100,-100,-200,-200,-200,
+<a name="l00549"></a>00549 
+<a name="l00550"></a>00550     0, 0, 0, 0, 0, 0,
+<a name="l00551"></a>00551     100,100,100,0,0,-100,-100,-100,-100,-200,
+<a name="l00552"></a>00552 
+<a name="l00553"></a>00553     0, 0, 0, 0, 0, 0,
+<a name="l00554"></a>00554     100,100,100,0,0,0,-100,-100,-100,-200
+<a name="l00555"></a>00555 
+<a name="l00556"></a>00556     0, 0, 0, 0, 0, 0,
+<a name="l00557"></a>00557     100,100,100,0,0,0,-100,-100,-100,-200
+<a name="l00558"></a>00558 
+<a name="l00559"></a>00559     0, 0, 0, 0, 0, 0,
+<a name="l00560"></a>00560     200,200,200,100,100,100,0,0,0,-100
+<a name="l00561"></a>00561 
+<a name="l00562"></a>00562     0, 0, 0, 0, 0, 0,
+<a name="l00563"></a>00563     300,300,300,100,100,100,100,0,-200,-300
+<a name="l00564"></a>00564 
+<a name="l00565"></a>00565     0, 0, 0, 0, 0, 0,
+<a name="l00566"></a>00566     300,300,300,100,100,100,100,0,0,-200
+<a name="l00567"></a>00567 
+<a name="l00568"></a>00568     0, 0, 0, 0, 0, 0,
+<a name="l00569"></a>00569     300,300,300,100,200,200,100,0,0,-200
+<a name="l00570"></a>00570 }};
+<a name="l00571"></a>00571 <span class="preprocessor">#endif</span>
+<a name="l00572"></a>00572 <span class="preprocessor"></span><span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">osl::rating::RatedMove</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0f1ead06890e3eebd23ed5ba3aac1084">osl::rating::</a>
+<a name="l00573"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0f1ead06890e3eebd23ed5ba3aac1084">00573</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a0f1ead06890e3eebd23ed5ba3aac1084">FeatureSet::makeRateWithCut</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00574"></a>00574                             <span class="keywordtype">bool</span> in_check,
+<a name="l00575"></a>00575                             <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, 
+<a name="l00576"></a>00576                             <span class="keywordtype">int</span> limit, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00577"></a>00577 <span class="keyword"></span>{
+<a name="l00578"></a>00578   <span class="keywordflow">if</span> (limit &gt;= 800)
+<a name="l00579"></a>00579     <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af4a5d9f48f652ff437d49aef54871116">makeRate</a>(state, in_check, env, move);
+<a name="l00580"></a>00580 
+<a name="l00581"></a>00581   limit /= 50;
+<a name="l00582"></a>00582   <span class="keywordtype">int</span> sum = 0;
+<a name="l00583"></a>00583   <span class="keywordtype">int</span> capture = 0;
+<a name="l00584"></a>00584   <span class="keywordtype">int</span> checkmate_if_capture = 0;
+<a name="l00585"></a>00585   <span class="keyword">const</span> <span class="keywordtype">int</span> progress8 = env.<a class="code" href="classosl_1_1rating_1_1RatingEnv.html#a69f35f8fccd6e820da6c01a45ae1cdb1">progress</a>.value()/2;
+<a name="l00586"></a>00586   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++j) {
+<a name="l00587"></a>00587     <span class="keywordflow">if</span> (in_check &amp;&amp; ! <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">effectiveInCheck</a>(j))
+<a name="l00588"></a>00588       <span class="keywordflow">continue</span>;
+<a name="l00589"></a>00589     <span class="keyword">const</span> <span class="keywordtype">int</span> r = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#afc7ed7dcf8304e81df5be2620d3e81d0">rating</a>(state, env, move, j);
+<a name="l00590"></a>00590     sum += r;
+<a name="l00591"></a>00591     <span class="keywordflow">if</span> ((<span class="keywordtype">int</span>)j == <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a1fe5ada321fc6175bbcf70a84c0e8e82" title="makeRateで特別扱いのgroup">capture_group</a>) {
+<a name="l00592"></a>00592       capture = r;
+<a name="l00593"></a>00593     }
+<a name="l00594"></a>00594     <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((<span class="keywordtype">int</span>)j == <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a715decf8543e632150de972d6f85a78d">checkmate_if_capture_group</a>) {
+<a name="l00595"></a>00595       checkmate_if_capture = r;
+<a name="l00596"></a>00596       <span class="keywordflow">if</span> (checkmate_if_capture &gt; 0 &amp;&amp; capture &lt; 0) {
+<a name="l00597"></a>00597         sum -= capture;
+<a name="l00598"></a>00598         capture = 0;
+<a name="l00599"></a>00599       }
+<a name="l00600"></a>00600     }
+<a name="l00601"></a>00601     <span class="comment">// cut?</span>
+<a name="l00602"></a>00602     <span class="keywordflow">if</span> (j % 8 == 7) {
+<a name="l00603"></a>00603       <span class="keywordtype">int</span> sigma = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[j].sigma_after;
+<a name="l00604"></a>00604       <span class="keywordflow">if</span> (sum + <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a8fec9b41d3085f9c938fb458ac0e9a4c">statistics</a>[j].average_after + sigma &lt; threshold[progress8][limit]) {
+<a name="l00605"></a>00605         <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">RatedMove</a>(move, <a class="code" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">MinRating</a>, <a class="code" href="featureSet_8cc.html#a70f203a8ad07c07648b09bf137e4cc9d">MinRating</a>);
+<a name="l00606"></a>00606       }
+<a name="l00607"></a>00607     }
+<a name="l00608"></a>00608   }
+<a name="l00609"></a>00609 
+<a name="l00610"></a>00610   <span class="keyword">const</span> <span class="keywordtype">int</span> optimistic = sum + <a class="code" href="namespaceosl_1_1eval.html#a4d9d3134441600c7ef6001025612ebac">std::max</a>(0, capture);  
+<a name="l00611"></a>00611   <span class="keywordflow">return</span> <a class="code" href="classosl_1_1rating_1_1RatedMove.html">RatedMove</a>(move, sum, optimistic);
+<a name="l00612"></a>00612 }
+<a name="l00613"></a>00613 
+<a name="l00614"></a>00614 <span class="keyword">const</span> std::string <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9217b6cc850ff1726d83b8001b0a5d69">osl::rating::</a>
+<a name="l00615"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9217b6cc850ff1726d83b8001b0a5d69">00615</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9217b6cc850ff1726d83b8001b0a5d69">FeatureSet::annotate</a>(<span class="keyword">const</span> <a class="code" href="classosl_1_1NumEffectState.html" title="利きを持つ局面effects (NumSimpleEffectTable) 利きpieces_onboard (PieceMask) 盤上にある駒">NumEffectState</a>&amp; state, 
+<a name="l00616"></a>00616                      <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1RatingEnv.html">RatingEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)<span class="keyword"> const</span>
+<a name="l00617"></a>00617 <span class="keyword"></span>{
+<a name="l00618"></a>00618   <span class="keyword">const</span> <span class="keywordtype">bool</span> in_check = state.<a class="code" href="classosl_1_1NumEffectState.html#accc6f876654ee7f505846d8a734b4c9b" title="Pの玉が王手状態.">inCheck</a>();
+<a name="l00619"></a>00619   std::vector&lt;std::pair&lt;int, std::string&gt; &gt; values;
+<a name="l00620"></a>00620   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j=0; j&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++j) {
+<a name="l00621"></a>00621     <span class="keywordflow">if</span> (in_check &amp;&amp; ! <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a36e4828c333e389c9b65a96af7de654f">effectiveInCheck</a>(j))
+<a name="l00622"></a>00622       <span class="keywordflow">continue</span>;
+<a name="l00623"></a>00623     <span class="keywordtype">int</span> found = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[j].findMatch(state, move, env);
+<a name="l00624"></a>00624     <span class="keywordflow">if</span> (found &lt; 0)
+<a name="l00625"></a>00625       <span class="keywordflow">continue</span>;
+<a name="l00626"></a>00626     found += <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af06b96542b5a4bb3550a908f0b6d3c25">ranges</a>[j].first;
+<a name="l00627"></a>00627     values.push_back(std::make_pair(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a457dd1420300d500353ea7fd90e97d00">weightslog10</a>[found], <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[j].group_name));
+<a name="l00628"></a>00628   }
+<a name="l00629"></a>00629   std::sort(values.begin(), values.end());
+<a name="l00630"></a>00630   std::reverse(values.begin(), values.end());
+<a name="l00631"></a>00631   std::ostringstream ss;
+<a name="l00632"></a>00632   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;values.size(); ++i) {
+<a name="l00633"></a>00633     <span class="keywordflow">if</span> (i)
+<a name="l00634"></a>00634       ss &lt;&lt; <span class="stringliteral">&quot;  &quot;</span>;
+<a name="l00635"></a>00635     ss &lt;&lt; values[i].second &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; values[i].first;
+<a name="l00636"></a>00636   }
+<a name="l00637"></a>00637   <span class="keywordflow">return</span> ss.str();
+<a name="l00638"></a>00638 }
+<a name="l00639"></a>00639 
+<a name="l00640"></a>00640 <span class="preprocessor">#ifndef MINIMAL</span>
+<a name="l00641"></a>00641 <span class="preprocessor"></span><span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a358c7e03251695856a1624d1972177a5">osl::rating::</a>
+<a name="l00642"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a358c7e03251695856a1624d1972177a5">00642</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a358c7e03251695856a1624d1972177a5">FeatureSet::showGroup</a>(std::ostream&amp; os, <span class="keywordtype">size_t</span> group_id)<span class="keyword"> const</span>
+<a name="l00643"></a>00643 <span class="keyword"></span>{
+<a name="l00644"></a>00644   os &lt;&lt; std::setprecision(3);
+<a name="l00645"></a>00645   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>(group_id).<a class="code" href="classosl_1_1rating_1_1Group.html#ae5063bd958cc22bb09748a70b5f4323f">show</a>(os, 12, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">range</a>(group_id), <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>);
+<a name="l00646"></a>00646 }
+<a name="l00647"></a>00647 
+<a name="l00648"></a>00648 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a48c884f88bbd51a428b50b80c94a2484">osl::rating::</a>
+<a name="l00649"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a48c884f88bbd51a428b50b80c94a2484">00649</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a48c884f88bbd51a428b50b80c94a2484">FeatureSet::save</a>(<span class="keyword">const</span> std::string&amp; output_directory, <span class="keywordtype">size_t</span> group_id)<span class="keyword"> const</span>
+<a name="l00650"></a>00650 <span class="keyword"></span>{
+<a name="l00651"></a>00651   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#af6be758e37130aa90e33d06260be031a">group</a>(group_id).<a class="code" href="classosl_1_1rating_1_1Group.html#aef24190d0bd81f915186102e3eae4b1c">saveResult</a>(output_directory, <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a82590836da493bccf9c478ab40216e42">range</a>(group_id), <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a688b69196b83f007bbdc30ce284ae560">weights</a>);
+<a name="l00652"></a>00652 }
+<a name="l00653"></a>00653 
+<a name="l00654"></a>00654 <span class="keywordtype">void</span> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9888bfc3dcb52b026906849ac7e7eaa3">osl::rating::</a>
+<a name="l00655"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9888bfc3dcb52b026906849ac7e7eaa3">00655</a> <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a9888bfc3dcb52b026906849ac7e7eaa3">FeatureSet::showStatistics</a>(std::ostream&amp; os)<span class="keyword"> const</span>
+<a name="l00656"></a>00656 <span class="keyword"></span>{
+<a name="l00657"></a>00657   os &lt;&lt; std::setprecision(3);
+<a name="l00658"></a>00658   <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i=0; i&lt;<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>.size(); ++i) {
+<a name="l00659"></a>00659     os &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a65b66b075675f4432489783a10d5ebbf">groups</a>[i].group_name &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span>;
+<a name="l00660"></a>00660     <span class="keywordflow">for</span> (<span class="keywordtype">int</span> p=0; p&lt;8; ++p) {
+<a name="l00661"></a>00661       os &lt;&lt; <span class="stringliteral">&quot;  &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ac23c0f6019f2e4eea6f30b844178c4ed">variance_match</a>[i][p].average() 
+<a name="l00662"></a>00662          &lt;&lt; <span class="stringliteral">&quot;  &quot;</span> &lt;&lt; sqrt(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ac23c0f6019f2e4eea6f30b844178c4ed">variance_match</a>[i][p].variance())
+<a name="l00663"></a>00663          &lt;&lt; <span class="stringliteral">&quot;  &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ae4e3ca5406824a1688a7716f8f8fe618" title="統計測定用">frequency</a>[i][p].average() &lt;&lt; <span class="stringliteral">&quot;  &quot;</span>;
+<a name="l00664"></a>00664     }
+<a name="l00665"></a>00665     os &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a638dd391fd652a53ed2c800860ae3bf5">variance_all</a>[i].average() 
+<a name="l00666"></a>00666        &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; sqrt(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a638dd391fd652a53ed2c800860ae3bf5">variance_all</a>[i].variance())
+<a name="l00667"></a>00667        &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00668"></a>00668   }
+<a name="l00669"></a>00669 }
+<a name="l00670"></a>00670 <span class="preprocessor">#endif</span>
+<a name="l00671"></a>00671 <span class="preprocessor"></span>
+<a name="l00672"></a><a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">00672</a> std::string <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">osl::rating::FeatureSet::defaultDirectory</a>()
+<a name="l00673"></a>00673 {
+<a name="l00674"></a>00674   <span class="keywordflow">return</span> <a class="code" href="structosl_1_1OslConfig.html#af6c33efbc7c640a60cc1a07b7c189b1b" title="compile時に指定されたディレクトリを返す.">OslConfig::home</a>()+<span class="stringliteral">&quot;/data/rating&quot;</span>;
+<a name="l00675"></a>00675 }
+<a name="l00676"></a>00676 
+<a name="l00677"></a>00677 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00678"></a>00678 
+<a name="l00679"></a>00679 <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a6c5e87a54bc91adcf38a346023dd3f71">osl::rating::</a>
+<a name="l00680"></a><a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a6c5e87a54bc91adcf38a346023dd3f71">00680</a> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a6c5e87a54bc91adcf38a346023dd3f71">StandardFeatureSet::StandardFeatureSet</a>(<span class="keywordtype">bool</span> allow_load_failure)
+<a name="l00681"></a>00681 {
+<a name="l00682"></a>00682   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1CaptureGroup.html">CaptureGroup</a>());
+<a name="l00683"></a>00683   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1SquareYGroup.html">SquareYGroup</a>());
+<a name="l00684"></a>00684   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1RelativeKingXGroup.html">RelativeKingXGroup</a>(<span class="keyword">true</span>));
+<a name="l00685"></a>00685   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1SquareXGroup.html">SquareXGroup</a>());
+<a name="l00686"></a>00686   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1TakeBackGroup.html">TakeBackGroup</a>());
+<a name="l00687"></a>00687   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1RelativeKingYGroup.html">RelativeKingYGroup</a>(<span class="keyword">true</span>));
+<a name="l00688"></a>00688   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1FromEffectGroup.html">FromEffectGroup</a>());
+<a name="l00689"></a>00689   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>));
+<a name="l00690"></a>00690   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1RelativeKingXGroup.html">RelativeKingXGroup</a>(<span class="keyword">false</span>));
+<a name="l00691"></a>00691   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a1f1230072f1a37b7fb2d7fe5c15ea429">D</a>));
+<a name="l00692"></a>00692 
+<a name="l00693"></a>00693   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup.html">PatternLongGroup</a>(0));
+<a name="l00694"></a>00694   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1CheckGroup.html">CheckGroup</a>());
+<a name="l00695"></a>00695   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1BlockGroup.html">BlockGroup</a>()); 
+<a name="l00696"></a>00696   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PtypeAttackedGroup.html">PtypeAttackedGroup</a>());
+<a name="l00697"></a>00697 
+<a name="l00698"></a>00698   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2abf1c0fa255b07aacf748da709ec46d6a">U</a>));
+<a name="l00699"></a>00699   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ImmediateAddSupportGroup.html">ImmediateAddSupportGroup</a>()); <span class="comment">// 300 cycles</span>
+<a name="l00700"></a>00700   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ab0276862ac3b46ed5a32314ce5f71c4e">DR</a>));
+<a name="l00701"></a>00701   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1RelativeKingYGroup.html">RelativeKingYGroup</a>(<span class="keyword">false</span>));
+<a name="l00702"></a>00702   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1DefenseKing8Group.html">DefenseKing8Group</a>());
+<a name="l00703"></a>00703   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>));
+<a name="l00704"></a>00704   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>));
+<a name="l00705"></a>00705 
+<a name="l00706"></a>00706   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ToSupportedGroup.html">ToSupportedGroup</a>());
+<a name="l00707"></a>00707 
+<a name="l00708"></a>00708   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>));
+<a name="l00709"></a>00709   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternBlockGroup.html">PatternBlockGroup</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a3b7b28eb26a7074e30f9cc36092f2a99">ROOK</a>));
+<a name="l00710"></a>00710   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1AttackKing8Group.html">AttackKing8Group</a>());
+<a name="l00711"></a>00711   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>));
+<a name="l00712"></a>00712   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2af62fbaf4cc44ee9a07aaf41c68c2798f">DL</a>));
+<a name="l00713"></a>00713 
+<a name="l00714"></a>00714   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>));
+<a name="l00715"></a>00715   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup.html">PatternLongGroup</a>(3));
+<a name="l00716"></a>00716   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a6e7732f8ba86378b9eee6453f20205ca">UUL</a>));
+<a name="l00717"></a>00717   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a39a5bf7714534932ff9edfe0b40e8423">UUR</a>));
+<a name="l00718"></a>00718   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>));
+<a name="l00719"></a>00719 
+<a name="l00720"></a>00720   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup.html">PatternLongGroup</a>(2));
+<a name="l00721"></a>00721   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1OpenGroup.html">OpenGroup</a>());
+<a name="l00722"></a>00722   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternBlockGroup.html">PatternBlockGroup</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660ad888d9f4f49d493d68c0ffffe07d5dd0">LANCE</a>));
+<a name="l00723"></a>00723   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ChaseGroup.html">ChaseGroup</a>());
+<a name="l00724"></a>00724   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup.html">PatternLongGroup</a>(1));
+<a name="l00725"></a>00725   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup2.html">PatternLongGroup2</a>(1));
+<a name="l00726"></a>00726   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternBlockGroup.html">PatternBlockGroup</a>(<a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660a5cdec7f96ea22f8307008b480e91ab55">BISHOP</a>));
+<a name="l00727"></a>00727   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ad2321ca7cc2b0a0cd49ed67de00336bc">UR</a>,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a01e682fe817e41574d6756f39da6a624">R</a>));
+<a name="l00728"></a>00728   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup2.html">PatternLongGroup2</a>(0));
+<a name="l00729"></a>00729   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PatternGroup.html">PatternGroup</a>(<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2a812e9fb5e1cadb679421e18da9689a3e">UL</a>,<a class="code" href="namespaceosl.html#a775a797d058a35f265de2472777c5ec2ac890afa9a28c415c8fe4746d41faa3e4">L</a>));
+<a name="l00730"></a>00730 
+<a name="l00731"></a>00731   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ImmediateEscapeGroup.html">ImmediateEscapeGroup</a>());
+<a name="l00732"></a>00732   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup2.html">PatternLongGroup2</a>(3));
+<a name="l00733"></a>00733   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1PatternLongGroup2.html">PatternLongGroup2</a>(2));
+<a name="l00734"></a>00734   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1KaranariGroup.html">KaranariGroup</a>());
+<a name="l00735"></a>00735 
+<a name="l00736"></a>00736   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1BigramAttackGroup.html">BigramAttackGroup</a>(<span class="keyword">true</span>, <span class="keyword">true</span>));
+<a name="l00737"></a>00737   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1BigramAttackGroup.html">BigramAttackGroup</a>(<span class="keyword">false</span>, <span class="keyword">true</span>));
+<a name="l00738"></a>00738   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1BigramAttackGroup.html">BigramAttackGroup</a>(<span class="keyword">true</span>, <span class="keyword">false</span>));
+<a name="l00739"></a>00739   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1BigramAttackGroup.html">BigramAttackGroup</a>(<span class="keyword">false</span>, <span class="keyword">false</span>));
+<a name="l00740"></a>00740 
+<a name="l00741"></a>00741   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1DropCapturedGroup.html">DropCapturedGroup</a>());
+<a name="l00742"></a>00742   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ContinueCaptureGroup.html">ContinueCaptureGroup</a>());
+<a name="l00743"></a>00743   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PawnAttackGroup.html">PawnAttackGroup</a>());
+<a name="l00744"></a>00744   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ThreatmateGroup.html">ThreatmateGroup</a>());
+<a name="l00745"></a>00745 
+<a name="l00746"></a>00746   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1BadLanceGroup.html">BadLanceGroup</a>());
+<a name="l00747"></a>00747   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1CheckmateIfCaptureGroup.html">CheckmateIfCaptureGroup</a>());
+<a name="l00748"></a>00748   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1RookDefense.html">RookDefense</a>());
+<a name="l00749"></a>00749   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1SendOffGroup.html">SendOffGroup</a>());
+<a name="l00750"></a>00750 
+<a name="l00751"></a>00751   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1PinGroup.html">PinGroup</a>());
+<a name="l00752"></a>00752   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1KingEscapeGroup.html">KingEscapeGroup</a>());
+<a name="l00753"></a>00753   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1EscapePinGroup.html">EscapePinGroup</a>());
+<a name="l00754"></a>00754 
+<a name="l00755"></a>00755   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4186d4ab9dc3aceb74218553401d2ad4">addFinished</a>();
+<a name="l00756"></a>00756   <span class="keywordtype">bool</span> success = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ace2bf02b1e4df9ed4a4188de25a53861">tryLoad</a>(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>());
+<a name="l00757"></a>00757   <span class="keywordflow">if</span> (! allow_load_failure &amp;&amp; ! success) {
+<a name="l00758"></a>00758     std::cerr &lt;&lt; <span class="stringliteral">&quot;error: unable to load rating from &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>();
+<a name="l00759"></a>00759     <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;load failed &quot;</span> + <a class="code" href="structosl_1_1OslConfig.html#af6c33efbc7c640a60cc1a07b7c189b1b" title="compile時に指定されたディレクトリを返す.">OslConfig::home</a>()+<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>());
+<a name="l00760"></a>00760   }
+<a name="l00761"></a>00761 }
+<a name="l00762"></a>00762 
+<a name="l00763"></a>00763 
+<a name="l00764"></a>00764 <span class="keyword">const</span> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html">osl::rating::StandardFeatureSet</a>&amp; <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a40e1ffcfe414441d915286d5ed30a8b8">osl::rating::</a>
+<a name="l00765"></a><a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a40e1ffcfe414441d915286d5ed30a8b8">00765</a> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a40e1ffcfe414441d915286d5ed30a8b8">StandardFeatureSet::instance</a>()
+<a name="l00766"></a>00766 {
+<a name="l00767"></a>00767   <span class="keyword">static</span> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html">osl::rating::StandardFeatureSet</a> common_instance;
+<a name="l00768"></a>00768   <span class="keywordflow">return</span> common_instance;
+<a name="l00769"></a>00769 }
+<a name="l00770"></a>00770 
+<a name="l00771"></a><a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#aea0ca68220251a68de51b7dc7982e707">00771</a> <span class="keywordtype">bool</span> <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#aea0ca68220251a68de51b7dc7982e707">osl::rating::StandardFeatureSet::healthCheck</a>()
+<a name="l00772"></a>00772 {
+<a name="l00773"></a>00773   std::cerr &lt;&lt; <span class="stringliteral">&quot;loading &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>() &lt;&lt; <span class="charliteral">&#39; &#39;</span>;
+<a name="l00774"></a>00774   <span class="keywordflow">try</span> {
+<a name="l00775"></a>00775     <a class="code" href="classosl_1_1rating_1_1StandardFeatureSet.html#a40e1ffcfe414441d915286d5ed30a8b8">instance</a>();
+<a name="l00776"></a>00776     std::cerr &lt;&lt; <span class="stringliteral">&quot;success\n&quot;</span>;
+<a name="l00777"></a>00777   }
+<a name="l00778"></a>00778   <span class="keywordflow">catch</span> (std::exception&amp; e)
+<a name="l00779"></a>00779   {
+<a name="l00780"></a>00780     std::cerr &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;
+<a name="l00781"></a>00781     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00782"></a>00782   }
+<a name="l00783"></a>00783   <span class="keywordflow">catch</span> (...) {
+<a name="l00784"></a>00784     std::cerr &lt;&lt; <span class="stringliteral">&quot;unknown exception\n&quot;</span>;
+<a name="l00785"></a>00785     <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00786"></a>00786   }
+<a name="l00787"></a>00787   <span class="keywordflow">return</span> <span class="keyword">true</span>;
+<a name="l00788"></a>00788 }
+<a name="l00789"></a>00789 
+<a name="l00790"></a>00790 <a class="code" href="classosl_1_1rating_1_1CaptureSet.html#a503f1da0738b5dd5f0d0b99224e6ff5a">osl::rating::</a>
+<a name="l00791"></a><a class="code" href="classosl_1_1rating_1_1CaptureSet.html#a503f1da0738b5dd5f0d0b99224e6ff5a">00791</a> <a class="code" href="classosl_1_1rating_1_1CaptureSet.html#a503f1da0738b5dd5f0d0b99224e6ff5a">CaptureSet::CaptureSet</a>(<span class="keywordtype">bool</span> allow_load_failure)
+<a name="l00792"></a>00792 {
+<a name="l00793"></a>00793   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="classosl_1_1rating_1_1CaptureGroup.html">CaptureGroup</a>());
+<a name="l00794"></a>00794   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a88192bf652dcee41fd5ab7b0bc506258">add</a>(<span class="keyword">new</span> <a class="code" href="structosl_1_1rating_1_1ShadowEffectGroup.html">ShadowEffectGroup</a>());
+<a name="l00795"></a>00795 
+<a name="l00796"></a>00796   <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a4186d4ab9dc3aceb74218553401d2ad4">addFinished</a>();
+<a name="l00797"></a>00797   <span class="keywordtype">bool</span> success = <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#ace2bf02b1e4df9ed4a4188de25a53861">tryLoad</a>(<a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>());
+<a name="l00798"></a>00798   <span class="keywordflow">if</span> (! allow_load_failure &amp;&amp; ! success) {
+<a name="l00799"></a>00799     std::cerr &lt;&lt; <span class="stringliteral">&quot;error: unable to load rating from &quot;</span> &lt;&lt; <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>();
+<a name="l00800"></a>00800     <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;load failed &quot;</span> + <a class="code" href="classosl_1_1rating_1_1FeatureSet.html#a79df2470926c27575a85dda934c497e2">defaultDirectory</a>());
+<a name="l00801"></a>00801   }
+<a name="l00802"></a>00802 }
+<a name="l00803"></a>00803 
+<a name="l00804"></a>00804 <span class="comment">/* ------------------------------------------------------------------------- */</span>
+<a name="l00805"></a>00805 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00806"></a>00806 <span class="comment">// ;;; mode:c++</span>
+<a name="l00807"></a>00807 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00808"></a>00808 <span class="comment">// ;;; coding:utf-8</span>
+<a name="l00809"></a>00809 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+</div>
+<!--- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(0)"><span class="SelectionMark">&nbsp;</span>全て</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(1)"><span class="SelectionMark">&nbsp;</span>クラス</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(2)"><span class="SelectionMark">&nbsp;</span>ネームスペース</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(3)"><span class="SelectionMark">&nbsp;</span>ファイル</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(4)"><span class="SelectionMark">&nbsp;</span>関数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(5)"><span class="SelectionMark">&nbsp;</span>変数</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(6)"><span class="SelectionMark">&nbsp;</span>型定義</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(7)"><span class="SelectionMark">&nbsp;</span>列挙型</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(8)"><span class="SelectionMark">&nbsp;</span>列挙型の値</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(9)"><span class="SelectionMark">&nbsp;</span>フレンド</a><a class="SelectItem" href="javascript:void(0)" onclick="searchBox.OnSelectItem(10)"><span class="SelectionMark">&nbsp;</span>マクロ定義</a></div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<hr class="footer"/><address class="footer"><small>Wed Apr 23 2014 23:46:40に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.7.1 </small></address>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>capture.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>capture.h</h1><a href="category_2capture_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="comment">/* capture.h</span>
+<a name="l00002"></a>00002 <span class="comment"> */</span>
+<a name="l00003"></a>00003 <span class="preprocessor">#ifndef _CAPTURE_H</span>
+<a name="l00004"></a>00004 <span class="preprocessor"></span><span class="preprocessor">#define _CAPTURE_H</span>
+<a name="l00005"></a>00005 <span class="preprocessor"></span>
+<a name="l00006"></a>00006 <span class="preprocessor">#include "<a class="code" href="categoryEnv_8h.html">osl/category/categoryEnv.h</a>"</span>
+<a name="l00007"></a>00007 <span class="preprocessor">#include "<a class="code" href="categoryTraits_8h.html">osl/category/categoryTraits.h</a>"</span>
+<a name="l00008"></a>00008 <span class="preprocessor">#include "<a class="code" href="probTable_8h.html">osl/category/probTable.h</a>"</span>
+<a name="l00009"></a>00009 <span class="preprocessor">#include "<a class="code" href="trapRook_8h.html">osl/move_classifier/trapRook.h</a>"</span>
+<a name="l00010"></a>00010 <span class="preprocessor">#include "<a class="code" href="moveAdaptor_8h.html">osl/move_classifier/moveAdaptor.h</a>"</span>
+<a name="l00011"></a>00011 <span class="preprocessor">#include "<a class="code" href="moveStack_8h.html">osl/container/moveStack.h</a>"</span>
+<a name="l00012"></a>00012 <span class="preprocessor">#include &lt;boost/static_assert.hpp&gt;</span>
+<a name="l00013"></a>00013 
+<a name="l00014"></a>00014 <span class="keyword">namespace </span>osl
+<a name="l00015"></a>00015 {
+<a name="l00016"></a>00016   <span class="keyword">namespace </span>category
+<a name="l00017"></a>00017   {
+<a name="l00022"></a>00022     <span class="keyword">template</span> &lt;Ptype PTYPE&gt;
+<a name="l00023"></a><a class="code" href="structosl_1_1category_1_1Capture.html">00023</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1Capture.html" title="普通の capture">Capture</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html">StandardProbabilityCategory</a>
+<a name="l00024"></a>00024     {
+<a name="l00025"></a><a class="code" href="structosl_1_1category_1_1Capture.html#c9d30210e471099ae1e6b68c9e2f3996">00025</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1Interpolator.html">Interpolator&lt;PieceValueTable&gt;</a> <a class="code" href="structosl_1_1category_1_1Capture.html#c9d30210e471099ae1e6b68c9e2f3996">probTable</a>;
+<a name="l00026"></a>00026       <a class="code" href="structosl_1_1category_1_1Capture.html#4fcc1e17febd5a3eaf785f702af010f4">BOOST_STATIC_ASSERT</a>(<a class="code" href="namespaceosl.html#ad313f91d70da47c7acaf5c2bd62f84d2" title="ptypeが基本型(promoteしていない)かのチェック">PtypeTraits&lt;PTYPE&gt;::isBasic</a>); <span class="comment">// 手抜き</span>
+<a name="l00027"></a>00027       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1Capture.html#a73c9da44aec19132c9e4f6f833d47da">getName</a>();
+<a name="l00028"></a><a class="code" href="structosl_1_1category_1_1Capture.html#2fa36ad58ae588e988fc0ce4951729d5">00028</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1Capture.html#2fa36ad58ae588e988fc0ce4951729d5">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; <span class="comment">/*env*/</span>, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00029"></a>00029       {
+<a name="l00030"></a>00030         <span class="keyword">const</span> <a class="code" href="namespaceosl.html#a0a6e5b44dc90a9ee7b40ddce1e90b660" title="駒の種類を4ビットでコード化する">Ptype</a> <a class="code" href="addEffect8_8tcc.html#fef3f184f04cdd31860a634801e18887">target</a> = move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>();
+<a name="l00031"></a>00031         <span class="keywordflow">return</span> (target != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>) &amp;&amp; (<a class="code" href="namespaceosl.html#a5458f137bb1bb5e025efcddc26d52613" title="ptypeがpromote後の型の時に，promote前の型を返す． promoteしていない型の時はそのまま返す...">unpromote</a>(target) == PTYPE);
+<a name="l00032"></a>00032       }
+<a name="l00033"></a>00033       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1Capture.html#9f6a2d3d335b59a1306a7b4d0441809a">generate</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; out);
+<a name="l00034"></a>00034     };
+<a name="l00035"></a>00035 
+<a name="l00039"></a><a class="code" href="structosl_1_1category_1_1ContinueCapture.html">00039</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1ContinueCapture.html" title="直前の直前の自分の指手を続けるもののうち駒をとるもの">ContinueCapture</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1StandardProbabilityCategory.html">StandardProbabilityCategory</a>
+<a name="l00040"></a>00040     {
+<a name="l00041"></a><a class="code" href="structosl_1_1category_1_1ContinueCapture.html#4dfbb131358d7ab38898a4d44a30a9fd">00041</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1Interpolator.html">Interpolator&lt;PieceValueTable&gt;</a> <a class="code" href="structosl_1_1category_1_1ContinueCapture.html#4dfbb131358d7ab38898a4d44a30a9fd">probTable</a>;
+<a name="l00042"></a><a class="code" href="structosl_1_1category_1_1ContinueCapture.html#ccf82bf224346ce0664af95696c2e3c6">00042</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1ContinueCapture.html#ccf82bf224346ce0664af95696c2e3c6">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"ContinueCapture"</span>; }
+<a name="l00043"></a><a class="code" href="structosl_1_1category_1_1ContinueCapture.html#b0429a14d8c1d9327bd8970f7f39539f">00043</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1ContinueCapture.html#b0429a14d8c1d9327bd8970f7f39539f">isEffective</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env)
+<a name="l00044"></a>00044       {
+<a name="l00045"></a>00045         <span class="keywordflow">return</span> env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#4cc4d50d2c3bcf2fb3b946f1add1d1f2" title="今までの指手．top() が last move">history</a>-&gt;<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>(2).<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>();
+<a name="l00046"></a>00046       }
+<a name="l00047"></a><a class="code" href="structosl_1_1category_1_1ContinueCapture.html#cac03e7f00fb2835df9c918a1dab1b6d">00047</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1ContinueCapture.html#cac03e7f00fb2835df9c918a1dab1b6d">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00048"></a>00048       {
+<a name="l00049"></a>00049         <span class="keywordflow">if</span> (! <a class="code" href="structosl_1_1category_1_1ContinueCapture.html#b0429a14d8c1d9327bd8970f7f39539f">isEffective</a>(env))
+<a name="l00050"></a>00050           <span class="keywordflow">return</span> <span class="keyword">false</span>;
+<a name="l00051"></a>00051         <span class="keyword">const</span> <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> last_last_move=env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#4cc4d50d2c3bcf2fb3b946f1add1d1f2" title="今までの指手．top() が last move">history</a>-&gt;<a class="code" href="classosl_1_1container_1_1MoveStack.html#acfcf6932a180647a0c496df8cdae61ae">lastMove</a>(2);
+<a name="l00052"></a>00052         assert(last_last_move.<a class="code" href="classosl_1_1Move.html#a3834ea8da00b61488641720e88597475" title="INVALID でも PASS でもない.">isNormal</a>());
+<a name="l00053"></a>00053         <span class="keywordflow">return</span> (move.<a class="code" href="classosl_1_1Move.html">from</a>() == last_last_move.<a class="code" href="classosl_1_1Move.html">to</a>()) 
+<a name="l00054"></a>00054           &amp;&amp; (move.<a class="code" href="classosl_1_1Move.html#a53177f4d45288e4436851830b941bcb8">capturePtype</a>() != <a class="code" href="namespaceosl.html">PTYPE_EMPTY</a>);
+<a name="l00055"></a>00055       }
+<a name="l00056"></a>00056       <span class="keyword">struct </span>PositionAction;
+<a name="l00057"></a>00057       <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code" href="structosl_1_1category_1_1ContinueCapture.html#8fc78fdc9cd80f5e5eb094a3d55ec1fd">generate</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1container_1_1MoveVector.html">MoveVector</a>&amp; out);
+<a name="l00058"></a>00058     };
+<a name="l00059"></a>00059 
+<a name="l00063"></a><a class="code" href="structosl_1_1category_1_1TrapRook.html">00063</a>     <span class="keyword">struct </span><a class="code" href="structosl_1_1category_1_1TrapRook.html" title="飛車を封じ込める">TrapRook</a> : <span class="keyword">public</span> <a class="code" href="structosl_1_1category_1_1FixedProbabilityCategory.html">FixedProbabilityCategory</a>
+<a name="l00064"></a>00064     {
+<a name="l00065"></a><a class="code" href="structosl_1_1category_1_1TrapRook.html#9e186feb126657207d61fd2f6a8ebae8">00065</a>       <span class="keyword">static</span> <a class="code" href="structosl_1_1category_1_1FixedValueTable.html" title="取り返し値によらない固定確率">FixedValueTable</a> <a class="code" href="structosl_1_1category_1_1TrapRook.html#9e186feb126657207d61fd2f6a8ebae8">probTable</a>;
+<a name="l00066"></a><a class="code" href="structosl_1_1category_1_1TrapRook.html#ad0a1171c7a1771f8e34b8486fad3097">00066</a>       <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code" href="structosl_1_1category_1_1TrapRook.html#ad0a1171c7a1771f8e34b8486fad3097">getName</a>() { <span class="keywordflow">return</span> <span class="stringliteral">"TrapRook"</span>; }
+<a name="l00067"></a><a class="code" href="structosl_1_1category_1_1TrapRook.html#0f1d78540ceb7af3a33d54f3a3a01c12">00067</a>       <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code" href="structosl_1_1category_1_1TrapRook.html#0f1d78540ceb7af3a33d54f3a3a01c12">isInCategory</a>(<span class="keyword">const</span> <a class="code" href="structosl_1_1category_1_1CategoryEnv.html" title="カテゴリに渡す環境をまとめたもの">CategoryEnv</a>&amp; env, <a class="code" href="classosl_1_1Move.html" title="圧縮していない moveの表現 .">Move</a> move)
+<a name="l00068"></a>00068       {
+<a name="l00069"></a>00069         <span class="keyword">using</span> <a class="code" href="structosl_1_1move__classifier_1_1PlayerMoveAdaptor.html">move_classifier::PlayerMoveAdaptor</a>;
+<a name="l00070"></a>00070         <span class="keywordflow">return</span> PlayerMoveAdaptor&lt;move_classifier::TrapRook&gt;::
+<a name="l00071"></a>00071           isMember(*env.<a class="code" href="structosl_1_1category_1_1CategoryEnv.html#b54d88083d2e995893a1dfe11fc5e323" title="局面">state</a>, move);
+<a name="l00072"></a>00072       }
+<a name="l00073"></a>00073     };
+<a name="l00074"></a>00074     
+<a name="l00075"></a>00075   } <span class="comment">// namespace category</span>
+<a name="l00076"></a>00076 } <span class="comment">// namespace osl</span>
+<a name="l00077"></a>00077 
+<a name="l00078"></a>00078 <span class="preprocessor">#endif </span><span class="comment">/* _CAPTURE_H */</span>
+<a name="l00079"></a>00079 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00080"></a>00080 <span class="comment">// ;;; mode:c++</span>
+<a name="l00081"></a>00081 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00082"></a>00082 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:05 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+<title>player.h ソースファイル</title>
+<link href="doxygen.css" rel="stylesheet" type="text/css">
+<link href="tabs.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- 作成： Doxygen 1.5.6 -->
+<div class="navigation" id="top">
+  <div class="tabs">
+    <ul>
+      <li><a href="index.html"><span>メインページ</span></a></li>
+      <li><a href="namespaces.html"><span>ネームスペース</span></a></li>
+      <li><a href="classes.html"><span>クラス</span></a></li>
+      <li class="current"><a href="files.html"><span>ファイル</span></a></li>
+    <li>
+      <form action="search.html" method="get">
+        <table cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <td><label>&nbsp;検索&nbsp;</label></td>
+            <td><input type="text" name="query" value="" size="20" accesskey="s"/></td>
+          </tr>
+        </table>
+      </form>
+    </li>
+    </ul>
+  </div>
+<h1>player.h</h1><a href="player_8h.html">説明を見る。</a><div class="fragment"><pre class="fragment"><a name="l00001"></a>00001 <span class="preprocessor">#ifndef _PLAYER_H</span>
+<a name="l00002"></a>00002 <span class="preprocessor"></span><span class="preprocessor">#define _PLAYER_H</span>
+<a name="l00003"></a>00003 <span class="preprocessor"></span><span class="preprocessor">#include &lt;cassert&gt;</span>
+<a name="l00004"></a>00004 <span class="preprocessor">#include &lt;iosfwd&gt;</span>
+<a name="l00005"></a>00005 <span class="keyword">namespace </span>osl{
+<a name="l00006"></a><a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">00006</a>   <span class="keyword">enum</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a>{
+<a name="l00007"></a><a class="code" href="namespaceosl.html">00007</a>     <a class="code" href="namespaceosl.html">BLACK</a>=0,
+<a name="l00008"></a><a class="code" href="namespaceosl.html">00008</a>     <a class="code" href="namespaceosl.html">WHITE</a>= -1
+<a name="l00009"></a>00009   };
+<a name="l00010"></a>00010   
+<a name="l00011"></a><a class="code" href="namespaceosl.html">00011</a>   <span class="keyword">inline</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> <a class="code" href="namespaceosl.html">alt</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player){
+<a name="l00012"></a>00012     <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a><span class="keyword">&gt;</span>(-1-<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(player));
+<a name="l00013"></a>00013   }
+<a name="l00014"></a><a class="code" href="namespaceosl.html">00014</a>   <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code" href="namespaceosl.html">changeTurn</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> &amp;player){
+<a name="l00015"></a>00015     player= <a class="code" href="namespaceosl.html">alt</a>(player);
+<a name="l00016"></a>00016   }
+<a name="l00017"></a><a class="code" href="namespaceosl.html">00017</a>   <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl.html">playerToIndex</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player){
+<a name="l00018"></a>00018     <span class="keywordflow">return</span> -<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(player);
+<a name="l00019"></a>00019   }
+<a name="l00020"></a><a class="code" href="namespaceosl.html">00020</a>   <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl.html">playerToMul</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player){
+<a name="l00021"></a>00021     <span class="keywordtype">int</span> ret=1+(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(player)&lt;&lt;1);
+<a name="l00022"></a>00022     assert(ret==1 || ret== -1);
+<a name="l00023"></a>00023     <span class="keywordflow">return</span> ret;
+<a name="l00024"></a>00024   }
+<a name="l00025"></a><a class="code" href="namespaceosl.html">00025</a>   <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code" href="namespaceosl.html">playerToMask</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player){
+<a name="l00026"></a>00026     <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(player);
+<a name="l00027"></a>00027   }
+<a name="l00028"></a>00028   
+<a name="l00032"></a>00032   <span class="keywordtype">bool</span> <a class="code" href="namespaceosl.html#a63ab7834f1c22ef9ce63a4ade2584e99">isValid</a>(<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player);
+<a name="l00033"></a>00033     
+<a name="l00034"></a>00034   <span class="keyword">template</span>&lt;Player P&gt;
+<a name="l00035"></a>00035   <span class="keyword">struct </span>PlayerTraits;
+<a name="l00036"></a>00036   
+<a name="l00037"></a>00037   <span class="keyword">template</span>&lt;&gt;
+<a name="l00038"></a><a class="code" href="structosl_1_1PlayerTraits_3_01BLACK_01_4.html">00038</a>   <span class="keyword">struct </span>PlayerTraits&lt;<a class="code" href="namespaceosl.html">BLACK</a>&gt;{
+<a name="l00039"></a><a class="code" href="structosl_1_1PlayerTraits_3_01BLACK_01_4.html#c912b304837c9a83285249e9e954c16e">00039</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> offsetMul=1;
+<a name="l00040"></a><a class="code" href="structosl_1_1PlayerTraits_3_01BLACK_01_4.html#5bf7b21943e5f911c1850f4a31499493">00040</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> index=0;
+<a name="l00041"></a><a class="code" href="structosl_1_1PlayerTraits_3_01BLACK_01_4.html#5ea73630337ba5c34c168768bf5b0f0e">00041</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mask=0;
+<a name="l00042"></a><a class="code" href="structosl_1_1PlayerTraits_3_01BLACK_01_4.html#7a976b8b2bce73317479347a2593e9a8">00042</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> opponent=<a class="code" href="namespaceosl.html">WHITE</a>;
+<a name="l00043"></a>00043   };
+<a name="l00044"></a>00044   
+<a name="l00045"></a>00045   <span class="keyword">template</span>&lt;&gt;
+<a name="l00046"></a><a class="code" href="structosl_1_1PlayerTraits_3_01WHITE_01_4.html">00046</a>   <span class="keyword">struct </span>PlayerTraits&lt;<a class="code" href="namespaceosl.html">WHITE</a>&gt;{
+<a name="l00047"></a><a class="code" href="structosl_1_1PlayerTraits_3_01WHITE_01_4.html#431f5597cdd087aa58035c672cd3d4c7">00047</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> offsetMul=-1;
+<a name="l00048"></a><a class="code" href="structosl_1_1PlayerTraits_3_01WHITE_01_4.html#2f98a3c5ed7f76a660dd70266311b694">00048</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> index=1;
+<a name="l00049"></a><a class="code" href="structosl_1_1PlayerTraits_3_01WHITE_01_4.html#7e6303a5b810313f70d8dfd57fede872">00049</a>     <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> mask= -1;
+<a name="l00050"></a><a class="code" href="structosl_1_1PlayerTraits_3_01WHITE_01_4.html#d4f8e7600112a7414054401c3845a74f">00050</a>     <span class="keyword">static</span> <span class="keyword">const</span> <a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> opponent=<a class="code" href="namespaceosl.html">BLACK</a>;
+<a name="l00051"></a>00051   };
+<a name="l00052"></a>00052   
+<a name="l00053"></a>00053   std::ostream&amp; <a class="code" href="namespaceosl.html#ade332bb9130536a94fe4286a42701626">operator&lt;&lt;</a>(std::ostream&amp; <a class="code" href="quiescenceLog_8cc.html#5964396c050a88f449fe6e2d92b3b3b9">os</a>,<a class="code" href="namespaceosl.html#aa22e25bdfe6daf15725ea323038060ba">Player</a> player);
+<a name="l00054"></a>00054 }
+<a name="l00055"></a>00055 <span class="preprocessor">#endif </span><span class="comment">/* _PLAYER_H */</span>
+<a name="l00056"></a>00056 <span class="comment">// ;;; Local Variables:</span>
+<a name="l00057"></a>00057 <span class="comment">// ;;; mode:c++</span>
+<a name="l00058"></a>00058 <span class="comment">// ;;; c-basic-offset:2</span>
+<a name="l00059"></a>00059 <span class="comment">// ;;; End:</span>
+</pre></div></div>
+<hr size="1"><address style="text-align: right;"><small>Thu Oct 8 05:01:08 2009に生成されました。&nbsp;
+<a href="http://www.doxygen.org/index.html">
+<img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.5.6 </small></address>
+</body>
+</html>
